@@ -1,0 +1,55 @@
+# Dependencies and project-local tooling
+node_modules/
+/.tools/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+AGENTS.md
+AGENT.md
+Project_Blueprint.md
+PROJECT_PROGRESS.md
+# Generated application output and caches
+/.next/
+/out/
+/build/
+/dist/
+/.cache/
+/.turbo/
+next-env.d.ts
+*.tsbuildinfo
+.eslintcache
+/NE1_HR_LC
+# Test reports and temporary QA output
+/coverage/
+/playwright-report/
+/test-results/
+/blob-report/
+
+# Local environment configuration; keep the safe example
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+/tmp/
+/temp/
+
+# Local editor, OS, and deployment metadata
+/.idea/
+/.vscode/
+/.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini
+/.vercel/
+/.netlify/
+# Generated from pinned worker packages by predev/prebuild.
+/public/maps/vendor/
+/public/genealogy/vendor/
