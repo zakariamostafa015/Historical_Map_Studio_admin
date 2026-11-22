@@ -22,7 +22,7 @@ test("both shells expose the selected route and a skip target without error anno
 });
 
 test("failure feedback announces a recoverable error in Arabic", () => {
-  const html = renderToStaticMarkup(<StudioError reset={() => {}} />);
+  const html = renderToStaticMarkup(<StudioError retry={() => {}} />);
   assert.match(html, /role="alert"/);
   assert.match(html, /إعادة المحاولة/);
 });

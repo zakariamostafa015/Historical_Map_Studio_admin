@@ -3,10 +3,10 @@
 import StudioError from "./error";
 import "./globals.css";
 
-export default function GlobalError({ reset }: { reset: () => void }) {
+export default function GlobalError({ retry }: { retry: () => void }) {
   return (
     <html lang="ar" dir="rtl">
-      <body><StudioError reset={reset} /></body>
+      <body><StudioError retry={retry} /></body>
     </html>
   );
 }
