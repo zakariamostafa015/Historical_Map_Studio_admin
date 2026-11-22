@@ -20,6 +20,13 @@ next-env.d.ts
 *.tsbuildinfo
 .eslintcache
 /NE1_HR_LC
+*.tif
+*.tiff
+*.pmtiles
+/public/maps/tiles/
+/processing/
+*.pem
+*.key
 # Test reports and temporary QA output
 /coverage/
 /playwright-report/
