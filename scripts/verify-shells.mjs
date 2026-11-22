@@ -16,7 +16,9 @@ async function inspect(page, path, width, label) {
   const title = admin ? "مساحة الإدارة" : "معاينة الخريطة";
   await page.getByRole("heading", { level: 1, name: title }).waitFor();
   assert.equal(new URL(page.url()).pathname, path);
-  assert.ok((await page.title()).includes("استوديو الخرائط التاريخية"));
+  const studio = "استوديو الخرائط التاريخية";
+  const expectedTitle = admin ? `${title} | ${studio}` : studio;
+  await page.waitForFunction(expected => document.title === expected, expectedTitle);
   assert.equal(await page.locator('nav a[aria-current="page"]').getAttribute("href"), path);
   assert.equal(await page.locator("main [role=alert], canvas, nextjs-dialog").count(), 0);
   const state = await page.evaluate(async () => {
