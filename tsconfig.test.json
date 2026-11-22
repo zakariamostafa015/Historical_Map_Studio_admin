@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "node16",
+    "moduleResolution": "node16",
+    "rootDir": ".",
+    "outDir": ".tools/tests",
+    "noEmit": false,
+    "incremental": false,
+    "plugins": [],
+    "types": ["node", "react", "react-dom"]
+  },
+  "include": ["scripts/**/*.ts", "tests/**/*.ts", "tests/**/*.tsx"]
+}
