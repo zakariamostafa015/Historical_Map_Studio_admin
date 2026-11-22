@@ -9,7 +9,7 @@
   --color-paper: #f8f5ed;
   --color-rule: #d3d4c8;
   --color-gold: #876522;
-  --font-sans: var(--font-plex-arabic), Tahoma, sans-serif;
+  --font-sans: var(--font-plex-arabic, Tahoma), sans-serif;
 }
 
 body {
