@@ -25,7 +25,8 @@ async function inspect(page, path, width, label) {
   await page.waitForFunction(expected => document.title === expected, expectedTitle);
   assert.equal(await page.locator('nav a[aria-current="page"]').getAttribute("href"), path);
   assert.equal(await page.locator("main [role=alert], nextjs-dialog").count(), 0);
-  assert.equal(await page.locator("canvas").count(), admin ? 0 : 1);
+  await rasterStatus(page, "ready");
+  assert.equal(await page.locator("canvas").count(), 1);
   const state = await page.evaluate(async () => {
     await document.fonts.ready;
     const root = document.documentElement;
@@ -250,8 +251,11 @@ try {
       admin.on("request", request => {
         if (/tile\.openstreetmap\.org|\/maps\/(tiles|vendor)\//.test(request.url())) mapRequests.push(request.url());
       });
-      await admin.goto(`${origin}/admin`, { waitUntil: "networkidle" });
-      assert.deepEqual(mapRequests, []);
+      await admin.goto(`${origin}/admin`);
+      await rasterStatus(admin, "ready");
+      assert.ok(mapRequests.some(url => url.includes("/maps/vendor/maplibre-gl-worker.mjs")));
+      assert.ok(mapRequests.some(url => url.includes("/maps/tiles/natural-earth-ii/")));
+      assert.ok(mapRequests.every(url => new URL(url).origin === origin));
       await admin.close();
     }
     await context.close();

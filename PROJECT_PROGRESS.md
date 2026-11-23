@@ -1,8 +1,22 @@
 # Historical Map Studio progress
 
-Current phase: 03 — JSON Domain Models, Validation and Local Persistence. Status: Ready for manual PR.
-Phases 00–02: Accepted by user. Phase 03 implementation authorized. Phases 04–14: Not started.
+Current phase: 04 — Admin Shell, Navigation and Workspaces. Status: Ready for manual PR.
+Phases 00–03: Accepted by user. Phase 04 implementation authorized. Phases 05–14: Not started.
 The user owns all Git and GitHub operations.
+
+## Phase 04 task history
+
+- Entry complete. The owner confirmed acceptance of the Phase 03 PR, selected existing basemap labels for the sample editing workflow, and authorized Phase 04 implementation.
+- P04-T01 layout implemented. The reusable workspace panels sit beside the map at desktop widths and open as modal bottom sheets at compact widths. Integration and browser verification are pending.
+- P04-T02 navigation defined. The 11 sections use one registry with the existing dataset collection names. Preview and Exports open task panels.
+- P04-T03 implemented. Arabic and English search, stable-ID matches, browser-local favorites and recents, and draft filters feed the active inspector.
+- P04-T04 implemented. The inspector displays editorial status, citations and date precision. The basemap form validates Arabic and English names, and Styles includes a temporary typography sample.
+- P04-T05 implemented. Connected snapshot loading, optimistic draft save with rollback, diff, discard, publish, conflict review, export and pin undo/redo. Local and public map previews use snapshot labels.
+- P04-T06 implemented. The workspace has RTL panels, modal focus management, keyboard actions and browser unload protection. Verification is pending.
+- P04-V01 passed. Strict clean install reproduced the lockfile. All 18 tests, data validation, lint, typecheck, production build and 78 terrain tile checks passed. Chromium passed both verification scripts at 1440 × 900, 390 × 844 and 320 × 640. The viewport checks confirmed map attribution fits on screen, and the keyboard check confirmed the text preview controls are labelled. [Commands and evidence](docs/phase-04-verification.md)
+- P04-A01 met. The default desktop canvas occupies 79% of the usable viewport. A basemap label draft survived reload, conflict review preserved a concurrent English edit, and publication appeared in the public map. Production proposals downloaded without write requests. The QA publication was stored in an isolated copy.
+- P04-H01 ready for manual PR. The owner handles PR creation and acceptance. Stop before Phase 05.
+- P04 follow-up verified. Preview screens show the disabled save control, explain local editing, and offer a direct JSON download. Chromium verified local draft persistence and production downloads with the reported root class injected before hydration. All 18 tests, data validation, lint, typecheck, and build passed. [Follow-up verification](docs/phase-04-verification.md#save-control-and-hydration-follow-up)
 
 ## Phase 03 task history
 
@@ -17,6 +31,7 @@ The user owns all Git and GitHub operations.
 - P03-V01 passed. The isolated strict install reproduced the lockfile. All 18 tests, data validation, lint, typecheck, and the production build passed. Chromium passed at 1440 × 900, 390 × 844, and 320 × 640, including keyboard WebGL recovery. All 78 terrain hashes verified. [Commands and browser evidence](docs/phase-03-verification.md)
 - P03-A01 met. In Chromium the local route saved, published and rolled back a draft, retaining all three committed generations. Stale saves, cross-origin requests, and writes in ordinary development and production were rejected. The deployed seed contains the approved basemap configuration and citations.
 - P03-H01 ready for manual PR. Phase 03 acceptance is pending. Stop before Phase 04. The user owns the PR and acceptance.
+- The owner confirmed Phase 03 PR acceptance and authorized Phase 04.
 
 ## Phase 02 task history
 

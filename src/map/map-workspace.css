@@ -18,6 +18,7 @@
 }
 
 .map-toolbar { justify-content: space-between; margin-block-end: .65rem; }
+.map-reset-icon { display: none; }
 .map-modes { gap: .25rem; }
 .map-modes button, .map-action, .reference-search input {
   min-height: 44px;

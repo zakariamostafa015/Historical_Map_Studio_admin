@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { basemaps, formatCoordinates, terrainDetailZoom, type BasemapMode, type Coordinates } from "./map-config";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { RotateCcw } from "lucide-react";
+import { basemaps, formatCoordinates, terrainDetailZoom, type BasemapLabels, type BasemapMode, type Coordinates } from "./map-config";
 import { searchReferencePoints } from "./reference-points";
 import type { RasterStatus } from "./raster-requests";
 import { createStudioMap } from "./studio-map";
@@ -14,7 +15,12 @@ const statusText: Record<RasterStatus, string> = {
   outside: "هذا العرض خارج نطاق تغطية الخلفية.",
 };
 
-export function MapWorkspace() {
+export type MapSelection = { coordinates: Coordinates; name?: string };
+
+export function MapWorkspace({ labels, selectionControl }: {
+  labels?: BasemapLabels;
+  selectionControl?: { value: MapSelection | null; onChange: (value: MapSelection) => void };
+}) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<Awaited<ReturnType<typeof createStudioMap>> | null>(null);
   const copyRequest = useRef(0);
@@ -24,10 +30,14 @@ export function MapWorkspace() {
   const [attempt, setAttempt] = useState(0);
   const [view, setView] = useState<{ center: Coordinates; zoom: number; bearing: number }>();
   const [cursor, setCursor] = useState<Coordinates | null>(null);
-  const [selection, setSelection] = useState<{ coordinates: Coordinates; name?: string }>();
+  const [localSelection, setLocalSelection] = useState<MapSelection | null>(null);
+  const selection = selectionControl ? selectionControl.value : localSelection;
+  const setSelection = selectionControl?.onChange ?? setLocalSelection;
   const [copyStatus, setCopyStatus] = useState("");
   const [query, setQuery] = useState("");
   const results = query.trim() ? searchReferencePoints(query) : [];
+  const helpId = useId();
+  const searchId = useId();
 
   const copy = useCallback(async (coordinates: Coordinates) => {
     const request = ++copyRequest.current;
@@ -40,11 +50,10 @@ export function MapWorkspace() {
   }, []);
 
   const selectAndCopy = useCallback((coordinates: Coordinates) => {
-    map.current?.select(coordinates);
     setSelection({ coordinates });
     setCopyStatus("");
     void copy(coordinates);
-  }, [copy]);
+  }, [copy, setSelection]);
 
   useEffect(() => {
     if (!container.current) return;
@@ -54,6 +63,7 @@ export function MapWorkspace() {
 
     container.current.replaceChildren();
     void createStudioMap(container.current, {
+      helpId,
       onReady: () => setMapState("ready"),
       onView: setView,
       onRasterStatus: setRasterStatus,
@@ -78,11 +88,17 @@ export function MapWorkspace() {
       map.current?.remove();
       map.current = null;
     };
-  }, [attempt, selectAndCopy]);
+  }, [attempt, helpId, selectAndCopy]);
 
   useEffect(() => {
     if (mapState === "ready") map.current?.setBasemap(mode);
   }, [mapState, mode]);
+
+  useEffect(() => {
+    if (mapState !== "ready") return;
+    if (selection) map.current?.select(selection.coordinates);
+    else map.current?.clearSelection();
+  }, [mapState, selection]);
 
   const ready = mapState === "ready";
   const failed = mapState === "failed";
@@ -96,13 +112,16 @@ export function MapWorkspace() {
       <div className="map-toolbar">
         <div className="map-modes" role="group" aria-label="طبقة الأساس">
           {(["historical", "reference"] as const).map(item => (
-            <button key={item} type="button" aria-pressed={mode === item} onClick={() => setMode(item)}>
-              {basemaps[item].label}
+            <button key={item} type="button" aria-pressed={mode === item} title={labels?.[item]?.en}
+              onClick={() => setMode(item)}>
+              {labels?.[item]?.ar.trim() || basemaps[item].label}
             </button>
           ))}
         </div>
-        <button className="map-action" type="button" disabled={!ready} onClick={() => map.current?.reset()}>
-          إعادة العرض الإقليمي
+        <button className="map-action map-reset" type="button" disabled={!ready} onClick={() => map.current?.reset()}
+          aria-label="إعادة العرض الإقليمي" title="إعادة العرض الإقليمي">
+          <RotateCcw className="map-reset-icon" aria-hidden="true" />
+          <span className="map-reset-label">إعادة العرض الإقليمي</span>
         </button>
       </div>
 
@@ -111,8 +130,8 @@ export function MapWorkspace() {
         <div className="map-canvas" ref={container} />
         {mode === "reference" && ready && (
           <div className="reference-search" role="search" aria-label="البحث المحلي عن نقاط مرجعية">
-            <label htmlFor="map-reference-search">بحث محلي عن نقاط مرجعية</label>
-            <input id="map-reference-search" type="search" dir="auto" autoComplete="off"
+            <label htmlFor={searchId}>بحث محلي عن نقاط مرجعية</label>
+            <input id={searchId} type="search" dir="auto" autoComplete="off"
               value={query} onChange={event => setQuery(event.target.value)} />
             {query.trim() && (
               results.length ? (
@@ -147,7 +166,7 @@ export function MapWorkspace() {
       </div>
 
       <div className="map-feedback">
-        <p id="map-controls-help">انقر على الخريطة لنسخ الإحداثيات، أو استخدم مفاتيح الأسهم وحدّد مركز العرض.</p>
+        <p id={helpId}>انقر على الخريطة لنسخ الإحداثيات، أو استخدم مفاتيح الأسهم وحدّد مركز العرض.</p>
         {!failed && <p role="status">{ready ? statusText[rasterStatus] : statusText.loading}</p>}
         {ready && rasterFailed && (
           <button type="button" className="map-action" onClick={() => map.current?.setBasemap(mode)}>

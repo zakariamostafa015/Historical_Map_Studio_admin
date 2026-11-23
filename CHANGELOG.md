@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 04 — Admin shell, navigation and workspaces
+
+- Browse the Arabic RTL workspace in desktop panels or mobile sheets while the map stays mounted.
+- Search records, inspect evidence, and edit basemap labels through a local draft, diff, and publish workflow.
+- Review stale changes, undo temporary map pin placement, and download a validated proposal from the deployed preview.
+
 ## Phase 03 — JSON domain models and local persistence
 
 - Validate all 20 versioned Studio collections, with field errors for invalid geometry, dates and references.

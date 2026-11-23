@@ -1,6 +1,6 @@
 # Historical Map Studio
 
-Standalone Arabic RTL workspace for preparing historical maps. The map at `/` opens on Natural Earth II terrain and offers an OpenStreetMap reference mode. The administration shell is at `/admin`. The [blueprint](HISTORICAL_MAP_STUDIO_BLUEPRINT.md) defines phase order and acceptance.
+Standalone Arabic RTL workspace for preparing historical maps. The map at `/` opens on Natural Earth II terrain and offers an OpenStreetMap reference mode. The administration workspace at `/admin` keeps the map visible while you browse records, review changes, and preview a draft. The [blueprint](HISTORICAL_MAP_STUDIO_BLUEPRINT.md) defines phase order and acceptance.
 
 ## Local setup
 
@@ -36,10 +36,10 @@ Open [the Studio](http://127.0.0.1:3000). For later shells, repeat the PATH line
 
 ## Verification and workflow
 
-Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 20 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 03 verification](docs/phase-03-verification.md)
+Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 20 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 04 verification](docs/phase-04-verification.md)
 
 The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and GitHub operations, including read-only checks, branches, commits, pushes, and PRs. The agent stops at each verified local handoff. The user's confirmation of PR acceptance authorizes the next phase through Phase 14.
 
 Original map assets belong outside the web root. See the [asset inventory](docs/asset-inventory.md) and [issue register](docs/issues.md) for provenance and open work.
 
-Run `npm run dev:edit` for loopback-only JSON editing through the Studio data API. Local changes are stored in `.studio-data`. Production previews serve the bundled seed and can export proposed changes for review. [Editing and recovery instructions](docs/security-and-deployment.md)
+Run `npm run dev:edit` and open `/admin` to edit a basemap label, compare the draft with the published version, and publish locally. Local changes are stored in `.studio-data`. In production, use Exports to download proposed changes for review. [Editing and recovery instructions](docs/security-and-deployment.md)

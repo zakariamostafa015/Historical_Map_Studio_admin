@@ -8,6 +8,7 @@ const tileSize = 256;
 
 type View = { center: Coordinates; zoom: number; bearing: number };
 type MapEvents = {
+  helpId: string;
   onReady: () => void;
   onView: (view: View) => void;
   onCursor: (coordinates: Coordinates | null) => void;
@@ -52,7 +53,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       "CooperativeGesturesHandler.MobileHelpText": "استخدم إصبعين لتحريك الخريطة",
     },
   });
-  map.getCanvas().setAttribute("aria-describedby", "map-controls-help");
+  map.getCanvas().setAttribute("aria-describedby", events.helpId);
 
   let generation = 0;
   let active: { id: string; mode: BasemapMode; requests: RasterRequests } | undefined;
@@ -166,6 +167,10 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
     },
     reset() {
       map.fitBounds(terrainBounds, { padding: 16, bearing: 0, duration: 0 });
+    },
+    clearSelection() {
+      marker?.remove();
+      marker = undefined;
     },
     remove() {
       removed = true;

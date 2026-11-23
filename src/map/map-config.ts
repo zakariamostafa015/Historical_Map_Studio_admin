@@ -1,5 +1,6 @@
 export type BasemapMode = "historical" | "reference";
 export type Coordinates = [longitude: number, latitude: number];
+export type BasemapLabels = Partial<Record<BasemapMode, { ar: string; en?: string }>>;
 
 export const terrainBounds: [number, number, number, number] = [24, 11, 62, 39];
 export const cameraBounds: [number, number, number, number] = [20, 8, 66, 43];

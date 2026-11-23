@@ -19,7 +19,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl" className={plexArabic.variable}>
+    // Browser extensions can add attributes to the document before React hydrates.
+    <html lang="ar" dir="rtl" className={plexArabic.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
