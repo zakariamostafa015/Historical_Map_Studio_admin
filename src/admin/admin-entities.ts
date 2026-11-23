@@ -1,0 +1,110 @@
+import type { HistoricalDate } from "../domain/data-values";
+import type { RecordDiff } from "../domain/data-transfer";
+import type { CollectionName, StudioDataset, StudioRecord } from "../domain/studio-data";
+
+export const adminSections = [
+  { id: "basemaps", label: "خرائط الأساس", collections: ["maps"] },
+  { id: "styles", label: "الأنماط", collections: ["map-styles", "label-styles"] },
+  { id: "locations", label: "المواقع", collections: ["locations"] },
+  { id: "regions", label: "الأقاليم", collections: ["regions"] },
+  { id: "characters", label: "الشخصيات", collections: ["characters"] },
+  { id: "events", label: "الأحداث", collections: ["events"] },
+  { id: "routes", label: "المسارات", collections: ["routes"] },
+  { id: "sources", label: "المصادر", collections: ["sources", "citations"] },
+  { id: "reviews", label: "المراجعات", collections: ["editorial-reviews"] },
+  { id: "preview", label: "المعاينة", collections: [] },
+  { id: "exports", label: "التصدير", collections: [] },
+] as const satisfies readonly { id: string; label: string; collections: readonly CollectionName[] }[];
+
+export type AdminSection = (typeof adminSections)[number];
+export type Entity = {
+  key: string;
+  collection: CollectionName;
+  section: AdminSection;
+  record: StudioRecord;
+  name: { ar: string; en?: string };
+  date?: HistoricalDate;
+  isDraft: boolean;
+};
+
+export const editorialLabels = {
+  draft: "مسودة تحريرية",
+  "in-review": "قيد المراجعة",
+  approved: "معتمد",
+  published: "منشور",
+  rejected: "مرفوض",
+};
+
+export const datePrecisions = {
+  unknown: "غير معروف",
+  year: "سنة",
+  month: "شهر",
+  day: "يوم",
+  range: "نطاق زمني",
+};
+
+export type DatePrecision = keyof typeof datePrecisions;
+
+export function entityKey(collection: CollectionName, id: string) {
+  return `${collection}:${id}`;
+}
+
+function entityName(record: StudioRecord): Entity["name"] {
+  if ("label" in record) return record.label;
+  if ("title" in record) return record.title;
+  if ("claim" in record) return record.claim;
+  if ("name" in record) return typeof record.name === "string" ? { ar: record.name } : record.name;
+  if ("reviewer" in record) return { ar: `${record.reviewer} · ${record.recordId}` };
+  return { ar: record.id };
+}
+
+export function listEntities(dataset: StudioDataset, diff: RecordDiff[]): Entity[] {
+  const changed = new Set(diff.map(({ collection, id }) => entityKey(collection, id)));
+  return adminSections.flatMap(section => section.collections.map(collection =>
+    dataset.collections[collection].map(record => {
+      const key = entityKey(collection, record.id);
+      return {
+        key, collection, section, record, name: entityName(record),
+        date: "date" in record ? record.date : "validDuring" in record ? record.validDuring : undefined,
+        isDraft: changed.has(key) || record.editorialStatus === "draft",
+      };
+    }),
+  )).flat();
+}
+
+function normalized(value: string) {
+  return value.normalize("NFKC").toLowerCase().replace(/\p{M}|ـ/gu, "").replace(/[أإآٱ]/g, "ا").trim();
+}
+
+export function matchesEntity(entity: Entity, search: string) {
+  const query = normalized(search);
+  return [entity.name.ar, entity.name.en ?? "", entity.record.id].some(value => normalized(value).includes(query));
+}
+
+export function datePrecision(date: HistoricalDate): DatePrecision {
+  return date.kind === "point" ? date.date.precision : date.kind;
+}
+
+export type PickerPreferences = { favorites: string[]; recentlyEdited: string[] };
+const preferencesKey = "studio-admin-picker-v1";
+const emptyPreferences: PickerPreferences = { favorites: [], recentlyEdited: [] };
+
+export function readPickerPreferences(): PickerPreferences {
+  if (typeof window === "undefined") return emptyPreferences;
+  try {
+    const saved = window.localStorage.getItem(preferencesKey);
+    if (!saved) return emptyPreferences;
+    const value = JSON.parse(saved) as Partial<PickerPreferences> | null;
+    const validList = (entry: unknown): entry is string[] =>
+      Array.isArray(entry) && entry.every(item => typeof item === "string");
+    if (value && validList(value.favorites) && validList(value.recentlyEdited)) {
+      return { favorites: Array.from(new Set(value.favorites)), recentlyEdited: value.recentlyEdited.slice(0, 12) };
+    }
+  } catch { /* Browser storage can be disabled. */ }
+  return emptyPreferences;
+}
+
+export function savePickerPreferences(preferences: PickerPreferences) {
+  try { window.localStorage.setItem(preferencesKey, JSON.stringify(preferences)); }
+  catch { /* The picker still works for this visit. */ }
+}

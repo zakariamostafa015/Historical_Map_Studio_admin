@@ -1,0 +1,102 @@
+import { useDeferredValue, useState } from "react";
+import {
+  adminSections, datePrecision, datePrecisions, editorialLabels, matchesEntity,
+  type AdminSection, type DatePrecision, type Entity, type PickerPreferences,
+} from "./admin-entities";
+
+export function DatePrecisionInput({ value, onChange }: {
+  value: DatePrecision | "";
+  onChange: (value: DatePrecision | "") => void;
+}) {
+  return (
+    <label className="admin-field">
+      دقة التاريخ
+      <select value={value} onChange={event => onChange(event.target.value as DatePrecision | "")}>
+        <option value="">كل درجات الدقة</option>
+        {Object.entries(datePrecisions).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select>
+    </label>
+  );
+}
+
+export function EntityPicker({ entities, section, selected, preferences, onSection, onSelect, isLoading }: {
+  entities: Entity[];
+  section: AdminSection;
+  selected: string | null;
+  preferences: PickerPreferences;
+  onSection: (section: AdminSection) => void;
+  onSelect: (entity: Entity) => void;
+  isLoading: boolean;
+}) {
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<"all" | "favorites" | "recent">("all");
+  const [draftOnly, setDraftOnly] = useState(false);
+  const [precision, setPrecision] = useState<DatePrecision | "">("");
+  const query = useDeferredValue(search.trim());
+  const byKey = new Map(entities.map(entity => [entity.key, entity]));
+  const keys = filter === "favorites" ? preferences.favorites : preferences.recentlyEdited;
+  const sectionEntities = entities.filter(entity => query || entity.section === section);
+  const candidates = filter === "all" ? sectionEntities : keys.flatMap(key => byKey.get(key) ?? []);
+  const results = candidates.filter(entity =>
+    (!query || matchesEntity(entity, query)) && (!draftOnly || entity.isDraft) &&
+    (!precision || (entity.date && datePrecision(entity.date) === precision)),
+  );
+
+  return (
+    <div className="admin-stack">
+      <nav aria-label="أقسام الإدارة" className="admin-sections">
+        {adminSections.map(item => (
+          <button key={item.id} type="button" className="admin-button" aria-pressed={section === item}
+            onClick={() => {
+              setSearch("");
+              setFilter("all");
+              setPrecision("");
+              setDraftOnly(false);
+              onSection(item);
+            }}>{item.label}</button>
+        ))}
+      </nav>
+      <label className="admin-field">
+        البحث في السجلات
+        <input type="search" value={search} onChange={event => setSearch(event.target.value)} dir="auto" />
+      </label>
+      <div className="admin-filters">
+        <label className="admin-field">
+          عرض السجلات
+          <select value={filter} onChange={event => { setFilter(event.target.value as typeof filter); setPrecision(""); }}>
+            <option value="all">الكل</option>
+            <option value="favorites">المفضلة</option>
+            <option value="recent">المعدلة مؤخراً</option>
+          </select>
+        </label>
+        <label className="admin-checkbox">
+          <input type="checkbox" checked={draftOnly} onChange={event => setDraftOnly(event.target.checked)} />
+          المسودات فقط
+        </label>
+      </div>
+      {(precision || candidates.some(entity => entity.date) || ["locations", "regions", "events", "routes"].includes(section.id)) &&
+        <DatePrecisionInput value={precision} onChange={setPrecision} />}
+      {isLoading ? <p role="status">جارٍ تحميل السجلات…</p> : results.length > 0 ? (
+        <ul className="admin-results" aria-label="السجلات">
+          {results.map(entity => (
+            <li key={entity.key}>
+              <button type="button" className="admin-result" aria-pressed={selected === entity.key} onClick={() => onSelect(entity)}>
+                <span dir="auto">{entity.name.ar.trim() || entity.record.id}</span>
+                <small>
+                  {entity.section.label} · {entity.isDraft ? "مسودة" : editorialLabels[entity.record.editorialStatus]}
+                </small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="admin-note" role="status">
+          {query || draftOnly || precision ? "لا توجد سجلات مطابقة."
+            : filter === "favorites" ? "لا توجد سجلات في المفضلة."
+            : filter === "recent" ? "لا توجد تعديلات حديثة."
+            : section.collections.length ? "لا توجد سجلات في هذا القسم." : "تظهر أدوات هذا القسم في لوحة التفاصيل."}
+        </p>
+      )}
+    </div>
+  );
+}

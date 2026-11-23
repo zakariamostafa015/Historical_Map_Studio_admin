@@ -2,9 +2,18 @@
 
 ## Start a local editor
 
-`npm run dev:edit` stages the MapLibre worker and starts Next.js on `http://127.0.0.1:3000`. If that port is occupied, use `npm run dev:edit -- --port 3393` and use the corresponding origin. Run the launcher from the repository root. Keep the editing server on loopback without a tunnel or reverse proxy.
+`npm run dev:edit` stages the MapLibre worker and starts Next.js on `http://127.0.0.1:3000`. If that port is occupied, use `npm run dev:edit -- --port 3393` and use the corresponding origin. Stop any ordinary Studio development server in the same checkout before starting the launcher from the repository root. Open the exact `127.0.0.1` address reported by the launcher. Keep the editing server on loopback without a tunnel or reverse proxy.
 
-Ordinary development and production read the published seed packaged in the build. A local editor can read both local snapshots. It requires the exact loopback host and same origin to write. The Phase 03 interface is a JSON API and client adapter. The administration screens arrive in Phase 04.
+Ordinary development and production read the published seed packaged in the build. The administration workspace can preview label changes in memory and download a validated JSON proposal in either environment. The local editor reads both local snapshots. It requires the exact loopback host and same origin to save or publish.
+
+## Edit a basemap label
+
+1. Open `/admin` and choose **السجلات**. Pick a record in **خرائط الأساس**.
+2. Edit the Arabic label and optional English label in the inspector. **مراجعة التغييرات** compares the working version with the published version.
+3. In the local editor, choose **حفظ المسودة**, then choose **نشر المسودة** in **التغييرات** when the saved draft is ready. The public map at `/` reads the published labels.
+4. If another tab saves first, use **تحميل أحدث نسخة** to compare the latest labels with your pending edits. Review the differences before reapplying your edits and saving again.
+
+In preview mode, **حفظ المسودة** is disabled. Choose **تنزيل JSON** directly in the inspector or review panel to keep a copy of your working labels before switching to the local editor. **التصدير** also downloads the working dataset as JSON.
 
 ## Inspect and change snapshots
 

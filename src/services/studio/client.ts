@@ -1,8 +1,9 @@
 import { mutationOptions, queryOptions, type QueryClient } from "@tanstack/react-query";
 import { serializeDataset } from "../../domain/data-transfer";
 import { validateDataset } from "../../domain/data-validation";
+import { readStudioSnapshot, requestStudio } from "./client-transport";
 import { StudioDataError } from "./data-error";
-import type { ErrorResponse, ImportReport, SnapshotKind, StudioOperation, StudioSnapshot } from "./protocol";
+import type { ImportReport, SnapshotKind, StudioOperation, StudioSnapshot } from "./protocol";
 import { createStudioRepositories } from "./repositories";
 
 type PreviewOperation = Extract<StudioOperation, { operation: "preview-import" }>;
@@ -10,21 +11,14 @@ type Mutation = Exclude<StudioOperation, PreviewOperation>;
 const queryRoot = ["studio-data"] as const;
 
 export function createStudioClient(fetchRequest: typeof fetch = fetch) {
-  async function request<T>(suffix: string, init: RequestInit): Promise<T> {
-    const response = await fetchRequest(`/api/studio-data${suffix}`, { cache: "no-store", credentials: "same-origin", ...init });
-    if (!response.ok) {
-      const error: Partial<ErrorResponse> = await response.json().catch(() => ({}));
-      throw new StudioDataError(response.status, error.code ?? "request_failed", error.message ?? "The request failed.", error.issues);
-    }
-    return response.json();
-  }
-
   function read(kind: SnapshotKind, signal?: AbortSignal): Promise<StudioSnapshot> {
-    return request(`?snapshot=${kind}`, { signal });
+    return readStudioSnapshot(kind, signal, fetchRequest);
   }
 
   function post<T>(operation: StudioOperation): Promise<T> {
-    return request("", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(operation) });
+    return requestStudio(fetchRequest, "", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(operation),
+    });
   }
 
   return {
