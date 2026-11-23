@@ -1,0 +1,74 @@
+[
+  {
+    "id": "natural-earth-ii",
+    "schemaVersion": 1,
+    "createdAt": "2026-11-23T11:39:13Z",
+    "updatedAt": "2026-11-23T11:39:13Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "mode": "historical",
+    "label": {
+      "ar": "الخريطة التاريخية",
+      "en": "Historical map"
+    },
+    "tileTemplate": "/maps/tiles/natural-earth-ii/{z}/{x}/{y}.webp",
+    "bounds": [
+      24,
+      11,
+      62,
+      39
+    ],
+    "cameraBounds": [
+      20,
+      8,
+      66,
+      43
+    ],
+    "minZoom": 3,
+    "maxZoom": 6,
+    "nativeDetailZoom": 5,
+    "attribution": "Made with Natural Earth",
+    "attributionUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "license": "Public domain",
+    "sourceId": "natural-earth",
+    "citationIds": [
+      "natural-earth-raster"
+    ]
+  },
+  {
+    "id": "openstreetmap-standard",
+    "schemaVersion": 1,
+    "createdAt": "2026-11-23T11:39:13Z",
+    "updatedAt": "2026-11-23T11:39:13Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "mode": "reference",
+    "label": {
+      "ar": "الخريطة المرجعية",
+      "en": "Reference map"
+    },
+    "tileTemplate": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "bounds": [
+      20,
+      8,
+      66,
+      43
+    ],
+    "cameraBounds": [
+      20,
+      8,
+      66,
+      43
+    ],
+    "minZoom": 2,
+    "maxZoom": 18,
+    "nativeDetailZoom": 18,
+    "attribution": "© OpenStreetMap contributors",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "license": "Open Database License (data); standard tiles subject to the OSMF Tile Usage Policy",
+    "sourceId": "openstreetmap",
+    "citationIds": [
+      "osm-standard-tiles"
+    ]
+  }
+]

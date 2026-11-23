@@ -1,0 +1,298 @@
+import { createHash, randomUUID } from "node:crypto";
+import { lstat, mkdir, open, readFile, rename, rm } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { z } from "zod";
+import { canonicalJson, datasetDiff, previewImport } from "../../domain/data-transfer";
+import { validateDataset } from "../../domain/data-validation";
+import { datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
+import { StudioDataError } from "./data-error";
+import { logEntrySchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
+
+const generationId = z.uuid();
+const pointerSchema = z.strictObject({ active: generationId });
+const generationSchema = z.strictObject({
+  id: generationId,
+  previous: generationId.nullable(),
+  revision: workspaceRevision,
+  draft: z.strictObject({ revision: workspaceRevision, dataset: datasetSchema }),
+  published: z.strictObject({ revision: workspaceRevision, dataset: datasetSchema }),
+  history: z.array(logEntrySchema),
+});
+
+type Generation = z.infer<typeof generationSchema>;
+type State = Omit<Generation, "id"> & { id: string | null };
+
+type WorkspaceIO = { beforeActivate?: () => Promise<void>; now?: () => string };
+
+function missing(error: unknown): boolean {
+  return error instanceof Error && "code" in error && error.code === "ENOENT";
+}
+
+async function readJson(path: string): Promise<unknown> {
+  const entry = await lstat(path);
+  if (!entry.isFile() || entry.isSymbolicLink()) throw new Error("Expected a regular workspace file");
+  return JSON.parse(await readFile(path, "utf8"));
+}
+
+async function writeNewFile(path: string, value: unknown): Promise<void> {
+  const file = await open(path, "wx");
+  try {
+    await file.writeFile(canonicalJson(value), "utf8");
+    await file.sync();
+  } finally {
+    await file.close();
+  }
+}
+
+function corruptWorkspace(): StudioDataError {
+  return new StudioDataError(500, "corrupt_workspace", "The local workspace could not be read. Preserve its files and follow the recovery instructions.");
+}
+
+function snapshot(state: State, kind: SnapshotKind): StudioSnapshot {
+  return {
+    kind, writable: true, revision: state[kind].revision, workspaceRevision: state.revision,
+    dataset: state[kind].dataset,
+    ...(kind === "draft" ? { history: state.history } : {}),
+  };
+}
+
+function getImport(base: StudioDataset, input: unknown) {
+  const checked = previewImport(base, input);
+  if (checked.ok) return checked;
+  const conflict = checked.issues.some(({ code }) => code === "conflicting_id");
+  throw new StudioDataError(conflict ? 409 : 422, "invalid_import", "The dataset could not be imported.", checked.issues);
+}
+
+function validateCandidate(candidate: StudioDataset): StudioDataset {
+  const checked = validateDataset(candidate);
+  if (!checked.ok) throw new StudioDataError(422, "invalid_dataset", "The changes would create an invalid dataset.", checked.issues);
+  return checked.data;
+}
+
+function restoreDraft(current: StudioDataset, backup: StudioDataset, revision: number, at: string): StudioDataset {
+  const restored = structuredClone(backup);
+  for (const change of datasetDiff(current, restored)) {
+    if (!change.after) continue;
+    const records: StudioRecord[] = restored.collections[change.collection];
+    const index = records.findIndex(({ id }) => id === change.id);
+    const record = records[index];
+    records[index] = {
+      ...record,
+      revision: Math.max(revision + 1, record.revision + 1, (change.before?.revision ?? 0) + 1),
+      updatedAt: new Date(Math.max(Date.parse(at), Date.parse(record.updatedAt), Date.parse(change.before?.updatedAt ?? at))).toISOString(),
+    };
+  }
+  return validateCandidate(restored);
+}
+
+function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: number, at: string): StudioDataset {
+  const candidate = structuredClone(base);
+  const seen = new Set<string>();
+  for (const change of changes) {
+    const { collection, id, expectedRevision } = change;
+    const key = `${collection}/${id}`;
+    if (seen.has(key)) throw new StudioDataError(422, "duplicate_change", "Submit at most one change per record.", [
+      { collection, recordId: id, path: ["id"], code: "duplicate_change", message: "This change repeats the same record." },
+    ]);
+    seen.add(key);
+
+    const records: StudioRecord[] = candidate.collections[collection];
+    const index = records.findIndex((record) => record.id === id);
+    const previous = records[index];
+    if ((previous?.revision ?? null) !== expectedRevision) {
+      throw new StudioDataError(409, "stale_record", "The record changed. Reload before saving.", [
+        { collection, recordId: id, path: ["revision"], code: "stale_record", message: "The revision no longer matches." },
+      ]);
+    }
+    if (change.kind === "delete") {
+      records.splice(index, 1);
+      continue;
+    }
+
+    const parsed = recordSchemas[collection].safeParse(change.record);
+    if (!parsed.success) throw new StudioDataError(422, "invalid_record", "The record has invalid fields.",
+      parsed.error.issues.map(({ path, code, message }) => ({
+        collection, recordId: id, path: path.map((part) => typeof part === "symbol" ? String(part) : part), code, message,
+      })));
+    if (parsed.data.id !== id) throw new StudioDataError(422, "id_mismatch", "The record ID must match the change target.", [
+      { collection, recordId: id, path: ["id"], code: "id_mismatch", message: "Use the target record ID." },
+    ]);
+    const record = {
+      ...parsed.data,
+      revision: previous ? Math.max(previous.revision + 1, nextRevision + 1) : nextRevision + 1,
+      createdAt: previous?.createdAt ?? at,
+      updatedAt: new Date(Math.max(Date.parse(at), Date.parse(previous?.updatedAt ?? at))).toISOString(),
+    };
+    if (previous) records[index] = record;
+    else records.push(record);
+  }
+  return validateCandidate(candidate);
+}
+
+export class StudioWorkspace {
+  private queue: Promise<unknown> = Promise.resolve();
+  private readonly root: string;
+  private readonly pointer: string;
+  private readonly initial: State;
+
+  constructor(root: string, seed: StudioDataset, private readonly io: WorkspaceIO = {}) {
+    this.root = resolve(root);
+    this.pointer = join(this.root, "active.json");
+    this.initial = { id: null, previous: null, revision: 0, draft: { revision: 0, dataset: seed },
+      published: { revision: 0, dataset: seed }, history: [] };
+  }
+
+  private async checkRoot(): Promise<boolean> {
+    try {
+      const entry = await lstat(this.root);
+      if (!entry.isDirectory() || entry.isSymbolicLink()) throw new Error("Expected a regular workspace directory");
+      return true;
+    } catch (error) {
+      if (missing(error)) return false;
+      throw error;
+    }
+  }
+
+  private async readGeneration(id: string): Promise<Generation> {
+    const generation = generationSchema.parse(await readJson(join(this.root, `generation-${generationId.parse(id)}.json`)));
+    if (generation.id !== id || generation.history.length !== generation.revision
+        || generation.history.at(-1)?.revision !== generation.revision
+        || generation.draft.revision > generation.revision || generation.published.revision > generation.revision
+        || !validateDataset(generation.draft.dataset).ok || !validateDataset(generation.published.dataset).ok) {
+      throw corruptWorkspace();
+    }
+    return generation;
+  }
+
+  private async load(): Promise<State> {
+    try {
+      if (!await this.checkRoot()) return this.initial;
+      const pointer = await readJson(this.pointer).catch((error: unknown) => {
+        if (missing(error)) return undefined;
+        throw error;
+      });
+      if (pointer === undefined) return this.initial;
+      return await this.readGeneration(pointerSchema.parse(pointer).active);
+    } catch {
+      throw corruptWorkspace();
+    }
+  }
+
+  private async commit(next: State): Promise<void> {
+    await mkdir(this.root, { recursive: true });
+    await this.checkRoot();
+    const id = randomUUID();
+    const generation = join(this.root, `generation-${id}.json`);
+    const temporaryPointer = join(dirname(this.pointer), `active-${id}.tmp`);
+    try {
+      await writeNewFile(generation, { ...next, id });
+      await writeNewFile(temporaryPointer, { active: id });
+      await this.io.beforeActivate?.();
+      await rename(temporaryPointer, this.pointer);
+    } catch (error) {
+      // A process interruption can leave an unreferenced generation. Only the
+      // active pointer and its predecessor chain determine committed history.
+      await Promise.allSettled([rm(temporaryPointer, { force: true }), rm(generation, { force: true })]);
+      throw error;
+    }
+  }
+
+  private async previousDraft(state: State, revision: number): Promise<StudioDataset> {
+    if (revision === 0) return this.initial.draft.dataset;
+    let generation = state;
+    const seen = new Set<string>();
+    try {
+      while (generation.id && generation.revision >= revision && !seen.has(generation.id)) {
+        if (generation.draft.revision === revision) return generation.draft.dataset;
+        if (!generation.previous) break;
+        seen.add(generation.id);
+        const previous = await this.readGeneration(generation.previous);
+        if (previous.revision !== generation.revision - 1) throw corruptWorkspace();
+        generation = previous;
+      }
+    } catch {
+      throw corruptWorkspace();
+    }
+    throw new StudioDataError(404, "unknown_revision", "No saved draft has that revision.");
+  }
+
+  async read(kind: SnapshotKind): Promise<StudioSnapshot> {
+    return structuredClone(snapshot(await this.load(), kind));
+  }
+
+  async run(operation: StudioOperation): Promise<StudioSnapshot | ImportReport> {
+    const task = this.queue.then(() => operation.operation === "preview-import"
+      ? this.apply(operation)
+      : this.withWriteLock(operation));
+    this.queue = task.catch(() => {});
+    return task;
+  }
+
+  private async withWriteLock(operation: StudioOperation): Promise<StudioSnapshot | ImportReport> {
+    await mkdir(this.root, { recursive: true });
+    await this.checkRoot();
+    const lockPath = join(this.root, "write.lock");
+    const lock = await open(lockPath, "wx").catch((error: unknown) => {
+      if (error instanceof Error && "code" in error && error.code === "EEXIST") {
+        throw new StudioDataError(409, "workspace_busy", "Another editor is saving, or an interrupted save left a lock.");
+      }
+      throw error;
+    });
+    try {
+      await lock.writeFile(canonicalJson({ pid: process.pid, startedAt: new Date().toISOString() }));
+      return await this.apply(operation);
+    } finally {
+      await lock.close();
+      await rm(lockPath);
+    }
+  }
+
+  private async apply(input: StudioOperation): Promise<StudioSnapshot | ImportReport> {
+    const state = await this.load();
+    if (input.baseRevision !== state.revision) {
+      throw new StudioDataError(409, "stale_workspace", "The workspace changed. Reload or preview the import again.");
+    }
+
+    const { operation } = input;
+    const revision = state.revision + 1;
+    const at = this.io.now?.() ?? new Date().toISOString();
+    let draft = state.draft.dataset;
+    let changedRecords: number;
+    if (operation === "preview-import" || operation === "apply-import") {
+      const imported = getImport(draft, input.dataset);
+      const fingerprint = createHash("sha256").update(canonicalJson({ revision: state.revision, dataset: input.dataset })).digest("hex");
+      if (operation === "preview-import") return { baseRevision: state.revision, fingerprint, diff: imported.diff };
+      if (input.fingerprint !== fingerprint) {
+        throw new StudioDataError(409, "stale_preview", "Preview this version of the import before applying it.");
+      }
+      changedRecords = imported.diff.length;
+      draft = imported.data;
+    } else if (operation === "publish") {
+      draft = validateCandidate(draft);
+      changedRecords = datasetDiff(state.published.dataset, draft).length;
+    } else {
+      if (operation === "edit") draft = editDraft(draft, input.changes, revision, at);
+      else {
+        if (input.draftRevision >= state.draft.revision) throw new StudioDataError(409, "invalid_rollback", "Choose an earlier saved draft revision.");
+        draft = restoreDraft(draft, await this.previousDraft(state, input.draftRevision), revision, at);
+      }
+      changedRecords = datasetDiff(state.draft.dataset, draft).length;
+    }
+    if (!changedRecords && operation !== "rollback") return structuredClone(snapshot(state, "draft"));
+
+    const next: State = {
+      id: null,
+      previous: state.id,
+      revision,
+      draft: operation === "publish" ? state.draft : { revision, dataset: draft },
+      published: operation === "publish" ? { revision, dataset: draft } : state.published,
+      history: [...state.history, {
+        revision, operation, at, changedRecords,
+        draftRevision: operation === "publish" ? state.draft.revision : revision,
+        publishedRevision: operation === "publish" ? revision : state.published.revision,
+      }],
+    };
+    await this.commit(next);
+    return structuredClone(snapshot(next, "draft"));
+  }
+}

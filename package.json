@@ -10,6 +10,8 @@
   "scripts": {
     "predev": "node scripts/geospatial/stage-map-worker.mjs",
     "dev": "next dev",
+    "predev:edit": "node scripts/geospatial/stage-map-worker.mjs",
+    "dev:edit": "node scripts/dev-edit.mjs",
     "prebuild": "node scripts/geospatial/stage-map-worker.mjs",
     "build": "next build",
     "start": "next start",
@@ -17,7 +19,8 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsc -p tsconfig.test.json && node --test .tools/tests/tests/*.test.js",
-    "validate:data": "tsc -p tsconfig.test.json && node .tools/tests/scripts/validate-data.js"
+    "validate:data": "tsc -p tsconfig.test.json && node .tools/tests/scripts/validate-data.js",
+    "schema:generate": "tsc -p tsconfig.test.json && node .tools/tests/scripts/validate-data.js --write-schema"
   },
   "dependencies": {
     "@tanstack/react-query": "5.107.1",
@@ -26,6 +29,7 @@
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "zod": "4.6.7",
     "zustand": "5.1.0"
   },
   "devDependencies": {

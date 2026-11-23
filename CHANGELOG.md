@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 03 — JSON domain models and local persistence
+
+- Validate all 20 versioned Studio collections, with field errors for invalid geometry, dates and references.
+- Read typed draft and published snapshots and save revision-checked changes through the loopback editor.
+- Preview imports, export deterministic JSON, and recover earlier drafts from local generation history.
+
 ## Phase 02 — MapLibre foundation and dual basemap
 
 - Open verified Natural Earth II terrain in the Arabic map workspace and switch to OpenStreetMap without moving the camera or selection.
