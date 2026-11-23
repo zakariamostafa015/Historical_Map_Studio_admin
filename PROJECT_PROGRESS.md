@@ -1,8 +1,23 @@
 # Historical Map Studio progress
 
-Current phase: 01 — Geospatial asset forensics and basemap proof. Status: Ready for manual PR.
-Phase 00: Accepted by user. Phase 01 implementation authorized. Phases 02–14: Not started.
-The user owns all Git and GitHub operations. Phase 01 PR acceptance is pending.
+Current phase: 02 — MapLibre Foundation and Dual Basemap. Status: Ready for manual PR.
+Phases 00 and 01: Accepted by user. Phase 02 implementation authorized. Phases 03–14: Not started.
+The user owns all Git and GitHub operations.
+
+## Phase 02 task history
+
+- Entry complete. The user confirmed Phase 01 PR acceptance and approved OpenStreetMap Standard and enlarged terrain beyond its native detail. All 78 local Phase 01 tile hashes match the verification manifest.
+- P02-T01 implemented. The map route mounts an Arabic client-only MapLibre workspace with a regional fit, a separate center limit and a WebGL fallback.
+- P02-T02 implemented. The staging command verifies and copies the existing lossless WebP XYZ tiles into the ignored static directory.
+- P02-T03 implemented. Historical and Reference modes use typed source profiles and local search over the seven Phase 01 alignment points.
+- P02-T04 implemented. Background switches replace the raster source and layer within one map instance and leave the camera and selection marker in place.
+- P02-T05 implemented. Added zoom, north and regional reset controls, WGS 84 readouts, click-to-copy and a keyboard center selection action.
+- P02-T06 implemented. Raster request tracking distinguishes missing and partial backgrounds, supports retry, and isolates results from earlier sources. Verification pending.
+- P02-V01 initial checks. Node 26.13.1, npm 11.20.0, strict clean install, unchanged lockfile, tests 6/6, validation, lint, typecheck, and production build passed. Interactive comparison displayed both basemaps and showed a MapLibre worker load error. Added staging for the pinned worker and a browser assertion for its URL. Reverification in progress.
+- P02-V01 layout refinement. Moved Reference search into the map frame so switches keep the canvas in place. The browser check now compares the frame geometry as well as camera and selection.
+- P02-V01 passed. The final implementation passed tests 6/6, data validation, lint, typecheck, and production build. Chromium passed at 1440 × 900, 390 × 844, and 320 × 640. The narrow layout keeps attribution on-screen. A separate WebGL failure probe recovered with a keyboard retry. [Verification commands and evidence](docs/phase-02-verification.md)
+- P02-A01 met. Live OpenStreetMap and Natural Earth II showed regional coastline alignment at the same camera and map frame. Automated checks preserved camera, frame, and selection through switches, 404s, and reference outage. The pinned worker loaded without browser errors, and the fresh administration route made no map requests. Canonical data validation still reports zero collections.
+- P02-H01 ready for manual PR. Phase 02 acceptance is pending. Stop before Phase 03.
 
 ## Phase 01 task history
 

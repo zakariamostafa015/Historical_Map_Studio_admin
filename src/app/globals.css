@@ -81,13 +81,6 @@ body {
   padding: 2rem 1rem;
 }
 
-.map-sheet {
-  background-image: linear-gradient(to right, #15392f0a 1px, transparent 1px),
-    linear-gradient(to bottom, #15392f0a 1px, transparent 1px);
-  background-size: 3rem 3rem;
-  background-position: center;
-}
-
 .empty-state {
   text-align: center;
   background-color: var(--color-paper);

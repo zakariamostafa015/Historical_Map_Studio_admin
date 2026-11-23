@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 02 — MapLibre foundation and dual basemap
+
+- Open verified Natural Earth II terrain in the Arabic map workspace and switch to OpenStreetMap without moving the camera or selection.
+- Copy WGS 84 coordinates, search approximate reference points locally, and recover from unavailable tile backgrounds.
+- Stage the verified Phase 01 XYZ tiles with `npm run stage:terrain`.
+
 ## Phase 01 — Geospatial asset forensics and basemap proof
 
 - Documented the approved Natural Earth II source, geographic bounds, and native resolution.

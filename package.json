@@ -8,9 +8,12 @@
   },
   "packageManager": "npm@11.20.0",
   "scripts": {
+    "predev": "node scripts/geospatial/stage-map-worker.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/geospatial/stage-map-worker.mjs",
     "build": "next build",
     "start": "next start",
+    "stage:terrain": "tsc -p tsconfig.test.json && node .tools/tests/scripts/geospatial/stage-studio-tiles.js",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsc -p tsconfig.test.json && node --test .tools/tests/tests/*.test.js",

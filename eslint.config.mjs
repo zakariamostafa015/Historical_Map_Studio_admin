@@ -5,5 +5,8 @@ import nextTypescript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores([".next/**", ".tools/**", "NE1_HR_LC/**", "processing/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**", ".tools/**", "NE1_HR_LC/**", "processing/**", "next-env.d.ts",
+    "public/maps/vendor/maplibre-gl-worker.mjs",
+  ]),
 ]);
