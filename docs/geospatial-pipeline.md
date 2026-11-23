@@ -72,7 +72,7 @@ node 'scripts/geospatial/verify-proof.mjs' 'processing/phase-01-proof'
 
 Select fresh output directory names for later runs. Each build writes its warped raster under `work/`, and writes only display tiles, comparison crops, profile metadata, and a PMTiles archive inside `site/`. Browser verification adds local viewer files and saves screenshots and network metrics in `evidence/`. `STUDIO_PROOF_PORT` can select an available loopback port. The verification process closes the local server on exit.
 
-To open the prepared proof again, set `$env:STUDIO_PROOF_ROOT = (Resolve-Path 'processing/phase-01-proof/site').Path` and run `& '.tools/geospatial/Library/bin/caddy.exe' run --config 'scripts/geospatial/Caddyfile' --adapter caddyfile`. Open the [local proof](http://127.0.0.1:3391/). The Phase 01 scripts serve the generated `site/` directory, and both Studio routes still use the Phase 00 shells.
+To open the prepared proof again, set `$env:STUDIO_PROOF_ROOT = (Resolve-Path 'processing/phase-01-proof/site').Path` and run `& '.tools/geospatial/Library/bin/caddy.exe' run --config 'scripts/geospatial/Caddyfile' --adapter caddyfile`. Open the [local proof](http://127.0.0.1:3391/). For the Studio map, run `npm run stage:terrain` to verify and stage the same XYZ tiles over the Studio's own origin.
 
 ## Processing, resolution, and comparison
 

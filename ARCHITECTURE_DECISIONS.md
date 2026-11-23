@@ -15,3 +15,11 @@ Approved architectural deviations in Phase 00: none.
 ## Phase 01 — Regional terrain proof
 
 Use the approved large Natural Earth II with Shaded Relief, Water, and Drainages, identified by its archive checksum. Process it offline to regional, 256 px, lossless WebP tiles at XYZ zooms 3–6. Use XYZ for the Phase 02 local basemap and retain the PMTiles proof as a single-file hosting option. The [geospatial pipeline](docs/geospatial-pipeline.md) records the source, reproduction steps, and measurements.
+
+## Phase 02 — Dual basemap
+
+Use one MapLibre instance with a persistent neutral layer and selection marker. Replace only the active raster on a mode switch and observe its request outcomes so missing tiles can be reported independently of the overlays. The map camera uses one regional center limit and zoom range. Historical zooms above camera zoom 5 enlarge the z6 imagery and show a resolution notice.
+
+The `predev` and `prebuild` scripts copy the pinned MapLibre module worker into the ignored public vendor directory. The map uses that versioned same-origin URL so the worker loads in the bundled Next.js application.
+
+The owner approved OpenStreetMap Standard for interactive Studio use. The browser requests visible tiles directly with normal browser caching and referrer behavior. This is a best-effort service. Automated checks intercept its requests, and the open workspace can fall back to a neutral base and the local reference search. [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/) · [Attribution and license](https://www.openstreetmap.org/copyright)

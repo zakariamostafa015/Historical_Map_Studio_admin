@@ -1,6 +1,6 @@
 # Historical Map Studio
 
-Standalone Arabic RTL workspace for preparing historical maps. Phase 00 provides the map shell at `/` and the administration shell at `/admin`. Both run without external map services or a database. The [blueprint](HISTORICAL_MAP_STUDIO_BLUEPRINT.md) defines phase order and acceptance.
+Standalone Arabic RTL workspace for preparing historical maps. The map at `/` opens on Natural Earth II terrain and offers an OpenStreetMap reference mode. The administration shell is at `/admin`. The [blueprint](HISTORICAL_MAP_STUDIO_BLUEPRINT.md) defines phase order and acceptance.
 
 ## Local setup
 
@@ -20,15 +20,24 @@ $env:Path = "$(Resolve-Path ".tools/$nodeFolder");$env:Path"
 node --version
 npm.cmd --version
 npm.cmd ci
+npm.cmd run stage:terrain
 npm.cmd run dev -- --hostname 127.0.0.1
 ```
 
 Open [the Studio](http://127.0.0.1:3000). For later shells, repeat the PATH line with `$nodeFolder = 'node-v26.13.1-win-x64'`. On other platforms select the exact version in `.nvmrc` with your Node version manager, verify npm, then run `npm ci` and `npm run dev`.
 
+`stage:terrain` expects the prepared Phase 01 XYZ tiles under `processing/phase-01-proof/site/tiles`. Follow the [geospatial pipeline](docs/geospatial-pipeline.md) to reproduce them on a fresh checkout, or run `npm run stage:terrain -- <path-to-prepared-tiles>`. Staging verifies all 78 hashes and writes the 3.7 MB tile set into the ignored `public/maps/tiles` directory. With no staged tiles, the map opens with a neutral background. Stage the tiles before starting a production build that should include terrain.
+
+## Map workspace
+
+- **Historical** shows label-free regional terrain. Above camera zoom 5 the same imagery is enlarged. Use **إعادة العرض الإقليمي** to return to the regional view.
+- **Reference** requests the current viewport from OpenStreetMap Standard and offers local search over seven approximate reference points. If tile requests fail, search, selection, and coordinate copy still work in the open workspace. [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/) · [Attribution and license](https://www.openstreetmap.org/copyright)
+- Click or tap the map to select and copy a WGS 84 point. With the keyboard, move the focused map with the arrow keys, then use **تحديد المركز ونسخه**. Coordinates copy in `[longitude, latitude]` order.
+
 ## Verification and workflow
 
-Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check expects an empty Phase 00 baseline. The local Arabic typeface and both routes are included in the build.
+Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check expects an empty Phase 00 baseline. The local Arabic typeface and both routes are included in the build. [Phase 02 verification commands and evidence](docs/phase-02-verification.md)
 
 The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and GitHub operations, including read-only checks, branches, commits, pushes, and PRs. The agent stops at each verified local handoff. The user's confirmation of PR acceptance authorizes the next phase through Phase 14.
 
-Original map assets belong outside the web root. The current shells run without them. See the [geospatial pipeline](docs/geospatial-pipeline.md) for the local Phase 01 basemap proof, and the [asset inventory](docs/asset-inventory.md) and [issue register](docs/issues.md) for provenance and open work. Future JSON writes belong to a validated local development adapter, while deployed previews remain read-only.
+Original map assets belong outside the web root. See the [asset inventory](docs/asset-inventory.md) and [issue register](docs/issues.md) for provenance and open work. Future JSON writes belong to a validated local development adapter, while deployed previews remain read-only.

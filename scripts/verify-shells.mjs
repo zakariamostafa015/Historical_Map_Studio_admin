@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 
@@ -8,8 +8,12 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.STUDIO_PLAYWRIGHT || resolve(".tools/browser/node_modules/playwright"));
 const origin = new URL(process.argv[2] || "http://127.0.0.1:3000").origin;
 const output = process.argv[3] || ".tools/screenshots";
-const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM });
+const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
 const problems = [];
+const mockTile = await readFile("processing/phase-01-proof/site/tiles/6/38/28.webp");
+const osmTiles = "https://tile.openstreetmap.org/**";
+const historicalMode = "الخريطة التاريخية";
+const referenceMode = "الخريطة المرجعية";
 
 async function inspect(page, path, width, label) {
   const admin = path === "/admin";
@@ -20,7 +24,8 @@ async function inspect(page, path, width, label) {
   const expectedTitle = admin ? `${title} | ${studio}` : studio;
   await page.waitForFunction(expected => document.title === expected, expectedTitle);
   assert.equal(await page.locator('nav a[aria-current="page"]').getAttribute("href"), path);
-  assert.equal(await page.locator("main [role=alert], canvas, nextjs-dialog").count(), 0);
+  assert.equal(await page.locator("main [role=alert], nextjs-dialog").count(), 0);
+  assert.equal(await page.locator("canvas").count(), admin ? 0 : 1);
   const state = await page.evaluate(async () => {
     await document.fonts.ready;
     const root = document.documentElement;
@@ -41,6 +46,156 @@ async function inspect(page, path, width, label) {
   await page.screenshot({ path: join(output, `${label}-${admin ? "admin" : "map"}.png`) });
 }
 
+async function rasterStatus(page, status) {
+  await page.locator(`.map-viewport[data-raster-status="${status}"]`).waitFor();
+}
+
+async function snapshotCamera(page) {
+  const viewport = page.locator(".map-viewport");
+  const attributes = await viewport.evaluate(element => [element.dataset.center, element.dataset.zoom, element.dataset.bearing,
+    element.offsetTop, element.offsetLeft, element.offsetWidth, element.offsetHeight]);
+  const marker = await page.locator(".selected-point").evaluate(element => element.style.transform);
+  return { attributes, marker };
+}
+
+async function verifyMap(page, context, width) {
+  const mode = name => page.getByRole("button", { name, exact: true });
+  const activate = async name => (width < 500 ? mode(name).tap() : mode(name).click());
+  const retry = page.getByRole("button", { name: "إعادة تحميل الخلفية" });
+  let referenceRequests = 0;
+  let historicalFailure = false;
+  let referenceFailure = "";
+  let delayReference = false;
+
+  await page.route(osmTiles, async route => {
+    referenceRequests++;
+    const failure = referenceFailure;
+    if (delayReference) await new Promise(resolveDelay => setTimeout(resolveDelay, 750));
+    if (failure === "offline") await route.abort("internetdisconnected");
+    else if (failure === "404") await route.fulfill({ status: 404, body: "Missing" });
+    else await route.fulfill({ contentType: "image/webp", body: mockTile });
+  });
+  await page.route("**/maps/tiles/natural-earth-ii/**", async route => {
+    if (historicalFailure) await route.fulfill({ status: 404, body: "Missing" });
+    else await route.continue();
+  });
+
+  assert.equal((await page.goto(origin))?.status(), 200);
+  await rasterStatus(page, "ready");
+  assert.equal(referenceRequests, 0);
+  await page.getByRole("link", { name: "Made with Natural Earth" }).waitFor();
+
+  const canvas = page.locator("canvas");
+  if (width < 500) {
+    const before = Number(await page.locator(".map-viewport").getAttribute("data-zoom"));
+    await page.getByRole("button", { name: "تكبير", exact: true }).tap();
+    await page.waitForFunction(zoom => Number(document.querySelector(".map-viewport").dataset.zoom) > zoom, before);
+    await canvas.tap({ position: { x: 180, y: 155 } });
+  } else {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await canvas.click({ position: { x: 350, y: 230 } });
+    await page.getByText("نُسخت الإحداثيات.").waitFor();
+    const selected = await page.locator(".map-selection code").innerText();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), selected);
+  }
+  await page.locator(".selected-point").waitFor();
+
+  await activate(referenceMode);
+  await rasterStatus(page, "ready");
+  const credit = page.getByRole("link", { name: "© OpenStreetMap contributors" });
+  assert.equal(await credit.getAttribute("href"), "https://www.openstreetmap.org/copyright");
+  const creditBox = await credit.boundingBox();
+  assert.ok(creditBox.y >= 0 && creditBox.y + creditBox.height <= page.viewportSize().height);
+  const search = page.getByRole("searchbox");
+  await search.fill("Makkah");
+  await page.getByRole("button", { name: "مكة", exact: true }).click();
+  assert.equal(await page.locator(".map-selection code").innerText(), "[39.830000, 21.420000]");
+  await search.fill("جبل ثور");
+  await page.getByRole("button", { name: "جبل ثور", exact: true }).click();
+  assert.equal(await page.locator(".map-selection code").innerText(), "[39.850000, 21.380000]");
+  assert.ok(referenceRequests > 0);
+
+  if (width === 1440) {
+    await canvas.focus();
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.waitForFunction(() => Number(document.querySelector(".map-viewport").dataset.bearing) !== 0);
+    while (Number(await page.locator(".map-viewport").getAttribute("data-zoom")) < 12) {
+      const zoom = Number(await page.locator(".map-viewport").getAttribute("data-zoom"));
+      await page.getByRole("button", { name: "تكبير", exact: true }).click();
+      await page.waitForFunction(value => Number(document.querySelector(".map-viewport").dataset.zoom) > value, zoom);
+    }
+    await rasterStatus(page, "ready");
+    const view = await snapshotCamera(page);
+    for (let count = 0; count < 3; count++) {
+      await activate(historicalMode);
+      await rasterStatus(page, "ready");
+      await page.getByText(/تضاريس مكبّرة/).waitFor();
+      assert.deepEqual(await snapshotCamera(page), view);
+      await activate(referenceMode);
+      await rasterStatus(page, "ready");
+      assert.deepEqual(await snapshotCamera(page), view);
+    }
+
+    historicalFailure = true;
+    await activate(historicalMode);
+    await rasterStatus(page, "unavailable");
+    assert.deepEqual(await snapshotCamera(page), view);
+    await page.screenshot({ path: join(output, "1440-background-unavailable.png") });
+    historicalFailure = false;
+    await retry.click();
+    await rasterStatus(page, "ready");
+    assert.deepEqual(await snapshotCamera(page), view);
+
+    referenceFailure = "404";
+    delayReference = true;
+    await Promise.all([page.waitForRequest(osmTiles), activate(referenceMode)]);
+    await rasterStatus(page, "loading");
+    await activate(historicalMode);
+    await rasterStatus(page, "ready");
+    await page.waitForTimeout(800);
+    assert.deepEqual(await snapshotCamera(page), view);
+    assert.equal(await page.locator(".map-viewport").getAttribute("data-raster-status"), "ready");
+
+    delayReference = false;
+    referenceFailure = "offline";
+    await activate(referenceMode);
+    await rasterStatus(page, "unavailable");
+    assert.deepEqual(await snapshotCamera(page), view);
+    await search.fill("الإسكندرية");
+    await page.getByRole("button", { name: "ساحل الإسكندرية", exact: true }).click();
+    assert.equal(await page.locator(".map-selection code").innerText(), "[29.910000, 31.200000]");
+    await rasterStatus(page, "unavailable");
+    referenceFailure = "";
+    await retry.click();
+    await rasterStatus(page, "ready");
+  }
+
+  await activate(historicalMode);
+  await page.getByRole("button", { name: "إعادة العرض الإقليمي" }).click();
+  await rasterStatus(page, "ready");
+  assert.equal(await page.locator(".map-viewport").getAttribute("data-bearing"), "0");
+}
+
+async function verifyWebGLRetry() {
+  const context = await browser.newContext({ viewport: { width: 900, height: 720 } });
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, options) {
+      if (kind.startsWith("webgl") && !sessionStorage.getItem("allow-webgl")) return null;
+      return getContext.call(this, kind, options);
+    };
+  });
+  await page.goto(origin);
+  await page.getByRole("alert").getByText(/WebGL/).waitFor();
+  await page.evaluate(() => sessionStorage.setItem("allow-webgl", "true"));
+  await page.getByRole("button", { name: "إعادة تشغيل الخريطة" }).press("Enter");
+  await rasterStatus(page, "ready");
+  assert.equal(await page.locator("canvas").count(), 1);
+  await context.close();
+  console.log("Passed WebGL startup fallback and keyboard retry");
+}
+
 try {
   await mkdir(output, { recursive: true });
   console.log("Chromium", browser.version());
@@ -49,27 +204,33 @@ try {
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch,
       reducedMotion: touch ? "reduce" : "no-preference", locale: "ar" });
     const page = await context.newPage();
+    const workers = [];
+    page.on("worker", worker => workers.push(worker.url()));
     page.on("pageerror", error => problems.push(error.message));
     page.on("console", message => {
-      if (["warning", "error"].includes(message.type())) {
+      if (["warning", "error"].includes(message.type()) &&
+          !/Failed to load resource: (the server responded with a status of 404|net::ERR_(INTERNET_DISCONNECTED|ABORTED))/.test(message.text())) {
         problems.push(`${message.location().url} ${message.text()}`);
       }
     });
     page.on("request", request => {
       const url = new URL(request.url());
-      if (url.origin !== origin || /\.tiff?$|\.pmtiles$|\/maps\/|maplibre.*worker/i.test(url.pathname)) {
+      if ((url.origin !== origin && url.origin !== "https://tile.openstreetmap.org") || /\.tiff?$|\.pmtiles$/i.test(url.pathname)) {
         problems.push(`Unexpected request: ${url.href}`);
       }
     });
     page.on("response", response => {
-      if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
+      if (response.status() >= 400 && !/tile\.openstreetmap\.org|\/maps\/tiles\/natural-earth-ii\//.test(response.url())) {
+        problems.push(`${response.status()} ${response.url()}`);
+      }
     });
-    page.on("worker", worker => problems.push(`Unexpected worker: ${worker.url()}`));
-    assert.equal((await page.goto(origin))?.status(), 200);
+    await verifyMap(page, context, width);
+    assert.ok(workers.some(url => new URL(url).pathname === "/maps/vendor/maplibre-gl-worker.mjs"));
     await inspect(page, "/", width, String(width));
     if (touch) {
       await page.getByRole("link", { name: "الإدارة", exact: true }).tap();
     } else {
+      await page.reload();
       await page.keyboard.press("Tab");
       assert.ok(await page.locator(".skip-link:focus-visible").count());
       await page.keyboard.press("Enter");
@@ -81,10 +242,22 @@ try {
     await inspect(page, "/admin", width, String(width));
     await page.getByRole("link", { name: "الخريطة", exact: true }).click();
     await page.getByRole("heading", { name: "معاينة الخريطة" }).waitFor();
-    console.log(`Passed ${width} × ${height}: map → administration → map`);
+    console.log(`Passed ${width} × ${height}: basemaps, selection, reset, and map → administration → map`);
+
+    if (width === 1440) {
+      const admin = await context.newPage();
+      const mapRequests = [];
+      admin.on("request", request => {
+        if (/tile\.openstreetmap\.org|\/maps\/(tiles|vendor)\//.test(request.url())) mapRequests.push(request.url());
+      });
+      await admin.goto(`${origin}/admin`, { waitUntil: "networkidle" });
+      assert.deepEqual(mapRequests, []);
+      await admin.close();
+    }
     await context.close();
   }
   assert.deepEqual(problems, []);
+  await verifyWebGLRetry();
 } finally {
   await browser.close();
 }
