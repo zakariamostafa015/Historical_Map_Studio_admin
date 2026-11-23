@@ -1,0 +1,11 @@
+{
+	admin off
+}
+
+http://127.0.0.1:{$STUDIO_PROOF_PORT:3391} {
+	bind 127.0.0.1
+	root * "{$STUDIO_PROOF_ROOT}"
+	@modules path /vendor/*.mjs
+	header @modules Content-Type text/javascript
+	file_server
+}

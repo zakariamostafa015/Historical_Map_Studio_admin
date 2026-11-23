@@ -1,0 +1,329 @@
+{
+  "alignment": {
+    "controls": {
+      "Aden coast": {
+        "offset_pixels": 0.5009,
+        "source_pixel": [
+          13501.8,
+          4632.6
+        ],
+        "tile": [
+          6,
+          40,
+          29
+        ],
+        "tile_pixel": [
+          1,
+          181
+        ]
+      },
+      "Alexandria coast": {
+        "offset_pixels": 0.4131,
+        "source_pixel": [
+          12594.6,
+          3528.0
+        ],
+        "tile": [
+          6,
+          37,
+          26
+        ],
+        "tile_pixel": [
+          81,
+          40
+        ]
+      },
+      "Asir mountains": {
+        "offset_pixels": 0.2826,
+        "source_pixel": [
+          13350.0,
+          4306.8
+        ],
+        "tile": [
+          6,
+          39,
+          28
+        ],
+        "tile_pixel": [
+          142,
+          180
+        ]
+      },
+      "Jeddah coast": {
+        "offset_pixels": 0.3315,
+        "source_pixel": [
+          13150.2,
+          4109.4
+        ],
+        "tile": [
+          6,
+          38,
+          28
+        ],
+        "tile_pixel": [
+          246,
+          21
+        ]
+      },
+      "Mecca": {
+        "offset_pixels": 0.2382,
+        "source_pixel": [
+          13189.8,
+          4114.8
+        ],
+        "tile": [
+          6,
+          39,
+          28
+        ],
+        "tile_pixel": [
+          20,
+          25
+        ]
+      },
+      "Mount Thawr": {
+        "offset_pixels": 0.1381,
+        "source_pixel": [
+          13191.0,
+          4117.2
+        ],
+        "tile": [
+          6,
+          39,
+          28
+        ],
+        "tile_pixel": [
+          21,
+          27
+        ]
+      },
+      "Muscat coast": {
+        "offset_pixels": 0.2909,
+        "source_pixel": [
+          14304.6,
+          3983.4
+        ],
+        "tile": [
+          6,
+          42,
+          27
+        ],
+        "tile_pixel": [
+          98,
+          173
+        ]
+      }
+    },
+    "interior_borders_checked": 71,
+    "transparent_pixels": 1203036
+  },
+  "archive": {
+    "bytes": 3723857,
+    "sha256": "6f505df99f4a737288f28315e7e5d948373456739f6aa0b89e3faf15b72043e6",
+    "tiles": {
+      "3/4/3.webp": "b5a748f7d647dba4ed98f40e2ff9aca1e774657375c5e880f0a737cdfa6245d3",
+      "3/5/3.webp": "2d1b7328491d25bd01194b16e0356f01dade299254a382e44558a585ec69224a",
+      "4/10/6.webp": "8c5cb23488571ed2b5528ec561b52e6b337ec032b3e6e176b354d1eaddf04cf6",
+      "4/10/7.webp": "a8fb88593d33c2b9abdf9cd37a623153094a62d0757123c7a42163251dcdfb58",
+      "4/9/6.webp": "df93341fa53e668af00860941141160e2d77dbf97cd0307a24fd56c877b360f6",
+      "4/9/7.webp": "2072c9cc3ff5591845404772e2a0dcc4dd0ae435521ac05ab7205f2613ec4de9",
+      "5/18/12.webp": "1c3b881327cc418d0502f1fe60ee28f3fde464c00619f9b94899b2f5069fee3f",
+      "5/18/13.webp": "aa043cf10e0c76a4f27ec68daa53587a76be99b98cba53f91f0a299a598723b4",
+      "5/18/14.webp": "240e7475377b603de029f510e7eb809419c2ed185016eb6655f95a3f20496fd4",
+      "5/18/15.webp": "3a8e508410f5994dc64d7461af7557c7c97b45a6c1556cae667377936a57f32c",
+      "5/19/12.webp": "d9f7fa270aea822fe61c121a3ca79a8bb6214d6b83ec135101d15aa9400682f8",
+      "5/19/13.webp": "b74f5ecf4a6831c394d0ef3ca9d74a95df3edafefc672629e696ed072f825412",
+      "5/19/14.webp": "01d631471815f85c609e806061c888f669dea0a51e8910d8b025d5307131b165",
+      "5/19/15.webp": "123103ed7d8d692e74a2e153bff19e6da7d9a5459633ed2fd21405584ca0ab2d",
+      "5/20/12.webp": "c550303d4430682cb39c5ddf52c3b283cab84727e203983810c680190bf43651",
+      "5/20/13.webp": "542c6a4252ee56d8669b28232fb2796f468f78f120dfaeb5e5147d65eb2637af",
+      "5/20/14.webp": "9697005102d41186ce72d5ce5753f69b3d0e4cd267ba8d2642e887f1589c9974",
+      "5/20/15.webp": "48c04ae1dac0b059ed76e0d245ea51544fdfb9747a846dc89d73117f57188d8e",
+      "5/21/12.webp": "d68746599f5642838be7312f66e8d0b1849424a42f91721e062fc50d7166b8a4",
+      "5/21/13.webp": "0d7da15ef2225ba7c703835f693e39ffef707dd2c98f4f980d8b869e5e06a8fc",
+      "5/21/14.webp": "bd688a3ce3d590598b537fd3f7de77c371ccc2b22ece87b81cbf94aafdf7ccab",
+      "5/21/15.webp": "4acd8059ffee5fedccc43ed5d0b3056f6c84e85fa71a85a918edfe19f56e7618",
+      "6/36/24.webp": "96eef91af3a7ae715e35ae5676fb32aee062da4f0ee4059976d3154bd0e391ed",
+      "6/36/25.webp": "8dc774388bd457c176cf531e771e7649f2a575ff78a0868cd03a800615c70bde",
+      "6/36/26.webp": "99bf66cdf98d1be36a17c469aa5cfc8d666bf9de955416fd24ed8176c7dbb76e",
+      "6/36/27.webp": "288fb4b3b3675e4eb8b00e77a421da0343fa27c580e3c712b6e6045c981467bc",
+      "6/36/28.webp": "1bdffad7e18237c9af4a63b00ef2da23c56ba7caa4131ef47b6dbd27a01c72ca",
+      "6/36/29.webp": "cb5ec09bf5854a778deff1231eea6c36000644af909d40878a13c700b4d03112",
+      "6/36/30.webp": "058c5360c8dd2dbd151dd87fff9364db9aeb0ebf8c85625a4bb98e21a3bbb8ba",
+      "6/37/24.webp": "93be1362e134be770cff32fa3fd90ea7d8ebbe436538c3e1ca942a19f0e41fc1",
+      "6/37/25.webp": "71b21544200fb248994c9880bb1fcc4c52f0992aef82b0116f401ce6deec4bcf",
+      "6/37/26.webp": "56ce11219c5f3ac61d9e4812c6c328c1ee3033fe626667888ebead4076c17dc3",
+      "6/37/27.webp": "5cd35c5827cfcfb5a292de7c8747c71af7ac092298ee29f1724aefedf9ae22b3",
+      "6/37/28.webp": "b43f4f6567583aa44df71ebaa90cff2570c897539bb428d7560656aafab837bd",
+      "6/37/29.webp": "5a92e66d9068563cb48e7d8d2c8a2bc55c81f844ff898fe9c31c1627f7d26bb5",
+      "6/37/30.webp": "8ad53100a55cdb652f2531a078a6d493315eaab4a1d5987e477181c722004672",
+      "6/38/24.webp": "66a8af6b1f6c15452f6e487aadfc625f92c0798d4b2e2a30c7edc530f61b812b",
+      "6/38/25.webp": "b437ea9453094fa20af4abce1c7da8b58b71e4421b35f68c7be90094893d3e20",
+      "6/38/26.webp": "3d5261a78bcff852699efabb13e03bc510acafa944d0673b5c80b3089a2ae79e",
+      "6/38/27.webp": "4107100f69b24df42a521c14a8c71ef74806ba45dbf3261a3bbc5c342699bedf",
+      "6/38/28.webp": "dcc41857c0bc5362be23b5339819fce4679d7301bac224430a797902b4323653",
+      "6/38/29.webp": "7193508eb82666fe9cf14e8282b90c33ef7a790cb80be494139ff394e672b0aa",
+      "6/38/30.webp": "18ddffaf8820d17556d2871529a5496310981cc34a94aad6803b6864498903e3",
+      "6/39/24.webp": "f58816c4f65caefe368da75d7deeacdbd7ce103b8bbf74fe31125bd52f37bc8d",
+      "6/39/25.webp": "4034b5c5daa3d4562dff16fae33af85b97977005d8b003c1491a4c4b9bdf8470",
+      "6/39/26.webp": "1fc6e5594994252f8402f987c2890fd04d5519556048ec161b66895fcedf36d5",
+      "6/39/27.webp": "0ffc9e5b01d0b26f0ecf9586a092190b226be911ad5ae0e1fdf43829aa385707",
+      "6/39/28.webp": "d87a02bd32f46a32acdd21abac1855acae3ef33274ccd9e276db9e2eb1b17090",
+      "6/39/29.webp": "455b1eb04b75e7369b655f68f44673b911ab5f7025c4006eaa694a5a9ae4cb00",
+      "6/39/30.webp": "56fba61a4b3ed1daa7f9ed19e6123943c164c7b4abf4ce9334af781bdba3971c",
+      "6/40/24.webp": "568a51b4b43bfe4d57e9d0216d5652c3aea740086fa9c4069aa7861366a1809a",
+      "6/40/25.webp": "39fd99295105da6aa5dabcda4117a29724a60b5cc2bea0731558fdf34b2c130a",
+      "6/40/26.webp": "65ff3a309a91840ea0cd5f00568593aeea3706a8ce1d2d3650a62fbfbc6934e8",
+      "6/40/27.webp": "e957db513797707d45fd9400759d25ae7d994bd331622a71e1ebdcd44a34aece",
+      "6/40/28.webp": "03ab5fda004ffd9e28335c375705f84c9e2b41212a89b103b92cb9e365c651a8",
+      "6/40/29.webp": "6ed8a49caa3b1a350b906cccaedf0f8400b6d7226cf256afb1b5717c0ebdbe27",
+      "6/40/30.webp": "585355ce142ca695cd18254790b6ba5b633d414aba8390649df3a4ca3a876f21",
+      "6/41/24.webp": "38e285b5cb03b6eb25b6968d7b6e8dc4d830201e01e66619a1f0e9e1fa57c49f",
+      "6/41/25.webp": "b91b0a13a3e8a63afd50d2c2dc8848bba251fa65332ac95efd05cf35c6df6335",
+      "6/41/26.webp": "467c6893bd65ffe1a1f6fb0a2612985d6b1c0ead958ff26f91484817693302e2",
+      "6/41/27.webp": "7c8c7c3ebd89817184fe583f37d62d4f75a8654d73a28c6f6626d97d2755fa9b",
+      "6/41/28.webp": "9c3a761c8ff10de251de866870bc909aab5977ee206a428f061455138f700c85",
+      "6/41/29.webp": "45c4527617506cc03c4f35dd4ee5d870e413bf6b0cfcbca5369415ed6f5bea09",
+      "6/41/30.webp": "4baa76131f006018d3cb9cfa62f6c7700a79eaae293ff3337bdc3568a23740f6",
+      "6/42/24.webp": "e4cb94497636af88879f45a28d2fbcff4084aff630261e89ea8f30a8f1ec94f4",
+      "6/42/25.webp": "12e1108ba4f5b9ce7b69060e7f0a386385acf9cf13de180a762a2175d766fc0a",
+      "6/42/26.webp": "b250b212393730cfa32af83a5eeae93d785b9c71dbcc633e009841321f0cf80e",
+      "6/42/27.webp": "6f89ed32fced6dd2577b042a6db49ee6316c00a41c46e12b1bda0e686c86589f",
+      "6/42/28.webp": "001892620f9e283d3d83a4ab04d601fd4dc5d947a6c26b580c6dbbabbf70ec41",
+      "6/42/29.webp": "a73dbbe76a46e9b29fdab17294b6fa51364e603529810b31bd8d7947956ecf42",
+      "6/42/30.webp": "1fb3078a8ede2ff49b3b755c9decc9a2522367a803777f74395cd3af412ed2f3",
+      "6/43/24.webp": "e9ed09c9063a9aa99b0ed5c5250f4333e1eacc4e79f6eba5369e6ff3e901f2c1",
+      "6/43/25.webp": "4a937ab5b9c23a2942a16c3f02dc99b7004ffc79e252f383a07d216353961678",
+      "6/43/26.webp": "0ff5bcf0bfc57b193307d9fd908e610c6afdfbce89438fb8e19e73c034fc9ef4",
+      "6/43/27.webp": "42934a9c874e1977a6dd288f3d31960b2d1ac469758809962ccbe65c6515f97a",
+      "6/43/28.webp": "9da1e4c205217f5bdba092907c5e3164db436610d4613aec57aa4b248edbc94f",
+      "6/43/29.webp": "6d5c6f1ab8b1ba4cbd0416abaebbc37935b0af4a369fc4b71e939ff233669104",
+      "6/43/30.webp": "43afef104a3ba851eccc026d0a43f10ed6554105c607690761818b676f23e63a"
+    }
+  },
+  "bounds_wgs84": [
+    24,
+    11,
+    62,
+    39
+  ],
+  "encoding_comparison": {
+    "lossless_webp_matches_visible_pixels_and_alpha": true,
+    "png_bytes": 5234833,
+    "selected": "webp",
+    "webp_bytes": 3723320
+  },
+  "samples": {
+    "coast": {
+      "encodings": {
+        "jpeg-q90.jpg": {
+          "bytes": 16753,
+          "rgb_mae": 2.15
+        },
+        "reference.png": {
+          "bytes": 103170,
+          "rgb_mae": 0
+        },
+        "webp-lossless.webp": {
+          "bytes": 73654,
+          "rgb_mae": 0.0
+        },
+        "webp-q90.webp": {
+          "bytes": 13664,
+          "rgb_mae": 1.97
+        }
+      },
+      "native_crop": "source-crop.png",
+      "tile": [
+        6,
+        38,
+        28
+      ]
+    },
+    "mountains": {
+      "encodings": {
+        "jpeg-q90.jpg": {
+          "bytes": 16781,
+          "rgb_mae": 2.072
+        },
+        "reference.png": {
+          "bytes": 104096,
+          "rgb_mae": 0
+        },
+        "webp-lossless.webp": {
+          "bytes": 73952,
+          "rgb_mae": 0.0
+        },
+        "webp-q90.webp": {
+          "bytes": 13590,
+          "rgb_mae": 1.895
+        }
+      },
+      "native_crop": "source-crop.png",
+      "tile": [
+        6,
+        39,
+        28
+      ]
+    }
+  },
+  "source": {
+    "bands": "8-bit RGB",
+    "color_metadata": {},
+    "compression": "NONE",
+    "crs": "EPSG:4326",
+    "dimensions": [
+      21600,
+      10800
+    ],
+    "files": {
+      "NE2_HR_LC_SR_W_DR.README.html": {
+        "bytes": 31413,
+        "sha256": "bc8a0df3bebde20e585f7cdb009533eb59979995f4e54603adbb57d16b1bd4be"
+      },
+      "NE2_HR_LC_SR_W_DR.VERSION.txt": {
+        "bytes": 5,
+        "sha256": "f22abd6773ab232869321ad4b1e47ac0c908febf4f3a2bd10c8066140f741261"
+      },
+      "NE2_HR_LC_SR_W_DR.prj": {
+        "bytes": 147,
+        "sha256": "3259f0e55290a82b1350646f604e8a7ee1e2136c0320a40fad838ab40819fff8"
+      },
+      "NE2_HR_LC_SR_W_DR.tfw": {
+        "bytes": 173,
+        "sha256": "3f69f09374ddd5eb9a8ce94c4b08f4ff5fae947a20720684a2215ab0fae03cb2"
+      },
+      "NE2_HR_LC_SR_W_DR.tif": {
+        "bytes": 699970146,
+        "sha256": "159892945637db72fc2e004f9ded394971a6f054eed5ae4c19d86313c38bc2b6"
+      }
+    },
+    "internal_crs": true,
+    "internal_transform": [
+      -180.0,
+      0.01666666666667,
+      0.0,
+      90.00000000000001,
+      0.0,
+      -0.01666666666667
+    ],
+    "pixel_reference": "Area",
+    "transform": [
+      -180.0,
+      0.01666666666667,
+      0.0,
+      90.00000000000001,
+      0.0,
+      -0.01666666666667
+    ]
+  },
+  "tools": {
+    "gdal": "3.12.4",
+    "pmtiles": "3.8.1"
+  },
+  "xyz_tile_size": 256,
+  "xyz_zooms": [
+    3,
+    6
+  ]
+}

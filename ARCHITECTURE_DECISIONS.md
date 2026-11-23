@@ -11,3 +11,7 @@
 | Keep the detailed progress log local | The user chose to preserve the ignore rule and track a concise verification report with the PR. |
 
 Approved architectural deviations in Phase 00: none.
+
+## Phase 01 — Regional terrain proof
+
+Use the approved large Natural Earth II with Shaded Relief, Water, and Drainages, identified by its archive checksum. Process it offline to regional, 256 px, lossless WebP tiles at XYZ zooms 3–6. Use XYZ for the Phase 02 local basemap and retain the PMTiles proof as a single-file hosting option. The [geospatial pipeline](docs/geospatial-pipeline.md) records the source, reproduction steps, and measurements.
