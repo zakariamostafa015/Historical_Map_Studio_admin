@@ -1,0 +1,118 @@
+import { z } from "zod";
+import {
+  bounds, color, confidence, editorialStatus, historicalDate, ids, language, line, localized,
+  metadata, multiPolygon, opacity, point, polygon, position, positive, schemaVersion, stableId,
+  text, timestamp, webUrl, zoom,
+} from "./data-values";
+
+const evidence = { editorialStatus, citationIds: ids };
+const historical = { ...evidence, confidence };
+const visibleFrom = { minZoom: zoom, maxZoom: zoom };
+const sequence = z.int().nonnegative();
+
+// The keys are also the canonical filenames and the write allowlist.
+export const recordSchemas = {
+  maps: z.strictObject({
+    ...metadata, ...evidence, mode: z.enum(["historical", "reference"]), label: localized,
+    tileTemplate: text, bounds, ...visibleFrom, cameraBounds: bounds, nativeDetailZoom: zoom,
+    attribution: text, attributionUrl: webUrl, license: text, sourceId: stableId,
+  }),
+  "map-styles": z.strictObject({
+    ...metadata, editorialStatus, name: localized, mapId: stableId,
+    raster: z.strictObject({ brightnessMin: opacity, brightnessMax: opacity, contrast: z.number().min(-1).max(1),
+      saturation: z.number().min(-1).max(1), hueRotate: z.number().min(-360).max(360), opacity }),
+    seaTint: z.strictObject({ color, opacity }).nullable(),
+    region: z.strictObject({ fill: color, border: color, fillOpacity: opacity, borderOpacity: opacity, softBorder: z.boolean() }),
+    layers: z.array(z.strictObject({ id: stableId, visible: z.boolean() })),
+  }),
+  "label-styles": z.strictObject({
+    ...metadata, editorialStatus, name: localized, fontFamily: text, fontWeight: z.int().min(100).max(900),
+    size: positive, color, opacity, haloColor: color, haloWidth: z.number().nonnegative(), ...visibleFrom,
+    priority: z.int(), language, alignment: z.enum(["start", "center", "end"]), collision: z.enum(["avoid", "allow"]),
+  }),
+  regions: z.strictObject({
+    ...metadata, ...historical, name: localized, era: localized.optional(), validDuring: historicalDate,
+    alternateNames: z.array(z.strictObject({ name: localized, validDuring: historicalDate, citationIds: ids })),
+    geometry: z.union([polygon, multiPolygon]).nullable(), labelAnchor: point.nullable(),
+    ...visibleFrom, softBorder: z.boolean(), labelStyleId: stableId.optional(),
+  }),
+  locations: z.strictObject({
+    ...metadata, ...historical, name: localized, featureType: stableId, geometry: z.union([point, polygon]).nullable(),
+    modernReference: z.strictObject({ name: localized, centroid: point.nullable(), citationIds: ids }).nullable(),
+    coordinateProvenance: z.strictObject({ description: text, citationIds: ids }).nullable(),
+    accuracy: z.enum(["precise", "approximate", "disputed", "unknown"]),
+    uncertaintyRadiusMeters: positive.nullable(), uncertaintyArea: polygon.nullable(),
+    validDuring: historicalDate.optional(), notes: localized.optional(), mediaIds: ids.optional(),
+  }),
+  "location-names": z.strictObject({
+    ...metadata, ...evidence, locationId: stableId, name: text, language: text, script: text, validDuring: historicalDate,
+  }),
+  characters: z.strictObject({
+    ...metadata, ...evidence, name: localized, color, explorerId: stableId.optional(), aliases: z.array(localized),
+    biography: localized.optional(), mediaIds: ids.optional(),
+  }),
+  events: z.strictObject({
+    ...metadata, ...historical, title: localized, summary: localized, detail: localized.optional(),
+    category: stableId, date: historicalDate, mediaIds: ids.optional(),
+  }),
+  "event-participants": z.strictObject({ ...metadata, ...evidence, eventId: stableId, personId: stableId, role: stableId }),
+  "event-locations": z.strictObject({ ...metadata, ...historical, eventId: stableId, locationId: stableId, role: stableId }),
+  routes: z.strictObject({
+    ...metadata, ...historical, personId: stableId, title: localized, date: historicalDate, sourceIds: ids,
+    interpretation: z.enum(["documented", "approximate", "disputed", "illustrative", "stops-only"]),
+    variantOfRouteId: stableId.optional(), explanation: localized.optional(), visible: z.boolean(),
+    allowAnimation: z.boolean(), segmentIds: ids,
+  }),
+  "route-segments": z.strictObject({
+    ...metadata, ...historical, routeId: stableId, sequence, startLocationId: stableId, endLocationId: stableId,
+    status: z.enum(["drawn", "undrawn"]), geometry: line.nullable(), waypointIds: ids,
+  }),
+  "route-waypoints": z.strictObject({
+    ...metadata, ...historical, segmentId: stableId, sequence, position, locationId: stableId.optional(),
+  }),
+  "person-locations": z.strictObject({
+    ...metadata, ...historical, personId: stableId, locationId: stableId, role: stableId, date: historicalDate,
+  }),
+  "route-event-links": z.strictObject({ ...metadata, ...evidence, routeId: stableId, eventId: stableId }),
+  sources: z.strictObject({
+    ...metadata, editorialStatus, kind: z.enum(["book", "article", "primary-text", "archive", "dataset", "website", "map"]),
+    title: localized, authors: z.array(text), publisher: text.optional(), publicationDate: text.optional(),
+    edition: text.optional(), url: webUrl.optional(), rights: text, lastCheckedAt: timestamp.optional(), notes: text.optional(),
+  }),
+  citations: z.strictObject({
+    ...metadata, editorialStatus, sourceId: stableId, claim: localized,
+    locator: z.strictObject({ kind: z.enum(["page", "section", "narration", "archive-id", "dataset-version", "url"]), value: text }),
+    url: webUrl.optional(), quote: z.string().max(500).optional(), notes: text.optional(),
+  }),
+  media: z.strictObject({
+    ...metadata, ...evidence, kind: z.enum(["image", "audio", "video", "document"]), title: localized,
+    url: webUrl, sourceId: stableId, rights: text, attribution: text, restrictions: text,
+  }),
+  "editorial-reviews": z.strictObject({
+    ...metadata, ...evidence,
+    collection: z.enum(["maps", "map-styles", "label-styles", "regions", "locations", "location-names", "characters", "events",
+      "event-participants", "event-locations", "routes", "route-segments", "route-waypoints", "person-locations",
+      "route-event-links", "sources", "citations", "media", "settings"]),
+    recordId: stableId, recordRevision: metadata.revision, reviewer: text, notes: text,
+  }),
+  settings: z.strictObject({
+    ...metadata, editorialStatus, defaultMapId: stableId, defaultMapStyleId: stableId.optional(),
+    defaultLabelStyleId: stableId.optional(), language, calendar: z.enum(["hijri", "gregorian"]),
+    timelineMode: z.enum(["historical-progress", "year-snapshot"]),
+  }),
+};
+
+type RecordSchemas = typeof recordSchemas;
+export type CollectionName = keyof RecordSchemas;
+export type StudioRecord<K extends CollectionName = CollectionName> = z.infer<RecordSchemas[K]>;
+export const collectionNames = Object.keys(recordSchemas) as CollectionName[];
+export function isCollectionName(name: string): name is CollectionName {
+  return Object.hasOwn(recordSchemas, name);
+}
+
+const arrays = Object.fromEntries(collectionNames.map((name) => [name, z.array(recordSchemas[name])])) as
+  { [K in CollectionName]: z.ZodArray<RecordSchemas[K]> };
+
+export const versionFileSchema = z.strictObject({ schemaVersion });
+export const datasetSchema = z.strictObject({ ...versionFileSchema.shape, collections: z.strictObject(arrays) });
+export type StudioDataset = z.infer<typeof datasetSchema>;

@@ -24,6 +24,7 @@ next-env.d.ts
 *.pmtiles
 /public/maps/tiles/
 /processing/
+/.studio-data/
 *.pem
 *.key
 # Test reports and temporary QA output

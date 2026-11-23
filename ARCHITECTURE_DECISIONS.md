@@ -23,3 +23,7 @@ Use one MapLibre instance with a persistent neutral layer and selection marker. 
 The `predev` and `prebuild` scripts copy the pinned MapLibre module worker into the ignored public vendor directory. The map uses that versioned same-origin URL so the worker loads in the bundled Next.js application.
 
 The owner approved OpenStreetMap Standard for interactive Studio use. The browser requests visible tiles directly with normal browser caching and referrer behavior. This is a best-effort service. Automated checks intercept its requests, and the open workspace can fall back to a neutral base and the local reference search. [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/) · [Attribution and license](https://www.openstreetmap.org/copyright)
+
+## Phase 03 — JSON contracts and local snapshots
+
+Strict record definitions generate TypeScript types and JSON Schema. The data command also validates relationships and geometry. The seed contains verified basemap configuration and citations. Local changes go to immutable workspace generations, with one atomic active-pointer replacement per commit. The previous committed generations provide rollback history. Deployed reads use the bundled seed. [Data contracts](docs/data-contracts.md) · [Workspace instructions](docs/security-and-deployment.md)

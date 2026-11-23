@@ -1,0 +1,39 @@
+[
+  {
+    "id": "natural-earth",
+    "schemaVersion": 1,
+    "createdAt": "2026-11-23T11:39:13Z",
+    "updatedAt": "2026-11-23T11:39:13Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "kind": "map",
+    "title": {
+      "ar": "ناتشورال إيرث ٢",
+      "en": "Natural Earth II with Shaded Relief, Water, and Drainages"
+    },
+    "authors": [
+      "Natural Earth"
+    ],
+    "url": "https://www.naturalearthdata.com/downloads/10m-natural-earth-2/10m-natural-earth-2-with-shaded-relief-water-and-drainages/",
+    "rights": "Public domain",
+    "notes": "See the Phase 01 asset inventory and tile manifest for the exact archive checksum and publisher versus bundled version labels."
+  },
+  {
+    "id": "openstreetmap",
+    "schemaVersion": 1,
+    "createdAt": "2026-11-23T11:39:13Z",
+    "updatedAt": "2026-11-23T11:39:13Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "kind": "map",
+    "title": {
+      "ar": "خريطة الشارع المفتوحة",
+      "en": "OpenStreetMap Standard"
+    },
+    "authors": [
+      "OpenStreetMap contributors"
+    ],
+    "url": "https://www.openstreetmap.org/copyright",
+    "rights": "OpenStreetMap data is available under the Open Database License. The OSMF Tile Usage Policy applies to requests to the Standard tile service."
+  }
+]

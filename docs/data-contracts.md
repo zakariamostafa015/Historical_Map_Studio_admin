@@ -1,0 +1,29 @@
+# Studio data contracts
+
+Schema version 1 uses `data/schema-version.json` and one JSON array per collection. The exported envelope contains `schemaVersion` and a `collections` object with all 20 named arrays. The [generated Draft 2020-12 schema](studio-data.schema.json) describes their structural constraints. `npm run validate:data` also checks references, ordering, date semantics and geometry. Run `npm run schema:generate` after editing the source contracts.
+
+## Records and relationships
+
+IDs are lowercase kebab-case and unique within their collection. References identify the target collection and ID. Every record carries schema version, creation and update timestamps, and a positive revision. Authorship is optional. Editorial records carry a status and claim-specific citations where applicable. Citations link to bibliographic sources and name a specific page, section, narration, dataset version, archive ID or URL.
+
+| Collections | Relationship |
+| --- | --- |
+| Maps and styles | Each map mode has one source profile. Map styles reference a map. Label styles can be reused by regions. Settings can select defaults. |
+| Locations and names | A location can have several names and validity periods. A modern reference centroid is separate from the historical geometry and its provenance. |
+| Events and people | Participants link one event to one person per role. Event-location records link one event to one location per role. A person-location association can exist independently of either an event or a journey. |
+| Routes, segments, and waypoints | A route belongs to one person and owns ordered segments. Each segment names two known locations and owns ordered waypoints. The route-event link keeps the event independent. |
+| Sources, citations, media, and reviews | Citations and media refer to sources. Reviews identify the collection, record and revision under review. |
+
+## Geography and dates
+
+Canonical positions are two-dimensional WGS 84 decimal degrees in `[longitude, latitude]` order. Longitude is within ±180° and latitude within ±90°. A location with unknown historical coordinates uses null geometry and unknown accuracy. A zero pair cannot encode missing geometry. Range checks can detect some reversed pairs. The source and map review establish the order when both values fit either axis.
+
+Render historic area boundaries softly. Polygon rings must close, enclose an area and avoid self-intersections. Split polygons at the antimeridian before import. A known-stop segment carries null geometry, an undrawn status and no waypoints. A drawn segment stores a LineString whose positions match its ordered waypoint records. Only drawn geometry can be animated. Editors and playback displays use the recorded evidence and confidence.
+
+A historical date can be unknown, a point, or an inclusive range of source dates with year, month or day precision. Partial range endpoints expand to the first and last possible days at their stated precision for ordering checks. Negative years are before the calendar era and year zero is invalid. Gregorian dates use proleptic Gregorian month lengths. Observed Hijri source dates can use day 30 in any month. Preserve the original wording and certainty. An optional estimated overlap records the other calendar and its estimation method. Phase 03 stores the supplied overlap and leaves conversion to the timeline phase.
+
+## Imports and exports
+
+Export sorts object keys and top-level collection records by ID. Meaningful arrays such as waypoints, segments and layer order keep their order. Import preview checks the version, sees existing targets in the resulting dataset, and reports the additions or any conflicting IDs. Identical IDs with identical records are skipped. Changes to existing IDs use a revision-checked edit. Apply requires the preview fingerprint and workspace revision and repeats validation before saving. Unsupported versions produce a field error.
+
+See the [workspace instructions](security-and-deployment.md) for local editing, revision history and recovery.

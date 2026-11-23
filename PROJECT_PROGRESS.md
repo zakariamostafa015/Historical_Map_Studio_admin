@@ -1,8 +1,22 @@
 # Historical Map Studio progress
 
-Current phase: 02 — MapLibre Foundation and Dual Basemap. Status: Ready for manual PR.
-Phases 00 and 01: Accepted by user. Phase 02 implementation authorized. Phases 03–14: Not started.
+Current phase: 03 — JSON Domain Models, Validation and Local Persistence. Status: Ready for manual PR.
+Phases 00–02: Accepted by user. Phase 03 implementation authorized. Phases 04–14: Not started.
 The user owns all Git and GitHub operations.
+
+## Phase 03 task history
+
+- Entry complete. The owner confirmed Phase 02 PR acceptance and approved an ignored local snapshot workspace and a verified map-only seed.
+- P03-T01 implemented. Shared TypeScript contracts and generated Draft 2020-12 JSON Schema cover the 20 collections, geography, provenance, editorial metadata and source dates.
+- P03-T02 implemented. Pure validation reports field paths, checks relationships and route geometry, and produces deterministic JSON. Added the CLI seed and schema drift checks.
+- P03-T03 implemented. Typed repositories and snapshot-scoped TanStack Query adapters provide the read boundary for future editors.
+- P03-T04 implemented. The dedicated loopback launcher enables a development-only write handler with same-origin checks. File mutations validate complete datasets, compare revisions and atomically activate immutable generations.
+- P03-T05 implemented. Import preview reports changes and conflicts. Apply checks the workspace revision and preview fingerprint before a single commit.
+- P03-T06 implemented. The workspace tracks published and draft revisions with a change log. A reusable client session previews edits, preserves failed saves and guards dirty navigation and browser unload.
+- P03-T07 implemented. Added the two verified basemap profiles and their source citations. Historical collections start empty.
+- P03-V01 passed. The isolated strict install reproduced the lockfile. All 18 tests, data validation, lint, typecheck, and the production build passed. Chromium passed at 1440 × 900, 390 × 844, and 320 × 640, including keyboard WebGL recovery. All 78 terrain hashes verified. [Commands and browser evidence](docs/phase-03-verification.md)
+- P03-A01 met. In Chromium the local route saved, published and rolled back a draft, retaining all three committed generations. Stale saves, cross-origin requests, and writes in ordinary development and production were rejected. The deployed seed contains the approved basemap configuration and citations.
+- P03-H01 ready for manual PR. Phase 03 acceptance is pending. Stop before Phase 04. The user owns the PR and acceptance.
 
 ## Phase 02 task history
 
@@ -18,6 +32,7 @@ The user owns all Git and GitHub operations.
 - P02-V01 passed. The final implementation passed tests 6/6, data validation, lint, typecheck, and production build. Chromium passed at 1440 × 900, 390 × 844, and 320 × 640. The narrow layout keeps attribution on-screen. A separate WebGL failure probe recovered with a keyboard retry. [Verification commands and evidence](docs/phase-02-verification.md)
 - P02-A01 met. Live OpenStreetMap and Natural Earth II showed regional coastline alignment at the same camera and map frame. Automated checks preserved camera, frame, and selection through switches, 404s, and reference outage. The pinned worker loaded without browser errors, and the fresh administration route made no map requests. Canonical data validation still reports zero collections.
 - P02-H01 ready for manual PR. Phase 02 acceptance is pending. Stop before Phase 03.
+- The owner confirmed Phase 02 PR acceptance and authorized Phase 03.
 
 ## Phase 01 task history
 
