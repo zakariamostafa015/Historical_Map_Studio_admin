@@ -7,7 +7,7 @@
 **Integration destination:** Islamic History Explorer (separate repository)  
 **Roadmap:** 15 sequential phases (00–14), each with its own manual PR and acceptance gate
 
-> **Read this entire blueprint before making any changes. Implement Phase 00 only at first. Stop after each phase's manual PR checkpoint and obtain explicit authorization for the next phase.**
+> **Read this entire blueprint before making any changes. Begin with Phase 00. Stop at each manual PR handoff. The user's confirmation that they accepted the phase's PR authorizes the next phase.**
 
 ## 1. Vision and non-negotiable outcomes
 
@@ -165,7 +165,7 @@ Never automatically transform an event in a place into a recorded journey to tha
 Every implementation phase (not documentation-only phases that do not alter code) ends with:
 
 1. Full automated unit/integration tests; focused tests for the phase's edge cases.
-2. `npm run validate:data`, `npm run lint`, `npm run typecheck`, `npm run build` and `git diff --check`, plus project test command.
+2. `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`.
 3. Verify Node pinned version and lockfile reproducibility.
 4. Desktop Chromium and touch-emulated 390px/320px RTL review; record keyboard/reduced-motion checks for interactive phases.
 5. Verify no runtime/map worker errors, broken attribution, stale map layers or changed historical data outside approved changes.
@@ -174,7 +174,7 @@ Every implementation phase (not documentation-only phases that do not alter code
 
 ### Per-phase reporting and PR contract
 
-Each phase starts only after previous acceptance + explicit authorization. Use task IDs `Pxx-Tnn`, verification IDs `Pxx-Vnn`, acceptance IDs `Pxx-Ann`, handoff IDs `Pxx-Hnn`. Track `Not started / In progress / Blocked / Ready for manual PR / Accepted` and tests/build status. User owns Git/GitHub: agent must **never create a PR or merge** unless specifically authorized. Once validation passes, stop for manual PR, obtain link and user acceptance, and request permission for the next phase.
+The user owns all Git and GitHub operations, including read-only checks, branching, staging, commits, pushes, and PR creation, merging, and acceptance. Agents work on local files and run local project checks. Use task IDs `Pxx-Tnn`, verification IDs `Pxx-Vnn`, acceptance IDs `Pxx-Ann`, and handoff IDs `Pxx-Hnn`. Track `Not started / In progress / Blocked / Ready for manual PR / Accepted` and tests/build status. Once validation passes, stop at the manual PR handoff. The user's confirmation of acceptance authorizes the next phase through Phase 14.
 
 ## 9. Detailed development roadmap
 
@@ -196,10 +196,10 @@ Each phase starts only after previous acceptance + explicit authorization. Use t
 
 ### Phase 01 — Geospatial Asset Forensics and Basemap Proof
 
-**Entry:** Phase 00 accepted + explicit authorization.
+**Entry:** User confirms acceptance of the Phase 00 PR.
 
-- [ ] P01-T01 — Inventory exact 667.5 MB Natural Earth II original: variant, checksum, dimensions, bands, compression, projection, georeferencing, world file and license.
-- [ ] P01-T02 — Confirm the provided crop's desired geographic bounding box using coordinates; preserve surrounding Egypt/Levant/Iraq/Yemen/Oman extent as required, not a pixel-only crop.
+- [ ] P01-T01 — Inventory the official large Natural Earth II with Shaded Relief, Water, and Drainages (3.2.0). Record variant, checksum, dimensions, bands, compression, projection, georeferencing, world file, and license.
+- [ ] P01-T02 — Confirm the geographic bounding box for the regional crop, covering Egypt, the Levant, Iraq, Yemen, and Oman.
 - [ ] P01-T03 — Record imagery resolution at Mecca/Thawr zoom; calculate native useful max zoom and identify where detailed local DEM will later be needed.
 - [ ] P01-T04 — Build deterministic GeoTIFF processing workflow (reprojection if needed, clipping by bbox, correct interpolation, alpha/nodata, color profile and pixel registration).
 - [ ] P01-T05 — Generate *small representative* XYZ/WMTS test tiles in PNG, visually-lossless/high-quality WebP, and JPEG where appropriate; measure sizes and artifacts at coastlines, text-free terrain and mountains.
@@ -402,7 +402,7 @@ Each phase starts only after previous acceptance + explicit authorization. Use t
 Mark every step Pass/Fail/Blocked with evidence; any core failure blocks final acceptance.
 
 1. Start the project with pinned versions and load a mostly full-screen Arabic RTL map.
-2. See Natural Earth II regional imagery, **not** the 667.5 MB master download in browser network requests.
+2. See Natural Earth II regional imagery served as tiles. Verify browser requests are limited to the tile service and application assets.
 3. Pan and zoom across the chosen Arabian Peninsula/Levant/Egypt/Iraq extent without tile alignment seams.
 4. Inspect map loading bytes, source license attribution and raster quality at zoomed terrain.
 5. Switch from Historical to Reference mode while preserving center, zoom, bearing and selection.
@@ -449,18 +449,18 @@ Mark every step Pass/Fail/Blocked with evidence; any core failure blocks final a
 
 1. Read the complete blueprint and the user's original Explorer blueprint before coding.
 2. Work only on the independent Historical Map Studio repository.
-3. **Start Phase 00 and no other phase.** Return a complete written implementation proposal before changing an architectural pin.
-4. Divide each phase into small independent commits/tasks; update tracker immediately after each task.
-5. User handles PRs/merges; stop at every manual PR checkpoint and obtain acceptance plus authorization before continuing.
+3. Work on the current authorized phase only. Return a complete written implementation proposal before changing an architectural pin.
+4. Divide each phase into small local tasks and update the tracker immediately after each task.
+5. All Git and GitHub operations are user-only. Agents must never use Git or GitHub commands or tools, including read-only checks. Stop at the manual PR handoff. User confirmation of acceptance authorizes the next phase through Phase 14.
 6. Respect versions in Section 3. No canary releases, dependency upgrades or unapproved substitutions.
-7. Never commit large source imagery or generated tiles into Git blindly; document storage/host plan and Git LFS only if explicitly approved.
+7. Store large source imagery and generated tiles in the ignored processing directory. Document reproduction and hosting requirements.
 8. Treat filenames, geospatial data and source citations as untrusted external inputs. Validate all imports and writes.
 9. No automatic road-following historical routes and no fabricated geometry, exact dates, events, biographies or regional boundaries.
 10. Do not promise unlimited zoom on Natural Earth II; use genuine higher-resolution terrain where needed, after explicit approval.
 11. Do not add credentials to JSON or commit secrets; record reference map service license/limits and attribution.
 12. No production backend, database or public writable admin until a separate future scope explicitly authorizes it.
 13. Keep all data access behind typed interfaces. Avoid direct JSON imports from React UI.
-14. No silent destructive action, bulk historical record overwrite or schema migration without backup and explicit approval.
+14. Never run database schema-changing commands, including add-migration and update-database. Obtain explicit approval and a backup before destructive actions or bulk historical record overwrites.
 15. Verify map-source alignment numerically and visually before approving a background change.
 16. If data are uncertain, represent uncertainty transparently, preserve missing geometry and document research gaps.
 17. Do not equate animation playback speed with historical speed or marker position with exact location at a historical date.
@@ -484,7 +484,7 @@ Mark every step Pass/Fail/Blocked with evidence; any core failure blocks final a
 - Architectural decisions/deviations:
 - PR: Awaiting user's manual PR
 - User acceptance: Pending
-- Authorization for next phase: Not requested / Pending
+- Next phase: Awaiting user confirmation of PR acceptance
 - STOP: Do not start Phase XX+1.
 ```
 

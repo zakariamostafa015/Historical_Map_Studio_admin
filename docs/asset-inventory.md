@@ -14,7 +14,7 @@ The owner-provided local bundle is `NE1_HR_LC/` in the Studio root. Natural Eart
 
 Natural Earth publishes its raster data in the public domain. Suggested credit when an approved layer is displayed is “Made with Natural Earth.” [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
 
-The blueprint requests Natural Earth II terrain. See [MAP-001](issues.md) for the pending source decision. Checksums of the original raster, image forensics, alignment, extent, native zoom, tiling, derivative storage and hosting belong to Phase 01. Phase 00 serves an empty map shell.
+The approved Phase 01 basemap is the official large **Natural Earth II with Shaded Relief, Water, and Drainages**. The local Natural Earth I bundle is kept as an original reference. See the [geospatial pipeline](geospatial-pipeline.md) for the approved archive checksum, the publisher version discrepancy, and the complete inventory.
 
 ## Bundled typography
 

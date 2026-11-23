@@ -1,0 +1,65 @@
+{
+  "chromium": "157.0.8103.80",
+  "metrics": [
+    {
+      "mode": "xyz",
+      "width": 1440,
+      "height": 900,
+      "tileRequests": 16,
+      "tileBytes": 779470,
+      "initialRequests": 21,
+      "initialWireBytes": 1972129,
+      "interaction": "keyboard zoom"
+    },
+    {
+      "mode": "pmtiles",
+      "width": 1440,
+      "height": 900,
+      "tileRequests": 17,
+      "tileBytes": 795854,
+      "initialRequests": 23,
+      "initialWireBytes": 2009776,
+      "interaction": "keyboard zoom"
+    },
+    {
+      "mode": "xyz",
+      "width": 390,
+      "height": 844,
+      "tileRequests": 4,
+      "tileBytes": 209074,
+      "initialRequests": 9,
+      "initialWireBytes": 1398888,
+      "interaction": "touch zoom"
+    },
+    {
+      "mode": "pmtiles",
+      "width": 390,
+      "height": 844,
+      "tileRequests": 5,
+      "tileBytes": 225458,
+      "initialRequests": 11,
+      "initialWireBytes": 1436143,
+      "interaction": "touch zoom"
+    },
+    {
+      "mode": "xyz",
+      "width": 320,
+      "height": 640,
+      "tileRequests": 2,
+      "tileBytes": 55844,
+      "initialRequests": 7,
+      "initialWireBytes": 1245182,
+      "interaction": "touch zoom"
+    },
+    {
+      "mode": "pmtiles",
+      "width": 320,
+      "height": 640,
+      "tileRequests": 3,
+      "tileBytes": 72228,
+      "initialRequests": 9,
+      "initialWireBytes": 1282368,
+      "interaction": "touch zoom"
+    }
+  ]
+}

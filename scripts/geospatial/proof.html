@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>اختبار خريطة التضاريس</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f3ed; color: #222f32; font: 1rem/1.5 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .75rem 1rem; }
+  h1 { margin: 0; font-size: 1.125rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+  nav a, #attribution { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .65rem; color: inherit; }
+  nav a { border: 1px solid #788984; border-radius: .25rem; }
+  nav [aria-current="page"] { background: #d9e4df; }
+  :focus-visible { outline: 2px solid #13528a; outline-offset: 2px; }
+  #map { width: 100%; height: clamp(260px, 74dvh, 1000px); }
+  #map .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+  #attribution { margin-inline: .35rem; }
+  #samples { padding: 0 1rem 1rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: .75rem; }
+  figure { margin: 0; }
+  figure img { display: block; width: min(256px, 100%); aspect-ratio: 1; object-fit: contain; }
+  figcaption { font-size: .875rem; }
+</style>
+<body>
+  <header>
+    <h1>اختبار خريطة التضاريس</h1>
+    <nav aria-label="مصدر البلاطات">
+      <a href="/?mode=xyz" lang="en" dir="ltr">XYZ</a>
+      <a href="/?mode=pmtiles" lang="en" dir="ltr">PMTiles</a>
+      <a href="/?mode=samples">مقارنة الترميز</a>
+    </nav>
+  </header>
+  <main>
+    <div id="map" aria-label="خريطة التضاريس" hidden></div>
+    <section id="samples" hidden></section>
+    <a id="attribution" href="https://www.naturalearthdata.com/about/terms-of-use/" lang="en" dir="ltr">Made with Natural Earth</a>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <script type="module">
+    import { Map, NavigationControl, addProtocol } from "/vendor/maplibre-gl.mjs";
+
+    const requested = new URLSearchParams(location.search).get("mode");
+    const mode = ["pmtiles", "samples"].includes(requested) ? requested : "xyz";
+    document.querySelector(`a[href="/?mode=${mode}"]`).setAttribute("aria-current", "page");
+
+    try {
+      const response = await fetch("/profile.json");
+      if (!response.ok) throw new Error(`Profile HTTP ${response.status}`);
+      const profile = await response.json();
+      if (mode === "samples") {
+        const container = document.querySelector("#samples");
+        for (const [name, sample] of Object.entries(profile.samples)) {
+          const heading = document.createElement("h2");
+          heading.textContent = name === "coast" ? "ساحل جدة" : "جبال عسير";
+          const row = document.createElement("div");
+          row.className = "tiles";
+          const filenames = [sample.native_crop, "reference.png", "webp-lossless.webp", "webp-q90.webp", "jpeg-q90.jpg"];
+          for (const filename of filenames.filter(file => file === sample.native_crop || file in sample.encodings)) {
+            const figure = document.createElement("figure");
+            const image = document.createElement("img");
+            image.src = `/samples/${name}/${filename}`;
+            image.alt = heading.textContent;
+            const caption = document.createElement("figcaption");
+            caption.dir = "ltr";
+            caption.textContent = filename === sample.native_crop ? "Original · WGS 84" : `${filename} · ${sample.encodings[filename].bytes} B`;
+            figure.append(image, caption);
+            row.append(figure);
+          }
+          container.append(heading, row);
+        }
+        container.hidden = false;
+      } else {
+        const source = { type: "raster", bounds: profile.bounds, tileSize: profile.tileSize,
+          minzoom: profile.minzoom, maxzoom: profile.maxzoom };
+        if (mode === "pmtiles") {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "/vendor/pmtiles.js";
+            script.addEventListener("load", resolve);
+            script.addEventListener("error", () => reject(new Error("PMTiles script failed to load")));
+            document.head.append(script);
+          });
+          const protocol = new window.pmtiles.Protocol();
+          addProtocol("pmtiles", protocol.tile);
+          source.url = `pmtiles://${location.origin}/region.pmtiles`;
+        } else {
+          source.tiles = [`${location.origin}/tiles/{z}/{x}/{y}.${profile.encoding}`];
+        }
+        document.querySelector("#map").hidden = false;
+        const map = new Map({
+          container: "map", attributionControl: false, dragRotate: false,
+          renderWorldCopies: false, bounds: profile.bounds,
+          fitBoundsOptions: { padding: 16 }, maxZoom: profile.maxzoom - 1,
+          localIdeographFontFamily: false,
+          locale: { "NavigationControl.ZoomIn": "تكبير", "NavigationControl.ZoomOut": "تصغير" },
+          style: { version: 8, sources: { terrain: source }, layers: [
+            { id: "background", type: "background", paint: { "background-color": "#dce6e8" } },
+            { id: "terrain", type: "raster", source: "terrain", paint: { "raster-fade-duration": 0 } },
+          ] },
+        });
+        map.addControl(new NavigationControl({ showCompass: false }), "top-left");
+        map.on("idle", () => {
+          const element = document.querySelector("#map");
+          element.dataset.ready = "true";
+          element.dataset.zoom = String(map.getZoom());
+        });
+        map.on("error", event => console.error(event.error));
+      }
+    } catch (error) {
+      const message = document.querySelector("#error");
+      message.textContent = error.message;
+      message.hidden = false;
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

@@ -27,8 +27,8 @@ Open [the Studio](http://127.0.0.1:3000). For later shells, repeat the PATH line
 
 ## Verification and workflow
 
-Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, `npm run build`, and `git diff --check`. Use `npm start` to serve the production build. The data check expects an empty Phase 00 baseline. The local Arabic typeface and both routes are included in the build.
+Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check expects an empty Phase 00 baseline. The local Arabic typeface and both routes are included in the build.
 
-The local ignored `PROJECT_PROGRESS.md` records each task. Review the [verification report and screenshots](docs/phase-00-verification.md), [dependency audit](docs/dependency-audit.md), [architecture decisions](ARCHITECTURE_DECISIONS.md), [asset inventory](docs/asset-inventory.md), and [issue register](docs/issues.md) at handoff. The user owns manual PRs and acceptance. Starting another phase requires separate authorization.
+The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and GitHub operations, including read-only checks, branches, commits, pushes, and PRs. The agent stops at each verified local handoff. The user's confirmation of PR acceptance authorizes the next phase through Phase 14.
 
-Original map assets belong outside the web root. The current shells run without them. Future JSON writes belong to a validated local development adapter, while deployed previews remain read-only.
+Original map assets belong outside the web root. The current shells run without them. See the [geospatial pipeline](docs/geospatial-pipeline.md) for the local Phase 01 basemap proof, and the [asset inventory](docs/asset-inventory.md) and [issue register](docs/issues.md) for provenance and open work. Future JSON writes belong to a validated local development adapter, while deployed previews remain read-only.
