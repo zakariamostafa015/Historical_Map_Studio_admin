@@ -40,6 +40,8 @@ The client adapter exposes repositories, query and mutation options, and `export
 
 The ignored `.studio-data` directory contains immutable generation files and `active.json`. Each generation holds both complete snapshots and identifies its predecessor. Take a directory backup after shutting down the editor for a consistent copy. Preserve the directory across development restarts.
 
+The appearance editor uses the same revision-checked local draft. Its publication request checks the saved changes before activating a new version. If the draft also contains unrelated records or basemap configuration changes, the Changes panel lists them and keeps the draft available for review.
+
 For a normal rollback, POST `rollback` with the current `baseRevision` and an earlier `draftRevision` listed in the change log. Revision 0 restores the seed into a new draft. Publish explicitly if the recovered draft should become the new local publication.
 
 ```powershell

@@ -1,10 +1,24 @@
 import type { Marker as MapMarker } from "maplibre-gl" with { "resolution-mode": "import" };
+import { neutralRaster, type RasterAppearance } from "../domain/appearance";
 import { basemaps, cameraBounds, terrainBounds } from "./map-config";
 import type { BasemapMode, Coordinates } from "./map-config";
 import { RasterRequests, type RasterStatus } from "./raster-requests";
 
 const protocol = "studio-raster";
 const tileSize = 256;
+const tintLayer = "studio-overlay-tint";
+
+function rasterPaint({ raster = neutralRaster }: Partial<RasterAppearance> = {}) {
+  return {
+    "raster-brightness-min": raster.brightnessMin,
+    "raster-brightness-max": raster.brightnessMax,
+    "raster-contrast": raster.contrast,
+    "raster-saturation": raster.saturation,
+    "raster-hue-rotate": raster.hueRotate,
+    "raster-opacity": raster.opacity,
+    "raster-fade-duration": 0,
+  };
+}
 
 type View = { center: Coordinates; zoom: number; bearing: number };
 type MapEvents = {
@@ -25,8 +39,9 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
 
   const map = new MapLibre({
     container,
-    style: { version: 8, sources: {}, layers: [
+    style: { version: 8, transition: { duration: 0 }, sources: {}, layers: [
       { id: "neutral-base", type: "background", paint: { "background-color": "#dce6e8" } },
+      { id: tintLayer, type: "background", paint: { "background-color": "#ffffff", "background-opacity": 0 } },
     ] },
     bounds: terrainBounds,
     fitBoundsOptions: { padding: 16 },
@@ -60,6 +75,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   let marker: MapMarker | undefined;
   let frame = 0;
   let removed = false;
+  let appearance: RasterAppearance | undefined;
 
   function reportView() {
     events.onView({ center: map.getCenter().toArray(), zoom: map.getZoom(), bearing: map.getBearing() });
@@ -151,8 +167,36 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       }
       const { bounds, minzoom, maxzoom } = basemaps[mode];
       map.addSource(id, { type: "raster", tiles: [`${protocol}://${id}/{z}/{x}/{y}`], tileSize, bounds, minzoom, maxzoom });
-      map.addLayer({ id, type: "raster", source: id, paint: { "raster-fade-duration": 0 } });
+      map.addLayer({ id, type: "raster", source: id, paint: rasterPaint(appearance) }, tintLayer);
       scheduleRasterReport();
+    },
+    setAppearance(next?: RasterAppearance) {
+      appearance = next;
+      if (active) {
+        const paint = rasterPaint(next);
+        for (const key of Object.keys(paint) as (keyof typeof paint)[]) map.setPaintProperty(active.id, key, paint[key]);
+      }
+      const tint = next?.overlayTint;
+      const alpha = tint?.color.length === 9 ? Number.parseInt(tint.color.slice(7), 16) / 255 : 1;
+      map.setPaintProperty(tintLayer, "background-color", tint?.color.slice(0, 7) ?? "#ffffff");
+      map.setPaintProperty(tintLayer, "background-opacity", (tint?.opacity ?? 0) * alpha);
+    },
+    project(coordinates: Coordinates) {
+      return map.project(coordinates);
+    },
+    zoom() {
+      return map.getZoom();
+    },
+    showPreviewZoom(center: Coordinates, zoom: number) {
+      map.jumpTo({ center, zoom });
+    },
+    watchOverlayLayout(update: () => void) {
+      map.on("move", update);
+      map.on("resize", update);
+      return () => {
+        map.off("move", update);
+        map.off("resize", update);
+      };
     },
     select(coordinates: Coordinates, locate = false) {
       if (!marker) {

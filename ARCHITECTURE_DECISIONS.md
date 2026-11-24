@@ -27,3 +27,9 @@ The owner approved OpenStreetMap Standard for interactive Studio use. The browse
 ## Phase 03 — JSON contracts and local snapshots
 
 Strict record definitions generate TypeScript types and JSON Schema. The data command also validates relationships and geometry. The seed contains verified basemap configuration and citations. Local changes go to immutable workspace generations, with one atomic active-pointer replacement per commit. The previous committed generations provide rollback history. Deployed reads use the bundled seed. [Data contracts](docs/data-contracts.md) · [Workspace instructions](docs/security-and-deployment.md)
+
+## Phase 05 — Map appearance
+
+Use MapLibre raster paint and a whole-map tint layer with the existing tile sources. Store styles and their defaults in the local JSON workspace. Admin label previews use approximate raster alignment points and never write those points to historical collections. Public views resolve raster defaults from the published snapshot.
+
+The owner deferred separate sea coloring. The final acceptance step for sea-only tint still requires a sourced water layer and coastline alignment verification.

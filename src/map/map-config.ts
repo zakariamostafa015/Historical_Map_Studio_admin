@@ -1,4 +1,5 @@
-export type BasemapMode = "historical" | "reference";
+import type { BasemapMode } from "../domain/appearance";
+export type { BasemapMode } from "../domain/appearance";
 export type Coordinates = [longitude: number, latitude: number];
 export type BasemapLabels = Partial<Record<BasemapMode, { ar: string; en?: string }>>;
 

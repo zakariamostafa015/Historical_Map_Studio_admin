@@ -3,7 +3,7 @@ import type { Coordinates } from "./map-config";
 type ReferencePoint = { name: string; aliases: string[]; coordinates: Coordinates };
 
 // Approximate Phase 01 raster alignment controls, never saved as historical locations.
-const referencePoints: ReferencePoint[] = [
+export const referencePoints: ReferencePoint[] = [
   { name: "مكة", aliases: ["Mecca", "Makkah", "مكة المكرمة"], coordinates: [39.83, 21.42] },
   { name: "جبل ثور", aliases: ["Mount Thawr", "Jabal Thawr"], coordinates: [39.85, 21.38] },
   { name: "ساحل الإسكندرية", aliases: ["Alexandria coast"], coordinates: [29.91, 31.20] },

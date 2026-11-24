@@ -66,7 +66,7 @@ export function listEntities(dataset: StudioDataset, diff: RecordDiff[]): Entity
       return {
         key, collection, section, record, name: entityName(record),
         date: "date" in record ? record.date : "validDuring" in record ? record.validDuring : undefined,
-        isDraft: changed.has(key) || record.editorialStatus === "draft",
+        isDraft: changed.has(key) || (collection !== "map-styles" && collection !== "label-styles" && record.editorialStatus === "draft"),
       };
     }),
   )).flat();

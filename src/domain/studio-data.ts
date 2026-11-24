@@ -21,6 +21,7 @@ export const recordSchemas = {
     ...metadata, editorialStatus, name: localized, mapId: stableId,
     raster: z.strictObject({ brightnessMin: opacity, brightnessMax: opacity, contrast: z.number().min(-1).max(1),
       saturation: z.number().min(-1).max(1), hueRotate: z.number().min(-360).max(360), opacity }),
+    overlayTint: z.strictObject({ color, opacity }).optional(),
     seaTint: z.strictObject({ color, opacity }).nullable(),
     region: z.strictObject({ fill: color, border: color, fillOpacity: opacity, borderOpacity: opacity, softBorder: z.boolean() }),
     layers: z.array(z.strictObject({ id: stableId, visible: z.boolean() })),
@@ -97,6 +98,7 @@ export const recordSchemas = {
   }),
   settings: z.strictObject({
     ...metadata, editorialStatus, defaultMapId: stableId, defaultMapStyleId: stableId.optional(),
+    mapStyleIdsByMode: z.strictObject({ historical: stableId.optional(), reference: stableId.optional() }).optional(),
     defaultLabelStyleId: stableId.optional(), language, calendar: z.enum(["hijri", "gregorian"]),
     timelineMode: z.enum(["historical-progress", "year-snapshot"]),
   }),

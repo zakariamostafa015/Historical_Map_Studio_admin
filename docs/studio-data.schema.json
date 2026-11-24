@@ -1237,6 +1237,22 @@
               "name": {
                 "$ref": "#/$defs/__schema8"
               },
+              "overlayTint": {
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "opacity": {
+                    "$ref": "#/$defs/__schema14"
+                  }
+                },
+                "required": [
+                  "color",
+                  "opacity"
+                ],
+                "type": "object"
+              },
               "raster": {
                 "additionalProperties": false,
                 "properties": {
@@ -2068,6 +2084,18 @@
               },
               "language": {
                 "$ref": "#/$defs/__schema17"
+              },
+              "mapStyleIdsByMode": {
+                "additionalProperties": false,
+                "properties": {
+                  "historical": {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "reference": {
+                    "$ref": "#/$defs/__schema1"
+                  }
+                },
+                "type": "object"
               },
               "revision": {
                 "$ref": "#/$defs/__schema3"
