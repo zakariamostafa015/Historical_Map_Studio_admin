@@ -18,7 +18,7 @@ export const operationSchema = z.discriminatedUnion("operation", [
   z.strictObject({ operation: z.literal("preview-import"), baseRevision: workspaceRevision, dataset: z.unknown() }),
   z.strictObject({ operation: z.literal("apply-import"), baseRevision: workspaceRevision, dataset: z.unknown(),
     fingerprint: z.string().regex(/^[0-9a-f]{64}$/) }),
-  z.strictObject({ operation: z.literal("publish"), baseRevision: workspaceRevision }),
+  z.strictObject({ operation: z.literal("publish"), baseRevision: workspaceRevision, appearanceOnly: z.literal(true).optional() }),
   z.strictObject({ operation: z.literal("rollback"), baseRevision: workspaceRevision, draftRevision: workspaceRevision }),
 ]);
 export type StudioOperation = z.infer<typeof operationSchema>;

@@ -3,16 +3,17 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { List, PanelLeft, Redo2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { defaultLabelStyle, defaultMapStyle, labelDefaults, rasterByMode, type BasemapMode } from "../domain/appearance";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
 import { mapLabels } from "../services/studio/map-labels";
 import {
-  adminSections, listEntities, readPickerPreferences, savePickerPreferences,
+  adminSections, entityKey, listEntities, readPickerPreferences, savePickerPreferences,
   type AdminSection, type Entity,
 } from "./admin-entities";
 import { DraftFeedback, DraftPanel, ExportPanel } from "./draft-panel";
-import { TextStyleSample } from "./editor-fields";
 import { EntityPicker } from "./entity-picker";
 import { RecordInspector } from "./record-inspector";
+import { StyleEditor, type StyleTab } from "./style-editor";
 import { useAdminDraft } from "./use-admin-draft";
 import { useCompactAdmin, WorkspacePanel } from "./workspace-layout";
 
@@ -27,11 +28,16 @@ function AdminWorkspace() {
   const [section, setSection] = useState<AdminSection>(adminSections[0]);
   const [selected, setSelected] = useState<string | null>(null);
   const [preview, setPreview] = useState<"working" | "published">("working");
+  const [mode, setMode] = useState<BasemapMode>("historical");
+  const [styleTab, setStyleTab] = useState<StyleTab>("raster");
+  const [styleIds, setStyleIds] = useState<Partial<Record<BasemapMode | "labels", string>>>({});
+  const [mapPreviewOpen, setMapPreviewOpen] = useState(false);
   const [preferences, setPreferences] = useState(readPickerPreferences);
   const [history, setHistory] = useState<SelectionHistory>({ entries: [null], index: 0 });
   const browserButton = useRef<HTMLButtonElement>(null);
   const inspectorButton = useRef<HTMLButtonElement>(null);
   const changeButton = useRef<HTMLButtonElement>(null);
+  const backToStyles = useRef<HTMLButtonElement>(null);
   const inspectorOrigin = useRef<HTMLElement | null>(null);
   const state = useAdminDraft(keys => setPreferences(previous => ({
     ...previous, recentlyEdited: Array.from(new Set([...keys, ...previous.recentlyEdited])).slice(0, 12),
@@ -39,8 +45,25 @@ function AdminWorkspace() {
   const { dataset, changes } = state;
   const entities = useMemo(() => dataset ? listEntities(dataset, changes) : [], [dataset, changes]);
   const active = entities.find(entity => entity.key === selected);
-  const maps = (preview === "published" ? state.published?.dataset : dataset)?.collections.maps;
+  const previewDataset = preview === "published" ? state.published?.dataset : dataset;
+  const maps = previewDataset?.collections.maps;
   const labels = useMemo(() => maps && mapLabels(maps), [maps]);
+  const mapId = dataset?.collections.maps.find(map => map.mode === mode)?.id;
+  const styleOptions = dataset?.collections["map-styles"].filter(style => style.mapId === mapId);
+  const labelOptions = dataset?.collections["label-styles"];
+  const mapStyle = styleOptions?.find(style => style.id === styleIds[mode]) ??
+    (dataset && defaultMapStyle(dataset, mode)) ?? styleOptions?.[0];
+  const labelStyle = labelOptions?.find(style => style.id === styleIds.labels) ??
+    (dataset && defaultLabelStyle(dataset)) ?? labelOptions?.[0];
+  const styleKey = styleTab === "raster" ? mapStyle && entityKey("map-styles", mapStyle.id) :
+    labelStyle && entityKey("label-styles", labelStyle.id);
+  const stylesVisible = section.id === "styles" && inspectorView === "selection" && (inspectorOpen || mapPreviewOpen);
+  const baseline = previewDataset && rasterByMode(previewDataset);
+  const appearances = stylesVisible && preview === "working" && mapStyle ? { ...baseline, [mode]: mapStyle } : baseline;
+  const workingLabel = labelStyle && !state.issues.some(issue =>
+    issue.collection === "label-styles" && issue.recordId === labelStyle.id && issue.path[0] !== "name");
+  const previewLabel = stylesVisible ? (preview === "working" && workingLabel ? labelStyle :
+    state.published && defaultLabelStyle(state.published.dataset)) ?? labelDefaults : undefined;
 
   useEffect(() => savePickerPreferences(preferences), [preferences]);
 
@@ -87,6 +110,8 @@ function AdminWorkspace() {
     setSection(next);
     setSelected(null);
     setInspectorView("selection");
+    setMapPreviewOpen(false);
+    if (next.id === "styles") setPreview("working");
     if (next.id === "preview" || next.id === "exports" || next.id === "styles") {
       openInspector("selection", browserButton.current);
     }
@@ -95,6 +120,22 @@ function AdminWorkspace() {
   function chooseEntity(entity: Entity) {
     setSection(entity.section);
     setSelected(entity.key);
+    setMapPreviewOpen(false);
+    if (entity.collection === "map-styles" && "mapId" in entity.record) {
+      const mapId = entity.record.mapId;
+      const map = dataset?.collections.maps.find(map => map.id === mapId);
+      if (map) {
+        setMode(map.mode);
+        setStyleIds(previous => ({ ...previous, [map.mode]: entity.record.id }));
+      }
+      setStyleTab("raster");
+      setPreview("working");
+    }
+    if (entity.collection === "label-styles") {
+      setStyleIds(previous => ({ ...previous, labels: entity.record.id }));
+      setStyleTab("labels");
+      setPreview("working");
+    }
     const origin = compact ? browserButton.current : document.activeElement;
     openInspector("selection", origin instanceof HTMLElement ? origin : inspectorButton.current);
   }
@@ -107,7 +148,7 @@ function AdminWorkspace() {
   const browserVisible = browserOpen && (!compact || !inspectorOpen);
   const feedbackInSheet = compact && (inspectorOpen || browserVisible);
   const inspectorTitle = inspectorView === "changes" ? "التغييرات"
-    : active ? "تفاصيل السجل" : section.label;
+    : active && section.id !== "styles" ? "تفاصيل السجل" : section.label;
 
   return (
     <section className="admin-workspace" aria-labelledby="admin-title">
@@ -166,25 +207,54 @@ function AdminWorkspace() {
           </WorkspacePanel>
         )}
         <div className="admin-map" role="region" aria-label="خريطة مساحة العمل">
-          <MapWorkspace labels={labels} selectionControl={{ value: history.entries[history.index], onChange: selectPin }} />
+          {stylesVisible && (
+            <div className="admin-actions admin-style-comparison" role="group" aria-label="مقارنة المظهر">
+              <button type="button" className="admin-button" aria-pressed={preview === "working"}
+                onClick={() => setPreview("working")}>مظهر العمل</button>
+              <button type="button" className="admin-button" aria-pressed={preview === "published"}
+                onClick={() => setPreview("published")}>المظهر المنشور</button>
+              {mapPreviewOpen && (
+                <button type="button" className="admin-button" ref={backToStyles} onClick={() => {
+                  setMapPreviewOpen(false);
+                  openInspector("selection");
+                }}>العودة إلى الأنماط</button>
+              )}
+            </div>
+          )}
+          <MapWorkspace labels={labels} appearances={appearances} labelPreview={previewLabel}
+            styleMode={mode} onModeChange={setMode} selectionControl={{ value: history.entries[history.index], onChange: selectPin }} />
         </div>
         {inspectorOpen && (
           <WorkspacePanel id="admin-inspector" title={inspectorTitle} compact={compact} onClose={closeInspector} focusKey={selected}>
             {feedbackInSheet && feedback}
             {inspectorView === "changes" ? <DraftPanel state={state} />
+              : section.id === "styles" ? (
+                <StyleEditor state={state} tab={styleTab} mode={mode} mapStyle={mapStyle} labelStyle={labelStyle}
+                  favorite={!!styleKey && preferences.favorites.includes(styleKey)}
+                  onFavorite={() => { if (styleKey) toggleFavorite(styleKey); }}
+                  onTab={setStyleTab} onMode={setMode} onStyle={id => {
+                    setStyleIds(previous => ({ ...previous, [styleTab === "labels" ? "labels" : mode]: id }));
+                    setPreview("working");
+                  }}
+                  onDiff={() => { setMapPreviewOpen(false); openInspector("changes"); }}
+                  onMapPreview={compact ? () => {
+                    setInspectorOpen(false);
+                    setMapPreviewOpen(true);
+                    requestAnimationFrame(() => backToStyles.current?.focus());
+                  } : undefined} />
+              )
               : active ? (
                 <RecordInspector key={active.key} entity={active} state={state} favorite={preferences.favorites.includes(active.key)}
                   onFavorite={() => toggleFavorite(active.key)} onDiff={() => openInspector("changes")} />
               ) : section.id === "preview" ? (
                 <fieldset className="admin-stack">
-                  <legend>الأسماء المعروضة على الخريطة</legend>
+                  <legend>نسخة الخريطة المعروضة</legend>
                   <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "working"}
                     onChange={() => setPreview("working")} /> نسخة العمل</label>
                   <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "published"}
                     onChange={() => setPreview("published")} /> النسخة المنشورة</label>
                 </fieldset>
               ) : section.id === "exports" ? <ExportPanel state={state} />
-              : section.id === "styles" ? <TextStyleSample />
               : <p className="admin-note">افتح السجلات واختر عنصرًا لعرض تفاصيله. ابدأ بخريطة أساس لتعديل اسمها.</p>}
           </WorkspacePanel>
         )}

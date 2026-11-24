@@ -63,8 +63,7 @@ function ChangeList({ changes }: { changes: RecordDiff[] }) {
 export function DraftPanel({ state }: { state: AdminDraft }) {
   const saveHelp = useId();
   const review = state.conflict === "stale" ? undefined : state.conflict;
-  const latest = new Map(review?.draft.dataset.collections.maps.map(record => [record.id, record.label]));
-  const missingRecord = review?.pending.some(record => !latest.has(record.id));
+  const blocked = review?.pending.some(record => record.blocked);
   return (
     <div className="admin-stack">
       <div className="admin-actions">
@@ -81,23 +80,45 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
         </button>
       </div>
       {!state.writable && state.dataset && <DraftSaveHelp id={saveHelp} />}
-      {state.dirty && !state.validLabels && <p className="admin-note">صحّح أسماء الخرائط قبل الحفظ أو التصدير.</p>}
+      {state.dirty && state.issues.length > 0 && <p className="admin-note">صحّح الحقول المحدّدة قبل الحفظ أو التصدير.</p>}
+      {state.publicationBlockers.length > 0 && (
+        <div className="admin-notice" data-kind="error">
+          <div role="status">
+            <p>تتضمن المسودة تغييرات خارج المظهر. راجع السجلات التالية قبل نشر المظهر.</p>
+            <ul>{state.publicationBlockers.map(({ collection, id }) => (
+              <li key={`${collection}:${id}`}><bdi dir="ltr">{collection} / {id}</bdi></li>
+            ))}</ul>
+          </div>
+        </div>
+      )}
       {state.conflict === "stale" && (
         <button type="button" className="admin-button" disabled={state.busy} onClick={() => void state.loadLatest()}>تحميل أحدث نسخة</button>
       )}
       {review && (
         <section className="admin-stack admin-change" aria-labelledby="admin-conflict-title">
           <h3 id="admin-conflict-title">مراجعة أحدث نسخة</h3>
-          {review.pending.map(record => (
-            <div key={record.id}>
-              <bdi dir="ltr">{record.id}</bdi>
-              <LabelComparison before={latest.get(record.id)} after={record.label} beforeTitle="أحدث نسخة محفوظة" afterTitle="تعديلك" />
+          {review.pending.map(({ collection, id, latest, after, overlapping, blocked, fields }) => (
+            <div key={`${collection}:${id}`}>
+              <bdi dir="ltr">{id}</bdi>
+              {fields.length > 0 && <p className="admin-note">الحقول المعدّلة <bdi dir="ltr">{fields.join(", ")}</bdi></p>}
+              {overlapping && !blocked && <p className="admin-note">تغيّر حقل عدّلته أيضًا. إعادة التطبيق تستخدم قيمتك لهذا الحقل.</p>}
+              {collection === "maps" && after && "label" in after ? (
+                <LabelComparison before={latest && "label" in latest ? latest.label : undefined}
+                  after={after.label} beforeTitle="أحدث نسخة محفوظة" afterTitle="تعديلك" />
+              ) : (
+                <details>
+                  <summary>مقارنة أحدث نسخة بتعديلك</summary>
+                  <p>أحدث نسخة محفوظة</p><pre dir="ltr">{canonicalJson(latest)}</pre>
+                  <p>تعديلك</p><pre dir="ltr">{canonicalJson(after)}</pre>
+                </details>
+              )}
             </div>
           ))}
-          {missingRecord && <p className="admin-note">حُذف سجل معدّل من أحدث نسخة. يمكنك تنزيل مقترحك قبل تجاهل التعديلات.</p>}
-          <button type="button" className="admin-button" disabled={missingRecord || state.busy} onClick={state.reapply}>
+          {blocked && <p className="admin-note">حُذف سجل معدّل أو استُخدم معرّف جديد في أحدث نسخة. يمكنك تنزيل مقترحك قبل تجاهل التعديلات.</p>}
+          <button type="button" className="admin-button" disabled={blocked || state.busy} onClick={state.reapply}>
             إعادة تطبيق تعديلاتي
           </button>
+          {blocked && <ProposalDownloadButton state={state} />}
         </section>
       )}
       <ChangeList changes={state.changes} />
@@ -119,7 +140,7 @@ export function DraftSaveHelp({ id }: { id: string }) {
 export function ProposalDownloadButton({ state }: { state: AdminDraft }) {
   return (
     <button type="button" className="admin-button admin-primary" onClick={state.download}
-      disabled={!state.dataset || !state.validLabels || state.busy}>
+      disabled={!state.dataset || state.issues.length > 0 || state.busy}>
       <Download aria-hidden="true" /> تنزيل JSON
     </button>
   );
@@ -129,7 +150,7 @@ export function ExportPanel({ state }: { state: AdminDraft }) {
   return (
     <div className="admin-stack">
       <p>ينزّل هذا الإجراء نسخة JSON من البيانات المعروضة في المحرر، بما فيها تعديلاتك الحالية.</p>
-      {!state.validLabels && <p className="admin-note">صحّح أسماء الخرائط قبل تنزيل الملف.</p>}
+      {state.issues.length > 0 && <p className="admin-note">صحّح الحقول المحدّدة قبل تنزيل الملف.</p>}
       <ProposalDownloadButton state={state} />
     </div>
   );

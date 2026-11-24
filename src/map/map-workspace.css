@@ -60,6 +60,16 @@
 }
 
 .map-canvas { position: absolute; inset: 0; border-radius: inherit; }
+.map-preview-controls { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-block-end: .45rem; }
+.map-preview-controls button { min-width: 44px; }
+.map-label-preview { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.map-label-preview span {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  line-height: 1.25;
+  paint-order: stroke fill;
+}
 .map-canvas .maplibregl-canvas:focus-visible { outline: 3px solid var(--color-gold); outline-offset: -3px; }
 .map-canvas .maplibregl-ctrl-group button { width: 44px; height: 44px; }
 .map-canvas .maplibregl-ctrl-group button:focus-visible { outline: 3px solid var(--color-gold); outline-offset: -3px; }

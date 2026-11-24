@@ -1,8 +1,21 @@
 # Historical Map Studio progress
 
-Current phase: 04 — Admin Shell, Navigation and Workspaces. Status: Ready for manual PR.
-Phases 00–03: Accepted by user. Phase 04 implementation authorized. Phases 05–14: Not started.
+Current phase: 05 — Map Appearance and Label Style Studio. Status: Ready for manual PR.
+Phases 00–04: Accepted by user. Phase 05 implementation authorized. Phases 06–14: Not started.
 The user owns all Git and GitHub operations.
+
+## Phase 05 task history
+
+- Entry complete. The owner confirmed Phase 04 PR acceptance and approved whole-map tint and admin-only sample labels.
+- P05-T01 implemented. Both modes use live raster controls and in-place MapLibre paint updates, with a neutral reset.
+- P05-T02 implemented. The tint is a separate presentation layer for the full basemap. The sea-only overlay is deferred by the owner.
+- P05-T03 editor implemented. Label styles expose bilingual previews, font, halo, alignment, priority and zoom controls.
+- P05-T04 label placement and editor integration implemented. The preview uses the verified reference anchors and avoids label, marker and control collisions.
+- P05-T05 implemented. Presets, variations, defaults, working/published comparison and revision-aware appearance edits are connected to the local draft and JSON proposal workflow.
+- P05-T06 implemented. Appearance defaults and variations use the existing style and settings collections. The local publication guard protects unrelated records and coordinates.
+- P05-V01 passed. The strict clean install preserved the lockfile. All 21 tests, validation, lint, typecheck, production build and 78 terrain hashes passed. Chromium passed the appearance, admin and shell workflows at desktop and narrow widths. [Verification evidence](docs/phase-05-verification.md)
+- P05-A01 met. Live comparison preserved the camera, selected point and tile requests. Publishing appeared on the public map for both modes and preserved the other collections. Deployed proposals downloaded deterministically with zero write requests.
+- P05-H01 ready for the owner's manual PR. Stop before Phase 06.
 
 ## Phase 04 task history
 

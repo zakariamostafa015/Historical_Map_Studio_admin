@@ -197,6 +197,19 @@ export function validateDataset(input: unknown): DataValidation {
     if (new Set(style.layers.map(({ id }) => id)).size !== style.layers.length) report(["layers"], "duplicate_layer", "Layer IDs must be unique.");
   }
   if (collections.settings.length > 1) issueFor("settings", null)([], "invalid_cardinality", "Use at most one settings record.");
+  for (const settings of collections.settings) {
+    for (const mode of ["historical", "reference"] as const) {
+      const id = settings.mapStyleIdsByMode?.[mode];
+      if (!id) continue;
+      const path = ["mapStyleIdsByMode", mode];
+      const report = issueFor("settings", settings.id);
+      checkReference("map-styles", id, path, report);
+      const style = lookup.get("map-styles")?.get(id);
+      if (style && "mapId" in style && collections.maps.find(map => map.id === style.mapId)?.mode !== mode) {
+        report(path, "wrong_basemap", "Select an appearance style for this basemap.");
+      }
+    }
+  }
 
   for (const location of collections.locations) {
     const report = issueFor("locations", location.id);

@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { lstat, mkdir, open, readFile, rename, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { z } from "zod";
+import { outsideAppearanceChanges } from "../../domain/appearance";
 import { canonicalJson, datasetDiff, previewImport } from "../../domain/data-transfer";
 import { validateDataset } from "../../domain/data-validation";
 import { datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
@@ -269,7 +270,14 @@ export class StudioWorkspace {
       draft = imported.data;
     } else if (operation === "publish") {
       draft = validateCandidate(draft);
-      changedRecords = datasetDiff(state.published.dataset, draft).length;
+      const changes = datasetDiff(state.published.dataset, draft);
+      if (input.appearanceOnly) {
+        const unrelated = outsideAppearanceChanges(changes, state.published.dataset.collections.maps.find(map => map.mode === "historical")?.id);
+        if (unrelated.length) throw new StudioDataError(422, "mixed_publication", "Review unrelated changes before publishing appearance.", unrelated.map(({ collection, id }) => ({
+          collection, recordId: id, path: [], code: "mixed_publication", message: "This record is outside the appearance publication.",
+        })));
+      }
+      changedRecords = changes.length;
     } else {
       if (operation === "edit") draft = editDraft(draft, input.changes, revision, at);
       else {

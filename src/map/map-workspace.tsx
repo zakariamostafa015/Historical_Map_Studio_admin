@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
+import type { LabelAppearance, RasterAppearance } from "../domain/appearance";
 import { basemaps, formatCoordinates, terrainDetailZoom, type BasemapLabels, type BasemapMode, type Coordinates } from "./map-config";
-import { searchReferencePoints } from "./reference-points";
+import { LabelPreview } from "./label-preview";
+import { referencePoints, searchReferencePoints } from "./reference-points";
 import type { RasterStatus } from "./raster-requests";
 import { createStudioMap } from "./studio-map";
 
@@ -17,14 +19,22 @@ const statusText: Record<RasterStatus, string> = {
 
 export type MapSelection = { coordinates: Coordinates; name?: string };
 
-export function MapWorkspace({ labels, selectionControl }: {
+export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl }: {
   labels?: BasemapLabels;
+  appearances?: Partial<Record<BasemapMode, RasterAppearance | undefined>>;
+  labelPreview?: LabelAppearance;
+  styleMode?: BasemapMode;
+  onModeChange?: (mode: BasemapMode) => void;
   selectionControl?: { value: MapSelection | null; onChange: (value: MapSelection) => void };
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<Awaited<ReturnType<typeof createStudioMap>> | null>(null);
+  const [loadedMap, setLoadedMap] = useState<Awaited<ReturnType<typeof createStudioMap>>>();
   const copyRequest = useRef(0);
-  const [mode, setMode] = useState<BasemapMode>("historical");
+  const [localMode, setLocalMode] = useState<BasemapMode>("historical");
+  const mode = styleMode ?? localMode;
+  const setMode = onModeChange ?? setLocalMode;
+  const appearance = appearances?.[mode];
   const [mapState, setMapState] = useState<"loading" | "ready" | "failed">("loading");
   const [rasterStatus, setRasterStatus] = useState<RasterStatus>("loading");
   const [attempt, setAttempt] = useState(0);
@@ -77,7 +87,10 @@ export function MapWorkspace({ labels, selectionControl }: {
       },
     }, initialization.signal).then(instance => {
       if (initialization.signal.aborted) instance.remove();
-      else map.current = instance;
+      else {
+        map.current = instance;
+        setLoadedMap(instance);
+      }
     }, () => {
       if (!initialization.signal.aborted) setMapState("failed");
     });
@@ -93,6 +106,10 @@ export function MapWorkspace({ labels, selectionControl }: {
   useEffect(() => {
     if (mapState === "ready") map.current?.setBasemap(mode);
   }, [mapState, mode]);
+
+  useEffect(() => {
+    if (mapState === "ready") map.current?.setAppearance(appearance);
+  }, [mapState, appearance]);
 
   useEffect(() => {
     if (mapState !== "ready") return;
@@ -125,9 +142,21 @@ export function MapWorkspace({ labels, selectionControl }: {
         </button>
       </div>
 
+      {labelPreview && (
+        <div className="map-preview-controls" role="group" aria-label="مستويات تكبير معاينة التسميات">
+          <span>عينات تسميات تقريبية</span>
+          {[4, 6, 9].map(zoom => (
+            <button key={zoom} className="map-action" type="button" disabled={!ready}
+              aria-label={`معاينة التسميات عند التكبير ${zoom}`}
+              onClick={() => map.current?.showPreviewZoom(referencePoints[0].coordinates, zoom)}>{zoom}</button>
+          ))}
+        </div>
+      )}
       <div className="map-viewport" data-raster-status={ready ? rasterStatus : mapState}
         data-zoom={view?.zoom} data-bearing={view?.bearing} data-center={view && formatCoordinates(view.center)}>
         <div className="map-canvas" ref={container} />
+        {ready && loadedMap && labelPreview &&
+          <LabelPreview style={labelPreview} map={loadedMap} layoutKey={selection} />}
         {mode === "reference" && ready && (
           <div className="reference-search" role="search" aria-label="البحث المحلي عن نقاط مرجعية">
             <label htmlFor={searchId}>بحث محلي عن نقاط مرجعية</label>

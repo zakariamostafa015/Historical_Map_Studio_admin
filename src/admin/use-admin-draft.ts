@@ -2,14 +2,16 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { includesAppearanceChanges, outsideAppearanceChanges, type BasemapMode } from "../domain/appearance";
 import { datasetDiff } from "../domain/data-transfer";
-import { localized } from "../domain/data-values";
+import { validateDataset } from "../domain/data-validation";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { createStudioClient } from "../services/studio/client";
 import { StudioDataError } from "../services/studio/data-error";
 import { StudioEditingSession } from "../services/studio/editing-session";
 import type { StudioSnapshot } from "../services/studio/protocol";
 import { entityKey } from "./admin-entities";
+import { reapplyDraftChanges, reviewDraftChanges, upsertStudioRecord } from "./draft-conflicts";
 
 const studio = createStudioClient();
 const publishedQuery = studio.snapshotQuery("published");
@@ -20,21 +22,8 @@ type Notice = { kind: "info" | "error"; message: string; issues?: StudioDataErro
 type ConflictReview = {
   draft: StudioSnapshot;
   published: StudioSnapshot;
-  pending: Pick<MapRecord, "id" | "label">[];
+  pending: ReturnType<typeof reviewDraftChanges>;
 };
-
-function replaceLabels(dataset: StudioDataset, updates: Map<string, MapRecord["label"]>): StudioDataset {
-  return {
-    ...dataset,
-    collections: {
-      ...dataset.collections,
-      maps: dataset.collections.maps.map(record => {
-        const label = updates.get(record.id);
-        return label ? { ...record, label } : record;
-      }),
-    },
-  };
-}
 
 export function useAdminDraft(onSaved: (keys: string[]) => void) {
   const queryClient = useQueryClient();
@@ -55,7 +44,11 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     [publishedDataset, dataset]);
   const savedChanges = useMemo(() => publishedDataset && draft.data ? datasetDiff(publishedDataset, draft.data.dataset) : [],
     [publishedDataset, draft.data]);
-  const validLabels = !working || working.collections.maps.every(record => localized.safeParse(record.label).success);
+  const validation = useMemo(() => working && validateDataset(working), [working]);
+  const issues = validation && !validation.ok ? validation.issues : [];
+  const historicalMapId = publishedDataset?.collections.maps.find(map => map.mode === "historical")?.id;
+  const publishingAppearance = includesAppearanceChanges(savedChanges);
+  const publicationBlockers = publishingAppearance ? outsideAppearanceChanges(savedChanges, historicalMapId) : [];
   const loadError = published.isError || (writable && draft.isError);
 
   useEffect(() => () => detachUnload.current?.(), []);
@@ -72,11 +65,30 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (!active.hasUnsavedChanges) attachSession(null);
   }
 
-  function changeLabel(id: string, label: MapRecord["label"]) {
+  function changeRecord<K extends "maps" | "map-styles" | "label-styles" | "settings">(collection: K, record: StudioRecord<K>) {
     if (!confirmed || !dataset || locked.current || conflict) return;
     if (!session.current) attachSession(new StudioEditingSession(confirmed));
     const active = session.current;
-    if (active) stage(active, replaceLabels(dataset, new Map([[id, label]])));
+    if (active) stage(active, upsertStudioRecord(dataset, collection, record));
+  }
+
+  function changeLabel(id: string, label: MapRecord["label"]) {
+    const record = dataset?.collections.maps.find(map => map.id === id);
+    if (record) changeRecord("maps", { ...record, label });
+  }
+
+  function setAppearanceDefault(collection: "map-styles" | "label-styles", id: string, mode: BasemapMode) {
+    if (!dataset || !historicalMapId) return;
+    const now = new Date().toISOString();
+    const settings = dataset.collections.settings[0] ?? {
+      id: "studio-settings", schemaVersion: 1, createdAt: now, updatedAt: now, revision: 1,
+      editorialStatus: "draft", defaultMapId: historicalMapId, language: "ar", calendar: "hijri", timelineMode: "historical-progress",
+    } satisfies StudioRecord<"settings">;
+    if (collection === "map-styles") {
+      changeRecord("settings", { ...settings, mapStyleIdsByMode: { ...settings.mapStyleIdsByMode, [mode]: id } });
+    } else {
+      changeRecord("settings", { ...settings, defaultLabelStyleId: id });
+    }
   }
 
   function report(error: unknown) {
@@ -109,7 +121,7 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   async function save() {
     const active = session.current;
-    if (!active || !working || !draft.data || !writable || !validLabels || conflict) return;
+    if (!active || !working || !draft.data || !writable || issues.length || conflict) return;
     const previous = draft.data;
     const candidate = working;
     const editedKeys = active.preview().map(({ collection, id }) => entityKey(collection, id));
@@ -132,11 +144,11 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   }
 
   async function publish() {
-    if (!draft.data || !writable || working || conflict || !savedChanges.length || locked.current) return;
+    if (!draft.data || !writable || working || conflict || !savedChanges.length || publicationBlockers.length || locked.current) return;
     if (!window.confirm("هل تريد نشر المسودة المحفوظة في مساحة العمل المحلية؟")) return;
     const baseRevision = draft.data.workspaceRevision;
     await perform(async () => {
-      const saved = await studio.mutate({ operation: "publish", baseRevision });
+      const saved = await studio.mutate({ operation: "publish", baseRevision, appearanceOnly: publishingAppearance ? true : undefined });
       const publication = saved.history?.find(entry => entry.revision === saved.workspaceRevision && entry.operation === "publish");
       queryClient.setQueryData(draftQuery.queryKey, saved);
       if (publication) {
@@ -164,15 +176,7 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
         setNotice({ kind: "error", message: "تغيّرت مساحة العمل أثناء التحميل. حاول مجددًا." });
         return;
       }
-      const latestMaps = new Map(latestDraft.dataset.collections.maps.map(record => [record.id, record.label]));
-      const pending = (session.current?.preview() ?? []).flatMap(({ collection, id, before, after }) => {
-        if (collection !== "maps" || !before || !after || !("label" in before) || !("label" in after)) return [];
-        const latest = latestMaps.get(id);
-        if (!latest) return [{ id, label: after.label }];
-        const ar = before.label.ar === after.label.ar ? latest.ar : after.label.ar;
-        const en = before.label.en === after.label.en ? latest.en : after.label.en;
-        return [{ id, label: en === undefined ? { ar } : { ar, en } }];
-      });
+      const pending = reviewDraftChanges(session.current?.preview() ?? [], latestDraft.dataset);
       const review = { published: latestPublished, draft: latestDraft, pending };
       if (pending.length) setConflict(review);
       else {
@@ -184,14 +188,12 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   function reapply() {
     if (!conflict || conflict === "stale" || locked.current) return;
-    const latestIds = new Set(conflict.draft.dataset.collections.maps.map(record => record.id));
-    if (conflict.pending.some(record => !latestIds.has(record.id))) return;
+    if (conflict.pending.some(record => record.blocked)) return;
     const active = new StudioEditingSession(conflict.draft);
     attachSession(active);
-    const updates = new Map(conflict.pending.map(record => [record.id, record.label]));
-    stage(active, replaceLabels(conflict.draft.dataset, updates));
+    stage(active, reapplyDraftChanges(conflict.draft.dataset, conflict.pending));
     acceptLatest(conflict);
-    setNotice({ kind: "info", message: "أُعيد تطبيق الأسماء في المحرر." });
+    setNotice({ kind: "info", message: "أُعيد تطبيق التعديلات في المحرر." });
   }
 
   async function discard() {
@@ -221,10 +223,10 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   return {
     dataset, confirmed, published: published.data, changes, writable, loadError,
-    isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, validLabels,
-    canSave: writable && !!working && validLabels && !busy && !conflict,
-    canPublish: writable && !working && savedChanges.length > 0 && !busy && !conflict,
-    changeLabel, save, publish, discard, download, loadLatest, reapply,
+    isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
+    canSave: writable && !!working && !issues.length && !busy && !conflict,
+    canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length && !busy && !conflict,
+    changeLabel, changeRecord, setAppearanceDefault, save, publish, discard, download, loadLatest, reapply,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },
   };

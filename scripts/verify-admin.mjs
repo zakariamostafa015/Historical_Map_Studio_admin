@@ -291,11 +291,12 @@ async function verifyProduction(width, height) {
     } else {
       assert.equal(await picker(page).getByRole("navigation", { name: "أقسام الإدارة" }).getByRole("button").count(), 11);
       await button(picker(page), "الأنماط").click();
-      const sample = inspector(page).locator(".admin-specimen");
-      await sample.waitFor();
-      const size = inspector(page).getByRole("slider", { name: /الحجم/ });
+      await button(inspector(page), "أنماط التسميات").click();
+      await button(inspector(page), "إنشاء نمط").click();
+      const size = inspector(page).getByRole("slider", { name: "حجم التسميات" });
+      const before = await size.inputValue();
       await size.press("ArrowRight");
-      assert.notEqual(await sample.evaluate(element => getComputedStyle(element).fontSize), "24px");
+      assert.notEqual(await size.inputValue(), before);
     }
     await chooseMap(page);
     await arabicName(page).click();

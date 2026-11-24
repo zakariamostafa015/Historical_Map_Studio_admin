@@ -34,9 +34,15 @@ Open [the Studio](http://127.0.0.1:3000). For later shells, repeat the PATH line
 - **Reference** requests the current viewport from OpenStreetMap Standard and offers local search over seven approximate reference points. If tile requests fail, search, selection, and coordinate copy still work in the open workspace. [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/) · [Attribution and license](https://www.openstreetmap.org/copyright)
 - Click or tap the map to select and copy a WGS 84 point. With the keyboard, move the focused map with the arrow keys, then use **تحديد المركز ونسخه**. Coordinates copy in `[longitude, latitude]` order.
 
+## Map appearance
+
+In `/admin`, open **السجلات** and choose **الأنماط**. Create a style from a raster preset or duplicate an existing style. Use **مظهر العمل** and **المظهر المنشور** to compare at the same camera. The tint covers land and water together. The label tab previews Arabic or English using approximate reference points visible only in the editor. On a narrow screen, use **عرض المعاينة على الخريطة** to see the map.
+
+Choose **تعيين كنمط افتراضي** to activate a variation for its basemap or set it as the shared label style. In the local editor, save the draft, review Changes, and publish. The public map uses the published raster defaults. Preview deployments can download proposals as JSON.
+
 ## Verification and workflow
 
-Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 20 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 04 verification](docs/phase-04-verification.md)
+Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 20 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 05 verification](docs/phase-05-verification.md)
 
 The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and GitHub operations, including read-only checks, branches, commits, pushes, and PRs. The agent stops at each verified local handoff. The user's confirmation of PR acceptance authorizes the next phase through Phase 14.
 

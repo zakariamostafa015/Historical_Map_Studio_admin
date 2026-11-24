@@ -14,6 +14,8 @@ IDs are lowercase kebab-case and unique within their collection. References iden
 | Routes, segments, and waypoints | A route belongs to one person and owns ordered segments. Each segment names two known locations and owns ordered waypoints. The route-event link keeps the event independent. |
 | Sources, citations, media, and reviews | Citations and media refer to sources. Reviews identify the collection, record and revision under review. |
 
+Phase 05 adds optional `map-styles[].overlayTint` with a hex color and opacity, and optional `settings[].mapStyleIdsByMode` with `historical` and `reference` references. Each mode uses its selected style, then the legacy default if it belongs to that basemap, then neutral raster settings. The shared typography choice uses `defaultLabelStyleId`. Existing version 1 snapshots can omit both new fields. The `seaTint` field is reserved for a separately sourced water overlay.
+
 ## Geography and dates
 
 Canonical positions are two-dimensional WGS 84 decimal degrees in `[longitude, latitude]` order. Longitude is within ±180° and latitude within ±90°. A location with unknown historical coordinates uses null geometry and unknown accuracy. A zero pair cannot encode missing geometry. Range checks can detect some reversed pairs. The source and map review establish the order when both values fit either axis.

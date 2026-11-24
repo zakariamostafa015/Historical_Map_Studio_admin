@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 05 — Map Appearance and Label Style Studio
+
+- Live raster adjustments and whole-map tint for both basemaps, with presets and reusable variations.
+- Arabic and English label-style previews with zoom and collision checks.
+- Per-basemap defaults, snapshot comparison and revision-checked local publication for appearance.
+
 ## Phase 04 — Admin shell, navigation and workspaces
 
 - Browse the Arabic RTL workspace in desktop panels or mobile sheets while the map stays mounted.
