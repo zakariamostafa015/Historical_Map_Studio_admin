@@ -5,7 +5,7 @@
 **Project:** Standalone historical cartography, location, route, and animated storytelling editor  
 **Implementation:** Admin-first, JSON-first, no production database or external backend in this initiative  
 **Integration destination:** Islamic History Explorer (separate repository)  
-**Roadmap:** 15 sequential phases (00–14), each with its own manual PR and acceptance gate
+**Roadmap:** 16 sequential phases (00–06, 06A, 07–14), each with its own manual PR and acceptance gate
 
 > **Read this entire blueprint before making any changes. Begin with Phase 00. Stop at each manual PR handoff. The user's confirmation that they accepted the phase's PR authorizes the next phase.**
 
@@ -174,7 +174,7 @@ Every implementation phase (not documentation-only phases that do not alter code
 
 ### Per-phase reporting and PR contract
 
-The user owns all Git and GitHub operations, including read-only checks, branching, staging, commits, pushes, and PR creation, merging, and acceptance. Agents work on local files and run local project checks. Use task IDs `Pxx-Tnn`, verification IDs `Pxx-Vnn`, acceptance IDs `Pxx-Ann`, and handoff IDs `Pxx-Hnn`. Track `Not started / In progress / Blocked / Ready for manual PR / Accepted` and tests/build status. Once validation passes, stop at the manual PR handoff. The user's confirmation of acceptance authorizes the next phase through Phase 14.
+The user owns all Git and GitHub operations, including read-only checks, branching, staging, commits, pushes, and PR creation, merging, and acceptance. Agents work on local files and run local project checks. Use task IDs `P{phase}-Tnn`, verification IDs `P{phase}-Vnn`, acceptance IDs `P{phase}-Ann`, and handoff IDs `P{phase}-Hnn`. Use the phase identifier as shown in the roadmap, including `06A`. Track `Not started / In progress / Blocked / Ready for manual PR / Accepted` and tests/build status. Once validation passes, stop at the manual PR handoff. The user's confirmation of acceptance authorizes the next phase through Phase 14.
 
 ## 9. Detailed development roadmap
 
@@ -279,11 +279,35 @@ The user owns all Git and GitHub operations, including read-only checks, branchi
 - [ ] P06-T07 — Provide duplicate-place detection and location merge preview preserving existing references.
 - [ ] P06-V01 — Mecca, Medina, Cave of Thawr, Quba and one unknown-location sample; reference/historical camera equality; wrong-order coordinate rejection.
 - [ ] P06-A01 — Admin adds accurate or honestly approximate points in seconds rather than manually guessing pixel placement.
-- [ ] P06-H01 — Manual PR checkpoint; stop.
+- [ ] P06-H01 — Manual PR checkpoint. Wait for the owner's acceptance before starting Phase 06A.
+
+### Phase 06A — Public Location Rendering & Label Customization
+
+**Entry:** Owner confirms acceptance of the Phase 06 PR.  
+**Status:** Not started. Implementation awaits Phase 06 PR acceptance.
+
+#### Shared rendering and public map
+
+- [ ] P06A-T01 — Share rendering across admin and public maps using the existing MapLibre instance, typed repositories and snapshots. Render historical points, polygons and uncertainty radii or areas with stable feature IDs and WGS 84 coordinates in `[longitude, latitude]` order. Keep modern references separate and locations with unknown historical geometry searchable without a map marker. Update GeoJSON layers in place, cluster dense points and verify performance with thousands of records. Preserve the camera and selection across updates and basemap switches.
+- [ ] P06A-T02 — Load historical locations from the published snapshot on public map refresh. Keep nearby landmarks independently selectable. Show name, category, period, confidence, accuracy, notes and available citations, with graceful handling of missing details. Add compact location and label toggles and category filters to the public map and admin preview. Preserve visibility preferences during map interactions.
+- [ ] P06A-T03 — Draw saved location names anchored to their historical geometry in Arabic by default, with optional English and proper RTL rendering. Use configurable priority, collision handling and zoom ranges to keep names readable against Natural Earth terrain. Keep places accessible through markers and lists when their labels are hidden or overlap.
+
+#### Customization and publishing
+
+- [ ] P06A-T04 — Reuse Phase 05 label controls and provide configurable marker color, size, opacity, shape or approved icon, outline color and width, visibility, and selected and hovered states. Support label color, size, weight, opacity, halo, anchor, offset, visibility, priority and zoom range. Resolve reusable global defaults, category styles and individual overrides in that order. Keep confidence and uncertainty distinguishable across styles.
+- [ ] P06A-T05 — Preview geometry, names and styles before save, and compare unsaved edits, saved drafts and published appearance. Use the existing revision-checked JSON workflow for diff review, conflict recovery, deterministic export and rollback of published visual configurations. Publish a validated location and its styles together while preserving safeguards for unrelated records. The admin's explicit Publish action approves the validated revision for public display. The public map reads only the published snapshot and refreshes to pick up publication or rollback. Phase 12 retains the record-level editorial workflow. Keep schema additions additive, validated, documented and backward-compatible. Use the pinned dependencies and existing storage architecture.
+
+- [ ] P06A-V01 — Create `مكة المكرمة` in `/admin`, set its historical coordinates, style its marker and label, verify the unsaved preview, save and reload, and compare the draft against the published view. Publish and refresh the public map. Confirm marker placement, the Arabic name, site details and citations.
+- [ ] P06A-V02 — Verify coordinate order, alignment and camera stability across basemaps, pan, zoom and resize. Test nearby landmarks, polygons and uncertainty overlays, unknown positions, approximate and disputed geometry, style inheritance, label collision and zoom limits, layer toggles and category filters.
+- [ ] P06A-V03 — Verify draft isolation, save and reload, publication and rollback, conflicts, invalid style values, missing references, deterministic exports and existing dataset compatibility. Run the shared pinned verification gate and map calibration checks. Review Chromium at 1440 × 900, 390 × 844 and 320 × 640 for Arabic RTL, touch, keyboard navigation, screen-reader labels, visible focus, reduced motion and recovery from map or tile failures.
+- [ ] P06A-A01 — Published historical points and polygons appear at their recorded positions with readable names and accessible evidence. Unknown, approximate and disputed positions retain their distinct treatment.
+- [ ] P06A-A02 — Admins can preview marker and label edits before saving and compare drafts with published appearance. Global, category and individual styles resolve consistently, and dense locations remain discoverable.
+- [ ] P06A-A03 — Publication and rollback update the public map after refresh. Unsaved changes and saved drafts stay private, and existing data remains compatible.
+- [ ] P06A-H01 — Record verification evidence and stop at the owner's manual PR checkpoint. Wait for acceptance before starting Phase 07.
 
 ### Phase 07 — Historical Regions, Names and Time-Sensitive Borders
 
-**Entry:** Phase 06 accepted + authorization.
+**Entry:** Owner confirms acceptance of the Phase 06A PR.
 
 - [ ] P07-T01 — Region model: historic name, valid era/date, multilingual alternative names, label anchor, optional approximate area, confidence and citations.
 - [ ] P07-T02 — Region editing: add/move/remove polygon vertices, close ring, detect self-intersections and restore previous version.
@@ -407,11 +431,11 @@ Mark every step Pass/Fail/Blocked with evidence; any core failure blocks final a
 4. Inspect map loading bytes, source license attribution and raster quality at zoomed terrain.
 5. Switch from Historical to Reference mode while preserving center, zoom, bearing and selection.
 6. Search for modern Mecca in reference mode, copy coordinates and preview a marker in historical mode.
-7. Save Mecca as a historic site with a modern reference centroid and explicit confidence/citation.
-8. Add Cave of Thawr separately and inspect the shorter local distance between their reference points.
-9. Add Quba, Medina, Badr, Uhud and a location with unknown coordinates.
+7. Save `مكة المكرمة` as a historic site with a modern reference centroid, separately sourced historical geometry, and explicit confidence and citations. Preview the historical marker, Arabic name and configured appearance before saving. Reload the admin, compare the saved draft with the published view, publish it and verify its marker, name, details and citations on the refreshed public map.
+8. Add Cave of Thawr separately and inspect the shorter local distance between its reference point and Mecca's. After publishing both sites, verify their historical markers are independently selectable.
+9. Add Quba, Medina, Badr, Uhud and a location with unknown coordinates. Check that published historical locations with geometry appear according to the active layer settings and that the unlocated record stays searchable without a marker.
 10. Create a large, faint `الحجاز` region label without inventing a precise border.
-11. Change label language, size, opacity, halo and min/max zoom; verify no overlapping unreadable clusters.
+11. Change label language, size, opacity, halo and min/max zoom. Check marker and label styling at the global, category and location levels, independent layer toggles, category filters and readable placement at regional and close zooms.
 12. Adjust map saturation/contrast and separate sea tint; verify coordinates and IDs remain unchanged.
 13. Add two historical characters with stable comparison colors and citations.
 14. Add the Hijrah event **once**, with independent participant roles and location associations.
@@ -426,7 +450,7 @@ Mark every step Pass/Fail/Blocked with evidence; any core failure blocks final a
 23. Verify no marker moves across an undrawn gap or claims a historically exact travel timestamp.
 24. Turn on reduced motion, operate playback and cards fully with keyboard and touch.
 25. Test missing route geometry, unknown event dates, spanning intervals and a person with several journeys.
-26. Edit a sourced point, inspect draft diff, reject unsupported claim and publish approved revision.
+26. Edit a sourced point and its appearance, inspect the draft diff, reject unsupported claims and publish the approved revision. Verify the public map shows the previous version before publication, the new version after publication and refresh, and the restored version after rollback and refresh.
 27. Simulate corrupt JSON, stale concurrent save, missing map tiles and failed reference geocoder; verify graceful recovery.
 28. Export the canonical dataset, validate stable IDs and schema compatibility, and re-import dry-run.
 29. Verify the original image, original Explorer repository and unapproved historical records are untouched.

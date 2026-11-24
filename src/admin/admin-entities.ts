@@ -23,6 +23,7 @@ export type Entity = {
   section: AdminSection;
   record: StudioRecord;
   name: { ar: string; en?: string };
+  aliases?: string[];
   date?: HistoricalDate;
   isDraft: boolean;
 };
@@ -60,11 +61,18 @@ function entityName(record: StudioRecord): Entity["name"] {
 
 export function listEntities(dataset: StudioDataset, diff: RecordDiff[]): Entity[] {
   const changed = new Set(diff.map(({ collection, id }) => entityKey(collection, id)));
+  const aliases = new Map<string, string[]>();
+  for (const { locationId, name } of dataset.collections["location-names"]) {
+    const names = aliases.get(locationId) ?? [];
+    names.push(name);
+    aliases.set(locationId, names);
+  }
   return adminSections.flatMap(section => section.collections.map(collection =>
     dataset.collections[collection].map(record => {
       const key = entityKey(collection, record.id);
       return {
         key, collection, section, record, name: entityName(record),
+        aliases: collection === "locations" ? aliases.get(record.id) : undefined,
         date: "date" in record ? record.date : "validDuring" in record ? record.validDuring : undefined,
         isDraft: changed.has(key) || (collection !== "map-styles" && collection !== "label-styles" && record.editorialStatus === "draft"),
       };
@@ -78,7 +86,7 @@ function normalized(value: string) {
 
 export function matchesEntity(entity: Entity, search: string) {
   const query = normalized(search);
-  return [entity.name.ar, entity.name.en ?? "", entity.record.id].some(value => normalized(value).includes(query));
+  return [entity.name.ar, entity.name.en ?? "", entity.record.id, ...(entity.aliases ?? [])].some(value => normalized(value).includes(query));
 }
 
 export function datePrecision(date: HistoricalDate): DatePrecision {

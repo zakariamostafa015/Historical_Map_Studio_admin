@@ -72,6 +72,20 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (active) stage(active, upsertStudioRecord(dataset, collection, record));
   }
 
+  function stageLocation(next: StudioDataset): boolean {
+    if (!confirmed || !dataset || locked.current || conflict) return false;
+    const validation = validateDataset(next);
+    if (!validation.ok) {
+      setNotice({ kind: "error", message: "راجع الحقول المرتبطة بالموقع.", issues: validation.issues });
+      return false;
+    }
+    if (!session.current) attachSession(new StudioEditingSession(confirmed));
+    if (!session.current) return false;
+    stage(session.current, next);
+    setNotice(undefined);
+    return true;
+  }
+
   function changeLabel(id: string, label: MapRecord["label"]) {
     const record = dataset?.collections.maps.find(map => map.id === id);
     if (record) changeRecord("maps", { ...record, label });
@@ -226,7 +240,7 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
     canSave: writable && !!working && !issues.length && !busy && !conflict,
     canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length && !busy && !conflict,
-    changeLabel, changeRecord, setAppearanceDefault, save, publish, discard, download, loadLatest, reapply,
+    changeLabel, changeRecord, stageLocation, setAppearanceDefault, save, publish, discard, download, loadLatest, reapply,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },
   };

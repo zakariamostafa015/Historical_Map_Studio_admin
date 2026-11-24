@@ -30,6 +30,8 @@ Open [the Studio](http://127.0.0.1:3000). For later shells, repeat the PATH line
 
 ## Map workspace
 
+In `/admin`, open **المواقع** and choose **إضافة موقع** to look up an offline reference or enter a location manually. Review and confirm each reference before saving. Historical geometry has separate fields for coordinates, evidence, and uncertainty. [Location editor guide](docs/admin-user-guide.md)
+
 - **Historical** shows label-free regional terrain. Above camera zoom 5 the same imagery is enlarged. Use **إعادة العرض الإقليمي** to return to the regional view.
 - **Reference** requests the current viewport from OpenStreetMap Standard and offers local search over seven approximate reference points. If tile requests fail, search, selection, and coordinate copy still work in the open workspace. [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/) · [Attribution and license](https://www.openstreetmap.org/copyright)
 - Click or tap the map to select and copy a WGS 84 point. With the keyboard, move the focused map with the arrow keys, then use **تحديد المركز ونسخه**. Coordinates copy in `[longitude, latitude]` order.

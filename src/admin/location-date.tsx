@@ -1,0 +1,92 @@
+import { useState } from "react";
+import type { DatePoint, HistoricalDate } from "../domain/data-values";
+import { readDecimal, unknownDate } from "./location-draft";
+
+function DatePointFields({ label, value, onChange }: { label: string; value: DatePoint; onChange: (next: DatePoint) => void }) {
+  const [yearText, setYearText] = useState(String(value.year || ""));
+  return (
+    <fieldset className="admin-stack">
+      <legend>{label}</legend>
+      <div className="admin-style-fields">
+        <label className="admin-field">الدقة
+          <select value={value.precision} onChange={event => {
+            const precision = event.target.value;
+            const year = value.year;
+            const month = "month" in value ? value.month : 0;
+            if (precision === "year") onChange({ precision, year });
+            if (precision === "month") onChange({ precision, year, month });
+            if (precision === "day") onChange({ precision, year, month, day: "day" in value ? value.day : 0 });
+          }}><option value="year">سنة</option><option value="month">شهر</option><option value="day">يوم</option></select>
+        </label>
+        <label className="admin-field">السنة
+          <input dir="ltr" inputMode="text" value={yearText} onChange={event => {
+            setYearText(event.target.value);
+            onChange({ ...value, year: readDecimal(event.target.value) ?? 0 });
+          }} />
+        </label>
+        {"month" in value && <label className="admin-field">الشهر
+          <input dir="ltr" inputMode="numeric" value={value.month || ""} onChange={event => onChange({ ...value, month: readDecimal(event.target.value) ?? 0 })} />
+        </label>}
+        {"day" in value && <label className="admin-field">اليوم
+          <input dir="ltr" inputMode="numeric" value={value.day || ""} onChange={event => onChange({ ...value, day: readDecimal(event.target.value) ?? 0 })} />
+        </label>}
+      </div>
+    </fieldset>
+  );
+}
+
+export function LocationDateFields({ value, onChange, label, optional }: {
+  value?: HistoricalDate; onChange: (value: HistoricalDate | undefined) => void; label: string; optional?: boolean;
+}) {
+  const emptyPoint = { precision: "year", year: 0 } as const;
+  const kind = value?.kind ?? (optional ? "unset" : "unknown");
+  const current = value ?? unknownDate;
+  const calendar = current.calendar ?? "hijri";
+  const certainty = current.kind === "unknown" ? "unknown" : current.certainty;
+  const common = { calendar, originalText: current.originalText, certainty };
+  return (
+    <fieldset className="admin-stack">
+      <legend>{label}</legend>
+      <div className="admin-style-fields">
+        <label className="admin-field">نوع الفترة
+          <select value={kind} onChange={event => {
+            switch (event.target.value) {
+              case "unset": onChange(undefined); break;
+              case "point": onChange({ ...common, kind: "point", date: current.kind === "range" ? current.start : emptyPoint }); break;
+              case "range": onChange({ ...common, kind: "range", start: current.kind === "point" ? current.date : emptyPoint, end: emptyPoint }); break;
+              default: onChange({ ...unknownDate, calendar: current.calendar, originalText: current.originalText });
+            }
+          }}>
+            {optional && <option value="unset">غير محددة</option>}
+            <option value="unknown">غير معروفة</option><option value="point">تاريخ واحد</option><option value="range">نطاق زمني</option>
+          </select>
+        </label>
+        {value && <label className="admin-field">التقويم
+          <select value={value.calendar ?? ""} onChange={event => {
+            const next = event.target.value as "hijri" | "gregorian" | "";
+            if (value.kind === "unknown") onChange({ ...value, calendar: next || null });
+            else if (next) onChange({ ...value, calendar: next, estimatedOverlap: undefined });
+          }}>
+            {value.kind === "unknown" && <option value="">غير معروف</option>}
+            <option value="hijri">هجري</option><option value="gregorian">ميلادي</option>
+          </select>
+        </label>}
+      </div>
+      {value?.kind === "point" && <DatePointFields label="التاريخ" value={value.date}
+        onChange={date => onChange({ ...value, date, estimatedOverlap: undefined })} />}
+      {value?.kind === "range" && <>
+        <DatePointFields label="بداية الفترة" value={value.start} onChange={start => onChange({ ...value, start, estimatedOverlap: undefined })} />
+        <DatePointFields label="نهاية الفترة" value={value.end} onChange={end => onChange({ ...value, end, estimatedOverlap: undefined })} />
+      </>}
+      {value && <label className="admin-field">نص التاريخ في المصدر
+        <input value={value.originalText ?? ""} onChange={event => onChange({ ...value, originalText: event.target.value || null })} />
+      </label>}
+      {value && value.kind !== "unknown" && <label className="admin-field">يقين التاريخ
+        <select value={value.certainty} onChange={event => onChange({ ...value, certainty: event.target.value as typeof certainty })}>
+          <option value="unknown">غير معروف</option><option value="stated">مذكور في المصدر</option>
+          <option value="approximate">تقريبي</option><option value="disputed">مختلف عليه</option>
+        </select>
+      </label>}
+    </fieldset>
+  );
+}

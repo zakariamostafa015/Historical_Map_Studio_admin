@@ -107,6 +107,13 @@
   box-shadow: 0 0 0 2px var(--color-ink);
   pointer-events: none;
 }
+.selected-point-draggable { pointer-events: auto; cursor: grab; width: 44px; height: 44px; }
+.map-location-chooser { max-height: 15rem; overflow: auto; }
+.map-location-legend { display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
+.map-location-legend li { display: flex; align-items: center; gap: .35rem; }
+.map-location-legend li::before { content: ""; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: #164735; }
+.map-location-legend li[data-kind="modern"]::before { background: #2a627f; }
+.map-location-legend li[data-kind="uncertainty"]::before { border-radius: .1rem; border: 1px dashed #92591a; background: #ae722325; }
 
 .map-feedback, .coordinates-bar {
   gap: .4rem 1rem;

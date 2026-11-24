@@ -57,7 +57,7 @@ export function reviewDraftChanges(changes: RecordDiff[], dataset: StudioDataset
     const base = changeBase(change);
     return {
       ...change, latest,
-      blocked: before ? !latest : (!!latest && !newSettings) ||
+      blocked: before ? !latest || (!after && !equal(before, latest)) : (!!latest && !newSettings) ||
         (collection === "settings" && !latest && dataset.collections.settings.length > 0),
       overlapping: !!latest && overlaps(base, after, latest),
       fields: changedFields(base, after),
@@ -75,6 +75,7 @@ export function reapplyDraftChanges(dataset: StudioDataset, changes: ReviewItem[
       const index = records.findIndex(record => record.id === id);
       records[index] = merge(changeBase(change), after, latest) as StudioRecord;
     }
+    if (latest && !after) records.splice(records.findIndex(record => record.id === id), 1);
   }
   return result;
 }

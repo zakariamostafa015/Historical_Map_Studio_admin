@@ -1,0 +1,249 @@
+import { useMemo, useState } from "react";
+import { Star } from "lucide-react";
+import { canonicalJson } from "../domain/data-transfer";
+import type { Position } from "../domain/data-values";
+import type { StudioDataset } from "../domain/studio-data";
+import { normalizePlaceName, placeCategories, type PlaceCandidate } from "../services/places/search";
+import { editorialLabels } from "./admin-entities";
+import { ValidatedText } from "./editor-fields";
+import { LocationDateFields } from "./location-date";
+import { newRecordMetadata, findLocationDuplicates, locationMergeReferences, unknownDate, type Location, type LocationEvidence, type LocationSourceDraft } from "./location-draft";
+import { CitationChoices, LocationSourceFields } from "./location-evidence";
+import { acceptModernReference, emptyModernReference, formGeometry, materializeLocation, setManualModernPoint, type LocationForm, type MapTarget } from "./location-form";
+import { LocationAreaFields, LocationPointFields } from "./location-geometry";
+import { LocationReferenceSearch } from "./location-reference";
+import type { AdminDraft } from "./use-admin-draft";
+
+export type LocationPreview = { geometry: NonNullable<Location["geometry"]>; kind: "historical" | "modern" | "uncertainty" };
+
+const accuracyLabels = { precise: "دقيقة", approximate: "تقريبية", disputed: "مختلف عليها", unknown: "غير معروفة" };
+const confidenceLabels = { documented: "موثّق", approximate: "تقريبي", disputed: "مختلف عليه", illustrative: "تصوّري", unknown: "غير معروف" };
+const emptyProvenance = { description: "", citationIds: [] };
+
+function LocationDuplicates({ dataset, form }: { dataset: StudioDataset; form: LocationForm }) {
+  const geometry = formGeometry(form);
+  const location = { ...form.record, geometry };
+  const matches = findLocationDuplicates(dataset, location, form.aliases);
+  if (!matches.length) return null;
+  return (
+    <details className="admin-change">
+      <summary>مواقع متشابهة ({matches.length})</summary>
+      <p className="admin-note">افحص الأسماء والموقع والمراجع قبل اعتماد أي دمج.</p>
+      {matches.slice(0, 25).map(({ record, sameName, nearby }) => (
+        <details key={record.id} className="admin-change">
+          <summary>معاينة دمج مع {record.name.ar}</summary>
+          <p>{[sameName && "اسم مشترك", nearby && "نقطتان متقاربتان من الفئة نفسها"].filter(Boolean).join(" · ")}</p>
+          <div className="admin-comparison">
+            <div><h4>الموقع الحالي</h4><pre dir="ltr">{canonicalJson(location)}</pre></div>
+            <div><h4>الموقع المطابق</h4><pre dir="ltr">{canonicalJson(record)}</pre></div>
+          </div>
+          <h4>المراجع المرتبطة بالموقعين</h4>
+          <ul>{locationMergeReferences(dataset, record.id, location.id).map(({ collection, id }) => (
+            <li key={`${collection}:${id}`}><bdi dir="ltr">{collection} / {id}</bdi></li>
+          ))}</ul>
+          <p className="admin-note">معاينة للقراءة فقط. تبقى المعرّفات والمراجع محفوظة.</p>
+        </details>
+      ))}
+    </details>
+  );
+}
+
+export function LocationEditor({ form, dataset, state, onChange, onReview, onMap, onPreview, onMapPreview, onCancel, favorite, onFavorite }: {
+  form: LocationForm; dataset: StudioDataset; state: AdminDraft; onChange: (form: LocationForm) => void;
+  onReview: () => void; onMap: (target: MapTarget) => void; onPreview: (preview: LocationPreview) => void;
+  onCancel: () => void; favorite?: boolean; onFavorite?: () => void;
+  onMapPreview?: () => void;
+}) {
+  const [error, setError] = useState("");
+  const { record } = form;
+  const modern = record.modernReference ?? emptyModernReference;
+  const provenance = record.coordinateProvenance ?? emptyProvenance;
+  const citations = useMemo(() => Array.from(new Map([...dataset.collections.citations,
+    ...form.evidence.map(entry => entry.citation)].map(citation => [citation.id, citation])).values()), [dataset, form.evidence]);
+  const historicalCitations = citations.filter(citation => !citation.sourceId.startsWith("gazetteer-"));
+  const sources = useMemo(() => Array.from(new Map([...dataset.collections.sources,
+    ...form.evidence.flatMap(entry => entry.source ?? [])].map(source => [source.id, source])).values()), [dataset, form.evidence]);
+  const query = normalizePlaceName(record.name.ar);
+  const aliasSuggestions = query.length < 2 ? [] : dataset.collections["location-names"].filter(alias =>
+    alias.locationId !== record.id && alias.citationIds.length && normalizePlaceName(alias.name).startsWith(query) &&
+    !form.aliases.some(row => row.name === alias.name && row.language === alias.language)).slice(0, 5);
+
+  function update(recordChanges: Partial<Location>) {
+    onChange({ ...form, record: { ...record, ...recordChanges }, dirty: true });
+  }
+
+  function addEvidence(evidence: LocationEvidence, sourceDraft: LocationSourceDraft) {
+    const next = { ...record };
+    const { target } = sourceDraft;
+    const id = evidence.citation.id;
+    if (target === "location") next.citationIds = [...record.citationIds, id];
+    if (target === "history") next.coordinateProvenance = { ...provenance, citationIds: [...provenance.citationIds, id] };
+    if (target === "modern") next.modernReference = { ...modern, citationIds: [...modern.citationIds, id] };
+    onChange({ ...form, record: next, sourceDraft, evidence: [...form.evidence, evidence], modernEnabled: form.modernEnabled || target === "modern", dirty: true });
+  }
+
+  function previewCandidate(candidate: PlaceCandidate) {
+    onChange({ ...form, candidate });
+    onPreview({ kind: "modern", geometry: { type: "Point", coordinates: candidate.position } });
+  }
+
+  function previewPoint(kind: "historical" | "modern", coordinates: Position) {
+    onPreview({ kind, geometry: { type: "Point", coordinates } });
+  }
+
+  function review() {
+    try {
+      const next = materializeLocation(dataset, form);
+      if (state.stageLocation(next)) { setError(""); onReview(); }
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "تعذّرت مراجعة الموقع.");
+    }
+  }
+
+  return (
+    <form className="admin-stack" onSubmit={event => { event.preventDefault(); review(); }}>
+      <div className="admin-record-heading">
+        <div><h3 dir="auto">{record.name.ar.trim() || "موقع جديد"}</h3>
+          <p className="admin-note">{editorialLabels[record.editorialStatus]} · المراجعة {record.revision}</p></div>
+        {onFavorite && <button type="button" className="admin-icon-button" aria-label="المفضلة" aria-pressed={favorite} onClick={onFavorite}>
+          <Star fill={favorite ? "currentColor" : "none"} aria-hidden="true" />
+        </button>}
+      </div>
+      <fieldset className="admin-stack" disabled={state.busy || !!state.conflict}>
+        <legend>تعريف الموقع</legend>
+        <ValidatedText label="اسم الموقع بالعربية" language="ar" value={record.name.ar} required
+          onChange={ar => update({ name: { ...record.name, ar } })} />
+        <ValidatedText label="اسم الموقع بالإنجليزية" language="en" value={record.name.en ?? ""}
+          onChange={en => update({ name: { ar: record.name.ar, en: en.trim() ? en : undefined } })} />
+        <label className="admin-field">فئة الموقع
+          <select value={record.featureType} onChange={event => update({ featureType: event.target.value })}>
+            {Object.entries(placeCategories).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            {!Object.hasOwn(placeCategories, record.featureType) && <option value={record.featureType}>{record.featureType}</option>}
+          </select>
+        </label>
+        <LocationReferenceSearch candidate={form.candidate} onPreview={previewCandidate}
+          onConfirm={candidate => onChange({ ...acceptModernReference(form, candidate), candidate: undefined })} />
+        <details className="admin-change" open={form.modernEnabled ? true : undefined}>
+          <summary>المرجع الحديث</summary>
+          <div className="admin-stack">
+            <label className="admin-checkbox"><input type="checkbox" checked={form.modernEnabled}
+              onChange={event => onChange({ ...form, modernEnabled: event.target.checked, dirty: true })} /> حفظ مرجع حديث</label>
+            {form.modernEnabled && <>
+              <p className="admin-note">يحفظ المرجع الحديث في حقل مستقل عن الموضع التاريخي.</p>
+              <ValidatedText label="اسم المرجع الحديث بالعربية" language="ar" value={modern.name.ar}
+                onChange={ar => update({ modernReference: { ...modern, name: { ...modern.name, ar } } })} />
+              <ValidatedText label="اسم المرجع الحديث بالإنجليزية" language="en" value={modern.name.en ?? ""}
+                onChange={en => update({ modernReference: { ...modern, name: { ...modern.name, en: en.trim() ? en : undefined } } })} />
+              <LocationPointFields label="النقطة المرجعية الحديثة" value={form.modernPoint} onMap={() => onMap("modern")}
+                onChange={point => onChange(setManualModernPoint(form, point))} onPreview={point => previewPoint("modern", point)} />
+              <CitationChoices label="استشهادات المرجع الحديث" citations={citations} value={modern.citationIds}
+                onChange={citationIds => update({ modernReference: { ...modern, citationIds } })} />
+            </>}
+          </div>
+        </details>
+        <fieldset className="admin-stack">
+          <legend>الموضع التاريخي</legend>
+          <label className="admin-field">نوع الهندسة التاريخية
+            <select value={form.shape} onChange={event => onChange({ ...form, shape: event.target.value as LocationForm["shape"], dirty: true })}>
+              <option value="unknown">موضع غير معروف</option><option value="point">نقطة</option><option value="area">مضلع</option>
+            </select>
+          </label>
+          {form.shape === "point" && <LocationPointFields label="النقطة التاريخية" value={form.point} onMap={() => onMap("point")}
+            onPreview={point => previewPoint("historical", point)} onChange={point => onChange({ ...form, point, dirty: true })} />}
+          {form.shape === "area" && <LocationAreaFields label="المساحة التاريخية" target="area" form={form} onChange={onChange}
+            onMap={onMap} onPreview={geometry => onPreview({ kind: "historical", geometry })} />}
+          <div className="admin-style-fields">
+            <label className="admin-field">دقة الموضع
+              <select value={form.shape === "unknown" ? "unknown" : record.accuracy} disabled={form.shape === "unknown"}
+                onChange={event => update({ accuracy: event.target.value as Location["accuracy"] })}>
+                {Object.entries(accuracyLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+            <label className="admin-field">درجة التوثيق
+              <select value={record.confidence} onChange={event => update({ confidence: event.target.value as Location["confidence"] })}>
+                {Object.entries(confidenceLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+          </div>
+          {form.shape !== "unknown" && <>
+            <label className="admin-field">مصدر الإحداثيات التاريخية
+              <textarea rows={2} dir="auto" value={provenance.description} onChange={event => update({
+                coordinateProvenance: { ...provenance, description: event.target.value },
+              })} />
+            </label>
+            <CitationChoices label="استشهادات الإحداثيات التاريخية" citations={historicalCitations} value={provenance.citationIds}
+              onChange={citationIds => update({ coordinateProvenance: { ...provenance, citationIds } })} />
+          </>}
+          <details className="admin-change">
+            <summary>مساحة عدم اليقين</summary>
+            <div className="admin-stack">
+              {(form.shape === "point" || form.radius) && <label className="admin-field">نصف قطر عدم اليقين بالأمتار
+                <input dir="ltr" inputMode="decimal" value={form.radius} onChange={event => onChange({ ...form, radius: event.target.value, dirty: true })} />
+              </label>}
+              <LocationAreaFields label="مساحة عدم اليقين" target="uncertainty" form={form} onChange={onChange} onMap={onMap}
+                onPreview={geometry => onPreview({ kind: "uncertainty", geometry })} />
+            </div>
+          </details>
+        </fieldset>
+        <details className="admin-change">
+          <summary>الأسماء البديلة والفترة والملاحظات</summary>
+          <div className="admin-stack">
+            <LocationDateFields label="فترة استخدام الموقع" optional value={record.validDuring} onChange={validDuring => update({ validDuring })} />
+            {form.aliases.map((alias, index) => {
+              const changeAlias = (changes: Partial<typeof alias>) => onChange({ ...form, dirty: true,
+                aliases: form.aliases.map(row => row.id === alias.id ? { ...row, ...changes } : row) });
+              return <fieldset key={alias.id} className="admin-stack admin-change">
+                <legend>اسم بديل {index + 1}</legend>
+                <label className="admin-field">الاسم البديل<input value={alias.name} dir="auto" onChange={event => changeAlias({ name: event.target.value })} /></label>
+                <div className="admin-style-fields">
+                  <label className="admin-field">رمز اللغة<input value={alias.language} dir="ltr" onChange={event => changeAlias({ language: event.target.value })} /></label>
+                  <label className="admin-field">رمز نظام الكتابة<input value={alias.script} dir="ltr" onChange={event => changeAlias({ script: event.target.value })} /></label>
+                </div>
+                <LocationDateFields label="فترة استخدام الاسم" value={alias.validDuring} onChange={validDuring => changeAlias({ validDuring: validDuring ?? unknownDate })} />
+                <CitationChoices label="استشهادات الاسم" citations={historicalCitations} value={alias.citationIds}
+                  onChange={citationIds => changeAlias({ citationIds })} />
+                <button type="button" className="admin-button" onClick={() => onChange({ ...form, dirty: true,
+                  aliases: form.aliases.filter(row => row.id !== alias.id) })}>إزالة الاسم البديل من المسودة</button>
+              </fieldset>;
+            })}
+            <button type="button" className="admin-button" onClick={() => onChange({ ...form, dirty: true, aliases: [...form.aliases, {
+              ...newRecordMetadata(`location-name-${crypto.randomUUID()}`), locationId: record.id, name: "", language: "ar",
+              script: "Arab", validDuring: unknownDate, citationIds: [],
+            }] })}>إضافة اسم بديل</button>
+            {aliasSuggestions.length > 0 && <div className="admin-stack">
+              <p>أسماء موثقة مشابهة</p>
+              {aliasSuggestions.map(alias => <button key={alias.id} type="button" className="admin-button" onClick={() => onChange({
+                ...form, dirty: true, aliases: [...form.aliases, { ...alias, ...newRecordMetadata(`location-name-${crypto.randomUUID()}`), locationId: record.id }],
+              })}>{alias.name}</button>)}
+            </div>}
+            <label className="admin-field">ملاحظات بالعربية<textarea rows={2} value={record.notes?.ar ?? ""} onChange={event => update({
+              notes: event.target.value.trim() || record.notes?.en ? { ...record.notes, ar: event.target.value } : undefined,
+            })} /></label>
+            <label className="admin-field">ملاحظات بالإنجليزية<textarea rows={2} dir="ltr" value={record.notes?.en ?? ""} onChange={event => update({
+              notes: event.target.value.trim() || record.notes?.ar ? { ar: record.notes?.ar ?? "", en: event.target.value.trim() ? event.target.value : undefined } : undefined,
+            })} /></label>
+          </div>
+        </details>
+        <CitationChoices label="استشهادات وصف الموقع" citations={historicalCitations} value={record.citationIds}
+          onChange={citationIds => update({ citationIds })} />
+        <LocationSourceFields sources={sources} onAdd={addEvidence} draft={form.sourceDraft}
+          onChange={sourceDraft => onChange({ ...form, sourceDraft })} />
+        <details className="admin-change">
+          <summary>الوسائط المرتبطة ({record.mediaIds?.length ?? 0})</summary>
+          {dataset.collections.media.length ? dataset.collections.media.map(media => (
+            <label className="admin-checkbox" key={media.id}><input type="checkbox" checked={!!record.mediaIds?.includes(media.id)}
+              onChange={event => update({ mediaIds: event.target.checked ? [...(record.mediaIds ?? []), media.id] : record.mediaIds?.filter(id => id !== media.id) })} />
+              {media.title.ar}</label>
+          )) : <p className="admin-note">لا توجد وسائط في مساحة العمل.</p>}
+        </details>
+        <LocationDuplicates dataset={dataset} form={form} />
+      </fieldset>
+      {error && <p className="admin-field-error" role="alert">{error}</p>}
+      <div className="admin-actions">
+        <button type="submit" className="admin-button admin-primary" disabled={!form.dirty || state.busy || !!state.conflict}>مراجعة وحفظ الموقع</button>
+        {onMapPreview && <button type="button" className="admin-button" onClick={onMapPreview}>عرض معاينة الخريطة</button>}
+        <button type="button" className="admin-button" onClick={onCancel}>إغلاق محرر الموقع</button>
+      </div>
+    </form>
+  );
+}

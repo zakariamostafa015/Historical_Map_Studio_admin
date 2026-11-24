@@ -19,13 +19,14 @@ export function DatePrecisionInput({ value, onChange }: {
   );
 }
 
-export function EntityPicker({ entities, section, selected, preferences, onSection, onSelect, isLoading }: {
+export function EntityPicker({ entities, section, selected, preferences, onSection, onSelect, onAddLocation, isLoading }: {
   entities: Entity[];
   section: AdminSection;
   selected: string | null;
   preferences: PickerPreferences;
   onSection: (section: AdminSection) => void;
   onSelect: (entity: Entity) => void;
+  onAddLocation?: () => void;
   isLoading: boolean;
 }) {
   const [search, setSearch] = useState("");
@@ -56,6 +57,7 @@ export function EntityPicker({ entities, section, selected, preferences, onSecti
             }}>{item.label}</button>
         ))}
       </nav>
+      {section.id === "locations" && onAddLocation && <button type="button" className="admin-button admin-primary" onClick={onAddLocation}>إضافة موقع</button>}
       <label className="admin-field">
         البحث في السجلات
         <input type="search" value={search} onChange={event => setSearch(event.target.value)} dir="auto" />
@@ -84,6 +86,7 @@ export function EntityPicker({ entities, section, selected, preferences, onSecti
                 <span dir="auto">{entity.name.ar.trim() || entity.record.id}</span>
                 <small>
                   {entity.section.label} · {entity.isDraft ? "مسودة" : editorialLabels[entity.record.editorialStatus]}
+                  {entity.collection === "locations" && "geometry" in entity.record && !entity.record.geometry && " · الموضع غير معروف"}
                 </small>
               </button>
             </li>

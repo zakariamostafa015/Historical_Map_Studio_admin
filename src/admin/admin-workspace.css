@@ -106,14 +106,17 @@
   min-height: 44px;
   font-size: 1rem;
 }
-.admin-field input, .admin-field select {
+.admin-field input, .admin-field select, .admin-field textarea {
   width: 100%;
   padding: .3rem .5rem;
   background: #fffdf6;
   border: 1px solid var(--color-muted);
   border-radius: .3rem;
 }
-.admin-field input[aria-invalid="true"] { border-color: #8a3328; }
+.admin-field input[aria-invalid="true"], .admin-field textarea[aria-invalid="true"] { border-color: #8a3328; }
+.admin-field textarea { min-width: 0; min-height: 44px; resize: vertical; }
+.admin-location-map-actions { margin-block-end: .55rem; }
+.admin-location-map-actions > button { justify-self: start; }
 .admin-field input[type="range"] { padding-inline: .2rem; accent-color: var(--color-ink); }
 .admin-field input[type="color"] { width: 4.5rem; }
 .admin-field-error { color: #8a3328; }
