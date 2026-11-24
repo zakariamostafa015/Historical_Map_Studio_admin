@@ -12,6 +12,12 @@ import {
 } from "./admin-entities";
 import { DraftFeedback, DraftPanel, ExportPanel } from "./draft-panel";
 import { EntityPicker } from "./entity-picker";
+import { LocationEditor, type LocationPreview } from "./location-editor";
+import { DrawnVertices } from "./location-geometry";
+import { createLocationForm, formGeometry, setMapCoordinate, type LocationForm, type MapTarget } from "./location-form";
+import { readDecimal, readLocationPoint, readLocationPolygon, type Location } from "./location-draft";
+import { inLocationMap, locationRadius, type LocationOverlay } from "../map/location-layers";
+import type { Position } from "../domain/data-values";
 import { RecordInspector } from "./record-inspector";
 import { StyleEditor, type StyleTab } from "./style-editor";
 import { useAdminDraft } from "./use-admin-draft";
@@ -19,6 +25,8 @@ import { useCompactAdmin, WorkspacePanel } from "./workspace-layout";
 
 type InspectorView = "selection" | "changes";
 type SelectionHistory = { entries: (MapSelection | null)[]; index: number };
+const noLocations: Location[] = [];
+const noVertices: Position[] = [];
 
 function AdminWorkspace() {
   const compact = useCompactAdmin();
@@ -32,6 +40,10 @@ function AdminWorkspace() {
   const [styleTab, setStyleTab] = useState<StyleTab>("raster");
   const [styleIds, setStyleIds] = useState<Partial<Record<BasemapMode | "labels", string>>>({});
   const [mapPreviewOpen, setMapPreviewOpen] = useState(false);
+  const [locationForm, setLocationForm] = useState<LocationForm>();
+  const [mapTarget, setMapTarget] = useState<MapTarget>();
+  const [locationFocus, setLocationFocus] = useState<LocationPreview>();
+  const [drawingError, setDrawingError] = useState("");
   const [preferences, setPreferences] = useState(readPickerPreferences);
   const [history, setHistory] = useState<SelectionHistory>({ entries: [null], index: 0 });
   const browserButton = useRef<HTMLButtonElement>(null);
@@ -39,12 +51,44 @@ function AdminWorkspace() {
   const changeButton = useRef<HTMLButtonElement>(null);
   const backToStyles = useRef<HTMLButtonElement>(null);
   const inspectorOrigin = useRef<HTMLElement | null>(null);
+  const backToLocation = useRef<HTMLDivElement>(null);
   const state = useAdminDraft(keys => setPreferences(previous => ({
     ...previous, recentlyEdited: Array.from(new Set([...keys, ...previous.recentlyEdited])).slice(0, 12),
   })));
   const { dataset, changes } = state;
   const entities = useMemo(() => dataset ? listEntities(dataset, changes) : [], [dataset, changes]);
   const active = entities.find(entity => entity.key === selected);
+  const locationsVisible = section.id === "locations";
+  const locations = locationsVisible ? dataset?.collections.locations ?? noLocations : noLocations;
+  const overlays = useMemo(() => {
+    const items: LocationOverlay[] = [];
+    if (!locationForm || !locationsVisible) return items;
+    const geometry = formGeometry(locationForm);
+    if (geometry) items.push({ kind: "historical", geometry });
+    const modern = locationForm.candidate?.position ?? (locationForm.modernEnabled
+      ? readLocationPoint(locationForm.modernPoint.longitude, locationForm.modernPoint.latitude) : undefined);
+    if (modern) items.push({ kind: "modern", geometry: { type: "Point", coordinates: modern } });
+    const uncertainty = readLocationPolygon(locationForm.uncertainty);
+    if (uncertainty) items.push({ kind: "uncertainty", geometry: uncertainty });
+    const radius = readDecimal(locationForm.radius);
+    const circle = geometry?.type === "Point" && radius && radius > 0 ? locationRadius(geometry.coordinates, radius) : undefined;
+    if (circle) items.push(circle);
+    return items;
+  }, [locationForm, locationsVisible]);
+  const movingPoint = mapTarget === "point" ? locationForm?.point : mapTarget === "modern" ? locationForm?.modernPoint : undefined;
+  const targetPoint = movingPoint && readLocationPoint(movingPoint.longitude, movingPoint.latitude);
+  const sourceDraft = locationForm?.sourceDraft;
+  const hasSourceInput = !!(sourceDraft?.claim || sourceDraft?.locator || sourceDraft && !sourceDraft.sourceId &&
+    (sourceDraft.title || sourceDraft.rights || sourceDraft.url));
+  const locationDirty = !!(locationForm?.dirty || locationForm?.drawn?.vertices.length || hasSourceInput);
+  const locationKey = locationForm && entityKey("locations", locationForm.record.id);
+
+  useEffect(() => {
+    if (!locationDirty) return;
+    const guard = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
+    window.addEventListener("beforeunload", guard);
+    return () => window.removeEventListener("beforeunload", guard);
+  }, [locationDirty]);
   const previewDataset = preview === "published" ? state.published?.dataset : dataset;
   const maps = previewDataset?.collections.maps;
   const labels = useMemo(() => maps && mapLabels(maps), [maps]);
@@ -107,6 +151,8 @@ function AdminWorkspace() {
   }
 
   function chooseSection(next: AdminSection) {
+    if (next.id === "locations" && locationsVisible) return;
+    if (!leaveLocation()) return;
     setSection(next);
     setSelected(null);
     setInspectorView("selection");
@@ -118,6 +164,8 @@ function AdminWorkspace() {
   }
 
   function chooseEntity(entity: Entity) {
+    if (entity.collection === "locations") { openLocation(dataset?.collections.locations.find(record => record.id === entity.record.id)); return; }
+    if (!leaveLocation()) return;
     setSection(entity.section);
     setSelected(entity.key);
     setMapPreviewOpen(false);
@@ -140,8 +188,70 @@ function AdminWorkspace() {
     openInspector("selection", origin instanceof HTMLElement ? origin : inspectorButton.current);
   }
 
+  function leaveLocation() {
+    if (locationDirty && !window.confirm("هل تريد تجاهل التعديلات غير المراجعة للموقع؟")) return false;
+    setLocationForm(undefined);
+    setMapTarget(undefined);
+    setLocationFocus(undefined);
+    setDrawingError("");
+    return true;
+  }
+
+  function openLocation(record?: Location) {
+    if (!dataset) return;
+    if (record && locationForm?.record.id === record.id) { openInspector("selection", browserButton.current); return; }
+    if (!leaveLocation()) return;
+    setSection(adminSections[2]);
+    const next = createLocationForm(dataset, record);
+    setLocationForm(next);
+    setSelected(record ? entityKey("locations", record.id) : null);
+    if (record?.geometry) setLocationFocus({ kind: "historical", geometry: record.geometry });
+    openInspector("selection", browserButton.current);
+  }
+
+  function showLocationMap() {
+    setInspectorOpen(false);
+    requestAnimationFrame(() => backToLocation.current?.focus());
+  }
+
+  function captureLocation(target: MapTarget) {
+    setDrawingError("");
+    setMapTarget(target);
+    setLocationForm(previous => {
+      if (!previous) return previous;
+      return { ...previous, candidate: undefined, drawn: target === "area" || target === "uncertainty" ? { target, vertices: [] } : undefined };
+    });
+    const fields = target === "point" ? locationForm?.point : target === "modern" ? locationForm?.modernPoint : undefined;
+    const point = fields && readLocationPoint(fields.longitude, fields.latitude);
+    if (point) setLocationFocus({ kind: target === "modern" ? "modern" : "historical", geometry: { type: "Point", coordinates: point } });
+    if (compact) showLocationMap();
+  }
+
+  function returnFromLocationMap() {
+    setMapTarget(undefined);
+    setDrawingError("");
+    setLocationForm(previous => previous ? { ...previous, drawn: undefined } : previous);
+    openInspector("selection", inspectorButton.current);
+  }
+
+  function setLocationPoint(point: Position) {
+    if (!mapTarget) return;
+    if (!inLocationMap(point)) { setDrawingError("النقطة خارج نطاق الخريطة. يمكنك إدخال إحداثياتها يدويًا."); return; }
+    setDrawingError("");
+    setLocationForm(previous => previous ? setMapCoordinate(previous, mapTarget, point) : previous);
+  }
+
+  function finishLocationDrawing() {
+    if (!locationForm?.drawn) return;
+    const { target, vertices } = locationForm.drawn;
+    const area = JSON.stringify({ type: "Polygon", coordinates: [[...vertices, vertices[0]]] });
+    if (!readLocationPolygon(area)) { setDrawingError("تحقّق من أن الرؤوس مميزة وأن أضلاع المضلع لا تتقاطع."); return; }
+    returnFromLocationMap();
+    setLocationForm({ ...locationForm, [target]: area, drawn: undefined, dirty: true });
+  }
+
   const status = state.busy ? "جارٍ تنفيذ العملية…"
-    : state.dirty ? "تعديلات غير محفوظة"
+    : state.dirty || locationDirty ? "تعديلات غير محفوظة"
     : state.writable ? `مساحة عمل محلية · المراجعة ${state.confirmed?.revision ?? "—"}`
     : state.isLoading || state.loadError ? null : "معاينة مع إمكانية تنزيل المقترحات";
   const feedback = <DraftFeedback notice={state.notice} onDismiss={state.dismissNotice} />;
@@ -202,7 +312,7 @@ function AdminWorkspace() {
         {browserVisible && (
           <WorkspacePanel id="admin-browser" title="السجلات" compact={compact} onClose={closeBrowser}>
             {feedbackInSheet && feedback}
-            <EntityPicker entities={entities} section={section} selected={selected} preferences={preferences}
+            <EntityPicker entities={entities} section={section} selected={selected} preferences={preferences} onAddLocation={dataset ? () => openLocation() : undefined}
               onSection={chooseSection} onSelect={chooseEntity} isLoading={state.isLoading} />
           </WorkspacePanel>
         )}
@@ -221,11 +331,24 @@ function AdminWorkspace() {
               )}
             </div>
           )}
+          {locationsVisible && locationForm && (mapTarget || !inspectorOpen) && <div className="admin-stack admin-location-map-actions"
+            tabIndex={-1} ref={backToLocation} aria-label="أدوات تحديد الموقع على الخريطة">
+            {mapTarget && <p>{mapTarget === "point" ? "تحديد النقطة التاريخية" : mapTarget === "modern" ? "تحديد النقطة المرجعية الحديثة" : "حدّد رؤوس المضلع على الخريطة"}</p>}
+            {locationForm.drawn ? <DrawnVertices vertices={locationForm.drawn.vertices}
+              onCancel={returnFromLocationMap} onFinish={finishLocationDrawing}
+              onUndo={() => setLocationForm(previous => previous?.drawn
+                ? { ...previous, drawn: { ...previous.drawn, vertices: previous.drawn.vertices.slice(0, -1) } } : previous)} />
+              : <button type="button" className="admin-button" onClick={returnFromLocationMap}>العودة إلى محرر الموقع</button>}
+            {drawingError && <p className="admin-field-error" role="alert">{drawingError}</p>}
+          </div>}
           <MapWorkspace labels={labels} appearances={appearances} labelPreview={previewLabel}
-            styleMode={mode} onModeChange={setMode} selectionControl={{ value: history.entries[history.index], onChange: selectPin }} />
+            styleMode={mode} onModeChange={setMode} selectionControl={{ value: history.entries[history.index], onChange: selectPin }}
+            locationControl={{ active: locationsVisible, records: locations, overlays, vertices: locationForm?.drawn?.vertices ?? noVertices,
+              focus: locationFocus, capture: !!mapTarget, dragPoint: targetPoint && inLocationMap(targetPoint) ? targetPoint : undefined,
+              onCapture: setLocationPoint, onChoose: id => { const record = locations.find(row => row.id === id); if (record) openLocation(record); } }} />
         </div>
         {inspectorOpen && (
-          <WorkspacePanel id="admin-inspector" title={inspectorTitle} compact={compact} onClose={closeInspector} focusKey={selected}>
+          <WorkspacePanel id="admin-inspector" title={inspectorTitle} compact={compact} onClose={closeInspector} focusKey={locationKey ?? selected}>
             {feedbackInSheet && feedback}
             {inspectorView === "changes" ? <DraftPanel state={state} />
               : section.id === "styles" ? (
@@ -243,6 +366,20 @@ function AdminWorkspace() {
                     requestAnimationFrame(() => backToStyles.current?.focus());
                   } : undefined} />
               )
+              : locationsVisible && dataset ? (locationForm ? <LocationEditor key={locationKey} form={locationForm} dataset={dataset} state={state}
+                onChange={setLocationForm} onMap={captureLocation} onPreview={setLocationFocus} onMapPreview={compact ? showLocationMap : undefined}
+                onCancel={() => { if (leaveLocation()) closeInspector(); }} favorite={!!locationKey && preferences.favorites.includes(locationKey)}
+                onFavorite={active && locationKey ? () => toggleFavorite(locationKey) : undefined} onReview={() => {
+                  setSelected(locationKey ?? null);
+                  setLocationForm(undefined);
+                  setMapTarget(undefined);
+                  setLocationFocus(undefined);
+                  openInspector("changes");
+                }} /> : <div className="admin-stack">
+                  <p className="admin-note">اختر موقعًا من السجلات أو أضف موقعًا جديدًا.</p>
+                  <button type="button" className="admin-button admin-primary" onClick={() => openLocation()}>إضافة موقع</button>
+                  {active?.collection === "locations" && <button type="button" className="admin-button" onClick={() => chooseEntity(active)}>تحرير الموقع المحدد</button>}
+                </div>)
               : active ? (
                 <RecordInspector key={active.key} entity={active} state={state} favorite={preferences.favorites.includes(active.key)}
                   onFavorite={() => toggleFavorite(active.key)} onDiff={() => openInspector("changes")} />

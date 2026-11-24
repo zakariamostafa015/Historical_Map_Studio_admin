@@ -3,6 +3,7 @@ import { neutralRaster, type RasterAppearance } from "../domain/appearance";
 import { basemaps, cameraBounds, terrainBounds } from "./map-config";
 import type { BasemapMode, Coordinates } from "./map-config";
 import { RasterRequests, type RasterStatus } from "./raster-requests";
+import { createLocationLayers, inLocationMap, type LocationOverlay } from "./location-layers";
 
 const protocol = "studio-raster";
 const tileSize = 256;
@@ -27,12 +28,14 @@ type MapEvents = {
   onView: (view: View) => void;
   onCursor: (coordinates: Coordinates | null) => void;
   onSelect: (coordinates: Coordinates) => void;
+  onMapClick?: (coordinates: Coordinates, selectLocations: () => Promise<string[]>) => void;
+  onDragSelection?: (coordinates: Coordinates) => void;
   onRasterStatus: (status: RasterStatus) => void;
 };
 
 export async function createStudioMap(container: HTMLElement, events: MapEvents, signal: AbortSignal) {
   const {
-    AJAXError, LngLat, Map: MapLibre, Marker, NavigationControl, addProtocol, getVersion, removeProtocol, setWorkerUrl,
+    AJAXError, LngLat, LngLatBounds, Map: MapLibre, Marker, NavigationControl, addProtocol, getVersion, removeProtocol, setWorkerUrl,
   } = await import("maplibre-gl");
   signal.throwIfAborted();
   setWorkerUrl(`/maps/vendor/maplibre-gl-worker.mjs?v=${getVersion()}`);
@@ -76,6 +79,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   let frame = 0;
   let removed = false;
   let appearance: RasterAppearance | undefined;
+  let locationLayers: ReturnType<typeof createLocationLayers> | undefined;
 
   function reportView() {
     events.onView({ center: map.getCenter().toArray(), zoom: map.getZoom(), bearing: map.getBearing() });
@@ -147,15 +151,34 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
     scheduleRasterReport();
   });
   map.on("idle", scheduleRasterReport);
-  map.on("click", event => events.onSelect(event.lngLat.toArray()));
+  map.on("click", event => {
+    const coordinates = event.lngLat.toArray();
+    if (events.onMapClick && locationLayers) events.onMapClick(coordinates, () => locationLayers!.locationsAt([event.point.x, event.point.y]));
+    else events.onSelect(coordinates);
+  });
   map.on("mousemove", event => events.onCursor(event.lngLat.toArray()));
   map.on("mouseout", () => events.onCursor(null));
   map.once("load", () => {
+    if (events.onMapClick) locationLayers = createLocationLayers(map);
     reportView();
     events.onReady();
   });
 
   return {
+    setLocations: (records: Parameters<ReturnType<typeof createLocationLayers>["setLocations"]>[0]) => locationLayers?.setLocations(records),
+    setLocationPreview: (overlays: LocationOverlay[], vertices: Coordinates[]) => locationLayers?.setPreview(overlays, vertices),
+    focusLocation(geometry: LocationOverlay["geometry"]) {
+      if (geometry.type === "Point") {
+        if (inLocationMap(geometry.coordinates)) map.jumpTo({ center: geometry.coordinates, zoom: Math.max(map.getZoom(), 10) });
+        return;
+      }
+      const coordinates = geometry.coordinates[0].filter(inLocationMap);
+      if (coordinates.length) {
+        const bounds = new LngLatBounds(coordinates[0], coordinates[0]);
+        coordinates.forEach(point => bounds.extend(point));
+        map.fitBounds(bounds, { padding: 28, duration: 0, maxZoom: 16, bearing: map.getBearing() });
+      }
+    },
     setBasemap(mode: BasemapMode) {
       const previous = active;
       const id = `basemap-${++generation}`;
@@ -198,14 +221,24 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
         map.off("resize", update);
       };
     },
-    select(coordinates: Coordinates, locate = false) {
+    select(coordinates: Coordinates, locate = false, draggable = false) {
       if (!marker) {
         const element = document.createElement("span");
         element.className = "selected-point";
         element.setAttribute("aria-hidden", "true");
         marker = new Marker({ element, clickTolerance: 4 }).setLngLat(coordinates).addTo(map);
+        marker.on("dragend", () => { if (marker) events.onDragSelection?.(marker.getLngLat().toArray()); });
       } else {
         marker.setLngLat(coordinates);
+      }
+      marker.setDraggable(draggable);
+      marker.getElement().classList.toggle("selected-point-draggable", draggable);
+      if (draggable) {
+        marker.getElement().removeAttribute("aria-hidden");
+        marker.getElement().setAttribute("aria-label", "تحريك نقطة الموقع");
+      } else {
+        marker.getElement().setAttribute("aria-hidden", "true");
+        marker.getElement().removeAttribute("aria-label");
       }
       if (locate) map.jumpTo({ center: coordinates });
     },

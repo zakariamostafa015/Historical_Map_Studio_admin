@@ -33,3 +33,9 @@ Strict record definitions generate TypeScript types and JSON Schema. The data co
 Use MapLibre raster paint and a whole-map tint layer with the existing tile sources. Store styles and their defaults in the local JSON workspace. Admin label previews use approximate raster alignment points and never write those points to historical collections. Public views resolve raster defaults from the published snapshot.
 
 The owner deferred separate sea coloring. The final acceptance step for sea-only tint still requires a sourced water layer and coastline alignment verification.
+
+## Phase 06 — Offline reference search
+
+The admin search consumes `PlaceSearchProvider` and provider-neutral candidates through `src/services/places/client.ts`. One bundled catalog serves the initial search. Its names and aliases are normalized and indexed on first use, then filtered and ranked locally. Catalog extensions can add records and source metadata without changing the UI or the historical JSON contract. A future configuration can compose an online fallback at the same entry point.
+
+GeoNames supplies modern city and mountain points. The approved Wikidata entries supply independent points for Cave of Thawr and Quba Mosque. The editor records their citations on the modern reference and preserves a separate workflow for historical geometry. All local edits use the existing version 1 draft API. [Catalog documentation](docs/admin-user-guide.md#offline-catalog)

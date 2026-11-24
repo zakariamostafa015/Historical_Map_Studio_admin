@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 06 — Location Editor and Reference Geocoding
+
+- Search and inspect attributed modern reference points from the offline place catalog.
+- Create and edit historical points, polygons, uncertainty, and evidence through the local draft workflow.
+- Browse overlapping sites and review duplicate candidates and their references before making changes.
+
 ## Phase 05 — Map Appearance and Label Style Studio
 
 - Live raster adjustments and whole-map tint for both basemaps, with presets and reusable variations.

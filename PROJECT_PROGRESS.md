@@ -1,8 +1,30 @@
 # Historical Map Studio progress
 
-Current phase: 05 — Map Appearance and Label Style Studio. Status: Ready for manual PR.
-Phases 00–04: Accepted by user. Phase 05 implementation authorized. Phases 06–14: Not started.
+Current phase: 06 — Location Editor and Reference Geocoding. Status: Ready for manual PR.
+The roadmap has 16 phases. Phases 00–05 were accepted by the owner. Phase 06A is **Not started, awaiting Phase 06 PR acceptance**. Phase 07 is blocked until the owner accepts the Phase 06A PR. Phases 08–14 have not started.
 The user owns all Git and GitHub operations.
+
+## Phase 06 task history
+
+- Entry complete. The owner confirmed Phase 05 PR acceptance and approved offline search with GeoNames and the two Wikidata landmarks.
+- P06-T01 implemented. The typed offline provider indexes the bundled catalog on first search, matches Arabic and English aliases, and ranks results.
+- P06-T02 implemented. Location editing separates search, source inspection, map preview and confirmation of a modern reference before draft review.
+- P06-T03 implemented. The editor accepts labeled coordinates, map selections, pin moves and uncertainty geometry.
+- P06-T04 implemented. The editor offers sourced aliases from existing records, and reference confirmation leaves historical geometry independent.
+- P06-T05 implemented. Location, alias, source and citation changes stage together in the revision-checked JSON workspace.
+- P06-T06 implemented. MapLibre renders clustered locations and an accessible chooser. Unlocated records appear in the location list.
+- P06-T07 implemented. The duplicate preview compares records and lists their incoming references.
+- P06-V01 passed. The pinned clean install reproduced the lockfile. All 25 tests, data validation, 78 terrain tile hashes, lint, typecheck and production build passed. Chromium passed the location workflow at desktop, 390 px and 320 px, plus the shell, admin and appearance regression checks. [Verification evidence](docs/phase-06-verification.md)
+- P06-A01 met. An editor saved independent modern references and explicitly sourced historical geometry through local JSON drafts. An unlocated record stayed searchable. Mobile citation inputs survived map selection and exported successfully. Verification used disposable workspace data.
+- P06-H01 ready for the owner's manual PR. Wait for Phase 06 PR acceptance before starting Phase 06A.
+
+## Phase 06A — Public Location Rendering & Label Customization
+
+- Implementation awaits the owner's confirmation of Phase 06 PR acceptance. [Blueprint](HISTORICAL_MAP_STUDIO_BLUEPRINT.md#phase-06a--public-location-rendering--label-customization)
+- P06A-T01–T03 planned. Share location rendering across admin and public maps, add published location details and controls, and render saved Arabic and English labels.
+- P06A-T04–T05 planned. Add marker and label customization, live comparison, validated draft saves, publication and rollback.
+- P06A-V01–V03 and P06A-A01–A03 pending. Tests, build and browser verification are pending Phase 06A implementation.
+- P06A-H01 pending. The owner handles the Phase 06A manual PR and acceptance before Phase 07 can start.
 
 ## Phase 05 task history
 
