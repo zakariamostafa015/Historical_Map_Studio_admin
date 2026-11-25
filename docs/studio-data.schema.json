@@ -374,6 +374,167 @@
       "type": "object"
     },
     "__schema32": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "additionalProperties": false,
+          "properties": {
+            "alignment": {
+              "enum": [
+                "start",
+                "center",
+                "end"
+              ],
+              "type": "string"
+            },
+            "anchor": {
+              "enum": [
+                "above",
+                "below",
+                "center"
+              ],
+              "type": "string"
+            },
+            "collision": {
+              "enum": [
+                "avoid",
+                "allow"
+              ],
+              "type": "string"
+            },
+            "color": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "fontWeight": {
+              "maximum": 900,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "haloColor": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "haloWidth": {
+              "maximum": 8,
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxZoom": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "minZoom": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "offsetX": {
+              "maximum": 48,
+              "minimum": -48,
+              "type": "number"
+            },
+            "offsetY": {
+              "maximum": 48,
+              "minimum": -48,
+              "type": "number"
+            },
+            "opacity": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "priority": {
+              "maximum": 100,
+              "minimum": -100,
+              "type": "integer"
+            },
+            "size": {
+              "maximum": 72,
+              "minimum": 8,
+              "type": "number"
+            },
+            "visible": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "marker": {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "$ref": "#/$defs/__schema33"
+            },
+            "hovered": {
+              "$ref": "#/$defs/__schema38"
+            },
+            "opacity": {
+              "$ref": "#/$defs/__schema35"
+            },
+            "outlineColor": {
+              "$ref": "#/$defs/__schema36"
+            },
+            "outlineWidth": {
+              "$ref": "#/$defs/__schema37"
+            },
+            "selected": {
+              "$ref": "#/$defs/__schema38"
+            },
+            "shape": {
+              "enum": [
+                "circle",
+                "square",
+                "diamond"
+              ],
+              "type": "string"
+            },
+            "size": {
+              "$ref": "#/$defs/__schema34"
+            },
+            "visible": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "__schema33": {
+      "$ref": "#/$defs/__schema15"
+    },
+    "__schema34": {
+      "maximum": 48,
+      "minimum": 4,
+      "type": "number"
+    },
+    "__schema35": {
+      "$ref": "#/$defs/__schema14"
+    },
+    "__schema36": {
+      "$ref": "#/$defs/__schema15"
+    },
+    "__schema37": {
+      "maximum": 8,
+      "minimum": 0,
+      "type": "number"
+    },
+    "__schema38": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/__schema33"
+        },
+        "opacity": {
+          "$ref": "#/$defs/__schema35"
+        },
+        "outlineColor": {
+          "$ref": "#/$defs/__schema36"
+        },
+        "outlineWidth": {
+          "$ref": "#/$defs/__schema37"
+        },
+        "size": {
+          "$ref": "#/$defs/__schema34"
+        }
+      },
+      "type": "object"
+    },
+    "__schema39": {
       "maximum": 9007199254740991,
       "minimum": 0,
       "type": "integer"
@@ -1036,6 +1197,9 @@
                   "unknown"
                 ],
                 "type": "string"
+              },
+              "appearance": {
+                "$ref": "#/$defs/__schema32"
               },
               "author": {
                 "$ref": "#/$defs/__schema4"
@@ -1858,7 +2022,7 @@
                 "$ref": "#/$defs/__schema0"
               },
               "sequence": {
-                "$ref": "#/$defs/__schema32"
+                "$ref": "#/$defs/__schema39"
               },
               "startLocationId": {
                 "$ref": "#/$defs/__schema1"
@@ -1936,7 +2100,7 @@
                 "$ref": "#/$defs/__schema1"
               },
               "sequence": {
-                "$ref": "#/$defs/__schema32"
+                "$ref": "#/$defs/__schema39"
               },
               "updatedAt": {
                 "$ref": "#/$defs/__schema2"
@@ -2084,6 +2248,24 @@
               },
               "language": {
                 "$ref": "#/$defs/__schema17"
+              },
+              "locationAppearance": {
+                "additionalProperties": false,
+                "properties": {
+                  "byCategory": {
+                    "additionalProperties": {
+                      "$ref": "#/$defs/__schema32"
+                    },
+                    "propertyNames": {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "type": "object"
+                  },
+                  "defaults": {
+                    "$ref": "#/$defs/__schema32"
+                  }
+                },
+                "type": "object"
               },
               "mapStyleIdsByMode": {
                 "additionalProperties": false,

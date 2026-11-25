@@ -3,11 +3,12 @@ import { lstat, mkdir, open, readFile, rename, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { z } from "zod";
 import { outsideAppearanceChanges } from "../../domain/appearance";
-import { canonicalJson, datasetDiff, previewImport } from "../../domain/data-transfer";
+import { canonicalJson, datasetContentDiff, datasetDiff, previewImport } from "../../domain/data-transfer";
 import { validateDataset } from "../../domain/data-validation";
+import { locationPublication } from "../../domain/location-publication";
 import { datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
 import { StudioDataError } from "./data-error";
-import { logEntrySchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
+import { locationRollbackTarget, logEntrySchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
 
 const generationId = z.uuid();
 const pointerSchema = z.strictObject({ active: generationId });
@@ -70,7 +71,7 @@ function validateCandidate(candidate: StudioDataset): StudioDataset {
   return checked.data;
 }
 
-function restoreDraft(current: StudioDataset, backup: StudioDataset, revision: number, at: string): StudioDataset {
+function restoreDataset(current: StudioDataset, backup: StudioDataset, revision: number, at: string): StudioDataset {
   const restored = structuredClone(backup);
   for (const change of datasetDiff(current, restored)) {
     if (!change.after) continue;
@@ -198,13 +199,13 @@ export class StudioWorkspace {
     }
   }
 
-  private async previousDraft(state: State, revision: number): Promise<StudioDataset> {
-    if (revision === 0) return this.initial.draft.dataset;
+  private async previousDataset(state: State, kind: SnapshotKind, revision: number): Promise<StudioDataset> {
+    if (revision === 0) return this.initial[kind].dataset;
     let generation = state;
     const seen = new Set<string>();
     try {
       while (generation.id && generation.revision >= revision && !seen.has(generation.id)) {
-        if (generation.draft.revision === revision) return generation.draft.dataset;
+        if (generation[kind].revision === revision) return generation[kind].dataset;
         if (!generation.previous) break;
         seen.add(generation.id);
         const previous = await this.readGeneration(generation.previous);
@@ -214,7 +215,7 @@ export class StudioWorkspace {
     } catch {
       throw corruptWorkspace();
     }
-    throw new StudioDataError(404, "unknown_revision", "No saved draft has that revision.");
+    throw new StudioDataError(404, "unknown_revision", "No saved snapshot has that revision.");
   }
 
   async read(kind: SnapshotKind): Promise<StudioSnapshot> {
@@ -258,6 +259,8 @@ export class StudioWorkspace {
     const revision = state.revision + 1;
     const at = this.io.now?.() ?? new Date().toISOString();
     let draft = state.draft.dataset;
+    let published = state.published;
+    let publishedLocations = false;
     let changedRecords: number;
     if (operation === "preview-import" || operation === "apply-import") {
       const imported = getImport(draft, input.dataset);
@@ -270,19 +273,35 @@ export class StudioWorkspace {
       draft = imported.data;
     } else if (operation === "publish") {
       draft = validateCandidate(draft);
-      const changes = datasetDiff(state.published.dataset, draft);
-      if (input.appearanceOnly) {
-        const unrelated = outsideAppearanceChanges(changes, state.published.dataset.collections.maps.find(map => map.mode === "historical")?.id);
-        if (unrelated.length) throw new StudioDataError(422, "mixed_publication", "Review unrelated changes before publishing appearance.", unrelated.map(({ collection, id }) => ({
-          collection, recordId: id, path: [], code: "mixed_publication", message: "This record is outside the appearance publication.",
-        })));
+      const changes = datasetContentDiff(state.published.dataset, draft);
+      const locationScope = locationPublication(changes, draft);
+      const appearanceBlockers = input.appearanceOnly
+        ? outsideAppearanceChanges(changes, state.published.dataset.collections.maps.find(map => map.mode === "historical")?.id) : [];
+      const unrelated = [...new Set([...appearanceBlockers, ...(locationScope?.blockers ?? [])])];
+      if (unrelated.length) throw new StudioDataError(422, "mixed_publication", "Review unrelated changes before publishing.", unrelated.map(({ collection, id }) => ({
+        collection, recordId: id, path: [], code: "mixed_publication", message: "This record is outside the publication scope.",
+      })));
+      published = { revision, dataset: draft };
+      publishedLocations = !!locationScope;
+      changedRecords = changes.length;
+    } else if (operation === "rollback-publication") {
+      const target = locationRollbackTarget(state.history, published.revision);
+      if (target === undefined || target !== input.publishedRevision) {
+        throw new StudioDataError(409, "invalid_rollback", "The current publication has no eligible location rollback.");
       }
+      const previous = await this.previousDataset(state, "published", target);
+      const changes = datasetContentDiff(previous, published.dataset);
+      const scope = locationPublication(changes, published.dataset);
+      if (!scope || scope.blockers.length) {
+        throw new StudioDataError(422, "mixed_publication", "The publication includes unrelated changes.");
+      }
+      published = { revision, dataset: restoreDataset(published.dataset, previous, revision, at) };
       changedRecords = changes.length;
     } else {
       if (operation === "edit") draft = editDraft(draft, input.changes, revision, at);
       else {
         if (input.draftRevision >= state.draft.revision) throw new StudioDataError(409, "invalid_rollback", "Choose an earlier saved draft revision.");
-        draft = restoreDraft(draft, await this.previousDraft(state, input.draftRevision), revision, at);
+        draft = restoreDataset(draft, await this.previousDataset(state, "draft", input.draftRevision), revision, at);
       }
       changedRecords = datasetDiff(state.draft.dataset, draft).length;
     }
@@ -292,12 +311,13 @@ export class StudioWorkspace {
       id: null,
       previous: state.id,
       revision,
-      draft: operation === "publish" ? state.draft : { revision, dataset: draft },
-      published: operation === "publish" ? { revision, dataset: draft } : state.published,
+      draft: published !== state.published ? state.draft : { revision, dataset: draft },
+      published,
       history: [...state.history, {
         revision, operation, at, changedRecords,
-        draftRevision: operation === "publish" ? state.draft.revision : revision,
-        publishedRevision: operation === "publish" ? revision : state.published.revision,
+        draftRevision: published !== state.published ? state.draft.revision : revision,
+        publishedRevision: published.revision,
+        ...(publishedLocations ? { locationPublication: true } : {}),
       }],
     };
     await this.commit(next);

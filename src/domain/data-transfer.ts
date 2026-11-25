@@ -37,7 +37,13 @@ export type RecordDiff = {
   after: StudioRecord | null;
 };
 
-export function datasetDiff(before: StudioDataset, after: StudioDataset): RecordDiff[] {
+export function recordContent(record: StudioRecord, omit: readonly string[] = []) {
+  return Object.fromEntries(Object.entries(record).filter(([field]) =>
+    field !== "revision" && field !== "createdAt" && field !== "updatedAt" && !omit.includes(field),
+  ));
+}
+
+function compareDatasets(before: StudioDataset, after: StudioDataset, value: (record: StudioRecord) => unknown): RecordDiff[] {
   const changes: RecordDiff[] = [];
   for (const collection of collectionNames) {
     const current = new Map(before.collections[collection].map((record) => [record.id, record]));
@@ -46,10 +52,21 @@ export function datasetDiff(before: StudioDataset, after: StudioDataset): Record
     for (const id of [...ids].sort()) {
       const before = current.get(id) ?? null;
       const after = next.get(id) ?? null;
-      if (canonicalJson(before) !== canonicalJson(after)) changes.push({ collection, id, before, after });
+      if (!before || !after || canonicalJson(value(before)) !== canonicalJson(value(after))) {
+        changes.push({ collection, id, before, after });
+      }
     }
   }
   return changes;
+}
+
+export function datasetDiff(before: StudioDataset, after: StudioDataset): RecordDiff[] {
+  return compareDatasets(before, after, record => record);
+}
+
+// Publication compares content while retaining the full records for review.
+export function datasetContentDiff(before: StudioDataset, after: StudioDataset): RecordDiff[] {
+  return compareDatasets(before, after, recordContent);
 }
 
 export type ImportPreview =

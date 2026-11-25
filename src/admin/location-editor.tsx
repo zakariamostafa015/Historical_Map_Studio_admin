@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import { canonicalJson } from "../domain/data-transfer";
 import type { Position } from "../domain/data-values";
 import type { StudioDataset } from "../domain/studio-data";
+import { locationAccuracy, locationConfidence } from "../map/location-browser";
 import { normalizePlaceName, placeCategories, type PlaceCandidate } from "../services/places/search";
 import { editorialLabels } from "./admin-entities";
 import { ValidatedText } from "./editor-fields";
@@ -12,12 +13,11 @@ import { CitationChoices, LocationSourceFields } from "./location-evidence";
 import { acceptModernReference, emptyModernReference, formGeometry, materializeLocation, setManualModernPoint, type LocationForm, type MapTarget } from "./location-form";
 import { LocationAreaFields, LocationPointFields } from "./location-geometry";
 import { LocationReferenceSearch } from "./location-reference";
+import { LocationStyleFields } from "./location-style-editor";
 import type { AdminDraft } from "./use-admin-draft";
 
 export type LocationPreview = { geometry: NonNullable<Location["geometry"]>; kind: "historical" | "modern" | "uncertainty" };
 
-const accuracyLabels = { precise: "دقيقة", approximate: "تقريبية", disputed: "مختلف عليها", unknown: "غير معروفة" };
-const confidenceLabels = { documented: "موثّق", approximate: "تقريبي", disputed: "مختلف عليه", illustrative: "تصوّري", unknown: "غير معروف" };
 const emptyProvenance = { description: "", citationIds: [] };
 
 function LocationDuplicates({ dataset, form }: { dataset: StudioDataset; form: LocationForm }) {
@@ -156,12 +156,12 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
             <label className="admin-field">دقة الموضع
               <select value={form.shape === "unknown" ? "unknown" : record.accuracy} disabled={form.shape === "unknown"}
                 onChange={event => update({ accuracy: event.target.value as Location["accuracy"] })}>
-                {Object.entries(accuracyLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                {Object.entries(locationAccuracy).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </label>
             <label className="admin-field">درجة التوثيق
               <select value={record.confidence} onChange={event => update({ confidence: event.target.value as Location["confidence"] })}>
-                {Object.entries(confidenceLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                {Object.entries(locationConfidence).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </label>
           </div>
@@ -185,6 +185,11 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
             </div>
           </details>
         </fieldset>
+        <details className="admin-change">
+          <summary>مظهر هذا الموقع</summary>
+          <LocationStyleFields category={record.featureType} value={record.appearance}
+            styles={dataset.collections.settings[0]?.locationAppearance} onChange={appearance => update({ appearance })} />
+        </details>
         <details className="admin-change">
           <summary>الأسماء البديلة والفترة والملاحظات</summary>
           <div className="admin-stack">

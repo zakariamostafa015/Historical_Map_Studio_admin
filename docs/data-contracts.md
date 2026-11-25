@@ -26,6 +26,10 @@ A historical date can be unknown, a point, or an inclusive range of source dates
 
 The location editor stores a confirmed gazetteer point under `modernReference.centroid` and links its source and uncertainty by citation. `geometry` and `coordinateProvenance` describe the historical feature. Editing the reference coordinates removes its automatic gazetteer citation so the editor can attach evidence for the new point. A single workspace edit can include the location, aliases, sources and citations. The duplicate preview compares existing records and displays their incoming references without modifying the dataset.
 
+Phase 06A adds optional `settings[].locationAppearance.defaults`, `settings[].locationAppearance.byCategory` keyed by `featureType`, and `locations[].appearance`. Each contains optional marker and label fields. Inheritance applies to each field, including paint fields for hover and selection. Built-in defaults apply first, followed by the global, category, and individual values. The validator checks individual field bounds and the effective minimum and maximum label zoom at each level. Removing an override restores its inherited value. Older version 1 snapshots continue to load with built-in defaults.
+
+The map uses saved point coordinates or an interior display anchor for polygons. It derives uncertainty-radius overlays at render time. Label anchors, filter controls and viewer language preferences are presentation state. The published snapshot supplies historical geometry and evidence, with the editor using a separate layer for modern reference points.
+
 ## Imports and exports
 
 Export sorts object keys and top-level collection records by ID. Meaningful arrays such as waypoints, segments and layer order keep their order. Import preview checks the version, sees existing targets in the resulting dataset, and reports the additions or any conflicting IDs. Identical IDs with identical records are skipped. Changes to existing IDs use a revision-checked edit. Apply requires the preview fingerprint and workspace revision and repeats validation before saving. Unsupported versions produce a field error.

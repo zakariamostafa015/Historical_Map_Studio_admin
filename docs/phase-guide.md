@@ -1,0 +1,63 @@
+# Historical Map Studio phase guide
+
+Use this guide to set up the Studio, explore the map, and publish local edits. It covers the features available through Phase 06A.
+
+## Phase 00 — Start the Studio
+
+Use the pinned Node.js **26.13.1** and npm **11.20.0**. On Windows, the [README](../README.md#local-setup) shows how to install and verify the pinned runtime. From the Studio folder, run these commands for a fresh setup with the Phase 01 terrain files available.
+
+```powershell
+npm.cmd ci
+npm.cmd run stage:terrain
+npm.cmd run dev:edit
+```
+
+Open [the map](http://127.0.0.1:3000/) to see the local published snapshot. Open [the editor](http://127.0.0.1:3000/admin) to save and publish drafts. Use the exact loopback address printed by the editor launcher if you select a different port.
+
+## Phase 01 — Prepare the historical terrain
+
+The historical background uses Natural Earth II relief, cropped to the regional map. Run `npm.cmd run stage:terrain` to verify and stage the 78 prepared WebP tiles. If the prepared files are missing, follow the [geospatial pipeline](geospatial-pipeline.md#reproduce-on-windows-x64) to generate them, then run staging again. The Studio opens on a neutral background until the tiles are available.
+
+## Phase 02 — Navigate and copy coordinates
+
+1. Open **الخريطة التاريخية** for Natural Earth terrain or **الخريطة المرجعية** for the modern OpenStreetMap reference. Switching keeps your camera position.
+2. Zoom and pan to an area of interest. Use **إعادة العرض الإقليمي** to return to the regional view. At close zooms, the historical terrain enlarges its regional imagery.
+3. Click a blank map point to copy WGS 84 coordinates in `[longitude, latitude]` order. With the keyboard, focus the map, use the arrow keys, then choose **تحديد المركز ونسخه**.
+
+## Phase 03 — Work with drafts and published snapshots
+
+The loopback editor saves a local draft in `.studio-data`. The public map reads the separate published snapshot. Review the difference in **التغييرات**, use **حفظ المسودة** to persist your work, then choose **نشر المسودة** when the saved changes are ready. Refresh the map to see the published result.
+
+Use **التصدير** or **تنزيل JSON** to download a proposal. Ordinary development and deployed previews provide read-only proposals. Local publication updates your loopback workspace. A deployed build uses its packaged dataset. The [workspace instructions](security-and-deployment.md) cover JSON import preview, backups, and revision recovery.
+
+## Phase 04 — Find and review records
+
+In `/admin`, open **السجلات** to browse collections, search by name or ID, and filter the list. Open a record to see its available details and controls. Favorite records you use often. On a narrow screen, the record and details panels open over the map.
+
+To change a basemap name, open **السجلات → خرائط الأساس**, select a map, and enter its Arabic label and optional English label. Review it in **التغييرات**. If another tab saves first, use **تحميل أحدث نسخة** and review the pending edits before reapplying them.
+
+## Phase 05 — Save and activate a map style
+
+1. Open **السجلات → الأنماط → مظهر الخريطة**. Choose the historical or reference basemap, then create a style from a preset or duplicate an existing style.
+2. Adjust brightness, contrast, saturation, hue, opacity, or the whole-map tint. Switch between **مظهر العمل** and **المظهر المنشور** to compare the same area.
+3. Select **تعيين كنمط افتراضي** for the basemap that should use this style on the public map. Saving a variation makes it available in the editor. Setting it as the default selects it for public display after publication.
+4. Choose **حفظ المسودة**, then open **التغييرات** and review the saved styles and any location edits before publishing them together. Refresh `/` and select the matching basemap to verify the result.
+
+Use **أنماط التسميات** to try general typography, halos, priority and zoom limits on editor reference samples. Phase 06A adds the separate controls for saved location labels.
+
+## Phase 06 — Add or edit a historical location
+
+1. Open **السجلات → المواقع** and choose **إضافة موقع** or open an existing place. Enter the name and category.
+2. Use **البحث عن مرجع حديث** to search the offline catalog in Arabic or English. Inspect the result and its source before choosing **اعتماد كنقطة مرجعية حديثة**. Keep present-day references in the modern reference fields.
+3. Under **الموضع التاريخي**, enter sourced coordinates, place a pin, or draw a polygon. Record provenance, accuracy and citations. Use **مساحة عدم اليقين** for an approximate radius or area. For a place with an unresolved historical position, use **موضع غير معروف**.
+4. Add aliases, notes and period information as available. Open **مواقع متشابهة** to review duplicate candidates and their links. Choose **مراجعة وحفظ الموقع**, then **حفظ المسودة** to persist it locally.
+
+## Phase 06A — Style and publish locations
+
+Use **الأنماط → أنماط المواقع** to set a shared marker or label style for all locations or a category. Open **مظهر هذا الموقع** in a location editor for an individual override. To return a field to its inherited value, choose **استخدام الموروث**.
+
+Compare **معاينة العمل**, **المسودة المحفوظة**, and **معاينة المنشور** on the map. A saved draft can include location records, related evidence, map and label styles, and appearance defaults in one publication. Review the complete list in **التغييرات** before choosing **نشر المسودة**. If the panel lists an unrelated change, review the named record before publishing.
+
+On the public map, use **اختيار موقع من الخريطة** to search names and aliases, including records with an unknown position. Select a site to read its details and citations. Use the category and layer controls to filter the map or switch its location labels to English.
+
+When the latest publication includes locations, **استعادة النشر السابق للمواقع** restores the preceding published snapshot, including its styles. The saved draft stays available. Refresh the public map after restoring.

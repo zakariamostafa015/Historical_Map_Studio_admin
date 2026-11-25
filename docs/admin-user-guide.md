@@ -21,3 +21,10 @@ Search runs locally with no external geocoding requests or account. It returns u
 | Quba Mosque | Approximate modern mosque point. The coordinate statement has no source reference, and Awqaf confirms the site's identity. [Wikidata Q276569](https://www.wikidata.org/wiki/Q276569) · [Saudi General Authority for Awqaf](https://awqaf.gov.sa/en/endowment-models/quba-mosque) |
 
 Catalog data is attributed under [GeoNames CC BY](https://www.geonames.org/export/) and [Wikidata CC0](https://www.wikidata.org/wiki/Wikidata:Licensing). To add a record, review its identity, stable source identifier, coordinates and license, then append an entry to the offline catalog. Preserve feature distinctions and document any discrepancy in its uncertainty note. The offline catalog and canonical historical collections have separate sources and update cycles.
+
+## Location map styles
+
+1. Open **الأنماط → أنماط المواقع** and choose **الافتراضي لجميع المواقع** or a category under **نطاق النمط**.
+2. Edit **العلامة** or **تسمية الموقع**. Use **استخدام الموروث** to reset one field. Use **إزالة تجاوزات المظهر** to reset the selected style scope.
+3. To style a single place, open its location editor and expand **مظهر هذا الموقع**. Enter historical geometry to see its position and label on the map. On narrow screens select **عرض معاينة الخريطة** to compare the working, saved, and published views.
+4. Review and save the draft, then choose **نشر المسودة**. Refresh the public map to see the change. To restore the preceding publication, open Changes and choose **استعادة النشر السابق للمواقع** when the latest publication is an eligible location release.

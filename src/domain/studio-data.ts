@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { locationAppearanceSchema, locationStyleSettingsSchema } from "./location-appearance";
 import {
   bounds, color, confidence, editorialStatus, historicalDate, ids, language, line, localized,
   metadata, multiPolygon, opacity, point, polygon, position, positive, schemaVersion, stableId,
@@ -44,6 +45,7 @@ export const recordSchemas = {
     accuracy: z.enum(["precise", "approximate", "disputed", "unknown"]),
     uncertaintyRadiusMeters: positive.nullable(), uncertaintyArea: polygon.nullable(),
     validDuring: historicalDate.optional(), notes: localized.optional(), mediaIds: ids.optional(),
+    appearance: locationAppearanceSchema.optional(),
   }),
   "location-names": z.strictObject({
     ...metadata, ...evidence, locationId: stableId, name: text, language: text, script: text, validDuring: historicalDate,
@@ -100,6 +102,7 @@ export const recordSchemas = {
     ...metadata, editorialStatus, defaultMapId: stableId, defaultMapStyleId: stableId.optional(),
     mapStyleIdsByMode: z.strictObject({ historical: stableId.optional(), reference: stableId.optional() }).optional(),
     defaultLabelStyleId: stableId.optional(), language, calendar: z.enum(["hijri", "gregorian"]),
+    locationAppearance: locationStyleSettingsSchema.optional(),
     timelineMode: z.enum(["historical-progress", "year-snapshot"]),
   }),
 };

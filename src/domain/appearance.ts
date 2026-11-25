@@ -1,5 +1,5 @@
-import { canonicalJson, type RecordDiff } from "./data-transfer";
-import type { StudioDataset, StudioRecord } from "./studio-data";
+import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
+import type { CollectionName, StudioDataset, StudioRecord } from "./studio-data";
 
 export type MapStyle = StudioRecord<"map-styles">;
 export type LabelStyle = StudioRecord<"label-styles">;
@@ -20,11 +20,7 @@ export const rasterPresets = {
   } },
 };
 
-export const labelDefaults = {
-  fontFamily: "IBM Plex Sans Arabic", fontWeight: 600, size: 16, color: "#15392f", opacity: 1,
-  haloColor: "#fffdf6", haloWidth: 2, minZoom: 2, maxZoom: 17,
-  priority: 10, language: "ar", alignment: "center", collision: "avoid",
-} as const;
+export { labelDefaults } from "./label-defaults";
 
 export type LabelAppearance = Omit<LabelStyle, "id" | "schemaVersion" | "createdAt" | "updatedAt"
   | "revision" | "author" | "editorialStatus" | "name">;
@@ -48,23 +44,25 @@ export function rasterByMode(dataset: StudioDataset) {
   };
 }
 
+export const mapAppearanceSettingFields = ["defaultMapStyleId", "mapStyleIdsByMode", "defaultLabelStyleId"] as const;
+
+export function isAppearanceStyleCollection(collection: CollectionName) {
+  return collection === "map-styles" || collection === "label-styles";
+}
+
 export function includesAppearanceChanges(changes: RecordDiff[]) {
-  return changes.some(({ collection }) => collection === "map-styles" || collection === "label-styles" || collection === "settings");
+  return changes.some(({ collection }) => isAppearanceStyleCollection(collection) || collection === "settings");
 }
 
 export function outsideAppearanceChanges(changes: RecordDiff[], historicalMapId: string | undefined) {
-  const editableSettings = ["defaultMapStyleId", "mapStyleIdsByMode", "defaultLabelStyleId"];
   const starterSettings = { defaultMapId: historicalMapId, language: "ar", calendar: "hijri", timelineMode: "historical-progress" };
-  const without = (record: StudioRecord, keys: string[]) => Object.fromEntries(
-    Object.entries(record).filter(([key]) => !["revision", "updatedAt", ...keys].includes(key)),
-  );
   return changes.filter(({ collection, before, after }) => {
-    if (collection === "map-styles" || collection === "label-styles") return false;
+    if (isAppearanceStyleCollection(collection)) return false;
     if (collection === "maps" && before && after) {
-      return canonicalJson(without(before, ["label"])) !== canonicalJson(without(after, ["label"]));
+      return canonicalJson(recordContent(before, ["label"])) !== canonicalJson(recordContent(after, ["label"]));
     }
     if (collection === "settings" && after) {
-      if (before) return canonicalJson(without(before, editableSettings)) !== canonicalJson(without(after, editableSettings));
+      if (before) return canonicalJson(recordContent(before, mapAppearanceSettingFields)) !== canonicalJson(recordContent(after, mapAppearanceSettingFields));
       return !("defaultMapId" in after && after.id === "studio-settings" && after.editorialStatus === "draft" &&
         Object.entries(starterSettings).every(([key, value]) => key in after && after[key as keyof typeof after] === value));
     }

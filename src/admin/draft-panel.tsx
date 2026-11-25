@@ -75,6 +75,10 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
         ) : (
           <ProposalDownloadButton state={state} />
         )}
+        {state.writable && state.rollbackTarget !== undefined && (
+          <button type="button" className="admin-button" disabled={state.dirty || state.busy || !!state.conflict}
+            onClick={() => void state.rollbackPublication()}>استعادة النشر السابق للمواقع</button>
+        )}
         <button type="button" className="admin-button" disabled={!state.dirty || state.busy} onClick={() => void state.discard()}>
           تجاهل التعديلات
         </button>
@@ -84,7 +88,7 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
       {state.publicationBlockers.length > 0 && (
         <div className="admin-notice" data-kind="error">
           <div role="status">
-            <p>تتضمن المسودة تغييرات خارج المظهر. راجع السجلات التالية قبل نشر المظهر.</p>
+            <p>تتضمن المسودة تغييرات خارج نطاق النشر. راجع السجلات التالية قبل النشر.</p>
             <ul>{state.publicationBlockers.map(({ collection, id }) => (
               <li key={`${collection}:${id}`}><bdi dir="ltr">{collection} / {id}</bdi></li>
             ))}</ul>

@@ -20,18 +20,26 @@ export const operationSchema = z.discriminatedUnion("operation", [
     fingerprint: z.string().regex(/^[0-9a-f]{64}$/) }),
   z.strictObject({ operation: z.literal("publish"), baseRevision: workspaceRevision, appearanceOnly: z.literal(true).optional() }),
   z.strictObject({ operation: z.literal("rollback"), baseRevision: workspaceRevision, draftRevision: workspaceRevision }),
+  z.strictObject({ operation: z.literal("rollback-publication"), baseRevision: workspaceRevision, publishedRevision: workspaceRevision }),
 ]);
 export type StudioOperation = z.infer<typeof operationSchema>;
 
 export const logEntrySchema = z.strictObject({
   revision,
-  operation: z.enum(["edit", "apply-import", "publish", "rollback"]),
+  operation: z.enum(["edit", "apply-import", "publish", "rollback", "rollback-publication"]),
   at: timestamp,
   draftRevision: workspaceRevision,
   publishedRevision: workspaceRevision,
   changedRecords: z.int().nonnegative(),
+  locationPublication: z.literal(true).optional(),
 });
 export type ChangeLogEntry = z.infer<typeof logEntrySchema>;
+
+export function locationRollbackTarget(history: ChangeLogEntry[] | undefined, publishedRevision: number | undefined) {
+  const index = history?.findIndex(entry => entry.revision === publishedRevision) ?? -1;
+  if (index < 0 || !history?.[index].locationPublication) return undefined;
+  return history[index - 1]?.publishedRevision ?? 0;
+}
 
 export type StudioSnapshot = {
   kind: SnapshotKind;

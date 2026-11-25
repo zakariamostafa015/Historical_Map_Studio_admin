@@ -3,13 +3,15 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { includesAppearanceChanges, outsideAppearanceChanges, type BasemapMode } from "../domain/appearance";
-import { datasetDiff } from "../domain/data-transfer";
+import { datasetContentDiff } from "../domain/data-transfer";
 import { validateDataset } from "../domain/data-validation";
+import type { LocationStyleSettings } from "../domain/location-appearance";
+import { locationPublication } from "../domain/location-publication";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { createStudioClient } from "../services/studio/client";
 import { StudioDataError } from "../services/studio/data-error";
 import { StudioEditingSession } from "../services/studio/editing-session";
-import type { StudioSnapshot } from "../services/studio/protocol";
+import { locationRollbackTarget, type StudioSnapshot } from "../services/studio/protocol";
 import { entityKey } from "./admin-entities";
 import { reapplyDraftChanges, reviewDraftChanges, upsertStudioRecord } from "./draft-conflicts";
 
@@ -40,15 +42,17 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   const locked = useRef(false);
   const dataset = working ?? confirmed?.dataset;
   const publishedDataset = published.data?.dataset;
-  const changes = useMemo(() => publishedDataset && dataset ? datasetDiff(publishedDataset, dataset) : [],
+  const changes = useMemo(() => publishedDataset && dataset ? datasetContentDiff(publishedDataset, dataset) : [],
     [publishedDataset, dataset]);
-  const savedChanges = useMemo(() => publishedDataset && draft.data ? datasetDiff(publishedDataset, draft.data.dataset) : [],
+  const savedChanges = useMemo(() => publishedDataset && draft.data ? datasetContentDiff(publishedDataset, draft.data.dataset) : [],
     [publishedDataset, draft.data]);
   const validation = useMemo(() => working && validateDataset(working), [working]);
   const issues = validation && !validation.ok ? validation.issues : [];
   const historicalMapId = publishedDataset?.collections.maps.find(map => map.mode === "historical")?.id;
-  const publishingAppearance = includesAppearanceChanges(savedChanges);
-  const publicationBlockers = publishingAppearance ? outsideAppearanceChanges(savedChanges, historicalMapId) : [];
+  const locationScope = useMemo(() => draft.data && locationPublication(savedChanges, draft.data.dataset), [draft.data, savedChanges]);
+  const publishingAppearance = !locationScope && includesAppearanceChanges(savedChanges);
+  const publicationBlockers = locationScope?.blockers ?? (publishingAppearance ? outsideAppearanceChanges(savedChanges, historicalMapId) : []);
+  const rollbackTarget = locationRollbackTarget(draft.data?.history, published.data?.revision);
   const loadError = published.isError || (writable && draft.isError);
 
   useEffect(() => () => detachUnload.current?.(), []);
@@ -91,13 +95,23 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (record) changeRecord("maps", { ...record, label });
   }
 
-  function setAppearanceDefault(collection: "map-styles" | "label-styles", id: string, mode: BasemapMode) {
+  function appearanceSettings() {
     if (!dataset || !historicalMapId) return;
     const now = new Date().toISOString();
-    const settings = dataset.collections.settings[0] ?? {
+    return dataset.collections.settings[0] ?? {
       id: "studio-settings", schemaVersion: 1, createdAt: now, updatedAt: now, revision: 1,
       editorialStatus: "draft", defaultMapId: historicalMapId, language: "ar", calendar: "hijri", timelineMode: "historical-progress",
     } satisfies StudioRecord<"settings">;
+  }
+
+  function setLocationAppearance(locationAppearance: LocationStyleSettings | undefined) {
+    const settings = appearanceSettings();
+    if (settings) changeRecord("settings", { ...settings, locationAppearance });
+  }
+
+  function setAppearanceDefault(collection: "map-styles" | "label-styles", id: string, mode: BasemapMode) {
+    const settings = appearanceSettings();
+    if (!settings) return;
     if (collection === "map-styles") {
       changeRecord("settings", { ...settings, mapStyleIdsByMode: { ...settings.mapStyleIdsByMode, [mode]: id } });
     } else {
@@ -177,6 +191,18 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     });
   }
 
+  async function rollbackPublication() {
+    if (!draft.data || !writable || working || conflict || rollbackTarget === undefined || locked.current) return;
+    if (!window.confirm("هل تريد استعادة النسخة المنشورة السابقة؟ ستبقى المسودة المحفوظة متاحة.")) return;
+    const baseRevision = draft.data.workspaceRevision;
+    await perform(async () => {
+      const saved = await studio.mutate({ operation: "rollback-publication", baseRevision, publishedRevision: rollbackTarget });
+      queryClient.setQueryData(draftQuery.queryKey, saved);
+      queryClient.setQueryData(publishedQuery.queryKey, await studio.read("published"));
+      setNotice({ kind: "info", message: "استُعيدت النسخة المنشورة السابقة." });
+    });
+  }
+
   function acceptLatest(review: ConflictReview) {
     queryClient.setQueryData(publishedQuery.queryKey, review.published);
     queryClient.setQueryData(draftQuery.queryKey, review.draft);
@@ -240,7 +266,8 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
     canSave: writable && !!working && !issues.length && !busy && !conflict,
     canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length && !busy && !conflict,
-    changeLabel, changeRecord, stageLocation, setAppearanceDefault, save, publish, discard, download, loadLatest, reapply,
+    changeLabel, changeRecord, stageLocation, setAppearanceDefault, setLocationAppearance, save, publish, discard, download, loadLatest, reapply,
+    rollbackTarget, rollbackPublication,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },
   };

@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { List, PanelLeft, Redo2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { defaultLabelStyle, defaultMapStyle, labelDefaults, rasterByMode, type BasemapMode } from "../domain/appearance";
+import { locationAppearanceSchema, locationStyleSettingsSchema } from "../domain/location-appearance";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
 import { mapLabels } from "../services/studio/map-labels";
 import {
@@ -35,7 +36,7 @@ function AdminWorkspace() {
   const [inspectorView, setInspectorView] = useState<InspectorView>("selection");
   const [section, setSection] = useState<AdminSection>(adminSections[0]);
   const [selected, setSelected] = useState<string | null>(null);
-  const [preview, setPreview] = useState<"working" | "published">("working");
+  const [preview, setPreview] = useState<"working" | "saved" | "published">("working");
   const [mode, setMode] = useState<BasemapMode>("historical");
   const [styleTab, setStyleTab] = useState<StyleTab>("raster");
   const [styleIds, setStyleIds] = useState<Partial<Record<BasemapMode | "labels", string>>>({});
@@ -59,22 +60,39 @@ function AdminWorkspace() {
   const entities = useMemo(() => dataset ? listEntities(dataset, changes) : [], [dataset, changes]);
   const active = entities.find(entity => entity.key === selected);
   const locationsVisible = section.id === "locations";
-  const locations = locationsVisible ? dataset?.collections.locations ?? noLocations : noLocations;
+  const previewDataset = preview === "published" ? state.published?.dataset : preview === "saved" ? state.confirmed?.dataset : dataset;
+  const locations = previewDataset?.collections.locations ?? noLocations;
+  const previewSettings = previewDataset?.collections.settings[0]?.locationAppearance;
+  const locationStyles = useMemo(() => {
+    const parsed = locationStyleSettingsSchema.safeParse(previewSettings ?? {});
+    return parsed.success ? parsed.data : undefined;
+  }, [previewSettings]);
+  const previewForm = preview === "working" && locationsVisible ? locationForm : undefined;
+  const mapLocations = useMemo(() => {
+    if (!previewForm) return locations;
+    const geometry = formGeometry(previewForm);
+    const parsedStyle = locationAppearanceSchema.safeParse(previewForm.record.appearance ?? {});
+    const radius = readDecimal(previewForm.radius);
+    const pending = { ...previewForm.record, geometry, appearance: parsedStyle.success ? parsedStyle.data : undefined,
+      uncertaintyArea: readLocationPolygon(previewForm.uncertainty) ?? null,
+      uncertaintyRadiusMeters: radius && radius > 0 ? radius : null };
+    return [...locations.filter(record => record.id !== pending.id), pending];
+  }, [locations, previewForm]);
   const overlays = useMemo(() => {
     const items: LocationOverlay[] = [];
-    if (!locationForm || !locationsVisible) return items;
-    const geometry = formGeometry(locationForm);
+    if (!previewForm) return items;
+    const geometry = formGeometry(previewForm);
     if (geometry) items.push({ kind: "historical", geometry });
-    const modern = locationForm.candidate?.position ?? (locationForm.modernEnabled
-      ? readLocationPoint(locationForm.modernPoint.longitude, locationForm.modernPoint.latitude) : undefined);
+    const modern = previewForm.candidate?.position ?? (previewForm.modernEnabled
+      ? readLocationPoint(previewForm.modernPoint.longitude, previewForm.modernPoint.latitude) : undefined);
     if (modern) items.push({ kind: "modern", geometry: { type: "Point", coordinates: modern } });
-    const uncertainty = readLocationPolygon(locationForm.uncertainty);
+    const uncertainty = readLocationPolygon(previewForm.uncertainty);
     if (uncertainty) items.push({ kind: "uncertainty", geometry: uncertainty });
-    const radius = readDecimal(locationForm.radius);
+    const radius = readDecimal(previewForm.radius);
     const circle = geometry?.type === "Point" && radius && radius > 0 ? locationRadius(geometry.coordinates, radius) : undefined;
     if (circle) items.push(circle);
     return items;
-  }, [locationForm, locationsVisible]);
+  }, [previewForm]);
   const movingPoint = mapTarget === "point" ? locationForm?.point : mapTarget === "modern" ? locationForm?.modernPoint : undefined;
   const targetPoint = movingPoint && readLocationPoint(movingPoint.longitude, movingPoint.latitude);
   const sourceDraft = locationForm?.sourceDraft;
@@ -89,7 +107,6 @@ function AdminWorkspace() {
     window.addEventListener("beforeunload", guard);
     return () => window.removeEventListener("beforeunload", guard);
   }, [locationDirty]);
-  const previewDataset = preview === "published" ? state.published?.dataset : dataset;
   const maps = previewDataset?.collections.maps;
   const labels = useMemo(() => maps && mapLabels(maps), [maps]);
   const mapId = dataset?.collections.maps.find(map => map.mode === mode)?.id;
@@ -100,13 +117,13 @@ function AdminWorkspace() {
   const labelStyle = labelOptions?.find(style => style.id === styleIds.labels) ??
     (dataset && defaultLabelStyle(dataset)) ?? labelOptions?.[0];
   const styleKey = styleTab === "raster" ? mapStyle && entityKey("map-styles", mapStyle.id) :
-    labelStyle && entityKey("label-styles", labelStyle.id);
+    styleTab === "labels" && labelStyle && entityKey("label-styles", labelStyle.id);
   const stylesVisible = section.id === "styles" && inspectorView === "selection" && (inspectorOpen || mapPreviewOpen);
   const baseline = previewDataset && rasterByMode(previewDataset);
   const appearances = stylesVisible && preview === "working" && mapStyle ? { ...baseline, [mode]: mapStyle } : baseline;
   const workingLabel = labelStyle && !state.issues.some(issue =>
     issue.collection === "label-styles" && issue.recordId === labelStyle.id && issue.path[0] !== "name");
-  const previewLabel = stylesVisible ? (preview === "working" && workingLabel ? labelStyle :
+  const previewLabel = stylesVisible && styleTab !== "locations" ? (preview === "working" && workingLabel ? labelStyle :
     state.published && defaultLabelStyle(state.published.dataset)) ?? labelDefaults : undefined;
 
   useEffect(() => savePickerPreferences(preferences), [preferences]);
@@ -157,7 +174,7 @@ function AdminWorkspace() {
     setSelected(null);
     setInspectorView("selection");
     setMapPreviewOpen(false);
-    if (next.id === "styles") setPreview("working");
+    if (next.id === "styles" || next.id === "locations") setPreview("working");
     if (next.id === "preview" || next.id === "exports" || next.id === "styles") {
       openInspector("selection", browserButton.current);
     }
@@ -202,6 +219,7 @@ function AdminWorkspace() {
     if (record && locationForm?.record.id === record.id) { openInspector("selection", browserButton.current); return; }
     if (!leaveLocation()) return;
     setSection(adminSections[2]);
+    setPreview("working");
     const next = createLocationForm(dataset, record);
     setLocationForm(next);
     setSelected(record ? entityKey("locations", record.id) : null);
@@ -216,6 +234,7 @@ function AdminWorkspace() {
 
   function captureLocation(target: MapTarget) {
     setDrawingError("");
+    setPreview("working");
     setMapTarget(target);
     setLocationForm(previous => {
       if (!previous) return previous;
@@ -317,7 +336,18 @@ function AdminWorkspace() {
           </WorkspacePanel>
         )}
         <div className="admin-map" role="region" aria-label="خريطة مساحة العمل">
-          {stylesVisible && (
+          {(locationsVisible || stylesVisible && styleTab === "locations") && !mapTarget && (
+            <div className="admin-actions admin-style-comparison" role="group" aria-label="مقارنة معاينة المواقع">
+              <button type="button" className="admin-button" aria-pressed={preview === "working"} onClick={() => setPreview("working")}>معاينة العمل</button>
+              <button type="button" className="admin-button" aria-pressed={preview === "saved"} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
+              <button type="button" className="admin-button" aria-pressed={preview === "published"} onClick={() => setPreview("published")}>معاينة المنشور</button>
+              {mapPreviewOpen && <button type="button" className="admin-button" ref={backToStyles} onClick={() => {
+                setMapPreviewOpen(false);
+                openInspector("selection");
+              }}>العودة إلى الأنماط</button>}
+            </div>
+          )}
+          {stylesVisible && styleTab !== "locations" && (
             <div className="admin-actions admin-style-comparison" role="group" aria-label="مقارنة المظهر">
               <button type="button" className="admin-button" aria-pressed={preview === "working"}
                 onClick={() => setPreview("working")}>مظهر العمل</button>
@@ -343,9 +373,15 @@ function AdminWorkspace() {
           </div>}
           <MapWorkspace labels={labels} appearances={appearances} labelPreview={previewLabel}
             styleMode={mode} onModeChange={setMode} selectionControl={{ value: history.entries[history.index], onChange: selectPin }}
-            locationControl={{ active: locationsVisible, records: locations, overlays, vertices: locationForm?.drawn?.vertices ?? noVertices,
+            locationControl={{ active: locationsVisible, records: mapLocations, styles: locationStyles,
+              aliases: previewDataset?.collections["location-names"], selectedId: locationForm?.record.id ??
+                (selected?.startsWith("locations:") ? selected.slice("locations:".length) : undefined),
+              overlays, vertices: previewForm?.drawn?.vertices ?? noVertices,
               focus: locationFocus, capture: !!mapTarget, dragPoint: targetPoint && inLocationMap(targetPoint) ? targetPoint : undefined,
-              onCapture: setLocationPoint, onChoose: id => { const record = locations.find(row => row.id === id); if (record) openLocation(record); } }} />
+              onCapture: setLocationPoint, onChoose: id => {
+                const record = dataset?.collections.locations.find(row => row.id === id);
+                if (record || id === locationForm?.record.id) openLocation(record ?? locationForm?.record);
+              } }} />
         </div>
         {inspectorOpen && (
           <WorkspacePanel id="admin-inspector" title={inspectorTitle} compact={compact} onClose={closeInspector} focusKey={locationKey ?? selected}>
@@ -355,10 +391,11 @@ function AdminWorkspace() {
                 <StyleEditor state={state} tab={styleTab} mode={mode} mapStyle={mapStyle} labelStyle={labelStyle}
                   favorite={!!styleKey && preferences.favorites.includes(styleKey)}
                   onFavorite={() => { if (styleKey) toggleFavorite(styleKey); }}
-                  onTab={setStyleTab} onMode={setMode} onStyle={id => {
+                  onTab={tab => { setStyleTab(tab); setPreview("working"); }} onMode={setMode} onStyle={id => {
                     setStyleIds(previous => ({ ...previous, [styleTab === "labels" ? "labels" : mode]: id }));
                     setPreview("working");
                   }}
+                  onWorking={() => setPreview("working")}
                   onDiff={() => { setMapPreviewOpen(false); openInspector("changes"); }}
                   onMapPreview={compact ? () => {
                     setInspectorOpen(false);
@@ -367,7 +404,7 @@ function AdminWorkspace() {
                   } : undefined} />
               )
               : locationsVisible && dataset ? (locationForm ? <LocationEditor key={locationKey} form={locationForm} dataset={dataset} state={state}
-                onChange={setLocationForm} onMap={captureLocation} onPreview={setLocationFocus} onMapPreview={compact ? showLocationMap : undefined}
+                onChange={form => { setLocationForm(form); setPreview("working"); }} onMap={captureLocation} onPreview={setLocationFocus} onMapPreview={compact ? showLocationMap : undefined}
                 onCancel={() => { if (leaveLocation()) closeInspector(); }} favorite={!!locationKey && preferences.favorites.includes(locationKey)}
                 onFavorite={active && locationKey ? () => toggleFavorite(locationKey) : undefined} onReview={() => {
                   setSelected(locationKey ?? null);

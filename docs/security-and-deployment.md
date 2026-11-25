@@ -53,3 +53,9 @@ Invoke-RestMethod $studioEndpoint -Method Post -Headers $headers -ContentType 'a
 If a process stops during a save, the previous active pointer remains authoritative until the replacement has completed. An interrupted process can leave `write.lock`, a temporary pointer, or an unreferenced generation. After shutting down every local Studio editor, preserve any leftover `write.lock` under a different name before restarting. Leave unreferenced files out of the active chain.
 
 If the active pointer or active generation is corrupt, the API reports `corrupt_workspace`. With the editor stopped, preserve the affected workspace under a different name and restore a consistent copy of a known-good workspace. Keep the pointer and the generation files together. When only an exported dataset is available, start a fresh workspace from the checked-in seed and use import preview to identify additions and collisions before restoring records. Published deployments always read the packaged seed.
+
+## Location publication and recovery
+
+Location publication permits location and alias changes, map and label styles with their appearance defaults, and new source and citation records linked to the changed locations or aliases. The revision-checked editor rejects mixed changes outside that scope. Production serves the bundled published JSON and permits proposal downloads through the read-only editor.
+
+After publishing a location release, **استعادة النشر السابق للمواقع** in Changes restores the preceding public snapshot through the loopback editor. The save history records the restore as a new revision and retains the saved draft. Refresh the public map to see the restored revision. The separate draft rollback still restores a saved draft revision for review.
