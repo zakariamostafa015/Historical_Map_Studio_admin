@@ -122,7 +122,8 @@ test("validation reports public paths for invalid IDs, geometry, duplicates and 
   wrongReference.personId = "missing-person";
   dataset.collections["event-participants"].push({ ...wrongReference, id: "other-participant" });
   dataset.collections.locations.push(structuredClone(dataset.collections.locations[0]));
-  dataset.collections.regions[0].geometry = { type: "Polygon", coordinates: [[[38, 21], [39, 22], [39, 21], [38, 22], [38, 21]]] };
+  dataset.collections.regions.find(region => region.id === "test-area")!.geometry =
+    { type: "Polygon", coordinates: [[[38, 21], [39, 22], [39, 21], [38, 22], [38, 21]]] };
   const invalid = validateDataset(dataset);
   assert.equal(invalid.ok, false);
   if (invalid.ok) return;

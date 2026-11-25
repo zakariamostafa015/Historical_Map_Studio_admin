@@ -5,10 +5,10 @@ import { z } from "zod";
 import { outsideAppearanceChanges } from "../../domain/appearance";
 import { canonicalJson, datasetContentDiff, datasetDiff, previewImport } from "../../domain/data-transfer";
 import { validateDataset } from "../../domain/data-validation";
-import { locationPublication } from "../../domain/location-publication";
+import { mapFeaturePublication, regionEvidenceIssues } from "../../domain/location-publication";
 import { datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
 import { StudioDataError } from "./data-error";
-import { locationRollbackTarget, logEntrySchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
+import { mapFeatureRollback, logEntrySchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
 
 const generationId = z.uuid();
 const pointerSchema = z.strictObject({ active: generationId });
@@ -200,13 +200,18 @@ export class StudioWorkspace {
   }
 
   private async previousDataset(state: State, kind: SnapshotKind, revision: number): Promise<StudioDataset> {
-    if (revision === 0) return this.initial[kind].dataset;
+    if (revision > state[kind].revision) throw new StudioDataError(404, "unknown_revision", "No saved snapshot has that revision.");
     let generation = state;
     const seen = new Set<string>();
     try {
       while (generation.id && generation.revision >= revision && !seen.has(generation.id)) {
         if (generation[kind].revision === revision) return generation[kind].dataset;
-        if (!generation.previous) break;
+        if (!generation.previous) {
+          // Both initial snapshots shared the same seed. The oldest generation
+          // can retain that original seed even after a newer app is installed.
+          if (revision === 0 && generation.published.revision === 0) return generation.published.dataset;
+          break;
+        }
         seen.add(generation.id);
         const previous = await this.readGeneration(generation.previous);
         if (previous.revision !== generation.revision - 1) throw corruptWorkspace();
@@ -215,11 +220,16 @@ export class StudioWorkspace {
     } catch {
       throw corruptWorkspace();
     }
+    if (revision === 0 && !state.id) return this.initial[kind].dataset;
     throw new StudioDataError(404, "unknown_revision", "No saved snapshot has that revision.");
   }
 
-  async read(kind: SnapshotKind): Promise<StudioSnapshot> {
-    return structuredClone(snapshot(await this.load(), kind));
+  async read(kind: SnapshotKind, revision?: number): Promise<StudioSnapshot> {
+    const state = await this.load();
+    const current = snapshot(state, kind);
+    if (revision === undefined || revision === current.revision) return structuredClone(current);
+    const dataset = await this.previousDataset(state, kind, revision);
+    return structuredClone({ ...current, revision, dataset, history: undefined });
   }
 
   async run(operation: StudioOperation): Promise<StudioSnapshot | ImportReport> {
@@ -260,7 +270,7 @@ export class StudioWorkspace {
     const at = this.io.now?.() ?? new Date().toISOString();
     let draft = state.draft.dataset;
     let published = state.published;
-    let publishedLocations = false;
+    let featureScope: ReturnType<typeof mapFeaturePublication>;
     let changedRecords: number;
     if (operation === "preview-import" || operation === "apply-import") {
       const imported = getImport(draft, input.dataset);
@@ -274,24 +284,27 @@ export class StudioWorkspace {
     } else if (operation === "publish") {
       draft = validateCandidate(draft);
       const changes = datasetContentDiff(state.published.dataset, draft);
-      const locationScope = locationPublication(changes, draft);
+      featureScope = mapFeaturePublication(changes, draft);
       const appearanceBlockers = input.appearanceOnly
         ? outsideAppearanceChanges(changes, state.published.dataset.collections.maps.find(map => map.mode === "historical")?.id) : [];
-      const unrelated = [...new Set([...appearanceBlockers, ...(locationScope?.blockers ?? [])])];
+      const unrelated = [...new Set([...appearanceBlockers, ...(featureScope?.blockers ?? [])])];
       if (unrelated.length) throw new StudioDataError(422, "mixed_publication", "Review unrelated changes before publishing.", unrelated.map(({ collection, id }) => ({
         collection, recordId: id, path: [], code: "mixed_publication", message: "This record is outside the publication scope.",
       })));
+      const regionIssues = changes.flatMap(({ after, before, collection }) =>
+        collection === "regions" && after && "alternateNames" in after
+          ? regionEvidenceIssues(after, before && "alternateNames" in before ? before : undefined) : []);
+      if (regionIssues.length) throw new StudioDataError(422, "missing_region_evidence", "Review the region evidence before publishing.", regionIssues);
       published = { revision, dataset: draft };
-      publishedLocations = !!locationScope;
       changedRecords = changes.length;
     } else if (operation === "rollback-publication") {
-      const target = locationRollbackTarget(state.history, published.revision);
-      if (target === undefined || target !== input.publishedRevision) {
-        throw new StudioDataError(409, "invalid_rollback", "The current publication has no eligible location rollback.");
+      const target = mapFeatureRollback(state.history, published.revision);
+      if (target?.revision !== input.publishedRevision) {
+        throw new StudioDataError(409, "invalid_rollback", "The current publication has no eligible map feature rollback.");
       }
-      const previous = await this.previousDataset(state, "published", target);
+      const previous = await this.previousDataset(state, "published", input.publishedRevision);
       const changes = datasetContentDiff(previous, published.dataset);
-      const scope = locationPublication(changes, published.dataset);
+      const scope = mapFeaturePublication(changes, published.dataset);
       if (!scope || scope.blockers.length) {
         throw new StudioDataError(422, "mixed_publication", "The publication includes unrelated changes.");
       }
@@ -317,7 +330,8 @@ export class StudioWorkspace {
         revision, operation, at, changedRecords,
         draftRevision: published !== state.published ? state.draft.revision : revision,
         publishedRevision: published.revision,
-        ...(publishedLocations ? { locationPublication: true } : {}),
+        ...(featureScope?.locations ? { locationPublication: true } : {}),
+        ...(featureScope?.regions ? { regionPublication: true } : {}),
       }],
     };
     await this.commit(next);

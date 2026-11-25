@@ -58,18 +58,46 @@
   border-radius: .35rem;
   background: #dce6e8;
 }
+.map-sheet .map-regions-tools ~ .map-viewport { height: clamp(18rem, calc(69svh - 1.5rem), 64rem); }
 
 .map-canvas { position: absolute; inset: 0; border-radius: inherit; }
 .map-preview-controls { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-block-end: .45rem; }
 .map-preview-controls button { min-width: 44px; }
 .map-label-preview { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.map-label-preview span {
+.map-label-preview span, .map-label-preview [data-region-label] {
   position: absolute;
   visibility: hidden;
   white-space: nowrap;
   line-height: 1.25;
   paint-order: stroke fill;
 }
+.map-label-preview [data-region-label] {
+  border: 0;
+  background: transparent;
+  padding: 0 .15em;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.map-label-preview [data-region-label]:hover { text-decoration: underline; }
+.map-regions-tools { display: grid; gap: .3rem; margin-block-end: .5rem; }
+.map-region-actions, .map-region-form, .map-region-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .65rem; }
+.map-region-filters { max-inline-size: 100%; }
+.map-region-filters[open] { flex-basis: 100%; }
+.map-region-filters summary { display: list-item; width: fit-content; padding-block: .65rem; cursor: pointer; }
+.map-region-form { margin-block-start: .35rem; }
+.map-region-form label { display: grid; gap: .15rem; font-size: .88rem; }
+.map-region-form input, .map-region-form select, .map-location-list input {
+  min-block-size: 44px;
+  padding-inline: .45rem;
+  border: 1px solid var(--color-muted);
+  border-radius: .35rem;
+  background: var(--color-paper);
+}
+.map-region-form input { inline-size: 6em; }
+.map-region-hint { flex: 1 0 100%; }
+.map-region-status, .map-region-legend { font-size: .85rem; color: var(--color-muted); }
+.map-region-legend li::before { content: ""; display: inline-block; inline-size: 1.1em; margin-inline-end: .25em; border-block-start: 2px dashed #3f5743; }
+.map-region-legend li[data-kind="disputed"]::before { border-block-start: 2px dotted #842f25; }
 .map-canvas .maplibregl-canvas:focus-visible { outline: 3px solid var(--color-gold); outline-offset: -3px; }
 .map-canvas .maplibregl-ctrl-group button { width: 44px; height: 44px; }
 .map-canvas .maplibregl-ctrl-group button:focus-visible { outline: 3px solid var(--color-gold); outline-offset: -3px; }
@@ -166,6 +194,7 @@
 
 @media (max-width: 30rem) {
   .map-viewport { height: clamp(16rem, calc(100svh - 18rem), 42rem); }
+  .map-sheet .map-regions-tools ~ .map-viewport { height: clamp(16rem, calc(100svh - 24rem), 42rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

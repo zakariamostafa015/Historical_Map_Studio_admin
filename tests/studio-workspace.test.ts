@@ -31,6 +31,7 @@ function importDataset(id: string) {
   dataset.collections.sources = [{ ...studioSeed.collections.sources[0], id }];
   dataset.collections.maps = [];
   dataset.collections.citations = [];
+  dataset.collections.regions = [];
   return dataset;
 }
 

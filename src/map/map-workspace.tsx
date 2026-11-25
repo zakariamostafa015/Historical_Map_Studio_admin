@@ -14,6 +14,9 @@ import { referencePoints, searchReferencePoints } from "./reference-points";
 import type { RasterStatus } from "./raster-requests";
 import { createStudioMap } from "./studio-map";
 import type { LocationOverlay } from "./location-layers";
+import { regionDrawingFeatures, type RegionDrawing, type RegionLabel } from "./region-features";
+import { collection } from "./location-features";
+import type { FeatureCollection } from "geojson";
 
 const statusText: Record<RasterStatus, string> = {
   loading: "جارٍ تحميل الخريطة…",
@@ -38,13 +41,23 @@ type LocationMapControl = {
   onCapture?: (coordinates: Coordinates) => void;
   onChoose: (id: string) => void;
 };
+export type RegionMapControl = {
+  boundaries: FeatureCollection;
+  labels: RegionLabel[];
+  language: "ar" | "en";
+  drawing?: RegionDrawing;
+  onCapture?: (coordinates: Coordinates) => void;
+  onChoose: (ids: string[]) => void;
+};
 const confidencePriority = { documented: 0, approximate: 1, disputed: 2, illustrative: 3, unknown: 4 };
 const overlayLabels = { historical: "الموضع التاريخي", modern: "المرجع الحديث", uncertainty: "مساحة عدم اليقين" };
 const emptyRecords: HistoricalLocation[] = [];
 const emptyVertices: Coordinates[] = [];
 const emptyOverlays: LocationOverlay[] = [];
+const emptyRegionLabels: RegionLabel[] = [];
+const emptyRegionFeatures = collection([]);
 
-export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl, locationControl }: {
+export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl, locationControl, regionControl }: {
   labels?: BasemapLabels;
   appearances?: Partial<Record<BasemapMode, RasterAppearance | undefined>>;
   labelPreview?: LabelAppearance;
@@ -52,6 +65,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   onModeChange?: (mode: BasemapMode) => void;
   selectionControl?: { value: MapSelection | null; onChange: (value: MapSelection) => void };
   locationControl?: LocationMapControl;
+  regionControl?: RegionMapControl;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<Awaited<ReturnType<typeof createStudioMap>> | null>(null);
@@ -75,6 +89,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   const helpId = useId();
   const searchId = useId();
   const locationRef = useRef(locationControl);
+  const regionRef = useRef(regionControl);
   const mapClickId = useRef(0);
   const chooser = useRef<HTMLDivElement>(null);
   const chooserButton = useRef<HTMLButtonElement>(null);
@@ -87,8 +102,19 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   const [category, setCategory] = useState("");
   const [language, setLanguage] = useState<"ar" | "en">("ar");
   const locationEnabled = !!locationControl;
-  const { capture, dragPoint, records = emptyRecords, overlays = emptyOverlays, vertices = emptyVertices,
+  const regionEnabled = !!regionControl;
+  const regionCapture = !!regionControl?.onCapture;
+  const { capture: locationCapture, dragPoint, records = emptyRecords, overlays = emptyOverlays, vertices = emptyVertices,
     focus, styles, aliases, selectedId } = locationControl ?? {};
+  const capture = locationCapture || regionCapture;
+  const regionBoundaries = regionControl?.boundaries;
+  const regionDrawing = regionControl?.drawing;
+  const regionLabels = regionCapture ? emptyRegionLabels : regionControl?.labels ?? emptyRegionLabels;
+  const regionZoom = view?.zoom;
+  const visibleRegions = useMemo(() => regionBoundaries && regionZoom !== undefined
+    ? collection(regionBoundaries.features.filter(row => regionZoom >= Number(row.properties?.minZoom) && regionZoom <= Number(row.properties?.maxZoom)))
+    : emptyRegionFeatures, [regionBoundaries, regionZoom]);
+  const chooseRegionLabel = useCallback((id: string) => regionRef.current?.onChoose([id]), []);
   const overlayKinds = [...new Set(overlays.map(overlay => overlay.kind))];
   const categories = useMemo(() => Array.from(new Set(records.map(record => record.featureType)))
     .sort((a, b) => categoryName(a).localeCompare(categoryName(b), "ar")), [records]);
@@ -106,7 +132,9 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   }, [choiceIds, filtered]);
 
   useEffect(() => { locationRef.current = locationControl; }, [locationControl]);
+  useEffect(() => { regionRef.current = regionControl; }, [regionControl]);
   useEffect(() => { mapClickId.current++; }, [filtered, showLocations]);
+  useEffect(() => { mapClickId.current++; }, [regionBoundaries, regionCapture]);
 
   const copy = useCallback(async (coordinates: Coordinates) => {
     const request = ++copyRequest.current;
@@ -138,20 +166,27 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
       onRasterStatus: setRasterStatus,
       onSelect: selectAndCopy,
       onDragSelection: locationEnabled ? coordinates => locationRef.current?.onCapture?.(coordinates) : undefined,
-      onMapClick: locationEnabled ? (coordinates, findLocations) => {
+      onMapClick: locationEnabled || regionEnabled ? (coordinates, findLocations, findRegions) => {
         const click = ++mapClickId.current;
         const control = locationRef.current;
+        if (regionRef.current?.onCapture) { regionRef.current.onCapture(coordinates); return; }
         if (control?.capture) { control.onCapture?.(coordinates); return; }
-        if (!control?.records.length) { selectAndCopy(coordinates); return; }
+        function remaining() {
+          setChoiceIds([]);
+          const regions = regionRef.current && findRegions();
+          if (regions?.length) regionRef.current?.onChoose(regions);
+          else selectAndCopy(coordinates);
+        }
+        if (!control?.records.length) { remaining(); return; }
         void findLocations().then(ids => {
-          if (initialization.signal.aborted || click !== mapClickId.current || locationRef.current?.capture) return;
+          if (initialization.signal.aborted || click !== mapClickId.current || locationRef.current?.capture || regionRef.current?.onCapture) return;
           if (ids.length === 1) { setChoiceIds([]); locationRef.current?.onChoose(ids[0]); }
           else if (ids.length) {
             setChoiceIds(ids);
             requestAnimationFrame(() => chooser.current?.focus());
-          } else { setChoiceIds([]); selectAndCopy(coordinates); }
+          } else remaining();
         }, () => {
-          if (!initialization.signal.aborted && click === mapClickId.current && !locationRef.current?.capture) selectAndCopy(coordinates);
+          if (!initialization.signal.aborted && click === mapClickId.current && !locationRef.current?.capture && !regionRef.current?.onCapture) remaining();
         });
       } : undefined,
       onCursor: coordinates => {
@@ -177,7 +212,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
       map.current?.remove();
       map.current = null;
     };
-  }, [attempt, helpId, locationEnabled, selectAndCopy]);
+  }, [attempt, helpId, locationEnabled, regionEnabled, selectAndCopy]);
 
   useEffect(() => {
     if (mapState === "ready") map.current?.setBasemap(mode);
@@ -211,6 +246,14 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   useEffect(() => {
     if (mapState === "ready" && focus) loadedMap?.focusLocation(focus.geometry);
   }, [mapState, loadedMap, focus]);
+
+  useEffect(() => {
+    if (mapState === "ready") loadedMap?.setRegions(visibleRegions);
+  }, [mapState, loadedMap, visibleRegions]);
+
+  useEffect(() => {
+    if (mapState === "ready") loadedMap?.setRegionDrawing(regionDrawing ? regionDrawingFeatures(regionDrawing) : emptyRegionFeatures);
+  }, [mapState, loadedMap, regionDrawing]);
 
   const ready = mapState === "ready";
   const failed = mapState === "failed";
@@ -280,9 +323,10 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
         <div className="map-canvas" ref={container} />
         {ready && loadedMap && labelPreview &&
           <LabelPreview style={labelPreview} map={loadedMap} layoutKey={selection} />}
-        {ready && loadedMap && locationData.labels.length > 0 &&
-          <LocationLabels map={loadedMap} labels={locationData.labels} language={language} referenceQuery={mode === "reference" ? query : ""} />}
-        {mode === "reference" && ready && !locationControl?.active && (
+        {ready && loadedMap && (locationData.labels.length > 0 || regionLabels.length > 0) &&
+          <LocationLabels map={loadedMap} labels={locationData.labels} language={language} regionLabels={regionLabels}
+            regionLanguage={regionControl?.language ?? "ar"} onChooseRegion={chooseRegionLabel} referenceQuery={mode === "reference" ? query : ""} />}
+        {mode === "reference" && ready && !locationControl?.active && !regionCapture && (
           <div className="reference-search" role="search" aria-label="البحث المحلي عن نقاط مرجعية">
             <label htmlFor={searchId}>بحث محلي عن نقاط مرجعية</label>
             <input id={searchId} type="search" dir="auto" autoComplete="off"
@@ -345,9 +389,10 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
           <code dir="ltr">{coordinates ? formatCoordinates(coordinates) : "—"}</code>
         </div>
         <button type="button" className="map-action" disabled={!ready || !view} onClick={() => {
-          if (view && capture) locationControl?.onCapture?.(view.center);
+          if (view && regionCapture) regionControl?.onCapture?.(view.center);
+          else if (view && capture) locationControl?.onCapture?.(view.center);
           else if (view) selectAndCopy(view.center);
-        }}>{capture ? "استخدام مركز الخريطة للموقع" : "تحديد المركز ونسخه"}</button>
+        }}>{regionCapture ? "استخدام مركز الخريطة للإقليم" : capture ? "استخدام مركز الخريطة للموقع" : "تحديد المركز ونسخه"}</button>
         {!capture && records.length > 0 && <button type="button" className="map-action" ref={chooserButton}
           aria-expanded={chooserOpen} aria-controls={chooserOpen ? chooserId : undefined}
           onClick={() => { setChoiceIds("all"); requestAnimationFrame(() => chooser.current?.focus()); }}>اختيار موقع من الخريطة</button>}

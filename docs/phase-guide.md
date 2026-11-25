@@ -1,6 +1,6 @@
 # Historical Map Studio phase guide
 
-Use this guide to set up the Studio, explore the map, and publish local edits. It covers the features available through Phase 06A.
+Use this guide to set up the Studio, explore the map, and publish local edits. It covers the features available through Phase 07.
 
 ## Phase 00 — Start the Studio
 
@@ -61,3 +61,14 @@ Compare **معاينة العمل**, **المسودة المحفوظة**, and **
 On the public map, use **اختيار موقع من الخريطة** to search names and aliases, including records with an unknown position. Select a site to read its details and citations. Use the category and layer controls to filter the map or switch its location labels to English.
 
 When the latest publication includes locations, **استعادة النشر السابق للمواقع** restores the preceding published snapshot, including its styles. The saved draft stays available. Refresh the public map after restoring.
+
+## Phase 07 — Edit and explore historical regions
+
+1. In **السجلات → الأقاليم**, open an existing region or choose **إضافة إقليم**. Enter the historical name, any named era, the validity period and its certainty. Use **الأسماء التاريخية الأخرى** to record alternate names, their periods, explanations, and citations.
+2. Set **موضع تسمية الإقليم** with coordinates or from the map. Leave boundaries empty when the evidence supports only a general regional name. To draw a sourced boundary, add a polygon part and enter its vertices or choose **إضافة رؤوس من الخريطة**. Close each ring after checking its vertices. Use **شرح أدلة الحدود** and **استشهادات الحدود** to record what the shape and period represent.
+3. Adjust the label, outline, fill, and zoom limits under **مظهر الإقليم على الخريطة**. Compare **معاينة العمل**, **المسودة المحفوظة**, and **معاينة المنشور**. Choose **مراجعة وحفظ الإقليم** and then save and publish the reviewed draft. For another dated interpretation, choose **إضافة نسخة لفترة أخرى**. To recover one region, preview an earlier saved draft revision in **استعادة نسخة سابقة من الإقليم**, stage the restoration, and review it in Changes.
+4. On the public map, use **الأقاليم والفترة** to choose an era and enter a Hijri or Gregorian year. Both filters can be applied together. When switching calendars, the offered target years are approximate and the current filter stays active until you choose a target year. Use **عرض بلا تاريخ** to clear the filters, then **اختيار إقليم** to open records and sources. The undated overview can include different periods.
+
+The packaged seed contains a faint **الحجاز** label with an approximate placement and no polygon. An existing loopback workspace can add the seed record through the [additive import procedure](security-and-deployment.md#add-the-hijaz-seed-to-an-existing-workspace). A region publication can be restored from **استعادة النشر السابق للخريطة**. The saved draft remains available.
+
+With a year selected, a cited historical name with stated or approximate validity can become the map label. Open the region details to see its source, date precision, and any approximation. If periods overlap, open **الأسماء التاريخية الأخرى** in the editor and choose **تفضيل هذا الاسم عند تداخل الفترات** on the name you want to show for that overlap. The undated overview and unresolved overlaps use the primary name.

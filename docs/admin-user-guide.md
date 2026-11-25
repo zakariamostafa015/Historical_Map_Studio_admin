@@ -28,3 +28,9 @@ Catalog data is attributed under [GeoNames CC BY](https://www.geonames.org/expor
 2. Edit **العلامة** or **تسمية الموقع**. Use **استخدام الموروث** to reset one field. Use **إزالة تجاوزات المظهر** to reset the selected style scope.
 3. To style a single place, open its location editor and expand **مظهر هذا الموقع**. Enter historical geometry to see its position and label on the map. On narrow screens select **عرض معاينة الخريطة** to compare the working, saved, and published views.
 4. Review and save the draft, then choose **نشر المسودة**. Refresh the public map to see the change. To restore the preceding publication, open Changes and choose **استعادة النشر السابق للمواقع** when the latest publication is an eligible location release.
+
+## Historical regions
+
+Open **السجلات → الأقاليم** to create or edit a region. Record the source validity, confidence, and name evidence. Add a label anchor for an area with unresolved boundaries. When geometry is supported, add and close the rings, then attach a citation that supports the boundary and its period.
+
+Use **إضافة نسخة لفترة أخرى** for another interpretation and **استعادة نسخة سابقة من الإقليم** to preview and restore one record from a saved draft. Save and publish through Changes. [Phase 07 walkthrough](phase-guide.md#phase-07--edit-and-explore-historical-regions)

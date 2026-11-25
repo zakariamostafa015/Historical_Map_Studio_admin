@@ -3,7 +3,8 @@ import type { DatePoint, HistoricalDate } from "../domain/data-values";
 import { readDecimal, unknownDate } from "./location-draft";
 
 function DatePointFields({ label, value, onChange }: { label: string; value: DatePoint; onChange: (next: DatePoint) => void }) {
-  const [yearText, setYearText] = useState(String(value.year || ""));
+  const [yearInput, setYearInput] = useState({ year: value.year, raw: String(value.year || "") });
+  const yearText = yearInput.year === value.year ? yearInput.raw : String(value.year || "");
   return (
     <fieldset className="admin-stack">
       <legend>{label}</legend>
@@ -20,8 +21,9 @@ function DatePointFields({ label, value, onChange }: { label: string; value: Dat
         </label>
         <label className="admin-field">السنة
           <input dir="ltr" inputMode="text" value={yearText} onChange={event => {
-            setYearText(event.target.value);
-            onChange({ ...value, year: readDecimal(event.target.value) ?? 0 });
+            const year = readDecimal(event.target.value) ?? 0;
+            setYearInput({ year, raw: event.target.value });
+            onChange({ ...value, year });
           }} />
         </label>
         {"month" in value && <label className="admin-field">الشهر

@@ -6,12 +6,12 @@ import { includesAppearanceChanges, outsideAppearanceChanges, type BasemapMode }
 import { datasetContentDiff } from "../domain/data-transfer";
 import { validateDataset } from "../domain/data-validation";
 import type { LocationStyleSettings } from "../domain/location-appearance";
-import { locationPublication } from "../domain/location-publication";
+import { mapFeaturePublication, regionEvidenceIssues } from "../domain/location-publication";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { createStudioClient } from "../services/studio/client";
 import { StudioDataError } from "../services/studio/data-error";
 import { StudioEditingSession } from "../services/studio/editing-session";
-import { locationRollbackTarget, type StudioSnapshot } from "../services/studio/protocol";
+import { mapFeatureRollback, type StudioSnapshot } from "../services/studio/protocol";
 import { entityKey } from "./admin-entities";
 import { reapplyDraftChanges, reviewDraftChanges, upsertStudioRecord } from "./draft-conflicts";
 
@@ -49,10 +49,14 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   const validation = useMemo(() => working && validateDataset(working), [working]);
   const issues = validation && !validation.ok ? validation.issues : [];
   const historicalMapId = publishedDataset?.collections.maps.find(map => map.mode === "historical")?.id;
-  const locationScope = useMemo(() => draft.data && locationPublication(savedChanges, draft.data.dataset), [draft.data, savedChanges]);
-  const publishingAppearance = !locationScope && includesAppearanceChanges(savedChanges);
-  const publicationBlockers = locationScope?.blockers ?? (publishingAppearance ? outsideAppearanceChanges(savedChanges, historicalMapId) : []);
-  const rollbackTarget = locationRollbackTarget(draft.data?.history, published.data?.revision);
+  const featureScope = useMemo(() => draft.data && mapFeaturePublication(savedChanges, draft.data.dataset), [draft.data, savedChanges]);
+  const publishingAppearance = !featureScope && includesAppearanceChanges(savedChanges);
+  const publicationBlockers = featureScope?.blockers ?? (publishingAppearance ? outsideAppearanceChanges(savedChanges, historicalMapId) : []);
+  const regionPublicationIssues = useMemo(() => savedChanges.flatMap(({ collection, before, after }) =>
+    collection === "regions" && after && "alternateNames" in after
+      ? regionEvidenceIssues(after, before && "alternateNames" in before ? before : undefined) : []), [savedChanges]);
+  const rollback = mapFeatureRollback(draft.data?.history, published.data?.revision);
+  const rollbackTarget = rollback?.revision;
   const loadError = published.isError || (writable && draft.isError);
 
   useEffect(() => () => detachUnload.current?.(), []);
@@ -76,11 +80,11 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (active) stage(active, upsertStudioRecord(dataset, collection, record));
   }
 
-  function stageLocation(next: StudioDataset): boolean {
+  function stageDataset(next: StudioDataset, kind: "location" | "region"): boolean {
     if (!confirmed || !dataset || locked.current || conflict) return false;
     const validation = validateDataset(next);
     if (!validation.ok) {
-      setNotice({ kind: "error", message: "راجع الحقول المرتبطة بالموقع.", issues: validation.issues });
+      setNotice({ kind: "error", message: kind === "location" ? "راجع الحقول المرتبطة بالموقع." : "راجع الحقول المرتبطة بالإقليم.", issues: validation.issues });
       return false;
     }
     if (!session.current) attachSession(new StudioEditingSession(confirmed));
@@ -172,7 +176,8 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   }
 
   async function publish() {
-    if (!draft.data || !writable || working || conflict || !savedChanges.length || publicationBlockers.length || locked.current) return;
+    if (!draft.data || !writable || working || conflict || !savedChanges.length || publicationBlockers.length ||
+      regionPublicationIssues.length || locked.current) return;
     if (!window.confirm("هل تريد نشر المسودة المحفوظة في مساحة العمل المحلية؟")) return;
     const baseRevision = draft.data.workspaceRevision;
     await perform(async () => {
@@ -263,11 +268,13 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   return {
     dataset, confirmed, published: published.data, changes, writable, loadError,
-    isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
+    isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers, regionPublicationIssues,
     canSave: writable && !!working && !issues.length && !busy && !conflict,
-    canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length && !busy && !conflict,
-    changeLabel, changeRecord, stageLocation, setAppearanceDefault, setLocationAppearance, save, publish, discard, download, loadLatest, reapply,
-    rollbackTarget, rollbackPublication,
+    canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length && !regionPublicationIssues.length && !busy && !conflict,
+    changeLabel, changeRecord, stageLocation: (next: StudioDataset) => stageDataset(next, "location"),
+    stageRegion: (next: StudioDataset) => stageDataset(next, "region"),
+    setAppearanceDefault, setLocationAppearance, save, publish, discard, download, loadLatest, reapply,
+    rollbackTarget, rollbackIncludesRegions: rollback?.regions, rollbackPublication,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },
   };

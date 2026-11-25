@@ -32,6 +32,7 @@ export const logEntrySchema = z.strictObject({
   publishedRevision: workspaceRevision,
   changedRecords: z.int().nonnegative(),
   locationPublication: z.literal(true).optional(),
+  regionPublication: z.literal(true).optional(),
 });
 export type ChangeLogEntry = z.infer<typeof logEntrySchema>;
 
@@ -39,6 +40,13 @@ export function locationRollbackTarget(history: ChangeLogEntry[] | undefined, pu
   const index = history?.findIndex(entry => entry.revision === publishedRevision) ?? -1;
   if (index < 0 || !history?.[index].locationPublication) return undefined;
   return history[index - 1]?.publishedRevision ?? 0;
+}
+
+export function mapFeatureRollback(history: ChangeLogEntry[] | undefined, publishedRevision: number | undefined) {
+  const index = history?.findIndex(entry => entry.revision === publishedRevision) ?? -1;
+  const entry = index >= 0 ? history?.[index] : undefined;
+  if (!entry?.locationPublication && !entry?.regionPublication) return undefined;
+  return { revision: history?.[index - 1]?.publishedRevision ?? 0, regions: !!entry.regionPublication };
 }
 
 export type StudioSnapshot = {

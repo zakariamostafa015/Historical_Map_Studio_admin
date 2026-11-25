@@ -213,3 +213,5 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; min-height: 3.75rem;
   padding: .5rem .75rem; border: 1px solid var(--color-rule); border-radius: .35rem; background: #e5e3cd;
 }
+.admin-region-vertex { border-block-start: 1px solid var(--color-rule); padding-block-start: .45rem; }
+.admin-field textarea { min-block-size: 4rem; resize: vertical; }

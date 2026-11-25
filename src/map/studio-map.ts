@@ -4,6 +4,8 @@ import { basemaps, cameraBounds, terrainBounds } from "./map-config";
 import type { BasemapMode, Coordinates } from "./map-config";
 import { RasterRequests, type RasterStatus } from "./raster-requests";
 import { createLocationLayers, inLocationMap, type LocationOverlay } from "./location-layers";
+import { createRegionLayers } from "./region-layers";
+import type { FeatureCollection } from "geojson";
 
 const protocol = "studio-raster";
 const tileSize = 256;
@@ -28,7 +30,7 @@ type MapEvents = {
   onView: (view: View) => void;
   onCursor: (coordinates: Coordinates | null) => void;
   onSelect: (coordinates: Coordinates) => void;
-  onMapClick?: (coordinates: Coordinates, selectLocations: () => Promise<string[]>) => void;
+  onMapClick?: (coordinates: Coordinates, selectLocations: () => Promise<string[]>, selectRegions: () => string[]) => void;
   onDragSelection?: (coordinates: Coordinates) => void;
   onRasterStatus: (status: RasterStatus) => void;
 };
@@ -80,6 +82,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   let removed = false;
   let appearance: RasterAppearance | undefined;
   let locationLayers: ReturnType<typeof createLocationLayers> | undefined;
+  let regionLayers: ReturnType<typeof createRegionLayers> | undefined;
   let hoverFrame = 0;
   let hoverPoint: [number, number] | undefined;
 
@@ -155,7 +158,9 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   map.on("idle", scheduleRasterReport);
   map.on("click", event => {
     const coordinates = event.lngLat.toArray();
-    if (events.onMapClick && locationLayers) events.onMapClick(coordinates, () => locationLayers!.locationsAt([event.point.x, event.point.y]));
+    const point: [number, number] = [event.point.x, event.point.y];
+    if (events.onMapClick) events.onMapClick(coordinates, () => locationLayers?.locationsAt(point) ?? Promise.resolve([]),
+      () => regionLayers?.at(point) ?? []);
     else events.onSelect(coordinates);
   });
   function scheduleHover(point?: [number, number]) {
@@ -173,12 +178,15 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   });
   map.on("mouseout", () => { events.onCursor(null); scheduleHover(); });
   map.once("load", () => {
+    regionLayers = createRegionLayers(map);
     if (events.onMapClick) locationLayers = createLocationLayers(map);
     reportView();
     events.onReady();
   });
 
   return {
+    setRegions: (features: FeatureCollection) => regionLayers?.setRegions(features),
+    setRegionDrawing: (features: FeatureCollection) => regionLayers?.setDrawing(features),
     setLocations: (features: Parameters<ReturnType<typeof createLocationLayers>["setLocations"]>[0]) => locationLayers?.setLocations(features),
     selectLocation: (id?: string) => locationLayers?.setSelection(id),
     unclusteredLocations: () => locationLayers?.unclustered() ?? new Set<string>(),
