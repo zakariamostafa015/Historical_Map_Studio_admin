@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "hijaz",
+    "schemaVersion": 1,
+    "createdAt": "2026-11-25T00:00:00Z",
+    "updatedAt": "2026-11-25T00:00:00Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "confidence": "approximate",
+    "name": { "ar": "الحجاز", "en": "Hijaz" },
+    "validDuring": { "kind": "unknown", "calendar": null, "originalText": null, "certainty": "unknown" },
+    "notes": {
+      "ar": "اسم إقليمي عام. موضع الكتابة تقريبي، وتختلف حدود الحجاز باختلاف الفترة واستعمال الاسم.",
+      "en": "A general regional name. The label placement is approximate, and the extent of the Hijaz varies by period and usage."
+    },
+    "citationIds": ["hijaz-pcgn-name-anchor", "hijaz-handbook-variable-extent"],
+    "alternateNames": [
+      {
+        "name": { "ar": "الحجاز", "en": "Hejaz" },
+        "validDuring": { "kind": "unknown", "calendar": null, "originalText": null, "certainty": "unknown" },
+        "citationIds": ["hijaz-pcgn-name-anchor"]
+      }
+    ],
+    "geometry": null,
+    "labelAnchor": { "type": "Point", "coordinates": [38.5, 24.5] },
+    "minZoom": 2,
+    "maxZoom": 7,
+    "softBorder": true
+  }
+]

@@ -14,7 +14,7 @@ if (origin && !(globalEditor.studioWorkspace instanceof StudioWorkspace)) {
 const workspace = origin ? globalEditor.studioWorkspace : undefined;
 const studio = createStudioHttp(studioSeed, origin && workspace ? {
   origin,
-  read: (kind) => workspace.read(kind),
+  read: (kind, revision) => workspace.read(kind, revision),
   run: (operation) => workspace.run(operation),
 } : undefined);
 

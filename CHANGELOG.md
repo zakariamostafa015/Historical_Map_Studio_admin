@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 07 — Historical Regions, Names, and Time-Sensitive Borders
+
+- Added historical region editing, cited alternate names, polygon ring editing, and single-region draft restoration.
+- Added combined era and Hijri/Gregorian year filtering, evidence-aware boundaries, and a sourced label-only Hijaz record.
+- Extended local publication, preview, and rollback to region changes using the existing version 1 JSON workflow.
+
 ## Phase 06A — Public Location Rendering and Label Customization
 
 - Display published historical sites, labels, uncertainty and citations on the public map, with filtering and keyboard-accessible discovery.

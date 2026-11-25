@@ -72,7 +72,8 @@ export function listEntities(dataset: StudioDataset, diff: RecordDiff[]): Entity
       const key = entityKey(collection, record.id);
       return {
         key, collection, section, record, name: entityName(record),
-        aliases: collection === "locations" ? aliases.get(record.id) : undefined,
+        aliases: collection === "locations" ? aliases.get(record.id) : "alternateNames" in record
+          ? record.alternateNames.flatMap(({ name }) => name.en ? [name.ar, name.en] : [name.ar]) : undefined,
         date: "date" in record ? record.date : "validDuring" in record ? record.validDuring : undefined,
         isDraft: changed.has(key) || (collection !== "map-styles" && collection !== "label-styles" && record.editorialStatus === "draft"),
       };

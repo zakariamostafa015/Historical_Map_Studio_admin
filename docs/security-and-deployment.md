@@ -59,3 +59,43 @@ If the active pointer or active generation is corrupt, the API reports `corrupt_
 Location publication permits location and alias changes, map and label styles with their appearance defaults, and new source and citation records linked to the changed locations or aliases. The revision-checked editor rejects mixed changes outside that scope. Production serves the bundled published JSON and permits proposal downloads through the read-only editor.
 
 After publishing a location release, **استعادة النشر السابق للمواقع** in Changes restores the preceding public snapshot through the loopback editor. The save history records the restore as a new revision and retains the saved draft. Refresh the public map to see the restored revision. The separate draft rollback still restores a saved draft revision for review.
+
+## Region publication and recovery
+
+Region publication accepts changed regions alongside location changes and supported map and label style changes. New evidence must be linked to records in that release. The publish guard checks evidence for new or materially changed claims and boundaries and reports unrelated changes in Changes. **استعادة النشر السابق للخريطة** restores the preceding publication and keeps the saved draft.
+
+The local editor can read an earlier saved draft with `?snapshot=draft&revision=<revision>`. The region inspector uses that history to stage restoration of one selected record in the ordinary draft review. When available, the original revision-zero dataset comes from the committed workspace chain, including when an updated app has a different packaged seed.
+
+### Add the Hijaz seed to an existing workspace
+
+Existing local snapshots keep their content when the app updates. Use the following commands from the Studio folder to preview the additive import. Set the origin to the loopback address printed by your editor.
+
+```powershell
+$studioOrigin = 'http://127.0.0.1:3000'
+$studioEndpoint = "$studioOrigin/api/studio-data"
+$headers = @{ Origin = $studioOrigin }
+$collections = @{}
+Get-ChildItem -LiteralPath data -Filter '*.json' -File | Where-Object BaseName -ne 'schema-version' | ForEach-Object {
+    $collections[$_.BaseName] = @()
+}
+$collections.regions = @(Get-Content -LiteralPath data/regions.json -Raw -Encoding utf8 | ConvertFrom-Json | Where-Object id -eq 'hijaz')
+$collections.citations = @(Get-Content -LiteralPath data/citations.json -Raw -Encoding utf8 | ConvertFrom-Json |
+    Where-Object { $_.id -in $collections.regions[0].citationIds })
+$collections.sources = @(Get-Content -LiteralPath data/sources.json -Raw -Encoding utf8 | ConvertFrom-Json |
+    Where-Object { $_.id -in $collections.citations.sourceId })
+$payload = @{ schemaVersion = 1; collections = $collections }
+$draft = Invoke-RestMethod "$($studioEndpoint)?snapshot=draft"
+$command = @{ operation = 'preview-import'; baseRevision = $draft.workspaceRevision; dataset = $payload }
+$requestBody = [Text.Encoding]::UTF8.GetBytes(($command | ConvertTo-Json -Depth 100))
+$preview = Invoke-RestMethod $studioEndpoint -Method Post -Headers $headers -ContentType 'application/json' -Body $requestBody
+$preview.diff | Select-Object collection, id
+```
+
+The preview should list one region, two citations and two sources. An empty list means the package is already present. After reviewing the list, apply that preview and open Changes in the editor to review and publish the resulting draft.
+
+```powershell
+$command.operation = 'apply-import'
+$command.fingerprint = $preview.fingerprint
+$requestBody = [Text.Encoding]::UTF8.GetBytes(($command | ConvertTo-Json -Depth 100))
+Invoke-RestMethod $studioEndpoint -Method Post -Headers $headers -ContentType 'application/json' -Body $requestBody
+```

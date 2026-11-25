@@ -1777,8 +1777,14 @@
                     "citationIds": {
                       "$ref": "#/$defs/__schema7"
                     },
+                    "explanation": {
+                      "$ref": "#/$defs/__schema8"
+                    },
                     "name": {
                       "$ref": "#/$defs/__schema8"
+                    },
+                    "preferredForDisplay": {
+                      "type": "boolean"
                     },
                     "validDuring": {
                       "$ref": "#/$defs/__schema19"
@@ -1793,8 +1799,69 @@
                 },
                 "type": "array"
               },
+              "appearance": {
+                "additionalProperties": false,
+                "properties": {
+                  "border": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "borderOpacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "collision": {
+                    "enum": [
+                      "avoid",
+                      "allow"
+                    ],
+                    "type": "string"
+                  },
+                  "dash": {
+                    "enum": [
+                      "soft",
+                      "dashed",
+                      "dotted"
+                    ],
+                    "type": "string"
+                  },
+                  "fill": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "fillOpacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "labelColor": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "labelOpacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "labelSize": {
+                    "maximum": 72,
+                    "minimum": 12,
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
               "author": {
                 "$ref": "#/$defs/__schema4"
+              },
+              "boundaryEvidence": {
+                "additionalProperties": false,
+                "properties": {
+                  "citationIds": {
+                    "$ref": "#/$defs/__schema7",
+                    "minItems": 1
+                  },
+                  "explanation": {
+                    "$ref": "#/$defs/__schema8"
+                  }
+                },
+                "required": [
+                  "citationIds",
+                  "explanation"
+                ],
+                "type": "object"
               },
               "citationIds": {
                 "$ref": "#/$defs/__schema7"
@@ -1870,6 +1937,12 @@
               },
               "name": {
                 "$ref": "#/$defs/__schema8"
+              },
+              "notes": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "regionGroupId": {
+                "$ref": "#/$defs/__schema1"
               },
               "revision": {
                 "$ref": "#/$defs/__schema3"

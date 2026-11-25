@@ -34,9 +34,18 @@ export const recordSchemas = {
   }),
   regions: z.strictObject({
     ...metadata, ...historical, name: localized, era: localized.optional(), validDuring: historicalDate,
-    alternateNames: z.array(z.strictObject({ name: localized, validDuring: historicalDate, citationIds: ids })),
+    regionGroupId: stableId.optional(), notes: localized.optional(),
+    alternateNames: z.array(z.strictObject({ name: localized, validDuring: historicalDate, citationIds: ids,
+      explanation: localized.optional(), preferredForDisplay: z.boolean().optional() })),
     geometry: z.union([polygon, multiPolygon]).nullable(), labelAnchor: point.nullable(),
     ...visibleFrom, softBorder: z.boolean(), labelStyleId: stableId.optional(),
+    boundaryEvidence: z.strictObject({ citationIds: ids.min(1), explanation: localized }).optional(),
+    appearance: z.strictObject({
+      fill: color.optional(), fillOpacity: opacity.optional(), border: color.optional(), borderOpacity: opacity.optional(),
+      dash: z.enum(["soft", "dashed", "dotted"]).optional(),
+      labelColor: color.optional(), labelOpacity: opacity.optional(), labelSize: z.number().min(12).max(72).optional(),
+      collision: z.enum(["avoid", "allow"]).optional(),
+    }).optional(),
   }),
   locations: z.strictObject({
     ...metadata, ...historical, name: localized, featureType: stableId, geometry: z.union([point, polygon]).nullable(),

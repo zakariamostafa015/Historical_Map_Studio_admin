@@ -1,8 +1,22 @@
 # Historical Map Studio progress
 
-Current phase: 06A — Public Location Rendering & Label Customization. Status: Ready for manual PR.
-The roadmap has 16 phases. Phases 00–06 were accepted by the owner. Phase 07 awaits acceptance of the Phase 06A PR. Phases 08–14 have not started.
+Current phase: 07 — Historical Regions, Names and Time-Sensitive Borders. Status: Ready for manual PR.
+The roadmap has 16 phases. Phases 00–06A were accepted by the owner. Phases 08–14 have not started.
 The user owns all Git and GitHub operations.
+
+## Phase 07 — Historical Regions, Names and Time-Sensitive Borders
+
+- Entry complete. The owner accepted the Phase 06A PR and approved linked era and year filters, both calendars, and the cited label-only Hijaz seed.
+- P07-T01 implemented. The schema accepts optional region evidence, presentation, name explanations and version grouping. Added pure region and calendar matching for both calendars.
+- P07-T03 seed prepared. The packaged الحجاز record has two linked citations, an approximate placement for the label and no boundary.
+- P07-T04 public rendering implemented. Shared overlays distinguish disputed and approximate geometry and resolve label collisions against location labels and map controls. The public map exposes evidence and overlapping or label-only records through the region chooser.
+- P07-T05 public filters implemented. Named era and year combine, and switching calendars offers the overlapping years without replacing the active filter automatically. Publication scope and historical draft reads are wired into the local workspace.
+- P07-T02 editor implemented. The Regions section supports map and typed vertex editing, multipart polygons and holes, topology checks, previous-record restore, and the shared draft review.
+- P07-V01 passed. The clean pinned install preserved the lockfile. All 39 tests, schema and data validation, 78 terrain tile checks, lint, type checking, and the production build passed. Chromium verified both calendar filters, region editing and restoration, publication and rollback, and map regressions at desktop, 390 px and 320 px. Focused location regressions passed, including the 5,004-record case. [Verification evidence](docs/phase-07-verification.md)
+- P07-A01 met. The packaged الحجاز label appears in the undated overview with sources and an approximate label placement. Sourced test boundaries appeared only under their applicable filters, with distinct approximate and disputed styles and a coverage message for gaps.
+- P07-H01 ready for the owner's manual PR. The cumulative phase guide and existing-workspace import instructions are updated. Phase 08 awaits PR acceptance.
+- P07-T06 started. The original label used the primary name in every year. The shared name resolver now uses the existing year matcher, handles overlapping names with an optional editorial preference, and leaves stored records intact.
+- P07-T06 verified. Chromium reproduced the expected name in working, saved, published, and public views. It also verified overlap resolution, the combined era and year filter, and the source and approximate date in details. All 42 automated tests and project checks passed, and the 33 original workspace files matched their prior hashes. [Follow-up verification](docs/phase-07-verification.md#time-aware-historical-names-follow-up)
 
 ## Phase 06 task history
 

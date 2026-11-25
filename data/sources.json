@@ -1,5 +1,32 @@
 [
   {
+    "id": "pcgn-saudi-arabia-2024",
+    "schemaVersion": 1,
+    "createdAt": "2026-11-25T00:00:00Z",
+    "updatedAt": "2026-11-25T00:00:00Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "kind": "dataset",
+    "title": { "ar": "دليل أسماء الأماكن في السعودية", "en": "Saudi Arabia Toponymic Factfile" },
+    "authors": ["Permanent Committee on Geographical Names"],
+    "publicationDate": "2024",
+    "url": "https://assets.publishing.service.gov.uk/media/6634ea881c82a7597d4f313e/Saudi_Arabia_Toponymic_Factfile.pdf",
+    "rights": "Crown copyright 2024. Linked citation with attribution."
+  },
+  {
+    "id": "handbook-of-arabia-hijaz",
+    "schemaVersion": 1,
+    "createdAt": "2026-11-25T00:00:00Z",
+    "updatedAt": "2026-11-25T00:00:00Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "kind": "primary-text",
+    "title": { "ar": "دليل الجزيرة العربية، المجلد الأول", "en": "Handbook of Arabia, Volume I" },
+    "authors": ["Admiralty War Staff, Intelligence Department"],
+    "url": "https://www.qdl.qa/en/archive/81055/vdc_100037114035.0x00006a",
+    "rights": "British Library, India Office Records IOR/L/PS/20/E84/1. Linked citation via Qatar Digital Library."
+  },
+  {
     "id": "natural-earth",
     "schemaVersion": 1,
     "createdAt": "2026-11-23T11:39:13Z",

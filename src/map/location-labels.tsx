@@ -1,14 +1,19 @@
 import { useEffect, useRef } from "react";
 import { fitsViewport, intersects, labelObstacles, padded } from "./label-layout";
 import type { LocationLabel } from "./location-features";
+import type { RegionLabel } from "./region-features";
 import type { createStudioMap } from "./studio-map";
 
 const labelLimit = 150;
+const regionLimit = 60;
 
-export function LocationLabels({ map, labels, language, referenceQuery }: {
+export function LocationLabels({ map, labels, language, regionLabels, regionLanguage, onChooseRegion, referenceQuery }: {
   map: Awaited<ReturnType<typeof createStudioMap>>;
   labels: LocationLabel[];
   language: "ar" | "en";
+  regionLabels: RegionLabel[];
+  regionLanguage: "ar" | "en";
+  onChooseRegion: (id: string) => void;
   referenceQuery: string;
 }) {
   const container = useRef<HTMLDivElement>(null);
@@ -16,10 +21,10 @@ export function LocationLabels({ map, labels, language, referenceQuery }: {
   useEffect(() => {
     const layer = container.current;
     const viewport = layer?.parentElement;
-    if (!layer || !viewport || !labels.length) return;
+    if (!layer || !viewport || (!labels.length && !regionLabels.length)) return;
     let frame = 0;
     let disposed = false;
-    const nodes = new Map<string, HTMLSpanElement>();
+    const nodes = new Map<string, HTMLElement>();
 
     function layout() {
       frame = 0;
@@ -28,7 +33,7 @@ export function LocationLabels({ map, labels, language, referenceQuery }: {
       const controls = labelObstacles(viewport);
       const zoom = map.zoom();
       const visiblePoints = map.unclusteredLocations();
-      const candidates: { label: LocationLabel; x: number; y: number }[] = [];
+      const candidates: { label: LocationLabel | RegionLabel; x: number; y: number }[] = [];
       for (const label of labels) {
         const { style } = label;
         if (zoom < style.minZoom || zoom > style.maxZoom || (label.point && !visiblePoints.has(label.id))) continue;
@@ -37,28 +42,49 @@ export function LocationLabels({ map, labels, language, referenceQuery }: {
         candidates.push({ label, x: x + style.offsetX, y: y + style.offsetY });
         if (candidates.length === labelLimit) break;
       }
-      const ids = new Set(candidates.map(({ label }) => label.id));
+      const totalLimit = candidates.length + regionLimit;
+      for (const label of regionLabels) {
+        if (zoom < label.style.minZoom || zoom > label.style.maxZoom) continue;
+        const { x, y } = map.project(label.anchor);
+        if (x < 0 || y < 0 || x > viewportRect.width || y > viewportRect.height) continue;
+        candidates.push({ label, x, y });
+        if (candidates.length === totalLimit) break;
+      }
+      const ids = new Set(candidates.map(({ label }) => "point" in label ? `location:${label.id}` : `region:${label.id}`));
       for (const [id, node] of nodes) if (!ids.has(id)) { node.remove(); nodes.delete(id); }
 
       const positioned = candidates.map(({ label, x, y }) => {
         const { id, name, style } = label;
-        let node = nodes.get(id);
+        const isRegion = !("point" in label);
+        const key = isRegion ? `region:${id}` : `location:${id}`;
+        let node = nodes.get(key);
         if (!node) {
-          node = document.createElement("span");
-          node.dataset.locationLabel = id;
-          node.textContent = language === "en" ? name.en ?? name.ar : name.ar;
-          node.lang = language === "en" && name.en ? "en" : "ar";
+          if (isRegion) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.tabIndex = -1;
+            button.dataset.regionLabel = id;
+            button.addEventListener("click", () => onChooseRegion(id));
+            node = button;
+          } else {
+            node = document.createElement("span");
+            node.dataset.locationLabel = id;
+            node.setAttribute("aria-hidden", "true");
+          }
+          const displayedLanguage = isRegion ? regionLanguage : language;
+          node.textContent = displayedLanguage === "en" ? name.en ?? name.ar : name.ar;
+          node.lang = displayedLanguage === "en" && name.en ? "en" : "ar";
           node.dir = node.lang === "ar" ? "rtl" : "ltr";
           const start = node.dir === "rtl" ? "-100%" : "0%";
           const end = node.dir === "rtl" ? "0%" : "-100%";
           const horizontal = { start, end, center: "-50%" }[style.alignment];
-          const vertical = { above: "-100%", below: "0%", center: "-50%" }[style.anchor];
+          const vertical = "anchor" in style ? { above: "-100%", below: "0%", center: "-50%" }[style.anchor] : "-50%";
           Object.assign(node.style, {
             color: style.color, fontSize: `${style.size}px`, fontWeight: String(style.fontWeight),
             opacity: String(style.opacity), webkitTextStroke: `${style.haloWidth * 2}px ${style.haloColor}`,
             transform: `translate(${horizontal}, ${vertical})`,
           });
-          nodes.set(id, node);
+          nodes.set(key, node);
           layer.append(node);
         }
         node.style.left = `${x}px`;
@@ -94,7 +120,7 @@ export function LocationLabels({ map, labels, language, referenceQuery }: {
       cancelAnimationFrame(frame);
       layer.replaceChildren();
     };
-  }, [map, labels, language, referenceQuery]);
+  }, [map, labels, language, regionLabels, regionLanguage, onChooseRegion, referenceQuery]);
 
-  return <div ref={container} className="map-label-preview map-location-labels" aria-hidden="true" />;
+  return <div ref={container} className="map-label-preview map-location-labels" />;
 }

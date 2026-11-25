@@ -77,7 +77,9 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
         )}
         {state.writable && state.rollbackTarget !== undefined && (
           <button type="button" className="admin-button" disabled={state.dirty || state.busy || !!state.conflict}
-            onClick={() => void state.rollbackPublication()}>استعادة النشر السابق للمواقع</button>
+            onClick={() => void state.rollbackPublication()}>
+            {state.rollbackIncludesRegions ? "استعادة النشر السابق للخريطة" : "استعادة النشر السابق للمواقع"}
+          </button>
         )}
         <button type="button" className="admin-button" disabled={!state.dirty || state.busy} onClick={() => void state.discard()}>
           تجاهل التعديلات
@@ -85,6 +87,12 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
       </div>
       {!state.writable && state.dataset && <DraftSaveHelp id={saveHelp} />}
       {state.dirty && state.issues.length > 0 && <p className="admin-note">صحّح الحقول المحدّدة قبل الحفظ أو التصدير.</p>}
+      {state.regionPublicationIssues.length > 0 && <div className="admin-notice" data-kind="error" role="status">
+        <p>راجع فترات الأقاليم والاستشهادات قبل النشر.</p>
+        <ul>{state.regionPublicationIssues.map(({ recordId, path }) => <li key={`${recordId}/${path.join("/")}`}>
+          <bdi dir="ltr">{recordId} / {path.join(" / ")}</bdi>
+        </li>)}</ul>
+      </div>}
       {state.publicationBlockers.length > 0 && (
         <div className="admin-notice" data-kind="error">
           <div role="status">

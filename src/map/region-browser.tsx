@@ -1,0 +1,215 @@
+import { useDeferredValue, useId, useMemo, useState, type FormEvent, type Ref } from "react";
+import { approximateHistoricalName } from "../domain/historical-names";
+import { overlappingCalendarYears, validHistoricalYear, type HistoricalCalendar } from "../domain/historical-year";
+import {
+  dateCertainty, historicalDateLabel, regionConfidence, regionEras, supportedRegionBoundary,
+  type Region, type RegionFilters, type RegionMatch,
+} from "../domain/regions";
+import type { StudioDataset } from "../domain/studio-data";
+import { normalizePlaceName } from "../services/places/search";
+
+const calendarLabels = { hijri: "هجري", gregorian: "ميلادي" };
+const shortCalendars = { hijri: "هـ", gregorian: "م" };
+
+export function RegionControls({ records, matches, filters, onFilters, language, onLanguage, onBrowse, browseRef }: {
+  records: Region[]; matches: RegionMatch[]; filters: RegionFilters; onFilters: (value: RegionFilters) => void;
+  language: "ar" | "en"; onLanguage: (value: "ar" | "en") => void;
+  onBrowse?: () => void; browseRef?: Ref<HTMLButtonElement>;
+}) {
+  const yearId = useId();
+  const [draft, setDraft] = useState<{ calendar?: HistoricalCalendar; year?: string }>({});
+  const [error, setError] = useState(false);
+  const eras = useMemo(() => regionEras(records), [records]);
+  const hasEra = !filters.era || eras.some(([key]) => key === filters.era);
+  const year = filters.year;
+  const calendar = draft.calendar ?? year?.calendar ?? "hijri";
+  const yearText = draft.year ?? (year?.calendar === calendar ? String(year.year) : "");
+  const choices = year && year.calendar !== calendar ? overlappingCalendarYears(year, calendar) : [];
+  const boundaries = matches.filter(({ record }) => supportedRegionBoundary(record));
+  const activeFilters = !!(filters.era || year);
+
+  function applyYear(event: FormEvent) {
+    event.preventDefault();
+    if (!yearText.trim()) {
+      onFilters({ ...filters, year: undefined });
+      setError(false);
+      return;
+    }
+    const text = yearText.trim().replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15)).replace(/−/g, "-");
+    const value = Number(text);
+    if (!/^-?\d+$/.test(text) || !validHistoricalYear(value)) { setError(true); return; }
+    onFilters({ ...filters, year: { calendar, year: value } });
+    setDraft({});
+    setError(false);
+  }
+
+  return <div className="map-regions-tools">
+    <div className="map-region-actions">
+      <details className="map-region-filters">
+        <summary className="map-action">الأقاليم والفترة</summary>
+        <form className="map-region-form" onSubmit={applyYear}>
+          <label>العصر
+            <select value={filters.era ?? ""} onChange={event => onFilters({ ...filters, era: event.target.value || undefined })}>
+              <option value="">جميع العصور</option>
+              {!hasEra && <option value={filters.era}>{filters.era}</option>}
+              {eras.map(([key, name]) => <option key={key} value={key}>{name.ar}</option>)}
+            </select>
+          </label>
+          <label>التقويم
+            <select value={calendar} onChange={event => {
+              setDraft({ calendar: event.target.value as HistoricalCalendar });
+              setError(false);
+            }}>
+              <option value="hijri">{calendarLabels.hijri}</option>
+              <option value="gregorian">{calendarLabels.gregorian}</option>
+            </select>
+          </label>
+          <label htmlFor={yearId}>السنة
+            <input id={yearId} value={yearText} placeholder="أي سنة" dir="ltr" autoComplete="off" aria-invalid={error}
+              onChange={event => { setDraft({ ...draft, year: event.target.value }); setError(false); }} />
+          </label>
+          <button type="submit" className="map-action">تطبيق السنة</button>
+          <label>لغة الأقاليم
+            <select value={language} onChange={event => onLanguage(event.target.value === "en" ? "en" : "ar")}>
+              <option value="ar">العربية</option><option value="en">English</option>
+            </select>
+          </label>
+          {error && <p className="map-region-hint" role="alert">أدخل سنة صحيحة غير صفرية.</p>}
+          {!!choices.length && <div className="map-region-hint">
+            <p>اختر سنة من التداخل التقريبي في التقويم الآخر. تبقى السنة الحالية مفعّلة إلى أن تختار.</p>
+            <div className="map-region-actions">{choices.map(value => <button key={value} type="button" className="map-action" onClick={() => {
+              onFilters({ ...filters, year: { calendar, year: value } });
+              setDraft({});
+              setError(false);
+            }}><bdi>{value} {shortCalendars[calendar]}</bdi></button>)}</div>
+          </div>}
+        </form>
+      </details>
+      {onBrowse && <button ref={browseRef} type="button" className="map-action" onClick={onBrowse}>اختيار إقليم</button>}
+      {activeFilters && <button type="button" className="map-action" onClick={() => { onFilters({}); setDraft({}); setError(false); }}>
+        عرض بلا تاريخ
+      </button>}
+    </div>
+    <div className="map-region-status" aria-live="polite">
+      {activeFilters ? <>
+        <p>{filters.era ?? "جميع العصور"} {year && <>· <bdi>{year.year} {shortCalendars[year.calendar]}</bdi></>}</p>
+        {!matches.length ? <p>{filters.era && year ? "لا توجد أقاليم تطابق العصر والسنة معًا. يمكنك تغيير أحدهما أو العودة إلى العرض بلا تاريخ."
+          : "لا توجد سجلات أقاليم تغطي الفترة المختارة."}</p>
+          : !boundaries.length && <p>تتوفر تسميات وسجلات لهذه الفترة. لا تتوفر حدود مدعومة بالمصادر.</p>}
+      </> : <p>عرض بلا تاريخ. قد تمثّل الحدود المعروضة فترات مختلفة.</p>}
+      {matches.some(({ time }) => time === "estimated") && <p>بعض المطابقات مبنية على تداخل تقريبي بين التقويمين.</p>}
+    </div>
+    {!!boundaries.length && <ul className="map-region-legend" aria-label="مفتاح حدود الأقاليم">
+      {boundaries.some(({ record }) => record.confidence === "disputed" || record.validDuring.certainty === "disputed") &&
+        <li data-kind="disputed">حدود مختلف عليها</li>}
+      {boundaries.some(({ record, time }) => record.confidence === "approximate" ||
+        record.validDuring.certainty === "approximate" || time === "estimated") && <li data-kind="approximate">حدود أو فترة تقريبية</li>}
+    </ul>}
+  </div>;
+}
+
+function regionName(name: Region["name"], language: "ar" | "en") {
+  return language === "en" ? name.en ?? name.ar : name.ar;
+}
+
+export function RegionList({ matches, filters, language, onChoose }: {
+  matches: RegionMatch[]; filters: RegionFilters; language: "ar" | "en"; onChoose: (id: string) => void;
+}) {
+  const [search, setSearch] = useState("");
+  const query = useDeferredValue(normalizePlaceName(search));
+  const records = matches.filter(({ record, naming }) => !query || [record.name,
+    ...(filters.year ? naming.matches.map(row => row.alternate.name) : record.alternateNames.map(row => row.name))]
+    .some(name => [name.ar, name.en].some(value => value && normalizePlaceName(value).includes(query))));
+  return <div className="map-location-list">
+    <label>البحث في الأقاليم<input type="search" value={search} dir="auto" onChange={event => setSearch(event.target.value)} /></label>
+    {records.length > 0 ? <ul aria-label="سجلات الأقاليم">{records.map(({ record, naming }) => <li key={record.id}>
+      <button type="button" className="map-action" onClick={() => onChoose(record.id)}>
+        <bdi>{regionName(naming.name, language)}</bdi>
+        <small>{record.era?.ar ?? historicalDateLabel(record.validDuring)} · {supportedRegionBoundary(record) ? regionConfidence[record.confidence] : "حدود غير متاحة"}
+          {naming.selected && approximateHistoricalName(naming.selected) && " · فترة الاسم تقريبية"}</small>
+      </button>
+    </li>)}</ul> : <p role="status">لا توجد أقاليم مطابقة.</p>}
+  </div>;
+}
+
+function Evidence({ ids, dataset }: { ids: string[]; dataset: StudioDataset }) {
+  const references = [...new Set(ids)].flatMap(id => dataset.collections.citations.find(row => row.id === id) ?? []);
+  if (!references.length) return <p>لا توجد استشهادات مسجّلة.</p>;
+  return <ul>{references.map(citation => {
+    const source = dataset.collections.sources.find(row => row.id === citation.sourceId);
+    const url = citation.url ?? source?.url;
+    return <li key={citation.id}>
+      {url ? <a href={url} target="_blank" rel="noreferrer">{source?.title.ar ?? citation.claim.ar}</a>
+        : <bdi>{source?.title.ar ?? citation.claim.ar}</bdi>}
+      <p><bdi>{citation.locator.value}</bdi> · {citation.claim.ar}</p>
+    </li>;
+  })}</ul>;
+}
+
+export function RegionDetails({ match, dataset, filters, language, heading, onClose }: {
+  match: RegionMatch; dataset: StudioDataset; filters: RegionFilters; language: "ar" | "en";
+  heading: Ref<HTMLHeadingElement>; onClose: () => void;
+}) {
+  const { record, time, naming } = match;
+  const titleId = useId();
+  const timingByName = new Map(naming.matches.map(({ alternate, timing }) => [alternate, timing]));
+  const activeNames = record.alternateNames.filter(name =>
+    name !== naming.selected?.alternate && (!filters.year || timingByName.has(name)));
+  const inactiveNames = filters.year ? record.alternateNames.filter(name => !timingByName.has(name)) : [];
+  const hasBoundary = supportedRegionBoundary(record);
+  const date = record.validDuring;
+  const projection = date.kind !== "unknown" ? date.estimatedOverlap : undefined;
+  function nameEvidence(alternate: Region["alternateNames"][number]) {
+    const period = alternate.validDuring;
+    const estimated = period.kind !== "unknown" ? period.estimatedOverlap : undefined;
+    return <>
+      <p>{historicalDateLabel(period)} · {dateCertainty[period.certainty]}</p>
+      {period.kind !== "unknown" && period.originalText && <p dir="auto">{period.originalText}</p>}
+      {timingByName.get(alternate) === "estimated" && <p>التداخل بين التقويمين تقريبي.
+        {estimated && estimated.calendar === filters.year?.calendar && <> <bdi>{estimated.method}</bdi></>}</p>}
+      {alternate.explanation && <p dir="auto">{alternate.explanation.ar}</p>}
+      <Evidence ids={alternate.citationIds} dataset={dataset} />
+    </>;
+  }
+  function names(items: Region["alternateNames"]) {
+    return <ul>{items.map((alternate, index) => <li key={index}>
+      <bdi>{alternate.name.ar}</bdi> {alternate.name.en && <bdi lang="en">{alternate.name.en}</bdi>}
+      {nameEvidence(alternate)}
+    </li>)}</ul>;
+  }
+  return <section className="map-location-details" aria-labelledby={titleId}>
+    <div className="map-location-actions">
+      <h2 id={titleId} ref={heading} tabIndex={-1}><bdi>{regionName(naming.name, language)}</bdi></h2>
+      <button type="button" className="map-action" onClick={onClose}>إغلاق تفاصيل الإقليم</button>
+    </div>
+    <dl>
+      {naming.selected && <><dt>الاسم الأساسي</dt><dd><bdi>{regionName(record.name, language)}</bdi></dd></>}
+      {record.era && <><dt>العصر</dt><dd>{record.era.ar}</dd></>}
+      <dt>الفترة المسجّلة</dt><dd>{historicalDateLabel(date)} · {dateCertainty[date.certainty]}</dd>
+      {date.kind !== "unknown" && date.originalText && <><dt>نص المصدر</dt><dd dir="auto">{date.originalText}</dd></>}
+      <dt>الثقة</dt><dd>{regionConfidence[record.confidence]}</dd>
+    </dl>
+    {time === "estimated" && <p>مطابقة السنة تقريبية. {projection && projection.calendar === filters.year?.calendar
+      ? projection.method : "تستند إلى التقويم الهجري الحسابي."}</p>}
+    {record.notes && <p dir="auto">{record.notes.ar}</p>}
+    {naming.selected && <>
+      <h3>الاسم التاريخي المعروض</h3>
+      {approximateHistoricalName(naming.selected) && <p>فترة استعمال الاسم المعروض تقريبية.</p>}
+      {nameEvidence(naming.selected.alternate)}
+    </>}
+    {naming.fallback === "conflict" && <p>تتداخل فترات استعمال عدة أسماء في هذه السنة. يظهر الاسم الأساسي حتى يُحدّد اسم مفضّل واحد.</p>}
+    {naming.fallback === "uncertain" && <p>يظهر الاسم الأساسي لأن فترة استعمال الاسم الآخر أو أدلته غير كافية لاختياره.</p>}
+    <h3>الحدود</h3>
+    {hasBoundary && record.boundaryEvidence ? <>
+      <p>{record.confidence === "disputed" || date.certainty === "disputed" ? "الحدود أو فترتها محل خلاف."
+        : record.confidence === "approximate" || date.certainty === "approximate" || time === "estimated"
+          ? "عرض تقريبي للحدود أو لفترتها." : "تمثيل مبسّط للحدود المسجّلة."}</p>
+      <p>{record.boundaryEvidence.explanation.ar}</p>
+      <Evidence ids={record.boundaryEvidence.citationIds} dataset={dataset} />
+    </> : <p>لا تتوفر حدود مدعومة بأدلة وفترة مسجّلة لهذا العرض. موضع التسمية إرشادي عند توفره.</p>}
+    <h3>مصادر الإقليم</h3>
+    <Evidence ids={record.citationIds} dataset={dataset} />
+    {!!activeNames.length && <><h3>الأسماء الأخرى</h3>{names(activeNames)}</>}
+    {!!inactiveNames.length && <details><summary>أسماء في فترات أخرى أو غير معروفة</summary>{names(inactiveNames)}</details>}
+  </section>;
+}

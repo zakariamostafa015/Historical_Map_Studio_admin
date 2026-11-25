@@ -1,11 +1,11 @@
 import type { DataIssue } from "../../domain/data-validation";
 import type { StudioDataset } from "../../domain/studio-data";
 import { StudioDataError } from "./data-error";
-import { operationSchema, snapshotKinds, type SnapshotKind, type StudioOperation, type ImportReport, type StudioSnapshot } from "./protocol";
+import { operationSchema, snapshotKinds, workspaceRevision, type SnapshotKind, type StudioOperation, type ImportReport, type StudioSnapshot } from "./protocol";
 
 type LocalEditor = {
   origin: string;
-  read(kind: SnapshotKind): Promise<StudioSnapshot>;
+  read(kind: SnapshotKind, revision?: number): Promise<StudioSnapshot>;
   run(operation: StudioOperation): Promise<StudioSnapshot | ImportReport>;
 };
 
@@ -68,8 +68,17 @@ export function createStudioHttp(seed: StudioDataset, local?: LocalEditor) {
   return {
     async read(request: Request): Promise<Response> {
       try {
-        const kind = snapshotKinds.safeParse(new URL(request.url).searchParams.get("snapshot") ?? "published");
+        const params = new URL(request.url).searchParams;
+        const kind = snapshotKinds.safeParse(params.get("snapshot") ?? "published");
         if (!kind.success) throw new StudioDataError(400, "invalid_snapshot", "Choose the published or draft snapshot.");
+        const revision = params.get("revision");
+        if (revision !== null) {
+          if (!local || !isLocal(request, local.origin, false)) throw new StudioDataError(403, "read_only", "Revision history requires the local editing server.");
+          if (kind.data !== "draft" || !/^\d+$/.test(revision) || !workspaceRevision.safeParse(Number(revision)).success) {
+            throw new StudioDataError(400, "invalid_snapshot", "Choose a saved draft revision.");
+          }
+          return json(await local.read("draft", Number(revision)));
+        }
         if (local && isLocal(request, local.origin, false)) return json(await local.read(kind.data));
         if (kind.data === "draft") throw new StudioDataError(403, "read_only", "Draft access requires the local editing server.");
         const published: StudioSnapshot = { kind: "published", revision: 0, workspaceRevision: 0, writable: false, dataset: seed };

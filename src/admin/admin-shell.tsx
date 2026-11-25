@@ -5,7 +5,11 @@ import { List, PanelLeft, Redo2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { defaultLabelStyle, defaultMapStyle, labelDefaults, rasterByMode, type BasemapMode } from "../domain/appearance";
 import { locationAppearanceSchema, locationStyleSettingsSchema } from "../domain/location-appearance";
+import { matchingRegions, type Region, type RegionFilters } from "../domain/regions";
+import type { StudioRecord } from "../domain/studio-data";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
+import { RegionControls, RegionList } from "../map/region-browser";
+import { regionFeatures } from "../map/region-features";
 import { mapLabels } from "../services/studio/map-labels";
 import {
   adminSections, entityKey, listEntities, readPickerPreferences, savePickerPreferences,
@@ -20,6 +24,9 @@ import { readDecimal, readLocationPoint, readLocationPolygon, type Location } fr
 import { inLocationMap, locationRadius, type LocationOverlay } from "../map/location-layers";
 import type { Position } from "../domain/data-values";
 import { RecordInspector } from "./record-inspector";
+import { RegionEditor } from "./region-editor";
+import { changeRing, createRegionForm, moveRegionPoint, newRegionPeriod, previewRegion, regionDrawing,
+  ringCanClose, type RegionForm, type RegionMapTarget } from "./region-form";
 import { StyleEditor, type StyleTab } from "./style-editor";
 import { useAdminDraft } from "./use-admin-draft";
 import { useCompactAdmin, WorkspacePanel } from "./workspace-layout";
@@ -27,6 +34,8 @@ import { useCompactAdmin, WorkspacePanel } from "./workspace-layout";
 type InspectorView = "selection" | "changes";
 type SelectionHistory = { entries: (MapSelection | null)[]; index: number };
 const noLocations: Location[] = [];
+const noRegions: Region[] = [];
+const noRegionStyles: StudioRecord<"label-styles">[] = [];
 const noVertices: Position[] = [];
 
 function AdminWorkspace() {
@@ -45,6 +54,12 @@ function AdminWorkspace() {
   const [mapTarget, setMapTarget] = useState<MapTarget>();
   const [locationFocus, setLocationFocus] = useState<LocationPreview>();
   const [drawingError, setDrawingError] = useState("");
+  const [regionForm, setRegionForm] = useState<RegionForm>();
+  const [regionTarget, setRegionTarget] = useState<RegionMapTarget>();
+  const [regionError, setRegionError] = useState("");
+  const [regionFilters, setRegionFilters] = useState<RegionFilters>({});
+  const [regionLanguage, setRegionLanguage] = useState<"ar" | "en">("ar");
+  const [regionChoice, setRegionChoice] = useState<string[] | "all">();
   const [preferences, setPreferences] = useState(readPickerPreferences);
   const [history, setHistory] = useState<SelectionHistory>({ entries: [null], index: 0 });
   const browserButton = useRef<HTMLButtonElement>(null);
@@ -53,6 +68,8 @@ function AdminWorkspace() {
   const backToStyles = useRef<HTMLButtonElement>(null);
   const inspectorOrigin = useRef<HTMLElement | null>(null);
   const backToLocation = useRef<HTMLDivElement>(null);
+  const backToRegion = useRef<HTMLDivElement>(null);
+  const regionChoiceHeading = useRef<HTMLHeadingElement>(null);
   const state = useAdminDraft(keys => setPreferences(previous => ({
     ...previous, recentlyEdited: Array.from(new Set([...keys, ...previous.recentlyEdited])).slice(0, 12),
   })));
@@ -60,8 +77,20 @@ function AdminWorkspace() {
   const entities = useMemo(() => dataset ? listEntities(dataset, changes) : [], [dataset, changes]);
   const active = entities.find(entity => entity.key === selected);
   const locationsVisible = section.id === "locations";
+  const regionsVisible = section.id === "regions";
   const previewDataset = preview === "published" ? state.published?.dataset : preview === "saved" ? state.confirmed?.dataset : dataset;
   const locations = previewDataset?.collections.locations ?? noLocations;
+  const regions = previewDataset?.collections.regions ?? noRegions;
+  const regionStyleRecords = previewDataset?.collections["label-styles"] ?? noRegionStyles;
+  const workingRegion = preview === "working" && regionsVisible ? regionForm : undefined;
+  const mapRegions = useMemo(() => workingRegion
+    ? [...regions.filter(region => region.id !== workingRegion.record.id), previewRegion(workingRegion)]
+    : regions, [regions, workingRegion]);
+  const regionMatches = useMemo(() => matchingRegions(mapRegions, regionFilters), [mapRegions, regionFilters]);
+  const regionData = useMemo(() => regionFeatures(regionMatches, regionStyleRecords), [regionMatches, regionStyleRecords]);
+  const drawingRegion = !!regionTarget || !!workingRegion?.polygons.some(polygon => polygon.some(ring => !ring.closed));
+  const regionOverlay = useMemo(() => workingRegion && drawingRegion ? regionDrawing(workingRegion) : undefined, [workingRegion, drawingRegion]);
+  const regionKey = regionForm && entityKey("regions", regionForm.record.id);
   const previewSettings = previewDataset?.collections.settings[0]?.locationAppearance;
   const locationStyles = useMemo(() => {
     const parsed = locationStyleSettingsSchema.safeParse(previewSettings ?? {});
@@ -102,11 +131,11 @@ function AdminWorkspace() {
   const locationKey = locationForm && entityKey("locations", locationForm.record.id);
 
   useEffect(() => {
-    if (!locationDirty) return;
+    if (!locationDirty && !regionForm?.dirty) return;
     const guard = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
     window.addEventListener("beforeunload", guard);
     return () => window.removeEventListener("beforeunload", guard);
-  }, [locationDirty]);
+  }, [locationDirty, regionForm?.dirty]);
   const maps = previewDataset?.collections.maps;
   const labels = useMemo(() => maps && mapLabels(maps), [maps]);
   const mapId = dataset?.collections.maps.find(map => map.mode === mode)?.id;
@@ -168,13 +197,13 @@ function AdminWorkspace() {
   }
 
   function chooseSection(next: AdminSection) {
-    if (next.id === "locations" && locationsVisible) return;
-    if (!leaveLocation()) return;
+    if (next.id === "locations" && locationsVisible || next.id === "regions" && regionsVisible) return;
+    if (!leaveForms()) return;
     setSection(next);
     setSelected(null);
     setInspectorView("selection");
     setMapPreviewOpen(false);
-    if (next.id === "styles" || next.id === "locations") setPreview("working");
+    if (next.id === "styles" || next.id === "locations" || next.id === "regions") setPreview("working");
     if (next.id === "preview" || next.id === "exports" || next.id === "styles") {
       openInspector("selection", browserButton.current);
     }
@@ -182,7 +211,8 @@ function AdminWorkspace() {
 
   function chooseEntity(entity: Entity) {
     if (entity.collection === "locations") { openLocation(dataset?.collections.locations.find(record => record.id === entity.record.id)); return; }
-    if (!leaveLocation()) return;
+    if (entity.collection === "regions") { openRegion(dataset?.collections.regions.find(record => record.id === entity.record.id)); return; }
+    if (!leaveForms()) return;
     setSection(entity.section);
     setSelected(entity.key);
     setMapPreviewOpen(false);
@@ -214,10 +244,23 @@ function AdminWorkspace() {
     return true;
   }
 
+  function leaveRegion() {
+    if (regionForm?.dirty && !window.confirm("هل تريد تجاهل التعديلات غير المراجعة للإقليم؟")) return false;
+    setRegionForm(undefined);
+    setRegionTarget(undefined);
+    setRegionError("");
+    setRegionChoice(undefined);
+    return true;
+  }
+
+  function leaveForms() {
+    return leaveRegion() && leaveLocation();
+  }
+
   function openLocation(record?: Location) {
     if (!dataset) return;
     if (record && locationForm?.record.id === record.id) { openInspector("selection", browserButton.current); return; }
-    if (!leaveLocation()) return;
+    if (!leaveForms()) return;
     setSection(adminSections[2]);
     setPreview("working");
     const next = createLocationForm(dataset, record);
@@ -225,6 +268,63 @@ function AdminWorkspace() {
     setSelected(record ? entityKey("locations", record.id) : null);
     if (record?.geometry) setLocationFocus({ kind: "historical", geometry: record.geometry });
     openInspector("selection", browserButton.current);
+  }
+
+  function openRegion(record?: Region, form?: RegionForm) {
+    if (!dataset) return;
+    if (record && regionForm?.record.id === record.id && !form) { openInspector("selection", browserButton.current); return; }
+    if (!leaveForms()) return;
+    setSection(adminSections[3]);
+    setPreview("working");
+    setRegionForm(form ?? createRegionForm(record));
+    setSelected(record ? entityKey("regions", record.id) : null);
+    openInspector("selection", browserButton.current);
+  }
+
+  function chooseRegion(ids: string[] | "all") {
+    if (ids !== "all" && ids.length === 1) {
+      const record = dataset?.collections.regions.find(row => row.id === ids[0]);
+      if (record || ids[0] === regionForm?.record.id) {
+        openRegion(record ?? regionForm?.record);
+        setRegionChoice(undefined);
+      }
+      return;
+    }
+    setRegionChoice(ids);
+    requestAnimationFrame(() => regionChoiceHeading.current?.focus());
+  }
+
+  function captureRegion(target: RegionMapTarget) {
+    setRegionTarget(target);
+    setRegionError("");
+    setPreview("working");
+    if (compact) setInspectorOpen(false);
+    requestAnimationFrame(() => backToRegion.current?.focus());
+  }
+
+  function returnFromRegionMap() {
+    setRegionTarget(undefined);
+    setRegionError("");
+    openInspector("selection", inspectorButton.current);
+  }
+
+  function setRegionPoint(point: Position) {
+    if (!regionTarget) return;
+    if (!inLocationMap(point)) { setRegionError("النقطة خارج نطاق الخريطة. أدخل الإحداثيات يدويًا."); return; }
+    setRegionForm(previous => previous ? moveRegionPoint(previous, regionTarget, point) : previous);
+    setRegionError("");
+    if (regionTarget.kind !== "append") returnFromRegionMap();
+  }
+
+  function closeRegionRing() {
+    if (!regionForm || regionTarget?.kind !== "append") return;
+    const ring = regionForm.polygons[regionTarget.part]?.[regionTarget.ring];
+    if (!ring || !ringCanClose(ring)) {
+      setRegionError("أدخل ثلاثة رؤوس صالحة ومميزة على الأقل وتحقّق من تقاطع الأضلاع.");
+      return;
+    }
+    setRegionForm(changeRing(regionForm, regionTarget, value => ({ ...value, closed: true })));
+    returnFromRegionMap();
   }
 
   function showLocationMap() {
@@ -270,7 +370,7 @@ function AdminWorkspace() {
   }
 
   const status = state.busy ? "جارٍ تنفيذ العملية…"
-    : state.dirty || locationDirty ? "تعديلات غير محفوظة"
+    : state.dirty || locationDirty || regionForm?.dirty ? "تعديلات غير محفوظة"
     : state.writable ? `مساحة عمل محلية · المراجعة ${state.confirmed?.revision ?? "—"}`
     : state.isLoading || state.loadError ? null : "معاينة مع إمكانية تنزيل المقترحات";
   const feedback = <DraftFeedback notice={state.notice} onDismiss={state.dismissNotice} />;
@@ -332,6 +432,7 @@ function AdminWorkspace() {
           <WorkspacePanel id="admin-browser" title="السجلات" compact={compact} onClose={closeBrowser}>
             {feedbackInSheet && feedback}
             <EntityPicker entities={entities} section={section} selected={selected} preferences={preferences} onAddLocation={dataset ? () => openLocation() : undefined}
+              onAddRegion={dataset ? () => openRegion() : undefined}
               onSection={chooseSection} onSelect={chooseEntity} isLoading={state.isLoading} />
           </WorkspacePanel>
         )}
@@ -347,6 +448,18 @@ function AdminWorkspace() {
               }}>العودة إلى الأنماط</button>}
             </div>
           )}
+          {regionsVisible && !regionTarget && <>
+            <div className="admin-actions admin-style-comparison" role="group" aria-label="مقارنة معاينة الأقاليم">
+              <button type="button" className="admin-button" aria-pressed={preview === "working"} onClick={() => setPreview("working")}>معاينة العمل</button>
+              <button type="button" className="admin-button" aria-pressed={preview === "saved"} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
+              <button type="button" className="admin-button" aria-pressed={preview === "published"} onClick={() => setPreview("published")}>معاينة المنشور</button>
+            </div>
+            <RegionControls records={mapRegions} matches={regionMatches} filters={regionFilters} onFilters={setRegionFilters}
+              language={regionLanguage} onLanguage={setRegionLanguage} onBrowse={() => {
+                if (compact) setInspectorOpen(false);
+                chooseRegion("all");
+              }} />
+          </>}
           {stylesVisible && styleTab !== "locations" && (
             <div className="admin-actions admin-style-comparison" role="group" aria-label="مقارنة المظهر">
               <button type="button" className="admin-button" aria-pressed={preview === "working"}
@@ -371,6 +484,16 @@ function AdminWorkspace() {
               : <button type="button" className="admin-button" onClick={returnFromLocationMap}>العودة إلى محرر الموقع</button>}
             {drawingError && <p className="admin-field-error" role="alert">{drawingError}</p>}
           </div>}
+          {regionsVisible && regionForm && regionTarget && <div className="admin-stack admin-location-map-actions"
+            tabIndex={-1} ref={backToRegion} aria-label="رسم الإقليم على الخريطة">
+            <p>{regionTarget.kind === "anchor" ? "حدّد موضع التسمية على الخريطة."
+              : regionTarget.kind === "move" ? "حدّد الموضع الجديد للرأس." : "أضف رؤوس الحلقة بالنقر أو باستخدام مركز الخريطة."}</p>
+            <div className="admin-actions">
+              {regionTarget.kind === "append" && <button type="button" className="admin-button" onClick={closeRegionRing}>إغلاق الحلقة والعودة</button>}
+              <button type="button" className="admin-button" onClick={returnFromRegionMap}>العودة إلى محرر الإقليم</button>
+            </div>
+            {regionError && <p className="admin-field-error" role="alert">{regionError}</p>}
+          </div>}
           <MapWorkspace labels={labels} appearances={appearances} labelPreview={previewLabel}
             styleMode={mode} onModeChange={setMode} selectionControl={{ value: history.entries[history.index], onChange: selectPin }}
             locationControl={{ active: locationsVisible, records: mapLocations, styles: locationStyles,
@@ -381,10 +504,20 @@ function AdminWorkspace() {
               onCapture: setLocationPoint, onChoose: id => {
                 const record = dataset?.collections.locations.find(row => row.id === id);
                 if (record || id === locationForm?.record.id) openLocation(record ?? locationForm?.record);
-              } }} />
+              } }}
+            regionControl={{ ...regionData, language: regionLanguage, drawing: regionOverlay, onChoose: chooseRegion,
+              onCapture: regionTarget ? setRegionPoint : undefined }} />
+          {regionChoice && !regionTarget && <section className="map-location-details" aria-label="اختيار إقليم تاريخي">
+            <div className="map-location-actions">
+              <h2 tabIndex={-1} ref={regionChoiceHeading}>{regionChoice === "all" ? "اختيار إقليم تاريخي" : "أقاليم متداخلة"}</h2>
+              <button type="button" className="map-action" onClick={() => setRegionChoice(undefined)}>إغلاق قائمة الأقاليم</button>
+            </div>
+            <RegionList matches={regionChoice === "all" ? regionMatches : regionMatches.filter(({ record }) => regionChoice.includes(record.id))}
+              filters={regionFilters} language={regionLanguage} onChoose={id => chooseRegion([id])} />
+          </section>}
         </div>
         {inspectorOpen && (
-          <WorkspacePanel id="admin-inspector" title={inspectorTitle} compact={compact} onClose={closeInspector} focusKey={locationKey ?? selected}>
+          <WorkspacePanel id="admin-inspector" title={inspectorTitle} compact={compact} onClose={closeInspector} focusKey={locationKey ?? regionKey ?? selected}>
             {feedbackInSheet && feedback}
             {inspectorView === "changes" ? <DraftPanel state={state} />
               : section.id === "styles" ? (
@@ -416,6 +549,25 @@ function AdminWorkspace() {
                   <p className="admin-note">اختر موقعًا من السجلات أو أضف موقعًا جديدًا.</p>
                   <button type="button" className="admin-button admin-primary" onClick={() => openLocation()}>إضافة موقع</button>
                   {active?.collection === "locations" && <button type="button" className="admin-button" onClick={() => chooseEntity(active)}>تحرير الموقع المحدد</button>}
+                </div>)
+              : regionsVisible && dataset ? (regionForm ? <RegionEditor key={`${regionKey}:${regionForm.restoredRevision ?? "current"}`}
+                form={regionForm} dataset={dataset} state={state} onChange={next => { setRegionForm(next); setPreview("working"); }}
+                onMap={captureRegion} onCancel={() => { if (leaveRegion()) closeInspector(); }}
+                onPeriod={active?.collection === "regions" ? () => openRegion(undefined, newRegionPeriod(regionForm.record)) : undefined}
+                onRestore={(record, revision, from) => {
+                  if (from.dirty && !window.confirm("هل تريد استبدال تعديلات هذا الإقليم بالمراجعة المختارة؟")) return;
+                  setRegionForm({ ...createRegionForm(record), restoredRevision: revision, dirty: true });
+                  setPreview("working");
+                }}
+                onReview={() => {
+                  setSelected(regionKey ?? null);
+                  setRegionForm(undefined);
+                  setRegionTarget(undefined);
+                  openInspector("changes");
+                }} /> : <div className="admin-stack">
+                  <p className="admin-note">اختر إقليمًا من السجلات أو أضف إقليمًا جديدًا.</p>
+                  <button type="button" className="admin-button admin-primary" onClick={() => openRegion()}>إضافة إقليم</button>
+                  {active?.collection === "regions" && <button type="button" className="admin-button" onClick={() => chooseEntity(active)}>تحرير الإقليم المحدد</button>}
                 </div>)
               : active ? (
                 <RecordInspector key={active.key} entity={active} state={state} favorite={preferences.favorites.includes(active.key)}

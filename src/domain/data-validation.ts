@@ -240,6 +240,9 @@ export function validateDataset(input: unknown): DataValidation {
   }
   for (const region of collections.regions) {
     const report = issueFor("regions", region.id);
+    if (region.boundaryEvidence) {
+      checkReferences("citations", region.boundaryEvidence.citationIds, ["boundaryEvidence", "citationIds"], report);
+    }
     if (region.geometry) {
       checkArea(region.geometry, "geometry", report);
       if (!region.softBorder) report(["softBorder"], "invalid_border", "Render historical area outlines as soft boundaries.");

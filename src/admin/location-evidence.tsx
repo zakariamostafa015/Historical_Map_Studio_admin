@@ -14,7 +14,7 @@ export function CitationChoices({ label, citations, value, onChange }: {
             ? [...value, citation.id] : value.filter(id => id !== citation.id))} />
           <span dir="auto">{citation.claim.ar} · {citation.locator.value}</span>
         </label>
-      )) : <p className="admin-note">أضف استشهادًا في قسم مصادر الموقع.</p>}
+      )) : <p className="admin-note">أضف استشهادًا في قسم المصادر.</p>}
       {citations.filter(citation => value.includes(citation.id) && citation.url).map(citation => (
         <div key={citation.id} className="admin-stack">
           <a href={citation.url} target="_blank" rel="noreferrer" className="admin-text-link">فتح مصدر {citation.claim.ar}</a>
@@ -27,11 +27,12 @@ export function CitationChoices({ label, citations, value, onChange }: {
 
 const emptyDraft: LocationSourceDraft = { sourceId: "", title: "", rights: "", url: "", claim: "", locator: "", kind: "section", target: "location" };
 
-export function LocationSourceFields({ sources, draft = emptyDraft, onChange, onAdd }: {
+export function LocationSourceFields({ sources, draft = emptyDraft, onChange, onAdd, region = false }: {
   sources: StudioRecord<"sources">[];
   draft?: LocationSourceDraft;
   onChange: (draft: LocationSourceDraft) => void;
   onAdd: (evidence: LocationEvidence, next: LocationSourceDraft) => void;
+  region?: boolean;
 }) {
   const { sourceId, title, rights, url, claim, locator, kind, target } = draft;
   const [error, setError] = useState("");
@@ -56,7 +57,7 @@ export function LocationSourceFields({ sources, draft = emptyDraft, onChange, on
 
   return (
     <details className="admin-change">
-      <summary>إضافة استشهاد للموقع</summary>
+      <summary>{region ? "إضافة استشهاد للإقليم" : "إضافة استشهاد للموقع"}</summary>
       <div className="admin-stack">
         <label className="admin-field">المصدر
           <select value={sourceId} onChange={event => update({ sourceId: event.target.value })}>
@@ -79,11 +80,11 @@ export function LocationSourceFields({ sources, draft = emptyDraft, onChange, on
           </label>
           <label className="admin-field">موضع الاستشهاد<input value={locator} onChange={event => update({ locator: event.target.value })} dir="auto" /></label>
         </div>
-        <label className="admin-field">يدعم الاستشهاد
+        {!region && <label className="admin-field">يدعم الاستشهاد
           <select value={target} onChange={event => update({ target: event.target.value as typeof target })}>
             <option value="location">وصف الموقع</option><option value="history">الإحداثيات التاريخية</option><option value="modern">المرجع الحديث</option>
           </select>
-        </label>
+        </label>}
         <button type="button" className="admin-button" onClick={add}>إرفاق الاستشهاد</button>
         {error && <p className="admin-field-error" role="alert">{error}</p>}
       </div>
