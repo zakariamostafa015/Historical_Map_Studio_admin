@@ -176,6 +176,8 @@ Every implementation phase (not documentation-only phases that do not alter code
 
 The user owns all Git and GitHub operations, including read-only checks, branching, staging, commits, pushes, and PR creation, merging, and acceptance. Agents work on local files and run local project checks. Use task IDs `P{phase}-Tnn`, verification IDs `P{phase}-Vnn`, acceptance IDs `P{phase}-Ann`, and handoff IDs `P{phase}-Hnn`. Use the phase identifier as shown in the roadmap, including `06A`. Track `Not started / In progress / Blocked / Ready for manual PR / Accepted` and tests/build status. Once validation passes, stop at the manual PR handoff. The user's confirmation of acceptance authorizes the next phase through Phase 14.
 
+Before each verified phase handoff, extend the existing [phase guide](docs/phase-guide.md) with the new user workflows, their controls, and any limits readers need to know. Keep the guide cumulative and update earlier instructions when a workflow changes.
+
 ## 9. Detailed development roadmap
 
 ### Phase 00 — Repository Initialization and Dependency Audit
@@ -284,7 +286,7 @@ The user owns all Git and GitHub operations, including read-only checks, branchi
 ### Phase 06A — Public Location Rendering & Label Customization
 
 **Entry:** Owner confirms acceptance of the Phase 06 PR.  
-**Status:** Not started. Implementation awaits Phase 06 PR acceptance.
+**Status:** See the [phase tracker](PROJECT_PROGRESS.md#phase-06a--public-location-rendering--label-customization).
 
 #### Shared rendering and public map
 

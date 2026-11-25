@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { findAreaIssue, samePosition } from "../lib/geo/validate-area";
 import type { Area, DatePoint, HistoricalDate } from "./data-values";
+import { resolveLocationAppearance } from "./location-appearance";
 import { collectionNames, datasetSchema, isCollectionName, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export type DataIssue = {
@@ -198,6 +199,18 @@ export function validateDataset(input: unknown): DataValidation {
   }
   if (collections.settings.length > 1) issueFor("settings", null)([], "invalid_cardinality", "Use at most one settings record.");
   for (const settings of collections.settings) {
+    const styles = settings.locationAppearance;
+    if (styles) {
+      const report = issueFor("settings", settings.id);
+      const global = resolveLocationAppearance({ defaults: styles.defaults }, "").label;
+      if (global.minZoom > global.maxZoom) report(["locationAppearance", "defaults", "label", "maxZoom"],
+        "invalid_range", "Maximum zoom is below minimum zoom.");
+      for (const category of Object.keys(styles.byCategory ?? {})) {
+        const label = resolveLocationAppearance(styles, category).label;
+        if (label.minZoom > label.maxZoom) report(["locationAppearance", "byCategory", category, "label", "maxZoom"],
+          "invalid_range", "Maximum zoom is below minimum zoom.");
+      }
+    }
     for (const mode of ["historical", "reference"] as const) {
       const id = settings.mapStyleIdsByMode?.[mode];
       if (!id) continue;
@@ -213,6 +226,11 @@ export function validateDataset(input: unknown): DataValidation {
 
   for (const location of collections.locations) {
     const report = issueFor("locations", location.id);
+    if (location.appearance?.label) {
+      const label = resolveLocationAppearance(collections.settings[0]?.locationAppearance, location.featureType, location.appearance).label;
+      if (label.minZoom > label.maxZoom) report(["appearance", "label", "maxZoom"],
+        "invalid_range", "Maximum zoom is below minimum zoom.");
+    }
     if (location.geometry?.type === "Polygon") checkArea(location.geometry, "geometry", report);
     if (location.uncertaintyArea) checkArea(location.uncertaintyArea, "uncertaintyArea", report);
     if (location.geometry && !location.coordinateProvenance) report(["coordinateProvenance"], "missing_provenance", "Describe the origin of the historical coordinates.");

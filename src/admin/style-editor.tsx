@@ -6,10 +6,12 @@ import {
 } from "../domain/appearance";
 import { DraftSaveHelp, ProposalDownloadButton } from "./draft-panel";
 import { labelErrors, ValidatedText } from "./editor-fields";
+import { ColorField, NumberField } from "./style-fields";
+import { SharedLocationStyles } from "./location-style-editor";
 import type { AdminDraft } from "./use-admin-draft";
 
 type Preset = keyof typeof rasterPresets;
-export type StyleTab = "raster" | "labels";
+export type StyleTab = "raster" | "labels" | "locations";
 type Range = [min: number, max: number, step: number];
 const ratio: Range = [0, 1, 0.01];
 const rasterFields: [keyof MapStyle["raster"], string, Range][] = [
@@ -34,14 +36,6 @@ function Slider({ label, value, range: [min, max, step], onChange }: {
       <input id={id} type="range" min={Math.min(min, value)} max={Math.max(max, value)} step={step}
         value={value} aria-valuetext={String(value)} onChange={event => onChange(event.target.valueAsNumber)} />
     </div>
-  );
-}
-
-function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
-  return (
-    <label className="admin-field">{label}
-      <input type="color" value={value.slice(0, 7)} onChange={event => onChange(event.target.value)} />
-    </label>
   );
 }
 
@@ -90,24 +84,6 @@ function RasterFields({ style, onChange }: { style: MapStyle; onChange: (style: 
         ...style, raster: { ...neutralRaster }, overlayTint: undefined,
       })}>إعادة ضبط مظهر الخريطة</button>
     </>
-  );
-}
-
-function NumberField({ label, value, min, max, step, invalid, onChange }: {
-  label: string;
-  value: number;
-  min?: number;
-  max?: number;
-  step: number;
-  invalid?: boolean;
-  onChange: (value: number) => void;
-}) {
-  return (
-    <label className="admin-field">{label}
-      <input type="number" dir="ltr" value={Number.isFinite(value) ? value : ""}
-        min={min} max={max} step={step} aria-invalid={!!invalid}
-        onChange={event => onChange(event.target.valueAsNumber)} />
-    </label>
   );
 }
 
@@ -173,7 +149,7 @@ function duplicateName({ ar, en }: MapStyle["name"]) {
   return en ? { ar: `${ar} — نسخة`, en: `${en} — Copy` } : { ar: `${ar} — نسخة` };
 }
 
-export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, onFavorite, onTab, onStyle, onMode, onDiff, onMapPreview }: {
+export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, onFavorite, onTab, onStyle, onMode, onDiff, onMapPreview, onWorking }: {
   state: AdminDraft;
   tab: StyleTab;
   mode: BasemapMode;
@@ -186,6 +162,7 @@ export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, 
   onMode: (mode: BasemapMode) => void;
   onDiff: () => void;
   onMapPreview?: () => void;
+  onWorking: () => void;
 }) {
   const [preset, setPreset] = useState<Preset>("neutral");
   const saveHelp = useId();
@@ -226,6 +203,7 @@ export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, 
       <div className="admin-actions" role="group" aria-label="نوع النمط">
         <button type="button" className="admin-button" aria-pressed={tab === "raster"} onClick={() => onTab("raster")}>مظهر الخريطة</button>
         <button type="button" className="admin-button" aria-pressed={tab === "labels"} onClick={() => onTab("labels")}>أنماط التسميات</button>
+        <button type="button" className="admin-button" aria-pressed={tab === "locations"} onClick={() => onTab("locations")}>أنماط المواقع</button>
       </div>
       {onMapPreview && <button type="button" className="admin-button" onClick={onMapPreview}>عرض المعاينة على الخريطة</button>}
       {tab === "raster" && (
@@ -235,6 +213,8 @@ export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, 
           </select>
         </label>
       )}
+      {tab === "locations" ? <SharedLocationStyles dataset={dataset} disabled={state.busy || !!state.conflict}
+        onChange={value => { state.setLocationAppearance(value); onWorking(); }} /> :
       <fieldset className="admin-stack" disabled={state.busy || !!state.conflict}>
         <legend>{tab === "raster" ? "نمط الخريطة" : "نمط التسميات"}</legend>
         {styles.length > 0 && (
@@ -282,7 +262,7 @@ export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, 
         )}
         {issues.some(issue => issue.path[0] !== "name") &&
           <p className="admin-field-error" role="alert">راجع القيم المحدّدة. يجب ألا يقل الحد الأقصى للتكبير عن الحد الأدنى.</p>}
-      </fieldset>
+      </fieldset>}
       <div className="admin-actions">
         <button type="button" className={state.writable ? "admin-button admin-primary" : "admin-button"}
           disabled={!state.canSave} aria-describedby={state.writable ? undefined : saveHelp}

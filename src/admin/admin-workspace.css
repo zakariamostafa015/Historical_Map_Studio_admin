@@ -206,3 +206,10 @@
   .admin-map .map-reset-label { display: none; }
   .admin-map .map-viewport { height: clamp(16rem, calc(100svh - 16rem), 36rem); }
 }
+.admin-location-style-field { display: grid; align-content: start; gap: .15rem; min-inline-size: 0; }
+.admin-location-style-field > small { color: var(--color-muted); }
+.admin-location-style-field > button { justify-self: start; font-size: .8rem; }
+.admin-location-style-sample {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; min-height: 3.75rem;
+  padding: .5rem .75rem; border: 1px solid var(--color-rule); border-radius: .35rem; background: #e5e3cd;
+}

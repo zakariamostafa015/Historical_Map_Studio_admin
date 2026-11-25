@@ -4,10 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { reapplyDraftChanges, reviewDraftChanges } from "../src/admin/draft-conflicts";
+import { newLocation } from "../src/admin/location-draft";
 import { defaultLabelStyle, defaultMapStyle, labelDefaults, neutralRaster, type MapStyle } from "../src/domain/appearance";
 import { datasetDiff, parseDatasetJson, serializeDataset } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
 import type { StudioRecord } from "../src/domain/studio-data";
+import { StudioDataError } from "../src/services/studio/data-error";
 import { studioSeed } from "../src/services/studio/seed";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
@@ -106,4 +108,47 @@ test("appearance publication versions styles and prevents a mixed historical pub
   ] });
   await assert.rejects(workspace.run({ operation: "publish", baseRevision: 3, appearanceOnly: true }), { code: "mixed_publication" });
   assert.deepEqual(await workspace.read("published"), { ...published, workspaceRevision: 3 });
+});
+
+test("saved locations and map styles publish and roll back together with appearance defaults", async t => {
+  const root = await mkdtemp(join(tmpdir(), "studio-location-and-styles-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const workspace = new StudioWorkspace(root, studioSeed);
+  const location = { ...newLocation(), ...metadata, id: "location-test", name: { ar: "موقع اختبار" } };
+  await workspace.run({ operation: "edit", baseRevision: 0, changes: [
+    { kind: "upsert", collection: "locations", id: location.id, expectedRevision: null, record: location },
+    { kind: "upsert", collection: "map-styles", id: historical.id, expectedRevision: null, record: historical },
+    { kind: "upsert", collection: "map-styles", id: reference.id, expectedRevision: null, record: reference },
+    { kind: "upsert", collection: "label-styles", id: labels.id, expectedRevision: null, record: labels },
+    { kind: "upsert", collection: "settings", id: settings.id, expectedRevision: null, record: settings },
+  ] });
+  await workspace.run({ operation: "publish", baseRevision: 1 });
+  const published = await workspace.read("published");
+  assert.equal(published.dataset.collections.locations[0].id, location.id);
+  assert.equal(defaultMapStyle(published.dataset, "historical")?.id, historical.id);
+  assert.equal(defaultMapStyle(published.dataset, "reference")?.id, reference.id);
+  assert.equal(defaultLabelStyle(published.dataset)?.id, labels.id);
+
+  const savedSettings = published.dataset.collections.settings[0];
+  const settingsWithLocations = { ...savedSettings, locationAppearance: { defaults: { marker: { size: 18 } } },
+    mapStyleIdsByMode: { historical: historical.id, reference: reference.id } };
+  await workspace.run({ operation: "edit", baseRevision: 2, changes: [
+    { kind: "upsert", collection: "settings", id: settings.id, expectedRevision: savedSettings.revision,
+      record: { ...settingsWithLocations, calendar: "gregorian" } },
+  ] });
+  await assert.rejects(workspace.run({ operation: "publish", baseRevision: 3 }), (error: unknown) =>
+    error instanceof StudioDataError && error.code === "mixed_publication" &&
+    error.issues?.length === 1 && error.issues[0].collection === "settings");
+  const draftSettings = (await workspace.read("draft")).dataset.collections.settings[0];
+  await workspace.run({ operation: "edit", baseRevision: 3, changes: [
+    { kind: "upsert", collection: "settings", id: settings.id, expectedRevision: draftSettings.revision,
+      record: settingsWithLocations },
+  ] });
+  await workspace.run({ operation: "publish", baseRevision: 4 });
+  assert.deepEqual((await workspace.read("published")).dataset.collections.settings[0].mapStyleIdsByMode,
+    settingsWithLocations.mapStyleIdsByMode);
+  const savedDraft = (await workspace.read("draft")).dataset;
+  await workspace.run({ operation: "rollback-publication", baseRevision: 5, publishedRevision: 2 });
+  assert.deepEqual((await workspace.read("published")).dataset.collections.settings[0].mapStyleIdsByMode, settings.mapStyleIdsByMode);
+  assert.deepEqual((await workspace.read("draft")).dataset, savedDraft);
 });

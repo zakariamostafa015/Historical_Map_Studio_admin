@@ -35,7 +35,7 @@ function overlaps(before: unknown, after: unknown, latest: unknown): boolean {
 function changeBase({ before, after, collection }: RecordDiff) {
   if (before) return before;
   return collection === "settings" && after ? Object.fromEntries(Object.entries(after).filter(([key]) =>
-    !["mapStyleIdsByMode", "defaultLabelStyleId"].includes(key),
+    !["mapStyleIdsByMode", "defaultLabelStyleId", "locationAppearance"].includes(key),
   )) : undefined;
 }
 

@@ -108,7 +108,46 @@
   pointer-events: none;
 }
 .selected-point-draggable { pointer-events: auto; cursor: grab; width: 44px; height: 44px; }
-.map-location-chooser { max-height: 15rem; overflow: auto; }
+.map-location-controls, .map-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .8rem;
+}
+.map-location-controls { margin-block: 0 .5rem; font-size: .88rem; }
+.map-location-controls label { display: inline-flex; align-items: center; min-block-size: 44px; gap: .35rem; }
+.map-location-select { display: inline-flex; align-items: center; gap: .35rem; }
+.map-location-controls select, .map-location-list input {
+  padding: .38rem .5rem;
+  min-block-size: 40px;
+  border: 1px solid var(--color-rule);
+  border-radius: .3rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.map-location-details {
+  display: grid;
+  gap: .55rem;
+  margin-block-start: .65rem;
+  padding: .75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: .4rem;
+  background: var(--color-paper);
+  overflow-wrap: anywhere;
+}
+.map-location-details .map-location-actions { justify-content: space-between; }
+.map-location-details > .map-action { justify-self: start; }
+.map-location-details h2 { font-size: 1.2rem; }
+.map-location-details h3 { font-weight: 600; }
+.map-location-details dl { display: grid; grid-template-columns: minmax(6rem, max-content) 1fr; gap: .3rem .75rem; }
+.map-location-details dt, .map-location-alt, .map-location-list small { color: var(--color-muted); }
+.map-location-alt { text-align: start; }
+.map-location-details a { text-decoration: underline; }
+.map-location-list { display: grid; gap: .4rem; min-inline-size: 0; }
+.map-location-list ul, .map-location-choices { display: grid; gap: .25rem; max-height: 15rem; overflow: auto; }
+.map-location-list button, .map-location-choices button { min-block-size: 44px; }
+.map-location-list li button { display: flex; justify-content: space-between; align-items: center; gap: .5rem; inline-size: 100%; }
+.map-location-labels { font-family: var(--font-plex-arabic), sans-serif; }
 .map-location-legend { display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
 .map-location-legend li { display: flex; align-items: center; gap: .35rem; }
 .map-location-legend li::before { content: ""; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: #164735; }

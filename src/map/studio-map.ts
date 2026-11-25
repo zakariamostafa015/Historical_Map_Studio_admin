@@ -80,6 +80,8 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   let removed = false;
   let appearance: RasterAppearance | undefined;
   let locationLayers: ReturnType<typeof createLocationLayers> | undefined;
+  let hoverFrame = 0;
+  let hoverPoint: [number, number] | undefined;
 
   function reportView() {
     events.onView({ center: map.getCenter().toArray(), zoom: map.getZoom(), bearing: map.getBearing() });
@@ -156,8 +158,20 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
     if (events.onMapClick && locationLayers) events.onMapClick(coordinates, () => locationLayers!.locationsAt([event.point.x, event.point.y]));
     else events.onSelect(coordinates);
   });
-  map.on("mousemove", event => events.onCursor(event.lngLat.toArray()));
-  map.on("mouseout", () => events.onCursor(null));
+  function scheduleHover(point?: [number, number]) {
+    hoverPoint = point;
+    if (!locationLayers || hoverFrame) return;
+    hoverFrame = requestAnimationFrame(() => {
+      hoverFrame = 0;
+      locationLayers?.hover(hoverPoint);
+    });
+  }
+
+  map.on("mousemove", event => {
+    events.onCursor(event.lngLat.toArray());
+    scheduleHover([event.point.x, event.point.y]);
+  });
+  map.on("mouseout", () => { events.onCursor(null); scheduleHover(); });
   map.once("load", () => {
     if (events.onMapClick) locationLayers = createLocationLayers(map);
     reportView();
@@ -165,7 +179,9 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   });
 
   return {
-    setLocations: (records: Parameters<ReturnType<typeof createLocationLayers>["setLocations"]>[0]) => locationLayers?.setLocations(records),
+    setLocations: (features: Parameters<ReturnType<typeof createLocationLayers>["setLocations"]>[0]) => locationLayers?.setLocations(features),
+    selectLocation: (id?: string) => locationLayers?.setSelection(id),
+    unclusteredLocations: () => locationLayers?.unclustered() ?? new Set<string>(),
     setLocationPreview: (overlays: LocationOverlay[], vertices: Coordinates[]) => locationLayers?.setPreview(overlays, vertices),
     focusLocation(geometry: LocationOverlay["geometry"]) {
       if (geometry.type === "Point") {
@@ -221,6 +237,10 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
         map.off("resize", update);
       };
     },
+    watchLocationLayout(update: () => void) {
+      map.on("idle", update);
+      return () => { map.off("idle", update); };
+    },
     select(coordinates: Coordinates, locate = false, draggable = false) {
       if (!marker) {
         const element = document.createElement("span");
@@ -253,6 +273,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       removed = true;
       active = undefined;
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(hoverFrame);
       resize.disconnect();
       marker?.remove();
       map.remove();

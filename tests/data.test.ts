@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { checkDataFiles, checkDataSchema, generateDataSchema } from "../scripts/validate-data";
 import type { HistoricalDate } from "../src/domain/data-values";
-import { parseDatasetJson, previewImport, serializeDataset } from "../src/domain/data-transfer";
+import { datasetContentDiff, datasetDiff, parseDatasetJson, previewImport, serializeDataset } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
 import { collectionNames, type StudioDataset } from "../src/domain/studio-data";
 import { basemaps, cameraBounds, terrainDetailZoom } from "../src/map/map-config";
@@ -17,6 +17,27 @@ const name = { ar: "بيانات اختبار", en: "Synthetic test record" };
 const metadata = (id: string) => ({ id, schemaVersion: 1 as const, createdAt: at, updatedAt: at, revision: 1 });
 const editorial = { editorialStatus: "draft" as const, citationIds: [] };
 const uncertain = { ...editorial, confidence: "unknown" as const };
+
+test("content diffs ignore record revisions and storage timestamps while keeping meaningful dates", () => {
+  const draft = structuredClone(studioSeed);
+  const map = draft.collections.maps.find(record => record.id === "natural-earth-ii")!;
+  map.revision = 6;
+  map.createdAt = "2026-11-22T11:39:13Z";
+  map.updatedAt = "2026-11-24T15:46:43.146Z";
+  assert.deepEqual(datasetContentDiff(studioSeed, draft), []);
+  assert.deepEqual(datasetDiff(studioSeed, draft).map(change => change.id), [map.id]);
+
+  const source = draft.collections.sources[0];
+  source.lastCheckedAt = map.updatedAt;
+  assert.deepEqual(datasetContentDiff(studioSeed, draft).map(({ collection, id }) => [collection, id]),
+    [["sources", source.id]]);
+
+  map.label.en = "Revised historical map";
+  const [change] = datasetContentDiff(studioSeed, draft);
+  assert.equal(change.id, map.id);
+  assert.equal(change.before?.revision, 1);
+  assert.equal(change.after?.revision, 6);
+});
 
 function historicalFixture(): StudioDataset {
   const dataset = structuredClone(studioSeed);

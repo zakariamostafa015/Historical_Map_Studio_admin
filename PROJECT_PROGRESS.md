@@ -1,7 +1,7 @@
 # Historical Map Studio progress
 
-Current phase: 06 — Location Editor and Reference Geocoding. Status: Ready for manual PR.
-The roadmap has 16 phases. Phases 00–05 were accepted by the owner. Phase 06A is **Not started, awaiting Phase 06 PR acceptance**. Phase 07 is blocked until the owner accepts the Phase 06A PR. Phases 08–14 have not started.
+Current phase: 06A — Public Location Rendering & Label Customization. Status: Ready for manual PR.
+The roadmap has 16 phases. Phases 00–06 were accepted by the owner. Phase 07 awaits acceptance of the Phase 06A PR. Phases 08–14 have not started.
 The user owns all Git and GitHub operations.
 
 ## Phase 06 task history
@@ -16,15 +16,23 @@ The user owns all Git and GitHub operations.
 - P06-T07 implemented. The duplicate preview compares records and lists their incoming references.
 - P06-V01 passed. The pinned clean install reproduced the lockfile. All 25 tests, data validation, 78 terrain tile hashes, lint, typecheck and production build passed. Chromium passed the location workflow at desktop, 390 px and 320 px, plus the shell, admin and appearance regression checks. [Verification evidence](docs/phase-06-verification.md)
 - P06-A01 met. An editor saved independent modern references and explicitly sourced historical geometry through local JSON drafts. An unlocated record stayed searchable. Mobile citation inputs survived map selection and exported successfully. Verification used disposable workspace data.
-- P06-H01 ready for the owner's manual PR. Wait for Phase 06 PR acceptance before starting Phase 06A.
+- P06-H01 complete. The owner accepted the manual PR and authorized Phase 06A.
 
 ## Phase 06A — Public Location Rendering & Label Customization
 
-- Implementation awaits the owner's confirmation of Phase 06 PR acceptance. [Blueprint](HISTORICAL_MAP_STUDIO_BLUEPRINT.md#phase-06a--public-location-rendering--label-customization)
-- P06A-T01–T03 planned. Share location rendering across admin and public maps, add published location details and controls, and render saved Arabic and English labels.
-- P06A-T04–T05 planned. Add marker and label customization, live comparison, validated draft saves, publication and rollback.
-- P06A-V01–V03 and P06A-A01–A03 pending. Tests, build and browser verification are pending Phase 06A implementation.
-- P06A-H01 pending. The owner handles the Phase 06A manual PR and acceptance before Phase 07 can start.
+- Entry complete. The owner accepted the Phase 06 PR, approved implementation, and chose Styles for shared defaults and the location editor for individual overrides. [Blueprint](HISTORICAL_MAP_STUDIO_BLUEPRINT.md#phase-06a--public-location-rendering--label-customization)
+- P06A-T01 implemented. Admin and public use MapLibre layers for historical geometry and uncertainty. Modern references have a separate editor layer.
+- P06A-T02 implemented. Published details, evidence, category filters, a searchable list and map chooser use the typed snapshot.
+- P06A-T03 implemented. Arabic and English labels use historical anchors, local fonts, priorities and bounded collision layout.
+- P06A-T04 implemented. Shared and category styles are in Styles, with per-location overrides and live preview.
+- P06A-T05 implemented. Version 1 fields are additive. Working, saved and published previews use the same map. The revision-checked workspace scopes publication and can restore the preceding location publication. Verification is pending.
+- P06A-V01–V03 passed. Chromium verified publication and rollback, three preview snapshots, camera and label behavior, 5,004 records, and read-only proposals. Desktop, 390 px and 320 px checks passed. All 28 tests, schema and seed validation, 78 terrain tile checks, lint, typecheck and production build passed. [Verification evidence](docs/phase-06a-verification.md)
+- P06A-A01–A03 met in the isolated workspace. Publication exposed the location on refresh, rollback restored the preceding public release, and the saved draft was retained.
+- P06A-H01 ready for the owner's manual PR. Phase 07 awaits PR acceptance.
+- Publication follow-up verified. Draft review, publish and publication rollback compare record content independently of revision and storage timestamps. All 32 tests, data validation, lint, typecheck and build passed. Chromium published both saved locations in a workspace copy and verified rollback. The six original workspace files matched their original hashes. [Follow-up verification](docs/phase-06a-verification.md#publication-scope-follow-up)
+- Development reload follow-up verified. The API now replaces a cached workspace when its implementation reloads. A single QA server process reproduced the stale rejection, then published both copied locations and rolled back after the fix. The running editor showed Publish enabled, and the original workspace hashes still matched. All 32 tests, lint, typecheck and build passed. [Reload verification](docs/phase-06a-verification.md#development-reload)
+- Combined publication follow-up verified. Drafts can publish map and label styles, appearance defaults, and location edits together. Real basemap and unrelated settings edits still block location publication. All 33 tests, data validation, lint, typecheck and build passed. Chromium verified the original draft could be published and rolled back on a copy. All 12 original workspace file hashes matched. [Combined publication verification](docs/phase-06a-verification.md#combined-style-and-location-publication)
+- Added the cumulative [phase guide](docs/phase-guide.md) through Phase 06A and included its update in the verified phase handoff.
 
 ## Phase 05 task history
 

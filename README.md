@@ -2,6 +2,8 @@
 
 Standalone Arabic RTL workspace for preparing historical maps. The map at `/` opens on Natural Earth II terrain and offers an OpenStreetMap reference mode. The administration workspace at `/admin` keeps the map visible while you browse records, review changes, and preview a draft. The [blueprint](HISTORICAL_MAP_STUDIO_BLUEPRINT.md) defines phase order and acceptance.
 
+For instructions on using the features available in each phase, see the [Historical Map Studio phase guide](docs/phase-guide.md).
+
 ## Local setup
 
 Use Node **26.13.1** and npm **11.20.0**. On Windows x64, the following boots a fresh checkout from PowerShell, verifies the official archive, and sets PATH for the current shell.
@@ -32,6 +34,8 @@ Open [the Studio](http://127.0.0.1:3000). For later shells, repeat the PATH line
 
 In `/admin`, open **المواقع** and choose **إضافة موقع** to look up an offline reference or enter a location manually. Review and confirm each reference before saving. Historical geometry has separate fields for coordinates, evidence, and uncertainty. [Location editor guide](docs/admin-user-guide.md)
 
+The public map shows locations from the published snapshot. Use **اختيار موقع من الخريطة** to search Arabic names, English names, and aliases, including places whose historical position is unknown. Select a marker or a list result for details and citations. The map provides category, location visibility, and label controls.
+
 - **Historical** shows label-free regional terrain. Above camera zoom 5 the same imagery is enlarged. Use **إعادة العرض الإقليمي** to return to the regional view.
 - **Reference** requests the current viewport from OpenStreetMap Standard and offers local search over seven approximate reference points. If tile requests fail, search, selection, and coordinate copy still work in the open workspace. [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/) · [Attribution and license](https://www.openstreetmap.org/copyright)
 - Click or tap the map to select and copy a WGS 84 point. With the keyboard, move the focused map with the arrow keys, then use **تحديد المركز ونسخه**. Coordinates copy in `[longitude, latitude]` order.
@@ -42,9 +46,11 @@ In `/admin`, open **السجلات** and choose **الأنماط**. Create a sty
 
 Choose **تعيين كنمط افتراضي** to activate a variation for its basemap or set it as the shared label style. In the local editor, save the draft, review Changes, and publish. The public map uses the published raster defaults. Preview deployments can download proposals as JSON.
 
+Use **الأنماط → أنماط المواقع** for shared or category marker and label defaults, and **مظهر هذا الموقع** for individual overrides. Compare working, saved, and published appearances on the same map. The Changes panel can restore the publication before the latest eligible location release while retaining the saved draft.
+
 ## Verification and workflow
 
-Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 20 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 05 verification](docs/phase-05-verification.md)
+Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 20 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 06A verification](docs/phase-06a-verification.md)
 
 The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and GitHub operations, including read-only checks, branches, commits, pushes, and PRs. The agent stops at each verified local handoff. The user's confirmation of PR acceptance authorizes the next phase through Phase 14.
 

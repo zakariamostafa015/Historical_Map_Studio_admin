@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { LabelAppearance } from "../domain/appearance";
+import { fitsViewport, intersects, labelObstacles, padded } from "./label-layout";
 import { referencePoints } from "./reference-points";
 import type { createStudioMap } from "./studio-map";
 
@@ -8,18 +9,6 @@ const fontFamilies = {
   "sans-serif": "sans-serif",
   serif: "serif",
 };
-
-type Rectangle = Pick<DOMRect, "left" | "right" | "top" | "bottom">;
-function intersects(a: Rectangle, b: Rectangle) {
-  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-}
-
-function padded(rect: Rectangle, padding: number): Rectangle {
-  return {
-    left: rect.left - padding, right: rect.right + padding,
-    top: rect.top - padding, bottom: rect.bottom + padding,
-  };
-}
 
 export function LabelPreview({ map, style, layoutKey }: {
   map: Awaited<ReturnType<typeof createStudioMap>>;
@@ -43,9 +32,7 @@ export function LabelPreview({ map, style, layoutKey }: {
       frame = 0;
       if (!layer || !viewport) return;
       const viewportRect = viewport.getBoundingClientRect();
-      const obstacles = Array.from(viewport.querySelectorAll(
-        ".selected-point, .maplibregl-ctrl-group, .reference-search, .map-credit, [data-map-label-obstacle]",
-      )).map(element => padded(element.getBoundingClientRect(), 4));
+      const obstacles = labelObstacles(viewport);
       const zoom = map.zoom();
       for (const label of layer.querySelectorAll<HTMLElement>("[data-sample]")) {
         const index = Number(label.dataset.sample);
@@ -55,9 +42,7 @@ export function LabelPreview({ map, style, layoutKey }: {
         label.style.left = `${x}px`;
         label.style.top = `${y - 6}px`;
         const bounds = padded(label.getBoundingClientRect(), style.haloWidth + 2);
-        if (bounds.left < viewportRect.left || bounds.right > viewportRect.right ||
-            bounds.top < viewportRect.top || bounds.bottom > viewportRect.bottom ||
-            obstacles.some(rect => intersects(bounds, rect))) continue;
+        if (!fitsViewport(bounds, viewportRect) || obstacles.some(rect => intersects(bounds, rect))) continue;
         label.style.visibility = "visible";
         obstacles.push(bounds);
       }

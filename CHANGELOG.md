@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 06A — Public Location Rendering and Label Customization
+
+- Display published historical sites, labels, uncertainty and citations on the public map, with filtering and keyboard-accessible discovery.
+- Style markers and bilingual labels for all sites, a category or an individual location. Compare live edits, saved drafts and published appearance.
+- Publish validated location releases through the local JSON workspace and restore the preceding publication while retaining the draft.
+
 ## Phase 06 — Location Editor and Reference Geocoding
 
 - Search and inspect attributed modern reference points from the offline place catalog.
