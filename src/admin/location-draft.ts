@@ -132,6 +132,7 @@ export function locationMergeReferences(dataset: StudioDataset, first: string, s
     ...group("event-locations", collections["event-locations"].filter(record => matches(record.locationId))),
     ...group("person-locations", collections["person-locations"].filter(record => matches(record.locationId))),
     ...group("route-segments", collections["route-segments"].filter(record => matches(record.startLocationId) || matches(record.endLocationId))),
+    ...group("shared-route-legs", collections["shared-route-legs"].filter(record => matches(record.startLocationId) || matches(record.endLocationId))),
     ...group("route-waypoints", collections["route-waypoints"].filter(record => matches(record.locationId))),
     ...group("editorial-reviews", collections["editorial-reviews"].filter(record => record.collection === "locations" && matches(record.recordId))),
   ];

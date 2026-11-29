@@ -14,7 +14,11 @@ const changes = z.discriminatedUnion("kind", [
 ]);
 export type DraftChange = z.infer<typeof changes>;
 export const operationSchema = z.discriminatedUnion("operation", [
-  z.strictObject({ operation: z.literal("edit"), baseRevision: workspaceRevision, changes: z.array(changes).min(1) }),
+  z.strictObject({ operation: z.literal("edit"), baseRevision: workspaceRevision, changes: z.array(changes).min(1),
+    sharedLegConfirmations: z.array(z.strictObject({ legId: stableId,
+      usages: z.array(z.strictObject({ routeId: stableId, personId: stableId, segmentId: stableId })),
+    })).optional(),
+  }),
   z.strictObject({ operation: z.literal("preview-import"), baseRevision: workspaceRevision, dataset: z.unknown() }),
   z.strictObject({ operation: z.literal("apply-import"), baseRevision: workspaceRevision, dataset: z.unknown(),
     fingerprint: z.string().regex(/^[0-9a-f]{64}$/) }),
@@ -34,6 +38,7 @@ export const logEntrySchema = z.strictObject({
   locationPublication: z.literal(true).optional(),
   regionPublication: z.literal(true).optional(),
   workbenchPublication: z.literal(true).optional(),
+  routePublication: z.literal(true).optional(),
 });
 export type ChangeLogEntry = z.infer<typeof logEntrySchema>;
 
@@ -46,9 +51,10 @@ export function locationRollbackTarget(history: ChangeLogEntry[] | undefined, pu
 export function mapFeatureRollback(history: ChangeLogEntry[] | undefined, publishedRevision: number | undefined) {
   const index = history?.findIndex(entry => entry.revision === publishedRevision) ?? -1;
   const entry = index >= 0 ? history?.[index] : undefined;
-  if (!entry?.locationPublication && !entry?.regionPublication && !entry?.workbenchPublication) return undefined;
+  if (!entry?.locationPublication && !entry?.regionPublication && !entry?.workbenchPublication && !entry?.routePublication) return undefined;
   return { revision: history?.[index - 1]?.publishedRevision ?? 0, regions: !!entry.regionPublication,
-    ...(entry.workbenchPublication ? { workbench: true as const } : {}) };
+    ...(entry.workbenchPublication ? { workbench: true as const } : {}),
+    ...(entry.routePublication ? { routes: true as const } : {}) };
 }
 
 export type StudioSnapshot = {

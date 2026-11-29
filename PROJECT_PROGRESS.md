@@ -1,8 +1,20 @@
 # Historical Map Studio progress
 
-Current phase: 08 — Characters, Events and Source Workbench. Status: Ready for manual PR.
-The roadmap has 16 phases. Phases 00–07 were accepted by the owner. Phases 09–14 have not started.
+Current phase: 09 — Route Builder and Segment Editor. Status: Ready for manual PR.
+The roadmap has 16 phases. Phases 00–08 were accepted by the owner. Phases 10–14 have not started.
 The user owns all Git and GitHub operations.
+
+## Phase 09 — Route Builder and Segment Editor
+
+- Entry complete. The owner accepted the Phase 08 PR and approved linked shared legs, the static public route overlay, and the reuse of the existing era and year filters.
+- Baseline on Node 26.13.1 and npm 11.20.0. All 47 existing tests passed.
+- P09-T01, P09-T05 to P09-T09 contracts and workspace safeguards implemented. Shared geometry has an independent revision, and saved shared edits require an exact confirmation of affected journeys and characters.
+- P09-T03 and P09-T04 now have route form operations and GeoJSON parsing/export. P09-T05 and P09-T07 static rendering and browsing use the published snapshot, explicit region period links, and the existing calendar matcher.
+- P09-T02, P09-T03, P09-T06, and P09-T08 editor paths are wired into the working, saved, and published previews. Map handles, keyboard coordinate entry, evidence review, explicit shared confirmation, and independent forks are available in the route workspace.
+- P09-T09 adds a local Natural Earth ocean advisory for land or unknown travel modes. The data contracts and phase guide document sharing, gaps, filters, and the review workflow.
+- P09-V01 passed. All 54 tests, data validation, lint, type checking, the 78 terrain tile checks, and the production build passed. Chromium passed desktop, 390 px, and 320 px checks for the public overlay, filtering, linked itinerary evidence, shared editing, fork isolation, rollback, and GeoJSON. All 48 original workspace file hashes matched. [Verification evidence](docs/phase-09-verification.md)
+- P09-A01 met. The editor handles independent and shared multi-leg journeys, explicitly undrawn gaps, and review of illustrative geometry. The public map shows only the published route snapshot and uses the existing era and year controls.
+- P09-H01 ready for the owner's manual PR. Phase 10 awaits PR acceptance. [Phase guide](docs/phase-guide.md#phase-09--build-and-publish-routes)
 
 ## Phase 08 — Characters, Events and Source Workbench
 

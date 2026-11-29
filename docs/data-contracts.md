@@ -1,6 +1,6 @@
 # Studio data contracts
 
-Schema version 1 uses `data/schema-version.json` and one JSON array per collection. The exported envelope contains `schemaVersion` and a `collections` object with all 20 named arrays. The [generated Draft 2020-12 schema](studio-data.schema.json) describes their structural constraints. `npm run validate:data` also checks references, ordering, date semantics and geometry. Run `npm run schema:generate` after editing the source contracts.
+Schema version 1 uses `data/schema-version.json` and one JSON array per collection. The exported envelope contains `schemaVersion` and a `collections` object with 21 named arrays. Older envelopes that omit `shared-route-legs` load with an empty array. The [generated Draft 2020-12 schema](studio-data.schema.json) describes their structural constraints. `npm run validate:data` also checks references, ordering, date semantics and geometry. Run `npm run schema:generate` after editing the source contracts.
 
 ## Records and relationships
 
@@ -12,7 +12,7 @@ IDs are lowercase kebab-case and unique within their collection. References iden
 | Locations and names | A location can have several names and validity periods. A modern reference centroid is separate from the historical geometry and its provenance. |
 | Regions | A dated version can use a label anchor, a sourced Polygon or MultiPolygon, or both. Separate IDs preserve earlier interpretations and `regionGroupId` links versions. |
 | Events and people | Participants link one event to one person per role. Event-location records link one event to one location per role. A person-location association can exist independently of either an event or a journey. |
-| Routes, segments, and waypoints | A route belongs to one person and owns ordered segments. Each segment names two known locations and owns ordered waypoints. The route-event link keeps the event independent. |
+| Routes, segments, shared legs, and waypoints | A route belongs to one person and owns ordered segments. Each segment names two stops. A drawn segment owns its waypoints or references a shared leg that owns them. The route-event link keeps the event independent. |
 | Sources, citations, media, and reviews | Citations and media refer to sources. Reviews identify the collection, record and revision under review. |
 
 Phase 05 adds optional `map-styles[].overlayTint` with a hex color and opacity, and optional `settings[].mapStyleIdsByMode` with `historical` and `reference` references. Each mode uses its selected style, then the legacy default if it belongs to that basemap, then neutral raster settings. The shared typography choice uses `defaultLabelStyleId`. Existing version 1 snapshots can omit both new fields. The `seaTint` field is reserved for a separately sourced water overlay.
@@ -54,3 +54,13 @@ Character IDs are stable Studio IDs. An optional `explorerId` is a unique bindin
 An event’s optional `regionIds` reference individual region versions. Participant and event-location roles retain their own citations. An event’s `citationIds` cover its identity and timing. `summaryCitationIds` and `detailCitationIds` cover the separate text fields. Each optional narrative section has a stable ID, localized formatted text, and its own citation IDs. Version 1 records can omit these additions and keep their existing plain-text details.
 
 Publication checks for citations on new or materially edited claims and relationships. Linked sources and citations use replacement records and explicit relinking when corrected. An optional source `attribution` records required credit. Media display a public link only when `allowPublicLink` records permission. Rights and restrictions remain part of each media record.
+
+## Route authoring and shared geometry
+
+Routes record movement context and claim citations for each character’s participation. `regionIds` links a route to dated region records for the era filter. A selected year uses the source calendar or an approximate cross-calendar overlap. Undated routes appear in a dedicated directory group and have no line on a selected-year map.
+
+A journey segment with `status: "shared"` stores its own start and end IDs, use citations, `sharedLegId`, and `sharedDirection`. The reusable `shared-route-legs` row owns the trace or gap, travel mode, geometry citations, and ordered waypoint IDs. Each waypoint belongs to exactly one local segment or reusable leg. Resolve shared directions on read. An independent fork copies the selected path and cites the original shared ID and revision in `forkedFrom`.
+
+The local edit operation accepts `sharedLegConfirmations` with the shared leg ID and the exact set of route, person, and segment IDs affected by each edit. The workspace recomputes that set against the prior and candidate snapshots under its write lock. It rejects missing or stale confirmations. Shared path changes keep journey records intact and advance the shared leg revision. Waypoint evidence changes also advance the owning leg revision. An illustrative trace requires explanatory notes and an approved review of its saved revision.
+
+For routes with movement context, adjoining legs must meet at the same stop, and drawn lines must meet at a common position. A drawn endpoint must match the historical area or fall within the point’s uncertainty radius with a minimum tolerance of 100 m. Unlocated stops can appear on undrawn legs. Full JSON exports preserve the ordered legs, gaps, references, and citations. Geometry-only GeoJSON exports contain each drawn leg as a separate line in journey order.

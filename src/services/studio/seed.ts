@@ -12,6 +12,7 @@ import eventParticipants from "../../../data/event-participants.json";
 import eventLocations from "../../../data/event-locations.json";
 import routes from "../../../data/routes.json";
 import routeSegments from "../../../data/route-segments.json";
+import sharedRouteLegs from "../../../data/shared-route-legs.json";
 import routeWaypoints from "../../../data/route-waypoints.json";
 import personLocations from "../../../data/person-locations.json";
 import routeEventLinks from "../../../data/route-event-links.json";
@@ -38,6 +39,7 @@ const checked = validateDataset({
     "event-locations": eventLocations,
     routes,
     "route-segments": routeSegments,
+    "shared-route-legs": sharedRouteLegs,
     "route-waypoints": routeWaypoints,
     "person-locations": personLocations,
     "route-event-links": routeEventLinks,

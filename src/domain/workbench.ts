@@ -31,6 +31,7 @@ export function citationFields(record: StudioRecord): CitationField[] {
     if (ids) result.push({ path, ids });
   };
   if ("citationIds" in record) add(record.citationIds, "citationIds");
+  if ("interpretation" in record) add(record.participationCitationIds, "participationCitationIds");
   if ("modernReference" in record) {
     add(record.modernReference?.citationIds, "modernReference", "citationIds");
     add(record.coordinateProvenance?.citationIds, "coordinateProvenance", "citationIds");

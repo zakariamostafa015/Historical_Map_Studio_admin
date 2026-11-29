@@ -216,3 +216,34 @@
 @media (prefers-reduced-motion: reduce) {
   .map-canvas .maplibregl-cooperative-gesture-screen { transition: none; }
 }
+.map-route-vertex {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding-inline: 4px;
+  color: #173d34;
+  background: #fff8df;
+  border: 2px solid #21584a;
+  border-radius: 999px;
+  cursor: grab;
+  font-size: .8rem;
+  font-weight: 600;
+  user-select: none;
+}
+
+.map-route-legend li::before {
+  display: inline-block;
+  inline-size: 1.6rem;
+  block-size: 0;
+  border-radius: 0;
+  background: none;
+  border-block-start: 3px solid currentColor;
+  content: "";
+}
+
+.map-route-legend [data-confidence="approximate"]::before { border-block-start-style: dashed; }
+.map-route-legend [data-confidence="disputed"]::before { border-block-start: 4px double currentColor; }
+.map-route-legend [data-confidence="illustrative"]::before,
+.map-route-legend [data-confidence="unknown"]::before { border-block-start-style: dotted; }
+.map-route-warning { font-weight: 600; }

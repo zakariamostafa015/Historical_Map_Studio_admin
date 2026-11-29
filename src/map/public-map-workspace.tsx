@@ -14,6 +14,9 @@ import { matchingRegions, type RegionFilters } from "../domain/regions";
 import { RegionControls, RegionDetails, RegionList } from "./region-browser";
 import { regionFeatures } from "./region-features";
 import { HistoryPanel, RelatedHistory, type HistorySelection, type HistoryType } from "./history-browser";
+import { routeMatch } from "../domain/routes";
+import { emptyRouteLines, routeFeatures } from "./route-features";
+import type { Position } from "../domain/data-values";
 
 const noLocations: StudioDataset["collections"]["locations"] = [];
 const noRegions: StudioDataset["collections"]["regions"] = [];
@@ -35,6 +38,9 @@ export function PublicMapWorkspace() {
   const regionBrowse = useRef<HTMLButtonElement>(null);
   const eventBrowse = useRef<HTMLButtonElement>(null);
   const personBrowse = useRef<HTMLButtonElement>(null);
+  const routeBrowse = useRef<HTMLButtonElement>(null);
+  const [showRoutes, setShowRoutes] = useState(false);
+  const [routeFocus, setRouteFocus] = useState<{ points: Position[] }>();
   const historyHeading = useRef<HTMLHeadingElement>(null);
   const historyOrigin = useRef<HTMLElement | null>(null);
   const historyReturn = useRef<{ placeId?: string; regionId?: string } | null>(null);
@@ -52,6 +58,12 @@ export function PublicMapWorkspace() {
   const listed = regionChoices === "all" ? matches : matches.filter(({ record }) => regionChoices?.includes(record.id));
   const links = useMemo(() => dataset && historyLinks(dataset.collections), [dataset]);
   const historySelection = history.at(-1);
+  const routeSelected = historySelection?.collection === "routes" ? historySelection.id : undefined;
+  const routeData = useMemo(() => dataset && (showRoutes || routeSelected) ? routeFeatures(dataset,
+    dataset.collections.routes.filter(route => route.visible && routeMatch(route, regions, regionFilters).matches), routeSelected)
+    : emptyRouteLines, [dataset, regions, regionFilters, routeSelected, showRoutes]);
+  const selectedRoutePoints = routeSelected ? routeData.features.filter(line => line.properties.routeId === routeSelected)
+    .flatMap(line => line.geometry.coordinates as Position[]).filter(inLocationMap) : [];
 
   useEffect(() => {
     const request = new AbortController();
@@ -113,13 +125,13 @@ export function PublicMapWorkspace() {
     requestAnimationFrame(() => historyHeading.current?.focus({ preventScroll: false }));
   }
 
-  function browse(collection: HistoryType) {
-    historyOrigin.current = collection === "events" ? eventBrowse.current : personBrowse.current;
+  function browse(collection: HistoryType, routeIds?: string[]) {
+    historyOrigin.current = collection === "events" ? eventBrowse.current : collection === "routes" ? routeBrowse.current : personBrowse.current;
     historyReturn.current = null;
     setSelectedId(undefined);
     setRegionId(undefined);
     setRegionChoices(undefined);
-    setHistory([{ collection }]);
+    setHistory([{ collection, routeIds }, ...(routeIds?.length === 1 ? [{ collection, id: routeIds[0] }] : [])]);
     focusHistory();
   }
 
@@ -151,7 +163,8 @@ export function PublicMapWorkspace() {
       return;
     }
     const origin = historyOrigin.current;
-    (origin?.isConnected ? origin : historySelection?.collection === "characters" ? personBrowse.current : eventBrowse.current)?.focus();
+    (origin?.isConnected ? origin : historySelection?.collection === "characters" ? personBrowse.current :
+      historySelection?.collection === "routes" ? routeBrowse.current : eventBrowse.current)?.focus();
   }
 
   const geometry = selected?.geometry;
@@ -167,11 +180,15 @@ export function PublicMapWorkspace() {
     {dataset && <div className="map-location-actions map-history-tools" role="group" aria-label="السجلات التاريخية">
       <button type="button" className="map-action" ref={eventBrowse} onClick={() => browse("events")}>تصفح الأحداث</button>
       <button type="button" className="map-action" ref={personBrowse} onClick={() => browse("characters")}>تصفح الشخصيات</button>
+      <button type="button" className="map-action" ref={routeBrowse} onClick={() => browse("routes")}>تصفح المسارات</button>
+      {!!dataset.collections.routes.some(route => route.visible) && <button type="button" className="map-action"
+        aria-pressed={showRoutes} onClick={() => setShowRoutes(value => !value)}>طبقة المسارات</button>}
     </div>}
     <MapWorkspace labels={labels} appearances={appearances}
       locationControl={{ active: false, records, styles: dataset?.collections.settings[0]?.locationAppearance,
         aliases: dataset?.collections["location-names"], selectedId, focus, onChoose: id => choose(id) }}
-      regionControl={{ ...regionData, language: regionLanguage, onChoose: chooseRegion }} />
+      regionControl={{ ...regionData, language: regionLanguage, onChoose: chooseRegion }}
+      routeControl={{ lines: showRoutes ? routeData : emptyRouteLines, focus: routeFocus, onChoose: ids => browse("routes", ids) }} />
     {regionChoices && <section className="map-location-details" aria-label="اختيار إقليم تاريخي">
       <div className="map-location-actions">
         <h2 tabIndex={-1} ref={regionListHeading}>{regionChoices === "all" ? "اختيار إقليم تاريخي" : "أقاليم متداخلة"}</h2>
@@ -192,6 +209,11 @@ export function PublicMapWorkspace() {
     </LocationDetails>}
     {dataset && links && historySelection && !selected && !selectedRegion && <HistoryPanel selection={historySelection}
       dataset={dataset} links={links} heading={historyHeading} onClose={closeHistory}
+      routeFilters={regionFilters} onFocusRoute={selectedRoutePoints.length ? () => {
+        setShowRoutes(true);
+        setRouteFocus({ points: selectedRoutePoints });
+        document.querySelector<HTMLElement>(".map-canvas canvas")?.focus();
+      } : undefined}
       onBack={history.length > 1 ? () => { setHistory(previous => previous.slice(0, -1)); focusHistory(); } : undefined}
       navigation={{ onChoose: chooseHistory, onPlace: id => choose(id, true), onRegion: id => {
         setRegionId(id);

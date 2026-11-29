@@ -1,4 +1,6 @@
 import type { Marker as MapMarker } from "maplibre-gl" with { "resolution-mode": "import" };
+import type { RouteHandle, RouteLines } from "./route-features";
+import { createRouteLayers } from "./route-layers";
 import { neutralRaster, type RasterAppearance } from "../domain/appearance";
 import { basemaps, cameraBounds, terrainBounds } from "./map-config";
 import type { BasemapMode, Coordinates } from "./map-config";
@@ -30,8 +32,10 @@ type MapEvents = {
   onView: (view: View) => void;
   onCursor: (coordinates: Coordinates | null) => void;
   onSelect: (coordinates: Coordinates) => void;
-  onMapClick?: (coordinates: Coordinates, selectLocations: () => Promise<string[]>, selectRegions: () => string[]) => void;
+  onMapClick?: (coordinates: Coordinates, selectLocations: () => Promise<string[]>, selectRegions: () => string[],
+    selectRoutes: () => string[]) => void;
   onDragSelection?: (coordinates: Coordinates) => void;
+  onDragRouteVertex?: (id: string, coordinates: Coordinates) => void;
   onRasterStatus: (status: RasterStatus) => void;
 };
 
@@ -83,6 +87,8 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   let appearance: RasterAppearance | undefined;
   let locationLayers: ReturnType<typeof createLocationLayers> | undefined;
   let regionLayers: ReturnType<typeof createRegionLayers> | undefined;
+  let routeLayers: ReturnType<typeof createRouteLayers> | undefined;
+  const routeMarkers = new Map<string, MapMarker>();
   let hoverFrame = 0;
   let hoverPoint: [number, number] | undefined;
 
@@ -160,7 +166,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
     const coordinates = event.lngLat.toArray();
     const point: [number, number] = [event.point.x, event.point.y];
     if (events.onMapClick) events.onMapClick(coordinates, () => locationLayers?.locationsAt(point) ?? Promise.resolve([]),
-      () => regionLayers?.at(point) ?? []);
+      () => regionLayers?.at(point) ?? [], () => routeLayers?.at(point) ?? []);
     else events.onSelect(coordinates);
   });
   function scheduleHover(point?: [number, number]) {
@@ -179,12 +185,44 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   map.on("mouseout", () => { events.onCursor(null); scheduleHover(); });
   map.once("load", () => {
     regionLayers = createRegionLayers(map);
+    routeLayers = createRouteLayers(map);
     if (events.onMapClick) locationLayers = createLocationLayers(map);
     reportView();
     events.onReady();
   });
 
   return {
+    setRoutes(lines: RouteLines) { routeLayers?.setData(lines); },
+    setRouteHandles(handles: RouteHandle[]) {
+      const visible = handles.filter(handle => inLocationMap(handle.point));
+      const ids = new Set(visible.map(handle => handle.id));
+      for (const [id, handle] of routeMarkers) {
+        if (!ids.has(id)) { handle.remove(); routeMarkers.delete(id); }
+      }
+      for (const { id, point, position } of visible) {
+        let handle = routeMarkers.get(id);
+        if (!handle) {
+          const element = document.createElement("span");
+          element.className = "map-route-vertex";
+          element.setAttribute("aria-hidden", "true");
+          const next = new Marker({ element, draggable: true, clickTolerance: 4 }).setLngLat(point).addTo(map);
+          next.on("dragend", () => events.onDragRouteVertex?.(id, next.getLngLat().toArray()));
+          routeMarkers.set(id, next);
+          handle = next;
+        }
+        const element = handle.getElement();
+        element.title = `تحريك الرأس ${position}`;
+        element.textContent = String(position);
+        handle.setLngLat(point);
+      }
+    },
+    focusRoute(points: Coordinates[]) {
+      const bounded = points.filter(inLocationMap);
+      if (!bounded.length) return;
+      const bounds = new LngLatBounds(bounded[0], bounded[0]);
+      for (const point of bounded) bounds.extend(point);
+      map.fitBounds(bounds, { padding: 34, duration: 0, maxZoom: 15, bearing: map.getBearing() });
+    },
     setRegions: (features: FeatureCollection) => regionLayers?.setRegions(features),
     setRegionDrawing: (features: FeatureCollection) => regionLayers?.setDrawing(features),
     setLocations: (features: Parameters<ReturnType<typeof createLocationLayers>["setLocations"]>[0]) => locationLayers?.setLocations(features),
@@ -284,6 +322,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       cancelAnimationFrame(hoverFrame);
       resize.disconnect();
       marker?.remove();
+      for (const handle of routeMarkers.values()) handle.remove();
       map.remove();
       removeProtocol(protocol);
     },

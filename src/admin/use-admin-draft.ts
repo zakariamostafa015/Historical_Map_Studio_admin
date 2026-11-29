@@ -7,6 +7,7 @@ import { datasetContentDiff } from "../domain/data-transfer";
 import { validateDataset } from "../domain/data-validation";
 import type { LocationStyleSettings } from "../domain/location-appearance";
 import { mapFeaturePublication, regionEvidenceIssues } from "../domain/location-publication";
+import { routePublicationIssues, sharedLegImpacts } from "../domain/route-publication";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { evidenceReplacementIssues, workbenchEvidenceIssues } from "../domain/workbench";
 import { createStudioClient } from "../services/studio/client";
@@ -60,6 +61,19 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     ...workbenchEvidenceIssues(savedChanges),
     ...(publishedDataset ? evidenceReplacementIssues(savedChanges, publishedDataset) : []),
   ], [savedChanges, publishedDataset]);
+  const routeIssues = useMemo(() => draft.data ? routePublicationIssues(savedChanges, draft.data.dataset) : [], [savedChanges, draft.data]);
+  const sharedImpacts = useMemo(() => working && draft.data ? sharedLegImpacts(draft.data.dataset, working) : [], [working, draft.data]);
+  const sharedImpactLabels = sharedImpacts.map(({ legId, usages }) => ({
+    id: legId,
+    name: dataset?.collections["shared-route-legs"].find(row => row.id === legId)?.title.ar ??
+      confirmed?.dataset.collections["shared-route-legs"].find(row => row.id === legId)?.title.ar ?? legId,
+    journeys: usages.map(({ routeId, personId, segmentId }) => {
+      const route = dataset?.collections.routes.find(row => row.id === routeId) ?? confirmed?.dataset.collections.routes.find(row => row.id === routeId);
+      const person = dataset?.collections.characters.find(row => row.id === personId) ??
+        confirmed?.dataset.collections.characters.find(row => row.id === personId);
+      return { key: `${routeId}/${personId}/${segmentId}`, label: `${route?.title.ar ?? routeId} · ${person?.name.ar ?? personId} · ${segmentId}` };
+    }),
+  }));
   const rollback = mapFeatureRollback(draft.data?.history, published.data?.revision);
   const rollbackTarget = rollback?.revision;
   const loadError = published.isError || (writable && draft.isError);
@@ -85,11 +99,12 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (active) stage(active, upsertStudioRecord(dataset, collection, record));
   }
 
-  function stageDataset(next: StudioDataset, kind: "location" | "region" | "workbench"): boolean {
+  function stageDataset(next: StudioDataset, kind: "location" | "region" | "workbench" | "route"): boolean {
     if (!confirmed || !dataset || locked.current || conflict) return false;
     const validation = validateDataset(next);
     if (!validation.ok) {
-      const messages = { location: "راجع الحقول المرتبطة بالموقع.", region: "راجع الحقول المرتبطة بالإقليم.", workbench: "راجع حقول السجل وعلاقاته." };
+      const messages = { location: "راجع الحقول المرتبطة بالموقع.", region: "راجع الحقول المرتبطة بالإقليم.",
+        workbench: "راجع حقول السجل وعلاقاته.", route: "راجع المسار ومحطاته قبل إضافته إلى التغييرات." };
       setNotice({ kind: "error", message: messages[kind], issues: validation.issues });
       return false;
     }
@@ -162,12 +177,14 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (!active || !working || !draft.data || !writable || issues.length || conflict) return;
     const previous = draft.data;
     const candidate = working;
+    if (sharedImpacts.length && !window.confirm(["هل تؤكد تعديل المراحل المشتركة التالية؟", ...sharedImpactLabels.map(leg =>
+      [leg.name, ...(leg.journeys.length ? leg.journeys.map(journey => journey.label) : ["لا توجد رحلات مرتبطة."])].join("\n"))].join("\n\n"))) return;
     const editedKeys = active.preview().map(({ collection, id }) => entityKey(collection, id));
     await perform(async () => {
       const saved = await active.save(async command => {
         await queryClient.cancelQueries({ queryKey: draftQuery.queryKey });
         queryClient.setQueryData(draftQuery.queryKey, { ...previous, dataset: candidate });
-        try { return await studio.mutate(command); }
+        try { return await studio.mutate(sharedImpacts.length ? { ...command, sharedLegConfirmations: sharedImpacts } : command); }
         catch (error) {
           queryClient.setQueryData(draftQuery.queryKey, previous);
           throw error;
@@ -183,7 +200,7 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   async function publish() {
     if (!draft.data || !writable || working || conflict || !savedChanges.length || publicationBlockers.length ||
-      regionPublicationIssues.length || workbenchPublicationIssues.length || locked.current) return;
+      regionPublicationIssues.length || workbenchPublicationIssues.length || routeIssues.length || locked.current) return;
     if (!window.confirm("هل تريد نشر المسودة المحفوظة في مساحة العمل المحلية؟")) return;
     const baseRevision = draft.data.workspaceRevision;
     await perform(async () => {
@@ -275,15 +292,16 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   return {
     dataset, confirmed, published: published.data, changes, writable, loadError,
     isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
-    regionPublicationIssues, workbenchPublicationIssues,
+    regionPublicationIssues, workbenchPublicationIssues, routeIssues, sharedImpactLabels,
     canSave: writable && !!working && !issues.length && !busy && !conflict,
     canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length &&
-      !regionPublicationIssues.length && !workbenchPublicationIssues.length && !busy && !conflict,
+      !regionPublicationIssues.length && !workbenchPublicationIssues.length && !routeIssues.length && !busy && !conflict,
     changeLabel, changeRecord, stageLocation: (next: StudioDataset) => stageDataset(next, "location"),
     stageRegion: (next: StudioDataset) => stageDataset(next, "region"),
     stageWorkbench: (next: StudioDataset) => stageDataset(next, "workbench"),
+    stageRoute: (next: StudioDataset) => stageDataset(next, "route"),
     setAppearanceDefault, setLocationAppearance, save, publish, discard, download, loadLatest, reapply,
-    rollbackTarget, rollbackIncludesRegions: rollback?.regions, rollbackIncludesWorkbench: rollback?.workbench, rollbackPublication,
+    rollbackTarget, rollbackIncludesRegions: rollback?.regions, rollbackIncludesWorkbench: rollback?.workbench || rollback?.routes, rollbackPublication,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },
   };
