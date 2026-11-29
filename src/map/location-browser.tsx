@@ -1,8 +1,9 @@
-import { useDeferredValue, useId, useMemo, useState, type Ref } from "react";
+import { useDeferredValue, useId, useMemo, useState, type ReactNode, type Ref } from "react";
 import type { DatePoint, HistoricalDate } from "../domain/data-values";
 import type { HistoricalLocation } from "../domain/location-appearance";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { normalizePlaceName, placeCategories } from "../services/places/search";
+import { HistoricalEvidence } from "../shared/historical-evidence";
 
 export const locationAccuracy = { precise: "دقيقة", approximate: "تقريبية", disputed: "مختلف عليها", unknown: "غير معروفة" };
 export const locationConfidence = { documented: "موثّق", approximate: "تقريبي", disputed: "مختلف عليه", illustrative: "تصوّري", unknown: "غير معروف" };
@@ -73,36 +74,19 @@ function periodText(date?: HistoricalDate) {
   return `${date.originalText || extent} · ${date.calendar === "hijri" ? "هجري" : "ميلادي"}${certainty}`;
 }
 
-export function LocationDetails({ record, dataset, onClose, onFocus, heading }: {
+export function LocationDetails({ record, dataset, onClose, onFocus, heading, children }: {
   record: HistoricalLocation;
   dataset: StudioDataset;
   onClose: () => void;
   onFocus?: () => void;
   heading: Ref<HTMLHeadingElement>;
+  children?: ReactNode;
 }) {
-  const citations = new Map(dataset.collections.citations.map(citation => [citation.id, citation]));
-  const sources = new Map(dataset.collections.sources.map(source => [source.id, source]));
   const aliases = dataset.collections["location-names"].filter(alias => alias.locationId === record.id);
   const historical = [...new Set([...record.citationIds, ...(record.coordinateProvenance?.citationIds ?? []),
     ...aliases.flatMap(alias => alias.citationIds)])];
 
-  function evidence(ids: string[]) {
-    return ids.flatMap(id => {
-      const citation = citations.get(id);
-      if (!citation) return [];
-      const source = sources.get(citation.sourceId);
-      const href = citation.url ?? (citation.locator.kind === "url" ? citation.locator.value : source?.url);
-      const title = source?.title.ar ?? citation.claim.ar;
-      return [<li key={id}>
-        {href && /^https?:\/\//i.test(href) ? <a href={href}><bdi>{title}</bdi></a> : <bdi>{title}</bdi>}
-        <span> · <bdi>{citation.locator.value}</bdi></span>
-        {citation.claim.ar !== title && <p dir="auto">{citation.claim.ar}</p>}
-      </li>];
-    });
-  }
-
-  const historyEvidence = evidence(historical);
-  const referenceEvidence = evidence(record.modernReference?.citationIds ?? []);
+  const referenceEvidence = record.modernReference?.citationIds ?? [];
   return <section className="map-location-details" aria-label="تفاصيل الموقع التاريخي">
     <div className="map-location-actions">
       <h2 ref={heading} tabIndex={-1} dir="auto">{record.name.ar}</h2>
@@ -120,7 +104,10 @@ export function LocationDetails({ record, dataset, onClose, onFocus, heading }: 
     {!record.geometry && <p>الموضع التاريخي غير معروف.</p>}
     {onFocus && <button type="button" className="map-action" onClick={onFocus}>عرض الموقع على الخريطة</button>}
     <h3>الاستشهادات التاريخية</h3>
-    {historyEvidence.length > 0 ? <ul>{historyEvidence}</ul> : <p>لا توجد استشهادات تاريخية مرفقة.</p>}
-    {referenceEvidence.length > 0 && <details><summary>استشهادات المرجع الحديث</summary><ul>{referenceEvidence}</ul></details>}
+    <HistoricalEvidence ids={historical} dataset={dataset} />
+    {referenceEvidence.length > 0 && <details><summary>استشهادات المرجع الحديث</summary>
+      <HistoricalEvidence ids={referenceEvidence} dataset={dataset} />
+    </details>}
+    {children}
   </section>;
 }

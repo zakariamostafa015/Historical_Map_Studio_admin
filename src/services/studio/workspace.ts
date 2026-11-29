@@ -7,6 +7,7 @@ import { canonicalJson, datasetContentDiff, datasetDiff, previewImport } from ".
 import { validateDataset } from "../../domain/data-validation";
 import { mapFeaturePublication, regionEvidenceIssues } from "../../domain/location-publication";
 import { datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
+import { evidenceReplacementIssues, workbenchContent, workbenchEvidenceIssues } from "../../domain/workbench";
 import { StudioDataError } from "./data-error";
 import { mapFeatureRollback, logEntrySchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
 
@@ -128,7 +129,13 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
     if (previous) records[index] = record;
     else records.push(record);
   }
-  return validateCandidate(candidate);
+  const validated = validateCandidate(candidate);
+  if (changes.some(change => change.kind === "upsert" && change.expectedRevision !== null &&
+    (change.collection === "sources" || change.collection === "citations"))) {
+    const evidenceIssues = evidenceReplacementIssues(datasetContentDiff(base, validated), base);
+    if (evidenceIssues.length) throw new StudioDataError(422, "linked_evidence_replacement", "Create a replacement for linked evidence.", evidenceIssues);
+  }
+  return validated;
 }
 
 export class StudioWorkspace {
@@ -271,6 +278,7 @@ export class StudioWorkspace {
     let draft = state.draft.dataset;
     let published = state.published;
     let featureScope: ReturnType<typeof mapFeaturePublication>;
+    let workbenchPublication = false;
     let changedRecords: number;
     if (operation === "preview-import" || operation === "apply-import") {
       const imported = getImport(draft, input.dataset);
@@ -284,6 +292,8 @@ export class StudioWorkspace {
     } else if (operation === "publish") {
       draft = validateCandidate(draft);
       const changes = datasetContentDiff(state.published.dataset, draft);
+      const workbenchIssues = workbenchEvidenceIssues(changes);
+      if (workbenchIssues.length) throw new StudioDataError(422, "missing_workbench_evidence", "Review the claims before publishing.", workbenchIssues);
       featureScope = mapFeaturePublication(changes, draft);
       const appearanceBlockers = input.appearanceOnly
         ? outsideAppearanceChanges(changes, state.published.dataset.collections.maps.find(map => map.mode === "historical")?.id) : [];
@@ -295,6 +305,10 @@ export class StudioWorkspace {
         collection === "regions" && after && "alternateNames" in after
           ? regionEvidenceIssues(after, before && "alternateNames" in before ? before : undefined) : []);
       if (regionIssues.length) throw new StudioDataError(422, "missing_region_evidence", "Review the region evidence before publishing.", regionIssues);
+      const evidenceIssues = evidenceReplacementIssues(changes, state.published.dataset);
+      if (evidenceIssues.length) throw new StudioDataError(422, "linked_evidence_replacement", "Create a replacement for linked evidence.", evidenceIssues);
+      workbenchPublication = changes.some(({ collection }) => workbenchContent(collection) &&
+        (!featureScope || collection !== "sources" && collection !== "citations"));
       published = { revision, dataset: draft };
       changedRecords = changes.length;
     } else if (operation === "rollback-publication") {
@@ -305,7 +319,7 @@ export class StudioWorkspace {
       const previous = await this.previousDataset(state, "published", input.publishedRevision);
       const changes = datasetContentDiff(previous, published.dataset);
       const scope = mapFeaturePublication(changes, published.dataset);
-      if (!scope || scope.blockers.length) {
+      if (scope ? scope.blockers.length > 0 : !target.workbench) {
         throw new StudioDataError(422, "mixed_publication", "The publication includes unrelated changes.");
       }
       published = { revision, dataset: restoreDataset(published.dataset, previous, revision, at) };
@@ -332,6 +346,7 @@ export class StudioWorkspace {
         publishedRevision: published.revision,
         ...(featureScope?.locations ? { locationPublication: true } : {}),
         ...(featureScope?.regions ? { regionPublication: true } : {}),
+        ...(workbenchPublication ? { workbenchPublication: true } : {}),
       }],
     };
     await this.commit(next);

@@ -61,11 +61,14 @@ export const recordSchemas = {
   }),
   characters: z.strictObject({
     ...metadata, ...evidence, name: localized, color, explorerId: stableId.optional(), aliases: z.array(localized),
-    biography: localized.optional(), mediaIds: ids.optional(),
+    biography: localized.optional(), biographyUrl: webUrl.optional(), biographyCitationIds: ids.optional(), mediaIds: ids.optional(),
   }),
   events: z.strictObject({
     ...metadata, ...historical, title: localized, summary: localized, detail: localized.optional(),
-    category: stableId, date: historicalDate, mediaIds: ids.optional(),
+    category: stableId, date: historicalDate, mediaIds: ids.optional(), regionIds: ids.optional(),
+    summaryCitationIds: ids.optional(), detailCitationIds: ids.optional(),
+    narrative: z.array(z.strictObject({ id: stableId, heading: localized.optional(), body: localized,
+      citationIds: ids })).optional(),
   }),
   "event-participants": z.strictObject({ ...metadata, ...evidence, eventId: stableId, personId: stableId, role: stableId }),
   "event-locations": z.strictObject({ ...metadata, ...historical, eventId: stableId, locationId: stableId, role: stableId }),
@@ -89,7 +92,8 @@ export const recordSchemas = {
   sources: z.strictObject({
     ...metadata, editorialStatus, kind: z.enum(["book", "article", "primary-text", "archive", "dataset", "website", "map"]),
     title: localized, authors: z.array(text), publisher: text.optional(), publicationDate: text.optional(),
-    edition: text.optional(), url: webUrl.optional(), rights: text, lastCheckedAt: timestamp.optional(), notes: text.optional(),
+    edition: text.optional(), url: webUrl.optional(), rights: text, attribution: text.optional(),
+    lastCheckedAt: timestamp.optional(), notes: text.optional(),
   }),
   citations: z.strictObject({
     ...metadata, editorialStatus, sourceId: stableId, claim: localized,
@@ -98,7 +102,7 @@ export const recordSchemas = {
   }),
   media: z.strictObject({
     ...metadata, ...evidence, kind: z.enum(["image", "audio", "video", "document"]), title: localized,
-    url: webUrl, sourceId: stableId, rights: text, attribution: text, restrictions: text,
+    url: webUrl, sourceId: stableId, rights: text, attribution: text, restrictions: text, allowPublicLink: z.boolean().optional(),
   }),
   "editorial-reviews": z.strictObject({
     ...metadata, ...evidence,

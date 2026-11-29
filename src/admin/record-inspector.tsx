@@ -1,27 +1,32 @@
 import { useId } from "react";
 import { Star } from "lucide-react";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
+import { confidenceNames } from "../domain/history-presentation";
+import { citationFields } from "../domain/workbench";
+import { HistoricalEvidence } from "../shared/historical-evidence";
 import { editorialLabels, type Entity } from "./admin-entities";
 import { DraftSaveHelp, ProposalDownloadButton } from "./draft-panel";
 import { DateDetails, labelErrors, SourcePicker, ValidatedText } from "./editor-fields";
 import type { AdminDraft } from "./use-admin-draft";
 
-const confidenceLabels = {
-  documented: "موثّق",
-  approximate: "تقريبي",
-  disputed: "مختلف عليه",
-  illustrative: "تصوّري",
-  unknown: "غير معروف",
-};
-
 function Evidence({ record, dataset }: { record: StudioRecord; dataset: StudioDataset }) {
-  const refs = "citationIds" in record ? record.citationIds : [];
+  const refs = citationFields(record).flatMap(field => field.ids);
   const citations = dataset.collections.citations.filter(citation => refs.includes(citation.id));
   const sourceIds = new Set(citations.map(citation => citation.sourceId));
   if ("sourceId" in record) sourceIds.add(record.sourceId);
   if ("sourceIds" in record) record.sourceIds.forEach(id => sourceIds.add(id));
   const sources = dataset.collections.sources.filter(source => sourceIds.has(source.id));
-  return <SourcePicker sources={sources} citations={citations} />;
+  return <>
+    <SourcePicker sources={sources} citations={citations} />
+    {"interpretation" in record && <section className="admin-stack">
+      {record.explanation && <p dir="auto">{record.explanation.ar}</p>}
+      <h4>استشهادات المسار</h4><HistoricalEvidence ids={refs} dataset={dataset} />
+      {dataset.collections["route-segments"].filter(segment => segment.routeId === record.id).map(segment =>
+        <details key={segment.id}><summary><bdi dir="ltr">{segment.id}</bdi> · {confidenceNames[segment.confidence]}</summary>
+          <HistoricalEvidence ids={segment.citationIds} dataset={dataset} />
+        </details>)}
+    </section>}
+  </>;
 }
 
 function BasemapLabelFields({ map, state, onDiff }: {
@@ -79,7 +84,7 @@ export function RecordInspector({ entity, state, favorite, onFavorite, onDiff }:
         <dt>المراجعة</dt><dd>{record.revision}</dd>
         <dt>الحالة التحريرية</dt><dd>{editorialLabels[record.editorialStatus]}</dd>
         {entity.isDraft && <><dt>مساحة العمل</dt><dd>مسودة</dd></>}
-        {"confidence" in record && <><dt>درجة التوثيق</dt><dd>{confidenceLabels[record.confidence]}</dd></>}
+        {"confidence" in record && <><dt>درجة التوثيق</dt><dd>{confidenceNames[record.confidence]}</dd></>}
         {entity.date && <DateDetails date={entity.date} />}
         {"summary" in record && <><dt>الملخص</dt><dd>{record.summary.ar}</dd></>}
         {"geometry" in record && <><dt>البيانات الجغرافية</dt><dd>{record.geometry ? "متوفرة" : "غير متوفرة"}</dd></>}

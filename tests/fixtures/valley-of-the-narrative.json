@@ -1,0 +1,1286 @@
+{
+  "schemaVersion": 1,
+  "collections": {
+    "characters": [
+      {
+        "id": "qa-valley-narrator",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "name": {
+          "ar": "راوي الوادي · بيانات اختبار خيالية",
+          "en": "Valley narrator · Fictional QA data"
+        },
+        "color": "#38665d",
+        "aliases": [
+          {
+            "ar": "راوي التأسيس",
+            "en": "Foundation narrator"
+          }
+        ],
+        "citationIds": [
+          "qa-valley-citation-narrator"
+        ],
+        "biography": {
+          "ar": "شخصية ضمن سيناريو اختبار وادي السيرة · بيانات اختبار خيالية",
+          "en": "Character in the Valley QA scenario · Fictional QA data"
+        },
+        "biographyCitationIds": [
+          "qa-valley-citation-narrator-biography"
+        ]
+      },
+      {
+        "id": "qa-valley-scribe",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "name": {
+          "ar": "كاتبة السجل · بيانات اختبار خيالية",
+          "en": "Valley scribe · Fictional QA data"
+        },
+        "color": "#935740",
+        "aliases": [
+          {
+            "ar": "كاتبة الوادي",
+            "en": "Scribe of the valley"
+          }
+        ],
+        "citationIds": [
+          "qa-valley-citation-scribe"
+        ],
+        "biography": {
+          "ar": "شخصية ضمن سيناريو اختبار وادي السيرة · بيانات اختبار خيالية",
+          "en": "Character in the Valley QA scenario · Fictional QA data"
+        },
+        "biographyCitationIds": [
+          "qa-valley-citation-scribe-biography"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "id": "qa-valley-citation-region-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "فترة الإقليم الاصطناعية · بيانات اختبار خيالية",
+          "en": "Synthetic region period · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Foundation region"
+        }
+      },
+      {
+        "id": "qa-valley-citation-region-1-name-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "فترة الاسم البديل في السيناريو · بيانات اختبار خيالية",
+          "en": "Fictional alternate name period · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Foundation region alternate name"
+        }
+      },
+      {
+        "id": "qa-valley-citation-region-1-boundary",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "حدود مرسومة لاختبار العرض · بيانات اختبار خيالية",
+          "en": "Synthetic display boundary · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Foundation region geometry"
+        }
+      },
+      {
+        "id": "qa-valley-citation-region-2",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "فترة الإقليم الاصطناعية · بيانات اختبار خيالية",
+          "en": "Synthetic region period · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Expansion region"
+        }
+      },
+      {
+        "id": "qa-valley-citation-region-2-name-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "فترة الاسم البديل في السيناريو · بيانات اختبار خيالية",
+          "en": "Fictional alternate name period · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Expansion region alternate name"
+        }
+      },
+      {
+        "id": "qa-valley-citation-region-2-boundary",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "حدود مرسومة لاختبار العرض · بيانات اختبار خيالية",
+          "en": "Synthetic display boundary · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Expansion region geometry"
+        }
+      },
+      {
+        "id": "qa-valley-citation-narrator",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "راوي الوادي · بيانات اختبار خيالية",
+          "en": "Valley narrator · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Cast"
+        }
+      },
+      {
+        "id": "qa-valley-citation-narrator-biography",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "نبذة اصطناعية · بيانات اختبار خيالية",
+          "en": "Fictional biography · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Cast and biographies"
+        }
+      },
+      {
+        "id": "qa-valley-citation-scribe",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "كاتبة السجل · بيانات اختبار خيالية",
+          "en": "Valley scribe · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Cast"
+        }
+      },
+      {
+        "id": "qa-valley-citation-scribe-biography",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "نبذة اصطناعية · بيانات اختبار خيالية",
+          "en": "Fictional biography · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Cast and biographies"
+        }
+      },
+      {
+        "id": "qa-valley-citation-archive",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "أرشيف الوادي التجريبي · بيانات اختبار خيالية",
+          "en": "Valley test archive · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Scenario locations"
+        }
+      },
+      {
+        "id": "qa-valley-citation-archive-position",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "نقطة اصطناعية لاختبار الخريطة · بيانات اختبار خيالية",
+          "en": "Synthetic map point · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Scenario coordinates"
+        }
+      },
+      {
+        "id": "qa-valley-citation-courtyard",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "ساحة الوادي التجريبية · بيانات اختبار خيالية",
+          "en": "Valley test courtyard · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Scenario locations"
+        }
+      },
+      {
+        "id": "qa-valley-citation-courtyard-position",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "نقطة اصطناعية لاختبار الخريطة · بيانات اختبار خيالية",
+          "en": "Synthetic map point · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Scenario coordinates"
+        }
+      },
+      {
+        "id": "qa-valley-citation-unlocated",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "موضع السجل المجهول · بيانات اختبار خيالية",
+          "en": "Unlocated record site · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Scenario locations"
+        }
+      },
+      {
+        "id": "qa-valley-citation-foundation-date",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "التأريخ التجريبي بين ٥ و٧ هـ · بيانات اختبار خيالية",
+          "en": "Fictional dating within 5–7 AH · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Foundation event date"
+        }
+      },
+      {
+        "id": "qa-valley-citation-foundation-summary",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "ملخص المشاركة التجريبية · بيانات اختبار خيالية",
+          "en": "Fictional shared event summary · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Foundation event summary"
+        }
+      },
+      {
+        "id": "qa-valley-citation-foundation-narrative",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "نص الاختبار المنسّق · بيانات اختبار خيالية",
+          "en": "Fictional formatted narrative · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Foundation narrative"
+        }
+      },
+      {
+        "id": "qa-valley-citation-expansion-date",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "تأريخ تجريبي مختلف عليه · بيانات اختبار خيالية",
+          "en": "Fictional disputed dating · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Expansion event date"
+        }
+      },
+      {
+        "id": "qa-valley-citation-expansion-summary",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "موضع مجهول في سيناريو الاختبار · بيانات اختبار خيالية",
+          "en": "Fictional unlocated event summary · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Expansion event summary"
+        }
+      },
+      {
+        "id": "qa-valley-citation-participant-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "علاقة مشاركة اصطناعية · بيانات اختبار خيالية",
+          "en": "Fictional participation claim · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Participant 1"
+        }
+      },
+      {
+        "id": "qa-valley-citation-participant-2",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "علاقة مشاركة اصطناعية · بيانات اختبار خيالية",
+          "en": "Fictional participation claim · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Participant 2"
+        }
+      },
+      {
+        "id": "qa-valley-citation-participant-3",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "علاقة مشاركة اصطناعية · بيانات اختبار خيالية",
+          "en": "Fictional participation claim · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Participant 3"
+        }
+      },
+      {
+        "id": "qa-valley-citation-event-location-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "علاقة مكانية اصطناعية · بيانات اختبار خيالية",
+          "en": "Fictional event location claim · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Event location 1"
+        }
+      },
+      {
+        "id": "qa-valley-citation-event-location-2",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "علاقة مكانية اصطناعية · بيانات اختبار خيالية",
+          "en": "Fictional event location claim · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Event location 2"
+        }
+      },
+      {
+        "id": "qa-valley-citation-event-location-3",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "علاقة مكانية اصطناعية · بيانات اختبار خيالية",
+          "en": "Fictional event location claim · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Event location 3"
+        }
+      },
+      {
+        "id": "qa-valley-citation-person-location-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "ارتباط شخص بموقع في الاختبار · بيانات اختبار خيالية",
+          "en": "Fictional character location claim · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Association 1"
+        }
+      },
+      {
+        "id": "qa-valley-citation-person-location-2",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "sourceId": "qa-valley-scenario-guide",
+        "claim": {
+          "ar": "ارتباط شخص بموقع في الاختبار · بيانات اختبار خيالية",
+          "en": "Fictional character location claim · Fictional QA data"
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Association 2"
+        }
+      }
+    ],
+    "editorial-reviews": [],
+    "event-locations": [
+      {
+        "id": "qa-valley-event-location-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "eventId": "qa-valley-founding-record",
+        "locationId": "qa-valley-archive",
+        "role": "primary-site",
+        "confidence": "approximate",
+        "citationIds": [
+          "qa-valley-citation-event-location-1"
+        ]
+      },
+      {
+        "id": "qa-valley-event-location-2",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "eventId": "qa-valley-founding-record",
+        "locationId": "qa-valley-courtyard",
+        "role": "associated-site",
+        "confidence": "approximate",
+        "citationIds": [
+          "qa-valley-citation-event-location-2"
+        ]
+      },
+      {
+        "id": "qa-valley-event-location-3",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "eventId": "qa-valley-expansion-record",
+        "locationId": "qa-valley-unlocated",
+        "role": "reported-site",
+        "confidence": "unknown",
+        "citationIds": [
+          "qa-valley-citation-event-location-3"
+        ]
+      }
+    ],
+    "event-participants": [
+      {
+        "id": "qa-valley-participant-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "eventId": "qa-valley-founding-record",
+        "personId": "qa-valley-narrator",
+        "role": "narrator",
+        "citationIds": [
+          "qa-valley-citation-participant-1"
+        ]
+      },
+      {
+        "id": "qa-valley-participant-2",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "eventId": "qa-valley-founding-record",
+        "personId": "qa-valley-scribe",
+        "role": "scribe",
+        "citationIds": [
+          "qa-valley-citation-participant-2"
+        ]
+      },
+      {
+        "id": "qa-valley-participant-3",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "eventId": "qa-valley-expansion-record",
+        "personId": "qa-valley-scribe",
+        "role": "scribe",
+        "citationIds": [
+          "qa-valley-citation-participant-3"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "qa-valley-founding-record",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "title": {
+          "ar": "تدوين سجل التأسيس · بيانات اختبار خيالية",
+          "en": "Foundation register entry · Fictional QA data"
+        },
+        "category": "other",
+        "confidence": "approximate",
+        "date": {
+          "kind": "range",
+          "calendar": "hijri",
+          "start": {
+            "precision": "year",
+            "year": 5
+          },
+          "end": {
+            "precision": "year",
+            "year": 7
+          },
+          "certainty": "approximate",
+          "originalText": "بيانات اختبار خيالية · 5–7 هـ"
+        },
+        "regionIds": [
+          "region-22813203-de1c-4b71-83f7-04844cd9075e"
+        ],
+        "mediaIds": [
+          "qa-valley-media-register"
+        ],
+        "citationIds": [
+          "qa-valley-citation-foundation-date"
+        ],
+        "summary": {
+          "ar": "تشارك الشخصيتان في تدوين سجل تجريبي. · بيانات اختبار خيالية",
+          "en": "Two fictional participants record a test entry. · Fictional QA data"
+        },
+        "summaryCitationIds": [
+          "qa-valley-citation-foundation-summary"
+        ],
+        "narrative": [
+          {
+            "id": "qa-valley-foundation-narrative",
+            "heading": {
+              "ar": "السرد التجريبي",
+              "en": "Test narrative"
+            },
+            "body": {
+              "ar": "# السجل\nهذا **نص تجريبي** و*مثال* للتنسيق.\n- شاهد أول\n- شاهد ثان\n[دليل الاختبار](https://example.test/valley)",
+              "en": "# Register\nThis is **test content**."
+            },
+            "citationIds": [
+              "qa-valley-citation-foundation-narrative"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "qa-valley-expansion-record",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "title": {
+          "ar": "ظهور سجل التوسع · بيانات اختبار خيالية",
+          "en": "Expansion register appearance · Fictional QA data"
+        },
+        "category": "other",
+        "confidence": "disputed",
+        "date": {
+          "kind": "range",
+          "calendar": "hijri",
+          "start": {
+            "precision": "year",
+            "year": 60
+          },
+          "end": {
+            "precision": "year",
+            "year": 62
+          },
+          "certainty": "disputed",
+          "originalText": "بيانات اختبار خيالية · 60–62 هـ"
+        },
+        "regionIds": [
+          "region-73ba8f1a-2cf9-4a63-ae42-6abb564042c9"
+        ],
+        "citationIds": [
+          "qa-valley-citation-expansion-date"
+        ],
+        "summary": {
+          "ar": "يظل محل ظهور السجل غير معروف. · بيانات اختبار خيالية",
+          "en": "The site of the fictional register remains unlocated. · Fictional QA data"
+        },
+        "summaryCitationIds": [
+          "qa-valley-citation-expansion-summary"
+        ]
+      }
+    ],
+    "label-styles": [],
+    "location-names": [],
+    "locations": [
+      {
+        "id": "qa-valley-archive",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "name": {
+          "ar": "أرشيف الوادي التجريبي · بيانات اختبار خيالية",
+          "en": "Valley test archive · Fictional QA data"
+        },
+        "featureType": "landmark",
+        "citationIds": [
+          "qa-valley-citation-archive"
+        ],
+        "confidence": "approximate",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            40.62,
+            22.9
+          ]
+        },
+        "modernReference": null,
+        "coordinateProvenance": {
+          "description": "بيانات اختبار خيالية",
+          "citationIds": [
+            "qa-valley-citation-archive-position"
+          ]
+        },
+        "accuracy": "approximate",
+        "uncertaintyRadiusMeters": 1800,
+        "uncertaintyArea": null
+      },
+      {
+        "id": "qa-valley-courtyard",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "name": {
+          "ar": "ساحة الوادي التجريبية · بيانات اختبار خيالية",
+          "en": "Valley test courtyard · Fictional QA data"
+        },
+        "featureType": "landmark",
+        "citationIds": [
+          "qa-valley-citation-courtyard"
+        ],
+        "confidence": "approximate",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            40.72,
+            22.94
+          ]
+        },
+        "modernReference": null,
+        "coordinateProvenance": {
+          "description": "بيانات اختبار خيالية",
+          "citationIds": [
+            "qa-valley-citation-courtyard-position"
+          ]
+        },
+        "accuracy": "approximate",
+        "uncertaintyRadiusMeters": 1800,
+        "uncertaintyArea": null
+      },
+      {
+        "id": "qa-valley-unlocated",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "name": {
+          "ar": "موضع السجل المجهول · بيانات اختبار خيالية",
+          "en": "Unlocated record site · Fictional QA data"
+        },
+        "featureType": "landmark",
+        "citationIds": [
+          "qa-valley-citation-unlocated"
+        ],
+        "confidence": "unknown",
+        "geometry": null,
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "accuracy": "unknown",
+        "uncertaintyRadiusMeters": null,
+        "uncertaintyArea": null
+      }
+    ],
+    "map-styles": [],
+    "maps": [],
+    "media": [
+      {
+        "id": "qa-valley-media-register",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "title": {
+          "ar": "بطاقة سجل الاختبار · بيانات اختبار خيالية",
+          "en": "Test register card · Fictional QA data"
+        },
+        "kind": "document",
+        "url": "https://example.test/valley/register",
+        "sourceId": "qa-valley-scenario-guide",
+        "rights": "Fixture reference only.",
+        "attribution": "Studio QA",
+        "restrictions": "The public UI must display the record without an active media link.",
+        "citationIds": []
+      }
+    ],
+    "person-locations": [
+      {
+        "id": "qa-valley-person-location-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "personId": "qa-valley-narrator",
+        "locationId": "qa-valley-archive",
+        "role": "associated",
+        "date": {
+          "kind": "range",
+          "calendar": "hijri",
+          "start": {
+            "precision": "year",
+            "year": 5
+          },
+          "end": {
+            "precision": "year",
+            "year": 7
+          },
+          "certainty": "approximate",
+          "originalText": "بيانات اختبار خيالية · 5–7 هـ"
+        },
+        "confidence": "approximate",
+        "citationIds": [
+          "qa-valley-citation-person-location-1"
+        ]
+      },
+      {
+        "id": "qa-valley-person-location-2",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "personId": "qa-valley-scribe",
+        "locationId": "qa-valley-unlocated",
+        "role": "associated",
+        "date": {
+          "kind": "range",
+          "calendar": "hijri",
+          "start": {
+            "precision": "year",
+            "year": 60
+          },
+          "end": {
+            "precision": "year",
+            "year": 62
+          },
+          "certainty": "disputed",
+          "originalText": "بيانات اختبار خيالية · 60–62 هـ"
+        },
+        "confidence": "disputed",
+        "citationIds": [
+          "qa-valley-citation-person-location-2"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "alternateNames": [
+          {
+            "citationIds": [
+              "qa-valley-citation-region-1-name-1"
+            ],
+            "explanation": {
+              "ar": "بيانات اختبار خيالية",
+              "en": "Fictional QA data"
+            },
+            "name": {
+              "ar": "اسم ثاني",
+              "en": "اسم ثاني"
+            },
+            "validDuring": {
+              "calendar": "hijri",
+              "certainty": "approximate",
+              "end": {
+                "precision": "year",
+                "year": 7
+              },
+              "kind": "range",
+              "originalText": null,
+              "start": {
+                "precision": "year",
+                "year": 5
+              }
+            }
+          }
+        ],
+        "appearance": {
+          "border": "#3c8053",
+          "borderOpacity": 0.25,
+          "collision": "avoid",
+          "dash": "soft",
+          "fill": "#79b88b",
+          "labelOpacity": 0.5,
+          "labelSize": 24
+        },
+        "boundaryEvidence": {
+          "explanation": {
+            "ar": "بيانات اختبار خيالية",
+            "en": "Fictional QA data"
+          },
+          "citationIds": [
+            "qa-valley-citation-region-1-boundary"
+          ]
+        },
+        "citationIds": [
+          "qa-valley-citation-region-1"
+        ],
+        "confidence": "approximate",
+        "createdAt": "2026-11-29T00:00:00Z",
+        "editorialStatus": "draft",
+        "era": {
+          "ar": "عصر التأسيس التجريبي",
+          "en": "Experimental Foundation Era"
+        },
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                41.0307701,
+                24.2278098
+              ],
+              [
+                39.4113561,
+                24.8120737
+              ],
+              [
+                38.9646212,
+                24.011202
+              ],
+              [
+                39.4113561,
+                22.8069606
+              ],
+              [
+                39.2996723,
+                21.9549864
+              ],
+              [
+                39.8720514,
+                20.6282514
+              ],
+              [
+                41.0447305,
+                20.8762909
+              ],
+              [
+                42.0219631,
+                21.579
+              ],
+              [
+                41.8544375,
+                22.9484457
+              ],
+              [
+                41.0307701,
+                24.2023456
+              ],
+              [
+                41.0307701,
+                24.2278098
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "id": "region-22813203-de1c-4b71-83f7-04844cd9075e",
+        "labelAnchor": {
+          "coordinates": [
+            40.6250539,
+            22.9031566
+          ],
+          "type": "Point"
+        },
+        "maxZoom": 10,
+        "minZoom": 1,
+        "name": {
+          "ar": "وادي السيرة",
+          "en": "Valley of the Narrative"
+        },
+        "notes": {
+          "ar": "بيانات اختبار خيالية",
+          "en": "Fictional QA data"
+        },
+        "revision": 1,
+        "schemaVersion": 1,
+        "softBorder": true,
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "validDuring": {
+          "calendar": "hijri",
+          "certainty": "approximate",
+          "end": {
+            "precision": "year",
+            "year": 50
+          },
+          "kind": "range",
+          "originalText": null,
+          "start": {
+            "precision": "year",
+            "year": 1
+          }
+        },
+        "author": "Fictional QA data"
+      },
+      {
+        "alternateNames": [
+          {
+            "citationIds": [
+              "qa-valley-citation-region-2-name-1"
+            ],
+            "explanation": {
+              "ar": "بيانات اختبار خيالية",
+              "en": "Fictional QA data"
+            },
+            "name": {
+              "ar": "اسم ثالث",
+              "en": "third name"
+            },
+            "validDuring": {
+              "calendar": "hijri",
+              "certainty": "approximate",
+              "end": {
+                "precision": "year",
+                "year": 62
+              },
+              "kind": "range",
+              "originalText": "بدون",
+              "start": {
+                "precision": "year",
+                "year": 60
+              }
+            }
+          }
+        ],
+        "appearance": {
+          "border": "#af532c",
+          "borderOpacity": 0.25,
+          "collision": "avoid",
+          "dash": "soft",
+          "fill": "#d2c74b",
+          "fillOpacity": 0.25,
+          "labelColor": "#367da1",
+          "labelOpacity": 0.5,
+          "labelSize": 24
+        },
+        "boundaryEvidence": {
+          "explanation": {
+            "ar": "بيانات اختبار خيالية",
+            "en": "Fictional QA data"
+          },
+          "citationIds": [
+            "qa-valley-citation-region-2-boundary"
+          ]
+        },
+        "citationIds": [
+          "qa-valley-citation-region-2"
+        ],
+        "confidence": "approximate",
+        "createdAt": "2026-11-29T00:00:00Z",
+        "editorialStatus": "draft",
+        "era": {
+          "ar": "عصر التوسع التجريبي",
+          "en": "Experimental Expansion Era"
+        },
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                40.4068778,
+                24.9879639
+              ],
+              [
+                41.3984858,
+                24.1932778
+              ],
+              [
+                42.2556385,
+                23.1465733
+              ],
+              [
+                42.4405146,
+                21.2012077
+              ],
+              [
+                41.3984858,
+                20.1319008
+              ],
+              [
+                39.6337596,
+                20.604581
+              ],
+              [
+                38.5076962,
+                24.2392617
+              ],
+              [
+                38.7766069,
+                25.8683182
+              ],
+              [
+                39.953091,
+                25.5654751
+              ],
+              [
+                40.4068778,
+                25.064109
+              ],
+              [
+                40.4068778,
+                24.9879639
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "id": "region-73ba8f1a-2cf9-4a63-ae42-6abb564042c9",
+        "labelAnchor": {
+          "coordinates": [
+            40.4236847,
+            22.8990819
+          ],
+          "type": "Point"
+        },
+        "maxZoom": 10,
+        "minZoom": 1,
+        "name": {
+          "ar": "وادي السيرة",
+          "en": "Valley of the Narrative"
+        },
+        "notes": {
+          "ar": "بيانات اختبار خيالية",
+          "en": "Fictional QA data"
+        },
+        "regionGroupId": "region-22813203-de1c-4b71-83f7-04844cd9075e",
+        "revision": 1,
+        "schemaVersion": 1,
+        "softBorder": true,
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "validDuring": {
+          "calendar": "hijri",
+          "certainty": "approximate",
+          "end": {
+            "precision": "year",
+            "year": 100
+          },
+          "kind": "range",
+          "originalText": null,
+          "start": {
+            "precision": "year",
+            "year": 51
+          }
+        },
+        "author": "Fictional QA data"
+      }
+    ],
+    "route-event-links": [],
+    "route-segments": [],
+    "route-waypoints": [],
+    "routes": [],
+    "settings": [],
+    "sources": [
+      {
+        "id": "qa-valley-scenario-guide",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-29T00:00:00Z",
+        "updatedAt": "2026-11-29T00:00:00Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "author": "Fictional QA data",
+        "title": {
+          "ar": "دليل سيناريو وادي السيرة · بيانات اختبار خيالية",
+          "en": "Valley of the Narrative scenario guide · Fictional QA data"
+        },
+        "kind": "primary-text",
+        "authors": [
+          "Studio QA"
+        ],
+        "rights": "Fictional QA fixture. Internal verification.",
+        "attribution": "Fictional QA data",
+        "notes": "This fixture supplies test assertions. It contains no historical source material."
+      }
+    ]
+  }
+}

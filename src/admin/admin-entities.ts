@@ -10,7 +10,7 @@ export const adminSections = [
   { id: "characters", label: "الشخصيات", collections: ["characters"] },
   { id: "events", label: "الأحداث", collections: ["events"] },
   { id: "routes", label: "المسارات", collections: ["routes"] },
-  { id: "sources", label: "المصادر", collections: ["sources", "citations"] },
+  { id: "sources", label: "المصادر والوسائط", collections: ["sources", "citations", "media"] },
   { id: "reviews", label: "المراجعات", collections: ["editorial-reviews"] },
   { id: "preview", label: "المعاينة", collections: [] },
   { id: "exports", label: "التصدير", collections: [] },
@@ -73,7 +73,9 @@ export function listEntities(dataset: StudioDataset, diff: RecordDiff[]): Entity
       return {
         key, collection, section, record, name: entityName(record),
         aliases: collection === "locations" ? aliases.get(record.id) : "alternateNames" in record
-          ? record.alternateNames.flatMap(({ name }) => name.en ? [name.ar, name.en] : [name.ar]) : undefined,
+          ? record.alternateNames.flatMap(({ name }) => name.en ? [name.ar, name.en] : [name.ar])
+          : "aliases" in record ? [...record.aliases.flatMap(name => name.en ? [name.ar, name.en] : [name.ar]),
+            ...(record.explorerId ? [record.explorerId] : [])] : undefined,
         date: "date" in record ? record.date : "validDuring" in record ? record.validDuring : undefined,
         isDraft: changed.has(key) || (collection !== "map-styles" && collection !== "label-styles" && record.editorialStatus === "draft"),
       };

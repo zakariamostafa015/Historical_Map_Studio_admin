@@ -46,3 +46,11 @@ The dated map label can use a cited alternate name with stated or approximate va
 The date filter intersects the selected calendar year with the recorded date or inclusive range. The original calendar, precision, text, and certainty stay in the data. For a different calendar, the Studio uses a stored `estimatedOverlap` or calculates an approximate overlap with the Explorer civil calendar arithmetic. Dates with unknown validity stay available in the undated view or under their assigned era. Year zero is invalid.
 
 A region boundary renders when geometry, dated validity with stated, approximate, or disputed certainty, eligible confidence, and specifically linked boundary evidence are available. A legacy record can retain its stored geometry with missing evidence and appear as a label or list item. A label anchor is an independent WGS 84 point for typography. Supplemental evidence and open drawing paths are kept separate from published map geometry. Appearance values and the reusable label style govern display without changing a date or position.
+
+## Character, event, and evidence workbench
+
+Character IDs are stable Studio IDs. An optional `explorerId` is a unique binding to an Explorer identity. Optional `biographyUrl` and `biographyCitationIds` record the link and evidence independently of the localized introductory text.
+
+An event’s optional `regionIds` reference individual region versions. Participant and event-location roles retain their own citations. An event’s `citationIds` cover its identity and timing. `summaryCitationIds` and `detailCitationIds` cover the separate text fields. Each optional narrative section has a stable ID, localized formatted text, and its own citation IDs. Version 1 records can omit these additions and keep their existing plain-text details.
+
+Publication checks for citations on new or materially edited claims and relationships. Linked sources and citations use replacement records and explicit relinking when corrected. An optional source `attribution` records required credit. Media display a public link only when `allowPublicLink` records permission. Rights and restrictions remain part of each media record.

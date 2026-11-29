@@ -1,8 +1,20 @@
 # Historical Map Studio progress
 
-Current phase: 07 — Historical Regions, Names and Time-Sensitive Borders. Status: Ready for manual PR.
-The roadmap has 16 phases. Phases 00–06A were accepted by the owner. Phases 08–14 have not started.
+Current phase: 08 — Characters, Events and Source Workbench. Status: Ready for manual PR.
+The roadmap has 16 phases. Phases 00–07 were accepted by the owner. Phases 09–14 have not started.
 The user owns all Git and GitHub operations.
+
+## Phase 08 — Characters, Events and Source Workbench
+
+- Entry complete. The owner accepted the Phase 07 PR, chose an empty workbench, and approved the Valley of the Narrative scenario for isolated QA.
+- Baseline on Node 26.13.1 and npm 11.20.0. All 42 existing tests passed.
+- P08-T01 through P08-T03 implemented. Characters and events use the existing record picker and draft review. The version 1 contract now supports Explorer bindings, links to dated region records, and separate cited relationships.
+- P08-T04 implemented. The Sources section edits bibliographic, citation, and media records. Referenced evidence is copied and corrected through explicit relinking.
+- P08-T05 and P08-T06 implemented. Published map details connect characters, events, sites, and region periods. Narrative sections render bounded formatted text and HTTP or HTTPS links. Media links require recorded permission.
+- P08-V01 started. The existing Valley region IDs and alternate-name dates are preserved in the isolated fixture. The fixture adds two characters, two events, and associated fictional sites and evidence.
+- P08-V01 passed. All 47 tests passed, along with version 1 schema and data validation, lint, type checking, 78 terrain tile checks, and the production build. Chromium passed desktop, 390 px, and 320 px checks for the two periods, shared events, unlocated sites, citation replacement, draft privacy, and publication rollback. The 33 original workspace file hashes matched before and after. [Verification evidence](docs/phase-08-verification.md)
+- P08-A01 met. Published map details connect characters, events, places, and region periods. Editors can review claim locators and remove unsourced changes from the publication. The default workbench starts empty.
+- P08-H01 ready for the owner's manual PR. [Phase guide](docs/phase-guide.md#characters-events-and-sources) · [Valley QA scenario](QA_HISTORICAL_SCENARIO.md)
 
 ## Phase 07 — Historical Regions, Names and Time-Sensitive Borders
 
