@@ -2,6 +2,7 @@ import { z } from "zod";
 import { findAreaIssue, samePosition } from "../lib/geo/validate-area";
 import type { Area, DatePoint, HistoricalDate } from "./data-values";
 import { resolveLocationAppearance } from "./location-appearance";
+import { parseNarrative, safeWebLink } from "./narrative";
 import { collectionNames, datasetSchema, isCollectionName, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export type DataIssue = {
@@ -82,8 +83,8 @@ const recordReferences: Partial<Record<CollectionName, Reference[]>> = {
   regions: [["labelStyleId", "label-styles"]],
   locations: [["mediaIds", "media"]],
   "location-names": [["locationId", "locations"]],
-  characters: [["mediaIds", "media"]],
-  events: [["mediaIds", "media"]],
+  characters: [["mediaIds", "media"], ["biographyCitationIds", "citations"]],
+  events: [["mediaIds", "media"], ["regionIds", "regions"], ["summaryCitationIds", "citations"], ["detailCitationIds", "citations"]],
   "event-participants": [["eventId", "events"], ["personId", "characters"]],
   "event-locations": [["eventId", "events"], ["locationId", "locations"]],
   routes: [["personId", "characters"], ["sourceIds", "sources"], ["segmentIds", "route-segments"], ["variantOfRouteId", "routes"]],
@@ -173,6 +174,30 @@ export function validateDataset(input: unknown): DataValidation {
     }
   }
 
+  const explorerIds = new Set<string>();
+  for (const person of collections.characters) {
+    const report = issueFor("characters", person.id);
+    if (person.explorerId) {
+      if (explorerIds.has(person.explorerId)) report(["explorerId"], "duplicate_explorer_id", "Explorer IDs must identify one character.");
+      explorerIds.add(person.explorerId);
+    }
+    if (person.biographyUrl && !safeWebLink(person.biographyUrl)) report(["biographyUrl"], "unsafe_link", "Use an HTTP or HTTPS link.");
+  }
+  for (const event of collections.events) {
+    const report = issueFor("events", event.id);
+    const sections = new Set<string>();
+    event.narrative?.forEach((section, index) => {
+      const path = ["narrative", index];
+      if (sections.has(section.id)) report([...path, "id"], "duplicate_id", "Narrative section IDs must be unique within the event.");
+      sections.add(section.id);
+      checkReferences("citations", section.citationIds, [...path, "citationIds"], report);
+      for (const language of ["ar", "en"] as const) {
+        const body = section.body[language];
+        if (body !== undefined && !parseNarrative(body)?.length) report([...path, "body", language], "invalid_narrative",
+          "Enter narrative text within the size limit and use HTTP or HTTPS links.");
+      }
+    });
+  }
   function checkArea(area: Area, field: string, report: Report) {
     const issue = findAreaIssue(area);
     if (issue) report([field, "coordinates", ...issue.path], "invalid_geometry", issue.message);
@@ -254,7 +279,7 @@ export function validateDataset(input: unknown): DataValidation {
     });
   }
   for (const citation of collections.citations) {
-    if (citation.locator.kind === "url" && !/^https?:\/\//.test(citation.locator.value)) {
+    if (citation.locator.kind === "url" && !safeWebLink(citation.locator.value)) {
       issueFor("citations", citation.id)(["locator", "value"], "invalid_locator", "Provide an HTTP(S) locator URL.");
     }
   }

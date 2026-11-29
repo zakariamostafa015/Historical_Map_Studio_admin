@@ -78,7 +78,8 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
         {state.writable && state.rollbackTarget !== undefined && (
           <button type="button" className="admin-button" disabled={state.dirty || state.busy || !!state.conflict}
             onClick={() => void state.rollbackPublication()}>
-            {state.rollbackIncludesRegions ? "استعادة النشر السابق للخريطة" : "استعادة النشر السابق للمواقع"}
+            {state.rollbackIncludesWorkbench ? "استعادة النشر السابق" :
+              state.rollbackIncludesRegions ? "استعادة النشر السابق للخريطة" : "استعادة النشر السابق للمواقع"}
           </button>
         )}
         <button type="button" className="admin-button" disabled={!state.dirty || state.busy} onClick={() => void state.discard()}>
@@ -91,6 +92,12 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
         <p>راجع فترات الأقاليم والاستشهادات قبل النشر.</p>
         <ul>{state.regionPublicationIssues.map(({ recordId, path }) => <li key={`${recordId}/${path.join("/")}`}>
           <bdi dir="ltr">{recordId} / {path.join(" / ")}</bdi>
+        </li>)}</ul>
+      </div>}
+      {state.workbenchPublicationIssues.length > 0 && <div className="admin-notice" data-kind="error" role="status">
+        <p>أكمل استشهادات الادعاءات أو راجع بدائل الأدلة المرتبطة قبل النشر.</p>
+        <ul>{state.workbenchPublicationIssues.map(({ collection, recordId, path }) => <li key={[collection, recordId, ...path].join("/")}>
+          <bdi dir="ltr">{[collection, recordId, ...path].join(" / ")}</bdi>
         </li>)}</ul>
       </div>}
       {state.publicationBlockers.length > 0 && (

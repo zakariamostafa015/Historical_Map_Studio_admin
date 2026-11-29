@@ -621,6 +621,12 @@
               "biography": {
                 "$ref": "#/$defs/__schema8"
               },
+              "biographyCitationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "biographyUrl": {
+                "$ref": "#/$defs/__schema13"
+              },
               "citationIds": {
                 "$ref": "#/$defs/__schema7"
               },
@@ -972,6 +978,9 @@
               "detail": {
                 "$ref": "#/$defs/__schema8"
               },
+              "detailCitationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
               "editorialStatus": {
                 "$ref": "#/$defs/__schema6"
               },
@@ -979,6 +988,35 @@
                 "$ref": "#/$defs/__schema1"
               },
               "mediaIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "narrative": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "body": {
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    "citationIds": {
+                      "$ref": "#/$defs/__schema7"
+                    },
+                    "heading": {
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    "id": {
+                      "$ref": "#/$defs/__schema1"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "body",
+                    "citationIds"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "regionIds": {
                 "$ref": "#/$defs/__schema7"
               },
               "revision": {
@@ -989,6 +1027,9 @@
               },
               "summary": {
                 "$ref": "#/$defs/__schema8"
+              },
+              "summaryCitationIds": {
+                "$ref": "#/$defs/__schema7"
               },
               "title": {
                 "$ref": "#/$defs/__schema8"
@@ -1632,6 +1673,9 @@
           "items": {
             "additionalProperties": false,
             "properties": {
+              "allowPublicLink": {
+                "type": "boolean"
+              },
               "attribution": {
                 "$ref": "#/$defs/__schema5"
               },
@@ -2389,6 +2433,9 @@
           "items": {
             "additionalProperties": false,
             "properties": {
+              "attribution": {
+                "$ref": "#/$defs/__schema5"
+              },
               "author": {
                 "$ref": "#/$defs/__schema4"
               },

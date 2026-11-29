@@ -181,6 +181,22 @@
 .map-location-legend li::before { content: ""; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: #164735; }
 .map-location-legend li[data-kind="modern"]::before { background: #2a627f; }
 .map-location-legend li[data-kind="uncertainty"]::before { border-radius: .1rem; border: 1px dashed #92591a; background: #ae722325; }
+.map-history-tools { margin-block: .35rem; }
+.map-history-list, .map-history-section, .map-history-narrative { display: grid; gap: .4rem; }
+.map-history-list .map-action { min-block-size: 44px; text-align: start; white-space: normal; }
+.map-history-section { border-block-start: 1px solid var(--color-rule); padding-block-start: .5rem; }
+.map-history-claims summary { min-block-size: 44px; padding-block: .55rem; cursor: pointer; }
+.map-history-narrative ul { list-style: disc; padding-inline-start: 1.25rem; }
+.map-history-narrative h4 { font-weight: 600; }
+.historical-evidence { display: grid; gap: .45rem; }
+.map-character-color {
+  display: inline-block;
+  inline-size: .75em;
+  block-size: .75em;
+  margin-inline-end: .4em;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+}
 
 .map-feedback, .coordinates-bar {
   gap: .4rem 1rem;

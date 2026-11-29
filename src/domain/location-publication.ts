@@ -3,6 +3,7 @@ import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
 import { supportedRegionBoundary, type Region } from "./regions";
 import type { DataIssue } from "./data-validation";
 import type { StudioDataset, StudioRecord } from "./studio-data";
+import { citationFields, workbenchContent } from "./workbench";
 
 function style(record: StudioRecord | null) {
   return record && "locationAppearance" in record ? record.locationAppearance : undefined;
@@ -17,20 +18,21 @@ export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioData
   if (!regions && !locations) return undefined;
 
   const citationIds = new Set<string>();
+  const mediaIds = new Set<string>();
   for (const { collection, after } of changes) {
-    if (collection === "locations" && after && "featureType" in after) {
-      for (const id of [...after.citationIds, ...(after.coordinateProvenance?.citationIds ?? []),
-        ...(after.modernReference?.citationIds ?? [])]) citationIds.add(id);
-    }
-    if (collection === "location-names" && after && "locationId" in after && "citationIds" in after) {
-      for (const id of after.citationIds) citationIds.add(id);
-    }
-    if (collection === "regions" && after && "alternateNames" in after) {
-      for (const id of [...after.citationIds, ...(after.boundaryEvidence?.citationIds ?? []),
-        ...after.alternateNames.flatMap(name => name.citationIds)]) citationIds.add(id);
-    }
+    if (!after || !["locations", "location-names", "regions", "characters", "events", "event-participants",
+      "event-locations", "person-locations"].includes(collection)) continue;
+    for (const field of citationFields(after)) for (const id of field.ids) citationIds.add(id);
+    if ("mediaIds" in after) for (const id of after.mediaIds ?? []) mediaIds.add(id);
+  }
+  const mediaSourceIds = new Set<string>();
+  for (const media of dataset.collections.media) {
+    if (!mediaIds.has(media.id)) continue;
+    mediaSourceIds.add(media.sourceId);
+    for (const id of media.citationIds) citationIds.add(id);
   }
   const sourceIds = new Set(dataset.collections.citations.filter(citation => citationIds.has(citation.id)).map(citation => citation.sourceId));
+  for (const id of mediaSourceIds) sourceIds.add(id);
   const defaultMapId = dataset.collections.maps.find(map => map.mode === "historical")?.id;
   const blockers = changes.filter(({ collection, id, before, after }) => {
     if (collection === "locations" || collection === "location-names" || collection === "regions" ||
@@ -38,6 +40,8 @@ export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioData
     if (collection === "citations" || collection === "sources") {
       return !!before || !after || !(collection === "citations" ? citationIds : sourceIds).has(id);
     }
+    if (collection === "media") return !after || !mediaIds.has(id);
+    if (workbenchContent(collection)) return false;
     if (collection === "settings" && after && "defaultMapId" in after) {
       const settings = canonicalJson(recordContent(after, appearanceSettingFields));
       if (before) return canonicalJson(recordContent(before, appearanceSettingFields)) !== settings;

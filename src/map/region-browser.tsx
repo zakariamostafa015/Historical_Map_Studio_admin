@@ -1,4 +1,4 @@
-import { useDeferredValue, useId, useMemo, useState, type FormEvent, type Ref } from "react";
+import { useDeferredValue, useId, useMemo, useState, type FormEvent, type ReactNode, type Ref } from "react";
 import { approximateHistoricalName } from "../domain/historical-names";
 import { overlappingCalendarYears, validHistoricalYear, type HistoricalCalendar } from "../domain/historical-year";
 import {
@@ -7,6 +7,7 @@ import {
 } from "../domain/regions";
 import type { StudioDataset } from "../domain/studio-data";
 import { normalizePlaceName } from "../services/places/search";
+import { HistoricalEvidence } from "../shared/historical-evidence";
 
 const calendarLabels = { hijri: "هجري", gregorian: "ميلادي" };
 const shortCalendars = { hijri: "هـ", gregorian: "م" };
@@ -132,23 +133,10 @@ export function RegionList({ matches, filters, language, onChoose }: {
   </div>;
 }
 
-function Evidence({ ids, dataset }: { ids: string[]; dataset: StudioDataset }) {
-  const references = [...new Set(ids)].flatMap(id => dataset.collections.citations.find(row => row.id === id) ?? []);
-  if (!references.length) return <p>لا توجد استشهادات مسجّلة.</p>;
-  return <ul>{references.map(citation => {
-    const source = dataset.collections.sources.find(row => row.id === citation.sourceId);
-    const url = citation.url ?? source?.url;
-    return <li key={citation.id}>
-      {url ? <a href={url} target="_blank" rel="noreferrer">{source?.title.ar ?? citation.claim.ar}</a>
-        : <bdi>{source?.title.ar ?? citation.claim.ar}</bdi>}
-      <p><bdi>{citation.locator.value}</bdi> · {citation.claim.ar}</p>
-    </li>;
-  })}</ul>;
-}
-
-export function RegionDetails({ match, dataset, filters, language, heading, onClose }: {
+export function RegionDetails({ match, dataset, filters, language, heading, onClose, children }: {
   match: RegionMatch; dataset: StudioDataset; filters: RegionFilters; language: "ar" | "en";
   heading: Ref<HTMLHeadingElement>; onClose: () => void;
+  children?: ReactNode;
 }) {
   const { record, time, naming } = match;
   const titleId = useId();
@@ -168,7 +156,7 @@ export function RegionDetails({ match, dataset, filters, language, heading, onCl
       {timingByName.get(alternate) === "estimated" && <p>التداخل بين التقويمين تقريبي.
         {estimated && estimated.calendar === filters.year?.calendar && <> <bdi>{estimated.method}</bdi></>}</p>}
       {alternate.explanation && <p dir="auto">{alternate.explanation.ar}</p>}
-      <Evidence ids={alternate.citationIds} dataset={dataset} />
+      <HistoricalEvidence ids={alternate.citationIds} dataset={dataset} />
     </>;
   }
   function names(items: Region["alternateNames"]) {
@@ -205,11 +193,12 @@ export function RegionDetails({ match, dataset, filters, language, heading, onCl
         : record.confidence === "approximate" || date.certainty === "approximate" || time === "estimated"
           ? "عرض تقريبي للحدود أو لفترتها." : "تمثيل مبسّط للحدود المسجّلة."}</p>
       <p>{record.boundaryEvidence.explanation.ar}</p>
-      <Evidence ids={record.boundaryEvidence.citationIds} dataset={dataset} />
+      <HistoricalEvidence ids={record.boundaryEvidence.citationIds} dataset={dataset} />
     </> : <p>لا تتوفر حدود مدعومة بأدلة وفترة مسجّلة لهذا العرض. موضع التسمية إرشادي عند توفره.</p>}
     <h3>مصادر الإقليم</h3>
-    <Evidence ids={record.citationIds} dataset={dataset} />
+    <HistoricalEvidence ids={record.citationIds} dataset={dataset} />
     {!!activeNames.length && <><h3>الأسماء الأخرى</h3>{names(activeNames)}</>}
     {!!inactiveNames.length && <details><summary>أسماء في فترات أخرى أو غير معروفة</summary>{names(inactiveNames)}</details>}
+    {children}
   </section>;
 }

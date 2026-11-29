@@ -8,6 +8,7 @@ import { validateDataset } from "../domain/data-validation";
 import type { LocationStyleSettings } from "../domain/location-appearance";
 import { mapFeaturePublication, regionEvidenceIssues } from "../domain/location-publication";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
+import { evidenceReplacementIssues, workbenchEvidenceIssues } from "../domain/workbench";
 import { createStudioClient } from "../services/studio/client";
 import { StudioDataError } from "../services/studio/data-error";
 import { StudioEditingSession } from "../services/studio/editing-session";
@@ -55,6 +56,10 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   const regionPublicationIssues = useMemo(() => savedChanges.flatMap(({ collection, before, after }) =>
     collection === "regions" && after && "alternateNames" in after
       ? regionEvidenceIssues(after, before && "alternateNames" in before ? before : undefined) : []), [savedChanges]);
+  const workbenchPublicationIssues = useMemo(() => [
+    ...workbenchEvidenceIssues(savedChanges),
+    ...(publishedDataset ? evidenceReplacementIssues(savedChanges, publishedDataset) : []),
+  ], [savedChanges, publishedDataset]);
   const rollback = mapFeatureRollback(draft.data?.history, published.data?.revision);
   const rollbackTarget = rollback?.revision;
   const loadError = published.isError || (writable && draft.isError);
@@ -80,11 +85,12 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (active) stage(active, upsertStudioRecord(dataset, collection, record));
   }
 
-  function stageDataset(next: StudioDataset, kind: "location" | "region"): boolean {
+  function stageDataset(next: StudioDataset, kind: "location" | "region" | "workbench"): boolean {
     if (!confirmed || !dataset || locked.current || conflict) return false;
     const validation = validateDataset(next);
     if (!validation.ok) {
-      setNotice({ kind: "error", message: kind === "location" ? "راجع الحقول المرتبطة بالموقع." : "راجع الحقول المرتبطة بالإقليم.", issues: validation.issues });
+      const messages = { location: "راجع الحقول المرتبطة بالموقع.", region: "راجع الحقول المرتبطة بالإقليم.", workbench: "راجع حقول السجل وعلاقاته." };
+      setNotice({ kind: "error", message: messages[kind], issues: validation.issues });
       return false;
     }
     if (!session.current) attachSession(new StudioEditingSession(confirmed));
@@ -177,7 +183,7 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   async function publish() {
     if (!draft.data || !writable || working || conflict || !savedChanges.length || publicationBlockers.length ||
-      regionPublicationIssues.length || locked.current) return;
+      regionPublicationIssues.length || workbenchPublicationIssues.length || locked.current) return;
     if (!window.confirm("هل تريد نشر المسودة المحفوظة في مساحة العمل المحلية؟")) return;
     const baseRevision = draft.data.workspaceRevision;
     await perform(async () => {
@@ -268,13 +274,16 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   return {
     dataset, confirmed, published: published.data, changes, writable, loadError,
-    isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers, regionPublicationIssues,
+    isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
+    regionPublicationIssues, workbenchPublicationIssues,
     canSave: writable && !!working && !issues.length && !busy && !conflict,
-    canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length && !regionPublicationIssues.length && !busy && !conflict,
+    canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length &&
+      !regionPublicationIssues.length && !workbenchPublicationIssues.length && !busy && !conflict,
     changeLabel, changeRecord, stageLocation: (next: StudioDataset) => stageDataset(next, "location"),
     stageRegion: (next: StudioDataset) => stageDataset(next, "region"),
+    stageWorkbench: (next: StudioDataset) => stageDataset(next, "workbench"),
     setAppearanceDefault, setLocationAppearance, save, publish, discard, download, loadLatest, reapply,
-    rollbackTarget, rollbackIncludesRegions: rollback?.regions, rollbackPublication,
+    rollbackTarget, rollbackIncludesRegions: rollback?.regions, rollbackIncludesWorkbench: rollback?.workbench, rollbackPublication,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },
   };

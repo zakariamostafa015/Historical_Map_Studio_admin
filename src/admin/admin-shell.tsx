@@ -30,6 +30,8 @@ import { changeRing, createRegionForm, moveRegionPoint, newRegionPeriod, preview
 import { StyleEditor, type StyleTab } from "./style-editor";
 import { useAdminDraft } from "./use-admin-draft";
 import { useCompactAdmin, WorkspacePanel } from "./workspace-layout";
+import { workbenchCollection } from "../domain/workbench";
+import { WorkbenchEditor, workbenchLabels, type WorkbenchTarget } from "./workbench-editor";
 
 type InspectorView = "selection" | "changes";
 type SelectionHistory = { entries: (MapSelection | null)[]; index: number };
@@ -55,6 +57,8 @@ function AdminWorkspace() {
   const [locationFocus, setLocationFocus] = useState<LocationPreview>();
   const [drawingError, setDrawingError] = useState("");
   const [regionForm, setRegionForm] = useState<RegionForm>();
+  const [workbenchTarget, setWorkbenchTarget] = useState<WorkbenchTarget>();
+  const [workbenchDirty, setWorkbenchDirty] = useState(false);
   const [regionTarget, setRegionTarget] = useState<RegionMapTarget>();
   const [regionError, setRegionError] = useState("");
   const [regionFilters, setRegionFilters] = useState<RegionFilters>({});
@@ -131,11 +135,11 @@ function AdminWorkspace() {
   const locationKey = locationForm && entityKey("locations", locationForm.record.id);
 
   useEffect(() => {
-    if (!locationDirty && !regionForm?.dirty) return;
+    if (!locationDirty && !regionForm?.dirty && !workbenchDirty) return;
     const guard = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
     window.addEventListener("beforeunload", guard);
     return () => window.removeEventListener("beforeunload", guard);
-  }, [locationDirty, regionForm?.dirty]);
+  }, [locationDirty, regionForm?.dirty, workbenchDirty]);
   const maps = previewDataset?.collections.maps;
   const labels = useMemo(() => maps && mapLabels(maps), [maps]);
   const mapId = dataset?.collections.maps.find(map => map.mode === mode)?.id;
@@ -182,6 +186,7 @@ function AdminWorkspace() {
   }
 
   function closeInspector() {
+    if (!leaveWorkbench()) return;
     setInspectorOpen(false);
     requestAnimationFrame(() => {
       const origin = inspectorOrigin.current;
@@ -212,6 +217,7 @@ function AdminWorkspace() {
   function chooseEntity(entity: Entity) {
     if (entity.collection === "locations") { openLocation(dataset?.collections.locations.find(record => record.id === entity.record.id)); return; }
     if (entity.collection === "regions") { openRegion(dataset?.collections.regions.find(record => record.id === entity.record.id)); return; }
+    if (workbenchCollection(entity.collection)) { openWorkbench({ collection: entity.collection, id: entity.record.id }); return; }
     if (!leaveForms()) return;
     setSection(entity.section);
     setSelected(entity.key);
@@ -254,7 +260,29 @@ function AdminWorkspace() {
   }
 
   function leaveForms() {
-    return leaveRegion() && leaveLocation();
+    return leaveRegion() && leaveLocation() && leaveWorkbench();
+  }
+
+  function leaveWorkbench() {
+    if (workbenchDirty && !window.confirm("هل تريد تجاهل تعديلات السجل غير المضافة للمراجعة؟")) return false;
+    setWorkbenchDirty(false);
+    setWorkbenchTarget(undefined);
+    return true;
+  }
+
+  function openWorkbench(target: WorkbenchTarget) {
+    if (!dataset) return;
+    if (workbenchTarget?.collection === target.collection && workbenchTarget.id === target.id) {
+      openInspector("selection", browserButton.current);
+      return;
+    }
+    const next = adminSections.find(section => section.collections.some(collection => collection === target.collection));
+    if (!next || !leaveForms()) return;
+    setSection(next);
+    setSelected(target.id ? entityKey(target.collection, target.id) : null);
+    setWorkbenchTarget(target);
+    setMapPreviewOpen(false);
+    openInspector("selection", browserButton.current);
   }
 
   function openLocation(record?: Location) {
@@ -389,6 +417,7 @@ function AdminWorkspace() {
             onClick={() => {
               if (browserVisible) closeBrowser();
               else {
+                if (compact && !leaveWorkbench()) return;
                 if (compact) setInspectorOpen(false);
                 setBrowserOpen(true);
               }
@@ -405,7 +434,7 @@ function AdminWorkspace() {
             aria-controls={inspectorOpen ? "admin-inspector" : undefined}
             onClick={() => {
               if (inspectorOpen && inspectorView === "changes") closeInspector();
-              else openInspector("changes", changeButton.current);
+              else if (leaveWorkbench()) openInspector("changes", changeButton.current);
             }}>التغييرات</button>
           <button type="button" className="admin-icon-button" aria-label="تراجع عن تحديد النقطة"
             title="تراجع عن تحديد النقطة" disabled={history.index === 0}
@@ -433,7 +462,9 @@ function AdminWorkspace() {
             {feedbackInSheet && feedback}
             <EntityPicker entities={entities} section={section} selected={selected} preferences={preferences} onAddLocation={dataset ? () => openLocation() : undefined}
               onAddRegion={dataset ? () => openRegion() : undefined}
-              onSection={chooseSection} onSelect={chooseEntity} isLoading={state.isLoading} />
+              onSection={chooseSection} onSelect={chooseEntity}
+              onAddWorkbench={dataset ? collection => openWorkbench({ collection }) : undefined}
+              isLoading={state.isLoading} />
           </WorkspacePanel>
         )}
         <div className="admin-map" role="region" aria-label="خريطة مساحة العمل">
@@ -569,7 +600,22 @@ function AdminWorkspace() {
                   <button type="button" className="admin-button admin-primary" onClick={() => openRegion()}>إضافة إقليم</button>
                   {active?.collection === "regions" && <button type="button" className="admin-button" onClick={() => chooseEntity(active)}>تحرير الإقليم المحدد</button>}
                 </div>)
-              : active ? (
+              : workbenchTarget && dataset ? (
+                <WorkbenchEditor key={entityKey(workbenchTarget.collection, workbenchTarget.id ?? "new")} target={workbenchTarget}
+                  dataset={dataset} published={state.published?.dataset} state={state} onDirty={setWorkbenchDirty}
+                  favorite={!!active && preferences.favorites.includes(active.key)}
+                  onFavorite={active ? () => toggleFavorite(active.key) : undefined}
+                  onReview={id => {
+                    setSelected(id ? entityKey(workbenchTarget.collection, id) : null);
+                    setWorkbenchTarget(undefined);
+                    setWorkbenchDirty(false);
+                    openInspector("changes");
+                  }} />
+              ) : active && workbenchCollection(active.collection) ? (
+                <button type="button" className="admin-button" onClick={() => chooseEntity(active)}>
+                  {workbenchLabels[active.collection][1]}
+                </button>
+              ) : active ? (
                 <RecordInspector key={active.key} entity={active} state={state} favorite={preferences.favorites.includes(active.key)}
                   onFavorite={() => toggleFavorite(active.key)} onDiff={() => openInspector("changes")} />
               ) : section.id === "preview" ? (

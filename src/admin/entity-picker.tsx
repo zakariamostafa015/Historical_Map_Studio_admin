@@ -1,4 +1,6 @@
 import { useDeferredValue, useState } from "react";
+import { workbenchCollection, type WorkbenchCollection } from "../domain/workbench";
+import { workbenchLabels } from "./workbench-editor";
 import {
   adminSections, datePrecision, datePrecisions, editorialLabels, matchesEntity,
   type AdminSection, type DatePrecision, type Entity, type PickerPreferences,
@@ -19,7 +21,7 @@ export function DatePrecisionInput({ value, onChange }: {
   );
 }
 
-export function EntityPicker({ entities, section, selected, preferences, onSection, onSelect, onAddLocation, onAddRegion, isLoading }: {
+export function EntityPicker({ entities, section, selected, preferences, onSection, onSelect, onAddLocation, onAddRegion, onAddWorkbench, isLoading }: {
   entities: Entity[];
   section: AdminSection;
   selected: string | null;
@@ -28,6 +30,7 @@ export function EntityPicker({ entities, section, selected, preferences, onSecti
   onSelect: (entity: Entity) => void;
   onAddLocation?: () => void;
   onAddRegion?: () => void;
+  onAddWorkbench?: (collection: WorkbenchCollection) => void;
   isLoading: boolean;
 }) {
   const [search, setSearch] = useState("");
@@ -60,6 +63,11 @@ export function EntityPicker({ entities, section, selected, preferences, onSecti
       </nav>
       {section.id === "locations" && onAddLocation && <button type="button" className="admin-button admin-primary" onClick={onAddLocation}>إضافة موقع</button>}
       {section.id === "regions" && onAddRegion && <button type="button" className="admin-button admin-primary" onClick={onAddRegion}>إضافة إقليم</button>}
+      {onAddWorkbench && section.collections.filter(workbenchCollection).map(collection => (
+        <button key={collection} type="button" className="admin-button admin-primary" onClick={() => onAddWorkbench(collection)}>
+          {workbenchLabels[collection][0]}
+        </button>
+      ))}
       <label className="admin-field">
         البحث في السجلات
         <input type="search" value={search} onChange={event => setSearch(event.target.value)} dir="auto" />
