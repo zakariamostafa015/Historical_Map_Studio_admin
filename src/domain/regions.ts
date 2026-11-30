@@ -15,6 +15,10 @@ export const regionConfidence = {
   documented: "موثّق", approximate: "تقريبي", disputed: "مختلف عليه", illustrative: "تصوّري", unknown: "غير معروف",
 };
 export const dateCertainty = { stated: "مذكور في المصدر", approximate: "تقريبي", disputed: "مختلف عليه", unknown: "غير معروف" };
+export const illustrativeBoundaryLabel = {
+  ar: "نطاق تقريبي توضيحي — غير متحقق تاريخيًا",
+  en: "Approximate / Illustrative — Not historically verified",
+};
 
 export function regionEraKey(era: Region["era"]) {
   return era?.ar.normalize("NFKC").trim().replace(/\s+/g, " ");
@@ -40,10 +44,15 @@ export function matchingRegions(regions: Region[], filters: RegionFilters): Regi
 }
 
 export function supportedRegionBoundary(record: Region) {
-  return record.geometry && record.boundaryEvidence?.citationIds.length && record.validDuring.kind !== "unknown" &&
+  return record.geometry && !record.illustrativeBoundary && record.boundaryEvidence?.citationIds.length && record.validDuring.kind !== "unknown" &&
     record.validDuring.certainty !== "unknown" &&
     (record.confidence === "documented" || record.confidence === "approximate" || record.confidence === "disputed")
     ? record.geometry : null;
+}
+
+export function displayRegionBoundary(record: Region) {
+  return record.illustrativeBoundary && !record.boundaryEvidence && record.validDuring.kind !== "unknown" &&
+    record.validDuring.certainty !== "unknown" ? record.geometry : supportedRegionBoundary(record);
 }
 
 export function historicalDateLabel(date: HistoricalDate) {

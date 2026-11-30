@@ -19,6 +19,7 @@ import { collection } from "./location-features";
 import type { FeatureCollection } from "geojson";
 import { confidenceNames } from "../domain/history-presentation";
 import { illustrativeRouteWarning } from "../domain/routes";
+import type { AtlasCamera } from "../domain/atlas-display";
 import { emptyRouteLines, type RouteHandle, type RouteLines } from "./route-features";
 
 const statusText: Record<RasterStatus, string> = {
@@ -48,6 +49,7 @@ export type RegionMapControl = {
   boundaries: FeatureCollection;
   labels: RegionLabel[];
   language: "ar" | "en";
+  focus?: { points: Coordinates[] };
   drawing?: RegionDrawing;
   onCapture?: (coordinates: Coordinates) => void;
   onChoose: (ids: string[]) => void;
@@ -68,7 +70,8 @@ const emptyOverlays: LocationOverlay[] = [];
 const emptyRegionLabels: RegionLabel[] = [];
 const emptyRegionFeatures = collection([]);
 
-export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl, locationControl, regionControl, routeControl }: {
+export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl, locationControl, regionControl, routeControl,
+  atlasCamera }: {
   labels?: BasemapLabels;
   appearances?: Partial<Record<BasemapMode, RasterAppearance | undefined>>;
   labelPreview?: LabelAppearance;
@@ -78,9 +81,11 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   locationControl?: LocationMapControl;
   regionControl?: RegionMapControl;
   routeControl?: RouteMapControl;
+  atlasCamera?: AtlasCamera;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<Awaited<ReturnType<typeof createStudioMap>> | null>(null);
+  const openingCamera = useRef(atlasCamera);
   const [loadedMap, setLoadedMap] = useState<Awaited<ReturnType<typeof createStudioMap>>>();
   const copyRequest = useRef(0);
   const [localMode, setLocalMode] = useState<BasemapMode>("historical");
@@ -123,6 +128,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   const capture = locationCapture || regionCapture || routeCapture;
   const { lines: routeLines, focus: routeFocus, handles: routeHandles } = routeControl ?? {};
   const regionBoundaries = regionControl?.boundaries;
+  const regionFocus = regionControl?.focus;
   const regionDrawing = regionControl?.drawing;
   const regionLabels = regionCapture ? emptyRegionLabels : regionControl?.labels ?? emptyRegionLabels;
   const regionZoom = view?.zoom;
@@ -217,7 +223,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
           setCursor(nextCursor);
         });
       },
-    }, initialization.signal).then(instance => {
+    }, initialization.signal, openingCamera.current).then(instance => {
       if (initialization.signal.aborted) instance.remove();
       else {
         map.current = instance;
@@ -271,6 +277,9 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   useEffect(() => {
     if (mapState === "ready") loadedMap?.setRegions(visibleRegions);
   }, [mapState, loadedMap, visibleRegions]);
+  useEffect(() => {
+    if (mapState === "ready" && regionFocus) loadedMap?.fitPoints(regionFocus.points);
+  }, [mapState, loadedMap, regionFocus]);
 
   useEffect(() => {
     if (mapState === "ready") loadedMap?.setRegionDrawing(regionDrawing ? regionDrawingFeatures(regionDrawing) : emptyRegionFeatures);
@@ -282,7 +291,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
     if (mapState === "ready") loadedMap?.setRouteHandles(routeHandles ?? []);
   }, [mapState, loadedMap, routeHandles]);
   useEffect(() => {
-    if (mapState === "ready" && routeFocus) loadedMap?.focusRoute(routeFocus.points);
+    if (mapState === "ready" && routeFocus) loadedMap?.fitPoints(routeFocus.points);
   }, [mapState, loadedMap, routeFocus]);
 
   const ready = mapState === "ready";
@@ -313,10 +322,11 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
             </button>
           ))}
         </div>
-        <button className="map-action map-reset" type="button" disabled={!ready} onClick={() => map.current?.reset()}
-          aria-label="إعادة العرض الإقليمي" title="إعادة العرض الإقليمي">
+        <button className="map-action map-reset" type="button" disabled={!ready} onClick={() => map.current?.reset(atlasCamera)}
+          aria-label={atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}
+          title={atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}>
           <RotateCcw className="map-reset-icon" aria-hidden="true" />
-          <span className="map-reset-label">إعادة العرض الإقليمي</span>
+          <span className="map-reset-label">{atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}</span>
         </button>
       </div>
 
@@ -349,6 +359,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
         </div>
       )}
       <div className="map-viewport" data-raster-status={ready ? rasterStatus : mapState}
+        data-region-boundary-count={visibleRegions.features.length}
         data-zoom={view?.zoom} data-bearing={view?.bearing} data-center={view && formatCoordinates(view.center)}>
         <div className="map-canvas" ref={container} />
         {ready && loadedMap && labelPreview &&

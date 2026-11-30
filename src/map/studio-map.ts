@@ -1,4 +1,5 @@
 import type { Marker as MapMarker } from "maplibre-gl" with { "resolution-mode": "import" };
+import type { AtlasCamera } from "../domain/atlas-display";
 import type { RouteHandle, RouteLines } from "./route-features";
 import { createRouteLayers } from "./route-layers";
 import { neutralRaster, type RasterAppearance } from "../domain/appearance";
@@ -39,7 +40,7 @@ type MapEvents = {
   onRasterStatus: (status: RasterStatus) => void;
 };
 
-export async function createStudioMap(container: HTMLElement, events: MapEvents, signal: AbortSignal) {
+export async function createStudioMap(container: HTMLElement, events: MapEvents, signal: AbortSignal, initialCamera?: AtlasCamera) {
   const {
     AJAXError, LngLat, LngLatBounds, Map: MapLibre, Marker, NavigationControl, addProtocol, getVersion, removeProtocol, setWorkerUrl,
   } = await import("maplibre-gl");
@@ -52,8 +53,10 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       { id: "neutral-base", type: "background", paint: { "background-color": "#dce6e8" } },
       { id: tintLayer, type: "background", paint: { "background-color": "#ffffff", "background-opacity": 0 } },
     ] },
-    bounds: terrainBounds,
-    fitBoundsOptions: { padding: 16 },
+    ...(initialCamera && !initialCamera.bounds ? { center: initialCamera.center, zoom: initialCamera.zoom } : {
+      bounds: initialCamera?.bounds ?? terrainBounds,
+      fitBoundsOptions: { padding: 16, ...(initialCamera ? { maxZoom: initialCamera.zoom } : {}) },
+    }),
     minZoom: 2,
     maxZoom: 17,
     maxPitch: 0,
@@ -216,7 +219,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
         handle.setLngLat(point);
       }
     },
-    focusRoute(points: Coordinates[]) {
+    fitPoints(points: Coordinates[]) {
       const bounded = points.filter(inLocationMap);
       if (!bounded.length) return;
       const bounds = new LngLatBounds(bounded[0], bounded[0]);
@@ -308,8 +311,11 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       }
       if (locate) map.jumpTo({ center: coordinates });
     },
-    reset() {
-      map.fitBounds(terrainBounds, { padding: 16, bearing: 0, duration: 0 });
+    reset(camera?: AtlasCamera) {
+      if (camera && !camera.bounds) map.jumpTo({ center: camera.center, zoom: camera.zoom, bearing: 0 });
+      else map.fitBounds(camera?.bounds ?? terrainBounds, {
+        padding: 16, bearing: 0, duration: 0, ...(camera ? { maxZoom: camera.zoom } : {}),
+      });
     },
     clearSelection() {
       marker?.remove();

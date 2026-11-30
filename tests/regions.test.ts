@@ -5,10 +5,11 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { createRegionForm, materializeRegion, moveRegionPoint, newRegionPeriod, ringCanClose } from "../src/admin/region-form";
 import { parseDatasetJson, previewImport, serializeDataset } from "../src/domain/data-transfer";
+import { validateDataset } from "../src/domain/data-validation";
 import type { HistoricalDate } from "../src/domain/data-values";
 import { matchingHistoricalYear, overlappingCalendarYears, validHistoricalYear } from "../src/domain/historical-year";
 import { approximateHistoricalName, resolveHistoricalName } from "../src/domain/historical-names";
-import { matchingRegions, regionEras, supportedRegionBoundary, type Region } from "../src/domain/regions";
+import { displayRegionBoundary, matchingRegions, regionEras, supportedRegionBoundary, type Region } from "../src/domain/regions";
 import { collectionNames } from "../src/domain/studio-data";
 import { regionFeatures } from "../src/map/region-features";
 import { createStudioHttp } from "../src/services/studio/http";
@@ -157,6 +158,27 @@ test("region rendering respects date and boundary evidence while retaining label
     [["qa-region", "dashed"], ["qa-disputed", "dotted"]]);
   assert.ok(rendered.labels.some(item => item.id === "hijaz" && item.style.size >= 30 && item.style.opacity < 0.75));
   assert.equal(label.geometry, null);
+});
+
+test("an explicitly illustrative polygon keeps its designation through editing and cannot claim surveyed evidence", () => {
+  const region: Region = { ...synthetic, boundaryEvidence: undefined, illustrativeBoundary: {
+    explanation: { ar: "نطاق تجريبي مرسوم يدويًا", en: "Hand-drawn test outline" }, contextCitationIds: ["natural-earth-raster"],
+  } };
+  const dataset = structuredClone(studioSeed);
+  dataset.collections.regions.push(region);
+  assert.ok(validateDataset(dataset).ok);
+  assert.equal(supportedRegionBoundary(region), null);
+  assert.deepEqual(displayRegionBoundary(region), region.geometry);
+  const rendered = regionFeatures(matchingRegions([region], { year: { calendar: "hijri", year: 2 } }), []);
+  assert.equal(rendered.boundaries.features[0].properties?.treatment, "illustrative");
+  assert.match(rendered.labels[0].name.en!, /Illustrative$/);
+  const form = createRegionForm(region);
+  form.polygons[0][0].vertices[0].longitude = "37.1";
+  const updated = materializeRegion(dataset, form).collections.regions.find(item => item.id === region.id)!;
+  assert.deepEqual(updated.illustrativeBoundary, region.illustrativeBoundary);
+  assert.notDeepEqual(updated.geometry, region.geometry);
+  dataset.collections.regions.at(-1)!.boundaryEvidence = synthetic.boundaryEvidence;
+  assert.equal(validateDataset(dataset).ok, false);
 });
 
 test("ring editing checks self-intersections and retains imported parts, holes and history grouping", () => {

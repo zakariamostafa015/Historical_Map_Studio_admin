@@ -10,7 +10,7 @@ import { MapWorkspace } from "./map-workspace";
 import { LocationDetails } from "./location-browser";
 import type { LocationOverlay } from "./location-features";
 import { inLocationMap } from "./location-layers";
-import { matchingRegions, type RegionFilters } from "../domain/regions";
+import { displayRegionBoundary, matchingRegions, type RegionFilters } from "../domain/regions";
 import { RegionControls, RegionDetails, RegionList } from "./region-browser";
 import { regionFeatures } from "./region-features";
 import { HistoryPanel, RelatedHistory, type HistorySelection, type HistoryType } from "./history-browser";
@@ -23,7 +23,7 @@ const noRegions: StudioDataset["collections"]["regions"] = [];
 const noLabelStyles: StudioDataset["collections"]["label-styles"] = [];
 
 export function PublicMapWorkspace() {
-  const [dataset, setDataset] = useState<StudioDataset>();
+  const [dataset, setDataset] = useState<StudioDataset | null>();
   const [selectedId, setSelectedId] = useState<string>();
   const [focus, setFocus] = useState<LocationOverlay>();
   const [regionFilters, setRegionFilters] = useState<RegionFilters>({});
@@ -31,6 +31,7 @@ export function PublicMapWorkspace() {
   const [regionId, setRegionId] = useState<string>();
   const [linkedRegion, setLinkedRegion] = useState(false);
   const [regionChoices, setRegionChoices] = useState<string[] | "all">();
+  const [regionFocus, setRegionFocus] = useState<{ points: Position[] }>();
   const [history, setHistory] = useState<HistorySelection[]>([]);
   const detailsHeading = useRef<HTMLHeadingElement>(null);
   const regionHeading = useRef<HTMLHeadingElement>(null);
@@ -46,6 +47,7 @@ export function PublicMapWorkspace() {
   const historyReturn = useRef<{ placeId?: string; regionId?: string } | null>(null);
   const focusOrigin = useRef<HTMLElement | null>(null);
   const records = dataset?.collections.locations ?? noLocations;
+  const atlas = dataset?.collections.settings[0]?.atlasDisplay;
   const selected = records.find(record => record.id === selectedId);
   const labels = useMemo(() => dataset && mapLabels(dataset.collections.maps), [dataset]);
   const appearances = useMemo(() => dataset && rasterByMode(dataset), [dataset]);
@@ -55,6 +57,7 @@ export function PublicMapWorkspace() {
   const regionData = useMemo(() => regionFeatures(matches, regionStyles), [matches, regionStyles]);
   const filteredRegion = matches.find(({ record }) => record.id === regionId);
   const selectedRegion = filteredRegion ?? (linkedRegion ? matchingRegions(regions.filter(record => record.id === regionId), {})[0] : undefined);
+  const regionGeometry = filteredRegion && displayRegionBoundary(filteredRegion.record);
   const listed = regionChoices === "all" ? matches : matches.filter(({ record }) => regionChoices?.includes(record.id));
   const links = useMemo(() => dataset && historyLinks(dataset.collections), [dataset]);
   const historySelection = history.at(-1);
@@ -70,7 +73,7 @@ export function PublicMapWorkspace() {
     void readStudioSnapshot("published", request.signal).then(snapshot => {
       if (!request.signal.aborted) setDataset(snapshot.dataset);
     }, () => {
-      // The map can start with the verified built-in labels if data is unavailable.
+      if (!request.signal.aborted) setDataset(null);
     });
     return () => request.abort();
   }, []);
@@ -171,6 +174,8 @@ export function PublicMapWorkspace() {
   const locatable = geometry?.type === "Point" ? inLocationMap(geometry.coordinates)
     : geometry?.coordinates[0].some(inLocationMap);
   return <>
+    <h1 id="map-title">{atlas?.title.ar ?? "معاينة الخريطة"}</h1>
+    {atlas && <p className="map-location-alt" dir="ltr" lang="en">{atlas.title.en}</p>}
     {dataset && <RegionControls records={regions} matches={matches} filters={regionFilters} onFilters={next => {
       setRegionFilters(next);
       setRegionChoices(previous => previous === "all" ? previous : undefined);
@@ -184,11 +189,12 @@ export function PublicMapWorkspace() {
       {!!dataset.collections.routes.some(route => route.visible) && <button type="button" className="map-action"
         aria-pressed={showRoutes} onClick={() => setShowRoutes(value => !value)}>طبقة المسارات</button>}
     </div>}
-    <MapWorkspace labels={labels} appearances={appearances}
+    {dataset === undefined ? <p role="status">جارٍ تحميل الخريطة…</p> :
+    <MapWorkspace labels={labels ?? undefined} appearances={appearances ?? undefined} atlasCamera={atlas?.initialCamera}
       locationControl={{ active: false, records, styles: dataset?.collections.settings[0]?.locationAppearance,
         aliases: dataset?.collections["location-names"], selectedId, focus, onChoose: id => choose(id) }}
-      regionControl={{ ...regionData, language: regionLanguage, onChoose: chooseRegion }}
-      routeControl={{ lines: showRoutes ? routeData : emptyRouteLines, focus: routeFocus, onChoose: ids => browse("routes", ids) }} />
+      regionControl={{ ...regionData, focus: regionFocus, language: regionLanguage, onChoose: chooseRegion }}
+      routeControl={{ lines: showRoutes ? routeData : emptyRouteLines, focus: routeFocus, onChoose: ids => browse("routes", ids) }} />}
     {regionChoices && <section className="map-location-details" aria-label="اختيار إقليم تاريخي">
       <div className="map-location-actions">
         <h2 tabIndex={-1} ref={regionListHeading}>{regionChoices === "all" ? "اختيار إقليم تاريخي" : "أقاليم متداخلة"}</h2>
@@ -197,7 +203,11 @@ export function PublicMapWorkspace() {
       <RegionList matches={listed} filters={regionFilters} language={regionLanguage} onChoose={id => chooseRegion([id])} />
     </section>}
     {dataset && selectedRegion && <RegionDetails match={selectedRegion} dataset={dataset} filters={filteredRegion ? regionFilters : {}}
-      language={regionLanguage} heading={regionHeading} onClose={closeRegion}>
+      language={regionLanguage} heading={regionHeading} onClose={closeRegion} onFocusBoundary={regionGeometry ? () => {
+        const polygons = regionGeometry.type === "Polygon" ? [regionGeometry.coordinates] : regionGeometry.coordinates;
+        setRegionFocus({ points: polygons.flatMap(polygon => polygon[0]) });
+        document.querySelector<HTMLElement>(".map-canvas canvas")?.focus();
+      } : undefined}>
       {links && <RelatedHistory collection="regions" id={selectedRegion.record.id} links={links} onChoose={chooseHistory} />}
     </RegionDetails>}
     {dataset && selected && <LocationDetails record={selected} dataset={dataset} heading={detailsHeading} onClose={close}

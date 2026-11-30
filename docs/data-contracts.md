@@ -17,6 +17,8 @@ IDs are lowercase kebab-case and unique within their collection. References iden
 
 Phase 05 adds optional `map-styles[].overlayTint` with a hex color and opacity, and optional `settings[].mapStyleIdsByMode` with `historical` and `reference` references. Each mode uses its selected style, then the legacy default if it belongs to that basemap, then neutral raster settings. The shared typography choice uses `defaultLabelStyleId`. Existing version 1 snapshots can omit both new fields. The `seaTint` field is reserved for a separately sourced water overlay.
 
+Phase 09 adds optional `settings[].atlasDisplay` to version 1. The title has required `ar` and `en` text. `initialCamera` defines a WGS 84 `center`, a `zoom` from 2 to 17, and optional `bounds` in west, south, east, north order. Ordered bounds must enclose the center and stay within the map projection. When bounds are supplied, the viewport fits them with the configured zoom as a cap. First load and explicit reset use the setting. Snapshot previews and public interactions leave the user's camera in place. The settings use normal draft, publication, and rollback. Version 1 snapshots without the field use the regional opening view.
+
 ## Geography and dates
 
 Canonical positions are two-dimensional WGS 84 decimal degrees in `[longitude, latitude]` order. Longitude is within ±180° and latitude within ±90°. A location with unknown historical coordinates uses null geometry and unknown accuracy. A zero pair cannot encode missing geometry. Range checks can detect some reversed pairs. The source and map review establish the order when both values fit either axis.
@@ -46,6 +48,8 @@ The dated map label can use a cited alternate name with stated or approximate va
 The date filter intersects the selected calendar year with the recorded date or inclusive range. The original calendar, precision, text, and certainty stay in the data. For a different calendar, the Studio uses a stored `estimatedOverlap` or calculates an approximate overlap with the Explorer civil calendar arithmetic. Dates with unknown validity stay available in the undated view or under their assigned era. Year zero is invalid.
 
 A region boundary renders when geometry, dated validity with stated, approximate, or disputed certainty, eligible confidence, and specifically linked boundary evidence are available. A legacy record can retain its stored geometry with missing evidence and appear as a label or list item. A label anchor is an independent WGS 84 point for typography. Supplemental evidence and open drawing paths are kept separate from published map geometry. Appearance values and the reusable label style govern display without changing a date or position.
+
+Local demonstration overlays can use the optional version 1 field `illustrativeBoundary`. It contains a provenance `explanation` and `contextCitationIds`. An overlay carries its dated display range and uses the normal polygon topology checks. The renderer gives it a separate illustrative treatment, label suffix, and disclosure. The validator rejects a record that combines this field with `boundaryEvidence`. The editor retains the illustrative designation when a vertex changes.
 
 ## Character, event, and evidence workbench
 

@@ -18,7 +18,7 @@ export const valleyRouteNames = {
   alternate: "رواية الوادي البديلة", shared: "مرحلة الوادي المشتركة",
 } as const;
 
-export function makeValleyRoutes(): StudioDataset {
+export function makeValleyRoutes(workshop = false): StudioDataset {
   const checked = validateDataset(valley);
   if (!checked.ok) throw new Error(JSON.stringify(checked.issues));
   const data = checked.data;
@@ -68,7 +68,25 @@ export function makeValleyRoutes(): StudioDataset {
   const narrator = route(ids.narrator, names.narrator, "qa-valley-narrator", claims.narrator, { interpretation: "documented", confidence: "documented" });
   const scribe = route(ids.scribe, names.scribe, "qa-valley-scribe", claims.scribe);
   leg(narrator, "first", ids.archive, ids.courtyard, { status: "shared", sharedLegId: shared.id, sharedDirection: "forward", citationIds: [claims.usage] });
-  leg(narrator, "gap", ids.courtyard, ids.unlocated);
+  let lastStop: string = ids.courtyard;
+  if (workshop) {
+    const lookout = "qa-valley-lookout";
+    const lookoutPosition: Position = [40.77, 22.975];
+    const courtyard = collections.locations.find(record => record.id === ids.courtyard)!;
+    collections.locations.push({ ...courtyard, ...routeMetadata(lookout),
+      name: { ar: "مرصد الوادي الخيالي", en: "Fictional Valley Lookout" },
+      geometry: { type: "Point", coordinates: lookoutPosition }, modernReference: null,
+      coordinateProvenance: { description: "Synthetic Phase 09 fixture coordinates.", citationIds: [claims.geometry] } });
+    trace(leg(narrator, "lookout", ids.courtyard, lookout, { citationIds: [claims.geometry] }),
+      [to, [40.745, 22.953], lookoutPosition]);
+    lastStop = lookout;
+    collections.settings.push({ ...routeMetadata("studio-settings"), defaultMapId: "natural-earth-ii",
+      calendar: "hijri", language: "ar", timelineMode: "historical-progress", atlasDisplay: {
+        title: { ar: "بيانات اختبار خيالية", en: "Fictional QA Data" },
+        initialCamera: { center: [40.69, 22.94], zoom: 10 },
+      } });
+  }
+  leg(narrator, "gap", lastStop, ids.unlocated);
   leg(scribe, "first", ids.courtyard, ids.archive, { status: "shared", sharedLegId: shared.id, sharedDirection: "reverse", citationIds: [claims.usage] });
   const back = route(ids.return, names.return, "qa-valley-narrator", claims.narrator, { date: unknownDate, interpretation: "stops-only" });
   leg(back, "gap", ids.unlocated, ids.archive);

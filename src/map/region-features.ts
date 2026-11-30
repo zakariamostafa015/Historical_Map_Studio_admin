@@ -1,5 +1,5 @@
 import type { Position } from "../domain/data-values";
-import { supportedRegionBoundary, type RegionMatch } from "../domain/regions";
+import { displayRegionBoundary, type RegionMatch } from "../domain/regions";
 import type { StudioRecord } from "../domain/studio-data";
 import { collection, feature, polygonLabelAnchor } from "./location-features";
 
@@ -20,14 +20,16 @@ export function regionFeatures(matches: RegionMatch[], styles: StudioRecord<"lab
   const stylesById = new Map(styles.map(style => [style.id, style]));
   for (const { record, time, naming: { name } } of matches) {
     const { id, appearance, labelStyleId } = record;
-    const geometry = supportedRegionBoundary(record);
+    const geometry = displayRegionBoundary(record);
+    const illustrative = !!geometry && !!record.illustrativeBoundary;
     const disputed = record.confidence === "disputed" || record.validDuring.certainty === "disputed";
     const approximate = record.confidence === "approximate" || record.validDuring.certainty === "approximate" || time === "estimated";
     if (geometry) {
-      const treatment = disputed ? "disputed" : approximate ? "approximate" : "documented";
+      const treatment = illustrative ? "illustrative" : disputed ? "disputed" : approximate ? "approximate" : "documented";
       // Distinct visual treatment survives user-supplied colors and dash preferences.
-      const dash = treatment === "disputed" ? "dotted" : treatment === "approximate" ? "dashed" : appearance?.dash ?? "soft";
-      boundaries.push(feature(geometry, { treatment, dash, minZoom: record.minZoom, maxZoom: record.maxZoom,
+      const dash = treatment === "illustrative" ? appearance?.dash ?? "dotted" :
+        treatment === "disputed" ? "dotted" : treatment === "approximate" ? "dashed" : appearance?.dash ?? "soft";
+      boundaries.push(feature(geometry, { regionId: id, treatment, dash, minZoom: record.minZoom, maxZoom: record.maxZoom,
         fill: appearance?.fill ?? (disputed ? "#9c4f2e" : "#536856"),
         fillOpacity: appearance?.fillOpacity ?? (disputed ? 0.09 : 0.1),
         border: appearance?.border ?? (disputed ? "#842f25" : "#3f5743"),
@@ -41,7 +43,8 @@ export function regionFeatures(matches: RegionMatch[], styles: StudioRecord<"lab
     const minZoom = Math.max(record.minZoom, label?.minZoom ?? 0);
     const maxZoom = Math.min(record.maxZoom, label?.maxZoom ?? 24);
     if (!opacity || minZoom > maxZoom) continue;
-    labels.push({ id, name, anchor, priority: label?.priority ?? 0, style: {
+    const mapName = illustrative ? { ar: `${name.ar} · توضيحي`, en: `${name.en ?? name.ar} · Illustrative` } : name;
+    labels.push({ id, name: mapName, anchor, priority: label?.priority ?? 0, style: {
       color: appearance?.labelColor ?? label?.color ?? "#3c4234", size: appearance?.labelSize ?? label?.size ?? 32,
       opacity, minZoom, maxZoom, fontWeight: label?.fontWeight ?? 600,
       haloColor: label?.haloColor ?? "#fff8e3", haloWidth: label?.haloWidth ?? 1.2,

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { atlasCameraProblem } from "./atlas-display";
 import { findAreaIssue } from "../lib/geo/validate-area";
 import type { Area, DatePoint, HistoricalDate } from "./data-values";
 import { resolveLocationAppearance } from "./location-appearance";
@@ -169,6 +170,11 @@ export function validateDataset(input: unknown): DataValidation {
   }
 
   const explorerIds = new Set<string>();
+  for (const settings of collections.settings) {
+    if (!settings.atlasDisplay) continue;
+    const problem = atlasCameraProblem(settings.atlasDisplay.initialCamera);
+    if (problem) issueFor("settings", settings.id)(["atlasDisplay", "initialCamera"], "invalid_atlas_camera", problem);
+  }
   for (const person of collections.characters) {
     const report = issueFor("characters", person.id);
     if (person.explorerId) {
@@ -261,6 +267,14 @@ export function validateDataset(input: unknown): DataValidation {
     const report = issueFor("regions", region.id);
     if (region.boundaryEvidence) {
       checkReferences("citations", region.boundaryEvidence.citationIds, ["boundaryEvidence", "citationIds"], report);
+    }
+    if (region.illustrativeBoundary) {
+      checkReferences("citations", region.illustrativeBoundary.contextCitationIds, ["illustrativeBoundary", "contextCitationIds"], report);
+      if (region.boundaryEvidence) report(["illustrativeBoundary"], "conflicting_boundary_evidence",
+        "An illustrative overlay cannot also claim boundary evidence.");
+      if (region.geometry && (region.validDuring.kind === "unknown" || region.validDuring.certainty === "unknown")) {
+        report(["validDuring"], "missing_boundary_period", "Provide the dated period for the illustrative overlay.");
+      }
     }
     if (region.geometry) {
       checkArea(region.geometry, "geometry", report);

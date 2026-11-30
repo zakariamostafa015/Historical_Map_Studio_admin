@@ -2000,6 +2000,23 @@
               "id": {
                 "$ref": "#/$defs/__schema1"
               },
+              "illustrativeBoundary": {
+                "additionalProperties": false,
+                "properties": {
+                  "contextCitationIds": {
+                    "$ref": "#/$defs/__schema7",
+                    "minItems": 1
+                  },
+                  "explanation": {
+                    "$ref": "#/$defs/__schema8"
+                  }
+                },
+                "required": [
+                  "contextCitationIds",
+                  "explanation"
+                ],
+                "type": "object"
+              },
               "labelAnchor": {
                 "anyOf": [
                   {
@@ -2394,6 +2411,53 @@
           "items": {
             "additionalProperties": false,
             "properties": {
+              "atlasDisplay": {
+                "additionalProperties": false,
+                "properties": {
+                  "initialCamera": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "bounds": {
+                        "$ref": "#/$defs/__schema9"
+                      },
+                      "center": {
+                        "$ref": "#/$defs/__schema30"
+                      },
+                      "zoom": {
+                        "maximum": 17,
+                        "minimum": 2,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "center",
+                      "zoom"
+                    ],
+                    "type": "object"
+                  },
+                  "title": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ar": {
+                        "$ref": "#/$defs/__schema5"
+                      },
+                      "en": {
+                        "$ref": "#/$defs/__schema5"
+                      }
+                    },
+                    "required": [
+                      "ar",
+                      "en"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "title",
+                  "initialCamera"
+                ],
+                "type": "object"
+              },
               "author": {
                 "$ref": "#/$defs/__schema4"
               },

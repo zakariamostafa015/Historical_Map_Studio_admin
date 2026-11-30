@@ -38,6 +38,7 @@ export function citationFields(record: StudioRecord): CitationField[] {
   }
   if ("alternateNames" in record) {
     add(record.boundaryEvidence?.citationIds, "boundaryEvidence", "citationIds");
+    add(record.illustrativeBoundary?.contextCitationIds, "illustrativeBoundary", "contextCitationIds");
     record.alternateNames.forEach((name, index) => add(name.citationIds, "alternateNames", index, "citationIds"));
   }
   if ("aliases" in record) add(record.biographyCitationIds, "biographyCitationIds");

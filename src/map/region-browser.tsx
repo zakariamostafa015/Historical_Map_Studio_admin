@@ -2,7 +2,7 @@ import { useDeferredValue, useId, useMemo, useState, type FormEvent, type ReactN
 import { approximateHistoricalName } from "../domain/historical-names";
 import { overlappingCalendarYears, validHistoricalYear, type HistoricalCalendar } from "../domain/historical-year";
 import {
-  dateCertainty, historicalDateLabel, regionConfidence, regionEras, supportedRegionBoundary,
+  dateCertainty, displayRegionBoundary, historicalDateLabel, illustrativeBoundaryLabel, regionConfidence, regionEras,
   type Region, type RegionFilters, type RegionMatch,
 } from "../domain/regions";
 import type { StudioDataset } from "../domain/studio-data";
@@ -26,7 +26,8 @@ export function RegionControls({ records, matches, filters, onFilters, language,
   const calendar = draft.calendar ?? year?.calendar ?? "hijri";
   const yearText = draft.year ?? (year?.calendar === calendar ? String(year.year) : "");
   const choices = year && year.calendar !== calendar ? overlappingCalendarYears(year, calendar) : [];
-  const boundaries = matches.filter(({ record }) => supportedRegionBoundary(record));
+  const boundaries = matches.filter(({ record }) => displayRegionBoundary(record));
+  const sourcedBoundaries = boundaries.filter(({ record }) => !record.illustrativeBoundary);
   const activeFilters = !!(filters.era || year);
 
   function applyYear(event: FormEvent) {
@@ -101,9 +102,11 @@ export function RegionControls({ records, matches, filters, onFilters, language,
       {matches.some(({ time }) => time === "estimated") && <p>بعض المطابقات مبنية على تداخل تقريبي بين التقويمين.</p>}
     </div>
     {!!boundaries.length && <ul className="map-region-legend" aria-label="مفتاح حدود الأقاليم">
-      {boundaries.some(({ record }) => record.confidence === "disputed" || record.validDuring.certainty === "disputed") &&
+      {boundaries.some(({ record }) => record.illustrativeBoundary) &&
+        <li data-kind="illustrative">{illustrativeBoundaryLabel.ar} · <bdi lang="en">{illustrativeBoundaryLabel.en}</bdi></li>}
+      {sourcedBoundaries.some(({ record }) => record.confidence === "disputed" || record.validDuring.certainty === "disputed") &&
         <li data-kind="disputed">حدود مختلف عليها</li>}
-      {boundaries.some(({ record, time }) => record.confidence === "approximate" ||
+      {sourcedBoundaries.some(({ record, time }) => record.confidence === "approximate" ||
         record.validDuring.certainty === "approximate" || time === "estimated") && <li data-kind="approximate">حدود أو فترة تقريبية</li>}
     </ul>}
   </div>;
@@ -121,21 +124,28 @@ export function RegionList({ matches, filters, language, onChoose }: {
   const records = matches.filter(({ record, naming }) => !query || [record.name,
     ...(filters.year ? naming.matches.map(row => row.alternate.name) : record.alternateNames.map(row => row.name))]
     .some(name => [name.ar, name.en].some(value => value && normalizePlaceName(value).includes(query))));
-  return <div className="map-location-list">
-    <label>البحث في الأقاليم<input type="search" value={search} dir="auto" onChange={event => setSearch(event.target.value)} /></label>
-    {records.length > 0 ? <ul aria-label="سجلات الأقاليم">{records.map(({ record, naming }) => <li key={record.id}>
-      <button type="button" className="map-action" onClick={() => onChoose(record.id)}>
+  const groups = Map.groupBy(records, ({ record }) => record.era ? regionName(record.era, language) : "");
+  function choices(rows: RegionMatch[]) {
+    return rows.map(({ record, naming }) => <li key={record.id}>
+      <button type="button" className="map-action" data-region-id={record.id} onClick={() => onChoose(record.id)}>
         <bdi>{regionName(naming.name, language)}</bdi>
-        <small>{record.era?.ar ?? historicalDateLabel(record.validDuring)} · {supportedRegionBoundary(record) ? regionConfidence[record.confidence] : "حدود غير متاحة"}
+        <small>{historicalDateLabel(record.validDuring)} · {displayRegionBoundary(record)
+          ? record.illustrativeBoundary ? "نطاق توضيحي" : regionConfidence[record.confidence] : "حدود غير متاحة"}
           {naming.selected && approximateHistoricalName(naming.selected) && " · فترة الاسم تقريبية"}</small>
       </button>
-    </li>)}</ul> : <p role="status">لا توجد أقاليم مطابقة.</p>}
+    </li>);
+  }
+  return <div className="map-location-list">
+    <label>البحث في الأقاليم<input type="search" value={search} dir="auto" onChange={event => setSearch(event.target.value)} /></label>
+    {records.length > 0 ? <ul aria-label="سجلات الأقاليم">{[...groups].map(([era, rows]) => era
+      ? <li key={era}><h3><bdi>{era}</bdi></h3><ul aria-label={era}>{choices(rows)}</ul></li>
+      : choices(rows))}</ul> : <p role="status">لا توجد أقاليم مطابقة.</p>}
   </div>;
 }
 
-export function RegionDetails({ match, dataset, filters, language, heading, onClose, children }: {
+export function RegionDetails({ match, dataset, filters, language, heading, onClose, onFocusBoundary, children }: {
   match: RegionMatch; dataset: StudioDataset; filters: RegionFilters; language: "ar" | "en";
-  heading: Ref<HTMLHeadingElement>; onClose: () => void;
+  heading: Ref<HTMLHeadingElement>; onClose: () => void; onFocusBoundary?: () => void;
   children?: ReactNode;
 }) {
   const { record, time, naming } = match;
@@ -144,7 +154,7 @@ export function RegionDetails({ match, dataset, filters, language, heading, onCl
   const activeNames = record.alternateNames.filter(name =>
     name !== naming.selected?.alternate && (!filters.year || timingByName.has(name)));
   const inactiveNames = filters.year ? record.alternateNames.filter(name => !timingByName.has(name)) : [];
-  const hasBoundary = supportedRegionBoundary(record);
+  const hasBoundary = displayRegionBoundary(record);
   const date = record.validDuring;
   const projection = date.kind !== "unknown" ? date.estimatedOverlap : undefined;
   function nameEvidence(alternate: Region["alternateNames"][number]) {
@@ -188,7 +198,14 @@ export function RegionDetails({ match, dataset, filters, language, heading, onCl
     {naming.fallback === "conflict" && <p>تتداخل فترات استعمال عدة أسماء في هذه السنة. يظهر الاسم الأساسي حتى يُحدّد اسم مفضّل واحد.</p>}
     {naming.fallback === "uncertain" && <p>يظهر الاسم الأساسي لأن فترة استعمال الاسم الآخر أو أدلته غير كافية لاختياره.</p>}
     <h3>الحدود</h3>
-    {hasBoundary && record.boundaryEvidence ? <>
+    {hasBoundary && onFocusBoundary && <button type="button" className="map-action" onClick={onFocusBoundary}>إظهار الحدود على الخريطة</button>}
+    {hasBoundary && record.illustrativeBoundary ? <>
+      <p className="map-route-warning">{illustrativeBoundaryLabel.ar} · <bdi lang="en">{illustrativeBoundaryLabel.en}</bdi></p>
+      <p>{record.illustrativeBoundary.explanation.ar}</p>
+      {record.illustrativeBoundary.explanation.en && <p lang="en" dir="ltr">{record.illustrativeBoundary.explanation.en}</p>}
+      <h4>مراجع السياق الجغرافي</h4>
+      <HistoricalEvidence ids={record.illustrativeBoundary.contextCitationIds} dataset={dataset} />
+    </> : hasBoundary && record.boundaryEvidence ? <>
       <p>{record.confidence === "disputed" || date.certainty === "disputed" ? "الحدود أو فترتها محل خلاف."
         : record.confidence === "approximate" || date.certainty === "approximate" || time === "estimated"
           ? "عرض تقريبي للحدود أو لفترتها." : "تمثيل مبسّط للحدود المسجّلة."}</p>

@@ -14,6 +14,7 @@ import { createStudioClient } from "../services/studio/client";
 import { StudioDataError } from "../services/studio/data-error";
 import { StudioEditingSession } from "../services/studio/editing-session";
 import { mapFeatureRollback, type StudioSnapshot } from "../services/studio/protocol";
+import type { AtlasDisplay } from "../domain/atlas-display";
 import { entityKey } from "./admin-entities";
 import { reapplyDraftChanges, reviewDraftChanges, upsertStudioRecord } from "./draft-conflicts";
 
@@ -132,6 +133,11 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   function setLocationAppearance(locationAppearance: LocationStyleSettings | undefined) {
     const settings = appearanceSettings();
     if (settings) changeRecord("settings", { ...settings, locationAppearance });
+  }
+
+  function setAtlasDisplay(atlasDisplay: AtlasDisplay | undefined) {
+    const settings = appearanceSettings();
+    if (settings) changeRecord("settings", { ...settings, atlasDisplay });
   }
 
   function setAppearanceDefault(collection: "map-styles" | "label-styles", id: string, mode: BasemapMode) {
@@ -300,8 +306,9 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     stageRegion: (next: StudioDataset) => stageDataset(next, "region"),
     stageWorkbench: (next: StudioDataset) => stageDataset(next, "workbench"),
     stageRoute: (next: StudioDataset) => stageDataset(next, "route"),
-    setAppearanceDefault, setLocationAppearance, save, publish, discard, download, loadLatest, reapply,
-    rollbackTarget, rollbackIncludesRegions: rollback?.regions, rollbackIncludesWorkbench: rollback?.workbench || rollback?.routes, rollbackPublication,
+    setAppearanceDefault, setLocationAppearance, setAtlasDisplay, save, publish, discard, download, loadLatest, reapply,
+    rollbackTarget, rollbackIncludesRegions: rollback?.regions || rollback?.atlas,
+    rollbackIncludesWorkbench: rollback?.workbench || rollback?.routes, rollbackPublication,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },
   };

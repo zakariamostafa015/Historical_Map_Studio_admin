@@ -346,7 +346,7 @@ export class StudioWorkspace {
       const previous = await this.previousDataset(state, "published", input.publishedRevision);
       const changes = datasetContentDiff(previous, published.dataset);
       const scope = mapFeaturePublication(changes, published.dataset);
-      if (scope ? scope.blockers.length > 0 : !target.workbench && !target.routes) {
+      if (scope ? scope.blockers.length > 0 : !target.workbench && !target.routes && !target.atlas) {
         throw new StudioDataError(422, "mixed_publication", "The publication includes unrelated changes.");
       }
       published = { revision, dataset: restoreDataset(published.dataset, previous, revision, at) };
@@ -385,6 +385,7 @@ export class StudioWorkspace {
         ...(featureScope?.regions ? { regionPublication: true } : {}),
         ...(workbenchPublication ? { workbenchPublication: true } : {}),
         ...(featureScope?.routes ? { routePublication: true } : {}),
+        ...(featureScope?.atlas ? { atlasPublication: true } : {}),
       }],
     };
     await this.commit(next);

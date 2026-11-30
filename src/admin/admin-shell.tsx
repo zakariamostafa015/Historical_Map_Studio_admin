@@ -36,6 +36,7 @@ import type { Route } from "../domain/routes";
 import { RouteEditor, type RouteReviewTarget } from "./route-editor";
 import { assembleRoute, makeRouteForm, newRouteVariant, type RouteForm, type RouteMapTarget } from "./route-form";
 import { useRouteBuilder } from "./use-route-builder";
+import { AtlasDisplayFields } from "./atlas-display-fields";
 
 type InspectorView = "selection" | "changes";
 type SelectionHistory = { entries: (MapSelection | null)[]; index: number };
@@ -89,6 +90,7 @@ function AdminWorkspace() {
   const regionsVisible = section.id === "regions";
   const routesVisible = section.id === "routes";
   const previewDataset = preview === "published" ? state.published?.dataset : preview === "saved" ? state.confirmed?.dataset : dataset;
+  const previewAtlas = previewDataset?.collections.settings[0]?.atlasDisplay;
   const routeBuilder = useRouteBuilder(previewDataset, routesVisible || section.id === "preview", preview === "working");
   const routeForm = routeBuilder.form;
   const locations = previewDataset?.collections.locations ?? noLocations;
@@ -545,6 +547,8 @@ function AdminWorkspace() {
           </WorkspacePanel>
         )}
         <div className="admin-map" role="region" aria-label="خريطة مساحة العمل">
+          {previewAtlas && <p className="map-location-alt"><bdi>{previewAtlas.title.ar}</bdi>{" / "}
+            <bdi lang="en" dir="ltr">{previewAtlas.title.en}</bdi></p>}
           {routesVisible && !routeBuilder.target && <div className="admin-actions admin-location-map-actions" role="group" aria-label="معاينة المسارات">
             <button type="button" className="admin-button" aria-pressed={preview === "working"} onClick={() => setPreview("working")}>معاينة العمل</button>
             <button type="button" className="admin-button" aria-pressed={preview === "saved"} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
@@ -619,7 +623,8 @@ function AdminWorkspace() {
             </div>
             {routeBuilder.error && <p className="admin-field-error" role="alert">{routeBuilder.error}</p>}
           </div>}
-          <MapWorkspace labels={labels} appearances={appearances} labelPreview={previewLabel}
+          {!state.isLoading && <MapWorkspace labels={labels} appearances={appearances} labelPreview={previewLabel}
+            atlasCamera={previewAtlas?.initialCamera}
             styleMode={mode} onModeChange={setMode} selectionControl={{ value: history.entries[history.index], onChange: selectPin }}
             locationControl={{ active: locationsVisible, records: mapLocations, styles: locationStyles,
               aliases: previewDataset?.collections["location-names"], selectedId: locationForm?.record.id ??
@@ -643,7 +648,7 @@ function AdminWorkspace() {
               onChoose: routesVisible ? ids => {
                 const route = dataset?.collections.routes.find(row => row.id === ids[0]);
                 if (route) openRoute(route);
-              } : undefined }} />
+              } : undefined }} />}
           {regionChoice && !regionTarget && <section className="map-location-details" aria-label="اختيار إقليم تاريخي">
             <div className="map-location-actions">
               <h2 tabIndex={-1} ref={regionChoiceHeading}>{regionChoice === "all" ? "اختيار إقليم تاريخي" : "أقاليم متداخلة"}</h2>
@@ -741,13 +746,20 @@ function AdminWorkspace() {
                 <RecordInspector key={active.key} entity={active} state={state} favorite={preferences.favorites.includes(active.key)}
                   onFavorite={() => toggleFavorite(active.key)} onDiff={() => openInspector("changes")} />
               ) : section.id === "preview" ? (
-                <fieldset className="admin-stack">
-                  <legend>نسخة الخريطة المعروضة</legend>
-                  <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "working"}
-                    onChange={() => setPreview("working")} /> نسخة العمل</label>
-                  <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "published"}
-                    onChange={() => setPreview("published")} /> النسخة المنشورة</label>
-                </fieldset>
+                <>
+                  <fieldset className="admin-stack">
+                    <legend>نسخة الخريطة المعروضة</legend>
+                    <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "working"}
+                      onChange={() => setPreview("working")} /> نسخة العمل</label>
+                    <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "saved"}
+                      onChange={() => setPreview("saved")} /> المسودة المحفوظة</label>
+                    <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "published"}
+                      onChange={() => setPreview("published")} /> النسخة المنشورة</label>
+                  </fieldset>
+                  {dataset && <AtlasDisplayFields key={JSON.stringify(dataset.collections.settings[0]?.atlasDisplay)}
+                    value={dataset.collections.settings[0]?.atlasDisplay} disabled={state.busy || !!state.conflict}
+                    onChange={value => { state.setAtlasDisplay(value); setPreview("working"); openInspector("changes"); }} />}
+                </>
               ) : section.id === "exports" ? <ExportPanel state={state} />
               : <p className="admin-note">افتح السجلات واختر عنصرًا لعرض تفاصيله. ابدأ بخريطة أساس لتعديل اسمها.</p>}
           </WorkspacePanel>

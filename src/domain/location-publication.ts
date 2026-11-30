@@ -1,6 +1,6 @@
 import { isAppearanceStyleCollection, mapAppearanceSettingFields } from "./appearance";
 import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
-import { supportedRegionBoundary, type Region } from "./regions";
+import { displayRegionBoundary, type Region } from "./regions";
 import type { DataIssue } from "./data-validation";
 import { isRouteContent } from "./routes";
 import type { StudioDataset, StudioRecord } from "./studio-data";
@@ -10,15 +10,18 @@ function style(record: StudioRecord | null) {
   return record && "locationAppearance" in record ? record.locationAppearance : undefined;
 }
 
-const appearanceSettingFields = ["locationAppearance", ...mapAppearanceSettingFields] as const;
+const appearanceSettingFields = ["atlasDisplay", "locationAppearance", ...mapAppearanceSettingFields] as const;
 
 export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioDataset) {
   const regions = changes.some(change => change.collection === "regions");
+  const atlas = changes.some(({ collection, before, after }) => collection === "settings" &&
+    canonicalJson(before && "atlasDisplay" in before ? before.atlasDisplay : undefined) !==
+    canonicalJson(after && "atlasDisplay" in after ? after.atlasDisplay : undefined));
   const routeReview = (record: StudioRecord | null) => !!record && "reviewer" in record && isRouteContent(record.collection);
   const routes = changes.some(({ collection, before, after }) => isRouteContent(collection) || routeReview(before) || routeReview(after));
   const locations = changes.some(({ collection, before, after }) => collection === "locations" || collection === "location-names" ||
     (collection === "settings" && canonicalJson(style(before)) !== canonicalJson(style(after))));
-  if (!regions && !locations && !routes) return undefined;
+  if (!regions && !locations && !routes && !atlas) return undefined;
 
   const citationIds = new Set<string>();
   const mediaIds = new Set<string>();
@@ -59,7 +62,7 @@ export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioData
     }
     return true;
   });
-  return { blockers, locations, regions, routes };
+  return { blockers, locations, regions, routes, atlas };
 }
 
 export function regionEvidenceIssues(region: Region, previous?: Region): DataIssue[] {
@@ -71,9 +74,9 @@ export function regionEvidenceIssues(region: Region, previous?: Region): DataIss
   if (!region.citationIds.length && (!previous || (["name", "era", "validDuring", "labelAnchor", "notes", "citationIds"] as const).some(changed))) {
     report(["citationIds"], "Cite the region name, validity and any label placement.");
   }
-  if (region.geometry && !supportedRegionBoundary(region) &&
-      (!previous || (["geometry", "validDuring", "boundaryEvidence", "confidence"] as const).some(changed))) {
-    report(["boundaryEvidence"], "A boundary requires dated validity, boundary-specific evidence and documented, approximate or disputed confidence.");
+  if (region.geometry && !displayRegionBoundary(region) &&
+      (!previous || (["geometry", "validDuring", "boundaryEvidence", "illustrativeBoundary", "confidence"] as const).some(changed))) {
+    report(["boundaryEvidence"], "A boundary requires dated validity and either boundary-specific evidence or explicit illustrative provenance.");
   }
   const priorNames = new Set(previous?.alternateNames.map(canonicalJson));
   region.alternateNames.forEach((name, index) => {

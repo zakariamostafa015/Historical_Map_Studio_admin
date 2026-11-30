@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { atlasDisplaySchema } from "./atlas-display";
 import { locationAppearanceSchema, locationStyleSettingsSchema } from "./location-appearance";
 import {
   bounds, color, confidence, editorialStatus, historicalDate, ids, language, line, localized,
@@ -47,6 +48,7 @@ export const recordSchemas = {
     geometry: z.union([polygon, multiPolygon]).nullable(), labelAnchor: point.nullable(),
     ...visibleFrom, softBorder: z.boolean(), labelStyleId: stableId.optional(),
     boundaryEvidence: z.strictObject({ citationIds: ids.min(1), explanation: localized }).optional(),
+    illustrativeBoundary: z.strictObject({ contextCitationIds: ids.min(1), explanation: localized }).optional(),
     appearance: z.strictObject({
       fill: color.optional(), fillOpacity: opacity.optional(), border: color.optional(), borderOpacity: opacity.optional(),
       dash: z.enum(["soft", "dashed", "dotted"]).optional(),
@@ -127,6 +129,7 @@ export const recordSchemas = {
     mapStyleIdsByMode: z.strictObject({ historical: stableId.optional(), reference: stableId.optional() }).optional(),
     defaultLabelStyleId: stableId.optional(), language, calendar: z.enum(["hijri", "gregorian"]),
     locationAppearance: locationStyleSettingsSchema.optional(),
+    atlasDisplay: atlasDisplaySchema.optional(),
     timelineMode: z.enum(["historical-progress", "year-snapshot"]),
   }),
 };

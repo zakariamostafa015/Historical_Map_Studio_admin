@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { access, mkdir, realpath } from "node:fs/promises";
+import { access, mkdir, realpath, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
@@ -92,6 +92,7 @@ function geometry(snapshot) {
 
 async function desktopEditor() {
   const page = await openPage(1440, 900, "/admin");
+  await page.getByRole("region", { name: "خريطة مساحة العمل" }).getByText("Fictional QA Data", { exact: true }).waitFor();
   const dialogs = [];
   let rejectShared = true;
   page.on("dialog", async dialog => {
@@ -126,6 +127,7 @@ async function desktopEditor() {
   assert.equal(await panel.getByLabel("خط طول الرأس 2").inputValue(), "40.67");
   await panel.getByLabel("خط طول الرأس 2").fill("40.66");
   await panel.getByLabel("خط عرض الرأس 2").fill("22.93");
+  assert.equal(await button(page, "معاينة العمل").getAttribute("aria-pressed"), "true");
   await button(panel, "إضافة المسار إلى مراجعة التغييرات").click();
   await panel.getByRole("heading", { name: "الرحلات والشخصيات المتأثرة" }).waitFor();
   const impact = await panel.getByLabel("تأثير تعديل المراحل المشتركة").innerText();
@@ -160,6 +162,8 @@ async function desktopEditor() {
 
 async function publicMap(width, height) {
   const page = await openPage(width, height, "/");
+  await page.getByRole("heading", { name: "بيانات اختبار خيالية" }).waitFor();
+  await page.getByText("Fictional QA Data", { exact: true }).waitFor();
   const toggle = button(page, "طبقة المسارات");
   assert.equal(await toggle.getAttribute("aria-pressed"), "false");
   await toggle.click();
@@ -172,6 +176,7 @@ async function publicMap(width, height) {
   const directory = page.getByRole("region", { name: "المسارات", exact: true });
   await directory.getByRole("heading", { name: "مسارات غير مؤرخة" }).waitFor();
   await button(directory, new RegExp(names.narrator)).click();
+  await button(directory, "مرصد الوادي الخيالي").first().waitFor();
   assert.equal(await directory.getByRole("heading", { name: names.narrator }).evaluate(node => node === document.activeElement), true);
   await directory.getByText("محطات معروفة دون خط مرسوم", { exact: false }).waitFor();
   await directory.getByText("استشهادات مشاركة الشخصية", { exact: true }).click();
@@ -250,12 +255,7 @@ async function importRoute(page) {
   assert.equal(await button(panel, "نشر المسودة").isDisabled(), true);
 }
 
-try {
-  await waitForServer();
-  const fixture = makeValleyRoutes();
-  const preview = await mutate({ operation: "preview-import", baseRevision: 0, dataset: fixture });
-  const imported = await mutate({ operation: "apply-import", baseRevision: 0, dataset: fixture, fingerprint: preview.fingerprint });
-  await mutate({ operation: "publish", baseRevision: imported.workspaceRevision });
+async function verifyWorkshop() {
   browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
   for (const [width, height] of [[1440, 900], [390, 844], [320, 640]]) await publicMap(width, height);
   for (const [width, height] of [[390, 844], [320, 640]]) await mobileEditor(width, height);
@@ -266,7 +266,22 @@ try {
   assert.deepEqual(geometry(await snapshot("draft"))[1], [40.66, 22.93]);
   await importRoute(desktop);
   assert.deepEqual(issues, []);
+  const draft = await snapshot("draft");
+  const published = await snapshot();
+  await writeFile(join(output, "fictional-browser.json"), JSON.stringify({ origin, browser: browser.version(), viewports: [1440, 390, 320],
+    workspace: draft.workspaceRevision, draft: draft.revision, published: published.revision, issues }, null, 2) + "\n");
   console.log(`Phase 09 browser checks passed in Chromium ${browser.version()}. Screenshots at ${output}.`);
+}
+
+try {
+  await waitForServer();
+  const fixture = makeValleyRoutes(true);
+  const preview = await mutate({ operation: "preview-import", baseRevision: 0, dataset: fixture });
+  const imported = await mutate({ operation: "apply-import", baseRevision: 0, dataset: fixture, fingerprint: preview.fingerprint });
+  await mutate({ operation: "publish", baseRevision: imported.workspaceRevision });
+  console.log(`Fictional QA Data at ${origin}`);
+  if (process.argv.includes("--manual")) await new Promise(ready => process.once("SIGINT", ready));
+  else await verifyWorkshop();
 } catch (error) {
   const pages = browser?.contexts().flatMap(context => context.pages()) ?? [];
   await Promise.allSettled(pages.map((page, index) => page.screenshot({ path: join(output, `failure-${index + 1}.png`), timeout: 7000 })));
