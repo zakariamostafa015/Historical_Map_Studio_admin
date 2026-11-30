@@ -18,7 +18,7 @@ import { regionFeatures } from "./region-features";
 import { HistoryPanel, RelatedHistory, type HistoryNavigation, type HistorySelection, type HistoryType } from "./history-browser";
 import { emptyRouteLines, routeFeatures } from "./route-features";
 import { TimelineControls, TimelineEventCards, UndatedTimeline, timelineYearText } from "./timeline-controls";
-import { JourneyControls, JourneyStory, useJourneyEnvironment } from "./journey-controls";
+import { JourneyControls, JourneyStory, JourneyTimelineCards, useJourneyEnvironment } from "./journey-controls";
 import { createJourneyPlayback } from "./journey-playback";
 import type { Position } from "../domain/data-values";
 
@@ -29,6 +29,8 @@ const noRegionMatches: RegionMatch[] = [];
 
 export function PublicMapWorkspace() {
   const [dataset, setDataset] = useState<StudioDataset | null>();
+  const [localEditor, setLocalEditor] = useState(false);
+  const [localDemo, setLocalDemo] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();
   const [focus, setFocus] = useState<LocationOverlay>();
   const [era, setEra] = useState<string>();
@@ -70,8 +72,8 @@ export function PublicMapWorkspace() {
   const mapRoutes = useMemo(() => timeline ? (year ? timeline.routes : [...timeline.routes, ...timeline.undatedRoutes])
     .map(entry => entry.record) : [], [timeline, year]);
   const bounds = useMemo(() => index ? timelineBounds(index.dates, calendar) : undefined, [index, calendar]);
-  const playback = useMemo(() => dataset && index ? createJourneyPlayback(dataset, index, calendar, mode, { ...facets, era }) : undefined,
-    [dataset, index, calendar, mode, facets, era]);
+  const playback = useMemo(() => dataset && index ? createJourneyPlayback(dataset, index, calendar, mode, { ...facets, era },
+    localEditor && localDemo) : undefined, [dataset, index, calendar, mode, facets, era, localEditor, localDemo]);
   useJourneyEnvironment(playback);
   const categories = useMemo(() => dataset ? [...new Set(dataset.collections.events.map(event => event.category))].sort() : [], [dataset]);
   const selected = records.find(record => record.id === selectedId);
@@ -106,7 +108,10 @@ export function PublicMapWorkspace() {
   useEffect(() => {
     const request = new AbortController();
     void readStudioSnapshot("published", request.signal).then(snapshot => {
-      if (!request.signal.aborted) setDataset(snapshot.dataset);
+      if (!request.signal.aborted) {
+        setDataset(snapshot.dataset);
+        setLocalEditor(process.env.NODE_ENV === "development" && snapshot.writable);
+      }
     }, () => {
       if (!request.signal.aborted) setDataset(null);
     });
@@ -223,7 +228,7 @@ export function PublicMapWorkspace() {
     },
   };
   const browsingDetails = !!(selected || selectedRegion || historySelection);
-  const relatedTimeline = year || era || facets.personId || facets.category || facets.routeConfidence ? timeline || undefined : undefined;
+  const relatedTimeline = year || era || facets.personIds || facets.category || facets.routeConfidence ? timeline || undefined : undefined;
 
   function closeHistory() {
     setHistory([]);
@@ -253,7 +258,7 @@ export function PublicMapWorkspace() {
     {atlas && <p className="map-location-alt" dir="ltr" lang="en">{atlas.title.en}</p>}
     {dataset && <RegionControls records={regions} matches={matches} filters={filters} onFilters={changeRegionFilters}
       timeline={<TimelineControls calendar={calendar} year={year} bounds={bounds} projected={!!year && anchor?.calendar !== calendar}
-        mode={mode} facets={facets} characters={dataset.collections.characters} categories={categories}
+        mode={mode} facets={facets} categories={categories}
         onCalendar={value => { playback?.reset(); setCalendarChoice(value); resetMapFocus(); }}
         onYear={value => {
           playback?.reset();
@@ -273,9 +278,14 @@ export function PublicMapWorkspace() {
     </div>}
     {playback && <JourneyControls playback={playback} year={year} onYear={selectJourneyYear} onStart={() => setShowRoutes(true)}
       onFit={points => setRouteFocus({ points })}
+      onPeople={personIds => { playback.reset(); setFacets(previous => ({ ...previous, personIds })); }}
+      demo={localEditor ? { label: "وضع تجربة الرحلات على الخريطة المحلية", enabled: localDemo,
+        onChange: enabled => { playback.reset(); setLocalDemo(enabled); } } : undefined}
       detailsOpen={browsingDetails || !!regionChoices} />}
     {dataset === undefined ? <p role="status">جارٍ تحميل الخريطة…</p> :
     <MapWorkspace labels={labels ?? undefined} appearances={appearances ?? undefined} atlasCamera={atlas?.initialCamera}
+      journeyStory={playback && <JourneyStory playback={playback} hidden={browsingDetails || !!regionChoices}
+        onEvent={event => chooseHistory({ collection: "events", id: event.id })} />}
       locationControl={{ active: false, records: timeline?.locations ?? noLocations, categoryRecords: records, styles: settings?.locationAppearance,
         aliases: dataset?.collections["location-names"], selectedId: selectedLocationInView ? selectedId : undefined,
         highlightedIds: placeHighlights, focus, onChoose: id => choose(id) }}
@@ -319,10 +329,9 @@ export function PublicMapWorkspace() {
     {timeline && year && <p className="map-region-status" role="status">
       <bdi>{timelineYearText(year)}</bdi> · الأحداث {timeline.events.length} · المسارات {timeline.routes.length} · المواقع {timeline.locations.length}
     </p>}
-    {playback && <JourneyStory playback={playback} hidden={browsingDetails || !!regionChoices}
-      onEvent={event => chooseHistory({ collection: "events", id: event.id })}
-      fallback={timeline && year && <TimelineEventCards events={timeline.events} year={year} onChoose={chooseHistory}
-        hidden={browsingDetails || !!regionChoices} />} />}
+    {playback && timeline && year && <JourneyTimelineCards playback={playback}>
+      <TimelineEventCards events={timeline.events} year={year} onChoose={chooseHistory} hidden={browsingDetails || !!regionChoices} />
+    </JourneyTimelineCards>}
     {timeline && <UndatedTimeline view={timeline} navigation={navigation} hidden={browsingDetails || !!regionChoices} />}
   </>;
 }

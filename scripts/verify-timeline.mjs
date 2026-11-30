@@ -103,12 +103,18 @@ try {
         await controls.getByText(/السنة المعروضة تقريبية/).waitFor();
         await calendar.selectOption("hijri");
         assert.equal(await input.inputValue(), "3");
-        await select("الشخصية").selectOption("abu-bakr-al-siddiq");
+        const people = page.locator(".map-journey-people");
+        await people.locator("summary").click();
+        const abuBakr = snapshot.dataset.collections.characters.find(person => person.id === "abu-bakr-al-siddiq");
+        for (const person of snapshot.dataset.collections.characters.filter(person => person.id !== abuBakr.id)) {
+          await people.getByRole("checkbox", { name: person.name.ar, exact: true }).uncheck();
+        }
         await countRoutes(1);
         await select("توثيق المسار").selectOption("documented");
         await countRoutes(0);
         await select("توثيق المسار").selectOption("");
-        await select("الشخصية").selectOption("");
+        await button(people, "تحديد جميع الشخصيات").click();
+        await people.locator("summary").click();
         await select("فئة الحدث").selectOption("battle");
         assert.equal(await button(cards, hijrah).count(), 0);
         await button(cards, uhud).click();

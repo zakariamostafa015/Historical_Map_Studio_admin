@@ -8,6 +8,7 @@ import type { StudioDataset, StudioRecord } from "./studio-data";
 export type TimelineMode = StudioRecord<"settings">["timelineMode"];
 export type TimelineFilters = RegionFilters & {
   personId?: string;
+  personIds?: readonly string[];
   category?: string;
   routeConfidence?: Route["confidence"];
 };
@@ -59,7 +60,9 @@ export function timelineBounds(dates: HistoricalDate[], calendar: HistoricalCale
 
 export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters: TimelineFilters, mode: TimelineMode, calendar: HistoricalCalendar) {
   const { collections, links, routes, stopsByRoute, relatedDatedPlaceIds } = index;
-  const { era, year, personId, category, routeConfidence } = filters;
+  const { era, year, personId, personIds, category, routeConfidence } = filters;
+  const selectedPeople = personIds ? new Set(personIds) : personId ? new Set([personId]) : undefined;
+  const matchesPerson = (id: string) => !selectedPeople || selectedPeople.has(id);
   const eraRegions = era ? new Set(collections.regions.filter(region => regionEraKey(region.era) === era).map(region => region.id)) : undefined;
   const matchesEra = (ids?: string[]) => !eraRegions || !!ids?.some(id => eraRegions.has(id));
   const timeOf = (date?: HistoricalDate) => timing(knownDate(date), year, mode, calendar);
@@ -75,11 +78,11 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
   }
 
   const events = entries(collections.events, event => (!category || event.category === category) && matchesEra(event.regionIds) &&
-    (!personId || !!links.participantsByEvent.get(event.id)?.some(row => row.personId === personId)))
+    (!selectedPeople || !!links.participantsByEvent.get(event.id)?.some(row => matchesPerson(row.personId))))
     .sort((a, b) => (a.years?.first ?? Infinity) - (b.years?.first ?? Infinity) || a.record.id.localeCompare(b.record.id, "en"));
-  const journeys = entries(routes, route => (!personId || route.personId === personId) && matchesEra(route.regionIds) &&
+  const journeys = entries(routes, route => matchesPerson(route.personId) && matchesEra(route.regionIds) &&
     (!routeConfidence || route.confidence === routeConfidence));
-  const associations = entries(collections["person-locations"], row => !era && (!personId || row.personId === personId));
+  const associations = entries(collections["person-locations"], row => !era && matchesPerson(row.personId));
   const contextPlaces = new Set<string>();
   const undatedContextPlaces = new Set<string>();
   function addPlaces(ids: Iterable<string>, time: TimelineTime) {
@@ -96,7 +99,7 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
   }
   for (const { record, time } of associations) addPlaces([record.locationId], time);
 
-  const restrictPlaces = !!(era || personId || category || routeConfidence);
+  const restrictPlaces = !!(era || selectedPeople || category || routeConfidence);
   const locations = collections.locations.filter(record => {
     const time = timeOf(record.validDuring);
     if (restrictPlaces && !contextPlaces.has(record.id)) return false;

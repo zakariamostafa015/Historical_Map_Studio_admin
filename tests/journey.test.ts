@@ -4,7 +4,7 @@ import { validateDataset } from "../src/domain/data-validation";
 import type { HistoricalDate } from "../src/domain/data-values";
 import { journeyTracks, planJourneyYear, sampleJourney, startJourney, tickJourney } from "../src/domain/journey";
 import { deriveTimeline, timelineBounds, timelineIndex, type TimelineMode } from "../src/domain/timeline";
-import { routeFeatures } from "../src/map/route-features";
+import { routeFeatures, routeMapData } from "../src/map/route-features";
 import { studioSeed } from "../src/services/studio/seed";
 import { makeValleyRoutes, routeMetadata, valleyRouteIds as ids } from "./fixtures/route-scenarios";
 
@@ -31,9 +31,60 @@ test("the starter journeys play as two offset routes with one sourced year-level
   for (const [id, sample] of samples) {
     assert.ok(sample.marker);
     assert.equal(sample.ends.size, 1);
-    assert.ok(sample.ends.get(`${id}-leg-1`)?.point);
+    assert.deepEqual(sample.ends.get(`${id}-leg-1`)?.point, sample.marker.point);
+    const routeLine = lines.find(line => line.id === sample.marker?.segmentId)!;
+    const end = sample.ends.get(String(routeLine.id))!;
+    const prefix = [...routeLine.geometry.coordinates.slice(0, end.vertex + 1), end.point!];
+    const combined = routeMapData({ type: "FeatureCollection", features: [
+      { ...routeLine, geometry: { type: "LineString", coordinates: prefix } },
+    ] }, [{ id, personId: tracks.get(id)!.route.personId, ...sample.marker,
+      color: routeLine.properties.color, offset: routeLine.properties.offset }]);
+    assert.deepEqual(combined.features[1].geometry.coordinates, combined.features[0].geometry.coordinates.at(-1));
+  }
+  const later = sampleJourney(plan, 3_200);
+  assert.notDeepEqual(later.get(plan.tracks[0].route.id)?.marker?.point, samples.get(plan.tracks[0].route.id)?.marker?.point);
+  assert.deepEqual(sampleJourney(plan, 450), samples);
+  for (const track of plan.tracks) {
+    const stop = track.stages.find(stage => stage.kind === "stop")!;
+    const held = sampleJourney(plan, stop.start + 1_000).get(track.route.id)!;
+    assert.equal(held.currentStop?.id, "location-thawr-cave");
+    assert.ok(held.currentStop.citationIds.length);
+    assert.equal(held.marker?.stopped, true);
   }
   assert.deepEqual(studioSeed, before);
+});
+
+test("temporary playback queues same-year journeys per person and leaves other characters independent", () => {
+  const dataset = makeValleyRoutes();
+  const rows = dataset.collections;
+  const narrator = rows.routes.find(route => route.id === ids.narrator)!;
+  const scribe = rows.routes.find(route => route.id === ids.scribe)!;
+  const alternate = rows.routes.find(route => route.id === ids.alternate)!;
+  const day = (day: number): HistoricalDate => ({ ...date(6), date: { precision: "day", year: 6, month: 2, day } });
+  narrator.date = day(2);
+  alternate.date = day(5);
+  assert.equal(journeyTracks(rows).size, 0);
+  const before = structuredClone(dataset);
+  const index = timelineIndex(rows);
+  const view = deriveTimeline(index, { year: hijri(6), personIds: [narrator.personId, scribe.personId] }, "year-snapshot", "hijri");
+  const plan = planJourneyYear(view, journeyTracks(rows, true), new Set());
+  const first = plan.tracks.find(track => track.route.id === narrator.id)!;
+  const other = plan.tracks.find(track => track.route.id === scribe.id)!;
+  const then = plan.tracks.find(track => track.route.id === alternate.id)!;
+  assert.equal(first.start, 0);
+  assert.equal(other.start, 0);
+  assert.ok(then.start > first.duration);
+  const opening = sampleJourney(plan, 100);
+  assert.ok(opening.get(narrator.id)?.marker);
+  assert.ok(opening.get(scribe.id)?.marker);
+  assert.equal(opening.get(alternate.id)?.status, "upcoming");
+  assert.equal(opening.get(alternate.id)?.ends.size, 0);
+  const later = sampleJourney(plan, then.start + 100);
+  assert.equal(later.get(narrator.id)?.status, "completed");
+  assert.equal(later.get(narrator.id)?.marker, undefined);
+  assert.ok(later.get(alternate.id)?.marker);
+  assert.equal(later.has(ids.return), false);
+  assert.deepEqual(dataset, before);
 });
 
 test("a drawn route after an unknown gap has its own trace and starts with a separate marker", () => {

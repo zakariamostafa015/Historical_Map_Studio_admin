@@ -151,7 +151,7 @@
 .admin-citations li { margin-block: .25rem; }
 .admin-text-link { text-decoration: underline; text-underline-offset: .15em; }
 .admin-style-comparison { margin-block-end: .55rem; }
-.admin-map .admin-style-comparison ~ .map-viewport { height: max(25rem, calc(100svh - 19.75rem)); }
+.admin-map .admin-style-comparison ~ .map-journey-container .map-viewport { height: max(25rem, calc(100svh - 19.75rem)); }
 .admin-style-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
 .admin-style-font { grid-column: 1 / -1; }
 .admin-style-fields input[type="number"] { min-height: 44px; }
@@ -178,7 +178,7 @@
 @media (max-width: 959px) {
   .admin-layout { display: block; }
   .admin-map .map-viewport { height: clamp(18rem, calc(100svh - 13rem), 36rem); }
-  .admin-map .admin-style-comparison ~ .map-viewport { height: clamp(15rem, calc(100svh - 23rem), 36rem); }
+  .admin-map .admin-style-comparison ~ .map-journey-container .map-viewport { height: clamp(15rem, calc(100svh - 23rem), 36rem); }
 }
 
 @media (max-width: 480px) {

@@ -50,6 +50,12 @@ function dayBoundary(point: DatePoint, calendar: HistoricalCalendar, last: boole
   return last ? end : start;
 }
 
+export function historicalDateStart(date: HistoricalDate) {
+  if (date.kind === "unknown") return Infinity;
+  const start = date.kind === "point" ? date.date : date.start;
+  return validHistoricalYear(start.year) ? dayBoundary(start, date.calendar, false) : Infinity;
+}
+
 function convert(first: DatePoint, last: DatePoint, source: HistoricalCalendar, target: HistoricalCalendar): HistoricalYearSpan {
   return { first: yearAt(dayBoundary(first, source, false), target), last: yearAt(dayBoundary(last, source, true), target) };
 }

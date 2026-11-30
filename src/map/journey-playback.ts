@@ -1,13 +1,12 @@
 import type { Position } from "../domain/data-values";
 import type { HistoricalCalendar, HistoricalYear } from "../domain/historical-year";
-import { journeyTracks, planJourneyYear, sampleJourney, startJourney, tickJourney, type JourneyCursor, type JourneyYear } from "../domain/journey";
+import { journeyTracks, planJourneyYear, sampleJourney, startJourney, tickJourney, type JourneyCursor, type JourneyYear, type RouteSample } from "../domain/journey";
 import type { StudioDataset } from "../domain/studio-data";
 import { deriveTimeline, timelineBounds, type TimelineFilters, type TimelineMode, type timelineIndex } from "../domain/timeline";
 import { inLocationMap } from "./location-layers";
-import { routeFeatures, type RouteLine, type RouteLines } from "./route-features";
+import { routeFeatures, routeMapData, type JourneyMarker, type RouteLine, type RouteMapData } from "./route-features";
 
-export type JourneyMarker = { id: string; point: Position; direction: [Position, Position]; color: string; offset: number };
-type JourneyFrame = { lines: RouteLines; markers: JourneyMarker[] };
+type JourneyFrame = { data: RouteMapData; follow?: Position };
 type Speed = 0.5 | 1 | 2;
 type JourneySnapshot = {
   cursor?: JourneyCursor;
@@ -15,19 +14,27 @@ type JourneySnapshot = {
   speed: Speed;
   reducedMotion: boolean;
   hidden: ReadonlySet<string>;
+  hiddenPeople: ReadonlySet<string>;
+  followPersonId?: string;
+  followSuspended: boolean;
+  samples: ReadonlyMap<string, RouteSample>;
   notices: { routeId: string; label: string }[];
 };
 
 export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<typeof timelineIndex>, calendar: HistoricalCalendar,
-  mode: TimelineMode, filters: Omit<TimelineFilters, "year">) {
+  mode: TimelineMode, filters: Omit<TimelineFilters, "year">, preview = false) {
   const bounds = timelineBounds(index.dates, calendar);
-  const tracks = journeyTracks(dataset.collections);
+  const tracks = journeyTracks(dataset.collections, preview);
+  const people = dataset.collections.characters.filter(person => !filters.personIds || filters.personIds.includes(person.id));
+  const owner = new Map(index.routes.map(route => [route.id, route.personId]));
   const views = new Set<() => void>();
   const frames = new Set<() => void>();
   const hidden = new Set<string>();
+  const hiddenPeople = new Set<string>();
+  const routeHidden = (id: string) => hidden.has(id) || hiddenPeople.has(owner.get(id) ?? "");
   let cursor: JourneyCursor | undefined;
   let plan: JourneyYear | undefined;
-  let lines: RouteLines | undefined;
+  let lines: ReturnType<typeof routeFeatures> | undefined;
   let speed: Speed = 1;
   let reducedMotion = false;
   let frame: JourneyFrame | undefined;
@@ -36,7 +43,11 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
   let lastUpdate = -Infinity;
   let lastMapUpdate = -Infinity;
   let onYear: ((year: HistoricalYear) => void) | undefined;
-  let snapshot: JourneySnapshot = { speed, reducedMotion, hidden: new Set(), notices: [] };
+  let resumeAfterScrub: boolean | undefined;
+  let followPersonId: string | undefined;
+  let followSuspended = false;
+  let snapshot: JourneySnapshot = { speed, reducedMotion, hidden: new Set(), hiddenPeople: new Set(), followSuspended,
+    samples: new Map(), notices: [] };
   const initial = snapshot;
 
   function loadYear(next: JourneyCursor) {
@@ -51,31 +62,40 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     const updateView = force || now - lastUpdate >= 80;
     if (!updateMap && !updateView) return;
     const samples = cursor && plan ? sampleJourney(plan, cursor.elapsed) : undefined;
-    if (updateMap && samples && lines) {
+    if (updateMap && samples && lines && plan) {
       const markers: JourneyMarker[] = [];
       const features: RouteLine[] = [];
       for (const line of lines.features) {
         const { routeId, color, offset } = line.properties;
-        if (hidden.has(routeId)) continue;
+        if (routeHidden(routeId)) continue;
         const sample = samples.get(routeId);
-        if (!sample || reducedMotion) {
+        if (reducedMotion) {
           features.push(line);
+          continue;
+        }
+        if (!sample) {
+          if (plan.staticRouteIds.has(routeId)) features.push({ ...line, properties: { ...line.properties, journeyState: "completed" } });
           continue;
         }
         const segmentId = String(line.id);
         const marker = sample.marker;
-        if (marker?.segmentId === segmentId) markers.push({ id: routeId, point: marker.point, direction: marker.direction, color, offset });
+        if (marker?.segmentId === segmentId && inLocationMap(marker.point)) markers.push({
+          id: routeId, personId: owner.get(routeId) ?? "", ...marker, color, offset,
+        });
         const end = sample.ends.get(segmentId);
         if (!end) continue;
+        const properties: RouteLine["properties"] = { ...line.properties,
+          journeyState: sample.activeSegment === segmentId && sample.stage?.kind !== "gap" ? "drawing" : "completed" };
         if (end.vertex === line.geometry.coordinates.length - 1) {
-          features.push(line);
+          features.push({ ...line, properties });
           continue;
         }
         const coordinates = line.geometry.coordinates.slice(0, end.vertex + 1);
         if (end.point) coordinates.push(end.point);
-        if (coordinates.length > 1) features.push({ ...line, geometry: { type: "LineString", coordinates } });
+        if (coordinates.length > 1) features.push({ ...line, properties, geometry: { type: "LineString", coordinates } });
       }
-      frame = { lines: { type: "FeatureCollection", features }, markers };
+      frame = { data: routeMapData({ type: "FeatureCollection", features }, markers),
+        follow: cursor?.status === "playing" && !followSuspended ? markers.find(marker => marker.personId === followPersonId && !marker.stopped)?.point : undefined };
     } else if (updateMap) frame = undefined;
     if (updateMap) {
       lastMapUpdate = now;
@@ -84,12 +104,13 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     if (!updateView) return;
     lastUpdate = now;
     const notices = [...samples ?? []].flatMap(([routeId, sample]) => {
-      if (!sample.stage || hidden.has(routeId)) return [];
+      if (!sample.stage || routeHidden(routeId)) return [];
       const label = sample.stage.kind === "stop" ? `محطة موثّقة: ${sample.stage.name}`
         : ["فجوة غير مرسومة", [sample.stage.from, sample.stage.to].filter(Boolean).join(" ← ")].filter(Boolean).join(" · ");
       return [{ routeId, label }];
     });
-    snapshot = { cursor, plan, speed, reducedMotion, hidden: new Set(hidden), notices };
+    snapshot = { cursor, plan, speed, reducedMotion, hidden: new Set(hidden), hiddenPeople: new Set(hiddenPeople),
+      followPersonId, followSuspended, samples: samples ?? new Map(), notices };
     for (const listener of views) listener();
   }
 
@@ -122,17 +143,26 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     update(true);
   }
 
+  function resume() {
+    if (cursor?.status !== "paused") return;
+    clearTick();
+    cursor = { ...cursor, status: "playing" };
+    update(true);
+    raf = requestAnimationFrame(tick);
+  }
+
   return {
     calendar, bounds,
-    index,
+    index, people, dataset, preview,
     getSnapshot: () => snapshot,
     getServerSnapshot: () => initial,
     getFrame: () => frame,
     subscribe(listener: () => void) { views.add(listener); return () => { views.delete(listener); }; },
     subscribeFrame(listener: () => void) { frames.add(listener); return () => { frames.delete(listener); }; },
     start(year: number, replay: boolean, setYear: (year: HistoricalYear) => void) {
-      if (!bounds || year < bounds.first || year > bounds.last) return;
+      if (!bounds || year < bounds.first || year > bounds.last || filters.personIds?.length === 0) return;
       clearTick();
+      resumeAfterScrub = undefined;
       cursor = startJourney(year, replay);
       onYear = setYear;
       const view = loadYear(cursor);
@@ -140,16 +170,20 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
       update(true);
       raf = requestAnimationFrame(tick);
       const current = new Set(view.routes.filter(entry => entry.time === "current").map(entry => entry.record.id));
-      return lines?.features.flatMap(({ properties, geometry }) => current.has(properties.routeId) && !hidden.has(properties.routeId)
+      return lines?.features.flatMap(({ properties, geometry }) => current.has(properties.routeId) && !routeHidden(properties.routeId)
         ? (geometry.coordinates as Position[]).filter(inLocationMap) : []);
     },
     pause,
-    resume() {
-      if (cursor?.status !== "paused") return;
-      clearTick();
-      cursor = { ...cursor, status: "playing" };
-      update(true);
-      raf = requestAnimationFrame(tick);
+    resume,
+    beginScrub() {
+      if (!cursor || resumeAfterScrub !== undefined) return;
+      resumeAfterScrub = cursor.status === "playing";
+      pause();
+    },
+    endScrub() {
+      const restart = resumeAfterScrub;
+      resumeAfterScrub = undefined;
+      if (restart && !document.hidden) resume();
     },
     seek(time: number) {
       if (!cursor || !plan) return;
@@ -160,6 +194,7 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     },
     reset() {
       clearTick();
+      resumeAfterScrub = undefined;
       cursor = undefined;
       plan = undefined;
       lines = undefined;
@@ -177,6 +212,20 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     },
     toggleRoute(id: string) {
       if (!hidden.delete(id)) hidden.add(id);
+      update(true);
+    },
+    togglePerson(id: string) {
+      if (!hiddenPeople.delete(id)) hiddenPeople.add(id);
+      update(true);
+    },
+    setFollow(id?: string) {
+      followPersonId = id;
+      followSuspended = false;
+      update(true);
+    },
+    suspendFollow() {
+      if (!followPersonId || followSuspended) return;
+      followSuspended = true;
       update(true);
     },
   };
