@@ -1,8 +1,8 @@
 import { useDeferredValue, useState } from "react";
 import { confidenceNames, historicalDateText } from "../domain/history-presentation";
-import type { RegionFilters } from "../domain/regions";
-import { illustrativeRouteWarning, legDisplayConfidence, routeIndex, routeInterpretationNames, routeLegs, routeMatch, travelModeNames, type Route } from "../domain/routes";
+import { illustrativeRouteWarning, legDisplayConfidence, routeIndex, routeInterpretationNames, routeLegs, travelModeNames, type Route } from "../domain/routes";
 import type { StudioDataset } from "../domain/studio-data";
+import type { TimelineView } from "../domain/timeline";
 import { HistoricalEvidence } from "../shared/historical-evidence";
 import type { HistoryNavigation } from "./history-browser";
 
@@ -14,37 +14,36 @@ export function RouteList({ routes, onChoose }: { routes: Route[]; onChoose: His
   </li>)}</ul>;
 }
 
-export function RouteDirectory({ dataset, filters, ids, onChoose }: {
-  dataset: StudioDataset; filters: RegionFilters; ids?: string[]; onChoose: HistoryNavigation["onChoose"];
+export function RouteDirectory({ dataset, timeline, hasYear, ids, onChoose }: {
+  dataset: StudioDataset; timeline: TimelineView; hasYear: boolean; ids?: string[]; onChoose: HistoryNavigation["onChoose"];
 }) {
   const [query, setQuery] = useState("");
   const normalize = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[\p{M}ـ]/gu, "").replace(/[أإآٱ]/g, "ا").trim();
   const search = useDeferredValue(normalize(query));
   const people = new Map(dataset.collections.characters.map(person => [person.id, person.name]));
   const routes = dataset.collections.routes.filter(route => route.visible && (!ids || ids.includes(route.id)));
-  const results = routes.filter(route => [route.id, route.title.ar, route.title.en, people.get(route.personId)?.ar, people.get(route.personId)?.en]
-    .some(value => value && normalize(value).includes(search)));
-  const dated = results.filter(route => route.date.certainty !== "unknown" && routeMatch(route, dataset.collections.regions, filters).matches);
-  const undated = results.filter(route => route.date.certainty === "unknown");
+  const matches = new Set(routes.filter(route => [route.id, route.title.ar, route.title.en, people.get(route.personId)?.ar,
+    people.get(route.personId)?.en].some(value => value && normalize(value).includes(search))).map(route => route.id));
+  const dated = timeline.routes.flatMap(({ record }) => matches.has(record.id) ? [record] : []);
+  const undated = timeline.undatedRoutes.flatMap(({ record }) => matches.has(record.id) ? [record] : []);
   return <div className="map-location-list">
     {!!routes.length && <label>البحث في المسارات
       <input type="search" dir="auto" value={query} onChange={event => setQuery(event.target.value)} />
     </label>}
     {dated.length > 0 && <RouteList routes={dated} onChoose={onChoose} />}
     {undated.length > 0 && <section><h3>مسارات غير مؤرخة</h3>
-      {filters.year && <p>تظل هذه المسارات متاحة للقراءة خارج نتائج السنة المختارة.</p>}
+      {hasYear && <p>تظل هذه المسارات متاحة للقراءة خارج نتائج السنة المختارة.</p>}
       <RouteList routes={undated} onChoose={onChoose} />
     </section>}
     {!dated.length && !undated.length && <p>{routes.length ? "لا توجد مسارات تطابق البحث والفترة." : "لا توجد مسارات منشورة."}</p>}
   </div>;
 }
 
-export function RouteDetails({ route, dataset, filters, navigation, onFocus }: {
-  route: Route; dataset: StudioDataset; filters: RegionFilters; navigation: HistoryNavigation; onFocus?: () => void;
+export function RouteDetails({ route, dataset, inView, estimated, navigation, onFocus }: {
+  route: Route; dataset: StudioDataset; inView: boolean; estimated?: boolean; navigation: HistoryNavigation; onFocus?: () => void;
 }) {
   const index = routeIndex(dataset.collections);
   const legs = routeLegs(route, index);
-  const match = routeMatch(route, dataset.collections.regions, filters);
   const person = dataset.collections.characters.find(row => row.id === route.personId);
   const events = new Map(dataset.collections.events.map(event => [event.id, event]));
   const eventLinks = dataset.collections["route-event-links"].filter(link => link.routeId === route.id);
@@ -61,15 +60,15 @@ export function RouteDetails({ route, dataset, filters, navigation, onFocus }: {
   };
   return <>
     <p><bdi>{historicalDateText(route.date)}</bdi> · {routeInterpretationNames[route.interpretation]} · {confidenceNames[route.confidence]}</p>
-    {match.time === "estimated" && <p>مطابقة السنة تقريبية في التقويم الآخر.</p>}
-    {!match.matches && <p>هذا المسار خارج نتائج الفترة الحالية.</p>}
+    {estimated && <p>مطابقة السنة تقريبية في التقويم الآخر.</p>}
+    {!inView && <p>هذا المسار خارج نتائج الفترة الحالية.</p>}
     {illustrative && <p className="map-route-warning">{illustrativeRouteWarning}</p>}
     {route.movementContext && <p dir="auto">{route.movementContext.ar}</p>}
     {route.explanation && <p dir="auto">{route.explanation.ar}</p>}
     {person && <button type="button" className="map-action" onClick={() => navigation.onChoose({ collection: "characters", id: person.id })}>
       <span className="map-character-color" style={{ backgroundColor: person.color }} aria-hidden="true" /> <bdi>{person.name.ar}</bdi>
     </button>}
-    {onFocus && match.matches && <button type="button" className="map-action" onClick={onFocus}>إظهار المسار على الخريطة</button>}
+    {onFocus && inView && <button type="button" className="map-action" onClick={onFocus}>إظهار المسار على الخريطة</button>}
     <details className="map-history-claims"><summary>استشهادات السياق والتاريخ</summary><HistoricalEvidence ids={route.citationIds} dataset={dataset} /></details>
     <details className="map-history-claims"><summary>استشهادات مشاركة الشخصية</summary>
       <HistoricalEvidence ids={route.participationCitationIds ?? []} dataset={dataset} />

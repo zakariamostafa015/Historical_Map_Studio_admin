@@ -94,6 +94,13 @@
   background: var(--color-paper);
 }
 .map-region-form input { inline-size: 6em; }
+.map-timeline-year { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem .65rem; min-inline-size: 0; }
+.map-timeline-controls { align-items: end; }
+.map-timeline-controls label { min-inline-size: 0; max-inline-size: 100%; }
+.map-timeline-controls select { max-inline-size: 100%; }
+.map-timeline-card + .map-timeline-card { border-block-start: 1px solid var(--color-rule); padding-block-start: .45rem; }
+.map-timeline-card > p { margin-block: .25rem; }
+.map-undated-timeline summary { display: list-item; inline-size: fit-content; cursor: pointer; }
 .map-region-hint { flex: 1 0 100%; }
 .map-region-status, .map-region-legend { font-size: .85rem; color: var(--color-muted); }
 .map-region-legend li::before { content: ""; display: inline-block; inline-size: 1.1em; margin-inline-end: .25em; border-block-start: 2px dashed #3f5743; }
@@ -165,6 +172,7 @@
   overflow-wrap: anywhere;
 }
 .map-location-details .map-location-actions { justify-content: space-between; }
+.map-location-details[hidden] { display: none; }
 .map-location-details > .map-action { justify-self: start; }
 .map-location-details h2 { font-size: 1.2rem; }
 .map-location-details h3 { font-weight: 600; }

@@ -90,6 +90,7 @@ export function createLocationLayers(map: MapLibre) {
   let current: ReturnType<typeof locationFeatures> | undefined;
   let selected: string | undefined;
   let hovered: string | undefined;
+  let related: readonly string[] | undefined;
   let highlightedIds: string[] = [];
 
   function updateActive() {
@@ -99,8 +100,11 @@ export function createLocationLayers(map: MapLibre) {
     }
     highlightedIds = [];
     const features = [];
-    for (const [id, state] of [[hovered, "hovered"], [selected, "selected"]] as const) {
-      if (!id || (state === "hovered" && id === selected)) continue;
+    const activeIds = new Map<string, "hovered" | "selected">();
+    if (hovered) activeIds.set(hovered, "hovered");
+    for (const id of related ?? []) activeIds.set(id, "selected");
+    if (selected) activeIds.set(selected, "selected");
+    for (const [id, state] of activeIds) {
       highlightedIds.push(id);
       map.setFeatureState({ source: pointSource, id }, { active: true });
       map.setFeatureState({ source: areaSource, id }, { active: true });
@@ -122,9 +126,10 @@ export function createLocationLayers(map: MapLibre) {
       map.getSource<GeoJSONSource>(uncertaintySource)?.setData(features.uncertainty);
       updateActive();
     },
-    setSelection(id?: string) {
-      if (selected === id) return;
+    setSelection(id?: string, highlights?: readonly string[]) {
+      if (selected === id && related === highlights) return;
       selected = id;
+      related = highlights;
       updateActive();
     },
     hover(point?: [number, number]) {

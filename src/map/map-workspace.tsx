@@ -34,11 +34,13 @@ export type MapSelection = { coordinates: Coordinates; name?: string };
 type LocationMapControl = {
   active: boolean;
   records: HistoricalLocation[];
+  categoryRecords?: HistoricalLocation[];
   styles?: LocationStyleSettings;
   aliases?: StudioRecord<"location-names">[];
   overlays?: LocationOverlay[];
   vertices?: Coordinates[];
   selectedId?: string;
+  highlightedIds?: readonly string[];
   focus?: LocationOverlay;
   capture?: boolean;
   dragPoint?: Coordinates;
@@ -123,7 +125,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   const regionEnabled = !!regionControl;
   const regionCapture = !!regionControl?.onCapture;
   const { capture: locationCapture, dragPoint, records = emptyRecords, overlays = emptyOverlays, vertices = emptyVertices,
-    focus, styles, aliases, selectedId } = locationControl ?? {};
+    focus, styles, aliases, selectedId, highlightedIds, categoryRecords = records } = locationControl ?? {};
   const routeCapture = !!routeControl?.onCapture;
   const capture = locationCapture || regionCapture || routeCapture;
   const { lines: routeLines, focus: routeFocus, handles: routeHandles } = routeControl ?? {};
@@ -137,8 +139,8 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
     : emptyRegionFeatures, [regionBoundaries, regionZoom]);
   const chooseRegionLabel = useCallback((id: string) => regionRef.current?.onChoose([id]), []);
   const overlayKinds = [...new Set(overlays.map(overlay => overlay.kind))];
-  const categories = useMemo(() => Array.from(new Set(records.map(record => record.featureType)))
-    .sort((a, b) => categoryName(a).localeCompare(categoryName(b), "ar")), [records]);
+  const categories = useMemo(() => Array.from(new Set(categoryRecords.map(record => record.featureType)))
+    .sort((a, b) => categoryName(a).localeCompare(categoryName(b), "ar")), [categoryRecords]);
   const currentCategory = categories.includes(category) ? category : "";
   const filtered = useMemo(() => currentCategory ? records.filter(record => record.featureType === currentCategory) : records,
     [currentCategory, records]);
@@ -156,7 +158,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   useEffect(() => { regionRef.current = regionControl; }, [regionControl]);
   useEffect(() => { routeRef.current = routeControl; }, [routeControl]);
   useEffect(() => { mapClickId.current++; }, [filtered, showLocations]);
-  useEffect(() => { mapClickId.current++; }, [regionBoundaries, regionCapture]);
+  useEffect(() => { mapClickId.current++; }, [regionBoundaries, regionCapture, locationData, routeLines]);
   useEffect(() => { mapClickId.current++; }, [routeLines, routeCapture]);
 
   const copy = useCallback(async (coordinates: Coordinates) => {
@@ -263,8 +265,8 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   }, [mapState, loadedMap, locationEnabled, locationData]);
 
   useEffect(() => {
-    if (mapState === "ready") loadedMap?.selectLocation(capture ? undefined : selectedId);
-  }, [mapState, loadedMap, capture, selectedId]);
+    if (mapState === "ready") loadedMap?.selectLocation(capture ? undefined : selectedId, capture ? undefined : highlightedIds);
+  }, [mapState, loadedMap, capture, selectedId, highlightedIds]);
 
   useEffect(() => {
     if (mapState === "ready" && locationEnabled) loadedMap?.setLocationPreview(overlays.filter(overlay => overlay.kind === "modern"), vertices);
@@ -360,6 +362,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
       )}
       <div className="map-viewport" data-raster-status={ready ? rasterStatus : mapState}
         data-region-boundary-count={visibleRegions.features.length}
+        data-route-count={new Set(routeLines?.features.map(line => line.properties.routeId)).size}
         data-zoom={view?.zoom} data-bearing={view?.bearing} data-center={view && formatCoordinates(view.center)}>
         <div className="map-canvas" ref={container} />
         {ready && loadedMap && labelPreview &&

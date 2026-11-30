@@ -25,6 +25,7 @@ export function historyLinks(rows: Collections) {
     eventsByPlace: group(rows["event-locations"], row => row.locationId),
     peopleByPlace: group(rows["person-locations"], row => row.locationId),
     placesByPerson: group(rows["person-locations"], row => row.personId),
+    routesByEvent: group(rows["route-event-links"], row => row.eventId),
     eventsByRegion: group(rows.events.flatMap(event => (event.regionIds ?? []).map(regionId => ({ regionId, eventId: event.id }))),
       row => row.regionId),
   };

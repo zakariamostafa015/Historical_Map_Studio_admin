@@ -2,31 +2,37 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rasterByMode } from "../domain/appearance";
-import { historyLinks } from "../domain/history-links";
+import { historicalYearAnchor, historicalYearAtAnchor, validHistoricalYear, type HistoricalCalendar } from "../domain/historical-year";
 import type { StudioDataset } from "../domain/studio-data";
+import { deriveTimeline, timelineBounds, timelineIndex, type TimelineFilters, type TimelineMode } from "../domain/timeline";
 import { readStudioSnapshot } from "../services/studio/client-transport";
 import { mapLabels } from "../services/studio/map-labels";
 import { MapWorkspace } from "./map-workspace";
 import { LocationDetails } from "./location-browser";
 import type { LocationOverlay } from "./location-features";
 import { inLocationMap } from "./location-layers";
-import { displayRegionBoundary, matchingRegions, type RegionFilters } from "../domain/regions";
+import { displayRegionBoundary, matchingRegions, type RegionFilters, type RegionMatch } from "../domain/regions";
 import { RegionControls, RegionDetails, RegionList } from "./region-browser";
 import { regionFeatures } from "./region-features";
-import { HistoryPanel, RelatedHistory, type HistorySelection, type HistoryType } from "./history-browser";
-import { routeMatch } from "../domain/routes";
+import { HistoryPanel, RelatedHistory, type HistoryNavigation, type HistorySelection, type HistoryType } from "./history-browser";
 import { emptyRouteLines, routeFeatures } from "./route-features";
+import { TimelineControls, TimelineEventCards, UndatedTimeline, timelineYearText } from "./timeline-controls";
 import type { Position } from "../domain/data-values";
 
 const noLocations: StudioDataset["collections"]["locations"] = [];
 const noRegions: StudioDataset["collections"]["regions"] = [];
 const noLabelStyles: StudioDataset["collections"]["label-styles"] = [];
+const noRegionMatches: RegionMatch[] = [];
 
 export function PublicMapWorkspace() {
   const [dataset, setDataset] = useState<StudioDataset | null>();
   const [selectedId, setSelectedId] = useState<string>();
   const [focus, setFocus] = useState<LocationOverlay>();
-  const [regionFilters, setRegionFilters] = useState<RegionFilters>({});
+  const [era, setEra] = useState<string>();
+  const [facets, setFacets] = useState<Omit<TimelineFilters, "year" | "era">>({});
+  const [calendarChoice, setCalendarChoice] = useState<HistoricalCalendar>();
+  const [anchor, setAnchor] = useState<{ day: number; calendar: HistoricalCalendar }>();
+  const [modeChoice, setModeChoice] = useState<TimelineMode>();
   const [regionLanguage, setRegionLanguage] = useState<"ar" | "en">("ar");
   const [regionId, setRegionId] = useState<string>();
   const [linkedRegion, setLinkedRegion] = useState(false);
@@ -47,24 +53,47 @@ export function PublicMapWorkspace() {
   const historyReturn = useRef<{ placeId?: string; regionId?: string } | null>(null);
   const focusOrigin = useRef<HTMLElement | null>(null);
   const records = dataset?.collections.locations ?? noLocations;
-  const atlas = dataset?.collections.settings[0]?.atlasDisplay;
+  const settings = dataset?.collections.settings[0];
+  const atlas = settings?.atlasDisplay;
+  const calendar = calendarChoice ?? settings?.calendar ?? "hijri";
+  const mode = modeChoice ?? settings?.timelineMode ?? "historical-progress";
+  const year = useMemo(() => {
+    const projected = anchor && historicalYearAtAnchor(anchor.day, calendar);
+    return projected && validHistoricalYear(projected.year) ? projected : undefined;
+  }, [anchor, calendar]);
+  const filters = useMemo(() => ({ ...facets, era, year }), [facets, era, year]);
+  const index = useMemo(() => dataset && timelineIndex(dataset.collections), [dataset]);
+  const timeline = useMemo(() => index && deriveTimeline(index, filters, mode, calendar), [index, filters, mode, calendar]);
+  const mapRoutes = useMemo(() => timeline ? (year ? timeline.routes : [...timeline.routes, ...timeline.undatedRoutes])
+    .map(entry => entry.record) : [], [timeline, year]);
+  const bounds = useMemo(() => index ? timelineBounds(index.dates, calendar) : undefined, [index, calendar]);
+  const categories = useMemo(() => dataset ? [...new Set(dataset.collections.events.map(event => event.category))].sort() : [], [dataset]);
   const selected = records.find(record => record.id === selectedId);
+  const selectedLocationInView = !!(selected && timeline?.locations.includes(selected));
   const labels = useMemo(() => dataset && mapLabels(dataset.collections.maps), [dataset]);
   const appearances = useMemo(() => dataset && rasterByMode(dataset), [dataset]);
   const regions = dataset?.collections.regions ?? noRegions;
   const regionStyles = dataset?.collections["label-styles"] ?? noLabelStyles;
-  const matches = useMemo(() => matchingRegions(regions, regionFilters), [regions, regionFilters]);
+  const matches = timeline?.regions ?? noRegionMatches;
   const regionData = useMemo(() => regionFeatures(matches, regionStyles), [matches, regionStyles]);
   const filteredRegion = matches.find(({ record }) => record.id === regionId);
-  const selectedRegion = filteredRegion ?? (linkedRegion ? matchingRegions(regions.filter(record => record.id === regionId), {})[0] : undefined);
+  const selectedRegion = filteredRegion ?? (regionId ? matchingRegions(regions.filter(record => record.id === regionId), {})[0] : undefined);
   const regionGeometry = filteredRegion && displayRegionBoundary(filteredRegion.record);
   const listed = regionChoices === "all" ? matches : matches.filter(({ record }) => regionChoices?.includes(record.id));
-  const links = useMemo(() => dataset && historyLinks(dataset.collections), [dataset]);
+  const links = index?.links;
   const historySelection = history.at(-1);
   const routeSelected = historySelection?.collection === "routes" ? historySelection.id : undefined;
-  const routeData = useMemo(() => dataset && (showRoutes || routeSelected) ? routeFeatures(dataset,
-    dataset.collections.routes.filter(route => route.visible && routeMatch(route, regions, regionFilters).matches), routeSelected)
-    : emptyRouteLines, [dataset, regions, regionFilters, routeSelected, showRoutes]);
+  const eventSelected = historySelection?.collection === "events" ? historySelection.id : undefined;
+  const highlightedEventId = eventSelected && !selected && !selectedRegion && timeline?.events.some(entry => entry.record.id === eventSelected)
+    ? eventSelected : undefined;
+  const placeHighlights = useMemo(() => highlightedEventId ? links?.placesByEvent.get(highlightedEventId)?.map(row => row.locationId)
+    : undefined, [highlightedEventId, links]);
+  const routeHighlights = useMemo(() => {
+    if (routeSelected) return new Set([routeSelected]);
+    return highlightedEventId ? new Set(links?.routesByEvent.get(highlightedEventId)?.map(row => row.routeId)) : undefined;
+  }, [routeSelected, highlightedEventId, links]);
+  const routeData = useMemo(() => dataset && (showRoutes || routeSelected) ? routeFeatures(dataset, mapRoutes, routeHighlights)
+    : emptyRouteLines, [dataset, mapRoutes, routeSelected, showRoutes, routeHighlights]);
   const selectedRoutePoints = routeSelected ? routeData.features.filter(line => line.properties.routeId === routeSelected)
     .flatMap(line => line.geometry.coordinates as Position[]).filter(inLocationMap) : [];
 
@@ -83,6 +112,7 @@ export function PublicMapWorkspace() {
     setRegionId(undefined);
     setRegionChoices(undefined);
     if (!fromHistory) setHistory([]);
+    setFocus(undefined);
     setSelectedId(id);
     requestAnimationFrame(() => detailsHeading.current?.focus({ preventScroll: false }));
   }
@@ -110,7 +140,9 @@ export function PublicMapWorkspace() {
       requestAnimationFrame(() => historyHeading.current?.focus());
       return;
     }
-    regionBrowse.current?.focus();
+    if (linkedRegion && focusOrigin.current?.isConnected) requestAnimationFrame(() => focusOrigin.current?.focus());
+    else regionBrowse.current?.focus();
+    setLinkedRegion(false);
   }
 
   function close() {
@@ -120,7 +152,7 @@ export function PublicMapWorkspace() {
       return;
     }
     const origin = focusOrigin.current;
-    if (origin?.isConnected) origin.focus();
+    if (origin?.isConnected) requestAnimationFrame(() => origin.focus());
     else document.querySelector<HTMLButtonElement>(".coordinates-bar [aria-expanded]")?.focus();
   }
 
@@ -146,9 +178,36 @@ export function PublicMapWorkspace() {
     setSelectedId(undefined);
     setRegionId(undefined);
     setRegionChoices(undefined);
+    setRouteFocus(undefined);
     setHistory(previous => [...previous.slice(-19), next]);
     focusHistory();
   }
+
+  function resetMapFocus() {
+    setFocus(undefined);
+    setRouteFocus(undefined);
+    setRegionFocus(undefined);
+    setRegionChoices(previous => previous === "all" ? previous : undefined);
+  }
+
+  function changeRegionFilters(next: RegionFilters) {
+    setEra(next.era);
+    if (!next.year) setAnchor(undefined);
+    resetMapFocus();
+  }
+
+  const navigation: HistoryNavigation = {
+    onChoose: chooseHistory,
+    onPlace: id => choose(id, true),
+    onRegion: id => {
+      focusOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setRegionId(id);
+      setLinkedRegion(true);
+      requestAnimationFrame(() => regionHeading.current?.focus());
+    },
+  };
+  const browsingDetails = !!(selected || selectedRegion || historySelection);
+  const relatedTimeline = year || era || facets.personId || facets.category || facets.routeConfidence ? timeline || undefined : undefined;
 
   function closeHistory() {
     setHistory([]);
@@ -166,8 +225,8 @@ export function PublicMapWorkspace() {
       return;
     }
     const origin = historyOrigin.current;
-    (origin?.isConnected ? origin : historySelection?.collection === "characters" ? personBrowse.current :
-      historySelection?.collection === "routes" ? routeBrowse.current : eventBrowse.current)?.focus();
+    requestAnimationFrame(() => (origin?.isConnected ? origin : historySelection?.collection === "characters" ? personBrowse.current :
+      historySelection?.collection === "routes" ? routeBrowse.current : eventBrowse.current)?.focus());
   }
 
   const geometry = selected?.geometry;
@@ -176,11 +235,17 @@ export function PublicMapWorkspace() {
   return <>
     <h1 id="map-title">{atlas?.title.ar ?? "معاينة الخريطة"}</h1>
     {atlas && <p className="map-location-alt" dir="ltr" lang="en">{atlas.title.en}</p>}
-    {dataset && <RegionControls records={regions} matches={matches} filters={regionFilters} onFilters={next => {
-      setRegionFilters(next);
-      setRegionChoices(previous => previous === "all" ? previous : undefined);
-      if (selectedRegion && !matchingRegions([selectedRegion.record], next).length) setRegionId(undefined);
-    }} language={regionLanguage} onLanguage={setRegionLanguage}
+    {dataset && <RegionControls records={regions} matches={matches} filters={filters} onFilters={changeRegionFilters}
+      timeline={<TimelineControls calendar={calendar} year={year} bounds={bounds} projected={!!year && anchor?.calendar !== calendar}
+        mode={mode} facets={facets} characters={dataset.collections.characters} categories={categories}
+        onCalendar={value => { setCalendarChoice(value); resetMapFocus(); }}
+        onYear={value => {
+          setAnchor(value === undefined ? undefined : { day: historicalYearAnchor({ year: value, calendar }), calendar });
+          resetMapFocus();
+        }}
+        onMode={value => { setModeChoice(value); resetMapFocus(); }}
+        onFacets={value => { setFacets(value); resetMapFocus(); }} />}
+      language={regionLanguage} onLanguage={setRegionLanguage}
       onBrowse={() => chooseRegion("all")} browseRef={regionBrowse} />}
     {dataset && <div className="map-location-actions map-history-tools" role="group" aria-label="السجلات التاريخية">
       <button type="button" className="map-action" ref={eventBrowse} onClick={() => browse("events")}>تصفح الأحداث</button>
@@ -191,8 +256,9 @@ export function PublicMapWorkspace() {
     </div>}
     {dataset === undefined ? <p role="status">جارٍ تحميل الخريطة…</p> :
     <MapWorkspace labels={labels ?? undefined} appearances={appearances ?? undefined} atlasCamera={atlas?.initialCamera}
-      locationControl={{ active: false, records, styles: dataset?.collections.settings[0]?.locationAppearance,
-        aliases: dataset?.collections["location-names"], selectedId, focus, onChoose: id => choose(id) }}
+      locationControl={{ active: false, records: timeline?.locations ?? noLocations, categoryRecords: records, styles: settings?.locationAppearance,
+        aliases: dataset?.collections["location-names"], selectedId: selectedLocationInView ? selectedId : undefined,
+        highlightedIds: placeHighlights, focus, onChoose: id => choose(id) }}
       regionControl={{ ...regionData, focus: regionFocus, language: regionLanguage, onChoose: chooseRegion }}
       routeControl={{ lines: showRoutes ? routeData : emptyRouteLines, focus: routeFocus, onChoose: ids => browse("routes", ids) }} />}
     {regionChoices && <section className="map-location-details" aria-label="اختيار إقليم تاريخي">
@@ -200,35 +266,39 @@ export function PublicMapWorkspace() {
         <h2 tabIndex={-1} ref={regionListHeading}>{regionChoices === "all" ? "اختيار إقليم تاريخي" : "أقاليم متداخلة"}</h2>
         <button type="button" className="map-action" onClick={closeRegion}>إغلاق قائمة الأقاليم</button>
       </div>
-      <RegionList matches={listed} filters={regionFilters} language={regionLanguage} onChoose={id => chooseRegion([id])} />
+      <RegionList matches={listed} filters={filters} language={regionLanguage} onChoose={id => chooseRegion([id])} />
     </section>}
-    {dataset && selectedRegion && <RegionDetails match={selectedRegion} dataset={dataset} filters={filteredRegion ? regionFilters : {}}
+    {dataset && selectedRegion && <RegionDetails match={selectedRegion} dataset={dataset} filters={filteredRegion ? filters : {}}
       language={regionLanguage} heading={regionHeading} onClose={closeRegion} onFocusBoundary={regionGeometry ? () => {
         const polygons = regionGeometry.type === "Polygon" ? [regionGeometry.coordinates] : regionGeometry.coordinates;
         setRegionFocus({ points: polygons.flatMap(polygon => polygon[0]) });
         document.querySelector<HTMLElement>(".map-canvas canvas")?.focus();
       } : undefined}>
-      {links && <RelatedHistory collection="regions" id={selectedRegion.record.id} links={links} onChoose={chooseHistory} />}
+      {!filteredRegion && <p>هذا الإقليم خارج نتائج الفترة الحالية.</p>}
+      {links && <RelatedHistory collection="regions" id={selectedRegion.record.id} links={links} onChoose={chooseHistory} timeline={relatedTimeline} />}
     </RegionDetails>}
     {dataset && selected && <LocationDetails record={selected} dataset={dataset} heading={detailsHeading} onClose={close}
-      onFocus={geometry && locatable ? () => {
+      onFocus={geometry && locatable && selectedLocationInView ? () => {
         setFocus({ kind: "historical", geometry });
         document.querySelector<HTMLElement>(".map-canvas canvas")?.focus();
       } : undefined}>
-      {links && <RelatedHistory collection="locations" id={selected.id} links={links} onChoose={chooseHistory} />}
+      {!selectedLocationInView && <p>هذا الموقع خارج نتائج العرض الحالي.</p>}
+      {links && <RelatedHistory collection="locations" id={selected.id} links={links} onChoose={chooseHistory} timeline={relatedTimeline}
+        routes={mapRoutes.filter(route => index?.stopsByRoute.get(route.id)?.includes(selected.id))} />}
     </LocationDetails>}
-    {dataset && links && historySelection && !selected && !selectedRegion && <HistoryPanel selection={historySelection}
+    {dataset && links && timeline && historySelection && !selected && !selectedRegion && <HistoryPanel selection={historySelection}
       dataset={dataset} links={links} heading={historyHeading} onClose={closeHistory}
-      routeFilters={regionFilters} onFocusRoute={selectedRoutePoints.length ? () => {
+      timeline={timeline} hasYear={!!year} onFocusRoute={selectedRoutePoints.length ? () => {
         setShowRoutes(true);
         setRouteFocus({ points: selectedRoutePoints });
         document.querySelector<HTMLElement>(".map-canvas canvas")?.focus();
       } : undefined}
       onBack={history.length > 1 ? () => { setHistory(previous => previous.slice(0, -1)); focusHistory(); } : undefined}
-      navigation={{ onChoose: chooseHistory, onPlace: id => choose(id, true), onRegion: id => {
-        setRegionId(id);
-        setLinkedRegion(true);
-        requestAnimationFrame(() => regionHeading.current?.focus());
-      } }} />}
+      navigation={navigation} />}
+    {timeline && year && <p className="map-region-status" role="status">
+      <bdi>{timelineYearText(year)}</bdi> · الأحداث {timeline.events.length} · المسارات {timeline.routes.length} · المواقع {timeline.locations.length}
+    </p>}
+    {timeline && year && <TimelineEventCards events={timeline.events} year={year} onChoose={chooseHistory} hidden={browsingDetails || !!regionChoices} />}
+    {timeline && <UndatedTimeline view={timeline} navigation={navigation} hidden={browsingDetails || !!regionChoices} />}
   </>;
 }
