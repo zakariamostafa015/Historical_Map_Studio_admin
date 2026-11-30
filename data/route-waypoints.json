@@ -1,1 +1,344 @@
-[]
+[
+  {
+    "citationIds": [
+      "evidence-phase09-qa-quba-medina"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "journey-prophet-hijrah-leg-3-qa-vertex-1",
+    "position": [
+      39.617222,
+      24.439167
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "segmentId": "journey-prophet-hijrah-leg-3",
+    "sequence": 0,
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-quba-medina"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "journey-prophet-hijrah-leg-3-qa-vertex-2",
+    "position": [
+      39.6152,
+      24.4486
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "segmentId": "journey-prophet-hijrah-leg-3",
+    "sequence": 1,
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-quba-medina"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "journey-prophet-hijrah-leg-3-qa-vertex-3",
+    "position": [
+      39.6127,
+      24.4587
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "segmentId": "journey-prophet-hijrah-leg-3",
+    "sequence": 2,
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-quba-medina"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "journey-prophet-hijrah-leg-3-qa-vertex-4",
+    "position": [
+      39.6108,
+      24.4683
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "segmentId": "journey-prophet-hijrah-leg-3",
+    "sequence": 3,
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-mecca-thawr"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-mecca-thawr-qa-vertex-1",
+    "position": [
+      39.8262,
+      21.4225
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 0,
+    "sharedLegId": "shared-hijrah-mecca-thawr",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-mecca-thawr"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-mecca-thawr-qa-vertex-2",
+    "position": [
+      39.8323,
+      21.4085
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 1,
+    "sharedLegId": "shared-hijrah-mecca-thawr",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-mecca-thawr"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-mecca-thawr-qa-vertex-3",
+    "position": [
+      39.844,
+      21.3933
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 2,
+    "sharedLegId": "shared-hijrah-mecca-thawr",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-mecca-thawr"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-mecca-thawr-qa-vertex-4",
+    "position": [
+      39.850039,
+      21.376819
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 3,
+    "sharedLegId": "shared-hijrah-mecca-thawr",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-1",
+    "position": [
+      39.850039,
+      21.376819
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 0,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-10",
+    "position": [
+      39.55,
+      24.22
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 9,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-11",
+    "position": [
+      39.617222,
+      24.439167
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 10,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-2",
+    "position": [
+      39.79,
+      21.4
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 1,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-3",
+    "position": [
+      39.57,
+      21.62
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 2,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-4",
+    "position": [
+      39.43,
+      21.93
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 3,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-5",
+    "position": [
+      39.22,
+      22.28
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 4,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-6",
+    "position": [
+      39.12,
+      22.67
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 5,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-7",
+    "position": [
+      39.1,
+      23.06
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 6,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-8",
+    "position": [
+      39.15,
+      23.48
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 7,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-thawr-quba"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "shared-hijrah-thawr-quba-qa-vertex-9",
+    "position": [
+      39.34,
+      23.9
+    ],
+    "revision": 53,
+    "schemaVersion": 1,
+    "sequence": 8,
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  }
+]

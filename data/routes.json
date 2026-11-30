@@ -1,1 +1,106 @@
-[]
+[
+  {
+    "allowAnimation": true,
+    "citationIds": [
+      "evidence-hijrah-chronology",
+      "evidence-hijrah-quba-arrival"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": "1 AH / 622 CE"
+    },
+    "editorialStatus": "draft",
+    "explanation": {
+      "ar": "تذكر رواية أخرى وجود أبي بكر لاحقًا في المدينة. ينتهي هذا التسلسل في قباء حيث تثبت الرواية وصوله. الخط مرسوم يدويًا لاختبار محرّر المسارات. لا تمثّل رؤوسه أثر الطريق التاريخي.",
+      "en": "A separate account places Abu Bakr later in Medina. This itinerary ends at his attested arrival at Quba. This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path."
+    },
+    "id": "journey-abu-bakr-hijrah",
+    "interpretation": "illustrative",
+    "movementContext": {
+      "ar": "خرج أبو بكر في صحبة النبي ﷺ ووصل معه إلى قباء.",
+      "en": "Abu Bakr departed with the Prophet ﷺ and arrived with him at Quba."
+    },
+    "participationCitationIds": [
+      "citation-abu-bakr-hijra-3905"
+    ],
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 53,
+    "schemaVersion": 1,
+    "segmentIds": [
+      "journey-abu-bakr-hijrah-leg-1",
+      "journey-abu-bakr-hijrah-leg-2"
+    ],
+    "sourceIds": [
+      "sahih-al-bukhari",
+      "source-cambridge-islam-chronology",
+      "source-phase09-illustrative-route-qa"
+    ],
+    "title": {
+      "ar": "هجرة أبي بكر",
+      "en": "Abu Bakr’s Hijrah"
+    },
+    "updatedAt": "2026-11-30T10:06:26.229Z",
+    "visible": true
+  },
+  {
+    "allowAnimation": true,
+    "citationIds": [
+      "evidence-hijrah-chronology",
+      "evidence-prophet-migration-permission",
+      "evidence-prophet-medina-arrival"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": "1 AH / 622 CE"
+    },
+    "editorialStatus": "draft",
+    "explanation": {
+      "ar": "تسلسل المحطات موثق في الروايات. تظهر المحطات مع بيان ما يتوفر عن كل مرحلة. الخط مرسوم يدويًا لاختبار محرّر المسارات. لا تمثّل رؤوسه أثر الطريق التاريخي.",
+      "en": "The accounts record an order of stops. Each leg describes the evidence available for that interval. This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path."
+    },
+    "id": "journey-prophet-hijrah",
+    "interpretation": "illustrative",
+    "movementContext": {
+      "ar": "الهجرة من مكة إلى المدينة.",
+      "en": "Migration from Mecca to Medina."
+    },
+    "participationCitationIds": [
+      "evidence-prophet-migration-permission"
+    ],
+    "personId": "prophet-muhammad",
+    "revision": 53,
+    "schemaVersion": 1,
+    "segmentIds": [
+      "journey-prophet-hijrah-leg-1",
+      "journey-prophet-hijrah-leg-2",
+      "journey-prophet-hijrah-leg-3"
+    ],
+    "sourceIds": [
+      "sahih-al-bukhari",
+      "source-cambridge-islam-chronology",
+      "source-phase09-illustrative-route-qa"
+    ],
+    "title": {
+      "ar": "هجرة النبي ﷺ",
+      "en": "The Prophet’s Hijrah"
+    },
+    "updatedAt": "2026-11-30T10:06:26.229Z",
+    "visible": true
+  }
+]

@@ -9,6 +9,7 @@ import { RasterRequests, type RasterStatus } from "./raster-requests";
 import { createLocationLayers, inLocationMap, type LocationOverlay } from "./location-layers";
 import { createRegionLayers } from "./region-layers";
 import type { FeatureCollection } from "geojson";
+import type { JourneyMarker } from "./journey-playback";
 
 const protocol = "studio-raster";
 const tileSize = 256;
@@ -92,6 +93,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   let regionLayers: ReturnType<typeof createRegionLayers> | undefined;
   let routeLayers: ReturnType<typeof createRouteLayers> | undefined;
   const routeMarkers = new Map<string, MapMarker>();
+  const journeyMarkers = new Map<string, { marker: MapMarker; data: JourneyMarker }>();
   let hoverFrame = 0;
   let hoverPoint: [number, number] | undefined;
 
@@ -160,6 +162,16 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   const resize = new ResizeObserver(() => map.resize());
   resize.observe(container);
   map.on("error", scheduleRasterReport);
+  function offsetJourneyMarker({ marker, data }: { marker: MapMarker; data: JourneyMarker }) {
+    const from = map.project(data.direction[0]);
+    const to = map.project(data.direction[1]);
+    const x = to.x - from.x;
+    const y = to.y - from.y;
+    const length = Math.hypot(x, y) || 1;
+    marker.setOffset([-y * data.offset / length, x * data.offset / length]);
+  }
+
+  map.on("move", () => journeyMarkers.forEach(offsetJourneyMarker));
   map.on("moveend", () => {
     reportView();
     scheduleRasterReport();
@@ -196,6 +208,28 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
 
   return {
     setRoutes(lines: RouteLines) { routeLayers?.setData(lines); },
+    setJourneyMarkers(points: JourneyMarker[]) {
+      const visible = points.filter(point => inLocationMap(point.point));
+      const ids = new Set(visible.map(point => point.id));
+      for (const [id, item] of journeyMarkers) {
+        if (!ids.has(id)) { item.marker.remove(); journeyMarkers.delete(id); }
+      }
+      for (const data of visible) {
+        let item = journeyMarkers.get(data.id);
+        if (!item) {
+          const element = document.createElement("span");
+          element.className = "map-journey-marker";
+          element.dataset.journeyRoute = data.id;
+          element.setAttribute("aria-hidden", "true");
+          element.style.backgroundColor = data.color;
+          item = { data, marker: new Marker({ element }).setLngLat(data.point).addTo(map) };
+          journeyMarkers.set(data.id, item);
+        }
+        item.data = data;
+        offsetJourneyMarker(item);
+        item.marker.setLngLat(data.point);
+      }
+    },
     setRouteHandles(handles: RouteHandle[]) {
       const visible = handles.filter(handle => inLocationMap(handle.point));
       const ids = new Set(visible.map(handle => handle.id));
@@ -329,6 +363,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       resize.disconnect();
       marker?.remove();
       for (const handle of routeMarkers.values()) handle.remove();
+      for (const { marker: progress } of journeyMarkers.values()) progress.remove();
       map.remove();
       removeProtocol(protocol);
     },

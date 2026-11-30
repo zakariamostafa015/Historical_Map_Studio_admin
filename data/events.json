@@ -1,1 +1,116 @@
-[]
+[
+  {
+    "category": "battle",
+    "citationIds": [
+      "evidence-badr-chronology",
+      "evidence-prophet-badr"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 2
+      },
+      "kind": "point",
+      "originalText": "2 AH / 624 CE"
+    },
+    "editorialStatus": "draft",
+    "id": "event-battle-of-badr",
+    "revision": 49,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "وقعت غزوة بدر في السنة الثانية للهجرة. يذكر المصدر لقاء النبي ﷺ وأصحابه بجيش مكة في بدر.",
+      "en": "The Battle of Badr took place in 2 AH. The source records Muhammad ﷺ and his followers meeting the Meccan force at Badr."
+    },
+    "summaryCitationIds": [
+      "evidence-badr-chronology",
+      "evidence-prophet-badr"
+    ],
+    "title": {
+      "ar": "غزوة بدر",
+      "en": "Battle of Badr"
+    },
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "evidence-uhud-chronology",
+      "evidence-prophet-uhud"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 3
+      },
+      "kind": "point",
+      "originalText": "3 AH / 625 CE"
+    },
+    "editorialStatus": "draft",
+    "id": "event-battle-of-uhud",
+    "revision": 49,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "وقعت غزوة أحد في السنة الثالثة للهجرة. يذكر الخبر أن النبي ﷺ عيّن قائد الرماة.",
+      "en": "The Battle of Uhud took place in 3 AH. The account describes the Prophet ﷺ appointing the archers’ commander."
+    },
+    "summaryCitationIds": [
+      "evidence-uhud-chronology",
+      "evidence-prophet-uhud"
+    ],
+    "title": {
+      "ar": "غزوة أحد",
+      "en": "Battle of Uhud"
+    },
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "category": "migration",
+    "citationIds": [
+      "evidence-prophet-migration-permission",
+      "evidence-hijrah-chronology",
+      "evidence-hijrah-quba-arrival",
+      "evidence-prophet-medina-arrival",
+      "evidence-asma-provisions"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": "1 AH / 622 CE"
+    },
+    "editorialStatus": "draft",
+    "id": "event-hijrah-to-medina",
+    "revision": 49,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يروي البخاري خروج النبي ﷺ وأبي بكر، وإعداد أسماء للزاد، ووصولهما إلى قباء. وتتابع الرواية انتقال النبي ﷺ إلى المدينة.",
+      "en": "Al-Bukhari recounts the departure of the Prophet ﷺ and Abu Bakr, Asma’s help with provisions, and the arrival at Quba. The account follows the Prophet ﷺ onward into Medina."
+    },
+    "summaryCitationIds": [
+      "evidence-prophet-migration-permission",
+      "evidence-hijrah-chronology",
+      "evidence-hijrah-quba-arrival",
+      "evidence-prophet-medina-arrival",
+      "evidence-asma-provisions"
+    ],
+    "title": {
+      "ar": "الهجرة إلى المدينة",
+      "en": "Hijrah to Medina"
+    },
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  }
+]

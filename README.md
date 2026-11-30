@@ -50,9 +50,11 @@ Use **الأنماط → أنماط المواقع** for shared or category mark
 
 Use **السجلات → الأقاليم** to edit cited historical names, label placement, and supported boundaries. The public map can apply a named era and a Hijri or Gregorian year together. Its undated overview includes the label-only **الحجاز** record. [Region workflow](docs/phase-guide.md#phase-07--edit-and-explore-historical-regions)
 
+Choose **تشغيل الرحلات** on the public map to explore the bundled Hijrah sample through 3 AH. In admin, preview cited journeys against the working, saved, or published version. [Journey playback guide](docs/phase-guide.md#phase-11--play-and-preview-journeys)
+
 ## Verification and workflow
 
-Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 20 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 07 verification](docs/phase-07-verification.md)
+Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 21 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 07 verification](docs/phase-07-verification.md)
 
 The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and GitHub operations, including read-only checks, branches, commits, pushes, and PRs. The agent stops at each verified local handoff. The user's confirmation of PR acceptance authorizes the next phase through Phase 14.
 

@@ -26,10 +26,10 @@ function timing(date: HistoricalDate | undefined, year: HistoricalYear | undefin
   return { time: year.year > years.last ? "earlier" : "current", estimated: date?.calendar !== calendar, years } as const;
 }
 
-export function timelineIndex(collections: StudioDataset["collections"]) {
+export function timelineIndex(collections: StudioDataset["collections"], previewRouteId?: string) {
   const links = historyLinks(collections);
   const index = routeIndex(collections);
-  const routes = collections.routes.filter(route => route.visible);
+  const routes = collections.routes.filter(route => route.visible || route.id === previewRouteId);
   const stopsByRoute = new Map(routes.map(route => [route.id, [...new Set(routeLegs(route, index).flatMap(leg => [
     leg.segment.startLocationId, leg.segment.endLocationId, ...leg.waypoints.flatMap(point => point.locationId ?? []),
   ]))]]));

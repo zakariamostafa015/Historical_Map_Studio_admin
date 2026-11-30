@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rasterByMode } from "../domain/appearance";
-import { historicalYearAnchor, historicalYearAtAnchor, validHistoricalYear, type HistoricalCalendar } from "../domain/historical-year";
+import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, validHistoricalYear, type HistoricalAnchor,
+  type HistoricalCalendar, type HistoricalYear } from "../domain/historical-year";
 import type { StudioDataset } from "../domain/studio-data";
 import { deriveTimeline, timelineBounds, timelineIndex, type TimelineFilters, type TimelineMode } from "../domain/timeline";
 import { readStudioSnapshot } from "../services/studio/client-transport";
@@ -17,6 +18,8 @@ import { regionFeatures } from "./region-features";
 import { HistoryPanel, RelatedHistory, type HistoryNavigation, type HistorySelection, type HistoryType } from "./history-browser";
 import { emptyRouteLines, routeFeatures } from "./route-features";
 import { TimelineControls, TimelineEventCards, UndatedTimeline, timelineYearText } from "./timeline-controls";
+import { JourneyControls, JourneyStory, useJourneyEnvironment } from "./journey-controls";
+import { createJourneyPlayback } from "./journey-playback";
 import type { Position } from "../domain/data-values";
 
 const noLocations: StudioDataset["collections"]["locations"] = [];
@@ -31,7 +34,7 @@ export function PublicMapWorkspace() {
   const [era, setEra] = useState<string>();
   const [facets, setFacets] = useState<Omit<TimelineFilters, "year" | "era">>({});
   const [calendarChoice, setCalendarChoice] = useState<HistoricalCalendar>();
-  const [anchor, setAnchor] = useState<{ day: number; calendar: HistoricalCalendar }>();
+  const [anchor, setAnchor] = useState<HistoricalAnchor>();
   const [modeChoice, setModeChoice] = useState<TimelineMode>();
   const [regionLanguage, setRegionLanguage] = useState<"ar" | "en">("ar");
   const [regionId, setRegionId] = useState<string>();
@@ -67,6 +70,9 @@ export function PublicMapWorkspace() {
   const mapRoutes = useMemo(() => timeline ? (year ? timeline.routes : [...timeline.routes, ...timeline.undatedRoutes])
     .map(entry => entry.record) : [], [timeline, year]);
   const bounds = useMemo(() => index ? timelineBounds(index.dates, calendar) : undefined, [index, calendar]);
+  const playback = useMemo(() => dataset && index ? createJourneyPlayback(dataset, index, calendar, mode, { ...facets, era }) : undefined,
+    [dataset, index, calendar, mode, facets, era]);
+  useJourneyEnvironment(playback);
   const categories = useMemo(() => dataset ? [...new Set(dataset.collections.events.map(event => event.category))].sort() : [], [dataset]);
   const selected = records.find(record => record.id === selectedId);
   const selectedLocationInView = !!(selected && timeline?.locations.includes(selected));
@@ -92,8 +98,8 @@ export function PublicMapWorkspace() {
     if (routeSelected) return new Set([routeSelected]);
     return highlightedEventId ? new Set(links?.routesByEvent.get(highlightedEventId)?.map(row => row.routeId)) : undefined;
   }, [routeSelected, highlightedEventId, links]);
-  const routeData = useMemo(() => dataset && (showRoutes || routeSelected) ? routeFeatures(dataset, mapRoutes, routeHighlights)
-    : emptyRouteLines, [dataset, mapRoutes, routeSelected, showRoutes, routeHighlights]);
+  const routeData = useMemo(() => dataset && (showRoutes || routeSelected) ? routeFeatures(dataset, mapRoutes, routeHighlights, index?.routes)
+    : emptyRouteLines, [dataset, mapRoutes, routeSelected, showRoutes, routeHighlights, index]);
   const selectedRoutePoints = routeSelected ? routeData.features.filter(line => line.properties.routeId === routeSelected)
     .flatMap(line => line.geometry.coordinates as Position[]).filter(inLocationMap) : [];
 
@@ -108,6 +114,7 @@ export function PublicMapWorkspace() {
   }, []);
 
   function choose(id: string, fromHistory = false) {
+    playback?.pause();
     if (!selectedId) focusOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setRegionId(undefined);
     setRegionChoices(undefined);
@@ -118,6 +125,7 @@ export function PublicMapWorkspace() {
   }
 
   function chooseRegion(ids: string[] | "all") {
+    playback?.pause();
     setSelectedId(undefined);
     setHistory([]);
     setLinkedRegion(false);
@@ -161,6 +169,7 @@ export function PublicMapWorkspace() {
   }
 
   function browse(collection: HistoryType, routeIds?: string[]) {
+    playback?.pause();
     historyOrigin.current = collection === "events" ? eventBrowse.current : collection === "routes" ? routeBrowse.current : personBrowse.current;
     historyReturn.current = null;
     setSelectedId(undefined);
@@ -171,6 +180,7 @@ export function PublicMapWorkspace() {
   }
 
   function chooseHistory(next: HistorySelection) {
+    playback?.pause();
     if (!history.length) {
       historyOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       historyReturn.current = { placeId: selected?.id, regionId: selectedRegion?.record.id };
@@ -191,8 +201,14 @@ export function PublicMapWorkspace() {
   }
 
   function changeRegionFilters(next: RegionFilters) {
+    playback?.reset();
     setEra(next.era);
     if (!next.year) setAnchor(undefined);
+    resetMapFocus();
+  }
+
+  function selectJourneyYear(next: HistoricalYear) {
+    setAnchor(previous => playbackYearAnchor(previous, next));
     resetMapFocus();
   }
 
@@ -238,13 +254,14 @@ export function PublicMapWorkspace() {
     {dataset && <RegionControls records={regions} matches={matches} filters={filters} onFilters={changeRegionFilters}
       timeline={<TimelineControls calendar={calendar} year={year} bounds={bounds} projected={!!year && anchor?.calendar !== calendar}
         mode={mode} facets={facets} characters={dataset.collections.characters} categories={categories}
-        onCalendar={value => { setCalendarChoice(value); resetMapFocus(); }}
+        onCalendar={value => { playback?.reset(); setCalendarChoice(value); resetMapFocus(); }}
         onYear={value => {
+          playback?.reset();
           setAnchor(value === undefined ? undefined : { day: historicalYearAnchor({ year: value, calendar }), calendar });
           resetMapFocus();
         }}
-        onMode={value => { setModeChoice(value); resetMapFocus(); }}
-        onFacets={value => { setFacets(value); resetMapFocus(); }} />}
+        onMode={value => { playback?.reset(); setModeChoice(value); resetMapFocus(); }}
+        onFacets={value => { playback?.reset(); setFacets(value); resetMapFocus(); }} />}
       language={regionLanguage} onLanguage={setRegionLanguage}
       onBrowse={() => chooseRegion("all")} browseRef={regionBrowse} />}
     {dataset && <div className="map-location-actions map-history-tools" role="group" aria-label="السجلات التاريخية">
@@ -254,13 +271,17 @@ export function PublicMapWorkspace() {
       {!!dataset.collections.routes.some(route => route.visible) && <button type="button" className="map-action"
         aria-pressed={showRoutes} onClick={() => setShowRoutes(value => !value)}>طبقة المسارات</button>}
     </div>}
+    {playback && <JourneyControls playback={playback} year={year} onYear={selectJourneyYear} onStart={() => setShowRoutes(true)}
+      onFit={points => setRouteFocus({ points })}
+      detailsOpen={browsingDetails || !!regionChoices} />}
     {dataset === undefined ? <p role="status">جارٍ تحميل الخريطة…</p> :
     <MapWorkspace labels={labels ?? undefined} appearances={appearances ?? undefined} atlasCamera={atlas?.initialCamera}
       locationControl={{ active: false, records: timeline?.locations ?? noLocations, categoryRecords: records, styles: settings?.locationAppearance,
         aliases: dataset?.collections["location-names"], selectedId: selectedLocationInView ? selectedId : undefined,
         highlightedIds: placeHighlights, focus, onChoose: id => choose(id) }}
       regionControl={{ ...regionData, focus: regionFocus, language: regionLanguage, onChoose: chooseRegion }}
-      routeControl={{ lines: showRoutes ? routeData : emptyRouteLines, focus: routeFocus, onChoose: ids => browse("routes", ids) }} />}
+      routeControl={{ lines: showRoutes ? routeData : emptyRouteLines, playback: showRoutes ? playback : undefined,
+        focus: routeFocus, onChoose: ids => browse("routes", ids) }} />}
     {regionChoices && <section className="map-location-details" aria-label="اختيار إقليم تاريخي">
       <div className="map-location-actions">
         <h2 tabIndex={-1} ref={regionListHeading}>{regionChoices === "all" ? "اختيار إقليم تاريخي" : "أقاليم متداخلة"}</h2>
@@ -298,7 +319,10 @@ export function PublicMapWorkspace() {
     {timeline && year && <p className="map-region-status" role="status">
       <bdi>{timelineYearText(year)}</bdi> · الأحداث {timeline.events.length} · المسارات {timeline.routes.length} · المواقع {timeline.locations.length}
     </p>}
-    {timeline && year && <TimelineEventCards events={timeline.events} year={year} onChoose={chooseHistory} hidden={browsingDetails || !!regionChoices} />}
+    {playback && <JourneyStory playback={playback} hidden={browsingDetails || !!regionChoices}
+      onEvent={event => chooseHistory({ collection: "events", id: event.id })}
+      fallback={timeline && year && <TimelineEventCards events={timeline.events} year={year} onChoose={chooseHistory}
+        hidden={browsingDetails || !!regionChoices} />} />}
     {timeline && <UndatedTimeline view={timeline} navigation={navigation} hidden={browsingDetails || !!regionChoices} />}
   </>;
 }

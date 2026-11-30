@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "citationIds": [
+      "evidence-hijrah-quba-arrival"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "link-journey-abu-bakr-hijrah",
+    "revision": 49,
+    "routeId": "journey-abu-bakr-hijrah",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-prophet-migration-permission"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "link-journey-prophet-hijrah",
+    "revision": 49,
+    "routeId": "journey-prophet-hijrah",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  }
+]

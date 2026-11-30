@@ -1,0 +1,81 @@
+import { useMemo, useRef, useState } from "react";
+import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, type HistoricalAnchor, type HistoricalCalendar, type HistoricalYear }
+  from "../domain/historical-year";
+import type { StudioDataset, StudioRecord } from "../domain/studio-data";
+import { deriveTimeline, timelineIndex, type TimelineFilters, type TimelineMode } from "../domain/timeline";
+import { EventDetails } from "../map/history-browser";
+import { JourneyControls, JourneyStory, useJourneyEnvironment } from "../map/journey-controls";
+import { createJourneyPlayback } from "../map/journey-playback";
+import { routeFeatures } from "../map/route-features";
+import { TimelineControls, TimelineEventCards } from "../map/timeline-controls";
+
+export function useAdminJourney(dataset: StudioDataset | undefined, previewRouteId: string | undefined) {
+  const [calendarChoice, setCalendar] = useState<HistoricalCalendar>();
+  const [modeChoice, setMode] = useState<TimelineMode>();
+  const [anchor, setAnchor] = useState<HistoricalAnchor>();
+  const [facets, setFacets] = useState<Omit<TimelineFilters, "year" | "era">>({});
+  const [eventId, setEventId] = useState<string>();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const origin = useRef<HTMLElement | null>(null);
+  const calendar = calendarChoice ?? dataset?.collections.settings[0]?.calendar ?? "hijri";
+  const mode = modeChoice ?? dataset?.collections.settings[0]?.timelineMode ?? "historical-progress";
+  const index = useMemo(() => dataset && timelineIndex(dataset.collections, previewRouteId), [dataset, previewRouteId]);
+  const playback = useMemo(() => dataset && index ? createJourneyPlayback(dataset, index, calendar, mode, facets) : undefined,
+    [dataset, index, calendar, mode, facets]);
+  useJourneyEnvironment(playback);
+  const year = useMemo(() => anchor ? historicalYearAtAnchor(anchor.day, calendar) : undefined, [anchor, calendar]);
+  const preview = useMemo(() => year && index ? deriveTimeline(index, { ...facets, year }, mode, calendar) : undefined,
+    [year, index, facets, mode, calendar]);
+  const lines = useMemo(() => dataset && preview ? routeFeatures(dataset, preview.routes.map(({ record }) => record),
+    previewRouteId, index?.routes) : undefined, [dataset, preview, previewRouteId, index]);
+  const event = eventId ? index?.links.events.get(eventId) : undefined;
+  if (!playback || !dataset || !index) return undefined;
+
+  function selectYear(next: HistoricalYear) {
+    setAnchor(previous => playbackYearAnchor(previous, next));
+  }
+  function revealEvent(record: StudioRecord<"events">) {
+    origin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    playback?.pause();
+    setEventId(record.id);
+    requestAnimationFrame(() => heading.current?.focus());
+  }
+
+  return {
+    playback, lines,
+    controls: <>
+      <details className="map-region-filters admin-journey-filters">
+        <summary className="map-action">الخط الزمني لمعاينة الرحلات</summary>
+        <div className="map-region-form map-timeline-controls">
+          <TimelineControls calendar={calendar} year={year} bounds={playback.bounds} projected={!!anchor && anchor.calendar !== calendar}
+            mode={mode} facets={facets} characters={dataset.collections.characters}
+            categories={[...new Set(dataset.collections.events.map(record => record.category))].sort()}
+            onCalendar={value => { playback.reset(); setEventId(undefined); setCalendar(value); }}
+            onYear={value => {
+              playback.reset();
+              setEventId(undefined);
+              setAnchor(value === undefined ? undefined : { day: historicalYearAnchor({ calendar, year: value }), calendar });
+            }}
+            onMode={value => { playback.reset(); setEventId(undefined); setMode(value); }}
+            onFacets={value => { playback.reset(); setEventId(undefined); setFacets(value); }} />
+        </div>
+      </details>
+      <JourneyControls playback={playback} year={year} onYear={selectYear} detailsOpen={!!event} />
+    </>,
+    story: <>
+      <JourneyStory playback={playback} hidden={!!event} onEvent={revealEvent} fallback={year && preview &&
+        <TimelineEventCards year={year} events={preview.events} hidden={!!event}
+          onChoose={({ id }) => { const record = id && index.links.events.get(id); if (record) revealEvent(record); }} />} />
+      {event && <section className="map-location-details" aria-label="تفاصيل الحدث في المعاينة">
+        <div className="map-location-actions">
+          <h2 ref={heading} tabIndex={-1}><bdi>{event.title.ar}</bdi></h2>
+          <button type="button" className="map-action" onClick={() => {
+            setEventId(undefined);
+            requestAnimationFrame(() => origin.current?.focus());
+          }}>إغلاق تفاصيل الحدث</button>
+        </div>
+        <EventDetails record={event} dataset={dataset} links={index.links} />
+      </section>}
+    </>,
+  };
+}

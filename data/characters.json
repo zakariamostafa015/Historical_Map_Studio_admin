@@ -1,1 +1,71 @@
-[]
+[
+  {
+    "aliases": [],
+    "citationIds": [
+      "evidence-abu-bakr-succession"
+    ],
+    "color": "#0f766e",
+    "createdAt": "2026-11-29T13:42:43.205Z",
+    "editorialStatus": "draft",
+    "id": "abu-bakr-al-siddiq",
+    "name": {
+      "ar": "أبو بكر الصديق",
+      "en": "Abu Bakr al-Siddiq"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "aliases": [],
+    "citationIds": [
+      "evidence-asma-provisions"
+    ],
+    "color": "#39717e",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "asma-bint-abi-bakr",
+    "name": {
+      "ar": "أسماء بنت أبي بكر",
+      "en": "Asma bint Abi Bakr"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "aliases": [],
+    "citationIds": [
+      "evidence-first-revelation",
+      "evidence-prophet-migration-permission"
+    ],
+    "color": "#166d59",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "prophet-muhammad",
+    "name": {
+      "ar": "محمد ﷺ",
+      "en": "Muhammad ﷺ"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "aliases": [],
+    "citationIds": [
+      "evidence-uthman-succession"
+    ],
+    "color": "#775939",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "uthman-ibn-affan",
+    "name": {
+      "ar": "عثمان بن عفان",
+      "en": "Uthman ibn Affan"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  }
+]

@@ -16,8 +16,8 @@ const snapshot = await response.json();
 const { events, routes } = snapshot.dataset.collections;
 if (seed) {
   assert.equal(snapshot.revision, 0);
-  assert.equal(events.length, 0);
-  assert.equal(routes.length, 0);
+  assert.equal(events.length, 3);
+  assert.equal(routes.length, 2);
   assert.equal((await fetch(origin + "/api/studio-data?snapshot=draft")).status, 403);
 } else {
   assert.ok(snapshot.revision >= 54);
@@ -62,19 +62,20 @@ try {
       await input.press("Enter");
       await cards.waitFor();
       if (seed) {
-        await cards.getByText("لا توجد أحداث مؤرخة تطابق العرض الحالي.").waitFor();
-        assert.equal(await button(controls, "السنة التالية").isEnabled(), false);
+        await button(cards, nameOf("event-hijrah-to-medina")).waitFor();
+        assert.equal(await button(controls, "السنة التالية").isEnabled(), true);
+        await button(page, "طبقة المسارات").click();
+        await countRoutes(2);
+        await button(controls, "السنة التالية").click();
+        await button(cards, nameOf("event-battle-of-badr")).waitFor();
+        await countRoutes(2);
+        await mode.selectOption("year-snapshot");
+        await countRoutes(0);
         await tray.locator("summary").click();
         await button(tray, "الحجاز").click();
         await page.getByRole("heading", { name: "الحجاز" }).waitFor();
         await page.getByText("هذا الإقليم خارج نتائج الفترة الحالية.").waitFor();
         await button(page, "إغلاق تفاصيل الإقليم").click();
-        for (const [directory, heading] of [["تصفح الأحداث", "الأحداث"], ["تصفح المسارات", "المسارات"]]) {
-          await button(page, directory).click();
-          const panel = page.getByRole("region", { name: heading, exact: true });
-          await panel.getByText(/لا توجد (سجلات|مسارات) منشورة/).waitFor();
-          await button(panel, `إغلاق ${heading}`).click();
-        }
       } else {
         const hijrah = nameOf("event-hijrah-to-medina");
         const badr = nameOf("event-battle-of-badr");

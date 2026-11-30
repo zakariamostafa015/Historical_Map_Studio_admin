@@ -65,7 +65,7 @@ export function endpointMatches(place: Location, point: Position): boolean {
       : distanceMeters(geometry.coordinates, point) <= Math.max(100, place.uncertaintyRadiusMeters ?? 0));
 }
 
-function distanceMeters(a: Position, b: Position) {
+export function distanceMeters(a: Position, b: Position) {
   const rad = Math.PI / 180;
   const halfLat = (b[1] - a[1]) * rad / 2;
   const halfLon = (b[0] - a[0]) * rad / 2;

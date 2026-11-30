@@ -1,65 +1,573 @@
 [
   {
-    "id": "hijaz-pcgn-name-anchor",
-    "schemaVersion": 1,
-    "createdAt": "2026-11-25T00:00:00Z",
-    "updatedAt": "2026-11-25T00:00:00Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "pcgn-saudi-arabia-2024",
     "claim": {
-      "ar": "يوثّق اسم الحجاز وموضعًا مرجعيًا لتسمية إقليمية عامة.",
-      "en": "Records the name and a reference position for a general regional label."
+      "ar": "هاجر أبو بكر الصديق رضي الله عنه بصحبة النبي ﷺ إلى المدينة المنورة.",
+      "en": "Abu Bakr accompanied Prophet Muhammad ﷺ during the migration to Medina."
     },
-    "locator": { "kind": "page", "value": "9 (Al Ḥijāz)" },
-    "notes": "Rounded to [38.50, 24.50] WGS 84 for label placement. The point is for typography and conveys no territorial extent."
+    "createdAt": "2026-11-29T13:49:32.751Z",
+    "editorialStatus": "draft",
+    "id": "citation-abu-bakr-hijra-3905",
+    "locator": {
+      "kind": "section",
+      "value": "كتاب مناقب الأنصار، حديث 3905"
+    },
+    "notes": "يوثّق هجرة أبي بكر مع النبي ﷺ إلى المدينة، ولا يثبت وحده كل تفاصيل سيرته.",
+    "revision": 39,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-29T13:49:32.751Z",
+    "url": "https://sunnah.com/bukhari:3905"
   },
   {
-    "id": "hijaz-handbook-variable-extent",
+    "claim": {
+      "ar": "تتناول الدراسة تولّي أبو بكر الصديق الخلافة وسياقه.",
+      "en": "Madelung discusses the accession of Abu Bakr al-Siddiq and its context."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-abu-bakr-succession",
+    "locator": {
+      "kind": "section",
+      "value": "Corresponding caliphate chapter, pp. 28–56"
+    },
+    "revision": 49,
     "schemaVersion": 1,
-    "createdAt": "2026-11-25T00:00:00Z",
-    "updatedAt": "2026-11-25T00:00:00Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "handbook-of-arabia-hijaz",
+    "sourceId": "source-madelung-succession",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.cambridge.org/core/books/succession-to-muhammad/1F8CA4D35B362EF97EE20004F53763B2"
+  },
+  {
+    "claim": {
+      "ar": "أعدّت أسماء متاع السفر وربطت وعاء الزاد بقطعة من نطاقها.",
+      "en": "Asma helped prepare supplies for the migration and tied the provision bag with part of her belt."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-asma-provisions",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3905"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3905"
+  },
+  {
+    "claim": {
+      "ar": "يؤرَّخ لقاء بدر في ٢هـ / ٦٢٤م.",
+      "en": "The Battle of Badr is dated 2 AH / 624 CE."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-badr-chronology",
+    "locator": {
+      "kind": "page",
+      "value": "Introduction, p. 9 (Badr date)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-brockopp-companion-introduction",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://assets.cambridge.org/97805217/13726/excerpt/9780521713726_excerpt.pdf#page=9"
+  },
+  {
+    "claim": {
+      "ar": "مرجع لنقطة بلدة بدر الحديثة.",
+      "en": "Modern town reference for Badr."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-badr-modern-point",
+    "locator": {
+      "kind": "archive-id",
+      "value": "geonames-107744"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.geonames.org/107744/badr-hunayn.html"
+  },
+  {
+    "claim": {
+      "ar": "تقع ساحة المعركة التاريخية في بدر ضمن منطقة المدينة.",
+      "en": "The historical battle site is in Badr, in the Medina region."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-badr-site",
+    "locator": {
+      "kind": "section",
+      "value": "Site of the Battle of Badr"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-saudi-badr",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://saudipedia.com/en/the-site-of-the-battle-of-badr"
+  },
+  {
+    "claim": {
+      "ar": "تروي عائشة بدء الوحي للنبي ﷺ في حراء وعودته إلى خديجة.",
+      "en": "Aisha narrates the beginning of revelation to the Prophet ﷺ at Hira and his return to Khadija."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-first-revelation",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3"
+  },
+  {
+    "claim": {
+      "ar": "تضع قائمة التسلسل الهجرة في ١هـ / ٦٢٢م.",
+      "en": "The chronology dates the migration to 1 AH / 622 CE."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-hijrah-chronology",
+    "locator": {
+      "kind": "section",
+      "value": "Chronology, pp. xxiii–xxiv"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-cambridge-islam-chronology",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://assets.cambridge.org/97811074/56945/frontmatter/9781107456945_frontmatter.pdf"
+  },
+  {
+    "claim": {
+      "ar": "استُؤجر دليل وأخذ بهما طريق الساحل بعد الخروج من ثور.",
+      "en": "A hired guide led the two travelers by a coastal route after they left Thawr."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-hijrah-guide",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3905"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3905"
+  },
+  {
+    "claim": {
+      "ar": "يصف الخبر وصول النبي ﷺ وأبي بكر إلى بني عمرو بن عوف.",
+      "en": "The account describes the Prophet ﷺ and Abu Bakr arriving among Banu Amr ibn Awf at Quba."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-hijrah-quba-arrival",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3906"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3906"
+  },
+  {
+    "claim": {
+      "ar": "مكث النبي ﷺ وأبو بكر ثلاث ليالٍ في غار ثور قبل متابعة السير.",
+      "en": "The Prophet ﷺ and Abu Bakr stayed three nights in the cave on Thawr before continuing."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-hijrah-thawr",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3905"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3905"
+  },
+  {
+    "claim": {
+      "ar": "نقطة الكعبة الحالية مرجع تقريبي لعرض مكة.",
+      "en": "The present Kaaba is an approximate map anchor for Mecca."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-mecca-map-anchor",
+    "locator": {
+      "kind": "section",
+      "value": "Q16348080, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q16348080"
+  },
+  {
+    "claim": {
+      "ar": "نقطة المسجد النبوي الحالي مرجع تقريبي لعرض المدينة.",
+      "en": "The present Prophet’s Mosque is an approximate map anchor for Medina."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-medina-map-anchor",
+    "locator": {
+      "kind": "section",
+      "value": "Q486080, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q486080"
+  },
+  {
+    "claim": {
+      "ar": "مثال قصير يربط نقطتي مكة وثور. الخط مرسوم يدويًا لاختبار محرّر المسارات. لا تمثّل رؤوسه أثر الطريق التاريخي.",
+      "en": "Short demo connecting the Mecca and Thawr map anchors. This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path."
+    },
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "evidence-phase09-qa-mecca-thawr",
+    "locator": {
+      "kind": "section",
+      "value": "Shared sample / mecca-thawr"
+    },
+    "revision": 53,
+    "schemaVersion": 1,
+    "sourceId": "source-phase09-illustrative-route-qa",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "claim": {
+      "ar": "مثال قصير من قباء إلى مرجع المدينة على الخريطة. الخط مرسوم يدويًا لاختبار محرّر المسارات. لا تمثّل رؤوسه أثر الطريق التاريخي.",
+      "en": "Short demo from Quba to the Medina map anchor. This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path."
+    },
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "evidence-phase09-qa-quba-medina",
+    "locator": {
+      "kind": "section",
+      "value": "Independent sample / quba-medina"
+    },
+    "revision": 53,
+    "schemaVersion": 1,
+    "sourceId": "source-phase09-illustrative-route-qa",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "claim": {
+      "ar": "مثال طويل قابل لإعادة الاستخدام بين ثور وقباء. الخط مرسوم يدويًا لاختبار محرّر المسارات. لا تمثّل رؤوسه أثر الطريق التاريخي.",
+      "en": "Long reusable demo between the Thawr and Quba map anchors. This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path."
+    },
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "evidence-phase09-qa-thawr-quba",
+    "locator": {
+      "kind": "section",
+      "value": "Shared sample / thawr-quba"
+    },
+    "revision": 53,
+    "schemaVersion": 1,
+    "sourceId": "source-phase09-illustrative-route-qa",
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "claim": {
+      "ar": "يذكر المصدر حضور النبي ﷺ مع أصحابه عند لقاء جيش مكة في بدر.",
+      "en": "The account places Muhammad ﷺ and his followers at the encounter with the Meccan force at Badr."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-prophet-badr",
+    "locator": {
+      "kind": "page",
+      "value": "Introduction, p. 9 (Badr encounter)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-brockopp-companion-introduction",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://assets.cambridge.org/97805217/13726/excerpt/9780521713726_excerpt.pdf#page=9"
+  },
+  {
+    "claim": {
+      "ar": "يصف الخبر إقامة النبي ﷺ عند بني عمرو بن عوف ثم انتقاله إلى موضع مسجده بالمدينة.",
+      "en": "The narration follows the Prophet ﷺ from his stay with Banu Amr ibn Awf to the site of his mosque in Medina."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-prophet-medina-arrival",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3906"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3906"
+  },
+  {
+    "claim": {
+      "ar": "يروي الحديث إذن الهجرة للنبي ﷺ وخروجه في صحبة أبي بكر.",
+      "en": "The account records the Prophet’s permission to migrate and departure in Abu Bakr’s company."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-prophet-migration-permission",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3905"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3905"
+  },
+  {
+    "claim": {
+      "ar": "تصف الرواية حضور النبي ﷺ يوم أحد وتعيينه قائد الرماة.",
+      "en": "The account describes the Prophet ﷺ at Uhud appointing the archers’ commander."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-prophet-uhud",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 4043–4044"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:4044"
+  },
+  {
+    "claim": {
+      "ar": "يشير الإحداثي إلى مسجد قباء الحالي.",
+      "en": "The coordinate identifies the present Quba Mosque."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-quba-modern-point",
+    "locator": {
+      "kind": "section",
+      "value": "Q276569, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q276569"
+  },
+  {
+    "claim": {
+      "ar": "يحدد السجل موضع غار ثور المعاصر.",
+      "en": "The item supplies a modern point for the Cave of Thawr."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-thawr-modern-point",
+    "locator": {
+      "kind": "section",
+      "value": "Q6025084, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q6025084"
+  },
+  {
+    "claim": {
+      "ar": "يؤرَّخ لقاء أحد في ٣هـ / ٦٢٥م.",
+      "en": "The Battle of Uhud is dated 3 AH / 625 CE."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-uhud-chronology",
+    "locator": {
+      "kind": "page",
+      "value": "Introduction, p. 9 (Uhud date)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-brockopp-companion-introduction",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://assets.cambridge.org/97805217/13726/excerpt/9780521713726_excerpt.pdf#page=9"
+  },
+  {
+    "claim": {
+      "ar": "يشير الإحداثي إلى جبل أحد.",
+      "en": "The coordinate identifies Mount Uhud."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-uhud-modern-point",
+    "locator": {
+      "kind": "section",
+      "value": "Q1436040, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q1436040"
+  },
+  {
+    "claim": {
+      "ar": "تتناول الدراسة تولّي عثمان بن عفان الخلافة وسياقه.",
+      "en": "Madelung discusses the accession of Uthman ibn Affan and its context."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-uthman-succession",
+    "locator": {
+      "kind": "section",
+      "value": "Corresponding caliphate chapter, pp. 78–140"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-madelung-succession",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.cambridge.org/core/books/succession-to-muhammad/1F8CA4D35B362EF97EE20004F53763B2"
+  },
+  {
+    "claim": {
+      "ar": "تذكر الرواية انسحاب عثمان يوم أحد وتوضح أنه لم يشهد بدرًا.",
+      "en": "The narration recounts Uthman’s flight at Uhud and distinguishes his absence from Badr."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-uthman-uhud",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3699"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3699"
+  },
+  {
+    "claim": {
+      "ar": "النقطة المرجعية الحديثة: مكة"
+    },
+    "createdAt": "2026-11-24T11:10:25.680Z",
+    "editorialStatus": "draft",
+    "id": "gazetteer-reference-geonames-104515",
+    "locator": {
+      "kind": "archive-id",
+      "value": "geonames-104515"
+    },
+    "notes": "نقطة مرجعية للمدينة الحديثة؛ دقة الموضع غير محددة في المصدر.",
+    "revision": 3,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-11-24T11:10:25.680Z",
+    "url": "https://www.geonames.org/104515/makkah.html"
+  },
+  {
+    "claim": {
+      "ar": "النقطة المرجعية الحديثة: المدينة المنورة"
+    },
+    "createdAt": "2026-11-24T14:02:06.737Z",
+    "editorialStatus": "draft",
+    "id": "gazetteer-reference-geonames-109223",
+    "locator": {
+      "kind": "archive-id",
+      "value": "geonames-109223"
+    },
+    "notes": "نقطة مرجعية للمدينة الحديثة؛ دقة الموضع غير محددة في المصدر.",
+    "revision": 5,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-11-24T14:02:06.737Z",
+    "url": "https://www.geonames.org/109223/madinah.html"
+  },
+  {
     "claim": {
       "ar": "يميّز المصدر بين عدة استعمالات تاريخية لاسم الحجاز وحدوده.",
       "en": "The source distinguishes several historical usages and extents of the name Hejaz."
     },
-    "locator": { "kind": "page", "value": "96, chapter IV (Hejaz), Area" }
+    "createdAt": "2026-11-25T00:00:00Z",
+    "editorialStatus": "published",
+    "id": "hijaz-handbook-variable-extent",
+    "locator": {
+      "kind": "page",
+      "value": "96, chapter IV (Hejaz), Area"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "handbook-of-arabia-hijaz",
+    "updatedAt": "2026-11-25T00:00:00Z"
   },
   {
-    "id": "natural-earth-raster",
-    "schemaVersion": 1,
-    "createdAt": "2026-11-23T11:39:13Z",
-    "updatedAt": "2026-11-23T11:39:13Z",
-    "revision": 1,
+    "claim": {
+      "ar": "يوثّق اسم الحجاز وموضعًا مرجعيًا لتسمية إقليمية عامة.",
+      "en": "Records the name and a reference position for a general regional label."
+    },
+    "createdAt": "2026-11-25T00:00:00Z",
     "editorialStatus": "published",
-    "sourceId": "natural-earth",
+    "id": "hijaz-pcgn-name-anchor",
+    "locator": {
+      "kind": "page",
+      "value": "9 (Al Ḥijāz)"
+    },
+    "notes": "Rounded to [38.50, 24.50] WGS 84 for label placement. The point is for typography and conveys no territorial extent.",
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "pcgn-saudi-arabia-2024",
+    "updatedAt": "2026-11-25T00:00:00Z"
+  },
+  {
     "claim": {
       "ar": "مصدر تضاريس الخريطة التاريخية",
       "en": "Source raster for the verified regional Historical tiles"
     },
+    "createdAt": "2026-11-23T11:39:13Z",
+    "editorialStatus": "published",
+    "id": "natural-earth-raster",
     "locator": {
       "kind": "section",
       "value": "Natural Earth II with Shaded Relief, Water, and Drainages — large size"
-    }
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "natural-earth",
+    "updatedAt": "2026-11-23T11:39:13Z"
   },
   {
-    "id": "osm-standard-tiles",
-    "schemaVersion": 1,
-    "createdAt": "2026-11-23T11:39:13Z",
-    "updatedAt": "2026-11-23T11:39:13Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "openstreetmap",
     "claim": {
       "ar": "خدمة بلاطات الخريطة المرجعية",
       "en": "Usage policy for the Standard Reference tile service"
     },
+    "createdAt": "2026-11-23T11:39:13Z",
+    "editorialStatus": "published",
+    "id": "osm-standard-tiles",
     "locator": {
       "kind": "url",
       "value": "https://operations.osmfoundation.org/policies/tiles/"
-    }
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "openstreetmap",
+    "updatedAt": "2026-11-23T11:39:13Z"
   }
 ]

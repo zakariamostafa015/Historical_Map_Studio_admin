@@ -8,14 +8,15 @@ export type RouteLines = FeatureCollection<LineString, RouteLine["properties"]>;
 export type RouteHandle = { id: string; point: Position; position: number };
 export const emptyRouteLines: RouteLines = { type: "FeatureCollection", features: [] };
 
-export function routeFeatures(dataset: StudioDataset, routes: Route[], selected?: string | ReadonlySet<string>): RouteLines {
+export function routeFeatures(dataset: StudioDataset, routes: Route[], selected?: string | ReadonlySet<string>,
+  offsetRoutes = routes): RouteLines {
   const { collections } = dataset;
   const index = routeIndex(collections);
   const people = new Map(collections.characters.map(person => [person.id, person]));
   const lines = routes.flatMap(route => routeLegs(route, index).flatMap(leg => leg.coordinates ? [{ route, leg, coordinates: leg.coordinates }] : []));
   const groups = new Map<string, string[]>();
-  for (const { leg } of lines) {
-    if (!leg.shared) continue;
+  for (const route of offsetRoutes) for (const leg of routeLegs(route, index)) {
+    if (!leg.shared || !leg.coordinates) continue;
     const group = groups.get(leg.shared.id) ?? [];
     group.push(leg.segment.id);
     groups.set(leg.shared.id, group);

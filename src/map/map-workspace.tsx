@@ -21,6 +21,7 @@ import { confidenceNames } from "../domain/history-presentation";
 import { illustrativeRouteWarning } from "../domain/routes";
 import type { AtlasCamera } from "../domain/atlas-display";
 import { emptyRouteLines, type RouteHandle, type RouteLines } from "./route-features";
+import type { JourneyPlayback } from "./journey-playback";
 
 const statusText: Record<RasterStatus, string> = {
   loading: "جارٍ تحميل الخريطة…",
@@ -58,6 +59,7 @@ export type RegionMapControl = {
 };
 export type RouteMapControl = {
   lines?: RouteLines;
+  playback?: JourneyPlayback;
   focus?: { points: Coordinates[] };
   handles?: RouteHandle[];
   onCapture?: (coordinates: Coordinates) => void;
@@ -128,7 +130,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
     focus, styles, aliases, selectedId, highlightedIds, categoryRecords = records } = locationControl ?? {};
   const routeCapture = !!routeControl?.onCapture;
   const capture = locationCapture || regionCapture || routeCapture;
-  const { lines: routeLines, focus: routeFocus, handles: routeHandles } = routeControl ?? {};
+  const { lines: routeLines, focus: routeFocus, handles: routeHandles, playback } = routeControl ?? {};
   const regionBoundaries = regionControl?.boundaries;
   const regionFocus = regionControl?.focus;
   const regionDrawing = regionControl?.drawing;
@@ -287,8 +289,15 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
     if (mapState === "ready") loadedMap?.setRegionDrawing(regionDrawing ? regionDrawingFeatures(regionDrawing) : emptyRegionFeatures);
   }, [mapState, loadedMap, regionDrawing]);
   useEffect(() => {
-    if (mapState === "ready") loadedMap?.setRoutes(routeLines ?? emptyRouteLines);
-  }, [mapState, loadedMap, routeLines]);
+    if (mapState !== "ready" || !loadedMap) return;
+    function update() {
+      const frame = playback?.getFrame();
+      loadedMap?.setRoutes(frame?.lines ?? routeLines ?? emptyRouteLines);
+      loadedMap?.setJourneyMarkers(frame?.markers ?? []);
+    }
+    update();
+    return playback?.subscribeFrame(update);
+  }, [mapState, loadedMap, routeLines, playback]);
   useEffect(() => {
     if (mapState === "ready") loadedMap?.setRouteHandles(routeHandles ?? []);
   }, [mapState, loadedMap, routeHandles]);

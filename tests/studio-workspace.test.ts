@@ -7,7 +7,7 @@ import { createStudioClient } from "../src/services/studio/client";
 import { StudioEditingSession } from "../src/services/studio/editing-session";
 import { createStudioHttp, editorOrigin } from "../src/services/studio/http";
 import type { StudioOperation, StudioSnapshot } from "../src/services/studio/protocol";
-import { studioSeed } from "../src/services/studio/seed";
+import { mapOnlySeed } from "./fixtures/map-only-seed";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
 const at = "2026-11-23T12:00:00Z";
@@ -15,7 +15,7 @@ const origin = "http://127.0.0.1:3000";
 const host = new URL(origin).host;
 
 function seedSnapshot(): StudioSnapshot {
-  return { kind: "draft", revision: 0, workspaceRevision: 0, dataset: structuredClone(studioSeed), writable: true };
+  return { kind: "draft", revision: 0, workspaceRevision: 0, dataset: structuredClone(mapOnlySeed), writable: true };
 }
 
 function renameMap(base: StudioSnapshot, arabicLabel: string): StudioOperation {
@@ -27,8 +27,8 @@ function renameMap(base: StudioSnapshot, arabicLabel: string): StudioOperation {
 }
 
 function importDataset(id: string) {
-  const dataset = structuredClone(studioSeed);
-  dataset.collections.sources = [{ ...studioSeed.collections.sources[0], id }];
+  const dataset = structuredClone(mapOnlySeed);
+  dataset.collections.sources = [{ ...mapOnlySeed.collections.sources[0], id }];
   dataset.collections.maps = [];
   dataset.collections.citations = [];
   dataset.collections.regions = [];
@@ -38,7 +38,7 @@ function importDataset(id: string) {
 test("workspace serializes concurrent saves, rejects stale records, and isolates publication", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "studio-workspace-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const store = new StudioWorkspace(root, studioSeed, { now: () => at });
+  const store = new StudioWorkspace(root, mapOnlySeed, { now: () => at });
   const original = await store.read("draft");
   const saves = await Promise.allSettled([
     store.run(renameMap(original, "التغيير الأول")),
@@ -65,7 +65,7 @@ test("workspace serializes concurrent saves, rejects stale records, and isolates
   assert.equal(restored.revision, 4);
   assert.deepEqual(restored.history?.map((entry) => entry.operation), ["edit", "publish", "edit", "rollback"]);
   assert.deepEqual((await store.read("published")).dataset, published.dataset);
-  const reopened = new StudioWorkspace(root, studioSeed);
+  const reopened = new StudioWorkspace(root, mapOnlySeed);
   assert.deepEqual(await reopened.read("draft"), restored);
   assert.equal((await readdir(root)).filter((file) => file.startsWith("generation-")).length, 4);
 });
@@ -73,7 +73,7 @@ test("workspace serializes concurrent saves, rejects stale records, and isolates
 test("import preview is bound to its data and revision and a batch validates before activation", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "studio-import-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const store = new StudioWorkspace(root, studioSeed);
+  const store = new StudioWorkspace(root, mapOnlySeed);
   const first = importDataset("synthetic-source-a");
   const second = importDataset("synthetic-source-b");
   const preview = await store.run({ operation: "preview-import", baseRevision: 0, dataset: first });
@@ -99,7 +99,7 @@ test("an interrupted activation preserves the active generation and corrupt work
   const root = await mkdtemp(join(tmpdir(), "studio-recovery-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   let interrupt = false;
-  const store = new StudioWorkspace(root, studioSeed, { beforeActivate: async () => {
+  const store = new StudioWorkspace(root, mapOnlySeed, { beforeActivate: async () => {
     if (interrupt) throw new Error("Simulated interruption before pointer replacement");
   } });
   await store.run(renameMap(await store.read("draft"), "محفوظ"));
@@ -125,8 +125,8 @@ test("separate editors cannot overwrite a generation while one editor holds the 
   t.after(() => rm(root, { recursive: true, force: true }));
   const entered = Promise.withResolvers<void>();
   const release = Promise.withResolvers<void>();
-  const first = new StudioWorkspace(root, studioSeed, { beforeActivate: () => { entered.resolve(); return release.promise; } });
-  const second = new StudioWorkspace(root, studioSeed);
+  const first = new StudioWorkspace(root, mapOnlySeed, { beforeActivate: () => { entered.resolve(); return release.promise; } });
+  const second = new StudioWorkspace(root, mapOnlySeed);
   const original = await second.read("draft");
   const pending = first.run(renameMap(original, "الأول"));
   await entered.promise;
@@ -143,9 +143,9 @@ test("separate editors cannot overwrite a generation while one editor holds the 
 test("HTTP adapters enforce local mode, origin, request shape and deployment read-only behavior", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "studio-http-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const store = new StudioWorkspace(root, studioSeed);
-  const local = createStudioHttp(studioSeed, { origin, read: (kind) => store.read(kind), run: (operation) => store.run(operation) });
-  const publishedOnly = createStudioHttp(studioSeed);
+  const store = new StudioWorkspace(root, mapOnlySeed);
+  const local = createStudioHttp(mapOnlySeed, { origin, read: (kind) => store.read(kind), run: (operation) => store.run(operation) });
+  const publishedOnly = createStudioHttp(mapOnlySeed);
   const url = `${origin}/api/studio-data`;
   const original = seedSnapshot();
   const post = (body: string, headers: HeadersInit = { host, origin, "content-type": "application/json" }) =>
@@ -170,7 +170,7 @@ test("HTTP adapters enforce local mode, origin, request shape and deployment rea
   const deployed = await publishedOnly.read(new Request(url));
   assert.equal(deployed.headers.get("cache-control"), "no-store");
   assert.equal((await deployed.json()).writable, false);
-  assert.deepEqual((await store.read("published")).dataset, studioSeed);
+  assert.deepEqual((await store.read("published")).dataset, mapOnlySeed);
 });
 
 test("editing sessions retain failed and in-flight edits and guard dirty navigation and unload", async () => {
@@ -213,7 +213,7 @@ test("editing sessions retain failed and in-flight edits and guard dirty navigat
 
 test("the client reads typed repositories and exports validated proposals without writing", async () => {
   const requests: string[] = [];
-  const readonly = createStudioHttp(studioSeed);
+  const readonly = createStudioHttp(mapOnlySeed);
   const client = createStudioClient(async (input, init) => {
     const url = new URL(String(input), origin);
     requests.push(url.search);

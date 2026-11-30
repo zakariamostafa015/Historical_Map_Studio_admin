@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { HistoricalDate } from "../src/domain/data-values";
-import { historicalDateYears, historicalYearAnchor, historicalYearAtAnchor, parseHistoricalYear,
+import { historicalDateYears, historicalYearAnchor, historicalYearAtAnchor, parseHistoricalYear, playbackYearAnchor,
   stepHistoricalYear, type HistoricalYear } from "../src/domain/historical-year";
 import { deriveTimeline, timelineBounds, timelineIndex, type TimelineFilters, type TimelineMode } from "../src/domain/timeline";
 import { routeFeatures } from "../src/map/route-features";
 import { studioSeed } from "../src/services/studio/seed";
+import { mapOnlySeed } from "./fixtures/map-only-seed";
 import { makeValleyRoutes, valleyRouteIds } from "./fixtures/route-scenarios";
 
 const point = (year: number) => ({ year, precision: "year" } as const);
@@ -20,6 +21,9 @@ test("timeline calendar spans retain precision and preserve the anchor across ca
   const anchor = historicalYearAnchor(from);
   assert.deepEqual(historicalYearAtAnchor(anchor, "gregorian"), { calendar: "gregorian", year: 622 });
   assert.deepEqual(historicalYearAtAnchor(anchor, "hijri"), from);
+  const sourceAnchor = { day: anchor, calendar: "hijri" } as const;
+  assert.equal(playbackYearAnchor(sourceAnchor, { calendar: "gregorian", year: 622 }), sourceAnchor);
+  assert.equal(playbackYearAnchor(sourceAnchor, { calendar: "gregorian", year: 623 }).calendar, "gregorian");
   assert.equal(stepHistoricalYear(1, -1), -1);
   assert.equal(stepHistoricalYear(-1, 1), 1);
   assert.equal(parseHistoricalYear("−١"), -1);
@@ -85,9 +89,10 @@ test("region periods remain a year snapshot and the packaged seed supplies its u
   const seed = timelineIndex(studioSeed.collections);
   const overview = deriveTimeline(seed, {}, "historical-progress", "hijri");
   assert.equal(overview.regions[0].record.id, "hijaz");
-  assert.equal(timelineBounds(seed.dates, "hijri"), undefined);
+  assert.deepEqual(timelineBounds(seed.dates, "hijri"), { first: 1, last: 3 });
   const snapshot = deriveTimeline(seed, { year: hijri(1) }, "year-snapshot", "hijri");
   assert.equal(snapshot.regions.length, 0);
   assert.equal(snapshot.undatedRegions[0].id, "hijaz");
-  assert.deepEqual([snapshot.events.length, snapshot.routes.length, snapshot.locations.length], [0, 0, 0]);
+  assert.deepEqual([snapshot.events.length, snapshot.routes.length, snapshot.locations.length], [1, 2, 4]);
+  assert.equal(timelineBounds(timelineIndex(mapOnlySeed.collections).dates, "hijri"), undefined);
 });

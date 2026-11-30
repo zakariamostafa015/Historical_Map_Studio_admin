@@ -2,6 +2,7 @@ import type { DatePoint, HistoricalDate } from "./data-values";
 
 export type HistoricalCalendar = "hijri" | "gregorian";
 export type HistoricalYear = { calendar: HistoricalCalendar; year: number };
+export type HistoricalAnchor = { day: number; calendar: HistoricalCalendar };
 export type YearMatch = "source" | "estimated" | "outside" | "unknown";
 export type HistoricalYearSpan = { first: number; last: number };
 
@@ -77,6 +78,11 @@ export function historicalYearAnchor({ year, calendar }: HistoricalYear) {
 
 export function historicalYearAtAnchor(anchor: number, calendar: HistoricalCalendar): HistoricalYear {
   return { year: yearAt(anchor, calendar), calendar };
+}
+
+export function playbackYearAnchor(previous: HistoricalAnchor | undefined, year: HistoricalYear): HistoricalAnchor {
+  if (previous && historicalYearAtAnchor(previous.day, year.calendar).year === year.year) return previous;
+  return { day: historicalYearAnchor(year), calendar: year.calendar };
 }
 
 export function overlappingCalendarYears(selection: HistoricalYear, target: HistoricalCalendar) {

@@ -132,6 +132,8 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
       <label className="admin-checkbox"><input type="checkbox" checked={route.visible} onChange={event => updateRoute({ visible: event.target.checked })} />
         إظهار المسار للزوار عند النشر
       </label>
+      <label className="admin-checkbox"><input type="checkbox" checked={route.allowAnimation}
+        onChange={event => updateRoute({ allowAnimation: event.target.checked })} />السماح بتشغيل المسار في الخط الزمني</label>
     </fieldset>
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>مراحل المسار</legend>
