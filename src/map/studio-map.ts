@@ -229,7 +229,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
     setRegions: (features: FeatureCollection) => regionLayers?.setRegions(features),
     setRegionDrawing: (features: FeatureCollection) => regionLayers?.setDrawing(features),
     setLocations: (features: Parameters<ReturnType<typeof createLocationLayers>["setLocations"]>[0]) => locationLayers?.setLocations(features),
-    selectLocation: (id?: string) => locationLayers?.setSelection(id),
+    selectLocation: (id?: string, highlights?: readonly string[]) => locationLayers?.setSelection(id, highlights),
     unclusteredLocations: () => locationLayers?.unclustered() ?? new Set<string>(),
     setLocationPreview: (overlays: LocationOverlay[], vertices: Coordinates[]) => locationLayers?.setPreview(overlays, vertices),
     focusLocation(geometry: LocationOverlay["geometry"]) {

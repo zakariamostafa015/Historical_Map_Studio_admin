@@ -8,7 +8,7 @@ export type RouteLines = FeatureCollection<LineString, RouteLine["properties"]>;
 export type RouteHandle = { id: string; point: Position; position: number };
 export const emptyRouteLines: RouteLines = { type: "FeatureCollection", features: [] };
 
-export function routeFeatures(dataset: StudioDataset, routes: Route[], selectedId?: string): RouteLines {
+export function routeFeatures(dataset: StudioDataset, routes: Route[], selected?: string | ReadonlySet<string>): RouteLines {
   const { collections } = dataset;
   const index = routeIndex(collections);
   const people = new Map(collections.characters.map(person => [person.id, person]));
@@ -28,7 +28,7 @@ export function routeFeatures(dataset: StudioDataset, routes: Route[], selectedI
     const confidence = legDisplayConfidence(route, leg);
     return { type: "Feature", id: segment.id, geometry: { type: "LineString", coordinates },
       properties: { routeId: route.id, confidence, color: people.get(route.personId)?.color.slice(0, 7) ?? "#175545",
-        offset, selected: route.id === selectedId } };
+        offset, selected: typeof selected === "string" ? route.id === selected : selected?.has(route.id) ?? false } };
   });
   return { type: "FeatureCollection", features };
 }

@@ -1,8 +1,19 @@
 # Historical Map Studio progress
 
-Current phase: 09 — Route Builder and Segment Editor. Status: Published acceptance data ready for manual testing.
-The roadmap has 16 phases. Phases 00–08 were accepted by the owner. Phases 10–14 have not started.
+Current phase 10 — Timeline Engine and Historical Map Filtering (Ready for manual PR).
+The roadmap has 16 phases. Phases 00–09 were accepted by the owner. Phases 11–14 have not started.
 The user owns all Git and GitHub operations.
+
+## Phase 10 — Timeline Engine and Historical Map Filtering
+
+- Entry complete. The owner accepted the Phase 09 PR and approved the timeline plan. The local atlas has five routes and eleven events. The packaged seed and local workspace are inputs to verify without editing either dataset.
+- P10-T01 implemented shared civil calendar spans, source precision, inclusive overlaps and a stable calendar anchor after the 57 passing baseline tests.
+- P10-T02 and P10-T03 derivation added. Published relationships supply temporal context for places, with independent event and route filters and an undated view.
+- P10-T04 and P10-T05 wired the shared view into the public map, record directories, year summaries and undated tray. The public controls preserve the historical anchor when changing calendars. Admin period editing keeps its own controls.
+- P10-V01 passed locally in Chromium 157.0.8103.80 at 1440, 390 and 320 px. The harness verified 1–3 AH, two independent Hijrah routes with one shared event, an empty year, route visibility, keyboard input and focus, reduced motion, and Arabic RTL layout. A separate desktop check verified the existing admin preview at 13 AH. [Timeline guide](docs/phase-guide.md#phase-10--explore-the-timeline)
+- Ran `npm test` (60 passed), `npm run validate:data` (schema v1 and 21 collections), `npm run lint`, `npm run typecheck`, and `npm run build`. A clean `npm ci --strict-peer-deps --prefer-offline --no-fund --no-audit` in a disposable directory preserved the lockfile on Node 26.13.1 and npm 11.20.0.
+- Ran `node scripts/verify-timeline.mjs http://127.0.0.1:3000` against local revision 54 and `node scripts/verify-timeline.mjs http://127.0.0.1:3010 --seed` against the production build. The Browser plugin was unavailable, so the harness used Playwright 1.63.0 with installed Chromium. Both runs passed at all three widths. Screenshots are under `.tools/phase-10-browser`.
+- P10-A01 met. The local atlas still publishes five routes and eleven events at revision 54. Production uses the packaged seed with its undated Hijaz region, empty event and route directories, and HTTP 403 for drafts. SHA-256 checks matched across all 77 local workspace and packaged data files. P10-H01 is ready for the owner's manual PR.
 
 ## Phase 09 — Route Builder and Segment Editor
 
@@ -25,7 +36,7 @@ The user owns all Git and GitHub operations.
 - P09-T09 adds a local Natural Earth ocean advisory for land or unknown travel modes. The data contracts and phase guide document sharing, gaps, filters, and the review workflow.
 - P09-V01 passed. All 54 tests, data validation, lint, type checking, the 78 terrain tile checks, and the production build passed. Chromium passed desktop, 390 px, and 320 px checks for the public overlay, filtering, linked itinerary evidence, shared editing, fork isolation, rollback, and GeoJSON. All 48 original workspace file hashes matched. [Verification evidence](docs/phase-09-verification.md)
 - P09-A01 met. The editor handles independent and shared multi-leg journeys, explicitly undrawn gaps, and review of illustrative geometry. The public map shows only the published route snapshot and uses the existing era and year controls.
-- P09-H01 ready for the owner's manual PR. Phase 10 awaits PR acceptance. [Phase guide](docs/phase-guide.md#phase-09--build-and-publish-routes)
+- P09-H01 accepted by the owner before Phase 10. [Phase guide](docs/phase-guide.md#phase-09--build-and-publish-routes)
 
 ## Phase 08 — Characters, Events and Source Workbench
 

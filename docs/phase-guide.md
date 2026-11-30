@@ -1,6 +1,6 @@
 # Historical Map Studio phase guide
 
-Use this guide to set up the Studio, explore the map, and publish local edits. It covers the features available through Phase 07.
+Use this guide to set up the Studio, explore the map, and publish local edits.
 
 ## Phase 00 — Start the Studio
 
@@ -67,7 +67,7 @@ When the latest publication includes locations, **استعادة النشر ال
 1. In **السجلات → الأقاليم**, open an existing region or choose **إضافة إقليم**. Enter the historical name, any named era, the validity period and its certainty. Use **الأسماء التاريخية الأخرى** to record alternate names, their periods, explanations, and citations.
 2. Set **موضع تسمية الإقليم** with coordinates or from the map. Leave boundaries empty when the evidence supports only a general regional name. To draw a sourced boundary, add a polygon part and enter its vertices or choose **إضافة رؤوس من الخريطة**. Close each ring after checking its vertices. Use **شرح أدلة الحدود** and **استشهادات الحدود** to record what the shape and period represent.
 3. Adjust the label, outline, fill, and zoom limits under **مظهر الإقليم على الخريطة**. Compare **معاينة العمل**, **المسودة المحفوظة**, and **معاينة المنشور**. Choose **مراجعة وحفظ الإقليم** and then save and publish the reviewed draft. For another dated interpretation, choose **إضافة نسخة لفترة أخرى**. To recover one region, preview an earlier saved draft revision in **استعادة نسخة سابقة من الإقليم**, stage the restoration, and review it in Changes.
-4. On the public map, use **الأقاليم والفترة** to choose an era and enter a Hijri or Gregorian year. Both filters can be applied together. When switching calendars, the offered target years are approximate and the current filter stays active until you choose a target year. Use **عرض بلا تاريخ** to clear the filters, then **اختيار إقليم** to open records and sources. The undated overview can include different periods.
+4. On the public map, use **الخط الزمني والأقاليم** to choose an era and enter a Hijri or Gregorian year. Both filters can be applied together. Use **عرض بلا تاريخ** to clear the era and year, then **اختيار إقليم** to open records and sources. The undated overview can include different periods.
 
 The packaged seed contains a faint **الحجاز** label with an approximate placement and no polygon. An existing loopback workspace can add the seed record through the [additive import procedure](security-and-deployment.md#add-the-hijaz-seed-to-an-existing-workspace). A region publication can be restored from **استعادة النشر السابق للخريطة**. The saved draft remains available.
 
@@ -90,3 +90,12 @@ With a year selected, a cited historical name with stated or approximate validit
 4. To reuse a leg, choose **إتاحة هذه المرحلة لإعادة الاستخدام**, then link it from another route and cite that character’s use of the shared leg. To update the original, use **تحرير أصل المرحلة المشتركة**. Review the complete impact list in **التغييرات** and confirm at save. **فصل المرحلة إلى نسخة مستقلة** copies the leg and its evidence for an independent interpretation. **إنشاء رواية بديلة** makes a new route record with disputed confidence.
 5. Compare **معاينة العمل**, **المسودة المحفوظة**, and **معاينة المنشور**. Add the route to Changes and save the draft. For an illustrative route or leg, supply a research note and approve each relevant saved revision in the editor before publishing. The modern ocean check supplies a rough advisory for land or unknown travel modes. Verify the claim and travel mode in the sources.
 6. On the public map, open **تصفح المسارات** or turn on **طبقة المسارات**. Open a route to follow locations, people, events, and evidence. The era and year controls filter drawn paths. Undated routes are still listed separately. Refresh the public map after publishing or restoring the prior publication.
+
+## Phase 10 — Explore the timeline
+
+1. Open **الخط الزمني والأقاليم**, enter a year in either calendar, and choose **تطبيق السنة**. Use **السنة السابقة** and **السنة التالية** to move within the dataset's year range. An empty year is a valid selection, and stepping skips year zero.
+2. Choose **التراكم التاريخي** to keep earlier events, routes, and places, or **لقطة السنة** for records that overlap the selected year. Both views show the borders and historical region names applicable to that year. Use the character filter for participation and routes, the event category for event results, and the route confidence for route results. Turn on **طبقة المسارات** to see eligible paths.
+3. Open an event summary below the map to read its sources and related places and journeys. Locations with dated links can appear with those records even when their own period is blank. Earlier and filtered records remain readable through their links. Open **سجلات غير مؤرخة** for records outside the dated sequence.
+4. Change the calendar to display the year containing the same historical anchor. The conversion is approximate and the original dates remain visible in record details. Use **عرض بلا تاريخ** to return to the overview.
+
+In the local Phase 09 atlas, select **1 AH** to find the two Hijrah routes and their shared event. Step to **2 AH** for Badr and **3 AH** for Uhud. Switch between the two modes to see when earlier traces remain visible. A fresh checkout uses the packaged dataset and may have empty event and route results.

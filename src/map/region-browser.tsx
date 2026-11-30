@@ -1,6 +1,6 @@
 import { useDeferredValue, useId, useMemo, useState, type FormEvent, type ReactNode, type Ref } from "react";
 import { approximateHistoricalName } from "../domain/historical-names";
-import { overlappingCalendarYears, validHistoricalYear, type HistoricalCalendar } from "../domain/historical-year";
+import { overlappingCalendarYears, parseHistoricalYear, type HistoricalCalendar } from "../domain/historical-year";
 import {
   dateCertainty, displayRegionBoundary, historicalDateLabel, illustrativeBoundaryLabel, regionConfidence, regionEras,
   type Region, type RegionFilters, type RegionMatch,
@@ -12,10 +12,10 @@ import { HistoricalEvidence } from "../shared/historical-evidence";
 const calendarLabels = { hijri: "هجري", gregorian: "ميلادي" };
 const shortCalendars = { hijri: "هـ", gregorian: "م" };
 
-export function RegionControls({ records, matches, filters, onFilters, language, onLanguage, onBrowse, browseRef }: {
+export function RegionControls({ records, matches, filters, onFilters, language, onLanguage, onBrowse, browseRef, timeline }: {
   records: Region[]; matches: RegionMatch[]; filters: RegionFilters; onFilters: (value: RegionFilters) => void;
   language: "ar" | "en"; onLanguage: (value: "ar" | "en") => void;
-  onBrowse?: () => void; browseRef?: Ref<HTMLButtonElement>;
+  onBrowse?: () => void; browseRef?: Ref<HTMLButtonElement>; timeline?: ReactNode;
 }) {
   const yearId = useId();
   const [draft, setDraft] = useState<{ calendar?: HistoricalCalendar; year?: string }>({});
@@ -37,26 +37,33 @@ export function RegionControls({ records, matches, filters, onFilters, language,
       setError(false);
       return;
     }
-    const text = yearText.trim().replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15)).replace(/−/g, "-");
-    const value = Number(text);
-    if (!/^-?\d+$/.test(text) || !validHistoricalYear(value)) { setError(true); return; }
+    const value = parseHistoricalYear(yearText);
+    if (value === undefined) { setError(true); return; }
     onFilters({ ...filters, year: { calendar, year: value } });
     setDraft({});
     setError(false);
   }
 
+  const eraControl = <label>العصر
+    <select value={filters.era ?? ""} onChange={event => onFilters({ ...filters, era: event.target.value || undefined })}>
+      <option value="">جميع العصور</option>
+      {!hasEra && <option value={filters.era}>{filters.era}</option>}
+      {eras.map(([key, name]) => <option key={key} value={key}>{name.ar}</option>)}
+    </select>
+  </label>;
+  const languageControl = <label>لغة الأقاليم
+    <select value={language} onChange={event => onLanguage(event.target.value === "en" ? "en" : "ar")}>
+      <option value="ar">العربية</option><option value="en">English</option>
+    </select>
+  </label>;
+
   return <div className="map-regions-tools">
     <div className="map-region-actions">
       <details className="map-region-filters">
-        <summary className="map-action">الأقاليم والفترة</summary>
+        <summary className="map-action">{timeline ? "الخط الزمني والأقاليم" : "الأقاليم والفترة"}</summary>
+        {timeline ? <div className="map-region-form map-timeline-controls">{eraControl}{timeline}{languageControl}</div> :
         <form className="map-region-form" onSubmit={applyYear}>
-          <label>العصر
-            <select value={filters.era ?? ""} onChange={event => onFilters({ ...filters, era: event.target.value || undefined })}>
-              <option value="">جميع العصور</option>
-              {!hasEra && <option value={filters.era}>{filters.era}</option>}
-              {eras.map(([key, name]) => <option key={key} value={key}>{name.ar}</option>)}
-            </select>
-          </label>
+          {eraControl}
           <label>التقويم
             <select value={calendar} onChange={event => {
               setDraft({ calendar: event.target.value as HistoricalCalendar });
@@ -71,11 +78,7 @@ export function RegionControls({ records, matches, filters, onFilters, language,
               onChange={event => { setDraft({ ...draft, year: event.target.value }); setError(false); }} />
           </label>
           <button type="submit" className="map-action">تطبيق السنة</button>
-          <label>لغة الأقاليم
-            <select value={language} onChange={event => onLanguage(event.target.value === "en" ? "en" : "ar")}>
-              <option value="ar">العربية</option><option value="en">English</option>
-            </select>
-          </label>
+          {languageControl}
           {error && <p className="map-region-hint" role="alert">أدخل سنة صحيحة غير صفرية.</p>}
           {!!choices.length && <div className="map-region-hint">
             <p>اختر سنة من التداخل التقريبي في التقويم الآخر. تبقى السنة الحالية مفعّلة إلى أن تختار.</p>
@@ -85,7 +88,7 @@ export function RegionControls({ records, matches, filters, onFilters, language,
               setError(false);
             }}><bdi>{value} {shortCalendars[calendar]}</bdi></button>)}</div>
           </div>}
-        </form>
+        </form>}
       </details>
       {onBrowse && <button ref={browseRef} type="button" className="map-action" onClick={onBrowse}>اختيار إقليم</button>}
       {activeFilters && <button type="button" className="map-action" onClick={() => { onFilters({}); setDraft({}); setError(false); }}>
