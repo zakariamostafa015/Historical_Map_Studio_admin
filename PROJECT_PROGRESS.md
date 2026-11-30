@@ -1,8 +1,25 @@
 # Historical Map Studio progress
 
-Current phase 10 — Timeline Engine and Historical Map Filtering (Ready for manual PR).
-The roadmap has 16 phases. Phases 00–09 were accepted by the owner. Phases 11–14 have not started.
+Current phase 11 — Animated Journey Playback and Storytelling (Ready for manual acceptance).
+The roadmap has 16 phases. Phases 00–10 were accepted by the owner. Phases 12–14 have not started.
 The user owns all Git and GitHub operations.
+
+## Phase 11 — Animated Journey Playback and Storytelling
+
+- Refinement accepted for implementation. Chromium confirmed that bundled line prefixes and markers respond to seeking. The local atlas supplies static lines because its saved animation flags are off. Captured SHA-256 baselines for all 55 workspace files and 22 bundled data files.
+- Refined the Phase 11 renderer and clock. Route prefixes and leading points share one MapLibre frame. Journeys queue per character and run concurrently across characters. The story shows cited stops and leg states, and manual map interaction suspends camera follow.
+- Added the session-only local map demo and temporary admin playback controls. Both use the existing loopback development capability and preserve the route records and animation settings.
+- Refinement verification passed. All 64 tests, data validation, lint, typecheck, and the production build passed. The journey harness checked MapLibre's actual feature payload for hidden future lines, aligned leading points, shared offsets, and repeatable forward and backward seeks.
+- Ran `node scripts/verify-journeys.mjs http://127.0.0.1:3000` and `node scripts/verify-journeys.mjs http://127.0.0.1:3010 --seed` with Playwright 1.63.0 and Chromium 157.0.8103.80. Both public modes passed at 1440, 390, and 320 px, with and without reduced motion. Coverage included the two Hijrah journeys, scrub hold and resume, follow suspension, year transitions, and the cited stop card. All three temporary admin snapshots played both journeys, the overrides cleared on reload, and both controls were absent in production. The timeline regression harness passed at all three widths for each dataset.
+- All 77 SHA-256 comparisons matched across the 55 local workspace files and 22 bundled data files. Playback sent no write requests in the browser checks. P11-H01 is at the owner's manual acceptance checkpoint. [Short testing guide](docs/phase-guide.md#phase-11--play-and-preview-journeys)
+- Entry complete. The owner accepted Phase 10 and selected a playable bundled Hijrah sample. All 60 baseline tests passed with the pinned runtime. The local atlas at published revision 54 has animation switched off for its existing routes. Its files were hashed before implementation.
+- P11-T01–T08 implemented the shared year clock, separate route progress, gap and stop presentation, cited story cards, and reduced-motion controls.
+- P11-T09 connected the same playback to the Working, Saved Draft, and Published map previews. The route editor exposes its existing animation flag.
+- Added the approved bundled sample from published revision 54. The two Hijrah copies enable animation and retain their illustrative geometry labels and evidence. Badr and Uhud are year-only event cards.
+- P11-V01 passed in Chromium 157.0.8103.80 at 1440, 390, and 320 px with Playwright 1.63.0. The Browser plugin was unavailable. Playback verification covered the 1–3 AH sequence, two simultaneous traces, one shared card, consultation of cited details, speed and seek, replay, year snapshot visibility, empty years, and the Gregorian round trip while playing. Reduced motion kept traces static with keyboard and touch steps. All three admin snapshots were verified against the local atlas. [Playback test](scripts/verify-journeys.mjs)
+- Ran `node scripts/verify-journeys.mjs http://127.0.0.1:3000` and `node scripts/verify-journeys.mjs http://127.0.0.1:3010 --seed`. The harness writes screenshots under `STUDIO_JOURNEY_EVIDENCE` when set, or the OS temporary directory. Both published snapshots also passed the existing timeline browser checks.
+- All 63 tests, data validation, lint, typecheck, and production build passed. A clean `npm ci --strict-peer-deps --prefer-offline --no-fund --no-audit` preserved the lockfile with Node 26.13.1 and npm 11.20.0. The gap fixture verified that a marker disappears during an unknown path and starts separately on the next drawn leg.
+- P11-A01 met. The bundled release has two playable routes and three events, and production draft access returns HTTP 403. All 55 local workspace file hashes match the baseline. The local atlas publishes revision 54 with the existing five routes and eleven events. Its route animation flags are unchanged. The illustrative paths still carry their geometry research limits. P11-H01 is ready for the owner's manual PR. [Journey guide](docs/phase-guide.md#phase-11--play-and-preview-journeys)
 
 ## Phase 10 — Timeline Engine and Historical Map Filtering
 

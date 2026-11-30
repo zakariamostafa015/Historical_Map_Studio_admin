@@ -1,6 +1,6 @@
 import type { Marker as MapMarker } from "maplibre-gl" with { "resolution-mode": "import" };
 import type { AtlasCamera } from "../domain/atlas-display";
-import type { RouteHandle, RouteLines } from "./route-features";
+import type { RouteHandle, RouteMapData } from "./route-features";
 import { createRouteLayers } from "./route-layers";
 import { neutralRaster, type RasterAppearance } from "../domain/appearance";
 import { basemaps, cameraBounds, terrainBounds } from "./map-config";
@@ -30,6 +30,7 @@ type View = { center: Coordinates; zoom: number; bearing: number };
 type MapEvents = {
   helpId: string;
   onReady: () => void;
+  onManualNavigate: () => void;
   onView: (view: View) => void;
   onCursor: (coordinates: Coordinates | null) => void;
   onSelect: (coordinates: Coordinates) => void;
@@ -92,6 +93,9 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   let regionLayers: ReturnType<typeof createRegionLayers> | undefined;
   let routeLayers: ReturnType<typeof createRouteLayers> | undefined;
   const routeMarkers = new Map<string, MapMarker>();
+  let followMoving = false;
+  let lastFollowUpdate = -Infinity;
+  let lastFollowReport = -Infinity;
   let hoverFrame = 0;
   let hoverPoint: [number, number] | undefined;
 
@@ -160,7 +164,31 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   const resize = new ResizeObserver(() => map.resize());
   resize.observe(container);
   map.on("error", scheduleRasterReport);
-  map.on("moveend", () => {
+  function manualNavigation() {
+    followMoving = false;
+    lastFollowUpdate = -Infinity;
+    events.onManualNavigate();
+  }
+  map.on("dragstart", manualNavigation);
+  map.on("zoomstart", event => { if (event.originalEvent) manualNavigation(); });
+  map.on("rotatestart", event => { if (event.originalEvent) manualNavigation(); });
+  map.on("movestart", event => { if (event.originalEvent) manualNavigation(); });
+  container.addEventListener("keydown", keyboardNavigation);
+  function keyboardNavigation(event: KeyboardEvent) {
+    if ((event.target === map.getCanvas() && /^(Arrow|[+=-]$)/.test(event.key)) ||
+        ((event.key === "Enter" || event.key === " ") && (event.target as HTMLElement)?.closest(".maplibregl-ctrl-group"))) {
+      manualNavigation();
+    }
+  }
+  map.on("move", event => {
+    if (!("journeyFollow" in event) || !event.journeyFollow) return;
+    const now = performance.now();
+    if (now - lastFollowReport < 180) return;
+    lastFollowReport = now;
+    reportView();
+  });
+  map.on("moveend", event => {
+    if ("journeyFollow" in event && event.journeyFollow) followMoving = false;
     reportView();
     scheduleRasterReport();
   });
@@ -190,12 +218,28 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
     regionLayers = createRegionLayers(map);
     routeLayers = createRouteLayers(map);
     if (events.onMapClick) locationLayers = createLocationLayers(map);
+    routeLayers.raiseMarkers();
     reportView();
     events.onReady();
   });
 
   return {
-    setRoutes(lines: RouteLines) { routeLayers?.setData(lines); },
+    setRoutes(data: RouteMapData, follow?: Coordinates) {
+      void routeLayers?.setData(data);
+      if (!follow) {
+        if (followMoving) map.stop();
+        lastFollowUpdate = -Infinity;
+        return;
+      }
+      const now = performance.now();
+      if (now - lastFollowUpdate < 150 || (map.isMoving() && !followMoving)) return;
+      const target = map.project(follow);
+      const center = map.project(map.getCenter());
+      if (Math.hypot(target.x - center.x, target.y - center.y) < 22) return;
+      lastFollowUpdate = now;
+      map.easeTo({ center: follow, duration: 190, easeId: "journey-follow" }, { journeyFollow: true });
+      followMoving = true;
+    },
     setRouteHandles(handles: RouteHandle[]) {
       const visible = handles.filter(handle => inLocationMap(handle.point));
       const ids = new Set(visible.map(handle => handle.id));
@@ -224,6 +268,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       if (!bounded.length) return;
       const bounds = new LngLatBounds(bounded[0], bounded[0]);
       for (const point of bounded) bounds.extend(point);
+      map.resize();
       map.fitBounds(bounds, { padding: 34, duration: 0, maxZoom: 15, bearing: map.getBearing() });
     },
     setRegions: (features: FeatureCollection) => regionLayers?.setRegions(features),
@@ -329,6 +374,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       resize.disconnect();
       marker?.remove();
       for (const handle of routeMarkers.values()) handle.remove();
+      container.removeEventListener("keydown", keyboardNavigation);
       map.remove();
       removeProtocol(protocol);
     },

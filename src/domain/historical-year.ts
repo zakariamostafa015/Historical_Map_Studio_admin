@@ -2,6 +2,7 @@ import type { DatePoint, HistoricalDate } from "./data-values";
 
 export type HistoricalCalendar = "hijri" | "gregorian";
 export type HistoricalYear = { calendar: HistoricalCalendar; year: number };
+export type HistoricalAnchor = { day: number; calendar: HistoricalCalendar };
 export type YearMatch = "source" | "estimated" | "outside" | "unknown";
 export type HistoricalYearSpan = { first: number; last: number };
 
@@ -49,6 +50,12 @@ function dayBoundary(point: DatePoint, calendar: HistoricalCalendar, last: boole
   return last ? end : start;
 }
 
+export function historicalDateStart(date: HistoricalDate) {
+  if (date.kind === "unknown") return Infinity;
+  const start = date.kind === "point" ? date.date : date.start;
+  return validHistoricalYear(start.year) ? dayBoundary(start, date.calendar, false) : Infinity;
+}
+
 function convert(first: DatePoint, last: DatePoint, source: HistoricalCalendar, target: HistoricalCalendar): HistoricalYearSpan {
   return { first: yearAt(dayBoundary(first, source, false), target), last: yearAt(dayBoundary(last, source, true), target) };
 }
@@ -77,6 +84,11 @@ export function historicalYearAnchor({ year, calendar }: HistoricalYear) {
 
 export function historicalYearAtAnchor(anchor: number, calendar: HistoricalCalendar): HistoricalYear {
   return { year: yearAt(anchor, calendar), calendar };
+}
+
+export function playbackYearAnchor(previous: HistoricalAnchor | undefined, year: HistoricalYear): HistoricalAnchor {
+  if (previous && historicalYearAtAnchor(previous.day, year.calendar).year === year.year) return previous;
+  return { day: historicalYearAnchor(year), calendar: year.calendar };
 }
 
 export function overlappingCalendarYears(selection: HistoricalYear, target: HistoricalCalendar) {

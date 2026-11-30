@@ -37,6 +37,7 @@ import { RouteEditor, type RouteReviewTarget } from "./route-editor";
 import { assembleRoute, makeRouteForm, newRouteVariant, type RouteForm, type RouteMapTarget } from "./route-form";
 import { useRouteBuilder } from "./use-route-builder";
 import { AtlasDisplayFields } from "./atlas-display-fields";
+import { useAdminJourney } from "./use-admin-journey";
 
 type InspectorView = "selection" | "changes";
 type SelectionHistory = { entries: (MapSelection | null)[]; index: number };
@@ -93,6 +94,8 @@ function AdminWorkspace() {
   const previewAtlas = previewDataset?.collections.settings[0]?.atlasDisplay;
   const routeBuilder = useRouteBuilder(previewDataset, routesVisible || section.id === "preview", preview === "working");
   const routeForm = routeBuilder.form;
+  const journey = useAdminJourney(!routeBuilder.target && (routesVisible || section.id === "preview") ? routeBuilder.display : undefined,
+    preview === "working" ? routeForm?.route.id : undefined, state.writable);
   const locations = previewDataset?.collections.locations ?? noLocations;
   const regions = previewDataset?.collections.regions ?? noRegions;
   const regionStyleRecords = previewDataset?.collections["label-styles"] ?? noRegionStyles;
@@ -623,8 +626,9 @@ function AdminWorkspace() {
             </div>
             {routeBuilder.error && <p className="admin-field-error" role="alert">{routeBuilder.error}</p>}
           </div>}
+          {journey?.controls}
           {!state.isLoading && <MapWorkspace labels={labels} appearances={appearances} labelPreview={previewLabel}
-            atlasCamera={previewAtlas?.initialCamera}
+            atlasCamera={previewAtlas?.initialCamera} journeyStory={journey?.story}
             styleMode={mode} onModeChange={setMode} selectionControl={{ value: history.entries[history.index], onChange: selectPin }}
             locationControl={{ active: locationsVisible, records: mapLocations, styles: locationStyles,
               aliases: previewDataset?.collections["location-names"], selectedId: locationForm?.record.id ??
@@ -637,7 +641,8 @@ function AdminWorkspace() {
               } }}
             regionControl={{ ...regionData, language: regionLanguage, drawing: regionOverlay, onChoose: chooseRegion,
               onCapture: regionTarget ? setRegionPoint : undefined }}
-            routeControl={{ lines: routeBuilder.lines, focus: routeBuilder.focus, handles: routeBuilder.handles,
+            routeControl={{ lines: journey?.lines ?? routeBuilder.lines, playback: journey?.playback,
+              focus: routeBuilder.focus ?? journey?.focus, handles: routeBuilder.handles,
               onCapture: routeBuilder.target ? point => {
                 const target = routeBuilder.target!;
                 if (routeBuilder.capture(target, point) && target.vertexId) returnFromRoute();
@@ -647,8 +652,9 @@ function AdminWorkspace() {
               } : undefined,
               onChoose: routesVisible ? ids => {
                 const route = dataset?.collections.routes.find(row => row.id === ids[0]);
-                if (route) openRoute(route);
+                if (route) { journey?.playback.pause(); openRoute(route); }
               } : undefined }} />}
+          {journey?.details}
           {regionChoice && !regionTarget && <section className="map-location-details" aria-label="اختيار إقليم تاريخي">
             <div className="map-location-actions">
               <h2 tabIndex={-1} ref={regionChoiceHeading}>{regionChoice === "all" ? "اختيار إقليم تاريخي" : "أقاليم متداخلة"}</h2>

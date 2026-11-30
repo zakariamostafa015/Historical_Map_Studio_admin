@@ -2,7 +2,7 @@ import { validateDataset } from "../../src/domain/data-validation";
 import type { HistoricalDate, Position } from "../../src/domain/data-values";
 import type { Route, RouteSegment, RouteWaypoint, SharedLeg } from "../../src/domain/routes";
 import type { StudioDataset } from "../../src/domain/studio-data";
-import { studioSeed } from "../../src/services/studio/seed";
+import { mapOnlySeed } from "./map-only-seed";
 import valley from "./valley-of-the-narrative.json";
 
 const time = "2026-11-29T00:00:00.000Z";
@@ -104,7 +104,7 @@ export function makeValleyRoutes(workshop = false): StudioDataset {
 }
 
 export function makeHijrahStops(): StudioDataset {
-  const data = structuredClone(studioSeed);
+  const data = structuredClone(mapOnlySeed);
   const { collections: rows } = data;
   const sourceId = "qa-hijrah-bukhari";
   const sourceUrl = "https://sunnah.com/bukhari/63/130";

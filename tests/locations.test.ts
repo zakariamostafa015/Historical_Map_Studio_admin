@@ -12,7 +12,7 @@ import { placeSearch } from "../src/services/places/client";
 import { offlineCatalog } from "../src/services/places/offline-catalog";
 import { createOfflinePlaceProvider } from "../src/services/places/search";
 import { StudioEditingSession } from "../src/services/studio/editing-session";
-import { studioSeed } from "../src/services/studio/seed";
+import { mapOnlySeed } from "./fixtures/map-only-seed";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
 test("offline reference search matches Arabic and English aliases and keeps landmarks independent", async () => {
@@ -52,7 +52,7 @@ test("location coordinates and polygons retain WGS 84 order and reject malformed
 test("saving a modern reference and aliases is atomic, revision-checked and exportable", async t => {
   const root = await mkdtemp(join(tmpdir(), "studio-location-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const workspace = new StudioWorkspace(root, studioSeed);
+  const workspace = new StudioWorkspace(root, mapOnlySeed);
   const initial = await workspace.read("draft");
   const form = acceptModernReference(createLocationForm(initial.dataset), offlineCatalog[0]);
   form.record.name = { ar: "مكة", en: "Mecca" };
@@ -84,7 +84,7 @@ test("saving a modern reference and aliases is atomic, revision-checked and expo
     await assert.rejects(workspace.run(command));
     return workspace.read("draft");
   });
-  assert.deepEqual((await workspace.read("published")).dataset, studioSeed);
+  assert.deepEqual((await workspace.read("published")).dataset, mapOnlySeed);
   assert.equal(saved.dataset.collections.locations[0].modernReference?.citationIds.length, 1);
   assert.ok(validateDataset(saved.dataset).ok);
   const json = serializeDataset(saved.dataset);
@@ -93,11 +93,11 @@ test("saving a modern reference and aliases is atomic, revision-checked and expo
 });
 
 test("duplicate previews keep references and respect concurrent alias edits", () => {
-  const first = createLocationForm(studioSeed);
+  const first = createLocationForm(mapOnlySeed);
   first.record.name = { ar: "مكة" };
   first.aliases = [{ ...newRecordMetadata("test-alias"), locationId: first.record.id, name: "مكة المكرمة", language: "ar",
     script: "Arab", validDuring: unknownDate, citationIds: [] }];
-  const base = materializeLocation(studioSeed, first);
+  const base = materializeLocation(mapOnlySeed, first);
   const second = createLocationForm(base);
   second.record.name = { ar: "مَكّة المكرمة" };
   assert.deepEqual(findLocationDuplicates(base, second.record, []).map(match => match.record.id), [first.record.id]);

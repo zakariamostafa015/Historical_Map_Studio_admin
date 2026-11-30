@@ -99,8 +99,8 @@ function RichText({ value }: { value: string }) {
         : <p dir="auto" key={index}>{inline(node.blocks[0])}</p>)}</div>;
 }
 
-function EventDetails({ record, dataset, links, navigation }: {
-  record: Event; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
+export function EventDetails({ record, dataset, links, navigation }: {
+  record: Event; dataset: StudioDataset; links: HistoryLinks; navigation?: HistoryNavigation;
 }) {
   return <>
     <dl>
@@ -127,7 +127,7 @@ function EventDetails({ record, dataset, links, navigation }: {
       </div></details>}
       <Claims label="استشهادات القسم" ids={section.citationIds} dataset={dataset} />
     </section>)}
-    <EventConnections record={record} dataset={dataset} links={links} navigation={navigation} />
+    {navigation && <EventConnections record={record} dataset={dataset} links={links} navigation={navigation} />}
     <MediaDetails ids={record.mediaIds} dataset={dataset} />
   </>;
 }

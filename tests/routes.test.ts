@@ -16,7 +16,7 @@ import type { StudioDataset } from "../src/domain/studio-data";
 import { routeFeatures } from "../src/map/route-features";
 import { StudioDataError } from "../src/services/studio/data-error";
 import type { DraftChange } from "../src/services/studio/protocol";
-import { studioSeed } from "../src/services/studio/seed";
+import { mapOnlySeed } from "./fixtures/map-only-seed";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 import { makeHijrahStops, makeValleyRoutes, routeMetadata, valleyRouteIds as ids } from "./fixtures/route-scenarios";
 
@@ -33,7 +33,7 @@ function operations(before: StudioDataset, after: StudioDataset): DraftChange[] 
 }
 
 test("legacy datasets load and two cited Hijrah journeys preserve independently identified undrawn stops", () => {
-  const { "shared-route-legs": shared, ...legacy } = studioSeed.collections;
+  const { "shared-route-legs": shared, ...legacy } = mapOnlySeed.collections;
   assert.deepEqual(shared, []);
   assert.deepEqual(checked({ schemaVersion: 1, collections: legacy }).collections["shared-route-legs"], []);
   const { collections } = checked(makeHijrahStops());

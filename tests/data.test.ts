@@ -10,6 +10,7 @@ import { validateDataset } from "../src/domain/data-validation";
 import { collectionNames, type StudioDataset } from "../src/domain/studio-data";
 import { basemaps, cameraBounds, terrainDetailZoom } from "../src/map/map-config";
 import { studioSeed } from "../src/services/studio/seed";
+import { mapOnlySeed } from "./fixtures/map-only-seed";
 
 const at = "2026-11-23T11:39:13Z";
 const date: HistoricalDate = { kind: "unknown", calendar: null, originalText: null, certainty: "unknown" };
@@ -40,7 +41,7 @@ test("content diffs ignore record revisions and storage timestamps while keeping
 });
 
 function historicalFixture(): StudioDataset {
-  const dataset = structuredClone(studioSeed);
+  const dataset = structuredClone(mapOnlySeed);
   const { collections } = dataset;
   collections.locations.push(
     { ...metadata("test-start"), ...uncertain, name, featureType: "landmark",
@@ -91,7 +92,7 @@ test("canonical data and generated contracts agree with the verified Phase 02 ma
     assert.equal(map.maxZoom, existing.maxzoom);
     if (map.mode === "historical") assert.equal(map.nativeDetailZoom, terrainDetailZoom);
   }
-  assert.equal(studioSeed.collections.locations.length, 0);
+  assert.equal(studioSeed.collections.locations.length, 6);
 });
 
 test("data files reject unexpected entries, missing files and malformed JSON", (t) => {

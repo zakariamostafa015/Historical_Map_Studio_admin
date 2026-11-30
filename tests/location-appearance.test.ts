@@ -11,7 +11,7 @@ import type { StudioRecord } from "../src/domain/studio-data";
 import { locationFeatures, polygonLabelAnchor } from "../src/map/location-features";
 import { StudioDataError } from "../src/services/studio/data-error";
 import { locationRollbackTarget } from "../src/services/studio/protocol";
-import { studioSeed } from "../src/services/studio/seed";
+import { mapOnlySeed } from "./fixtures/map-only-seed";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
 const at = "2026-11-24T12:00:00.000Z";
@@ -26,15 +26,15 @@ const location: HistoricalLocation = {
   accuracy: "approximate", confidence: "approximate", appearance: { marker: { size: 17 }, label: { priority: 25 } },
 };
 const settings: StudioRecord<"settings"> = {
-  ...newRecordMetadata("studio-settings", at), defaultMapId: studioSeed.collections.maps.find(map => map.mode === "historical")!.id,
+  ...newRecordMetadata("studio-settings", at), defaultMapId: mapOnlySeed.collections.maps.find(map => map.mode === "historical")!.id,
   language: "ar", calendar: "hijri", timelineMode: "historical-progress", locationAppearance: styles,
 };
-const basemap = studioSeed.collections.maps.find(map => map.id === "natural-earth-ii")!;
+const basemap = mapOnlySeed.collections.maps.find(map => map.id === "natural-earth-ii")!;
 
 async function publicationWorkspace(t: TestContext) {
   const root = await mkdtemp(join(tmpdir(), "studio-location-publication-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  return new StudioWorkspace(root, studioSeed, { now: () => at });
+  return new StudioWorkspace(root, mapOnlySeed, { now: () => at });
 }
 
 function saveBasemap(record: StudioRecord<"maps">, expectedRevision: number) {
@@ -51,7 +51,7 @@ test("location styles inherit individual fields and validate inherited zoom rang
   assert.equal(marker.size, 17);
   assert.deepEqual([marker.hovered.size, marker.hovered.color], [20, "#21456a"]);
   assert.deepEqual([label.minZoom, label.maxZoom, label.haloWidth, label.priority], [5, 13, 3, 25]);
-  const dataset = structuredClone(studioSeed);
+  const dataset = structuredClone(mapOnlySeed);
   assert.ok(validateDataset(dataset).ok);
   dataset.collections.settings = [settings];
   dataset.collections.locations = [location];
@@ -90,9 +90,9 @@ test("location features retain coordinates, uncertainty, stable IDs and hole-saf
 
 test("location publication checks evidence scope and rollback leaves the saved draft intact", async t => {
   const store = await publicationWorkspace(t);
-  const citation = { ...studioSeed.collections.citations[0], ...newRecordMetadata("test-citation", at) };
-  const unrelated = { ...studioSeed.collections.sources[0], ...newRecordMetadata("unrelated-source", at) };
-  const evidence = { ...studioSeed.collections.sources[0], ...newRecordMetadata("location-source", at) };
+  const citation = { ...mapOnlySeed.collections.citations[0], ...newRecordMetadata("test-citation", at) };
+  const unrelated = { ...mapOnlySeed.collections.sources[0], ...newRecordMetadata("unrelated-source", at) };
+  const evidence = { ...mapOnlySeed.collections.sources[0], ...newRecordMetadata("location-source", at) };
   const draft = await store.run({ operation: "edit", baseRevision: 0, changes: [
     { kind: "upsert", collection: "locations", id: location.id, expectedRevision: null, record: { ...location, citationIds: [citation.id] } },
     { kind: "upsert", collection: "settings", id: settings.id, expectedRevision: null, record: settings },
@@ -116,7 +116,7 @@ test("location publication checks evidence scope and rollback leaves the saved d
   assert.equal(locationRollbackTarget(saved.history, published.revision), 0);
   await assert.rejects(store.run({ operation: "rollback-publication", baseRevision: 2, publishedRevision: 0 }), { code: "stale_workspace" });
   await store.run({ operation: "rollback-publication", baseRevision: 3, publishedRevision: 0 });
-  assert.equal(serializeDataset((await store.read("published")).dataset), serializeDataset(studioSeed));
+  assert.equal(serializeDataset((await store.read("published")).dataset), serializeDataset(mapOnlySeed));
   assert.equal(serializeDataset((await store.read("draft")).dataset), serializeDataset(saved.dataset));
   assert.equal((await store.read("draft")).history?.at(-1)?.operation, "rollback-publication");
   await assert.rejects(store.run({ operation: "rollback-publication", baseRevision: 4, publishedRevision: 0 }), { code: "invalid_rollback" });
@@ -130,7 +130,7 @@ test("saving and reverting a basemap edit leaves no content to publish and retai
     changes: [saveBasemap(basemap, basemap.revision)] }), { code: "stale_record" });
   await store.run({ operation: "edit", baseRevision: 1, changes: [saveBasemap(basemap, renamed.revision)] });
   const reverted = await store.read("draft");
-  assert.deepEqual(datasetContentDiff(studioSeed, reverted.dataset), []);
+  assert.deepEqual(datasetContentDiff(mapOnlySeed, reverted.dataset), []);
   assert.ok(reverted.dataset.collections.maps.find(map => map.id === basemap.id)!.revision > renamed.revision);
   assert.deepEqual(reverted.history?.map(entry => [entry.operation, entry.changedRecords]), [["edit", 1], ["edit", 1]]);
   assert.deepEqual(await store.run({ operation: "publish", baseRevision: 2 }), reverted);
@@ -175,7 +175,7 @@ test("location publication and rollback accept metadata-only basemap differences
 
   await store.run({ operation: "rollback-publication", baseRevision: 3, publishedRevision: 0 });
   const restored = await store.read("published");
-  assert.deepEqual(datasetContentDiff(studioSeed, restored.dataset), []);
+  assert.deepEqual(datasetContentDiff(mapOnlySeed, restored.dataset), []);
   assert.ok(restored.dataset.collections.maps.find(map => map.id === basemap.id)!.revision > savedMap.revision);
   assert.deepEqual((await store.read("draft")).dataset, saved.dataset);
 });

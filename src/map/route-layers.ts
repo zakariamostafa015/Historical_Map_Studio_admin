@@ -1,7 +1,9 @@
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl" with { "resolution-mode": "import" };
-import { emptyRouteLines, type RouteLines } from "./route-features";
+import { emptyRouteLines, type RouteMapData } from "./route-features";
 
 const sourceId = "historical-route-lines";
+const markerLayer = "historical-journey-leaders";
+const markerImage = "studio-journey-leader";
 const dashPatterns = {
   documented: undefined,
   approximate: [2.5, 1.5],
@@ -12,23 +14,40 @@ const dashPatterns = {
 
 export function createRouteLayers(map: MapLibreMap) {
   map.addSource(sourceId, { type: "geojson", data: emptyRouteLines });
+  const size = 24;
+  const image = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const distance = Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2);
+    image[(y * size + x) * 4 + 3] = Math.max(0, Math.min(255, 192 - (distance - 5) * 32));
+  }
+  map.addImage(markerImage, { width: size, height: size, data: image }, { sdf: true });
   const layers: string[] = [];
   for (const [confidence, dash] of Object.entries(dashPatterns)) {
     const id = `historical-route-${confidence}`;
     const offset = ["get", "offset"] as const;
     for (const casing of [true, false]) {
       const layerId = casing ? `${id}-outline` : id;
-      map.addLayer({ id: layerId, source: sourceId, type: "line", filter: ["==", ["get", "confidence"], confidence],
-        layout: { "line-cap": "round", "line-join": "round", "line-sort-key": ["case", ["get", "selected"], 1, 0] },
+      map.addLayer({ id: layerId, source: sourceId, type: "line",
+        filter: ["all", ["==", ["geometry-type"], "LineString"], ["==", ["get", "confidence"], confidence]],
+        layout: { "line-cap": "round", "line-join": "round",
+          "line-sort-key": ["case", ["==", ["get", "journeyState"], "drawing"], 2, ["get", "selected"], 1, 0] },
         paint: { "line-offset": [...offset], "line-color": casing ? "#ffffef" : ["get", "color"],
-          "line-width": ["case", ["get", "selected"], casing ? 7 : 4.5, casing ? 5 : 3],
+          "line-width": ["case", ["==", ["get", "journeyState"], "drawing"], casing ? 9 : 5,
+            ["get", "selected"], casing ? 7 : 4.5, casing ? 5 : 3],
+          "line-opacity": ["case", ["==", ["get", "journeyState"], "completed"], 0.78, 1],
           ...(dash ? { "line-dasharray": dash } : {}) },
       });
       if (!casing) layers.push(layerId);
     }
   }
+  map.addLayer({ id: markerLayer, source: sourceId, type: "symbol", filter: ["==", ["geometry-type"], "Point"],
+    layout: { "icon-image": markerImage, "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": 1,
+      "icon-rotation-alignment": "map", "icon-pitch-alignment": "map", "icon-rotate": ["get", "bearing"],
+      "icon-offset": ["get", "iconOffset"] },
+    paint: { "icon-color": ["get", "color"], "icon-halo-color": "#fffdfa", "icon-halo-width": 2 } });
   return {
-    setData: (lines: RouteLines) => (map.getSource(sourceId) as GeoJSONSource).setData(lines),
+    setData: (data: RouteMapData) => (map.getSource(sourceId) as GeoJSONSource).setData(data),
+    raiseMarkers: () => map.moveLayer(markerLayer),
     at([x, y]: [number, number]) {
       const hits = map.queryRenderedFeatures([[x - 4, y - 4], [x + 4, y + 4]], { layers });
       return [...new Set(hits.flatMap(feature => typeof feature.properties.routeId === "string" ? [feature.properties.routeId as string] : []))];

@@ -67,7 +67,7 @@ export function useRouteBuilder(previewDataset: StudioDataset | undefined, enabl
     return true;
   }
 
-  return { form, dirty, reset, edit, target, setTarget, error, lines, focus, handles,
+  return { form, dirty, reset, edit, target, setTarget, error, display, lines, focus, handles,
     fit: points.length > 0 ? () => setFocus({ points }) : undefined, capture,
     undo: history && history.index > 0 ? () => step(-1) : undefined,
     redo: history && history.index < history.versions.length - 1 ? () => step(1) : undefined,

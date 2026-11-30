@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import { parseHistoricalYear, stepHistoricalYear, validHistoricalYear, type HistoricalCalendar, type HistoricalYear,
   type HistoricalYearSpan } from "../domain/historical-year";
 import { categoryNames, confidenceNames, historicalDateText } from "../domain/history-presentation";
-import type { StudioRecord } from "../domain/studio-data";
 import type { TimelineFilters, TimelineMode, TimelineView } from "../domain/timeline";
 import type { HistoryNavigation } from "./history-browser";
 import { RouteList } from "./route-browser";
@@ -14,12 +13,12 @@ export function timelineYearText({ year, calendar }: HistoricalYear) {
   return `${yearNumber.format(Math.abs(year))} ${era}`;
 }
 
-type Facets = Pick<TimelineFilters, "personId" | "category" | "routeConfidence">;
+type Facets = Pick<TimelineFilters, "personIds" | "category" | "routeConfidence">;
 
-export function TimelineControls({ calendar, year, bounds, projected, mode, facets, characters, categories, onCalendar, onYear,
+export function TimelineControls({ calendar, year, bounds, projected, mode, facets, categories, onCalendar, onYear,
   onMode, onFacets }: {
   calendar: HistoricalCalendar; year?: HistoricalYear; bounds?: HistoricalYearSpan; projected: boolean; mode: TimelineMode;
-  facets: Facets; characters: StudioRecord<"characters">[]; categories: string[];
+  facets: Facets; categories: string[];
   onCalendar: (calendar: HistoricalCalendar) => void; onYear: (year?: number) => void;
   onMode: (mode: TimelineMode) => void; onFacets: (facets: Facets) => void;
 }) {
@@ -70,12 +69,6 @@ export function TimelineControls({ calendar, year, bounds, projected, mode, face
     <label>عرض الخط الزمني
       <select value={mode} onChange={event => onMode(event.target.value as TimelineMode)}>
         <option value="historical-progress">التراكم التاريخي</option><option value="year-snapshot">لقطة السنة</option>
-      </select>
-    </label>
-    <label>الشخصية
-      <select value={facets.personId ?? ""} onChange={event => onFacets({ ...facets, personId: event.target.value || undefined })}>
-        <option value="">جميع الشخصيات</option>
-        {characters.map(person => <option key={person.id} value={person.id}>{person.name.ar}</option>)}
       </select>
     </label>
     <label>فئة الحدث

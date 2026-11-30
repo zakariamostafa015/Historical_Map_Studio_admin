@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "citationIds": [
+      "evidence-badr-site"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "site-battle-of-badr-badr",
+    "locationId": "location-badr",
+    "revision": 49,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-prophet-uhud"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "site-battle-of-uhud-uhud",
+    "locationId": "location-mount-uhud",
+    "revision": 49,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-prophet-migration-permission"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "site-hijrah-to-medina-mecca",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 49,
+    "role": "departure",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-prophet-medina-arrival"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "site-hijrah-to-medina-medina",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 49,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-hijrah-quba-arrival"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "site-hijrah-to-medina-quba",
+    "locationId": "location-quba",
+    "revision": 49,
+    "role": "attested-stop",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-hijrah-thawr"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "site-hijrah-to-medina-thawr",
+    "locationId": "location-thawr-cave",
+    "revision": 49,
+    "role": "attested-stop",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  }
+]

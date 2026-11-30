@@ -124,7 +124,7 @@ test("saved locations and map styles publish and roll back together with appeara
   ] });
   await workspace.run({ operation: "publish", baseRevision: 1 });
   const published = await workspace.read("published");
-  assert.equal(published.dataset.collections.locations[0].id, location.id);
+  assert.ok(published.dataset.collections.locations.some(record => record.id === location.id));
   assert.equal(defaultMapStyle(published.dataset, "historical")?.id, historical.id);
   assert.equal(defaultMapStyle(published.dataset, "reference")?.id, reference.id);
   assert.equal(defaultLabelStyle(published.dataset)?.id, labels.id);

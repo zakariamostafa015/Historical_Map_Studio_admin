@@ -1,1 +1,316 @@
-[]
+[
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "evidence-prophet-medina-arrival"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "evidence-medina-map-anchor"
+      ],
+      "description": "Rounded modern landmark reference; historical map placement is approximate."
+    },
+    "createdAt": "2026-11-24T14:02:06.737Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        39.6108,
+        24.4683
+      ],
+      "type": "Point"
+    },
+    "id": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.61417,
+          24.46861
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "gazetteer-reference-geonames-109223"
+      ],
+      "name": {
+        "ar": "المدينة المنورة",
+        "en": "Medina"
+      }
+    },
+    "name": {
+      "ar": "المدينة المنورة",
+      "en": "Medina"
+    },
+    "notes": {
+      "ar": "وصل النبي ﷺ إلى المدينة بعد إقامته في قباء. تشير العلامة إلى المسجد النبوي مرجعًا للمدينة.",
+      "en": "The Prophet ﷺ reached Medina after his stay at Quba. The pin uses the Prophet’s Mosque as a city reference."
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "evidence-prophet-migration-permission"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "evidence-mecca-map-anchor"
+      ],
+      "description": "Rounded modern landmark reference; historical map placement is approximate."
+    },
+    "createdAt": "2026-11-24T11:10:25.680Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        39.8262,
+        21.4225
+      ],
+      "type": "Point"
+    },
+    "id": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.82563,
+          21.42664
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "gazetteer-reference-geonames-104515"
+      ],
+      "name": {
+        "ar": "مكة",
+        "en": "Mecca"
+      }
+    },
+    "name": {
+      "ar": "مكة",
+      "en": "Mecca"
+    },
+    "notes": {
+      "ar": "مكة موضع الانطلاق في خبر الهجرة. تشير العلامة إلى الكعبة مرجعًا للمدينة.",
+      "en": "Mecca is the point of departure in the migration account. The pin uses the Kaaba as a city reference."
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "evidence-badr-site"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "evidence-badr-modern-point"
+      ],
+      "description": "Rounded modern landmark reference; historical map placement is approximate."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        38.79047,
+        23.78292
+      ],
+      "type": "Point"
+    },
+    "id": "location-badr",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          38.79047,
+          23.78292
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "evidence-badr-modern-point"
+      ],
+      "name": {
+        "ar": "بدر",
+        "en": "Badr"
+      }
+    },
+    "name": {
+      "ar": "بدر",
+      "en": "Badr"
+    },
+    "notes": {
+      "ar": "تحدد العلامة البلدة الحديثة مرجعًا عامًا لمكان المعركة.",
+      "en": "The pin gives the modern town as a general reference for the battle site."
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "evidence-prophet-uhud"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "evidence-uhud-modern-point"
+      ],
+      "description": "Rounded modern landmark reference; historical map placement is approximate."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "featureType": "mountain",
+    "geometry": {
+      "coordinates": [
+        39.6139,
+        24.5103
+      ],
+      "type": "Point"
+    },
+    "id": "location-mount-uhud",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.6139,
+          24.5103
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "evidence-uhud-modern-point"
+      ],
+      "name": {
+        "ar": "جبل أحد",
+        "en": "Mount Uhud"
+      }
+    },
+    "name": {
+      "ar": "جبل أحد",
+      "en": "Mount Uhud"
+    },
+    "notes": {
+      "ar": "تشير العلامة إلى الجبل مرجعًا عامًا لموضع الغزوة.",
+      "en": "The map pin gives the mountain as a general reference for the battle."
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "evidence-hijrah-quba-arrival"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "evidence-quba-modern-point"
+      ],
+      "description": "Rounded modern landmark reference; historical map placement is approximate."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        39.617222,
+        24.439167
+      ],
+      "type": "Point"
+    },
+    "id": "location-quba",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.617222,
+          24.439167
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "evidence-quba-modern-point"
+      ],
+      "name": {
+        "ar": "قباء",
+        "en": "Quba"
+      }
+    },
+    "name": {
+      "ar": "قباء",
+      "en": "Quba"
+    },
+    "notes": {
+      "ar": "المسجد الحالي مرجع تقريبي للحي الذي يرد في خبر الوصول.",
+      "en": "The present mosque serves as an approximate reference for the settlement in the arrival account."
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "evidence-hijrah-thawr"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "evidence-thawr-modern-point"
+      ],
+      "description": "Rounded modern landmark reference; historical map placement is approximate."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "featureType": "cave",
+    "geometry": {
+      "coordinates": [
+        39.850039,
+        21.376819
+      ],
+      "type": "Point"
+    },
+    "id": "location-thawr-cave",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.850039,
+          21.376819
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "evidence-thawr-modern-point"
+      ],
+      "name": {
+        "ar": "غار ثور",
+        "en": "Cave of Thawr"
+      }
+    },
+    "name": {
+      "ar": "غار ثور",
+      "en": "Cave of Thawr"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  }
+]

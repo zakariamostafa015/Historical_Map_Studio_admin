@@ -1,66 +1,229 @@
 [
   {
-    "id": "pcgn-saudi-arabia-2024",
-    "schemaVersion": 1,
-    "createdAt": "2026-11-25T00:00:00Z",
-    "updatedAt": "2026-11-25T00:00:00Z",
-    "revision": 1,
-    "editorialStatus": "published",
+    "authors": [],
+    "createdAt": "2026-11-24T11:10:25.680Z",
+    "editorialStatus": "draft",
+    "id": "gazetteer-geonames",
     "kind": "dataset",
-    "title": { "ar": "دليل أسماء الأماكن في السعودية", "en": "Saudi Arabia Toponymic Factfile" },
-    "authors": ["Permanent Committee on Geographical Names"],
-    "publicationDate": "2024",
-    "url": "https://assets.publishing.service.gov.uk/media/6634ea881c82a7597d4f313e/Saudi_Arabia_Toponymic_Factfile.pdf",
-    "rights": "Crown copyright 2024. Linked citation with attribution."
+    "revision": 3,
+    "rights": "CC BY 4.0",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "GeoNames"
+    },
+    "updatedAt": "2026-11-24T11:10:25.680Z",
+    "url": "https://www.geonames.org/export/"
   },
   {
-    "id": "handbook-of-arabia-hijaz",
-    "schemaVersion": 1,
+    "authors": [
+      "Admiralty War Staff, Intelligence Department"
+    ],
     "createdAt": "2026-11-25T00:00:00Z",
-    "updatedAt": "2026-11-25T00:00:00Z",
-    "revision": 1,
     "editorialStatus": "published",
+    "id": "handbook-of-arabia-hijaz",
     "kind": "primary-text",
-    "title": { "ar": "دليل الجزيرة العربية، المجلد الأول", "en": "Handbook of Arabia, Volume I" },
-    "authors": ["Admiralty War Staff, Intelligence Department"],
-    "url": "https://www.qdl.qa/en/archive/81055/vdc_100037114035.0x00006a",
-    "rights": "British Library, India Office Records IOR/L/PS/20/E84/1. Linked citation via Qatar Digital Library."
+    "revision": 1,
+    "rights": "British Library, India Office Records IOR/L/PS/20/E84/1. Linked citation via Qatar Digital Library.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "دليل الجزيرة العربية، المجلد الأول",
+      "en": "Handbook of Arabia, Volume I"
+    },
+    "updatedAt": "2026-11-25T00:00:00Z",
+    "url": "https://www.qdl.qa/en/archive/81055/vdc_100037114035.0x00006a"
   },
   {
-    "id": "natural-earth",
-    "schemaVersion": 1,
+    "authors": [
+      "Natural Earth"
+    ],
     "createdAt": "2026-11-23T11:39:13Z",
-    "updatedAt": "2026-11-23T11:39:13Z",
-    "revision": 1,
     "editorialStatus": "published",
+    "id": "natural-earth",
     "kind": "map",
+    "notes": "See the Phase 01 asset inventory and tile manifest for the exact archive checksum and publisher versus bundled version labels.",
+    "revision": 1,
+    "rights": "Public domain",
+    "schemaVersion": 1,
     "title": {
       "ar": "ناتشورال إيرث ٢",
       "en": "Natural Earth II with Shaded Relief, Water, and Drainages"
     },
-    "authors": [
-      "Natural Earth"
-    ],
-    "url": "https://www.naturalearthdata.com/downloads/10m-natural-earth-2/10m-natural-earth-2-with-shaded-relief-water-and-drainages/",
-    "rights": "Public domain",
-    "notes": "See the Phase 01 asset inventory and tile manifest for the exact archive checksum and publisher versus bundled version labels."
+    "updatedAt": "2026-11-23T11:39:13Z",
+    "url": "https://www.naturalearthdata.com/downloads/10m-natural-earth-2/10m-natural-earth-2-with-shaded-relief-water-and-drainages/"
   },
   {
-    "id": "openstreetmap",
-    "schemaVersion": 1,
+    "authors": [
+      "OpenStreetMap contributors"
+    ],
     "createdAt": "2026-11-23T11:39:13Z",
-    "updatedAt": "2026-11-23T11:39:13Z",
-    "revision": 1,
     "editorialStatus": "published",
+    "id": "openstreetmap",
     "kind": "map",
+    "revision": 1,
+    "rights": "OpenStreetMap data is available under the Open Database License. The OSMF Tile Usage Policy applies to requests to the Standard tile service.",
+    "schemaVersion": 1,
     "title": {
       "ar": "خريطة الشارع المفتوحة",
       "en": "OpenStreetMap Standard"
     },
+    "updatedAt": "2026-11-23T11:39:13Z",
+    "url": "https://www.openstreetmap.org/copyright"
+  },
+  {
     "authors": [
-      "OpenStreetMap contributors"
+      "Permanent Committee on Geographical Names"
     ],
-    "url": "https://www.openstreetmap.org/copyright",
-    "rights": "OpenStreetMap data is available under the Open Database License. The OSMF Tile Usage Policy applies to requests to the Standard tile service."
+    "createdAt": "2026-11-25T00:00:00Z",
+    "editorialStatus": "published",
+    "id": "pcgn-saudi-arabia-2024",
+    "kind": "dataset",
+    "publicationDate": "2024",
+    "revision": 1,
+    "rights": "Crown copyright 2024. Linked citation with attribution.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "دليل أسماء الأماكن في السعودية",
+      "en": "Saudi Arabia Toponymic Factfile"
+    },
+    "updatedAt": "2026-11-25T00:00:00Z",
+    "url": "https://assets.publishing.service.gov.uk/media/6634ea881c82a7597d4f313e/Saudi_Arabia_Toponymic_Factfile.pdf"
+  },
+  {
+    "attribution": "\tصحيح البخاري — محمد بن إسماعيل البخاري",
+    "authors": [
+      "محمد بن إسماعيل البخاري"
+    ],
+    "createdAt": "2026-11-29T13:49:32.751Z",
+    "editorialStatus": "draft",
+    "id": "sahih-al-bukhari",
+    "kind": "book",
+    "notes": "مصدر للأحاديث والروايات التاريخية. يجب تحديد رقم الحديث أو موضع الرواية لكل استشهاد.",
+    "revision": 39,
+    "rights": "يُستخدم للتوثيق والاستشهاد العلمي، مع ذكر اسم الكتاب والمؤلف وموضع النص. لا تُفترض إباحة إعادة نشر نصوص الطبعات الحديثة.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "صحيح البخاري",
+      "en": "Sahih al-Bukhari"
+    },
+    "updatedAt": "2026-11-29T13:49:32.751Z"
+  },
+  {
+    "attribution": "Jonathan E. Brockopp",
+    "authors": [
+      "Jonathan E. Brockopp"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "source-brockopp-companion-introduction",
+    "kind": "book",
+    "publisher": "Cambridge University Press",
+    "revision": 49,
+    "rights": "Linked reference and original editorial paraphrase. No source text, illustrations, or map geometry reproduced.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "مقدمة رفيق كامبريدج إلى محمد ﷺ",
+      "en": "The Cambridge Companion to Muhammad, Introduction"
+    },
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://assets.cambridge.org/97805217/13726/excerpt/9780521713726_excerpt.pdf#page=9"
+  },
+  {
+    "attribution": "Chase F. Robinson (editor)",
+    "authors": [
+      "Chase F. Robinson (editor)"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "source-cambridge-islam-chronology",
+    "kind": "book",
+    "publisher": "Cambridge University Press",
+    "revision": 49,
+    "rights": "Linked reference and original editorial paraphrase. No source text, illustrations, or map geometry reproduced.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "التسلسل الزمني في تاريخ كامبريدج الجديد للإسلام",
+      "en": "The New Cambridge History of Islam, vol. 1, Chronology"
+    },
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://assets.cambridge.org/97811074/56945/frontmatter/9781107456945_frontmatter.pdf"
+  },
+  {
+    "attribution": "Wilferd Madelung, Cambridge University Press",
+    "authors": [
+      "Wilferd Madelung"
+    ],
+    "createdAt": "2026-11-29T14:37:56.925Z",
+    "editorialStatus": "draft",
+    "id": "source-madelung-succession",
+    "kind": "book",
+    "notes": "يُستخدم لتوثيق انتقال الخلافة، مع التمييز بين الوقائع الأساسية وتفاصيل الروايات المختلف فيها",
+    "publicationDate": "1996",
+    "publisher": "Cambridge University Press",
+    "revision": 43,
+    "rights": "الاستشهاد العلمي بالمصدر مع نسبته للمؤلف والناشر؛ الكتاب محمي بحقوق النشر",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "خلافة محمد: دراسة في الخلافة المبكرة",
+      "en": "The Succession to Muhammad: A Study of the Early Caliphate"
+    },
+    "updatedAt": "2026-11-29T14:37:56.925Z",
+    "url": "https://www.cambridge.org/core/books/succession-to-muhammad/1F8CA4D35B362EF97EE20004F53763B2"
+  },
+  {
+    "attribution": "Historical Map Studio · Phase 09 acceptance data",
+    "authors": [
+      "Historical Map Studio"
+    ],
+    "createdAt": "2026-11-30T10:06:26.229Z",
+    "editorialStatus": "draft",
+    "id": "source-phase09-illustrative-route-qa",
+    "kind": "dataset",
+    "notes": "This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path.",
+    "revision": 53,
+    "rights": "Original schematic test polylines for local editing and display. No historical trace or source geometry was reproduced.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "بيانات اختبار هندسة المسارات — المرحلة التاسعة",
+      "en": "Phase 09 Route Geometry QA Data"
+    },
+    "updatedAt": "2026-11-30T10:06:26.229Z"
+  },
+  {
+    "attribution": "Saudipedia",
+    "authors": [],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "source-saudi-badr",
+    "kind": "website",
+    "publisher": "Saudipedia",
+    "revision": 49,
+    "rights": "Linked reference and original editorial paraphrase. No source text, illustrations, or map geometry reproduced.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "موقع غزوة بدر",
+      "en": "The Site of the Battle of Badr"
+    },
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://saudipedia.com/en/the-site-of-the-battle-of-badr"
+  },
+  {
+    "attribution": "Wikidata contributors",
+    "authors": [
+      "Wikidata contributors"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "source-wikidata-landmarks",
+    "kind": "dataset",
+    "publisher": "Wikimedia Foundation",
+    "revision": 49,
+    "rights": "CC0 1.0 for structured data. Atlas identifies the items and uses the points as modern references.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "إحداثيات المعالم الحديثة في ويكي بيانات",
+      "en": "Wikidata modern landmark coordinates"
+    },
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
   }
 ]

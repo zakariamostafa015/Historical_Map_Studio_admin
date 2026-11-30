@@ -1,1 +1,89 @@
-[]
+[
+  {
+    "citationIds": [
+      "evidence-prophet-badr"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "assoc-battle-of-badr-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 49,
+    "role": "present-at-badr",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-prophet-uhud"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "assoc-battle-of-uhud-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 49,
+    "role": "commander",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-uthman-uhud"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "assoc-battle-of-uhud-uthman-ibn-affan",
+    "personId": "uthman-ibn-affan",
+    "revision": 49,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-hijrah-thawr",
+      "evidence-hijrah-quba-arrival"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "assoc-hijrah-to-medina-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 49,
+    "role": "travel-companion",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-asma-provisions"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "assoc-hijrah-to-medina-asma-bint-abi-bakr",
+    "personId": "asma-bint-abi-bakr",
+    "revision": 49,
+    "role": "provisioning",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-prophet-migration-permission",
+      "evidence-hijrah-quba-arrival",
+      "evidence-prophet-medina-arrival"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "assoc-hijrah-to-medina-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 49,
+    "role": "traveler",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  }
+]

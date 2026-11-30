@@ -1,1 +1,159 @@
-[]
+[
+  {
+    "citationIds": [
+      "evidence-hijrah-thawr",
+      "evidence-prophet-migration-permission"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "endLocationId": "location-thawr-cave",
+    "explanation": {
+      "ar": "يذكر المصدر المحطتين، ويظل المسار الدقيق بينهما غير موثق جغرافيًا.",
+      "en": "The evidence identifies the stops. The exact path between them remains geographically unverified."
+    },
+    "geometry": null,
+    "id": "journey-abu-bakr-hijrah-leg-1",
+    "revision": 53,
+    "routeId": "journey-abu-bakr-hijrah",
+    "schemaVersion": 1,
+    "sequence": 0,
+    "sharedDirection": "forward",
+    "sharedLegId": "shared-hijrah-mecca-thawr",
+    "startLocationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "status": "shared",
+    "travelMode": "land",
+    "updatedAt": "2026-11-30T10:06:26.229Z",
+    "waypointIds": []
+  },
+  {
+    "citationIds": [
+      "evidence-hijrah-guide",
+      "evidence-hijrah-quba-arrival"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "endLocationId": "location-quba",
+    "explanation": {
+      "ar": "يذكر الخبر دليلًا وطريقًا ساحليًا. تفاصيل خط السير بين ثور وقباء غير متوفرة للرسم.",
+      "en": "The account names a guide and a coastal route. The trace between Thawr and Quba lacks enough geographic detail to draw."
+    },
+    "geometry": null,
+    "id": "journey-abu-bakr-hijrah-leg-2",
+    "revision": 49,
+    "routeId": "journey-abu-bakr-hijrah",
+    "schemaVersion": 1,
+    "sequence": 1,
+    "sharedDirection": "forward",
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "startLocationId": "location-thawr-cave",
+    "status": "shared",
+    "travelMode": "land",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "waypointIds": []
+  },
+  {
+    "citationIds": [
+      "evidence-hijrah-thawr",
+      "evidence-prophet-migration-permission"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "endLocationId": "location-thawr-cave",
+    "explanation": {
+      "ar": "يذكر المصدر المحطتين، ويظل المسار الدقيق بينهما غير موثق جغرافيًا.",
+      "en": "The evidence identifies the stops. The exact path between them remains geographically unverified."
+    },
+    "geometry": null,
+    "id": "journey-prophet-hijrah-leg-1",
+    "revision": 53,
+    "routeId": "journey-prophet-hijrah",
+    "schemaVersion": 1,
+    "sequence": 0,
+    "sharedDirection": "forward",
+    "sharedLegId": "shared-hijrah-mecca-thawr",
+    "startLocationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "status": "shared",
+    "travelMode": "land",
+    "updatedAt": "2026-11-30T10:06:26.229Z",
+    "waypointIds": []
+  },
+  {
+    "citationIds": [
+      "evidence-hijrah-guide",
+      "evidence-hijrah-quba-arrival"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "endLocationId": "location-quba",
+    "explanation": {
+      "ar": "يذكر الخبر دليلًا وطريقًا ساحليًا. تفاصيل خط السير بين ثور وقباء غير متوفرة للرسم.",
+      "en": "The account names a guide and a coastal route. The trace between Thawr and Quba lacks enough geographic detail to draw."
+    },
+    "geometry": null,
+    "id": "journey-prophet-hijrah-leg-2",
+    "revision": 49,
+    "routeId": "journey-prophet-hijrah",
+    "schemaVersion": 1,
+    "sequence": 1,
+    "sharedDirection": "forward",
+    "sharedLegId": "shared-hijrah-thawr-quba",
+    "startLocationId": "location-thawr-cave",
+    "status": "shared",
+    "travelMode": "land",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "waypointIds": []
+  },
+  {
+    "citationIds": [
+      "evidence-phase09-qa-quba-medina"
+    ],
+    "confidence": "illustrative",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "endLocationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "explanation": {
+      "ar": "تصف الرواية الانتقال من قباء إلى موضع المسجد. تفاصيل أثر الطريق غير متوفرة للرسم. الخط مرسوم يدويًا لاختبار محرّر المسارات. لا تمثّل رؤوسه أثر الطريق التاريخي.",
+      "en": "The account describes the movement from Quba to the mosque site. It gives insufficient geographic detail to trace that movement. This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path."
+    },
+    "geometry": {
+      "coordinates": [
+        [
+          39.617222,
+          24.439167
+        ],
+        [
+          39.6152,
+          24.4486
+        ],
+        [
+          39.6127,
+          24.4587
+        ],
+        [
+          39.6108,
+          24.4683
+        ]
+      ],
+      "type": "LineString"
+    },
+    "id": "journey-prophet-hijrah-leg-3",
+    "revision": 53,
+    "routeId": "journey-prophet-hijrah",
+    "schemaVersion": 1,
+    "sequence": 2,
+    "startLocationId": "location-quba",
+    "status": "drawn",
+    "travelMode": "land",
+    "updatedAt": "2026-11-30T10:06:26.229Z",
+    "waypointIds": [
+      "journey-prophet-hijrah-leg-3-qa-vertex-1",
+      "journey-prophet-hijrah-leg-3-qa-vertex-2",
+      "journey-prophet-hijrah-leg-3-qa-vertex-3",
+      "journey-prophet-hijrah-leg-3-qa-vertex-4"
+    ]
+  }
+]

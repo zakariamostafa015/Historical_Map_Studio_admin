@@ -10,17 +10,17 @@ import { parseNarrative } from "../src/domain/narrative";
 import { evidenceUses, relinkCitation, workbenchEvidenceIssues } from "../src/domain/workbench";
 import type { StudioDataset } from "../src/domain/studio-data";
 import { mapFeatureRollback, type StudioSnapshot } from "../src/services/studio/protocol";
-import { studioSeed } from "../src/services/studio/seed";
+import { mapOnlySeed } from "./fixtures/map-only-seed";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 import valley from "./fixtures/valley-of-the-narrative.json";
 
 function valleyDataset() {
-  const result = previewImport(studioSeed, valley);
+  const result = previewImport(mapOnlySeed, valley);
   assert.ok(result.ok, JSON.stringify(result.ok ? null : result.issues));
   return result.data;
 }
 
-async function workspace(t: TestContext, data: StudioDataset = studioSeed) {
+async function workspace(t: TestContext, data: StudioDataset = mapOnlySeed) {
   const path = await mkdtemp(join(tmpdir(), "studio-valley-"));
   t.after(() => rm(path, { recursive: true, force: true }));
   return new StudioWorkspace(path, data);
@@ -31,8 +31,8 @@ const expansion = "qa-valley-expansion-record";
 
 test("the reusable fictional dataset retains both Valley periods, explicit links and shared event identity", () => {
   const data = valleyDataset();
-  assert.equal(studioSeed.collections.characters.length, 0);
-  assert.equal(studioSeed.collections.events.length, 0);
+  assert.equal(mapOnlySeed.collections.characters.length, 0);
+  assert.equal(mapOnlySeed.collections.events.length, 0);
   const links = historyLinks(data.collections);
   const first = links.events.get(founding)!;
   const second = links.events.get(expansion)!;
@@ -48,7 +48,7 @@ test("the reusable fictional dataset retains both Valley periods, explicit links
   assert.equal(links.places.get("qa-valley-unlocated")?.geometry, null);
   assert.equal(links.eventsByRegion.get(second.regionIds![0])?.[0].eventId, expansion);
   assert.equal(links.placesByPerson.get("qa-valley-scribe")?.[0].confidence, "disputed");
-  assert.deepEqual(workbenchEvidenceIssues(datasetContentDiff(studioSeed, data)), []);
+  assert.deepEqual(workbenchEvidenceIssues(datasetContentDiff(mapOnlySeed, data)), []);
   const file = serializeDataset(data);
   const roundTrip = parseDatasetJson(file);
   assert.ok(roundTrip.ok);
