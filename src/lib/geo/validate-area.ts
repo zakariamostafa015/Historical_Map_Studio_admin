@@ -39,6 +39,19 @@ function contains(ring: Edge[], [x, y]: Position): boolean {
   return inside;
 }
 
+export function containsPosition(area: Area, position: Position): boolean {
+  const polygons = area.type === "Polygon" ? [area.coordinates] : area.coordinates;
+  return polygons.some(([exterior, ...holes]) => {
+    const outer = edges(exterior);
+    if (outer.some(edge => onEdge(edge, position, cross(...edge, position)))) return true;
+    if (!contains(outer, position)) return false;
+    return !holes.some(hole => {
+      const boundary = edges(hole);
+      return contains(boundary, position) && !boundary.some(edge => onEdge(edge, position, cross(...edge, position)));
+    });
+  });
+}
+
 function crosses(first: Edge[], second: Edge[]): boolean {
   return first.some((edge) => second.some((other) => intersects(edge, other)));
 }

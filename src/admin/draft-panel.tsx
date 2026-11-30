@@ -66,6 +66,14 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
   const blocked = review?.pending.some(record => record.blocked);
   return (
     <div className="admin-stack">
+      {state.sharedImpactLabels.length > 0 && <section className="admin-notice" aria-label="تأثير تعديل المراحل المشتركة">
+        <h3>الرحلات والشخصيات المتأثرة</h3>
+        {state.sharedImpactLabels.map(({ id, name, journeys }) => <div key={id}>
+          <p dir="auto">{name}</p>
+          {journeys.length ? <ul>{journeys.map(journey => <li key={journey.key}><bdi>{journey.label}</bdi></li>)}</ul>
+            : <p>لا توجد رحلات مرتبطة.</p>}
+        </div>)}
+      </section>}
       <div className="admin-actions">
         <button type="button" className={state.writable ? "admin-button admin-primary" : "admin-button"}
           disabled={!state.canSave} aria-describedby={!state.writable && state.dataset ? saveHelp : undefined}
@@ -97,6 +105,12 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
       {state.workbenchPublicationIssues.length > 0 && <div className="admin-notice" data-kind="error" role="status">
         <p>أكمل استشهادات الادعاءات أو راجع بدائل الأدلة المرتبطة قبل النشر.</p>
         <ul>{state.workbenchPublicationIssues.map(({ collection, recordId, path }) => <li key={[collection, recordId, ...path].join("/")}>
+          <bdi dir="ltr">{[collection, recordId, ...path].join(" / ")}</bdi>
+        </li>)}</ul>
+      </div>}
+      {state.routeIssues.length > 0 && <div className="admin-notice" data-kind="error" role="status">
+        <p>راجع استشهادات الرحلة والمشاركة والمراحل واعتمد المراجعات التصورية قبل النشر.</p>
+        <ul>{state.routeIssues.map(({ collection, recordId, path, code }) => <li key={[collection, recordId, ...path, code].join("/")}>
           <bdi dir="ltr">{[collection, recordId, ...path].join(" / ")}</bdi>
         </li>)}</ul>
       </div>}

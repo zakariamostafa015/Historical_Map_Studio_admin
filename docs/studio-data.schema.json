@@ -535,12 +535,51 @@
       "type": "object"
     },
     "__schema39": {
-      "maximum": 9007199254740991,
-      "minimum": 0,
-      "type": "integer"
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "coordinates": {
+              "items": {
+                "$ref": "#/$defs/__schema30"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "type": {
+              "const": "LineString",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "__schema4": {
       "$ref": "#/$defs/__schema5"
+    },
+    "__schema40": {
+      "$ref": "#/$defs/__schema8"
+    },
+    "__schema41": {
+      "enum": [
+        "land",
+        "sea",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "__schema42": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
     },
     "__schema5": {
       "minLength": 1,
@@ -782,6 +821,7 @@
                   "event-locations",
                   "routes",
                   "route-segments",
+                  "shared-route-legs",
                   "route-waypoints",
                   "person-locations",
                   "route-event-links",
@@ -1960,6 +2000,23 @@
               "id": {
                 "$ref": "#/$defs/__schema1"
               },
+              "illustrativeBoundary": {
+                "additionalProperties": false,
+                "properties": {
+                  "contextCitationIds": {
+                    "$ref": "#/$defs/__schema7",
+                    "minItems": 1
+                  },
+                  "explanation": {
+                    "$ref": "#/$defs/__schema8"
+                  }
+                },
+                "required": [
+                  "contextCitationIds",
+                  "explanation"
+                ],
+                "type": "object"
+              },
               "labelAnchor": {
                 "anyOf": [
                   {
@@ -2098,33 +2155,27 @@
               "endLocationId": {
                 "$ref": "#/$defs/__schema1"
               },
-              "geometry": {
-                "anyOf": [
-                  {
-                    "additionalProperties": false,
-                    "properties": {
-                      "coordinates": {
-                        "items": {
-                          "$ref": "#/$defs/__schema30"
-                        },
-                        "minItems": 2,
-                        "type": "array"
-                      },
-                      "type": {
-                        "const": "LineString",
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "type",
-                      "coordinates"
-                    ],
-                    "type": "object"
+              "explanation": {
+                "$ref": "#/$defs/__schema40"
+              },
+              "forkedFrom": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/__schema1"
                   },
-                  {
-                    "type": "null"
+                  "revision": {
+                    "$ref": "#/$defs/__schema3"
                   }
-                ]
+                },
+                "required": [
+                  "id",
+                  "revision"
+                ],
+                "type": "object"
+              },
+              "geometry": {
+                "$ref": "#/$defs/__schema39"
               },
               "id": {
                 "$ref": "#/$defs/__schema1"
@@ -2139,7 +2190,17 @@
                 "$ref": "#/$defs/__schema0"
               },
               "sequence": {
-                "$ref": "#/$defs/__schema39"
+                "$ref": "#/$defs/__schema42"
+              },
+              "sharedDirection": {
+                "enum": [
+                  "forward",
+                  "reverse"
+                ],
+                "type": "string"
+              },
+              "sharedLegId": {
+                "$ref": "#/$defs/__schema1"
               },
               "startLocationId": {
                 "$ref": "#/$defs/__schema1"
@@ -2147,9 +2208,13 @@
               "status": {
                 "enum": [
                   "drawn",
-                  "undrawn"
+                  "undrawn",
+                  "shared"
                 ],
                 "type": "string"
+              },
+              "travelMode": {
+                "$ref": "#/$defs/__schema41"
               },
               "updatedAt": {
                 "$ref": "#/$defs/__schema2"
@@ -2167,13 +2232,13 @@
               "editorialStatus",
               "citationIds",
               "confidence",
-              "routeId",
-              "sequence",
               "startLocationId",
               "endLocationId",
-              "status",
               "geometry",
-              "waypointIds"
+              "waypointIds",
+              "routeId",
+              "sequence",
+              "status"
             ],
             "type": "object"
           },
@@ -2217,7 +2282,10 @@
                 "$ref": "#/$defs/__schema1"
               },
               "sequence": {
-                "$ref": "#/$defs/__schema39"
+                "$ref": "#/$defs/__schema42"
+              },
+              "sharedLegId": {
+                "$ref": "#/$defs/__schema1"
               },
               "updatedAt": {
                 "$ref": "#/$defs/__schema2"
@@ -2232,7 +2300,6 @@
               "editorialStatus",
               "citationIds",
               "confidence",
-              "segmentId",
               "sequence",
               "position"
             ],
@@ -2281,8 +2348,17 @@
                 ],
                 "type": "string"
               },
+              "movementContext": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "participationCitationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
               "personId": {
                 "$ref": "#/$defs/__schema1"
+              },
+              "regionIds": {
+                "$ref": "#/$defs/__schema7"
               },
               "revision": {
                 "$ref": "#/$defs/__schema3"
@@ -2335,6 +2411,53 @@
           "items": {
             "additionalProperties": false,
             "properties": {
+              "atlasDisplay": {
+                "additionalProperties": false,
+                "properties": {
+                  "initialCamera": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "bounds": {
+                        "$ref": "#/$defs/__schema9"
+                      },
+                      "center": {
+                        "$ref": "#/$defs/__schema30"
+                      },
+                      "zoom": {
+                        "maximum": 17,
+                        "minimum": 2,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "center",
+                      "zoom"
+                    ],
+                    "type": "object"
+                  },
+                  "title": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ar": {
+                        "$ref": "#/$defs/__schema5"
+                      },
+                      "en": {
+                        "$ref": "#/$defs/__schema5"
+                      }
+                    },
+                    "required": [
+                      "ar",
+                      "en"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "title",
+                  "initialCamera"
+                ],
+                "type": "object"
+              },
               "author": {
                 "$ref": "#/$defs/__schema4"
               },
@@ -2424,6 +2547,87 @@
               "language",
               "calendar",
               "timelineMode"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "shared-route-legs": {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "endLocationId": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "explanation": {
+                "$ref": "#/$defs/__schema40"
+              },
+              "geometry": {
+                "$ref": "#/$defs/__schema39"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "startLocationId": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "status": {
+                "enum": [
+                  "drawn",
+                  "undrawn"
+                ],
+                "type": "string"
+              },
+              "title": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "travelMode": {
+                "$ref": "#/$defs/__schema41"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "waypointIds": {
+                "$ref": "#/$defs/__schema7"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "startLocationId",
+              "endLocationId",
+              "geometry",
+              "waypointIds",
+              "title",
+              "status"
             ],
             "type": "object"
           },

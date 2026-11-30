@@ -1,0 +1,242 @@
+import { useEffect, useState } from "react";
+import type { Area } from "../domain/data-values";
+import { writeRouteGeoJson } from "../domain/route-geojson";
+import { validateDataset } from "../domain/data-validation";
+import { illustrativeRouteWarning, routeIndex, routeInterpretationNames, type Route, type SharedLeg } from "../domain/routes";
+import { oceanAreas } from "../domain/route-water";
+import type { StudioDataset } from "../domain/studio-data";
+import { HistoricalEvidence } from "../shared/historical-evidence";
+import { RouteImport } from "./route-import";
+import { LegFields, moveItem, optionalRouteText } from "./route-leg-fields";
+import { assembleRoute, editSharedLeg, forkSegment, linkSharedLeg, mergeSegments, newRouteEvent, newSegment, promoteSegment, reverseRoute,
+  reverseSegment, splitSegment, type RouteForm, type RouteMapTarget, type SharedLegForm } from "./route-form";
+import { ClaimChoices, ConfidenceField, LocalizedFields, OptionsField, ReferenceField, SourceDate, TextField } from "./workbench-fields";
+
+export type RouteReviewTarget = { collection: "routes" | "route-segments" | "shared-route-legs"; id: string; revision: number };
+
+function ReviewFields({ target, onReview, approved }: {
+  target: RouteReviewTarget; onReview: (target: RouteReviewTarget, reviewer: string, notes: string) => void; approved: boolean;
+}) {
+  const [reviewer, setReviewer] = useState("");
+  const [notes, setNotes] = useState("");
+  if (approved) return <p role="status">اعتُمدت هذه المراجعة المحفوظة.</p>;
+  return <details className="admin-change">
+    <summary>اعتماد المراجعة التصورية المحفوظة</summary>
+    <TextField label="اسم المراجع" value={reviewer} onChange={setReviewer} />
+    <TextField label="ملاحظات المراجعة" value={notes} area onChange={setNotes} />
+    <button type="button" className="admin-button" disabled={!reviewer.trim() || !notes.trim()}
+      onClick={() => onReview(target, reviewer.trim(), notes.trim())}>إضافة اعتماد هذه المراجعة</button>
+  </details>;
+}
+
+export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, onReview, onVariant, onDelete, onFit,
+  onUndo, onRedo, disabled, dirty }: {
+  form: RouteForm; dataset: StudioDataset; saved?: StudioDataset; disabled: boolean; dirty: boolean;
+  onChange: (form: RouteForm) => void; onMap: (target: RouteMapTarget) => void; onStage: () => void;
+  onReview: (target: RouteReviewTarget, reviewer: string, notes: string) => void;
+  onVariant?: () => void; onDelete?: () => void; onFit?: () => void; onUndo?: () => void; onRedo?: () => void;
+}) {
+  const [activeId, setActiveId] = useState("");
+  const [sharedId, setSharedId] = useState("");
+  const [ocean, setOcean] = useState<Area[] | null>();
+  const [exportError, setExportError] = useState("");
+  const { route, legs } = form;
+  const rows = dataset.collections;
+  const active = legs.find(leg => leg.record.id === activeId) ?? legs.at(-1);
+  const index = active ? legs.indexOf(active) : -1;
+  const shared = [...rows["shared-route-legs"].filter(leg => !form.shared.some(item => item.record.id === leg.id)),
+    ...form.shared.map(item => item.record)];
+  const sharedRecord = active?.record.sharedLegId ? shared.find(item => item.id === active.record.sharedLegId) : undefined;
+  const sharedDraft = sharedRecord && form.shared.find(item => item.record.id === sharedRecord.id);
+  const illustrative = route.interpretation === "illustrative" || route.confidence === "illustrative";
+  const people = rows.characters.map(row => ({ id: row.id, label: row.name.ar }));
+  const places = new Map(rows.locations.map(row => [row.id, row.name.ar]));
+  const repeated = legs.some((leg, i) => legs.slice(0, i).some(other => other.record.startLocationId === leg.record.startLocationId &&
+    other.record.endLocationId === leg.record.endLocationId && other.record.status === leg.record.status));
+
+  useEffect(() => {
+    const request = new AbortController();
+    void fetch("/maps/route-ocean.geojson", { signal: request.signal }).then(async response => {
+      if (!response.ok) throw new Error("Ocean reference unavailable.");
+      const areas = oceanAreas(await response.json());
+      if (!request.signal.aborted) setOcean(areas);
+    }).catch(() => { if (!request.signal.aborted) setOcean(null); });
+    return () => request.abort();
+  }, []);
+
+  function updateRoute(values: Partial<Route>) { onChange({ ...form, route: { ...route, ...values } }); }
+  function updateShared(draft: SharedLegForm) {
+    onChange({ ...form, shared: [...form.shared.filter(item => item.record.id !== draft.record.id), draft] });
+  }
+  function updateLeg(leg: NonNullable<typeof active>) {
+    onChange({ ...form, legs: legs.map(item => item.record.id === leg.record.id ? leg : item) });
+  }
+  function addLeg(leg = newSegment(form)) {
+    onChange({ ...form, legs: [...legs, leg] });
+    setActiveId(leg.record.id);
+  }
+  function review(collection: RouteReviewTarget["collection"], id: string) {
+    const record = saved?.collections[collection].find(item => item.id === id);
+    if (!record || dirty) return <p className="admin-note">احفظ التعديلات أولًا لاعتماد المراجعة التصورية.</p>;
+    const approved = rows["editorial-reviews"].some(row => row.collection === collection && row.recordId === id &&
+      row.recordRevision === record.revision && row.editorialStatus === "approved");
+    return <ReviewFields key={`${id}:${record.revision}`} target={{ collection, id, revision: record.revision }} onReview={onReview} approved={approved} />;
+  }
+  function download() {
+    setExportError("");
+    const checked = validateDataset(assembleRoute(dataset, form));
+    if (!checked.ok) { setExportError("أكمل حقول المسار وصحّح هندسة المراحل قبل تنزيلها."); return; }
+    const assembled = checked.data;
+    const record = assembled.collections.routes.find(row => row.id === route.id);
+    const source = record && writeRouteGeoJson(record, routeIndex(assembled.collections));
+    if (!source) return;
+    const url = URL.createObjectURL(new Blob([source], { type: "application/geo+json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${route.id}.geojson`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function attach(leg: SharedLeg, reverse: boolean) {
+    addLeg(linkSharedLeg(newSegment(form), leg, reverse));
+    setSharedId("");
+  }
+  const selectedShared = shared.find(leg => leg.id === sharedId);
+  const merge = index >= 0 ? mergeSegments(form, index) : undefined;
+
+  return <div className="admin-stack">
+    <h3>محرر المسار</h3>
+    <fieldset className="admin-stack" disabled={disabled}>
+      <legend>بيانات الرحلة</legend>
+      <LocalizedFields label="عنوان المسار" value={route.title} onChange={title => updateRoute({ title })} />
+      <ReferenceField label="شخصية المسار" options={people} value={route.personId} onChange={personId => updateRoute({ personId })} />
+      <SourceDate value={route.date} onChange={date => updateRoute({ date })} />
+      <LocalizedFields label="سياق الرحلة" value={route.movementContext} area onChange={movementContext => updateRoute({ movementContext })} />
+      <label className="admin-field">تفسير المسار
+        <select value={route.interpretation} onChange={event => updateRoute({ interpretation: event.target.value as Route["interpretation"] })}>
+          {Object.entries(routeInterpretationNames).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </label>
+      <ConfidenceField value={route.confidence} onChange={confidence => updateRoute({ confidence })} />
+      <LocalizedFields label="شرح التفسير وملاحظات البحث" value={route.explanation} area optional
+        onChange={value => updateRoute({ explanation: optionalRouteText(value) })} />
+      {illustrative && <><p className="admin-note map-route-warning">{illustrativeRouteWarning}</p>{review("routes", route.id)}</>}
+      <ClaimChoices dataset={dataset} label="استشهادات سياق الرحلة وتاريخها" ids={route.citationIds} onChange={citationIds => updateRoute({ citationIds })} />
+      <ClaimChoices dataset={dataset} label="استشهادات مشاركة هذه الشخصية" ids={route.participationCitationIds}
+        onChange={participationCitationIds => updateRoute({ participationCitationIds })} />
+      <OptionsField label="المصادر المرجعية" options={rows.sources.map(row => ({ id: row.id, label: row.title.ar }))}
+        value={route.sourceIds} onChange={sourceIds => updateRoute({ sourceIds })} empty="أضف مصدرًا من قسم المصادر والوسائط." />
+      <OptionsField label="فترات الأقاليم المرتبطة" options={rows.regions.map(row => ({ id: row.id,
+        label: row.name.ar + (row.era ? ` · ${row.era.ar}` : "") }))} value={route.regionIds ?? []}
+        onChange={regionIds => updateRoute({ regionIds })} empty="أضف فترة من قسم الأقاليم." />
+      <label className="admin-checkbox"><input type="checkbox" checked={route.visible} onChange={event => updateRoute({ visible: event.target.checked })} />
+        إظهار المسار للزوار عند النشر
+      </label>
+    </fieldset>
+    <fieldset className="admin-stack" disabled={disabled}>
+      <legend>مراحل المسار</legend>
+      {!!legs.length && <p>بداية الرحلة <bdi>{places.get(legs[0].record.startLocationId) ?? "—"}</bdi> · نهاية الرحلة <bdi>{places.get(legs.at(-1)!.record.endLocationId) ?? "—"}</bdi></p>}
+      <div className="admin-actions">
+        <button type="button" className="admin-button" onClick={() => addLeg()}>إضافة مرحلة</button>
+        <button type="button" className="admin-button" disabled={legs.length === 0} onClick={() => onChange(reverseRoute(form))}>عكس اتجاه الرحلة</button>
+        <button type="button" className="admin-button" disabled={!onUndo} onClick={onUndo}>تراجع عن تعديل المسار</button>
+        <button type="button" className="admin-button" disabled={!onRedo} onClick={onRedo}>إعادة تعديل المسار</button>
+        <button type="button" className="admin-button" disabled={!onFit} onClick={onFit}>ملاءمة المسار في الخريطة</button>
+      </div>
+      {!!shared.length && <details className="admin-change"><summary>إضافة مرحلة مشتركة</summary>
+        <ReferenceField label="المرحلة المشتركة" value={sharedId} options={shared.map(item => ({ id: item.id, label: item.title.ar }))} onChange={setSharedId} />
+        <div className="admin-actions">
+          <button type="button" className="admin-button" disabled={!selectedShared} onClick={() => { if (selectedShared) attach(selectedShared, false); }}>ربط بنفس الاتجاه</button>
+          <button type="button" className="admin-button" disabled={!selectedShared} onClick={() => { if (selectedShared) attach(selectedShared, true); }}>ربط بالاتجاه العكسي</button>
+        </div>
+      </details>}
+      <RouteImport places={rows.locations} onApply={parts => {
+        const imported = parts.map(part => newSegment(form, part.start, part.end, part.points));
+        onChange({ ...form, legs: [...legs, ...imported] });
+        setActiveId(imported[0]?.record.id ?? "");
+      }} />
+      {repeated && <p className="admin-note" role="status">تظهر مرحلة مكررة بين المحطتين نفسيهما. راجع الترتيب ومصادر التكرار.</p>}
+      {!!legs.length && <ReferenceField label="تحرير مرحلة" value={active?.record.id ?? ""}
+        options={legs.map(({ record }, i) => ({ id: record.id, label: `${i + 1}. ${places.get(record.startLocationId) ?? "—"} ← ${places.get(record.endLocationId) ?? "—"}` }))}
+        onChange={setActiveId} />}
+      {active && <fieldset className="admin-stack admin-detail-group" key={active.record.id}>
+        <legend>المرحلة {index + 1}</legend>
+        <div className="admin-actions">
+          <button type="button" className="admin-button" disabled={index === 0} onClick={() => onChange({ ...form, legs: moveItem(legs, index, -1) })}>تقديم المرحلة</button>
+          <button type="button" className="admin-button" disabled={index === legs.length - 1} onClick={() => onChange({ ...form, legs: moveItem(legs, index, 1) })}>تأخير المرحلة</button>
+          <button type="button" className="admin-button" onClick={() => updateLeg(reverseSegment(active))}>عكس المرحلة</button>
+          <button type="button" className="admin-button" disabled={!merge} onClick={() => { if (merge) onChange(merge); }}>دمج مع المرحلة التالية</button>
+          <button type="button" className="admin-button" onClick={() => onChange({ ...form, legs: legs.filter(item => item !== active) })}>إزالة المرحلة</button>
+        </div>
+        {sharedRecord ? <>
+          <p>المرحلة المشتركة <bdi>{sharedRecord.title.ar}</bdi></p>
+          <fieldset className="admin-stack">
+            <legend>توثيق استخدام المرحلة في هذه الرحلة</legend>
+            <ConfidenceField value={active.record.confidence} onChange={confidence => updateLeg({ ...active, record: { ...active.record, confidence } })} />
+          </fieldset>
+          {active.record.confidence === "illustrative" && <><p className="admin-note map-route-warning">{illustrativeRouteWarning}</p>
+            <LocalizedFields label="ملاحظة الاستخدام التصوري" value={active.record.explanation} optional area
+              onChange={value => updateLeg({ ...active, record: { ...active.record, explanation: optionalRouteText(value) } })} />
+            {review("route-segments", active.record.id)}
+          </>}
+          <ClaimChoices dataset={dataset} label="استشهادات استخدام المرحلة في هذه الرحلة" ids={active.record.citationIds}
+            onChange={citationIds => updateLeg({ ...active, record: { ...active.record, citationIds } })} />
+          <HistoricalEvidence ids={sharedRecord.citationIds} dataset={dataset} />
+          <div className="admin-actions">
+            {!sharedDraft && <button type="button" className="admin-button" onClick={() => updateShared(editSharedLeg(dataset, sharedRecord))}>تحرير أصل المرحلة المشتركة</button>}
+            <button type="button" className="admin-button" disabled={!rows["shared-route-legs"].some(item => item.id === sharedRecord.id)}
+              onClick={() => {
+                const savedRevision = rows["shared-route-legs"].find(item => item.id === sharedRecord.id)?.revision;
+                const fork = forkSegment(active, sharedDraft ?? editSharedLeg(dataset, sharedRecord), savedRevision);
+                onChange({ ...form, legs: legs.map(item => item === active ? fork : item),
+                  shared: form.shared.filter(item => item.record.id !== sharedRecord.id) });
+              }}>فصل المرحلة إلى نسخة مستقلة</button>
+          </div>
+          {sharedDraft && <fieldset className="admin-stack admin-detail-group">
+            <legend>أصل المرحلة المشتركة</legend>
+            <p>يعرض قسم التغييرات الرحلات والشخصيات المتأثرة لتأكيد التعديل قبل الحفظ.</p>
+            <LocalizedFields label="اسم المرحلة المشتركة" value={sharedDraft.record.title}
+              onChange={title => updateShared({ ...sharedDraft, record: { ...sharedDraft.record, title } })} />
+            <LegFields leg={sharedDraft.record} vertices={sharedDraft.vertices} dataset={dataset} ocean={ocean} onMap={onMap} lockedStops
+              onChange={record => updateShared({ ...sharedDraft, record })} onVertices={vertices => updateShared({ ...sharedDraft, vertices })} />
+          </fieldset>}
+          {sharedRecord.confidence === "illustrative" && sharedRecord.status === "drawn" && review("shared-route-legs", sharedRecord.id)}
+        </> : <>
+          <LegFields leg={active.record} vertices={active.vertices} dataset={dataset} ocean={ocean} onMap={onMap} illustrativeRoute={illustrative}
+            onChange={record => updateLeg({ ...active, record })} onVertices={vertices => updateLeg({ ...active, vertices })}
+            onSplit={(vertex, place) => { const split = splitSegment(form, index, vertex, place); if (split) onChange(split); }} />
+          {active.record.status === "drawn" && (illustrative || active.record.confidence === "illustrative") && review("route-segments", active.record.id)}
+          {active.record.forkedFrom && <p>نسخة مستقلة من <bdi dir="ltr">{active.record.forkedFrom.id}</bdi> · المراجعة {active.record.forkedFrom.revision}</p>}
+          <button type="button" className="admin-button" disabled={!active.record.startLocationId || !active.record.endLocationId}
+            onClick={() => {
+              const origin = promoteSegment(active, { ar: `${places.get(active.record.startLocationId)} ← ${places.get(active.record.endLocationId)}` });
+              const next = linkSharedLeg({ ...active, record: { ...active.record, citationIds: [], confidence: "unknown" } }, origin.record);
+              onChange({ ...form, shared: [...form.shared, origin], legs: legs.map(item => item === active ? next : item) });
+            }}>إتاحة هذه المرحلة لإعادة الاستخدام</button>
+        </>}
+      </fieldset>}
+    </fieldset>
+    <fieldset className="admin-stack" disabled={disabled}>
+      <legend>الأحداث المرتبطة</legend>
+      {form.links.map(link => {
+        const change = (values: Partial<typeof link>) => onChange({ ...form, links: form.links.map(item => item.id === link.id ? { ...item, ...values } : item) });
+        return <div key={link.id} className="admin-stack admin-detail-group">
+          <ReferenceField label="الحدث" value={link.eventId} options={rows.events.map(event => ({ id: event.id, label: event.title.ar }))}
+            onChange={eventId => change({ eventId })} />
+          <ClaimChoices dataset={dataset} label="استشهادات ارتباط الحدث بالمسار" ids={link.citationIds} onChange={citationIds => change({ citationIds })} />
+          <button type="button" className="admin-button" onClick={() => onChange({ ...form, links: form.links.filter(item => item !== link) })}>إزالة ارتباط الحدث</button>
+        </div>;
+      })}
+      <button type="button" className="admin-button" disabled={!rows.events.length}
+        onClick={() => onChange({ ...form, links: [...form.links, newRouteEvent(form)] })}>ربط حدث</button>
+    </fieldset>
+    <div className="admin-actions">
+      <button type="button" className="admin-button admin-primary" disabled={disabled} onClick={onStage}>إضافة المسار إلى مراجعة التغييرات</button>
+      <button type="button" className="admin-button" disabled={!legs.some(leg => leg.record.status === "drawn" || leg.record.status === "shared")}
+        onClick={download}>تنزيل هندسة GeoJSON</button>
+      {onVariant && <button type="button" className="admin-button" disabled={disabled} onClick={onVariant}>إنشاء رواية بديلة</button>}
+      {onDelete && <button type="button" className="admin-button" disabled={disabled} onClick={onDelete}>إزالة المسار من المسودة</button>}
+    </div>
+    {exportError && <p role="alert" className="admin-field-error">{exportError}</p>}
+  </div>;
+}

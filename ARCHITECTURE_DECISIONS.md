@@ -39,3 +39,7 @@ The owner deferred separate sea coloring. The final acceptance step for sea-only
 The admin search consumes `PlaceSearchProvider` and provider-neutral candidates through `src/services/places/client.ts`. One bundled catalog serves the initial search. Its names and aliases are normalized and indexed on first use, then filtered and ranked locally. Catalog extensions can add records and source metadata without changing the UI or the historical JSON contract. A future configuration can compose an online fallback at the same entry point.
 
 GeoNames supplies modern city and mountain points. The approved Wikidata entries supply independent points for Cave of Thawr and Quba Mosque. The editor records their citations on the modern reference and preserves a separate workflow for historical geometry. All local edits use the existing version 1 draft API. [Catalog documentation](docs/admin-user-guide.md#offline-catalog)
+
+## Phase 09 — Shared route legs
+
+Store reusable legs and their waypoint order in an independent collection. Journey segments retain their own IDs, direction, and citations for using the leg. A shared-leg edit lists affected journey and character IDs and commits through the existing revision-checked batch. Older version 1 snapshots load with an empty reusable-leg collection. [Data contracts](docs/data-contracts.md#route-authoring-and-shared-geometry)

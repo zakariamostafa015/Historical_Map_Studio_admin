@@ -1,8 +1,10 @@
 import { z } from "zod";
-import { findAreaIssue, samePosition } from "../lib/geo/validate-area";
+import { atlasCameraProblem } from "./atlas-display";
+import { findAreaIssue } from "../lib/geo/validate-area";
 import type { Area, DatePoint, HistoricalDate } from "./data-values";
 import { resolveLocationAppearance } from "./location-appearance";
 import { parseNarrative, safeWebLink } from "./narrative";
+import { routeIssues } from "./route-validation";
 import { collectionNames, datasetSchema, isCollectionName, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export type DataIssue = {
@@ -87,9 +89,12 @@ const recordReferences: Partial<Record<CollectionName, Reference[]>> = {
   events: [["mediaIds", "media"], ["regionIds", "regions"], ["summaryCitationIds", "citations"], ["detailCitationIds", "citations"]],
   "event-participants": [["eventId", "events"], ["personId", "characters"]],
   "event-locations": [["eventId", "events"], ["locationId", "locations"]],
-  routes: [["personId", "characters"], ["sourceIds", "sources"], ["segmentIds", "route-segments"], ["variantOfRouteId", "routes"]],
-  "route-segments": [["routeId", "routes"], ["startLocationId", "locations"], ["endLocationId", "locations"], ["waypointIds", "route-waypoints"]],
-  "route-waypoints": [["segmentId", "route-segments"], ["locationId", "locations"]],
+  routes: [["personId", "characters"], ["sourceIds", "sources"], ["segmentIds", "route-segments"],
+    ["variantOfRouteId", "routes"], ["participationCitationIds", "citations"], ["regionIds", "regions"]],
+  "route-segments": [["routeId", "routes"], ["startLocationId", "locations"], ["endLocationId", "locations"],
+    ["waypointIds", "route-waypoints"], ["sharedLegId", "shared-route-legs"]],
+  "shared-route-legs": [["startLocationId", "locations"], ["endLocationId", "locations"], ["waypointIds", "route-waypoints"]],
+  "route-waypoints": [["segmentId", "route-segments"], ["locationId", "locations"], ["sharedLegId", "shared-route-legs"]],
   "person-locations": [["personId", "characters"], ["locationId", "locations"]],
   "route-event-links": [["routeId", "routes"], ["eventId", "events"]],
   citations: [["sourceId", "sources"]],
@@ -102,16 +107,6 @@ const uniqueRelationships: Partial<Record<CollectionName, string[]>> = {
   "event-locations": ["eventId", "locationId", "role"],
   "route-event-links": ["routeId", "eventId"],
 };
-
-function findCycle(id: string, parents: Map<string, string | undefined>, checked: Set<string>): boolean {
-  const path = new Set<string>();
-  for (let parent: string | undefined = id; parent && !checked.has(parent); parent = parents.get(parent)) {
-    if (path.has(parent)) return true;
-    path.add(parent);
-  }
-  for (const visited of path) checked.add(visited);
-  return false;
-}
 
 export function validateDatasetShape(input: unknown): DataValidation {
   const parsed = datasetSchema.safeParse(input);
@@ -175,6 +170,11 @@ export function validateDataset(input: unknown): DataValidation {
   }
 
   const explorerIds = new Set<string>();
+  for (const settings of collections.settings) {
+    if (!settings.atlasDisplay) continue;
+    const problem = atlasCameraProblem(settings.atlasDisplay.initialCamera);
+    if (problem) issueFor("settings", settings.id)(["atlasDisplay", "initialCamera"], "invalid_atlas_camera", problem);
+  }
   for (const person of collections.characters) {
     const report = issueFor("characters", person.id);
     if (person.explorerId) {
@@ -268,6 +268,14 @@ export function validateDataset(input: unknown): DataValidation {
     if (region.boundaryEvidence) {
       checkReferences("citations", region.boundaryEvidence.citationIds, ["boundaryEvidence", "citationIds"], report);
     }
+    if (region.illustrativeBoundary) {
+      checkReferences("citations", region.illustrativeBoundary.contextCitationIds, ["illustrativeBoundary", "contextCitationIds"], report);
+      if (region.boundaryEvidence) report(["illustrativeBoundary"], "conflicting_boundary_evidence",
+        "An illustrative overlay cannot also claim boundary evidence.");
+      if (region.geometry && (region.validDuring.kind === "unknown" || region.validDuring.certainty === "unknown")) {
+        report(["validDuring"], "missing_boundary_period", "Provide the dated period for the illustrative overlay.");
+      }
+    }
     if (region.geometry) {
       checkArea(region.geometry, "geometry", report);
       if (!region.softBorder) report(["softBorder"], "invalid_border", "Render historical area outlines as soft boundaries.");
@@ -290,54 +298,7 @@ export function validateDataset(input: unknown): DataValidation {
     if (record && review.recordRevision > record.revision) report(["recordRevision"], "invalid_revision", "The review references a future record revision.");
   }
 
-  const routes = new Map(collections.routes.map((route) => [route.id, route]));
-  const segments = new Map(collections["route-segments"].map((segment) => [segment.id, segment]));
-  const waypoints = new Map(collections["route-waypoints"].map((waypoint) => [waypoint.id, waypoint]));
-  const routeParents = new Map(collections.routes.map((route) => [route.id, route.variantOfRouteId]));
-  const checkedParents = new Set<string>();
-  for (const route of collections.routes) {
-    const report = issueFor("routes", route.id);
-    if (findCycle(route.id, routeParents, checkedParents)) report(["variantOfRouteId"], "cyclic_reference", "Route alternatives cannot form a cycle.");
-    if (route.interpretation === "illustrative" && !route.explanation) report(["explanation"], "missing_explanation", "Explain the illustrative reconstruction.");
-    if (route.allowAnimation && !route.segmentIds.some((id) => segments.get(id)?.status === "drawn")) {
-      report(["allowAnimation"], "missing_geometry", "Animation requires a drawn segment.");
-    }
-    route.segmentIds.forEach((id, index) => {
-      const segment = segments.get(id);
-      if (segment && (segment.routeId !== route.id || segment.sequence !== index)) {
-        report(["segmentIds", index], "invalid_sequence", "Segment ownership and sequence must match the route list.");
-      }
-    });
-  }
-  for (const segment of collections["route-segments"]) {
-    const report = issueFor("route-segments", segment.id);
-    const route = routes.get(segment.routeId);
-    if (route && route.segmentIds[segment.sequence] !== segment.id) report(["sequence"], "unlisted_segment", "The route must list this segment at its sequence index.");
-    const coordinates = segment.geometry?.coordinates;
-    if (segment.status === "undrawn" || route?.interpretation === "stops-only") {
-      if (segment.status !== "undrawn" || coordinates || segment.waypointIds.length) {
-        report(["geometry"], "unexpected_geometry", "Known-stop gaps have null geometry and no waypoints.");
-      }
-      continue;
-    }
-    if (!coordinates || coordinates.some((point, index) => index > 0 && samePosition(point, coordinates[index - 1]))) {
-      report(["geometry"], "invalid_geometry", "Drawn segments require a line with distinct consecutive positions.");
-    }
-    if (coordinates?.length !== segment.waypointIds.length) report(["waypointIds"], "invalid_sequence", "List one waypoint for every position in the line.");
-    segment.waypointIds.forEach((id, index) => {
-      const waypoint = waypoints.get(id);
-      if (waypoint && (waypoint.segmentId !== segment.id || waypoint.sequence !== index || !coordinates?.[index]
-          || !samePosition(waypoint.position, coordinates[index]))) {
-        report(["waypointIds", index], "invalid_sequence", "Waypoint ownership, order and position must match the segment line.");
-      }
-    });
-  }
-  for (const waypoint of collections["route-waypoints"]) {
-    const segment = segments.get(waypoint.segmentId);
-    if (segment && segment.waypointIds[waypoint.sequence] !== waypoint.id) {
-      issueFor("route-waypoints", waypoint.id)(["sequence"], "unlisted_waypoint", "The segment must list this waypoint at its sequence index.");
-    }
-  }
+  for (const issue of routeIssues(collections)) issues.push(issue);
 
   return issues.length ? { ok: false, issues } : { ok: true, data: parsed.data };
 }

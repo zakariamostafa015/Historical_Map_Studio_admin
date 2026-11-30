@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { atlasDisplaySchema } from "./atlas-display";
 import { locationAppearanceSchema, locationStyleSettingsSchema } from "./location-appearance";
 import {
   bounds, color, confidence, editorialStatus, historicalDate, ids, language, line, localized,
@@ -10,6 +11,13 @@ const evidence = { editorialStatus, citationIds: ids };
 const historical = { ...evidence, confidence };
 const visibleFrom = { minZoom: zoom, maxZoom: zoom };
 const sequence = z.int().nonnegative();
+export const routeInterpretations = ["documented", "approximate", "disputed", "illustrative", "stops-only"] as const;
+export const routeTravelModes = ["land", "sea", "unknown"] as const;
+const leg = {
+  ...metadata, ...historical, startLocationId: stableId, endLocationId: stableId,
+  geometry: line.nullable(), waypointIds: ids,
+  explanation: localized.optional(), travelMode: z.enum(routeTravelModes).optional(),
+};
 
 // The keys are also the canonical filenames and the write allowlist.
 export const recordSchemas = {
@@ -40,6 +48,7 @@ export const recordSchemas = {
     geometry: z.union([polygon, multiPolygon]).nullable(), labelAnchor: point.nullable(),
     ...visibleFrom, softBorder: z.boolean(), labelStyleId: stableId.optional(),
     boundaryEvidence: z.strictObject({ citationIds: ids.min(1), explanation: localized }).optional(),
+    illustrativeBoundary: z.strictObject({ contextCitationIds: ids.min(1), explanation: localized }).optional(),
     appearance: z.strictObject({
       fill: color.optional(), fillOpacity: opacity.optional(), border: color.optional(), borderOpacity: opacity.optional(),
       dash: z.enum(["soft", "dashed", "dotted"]).optional(),
@@ -74,16 +83,20 @@ export const recordSchemas = {
   "event-locations": z.strictObject({ ...metadata, ...historical, eventId: stableId, locationId: stableId, role: stableId }),
   routes: z.strictObject({
     ...metadata, ...historical, personId: stableId, title: localized, date: historicalDate, sourceIds: ids,
-    interpretation: z.enum(["documented", "approximate", "disputed", "illustrative", "stops-only"]),
+    interpretation: z.enum(routeInterpretations),
     variantOfRouteId: stableId.optional(), explanation: localized.optional(), visible: z.boolean(),
-    allowAnimation: z.boolean(), segmentIds: ids,
+    allowAnimation: z.boolean(), segmentIds: ids, movementContext: localized.optional(),
+    participationCitationIds: ids.optional(), regionIds: ids.optional(),
   }),
   "route-segments": z.strictObject({
-    ...metadata, ...historical, routeId: stableId, sequence, startLocationId: stableId, endLocationId: stableId,
-    status: z.enum(["drawn", "undrawn"]), geometry: line.nullable(), waypointIds: ids,
+    ...leg, routeId: stableId, sequence, status: z.enum(["drawn", "undrawn", "shared"]),
+    sharedLegId: stableId.optional(), sharedDirection: z.enum(["forward", "reverse"]).optional(),
+    forkedFrom: z.strictObject({ id: stableId, revision: metadata.revision }).optional(),
   }),
+  "shared-route-legs": z.strictObject({ ...leg, title: localized, status: z.enum(["drawn", "undrawn"]) }),
   "route-waypoints": z.strictObject({
-    ...metadata, ...historical, segmentId: stableId, sequence, position, locationId: stableId.optional(),
+    ...metadata, ...historical, segmentId: stableId.optional(), sharedLegId: stableId.optional(),
+    sequence, position, locationId: stableId.optional(),
   }),
   "person-locations": z.strictObject({
     ...metadata, ...historical, personId: stableId, locationId: stableId, role: stableId, date: historicalDate,
@@ -107,7 +120,7 @@ export const recordSchemas = {
   "editorial-reviews": z.strictObject({
     ...metadata, ...evidence,
     collection: z.enum(["maps", "map-styles", "label-styles", "regions", "locations", "location-names", "characters", "events",
-      "event-participants", "event-locations", "routes", "route-segments", "route-waypoints", "person-locations",
+      "event-participants", "event-locations", "routes", "route-segments", "shared-route-legs", "route-waypoints", "person-locations",
       "route-event-links", "sources", "citations", "media", "settings"]),
     recordId: stableId, recordRevision: metadata.revision, reviewer: text, notes: text,
   }),
@@ -116,6 +129,7 @@ export const recordSchemas = {
     mapStyleIdsByMode: z.strictObject({ historical: stableId.optional(), reference: stableId.optional() }).optional(),
     defaultLabelStyleId: stableId.optional(), language, calendar: z.enum(["hijri", "gregorian"]),
     locationAppearance: locationStyleSettingsSchema.optional(),
+    atlasDisplay: atlasDisplaySchema.optional(),
     timelineMode: z.enum(["historical-progress", "year-snapshot"]),
   }),
 };
@@ -132,5 +146,7 @@ const arrays = Object.fromEntries(collectionNames.map((name) => [name, z.array(r
   { [K in CollectionName]: z.ZodArray<RecordSchemas[K]> };
 
 export const versionFileSchema = z.strictObject({ schemaVersion });
-export const datasetSchema = z.strictObject({ ...versionFileSchema.shape, collections: z.strictObject(arrays) });
+export const datasetSchema = z.strictObject({ ...versionFileSchema.shape,
+  collections: z.strictObject({ ...arrays, "shared-route-legs": arrays["shared-route-legs"].default([]) }),
+});
 export type StudioDataset = z.infer<typeof datasetSchema>;

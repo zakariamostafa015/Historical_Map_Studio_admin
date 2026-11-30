@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { canonicalJson, recordContent } from "../domain/data-transfer";
-import { historicalDateLabel, regionConfidence, type Region } from "../domain/regions";
+import { historicalDateLabel, illustrativeBoundaryLabel, regionConfidence, type Region } from "../domain/regions";
 import type { StudioDataset } from "../domain/studio-data";
 import { requestStudio } from "../services/studio/client-transport";
 import type { StudioSnapshot } from "../services/studio/protocol";
@@ -83,6 +83,7 @@ export function RegionEditor({ form, dataset, state, onChange, onMap, onReview, 
   const historicalRequest = useRef<AbortController>(undefined);
   useEffect(() => () => historicalRequest.current?.abort(), []);
   const { record } = form;
+  const illustration = record.illustrativeBoundary;
   const citations = [...dataset.collections.citations, ...form.evidence.map(row => row.citation)];
   const sources = [...dataset.collections.sources, ...form.evidence.flatMap(row => row.source ? [row.source] : [])];
   const current = state.confirmed?.dataset.collections.regions.find(region => region.id === record.id);
@@ -133,7 +134,13 @@ export function RegionEditor({ form, dataset, state, onChange, onMap, onReview, 
     <fieldset className="admin-stack">
       <legend>مصادر الأسماء والحدود</legend>
       <CitationChoices label="استشهادات الإقليم" citations={citations} value={record.citationIds} onChange={citationIds => update({ citationIds })} />
-      {(form.polygons.length > 0 || record.boundaryEvidence) && <>
+      {illustration ? <>
+        <p className="admin-note">{illustrativeBoundaryLabel.ar} · <bdi lang="en">{illustrativeBoundaryLabel.en}</bdi></p>
+        <LocalizedFields label="شرح النطاق التوضيحي" value={illustration.explanation}
+          onChange={explanation => update({ illustrativeBoundary: { ...illustration, explanation } })} />
+        <CitationChoices label="استشهادات السياق الجغرافي" citations={citations} value={illustration.contextCitationIds}
+          onChange={contextCitationIds => update({ illustrativeBoundary: { ...illustration, contextCitationIds } })} />
+      </> : (form.polygons.length > 0 || record.boundaryEvidence) && <>
         <label className="admin-field">شرح أدلة الحدود
           <textarea value={record.boundaryEvidence?.explanation.ar ?? ""} dir="auto" onChange={event => update({
             boundaryEvidence: { citationIds: record.boundaryEvidence?.citationIds ?? [],

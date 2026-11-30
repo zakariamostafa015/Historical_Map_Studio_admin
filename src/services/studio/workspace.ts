@@ -3,9 +3,10 @@ import { lstat, mkdir, open, readFile, rename, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { z } from "zod";
 import { outsideAppearanceChanges } from "../../domain/appearance";
-import { canonicalJson, datasetContentDiff, datasetDiff, previewImport } from "../../domain/data-transfer";
+import { canonicalJson, datasetContentDiff, datasetDiff, previewImport, recordContent } from "../../domain/data-transfer";
 import { validateDataset } from "../../domain/data-validation";
 import { mapFeaturePublication, regionEvidenceIssues } from "../../domain/location-publication";
+import { routePublicationIssues, sharedLegImpacts } from "../../domain/route-publication";
 import { datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
 import { evidenceReplacementIssues, workbenchContent, workbenchEvidenceIssues } from "../../domain/workbench";
 import { StudioDataError } from "./data-error";
@@ -91,6 +92,14 @@ function restoreDataset(current: StudioDataset, backup: StudioDataset, revision:
 function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: number, at: string): StudioDataset {
   const candidate = structuredClone(base);
   const seen = new Set<string>();
+  function revised(record: StudioRecord, previous?: StudioRecord) {
+    return {
+      ...record,
+      revision: previous ? Math.max(previous.revision + 1, nextRevision + 1) : nextRevision + 1,
+      createdAt: previous?.createdAt ?? at,
+      updatedAt: new Date(Math.max(Date.parse(at), Date.parse(previous?.updatedAt ?? at))).toISOString(),
+    };
+  }
   for (const change of changes) {
     const { collection, id, expectedRevision } = change;
     const key = `${collection}/${id}`;
@@ -120,14 +129,30 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
     if (parsed.data.id !== id) throw new StudioDataError(422, "id_mismatch", "The record ID must match the change target.", [
       { collection, recordId: id, path: ["id"], code: "id_mismatch", message: "Use the target record ID." },
     ]);
-    const record = {
-      ...parsed.data,
-      revision: previous ? Math.max(previous.revision + 1, nextRevision + 1) : nextRevision + 1,
-      createdAt: previous?.createdAt ?? at,
-      updatedAt: new Date(Math.max(Date.parse(at), Date.parse(previous?.updatedAt ?? at))).toISOString(),
-    };
+    const record = revised(parsed.data, previous);
     if (previous) records[index] = record;
     else records.push(record);
+  }
+  // Approvals name a leg revision, so changes to a vertex's evidence also
+  // advance its owner's revision, even when the coordinates stay the same.
+  const priorPoints = new Map(base.collections["route-waypoints"].map(point => [point.id, point]));
+  const nextPoints = new Map(candidate.collections["route-waypoints"].map(point => [point.id, point]));
+  for (const change of changes) {
+    if (change.collection !== "route-waypoints") continue;
+    const before = priorPoints.get(change.id);
+    const after = nextPoints.get(change.id);
+    if (before && after && canonicalJson(recordContent(before)) === canonicalJson(recordContent(after))) continue;
+    for (const point of [before, after]) {
+      if (!point) continue;
+      const collection = point.sharedLegId ? "shared-route-legs" : "route-segments";
+      const id = point.sharedLegId ?? point.segmentId;
+      const key = `${collection}/${id}`;
+      if (seen.has(key)) continue;
+      const legs: StudioRecord[] = candidate.collections[collection];
+      const index = legs.findIndex(leg => leg.id === id);
+      if (index >= 0) legs[index] = revised(legs[index], legs[index]);
+      seen.add(key);
+    }
   }
   const validated = validateCandidate(candidate);
   if (changes.some(change => change.kind === "upsert" && change.expectedRevision !== null &&
@@ -294,6 +319,8 @@ export class StudioWorkspace {
       const changes = datasetContentDiff(state.published.dataset, draft);
       const workbenchIssues = workbenchEvidenceIssues(changes);
       if (workbenchIssues.length) throw new StudioDataError(422, "missing_workbench_evidence", "Review the claims before publishing.", workbenchIssues);
+      const routeIssues = routePublicationIssues(changes, draft);
+      if (routeIssues.length) throw new StudioDataError(422, "missing_route_evidence", "Review the routes before publishing.", routeIssues);
       featureScope = mapFeaturePublication(changes, draft);
       const appearanceBlockers = input.appearanceOnly
         ? outsideAppearanceChanges(changes, state.published.dataset.collections.maps.find(map => map.mode === "historical")?.id) : [];
@@ -319,13 +346,23 @@ export class StudioWorkspace {
       const previous = await this.previousDataset(state, "published", input.publishedRevision);
       const changes = datasetContentDiff(previous, published.dataset);
       const scope = mapFeaturePublication(changes, published.dataset);
-      if (scope ? scope.blockers.length > 0 : !target.workbench) {
+      if (scope ? scope.blockers.length > 0 : !target.workbench && !target.routes && !target.atlas) {
         throw new StudioDataError(422, "mixed_publication", "The publication includes unrelated changes.");
       }
       published = { revision, dataset: restoreDataset(published.dataset, previous, revision, at) };
       changedRecords = changes.length;
     } else {
-      if (operation === "edit") draft = editDraft(draft, input.changes, revision, at);
+      if (operation === "edit") {
+        const next = editDraft(draft, input.changes, revision, at);
+        const impacts = sharedLegImpacts(draft, next);
+        if (canonicalJson(impacts) !== canonicalJson(input.sharedLegConfirmations ?? [])) {
+          throw new StudioDataError(409, "shared_leg_confirmation", "Review and confirm the current shared leg usages.", impacts.map(({ legId }) => ({
+            collection: "shared-route-legs", recordId: legId, path: ["geometry"], code: "shared_leg_confirmation",
+            message: "Confirm the journeys and characters affected by this edit.",
+          })));
+        }
+        draft = next;
+      }
       else {
         if (input.draftRevision >= state.draft.revision) throw new StudioDataError(409, "invalid_rollback", "Choose an earlier saved draft revision.");
         draft = restoreDataset(draft, await this.previousDataset(state, "draft", input.draftRevision), revision, at);
@@ -347,6 +384,8 @@ export class StudioWorkspace {
         ...(featureScope?.locations ? { locationPublication: true } : {}),
         ...(featureScope?.regions ? { regionPublication: true } : {}),
         ...(workbenchPublication ? { workbenchPublication: true } : {}),
+        ...(featureScope?.routes ? { routePublication: true } : {}),
+        ...(featureScope?.atlas ? { atlasPublication: true } : {}),
       }],
     };
     await this.commit(next);

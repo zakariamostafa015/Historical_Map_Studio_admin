@@ -1,8 +1,31 @@
 # Historical Map Studio progress
 
-Current phase: 08 — Characters, Events and Source Workbench. Status: Ready for manual PR.
-The roadmap has 16 phases. Phases 00–07 were accepted by the owner. Phases 09–14 have not started.
+Current phase: 09 — Route Builder and Segment Editor. Status: Published acceptance data ready for manual testing.
+The roadmap has 16 phases. Phases 00–08 were accepted by the owner. Phases 10–14 have not started.
 The user owns all Git and GitHub operations.
+
+## Phase 09 — Route Builder and Segment Editor
+
+- Local atlas follow-up. Backed up workspace revision 47, compared all 48 file hashes, and opened the restore copy at draft 46 and published 47. Verified all 47 generations. Live cutover awaits separate approval.
+- Added the optional version 1 atlas display settings and exercised draft, publication, and rollback. Prepared six cited browsing periods, four separately documented itineraries, and a distinct bilingual fictional workspace for route editing checks.
+- Rehearsed the core release and the evidence-only cleanup. Read back workspace 48, published 49, saved draft 50, and published 51 at the respective operations. [Local atlas guide](docs/phase-09-atlas-rebuild.md)
+- Atlas approval checks passed. All 56 tests, schema and data validation, lint, type checking, and production build passed. The actual restored atlas and the isolated fictional workshop passed Chromium checks at desktop, 390 px, and 320 px. The historical admin Preview verified all three snapshot views. A final file and snapshot comparison confirmed the live baseline.
+- The owner approved live cutover with six explicitly illustrative period outlines. Baseline and backup matched all 48 hashes. Rehearsal accepted the six dated overlays, two era groups and the sourced Yathrib label, with every previously approved non-region record intact.
+- Published the local atlas through the existing editor service. Verified the actual workspace and published revisions at 51, saved draft at 50, and the complete baseline backup after publication.
+- Verified the live atlas at 1440, 390, and 320 px with all six period overlays, overlap selection, the historical alternate name, linked history, and admin polygon editing controls. All 57 tests, schema and data validation, lint, type checking, and the production build passed.
+- Prepared Phase 09 acceptance routes using the existing editor contract. Verified the revision 51 backup and rehearsed the separate geometry save, revision approvals, and publication. The stops-only interrupted departure and unrelated records are outside the geometry batch.
+- Published the acceptance geometry at workspace and published revision 54, draft 53. The two existing Hijrah journeys retain their separate participants and reuse two shared legs. The Hudaybiyyah alternative and its split-test anchor are explicitly illustrative. [Manual acceptance guide](docs/phase-09-route-acceptance.md)
+- Verified the live public atlas at 1440, 390, and 320 px, all three admin route previews, and GeoJSON export. The restore rehearsal exercised drawing and dragging, split and merge, undo and redo, shared-leg impact and detach, GeoJSON import, and review-gated publication. All 57 tests and lint passed. Stopped at the Phase 09 manual acceptance checkpoint.
+
+- Entry complete. The owner accepted the Phase 08 PR and approved linked shared legs, the static public route overlay, and the reuse of the existing era and year filters.
+- Baseline on Node 26.13.1 and npm 11.20.0. All 47 existing tests passed.
+- P09-T01, P09-T05 to P09-T09 contracts and workspace safeguards implemented. Shared geometry has an independent revision, and saved shared edits require an exact confirmation of affected journeys and characters.
+- P09-T03 and P09-T04 now have route form operations and GeoJSON parsing/export. P09-T05 and P09-T07 static rendering and browsing use the published snapshot, explicit region period links, and the existing calendar matcher.
+- P09-T02, P09-T03, P09-T06, and P09-T08 editor paths are wired into the working, saved, and published previews. Map handles, keyboard coordinate entry, evidence review, explicit shared confirmation, and independent forks are available in the route workspace.
+- P09-T09 adds a local Natural Earth ocean advisory for land or unknown travel modes. The data contracts and phase guide document sharing, gaps, filters, and the review workflow.
+- P09-V01 passed. All 54 tests, data validation, lint, type checking, the 78 terrain tile checks, and the production build passed. Chromium passed desktop, 390 px, and 320 px checks for the public overlay, filtering, linked itinerary evidence, shared editing, fork isolation, rollback, and GeoJSON. All 48 original workspace file hashes matched. [Verification evidence](docs/phase-09-verification.md)
+- P09-A01 met. The editor handles independent and shared multi-leg journeys, explicitly undrawn gaps, and review of illustrative geometry. The public map shows only the published route snapshot and uses the existing era and year controls.
+- P09-H01 ready for the owner's manual PR. Phase 10 awaits PR acceptance. [Phase guide](docs/phase-guide.md#phase-09--build-and-publish-routes)
 
 ## Phase 08 — Characters, Events and Source Workbench
 

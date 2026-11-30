@@ -4,14 +4,16 @@ import { categoryNames, confidenceNames, historicalDateText } from "../domain/hi
 import { parseNarrative, safeWebLink, type NarrativeBlock } from "../domain/narrative";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
+import type { RegionFilters } from "../domain/regions";
+import { RouteDetails, RouteDirectory, RouteList } from "./route-browser";
 
 type Event = StudioRecord<"events">;
 type Character = StudioRecord<"characters">;
-export type HistoryType = "characters" | "events";
-export type HistorySelection = { collection: HistoryType; id?: string };
+export type HistoryType = "characters" | "events" | "routes";
+export type HistorySelection = { collection: HistoryType; id?: string; routeIds?: string[] };
 export type HistoryNavigation = { onChoose: (selection: HistorySelection) => void; onPlace: (id: string) => void; onRegion: (id: string) => void };
 
-const names = { characters: "الشخصيات", events: "الأحداث" };
+const names = { characters: "الشخصيات", events: "الأحداث", routes: "المسارات" };
 function normalize(value: string) {
   return value.normalize("NFKC").toLowerCase().replace(/\p{M}|ـ/gu, "").replace(/[أإآٱ]/g, "ا").trim();
 }
@@ -33,7 +35,7 @@ function CharacterList({ people, onChoose }: { people: Character[]; onChoose: Hi
 }
 
 export function HistoryDirectory({ collection, dataset, onChoose }: {
-  collection: HistoryType; dataset: StudioDataset; onChoose: HistoryNavigation["onChoose"];
+  collection: Exclude<HistoryType, "routes">; dataset: StudioDataset; onChoose: HistoryNavigation["onChoose"];
 }) {
   const [query, setQuery] = useState("");
   const search = useDeferredValue(normalize(query));
@@ -133,7 +135,10 @@ function EventConnections({ record, dataset, links, navigation }: {
   const people = links.participantsByEvent.get(record.id) ?? [];
   const places = links.placesByEvent.get(record.id) ?? [];
   const regions = record.regionIds ?? [];
+  const routeIds = new Set(dataset.collections["route-event-links"].filter(link => link.eventId === record.id).map(link => link.routeId));
+  const routes = dataset.collections.routes.filter(route => route.visible && routeIds.has(route.id));
   return <>
+    {routes.length > 0 && <section><h3>المسارات المرتبطة</h3><RouteList routes={routes} onChoose={navigation.onChoose} /></section>}
     {people.length > 0 && <section><h3>المشاركون</h3><ul className="map-history-list">{people.map(row => {
       const person = links.people.get(row.personId);
       return person && <li key={row.id}>
@@ -170,6 +175,7 @@ function CharacterDetails({ record, dataset, links, navigation }: {
   const events = relatedEvents(links, links.participantsByPerson.get(record.id));
   const places = links.placesByPerson.get(record.id) ?? [];
   const biography = safeWebLink(record.biographyUrl);
+  const routes = dataset.collections.routes.filter(route => route.visible && route.personId === record.id);
   return <>
     {record.aliases.length > 0 && <p>الأسماء البديلة {record.aliases.map(name => name.ar + (name.en ? " (" + name.en + ")" : "")).join("، ")}</p>}
     <Claims label="استشهادات هوية الشخصية" ids={record.citationIds} dataset={dataset} />
@@ -181,6 +187,7 @@ function CharacterDetails({ record, dataset, links, navigation }: {
       <Claims label="استشهادات السيرة" ids={record.biographyCitationIds} dataset={dataset} />
     </section>}
     {events.length > 0 && <section><h3>الأحداث المرتبطة</h3><EventList events={events} onChoose={navigation.onChoose} /></section>}
+    {routes.length > 0 && <section><h3>المسارات المرتبطة</h3><RouteList routes={routes} onChoose={navigation.onChoose} /></section>}
     {places.length > 0 && <section><h3>ارتباطات الشخصية بالمواقع</h3><ul className="map-history-list">{places.map(row => {
       const place = links.places.get(row.locationId);
       return place && <li key={row.id}>
@@ -195,13 +202,15 @@ function CharacterDetails({ record, dataset, links, navigation }: {
   </>;
 }
 
-export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose }: {
+export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, routeFilters, onFocusRoute }: {
   selection: HistorySelection; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
   heading: Ref<HTMLHeadingElement>; onBack?: () => void; onClose: () => void;
+  routeFilters: RegionFilters; onFocusRoute?: () => void;
 }) {
   const event = selection.collection === "events" && selection.id ? links.events.get(selection.id) : undefined;
   const character = selection.collection === "characters" && selection.id ? links.people.get(selection.id) : undefined;
-  const title = event?.title ?? character?.name;
+  const route = selection.collection === "routes" && selection.id ? dataset.collections.routes.find(row => row.visible && row.id === selection.id) : undefined;
+  const title = event?.title ?? character?.name ?? route?.title;
   return <section className="map-location-details" aria-label={names[selection.collection]}>
     <div className="map-location-actions">
       <h2 tabIndex={-1} ref={heading} dir="auto">
@@ -214,7 +223,9 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
     {onBack && <button type="button" className="map-action" onClick={onBack}>رجوع إلى السجل السابق</button>}
     {event ? <EventDetails record={event} dataset={dataset} links={links} navigation={navigation} />
       : character ? <CharacterDetails record={character} dataset={dataset} links={links} navigation={navigation} />
-        : <HistoryDirectory key={selection.collection} collection={selection.collection} dataset={dataset} onChoose={navigation.onChoose} />}
+        : route ? <RouteDetails route={route} dataset={dataset} filters={routeFilters} navigation={navigation} onFocus={onFocusRoute} />
+          : selection.collection === "routes" ? <RouteDirectory dataset={dataset} filters={routeFilters} ids={selection.routeIds} onChoose={navigation.onChoose} />
+            : <HistoryDirectory key={selection.collection} collection={selection.collection} dataset={dataset} onChoose={navigation.onChoose} />}
   </section>;
 }
 

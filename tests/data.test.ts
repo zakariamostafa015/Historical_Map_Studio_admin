@@ -77,7 +77,7 @@ test("canonical data and generated contracts agree with the verified Phase 02 ma
   checkDataSchema(readFileSync("docs/studio-data.schema.json", "utf8"));
   const generated = JSON.parse(generateDataSchema());
   assert.equal(generated.$schema, "https://json-schema.org/draft/2020-12/schema");
-  assert.deepEqual(generated.properties.collections.required.sort(), [...collectionNames].sort());
+  assert.deepEqual(generated.properties.collections.required.sort(), collectionNames.filter(name => name !== "shared-route-legs").sort());
   assert.throws(() => checkDataSchema("{}"), /stale/);
   for (const map of studioSeed.collections.maps) {
     const existing = basemaps[map.mode];

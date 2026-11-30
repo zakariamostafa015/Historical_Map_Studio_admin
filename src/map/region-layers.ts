@@ -32,7 +32,7 @@ export function createRegionLayers(map: MapLibreMap) {
     at(point: [number, number]) {
       return [...new Set(map.queryRenderedFeatures(point, { layers: [fill] })
         .filter(row => Number(row.properties.fillOpacity) > 0 || Number(row.properties.borderOpacity) > 0)
-        .flatMap(row => typeof row.id === "string" ? [row.id] : []))];
+        .flatMap(row => typeof row.properties.regionId === "string" ? [row.properties.regionId as string] : []))];
     },
   };
 }

@@ -29,7 +29,7 @@ export function checkDataFiles(directory: string) {
 
 export function generateDataSchema(): string {
   return canonicalJson({
-    ...z.toJSONSchema(datasetSchema, { target: "draft-2020-12", reused: "ref" }),
+    ...z.toJSONSchema(datasetSchema, { target: "draft-2020-12", reused: "ref", io: "input" }),
     title: "Historical Map Studio dataset v1",
   });
 }

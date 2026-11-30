@@ -133,6 +133,7 @@ export function materializeRegion(dataset: StudioDataset, form: RegionForm): Stu
     throw new Error(`أكمل ${[...new Set(issues.map(issue => labels[issue.path[0] as keyof typeof labels]))].join("، ")}.`);
   }
   const used = new Set([...record.citationIds, ...(record.boundaryEvidence?.citationIds ?? []),
+    ...(record.illustrativeBoundary?.contextCitationIds ?? []),
     ...record.alternateNames.flatMap(name => name.citationIds)]);
   const evidence = form.evidence.filter(({ citation }) => used.has(citation.id));
   const { collections } = dataset;
