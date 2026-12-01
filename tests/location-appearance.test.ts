@@ -12,6 +12,7 @@ import { locationFeatures, polygonLabelAnchor } from "../src/map/location-featur
 import { StudioDataError } from "../src/services/studio/data-error";
 import { locationRollbackTarget } from "../src/services/studio/protocol";
 import { mapOnlySeed } from "./fixtures/map-only-seed";
+import { reviewAndPublish } from "./fixtures/review-publication";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
 const at = "2026-11-24T12:00:00.000Z";
@@ -22,7 +23,8 @@ const styles: LocationStyleSettings = {
 const location: HistoricalLocation = {
   ...newLocation(), ...newRecordMetadata("test-location", at), name: { ar: "مكة المكرمة", en: "Mecca" },
   geometry: { type: "Point", coordinates: [39.826, 21.423] }, uncertaintyRadiusMeters: 120,
-  coordinateProvenance: { description: "Disposable coordinate fixture", citationIds: [] },
+  citationIds: [mapOnlySeed.collections.citations[0].id],
+  coordinateProvenance: { description: "Disposable coordinate fixture", citationIds: [mapOnlySeed.collections.citations[0].id] },
   accuracy: "approximate", confidence: "approximate", appearance: { marker: { size: 17 }, label: { priority: 25 } },
 };
 const settings: StudioRecord<"settings"> = {
@@ -108,18 +110,18 @@ test("location publication checks evidence scope and rollback leaves the saved d
     { kind: "delete", collection: "sources", id: extra.id, expectedRevision: extra.revision },
   ] });
   await assert.rejects(store.run({ operation: "publish", baseRevision: 1 }), { code: "stale_workspace" });
-  await store.run({ operation: "publish", baseRevision: 2 });
+  const release = await reviewAndPublish(store);
   const published = await store.read("published");
   assert.equal(published.dataset.collections.locations[0].id, location.id);
   assert.equal(published.dataset.collections.citations.find(row => row.id === citation.id)?.sourceId, evidence.id);
   const saved = await store.read("draft");
   assert.equal(locationRollbackTarget(saved.history, published.revision), 0);
   await assert.rejects(store.run({ operation: "rollback-publication", baseRevision: 2, publishedRevision: 0 }), { code: "stale_workspace" });
-  await store.run({ operation: "rollback-publication", baseRevision: 3, publishedRevision: 0 });
+  await store.run({ operation: "rollback-publication", baseRevision: release.workspaceRevision, publishedRevision: 0 });
   assert.equal(serializeDataset((await store.read("published")).dataset), serializeDataset(mapOnlySeed));
   assert.equal(serializeDataset((await store.read("draft")).dataset), serializeDataset(saved.dataset));
   assert.equal((await store.read("draft")).history?.at(-1)?.operation, "rollback-publication");
-  await assert.rejects(store.run({ operation: "rollback-publication", baseRevision: 4, publishedRevision: 0 }), { code: "invalid_rollback" });
+  await assert.rejects(store.run({ operation: "rollback-publication", baseRevision: release.workspaceRevision + 1, publishedRevision: 0 }), { code: "invalid_rollback" });
 });
 
 test("saving and reverting a basemap edit leaves no content to publish and retains the revisions", async t => {
@@ -164,16 +166,16 @@ test("location publication and rollback accept metadata-only basemap differences
   assert.ok(savedMap.revision > basemap.revision);
   assert.notEqual(savedMap.updatedAt, basemap.updatedAt);
 
-  await store.run({ operation: "publish", baseRevision: 2 });
+  const release = await reviewAndPublish(store);
   const published = await store.read("published");
   assert.deepEqual(published.dataset, saved.dataset);
   assert.deepEqual(published.dataset.collections.locations.map(record => record.id), [location.id]);
   const history = (await store.read("draft")).history!;
-  assert.deepEqual(history.slice(0, -1), saved.history);
+  assert.deepEqual(history.slice(0, -3), saved.history);
   assert.equal(history.at(-1)?.changedRecords, 1);
   assert.equal(locationRollbackTarget(history, published.revision), 0);
 
-  await store.run({ operation: "rollback-publication", baseRevision: 3, publishedRevision: 0 });
+  await store.run({ operation: "rollback-publication", baseRevision: release.workspaceRevision, publishedRevision: 0 });
   const restored = await store.read("published");
   assert.deepEqual(datasetContentDiff(mapOnlySeed, restored.dataset), []);
   assert.ok(restored.dataset.collections.maps.find(map => map.id === basemap.id)!.revision > savedMap.revision);

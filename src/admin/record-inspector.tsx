@@ -82,7 +82,7 @@ export function RecordInspector({ entity, state, favorite, onFavorite, onDiff }:
       <dl className="admin-facts">
         <dt>المعرّف</dt><dd><bdi dir="ltr">{record.id}</bdi></dd>
         <dt>المراجعة</dt><dd>{record.revision}</dd>
-        <dt>الحالة التحريرية</dt><dd>{editorialLabels[record.editorialStatus]}</dd>
+        <dt>الحالة التحريرية</dt><dd>{editorialLabels[entity.status]}</dd>
         {entity.isDraft && <><dt>مساحة العمل</dt><dd>مسودة</dd></>}
         {"confidence" in record && <><dt>درجة التوثيق</dt><dd>{confidenceNames[record.confidence]}</dd></>}
         {entity.date && <DateDetails date={entity.date} />}

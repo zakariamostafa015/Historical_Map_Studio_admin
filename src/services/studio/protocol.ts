@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { revision, stableId, timestamp } from "../../domain/data-values";
+import { revision, stableId, text, timestamp } from "../../domain/data-values";
 import type { RecordDiff } from "../../domain/data-transfer";
 import type { DataIssue } from "../../domain/data-validation";
+import type { ReviewDecision } from "../../domain/editorial";
 import { collectionNames, type StudioDataset } from "../../domain/studio-data";
 
 export const snapshotKinds = z.enum(["published", "draft"]);
@@ -13,6 +14,9 @@ const changes = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("delete"), ...target, expectedRevision: revision }),
 ]);
 export type DraftChange = z.infer<typeof changes>;
+export const reviewTargetSchema = z.strictObject({ ...target, revision, kind: z.enum(["upsert", "delete"]) });
+export const reviewDecisionSchema = z.strictObject({ target: reviewTargetSchema,
+  status: z.enum(["in-review", "approved", "rejected"]), reviewer: text, notes: text.optional(), at: timestamp });
 export const operationSchema = z.discriminatedUnion("operation", [
   z.strictObject({ operation: z.literal("edit"), baseRevision: workspaceRevision, changes: z.array(changes).min(1),
     sharedLegConfirmations: z.array(z.strictObject({ legId: stableId,
@@ -22,6 +26,9 @@ export const operationSchema = z.discriminatedUnion("operation", [
   z.strictObject({ operation: z.literal("preview-import"), baseRevision: workspaceRevision, dataset: z.unknown() }),
   z.strictObject({ operation: z.literal("apply-import"), baseRevision: workspaceRevision, dataset: z.unknown(),
     fingerprint: z.string().regex(/^[0-9a-f]{64}$/) }),
+  z.strictObject({ operation: z.literal("review"), baseRevision: workspaceRevision,
+    targets: z.array(reviewTargetSchema).min(1), decision: z.enum(["submit", "approve", "reject"]),
+    reviewer: text, notes: text.optional(), checklistConfirmed: z.literal(true).optional() }),
   z.strictObject({ operation: z.literal("publish"), baseRevision: workspaceRevision, appearanceOnly: z.literal(true).optional() }),
   z.strictObject({ operation: z.literal("rollback"), baseRevision: workspaceRevision, draftRevision: workspaceRevision }),
   z.strictObject({ operation: z.literal("rollback-publication"), baseRevision: workspaceRevision, publishedRevision: workspaceRevision }),
@@ -30,7 +37,7 @@ export type StudioOperation = z.infer<typeof operationSchema>;
 
 export const logEntrySchema = z.strictObject({
   revision,
-  operation: z.enum(["edit", "apply-import", "publish", "rollback", "rollback-publication"]),
+  operation: z.enum(["edit", "apply-import", "review", "publish", "rollback", "rollback-publication"]),
   at: timestamp,
   draftRevision: workspaceRevision,
   publishedRevision: workspaceRevision,
@@ -40,6 +47,7 @@ export const logEntrySchema = z.strictObject({
   workbenchPublication: z.literal(true).optional(),
   routePublication: z.literal(true).optional(),
   atlasPublication: z.literal(true).optional(),
+  editorialPublication: z.literal(true).optional(),
 });
 export type ChangeLogEntry = z.infer<typeof logEntrySchema>;
 
@@ -53,11 +61,12 @@ export function mapFeatureRollback(history: ChangeLogEntry[] | undefined, publis
   const index = history?.findIndex(entry => entry.revision === publishedRevision) ?? -1;
   const entry = index >= 0 ? history?.[index] : undefined;
   if (!entry?.locationPublication && !entry?.regionPublication && !entry?.workbenchPublication && !entry?.routePublication &&
-    !entry?.atlasPublication) return undefined;
+    !entry?.atlasPublication && !entry?.editorialPublication) return undefined;
   return { revision: history?.[index - 1]?.publishedRevision ?? 0, regions: !!entry.regionPublication,
     ...(entry.workbenchPublication ? { workbench: true as const } : {}),
     ...(entry.routePublication ? { routes: true as const } : {}),
-    ...(entry.atlasPublication ? { atlas: true as const } : {}) };
+    ...(entry.atlasPublication ? { atlas: true as const } : {}),
+    ...(entry.editorialPublication ? { editorial: true as const } : {}) };
 }
 
 export type StudioSnapshot = {
@@ -67,6 +76,7 @@ export type StudioSnapshot = {
   writable: boolean;
   dataset: StudioDataset;
   history?: ChangeLogEntry[];
+  reviews?: ReviewDecision[];
 };
 
 export type ImportReport = {

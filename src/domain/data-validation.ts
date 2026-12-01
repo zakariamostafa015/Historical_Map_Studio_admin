@@ -79,7 +79,7 @@ function validateDate(date: HistoricalDate, base: DataIssue["path"], report: Rep
 }
 
 type Reference = [field: string, target: CollectionName];
-const recordReferences: Partial<Record<CollectionName, Reference[]>> = {
+export const recordReferences: Partial<Record<CollectionName, Reference[]>> = {
   maps: [["sourceId", "sources"]],
   "map-styles": [["mapId", "maps"]],
   regions: [["labelStyleId", "label-styles"]],

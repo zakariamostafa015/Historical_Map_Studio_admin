@@ -97,7 +97,7 @@ export function EntityPicker({ entities, section, selected, preferences, onSecti
               <button type="button" className="admin-result" aria-pressed={selected === entity.key} onClick={() => onSelect(entity)}>
                 <span dir="auto">{entity.name.ar.trim() || entity.record.id}</span>
                 <small>
-                  {entity.section.label} · {entity.isDraft ? "مسودة" : editorialLabels[entity.record.editorialStatus]}
+                  {entity.section.label} · {editorialLabels[entity.status]}
                   {entity.collection === "locations" && "geometry" in entity.record && !entity.record.geometry && " · الموضع غير معروف"}
                 </small>
               </button>

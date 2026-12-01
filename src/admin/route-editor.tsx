@@ -10,30 +10,13 @@ import { RouteImport } from "./route-import";
 import { LegFields, moveItem, optionalRouteText } from "./route-leg-fields";
 import { assembleRoute, editSharedLeg, forkSegment, linkSharedLeg, mergeSegments, newRouteEvent, newSegment, promoteSegment, reverseRoute,
   reverseSegment, splitSegment, type RouteForm, type RouteMapTarget, type SharedLegForm } from "./route-form";
-import { ClaimChoices, ConfidenceField, LocalizedFields, OptionsField, ReferenceField, SourceDate, TextField } from "./workbench-fields";
-
-export type RouteReviewTarget = { collection: "routes" | "route-segments" | "shared-route-legs"; id: string; revision: number };
-
-function ReviewFields({ target, onReview, approved }: {
-  target: RouteReviewTarget; onReview: (target: RouteReviewTarget, reviewer: string, notes: string) => void; approved: boolean;
-}) {
-  const [reviewer, setReviewer] = useState("");
-  const [notes, setNotes] = useState("");
-  if (approved) return <p role="status">اعتُمدت هذه المراجعة المحفوظة.</p>;
-  return <details className="admin-change">
-    <summary>اعتماد المراجعة التصورية المحفوظة</summary>
-    <TextField label="اسم المراجع" value={reviewer} onChange={setReviewer} />
-    <TextField label="ملاحظات المراجعة" value={notes} area onChange={setNotes} />
-    <button type="button" className="admin-button" disabled={!reviewer.trim() || !notes.trim()}
-      onClick={() => onReview(target, reviewer.trim(), notes.trim())}>إضافة اعتماد هذه المراجعة</button>
-  </details>;
-}
+import { ClaimChoices, ConfidenceField, LocalizedFields, OptionsField, ReferenceField, SourceDate } from "./workbench-fields";
 
 export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, onReview, onVariant, onDelete, onFit,
   onUndo, onRedo, disabled, dirty }: {
   form: RouteForm; dataset: StudioDataset; saved?: StudioDataset; disabled: boolean; dirty: boolean;
   onChange: (form: RouteForm) => void; onMap: (target: RouteMapTarget) => void; onStage: () => void;
-  onReview: (target: RouteReviewTarget, reviewer: string, notes: string) => void;
+  onReview: () => void;
   onVariant?: () => void; onDelete?: () => void; onFit?: () => void; onUndo?: () => void; onRedo?: () => void;
 }) {
   const [activeId, setActiveId] = useState("");
@@ -75,12 +58,10 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
     onChange({ ...form, legs: [...legs, leg] });
     setActiveId(leg.record.id);
   }
-  function review(collection: RouteReviewTarget["collection"], id: string) {
+  function review(collection: "routes" | "route-segments" | "shared-route-legs", id: string) {
     const record = saved?.collections[collection].find(item => item.id === id);
     if (!record || dirty) return <p className="admin-note">احفظ التعديلات أولًا لاعتماد المراجعة التصورية.</p>;
-    const approved = rows["editorial-reviews"].some(row => row.collection === collection && row.recordId === id &&
-      row.recordRevision === record.revision && row.editorialStatus === "approved");
-    return <ReviewFields key={`${id}:${record.revision}`} target={{ collection, id, revision: record.revision }} onReview={onReview} approved={approved} />;
+    return <button type="button" className="admin-button" onClick={onReview}>فتح مراجعة المسارات التصورية</button>;
   }
   function download() {
     setExportError("");

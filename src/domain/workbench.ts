@@ -90,8 +90,9 @@ export function relinkCitation(dataset: StudioDataset, prior: string, replacemen
 
 export function evidenceReplacementIssues(changes: RecordDiff[], before: StudioDataset): DataIssue[] {
   return (["citations", "sources"] as const).flatMap(collection => {
+    const auditFields = collection === "sources" ? ["editorialStatus", "lastCheckedAt"] : ["editorialStatus"];
     const edited = new Set(changes.filter(change => change.collection === collection && change.before && change.after &&
-      canonicalJson(recordContent(change.before, ["editorialStatus"])) !== canonicalJson(recordContent(change.after, ["editorialStatus"])))
+      canonicalJson(recordContent(change.before, auditFields)) !== canonicalJson(recordContent(change.after, auditFields)))
       .map(change => change.id));
     if (!edited.size) return [];
     return [...evidenceUses(before, collection, edited).keys()].map(recordId => ({

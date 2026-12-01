@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "citationIds": [
+      "evidence-abu-bakr-medina-presence"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "date": {
+      "calendar": null,
+      "certainty": "unknown",
+      "kind": "unknown",
+      "originalText": "Al-Bukhari 3926 describes illness after arrival in Medina."
+    },
+    "editorialStatus": "draft",
+    "id": "association-abu-bakr-medina",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 49,
+    "role": "attested-presence",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "evidence-prophet-medina-arrival"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": "1 AH / 622 CE"
+    },
+    "editorialStatus": "draft",
+    "id": "association-prophet-medina",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "personId": "prophet-muhammad",
+    "revision": 49,
+    "role": "arrival",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30T09:36:18.735Z"
+  }
+]

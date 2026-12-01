@@ -1,11 +1,20 @@
 # Historical Map Studio progress
 
-Current phase 11 — Animated Journey Playback and Storytelling (Ready for manual acceptance).
-The roadmap has 16 phases. Phases 00–10 were accepted by the owner. Phases 12–14 have not started.
+Current phase 12 — Editorial Workflow, Validation and Dataset Maintenance (Ready for manual PR).
+The roadmap has 16 phases. Phases 00–11 were accepted by the owner. Phases 13–14 have not started.
 The user owns all Git and GitHub operations.
+
+## Phase 12 — Editorial Workflow, Validation and Dataset Maintenance
+
+- Entry confirmed. The owner accepted the Phase 11 PR and chose to fill the existing sample gaps. All 64 baseline tests and the version 1 data check passed. Captured baseline hashes for the local workspace, bundled collections and lockfile.
+- P12-T01 and T02. Added revision-checked editorial decisions in local generations and enforced approval, geometry and evidence rules at publication. Routed illustrative reviews through the same gate.
+- P12-T03 through T06. Added the Changes comparison, duplicate merge and bulk visibility previews, import and recovery controls, and the completeness dashboard. Copied the two Medina associations and one missing citation from published revision 54 with original dates and confidence.
+- P12-V01 passed. All 68 tests, validation of the 21 version 1 collections, lint, type checking, and the production build passed. A clean pinned install preserved the lockfile. In Chromium 157.0.8103.80, the editorial and recovery flows passed at 1440, 390, and 320 px. Import validation, saved-draft download, duplicate merge, and bulk visibility preview passed on desktop. The production journey regression passed at all three widths with both motion preferences, and the public character panels showed both Medina links and their narration locators.
+- P12-A01 met. The original 55 local workspace files kept their hashes. The local atlas still opens at draft revision 53 and published revision 54. Only the two approved bundled data files changed. P12-H01 is ready for the owner's manual PR. [Verification evidence](docs/phase-12-verification.md) · [Phase guide](docs/phase-guide.md#phase-12--review-changes-and-maintain-the-dataset)
 
 ## Phase 11 — Animated Journey Playback and Storytelling
 
+- P11-H01 accepted by the owner before Phase 12.
 - Refinement accepted for implementation. Chromium confirmed that bundled line prefixes and markers respond to seeking. The local atlas supplies static lines because its saved animation flags are off. Captured SHA-256 baselines for all 55 workspace files and 22 bundled data files.
 - Refined the Phase 11 renderer and clock. Route prefixes and leading points share one MapLibre frame. Journeys queue per character and run concurrently across characters. The story shows cited stops and leg states, and manual map interaction suspends camera follow.
 - Added the session-only local map demo and temporary admin playback controls. Both use the existing loopback development capability and preserve the route records and animation settings.

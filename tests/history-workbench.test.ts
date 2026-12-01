@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { reviewAndPublish } from "./fixtures/review-publication";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -113,10 +114,11 @@ test("Valley preview, draft save, publication and rollback keep snapshots separa
   const saved = await store.run({ operation: "edit", baseRevision: draft.workspaceRevision, changes: [{
     kind: "upsert", collection: "events", id: original.id, expectedRevision: edited.revision, record: original,
   }] }) as StudioSnapshot;
-  const release = await store.run({ operation: "publish", baseRevision: saved.workspaceRevision }) as StudioSnapshot;
+  assert.ok(saved.workspaceRevision > draft.workspaceRevision);
+  const release = await reviewAndPublish(store);
   const published = await store.read("published");
   assert.equal(published.dataset.collections.characters.length, 2);
-  assert.deepEqual(mapFeatureRollback(release.history, published.revision), { revision: 0, regions: true, workbench: true });
+  assert.deepEqual(mapFeatureRollback(release.history, published.revision), { revision: 0, regions: true, workbench: true, editorial: true });
   await store.run({ operation: "rollback-publication", baseRevision: release.workspaceRevision, publishedRevision: 0 });
   assert.equal((await store.read("published")).dataset.collections.events.length, 0);
   assert.equal((await store.read("draft")).dataset.collections.events.length, 2);
@@ -146,13 +148,14 @@ test("a linked citation is immutable and a replacement can affect just one selec
     { kind: "upsert", collection: "events", id: event.id, expectedRevision: event.revision, record: next.collections.events[0] },
     { kind: "upsert", collection: "citations", id: replacement.id, expectedRevision: null, record: replacement },
   ] }) as StudioSnapshot;
-  const release = await store.run({ operation: "publish", baseRevision: saved.workspaceRevision }) as StudioSnapshot;
+  assert.equal(saved.workspaceRevision, 1);
+  const release = await reviewAndPublish(store);
   const published = await store.read("published");
   const revised = published.dataset.collections.events[0];
   assert.deepEqual(revised.summaryCitationIds, [replacement.id]);
   assert.ok(revised.narrative?.[0].citationIds.includes(old.id));
   assert.deepEqual(published.dataset.collections.citations.find(row => row.id === old.id), old);
-  assert.deepEqual(mapFeatureRollback(release.history, published.revision), { revision: 0, regions: false, workbench: true });
+  assert.deepEqual(mapFeatureRollback(release.history, published.revision), { revision: 0, regions: false, workbench: true, editorial: true });
   await store.run({ operation: "rollback-publication", baseRevision: release.workspaceRevision, publishedRevision: 0 });
   assert.deepEqual((await store.read("published")).dataset.collections.events[0].summaryCitationIds, [old.id]);
 });

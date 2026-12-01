@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { reviewAndPublish } from "./fixtures/review-publication";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -42,14 +43,14 @@ test("atlas display saves privately, publishes, and rolls back without altering 
   ] });
   assert.deepEqual((await store.read("draft")).dataset.collections.settings[0].atlasDisplay, atlasDisplay);
   assert.deepEqual((await store.read("published")).dataset.collections.settings, []);
-  await store.run({ operation: "publish", baseRevision: 1 });
+  const release = await reviewAndPublish(store);
   const published = await store.read("published");
   assert.deepEqual(published.dataset.collections.settings[0].atlasDisplay, atlasDisplay);
   const draft = await store.read("draft");
   assert.equal(mapFeatureRollback(draft.history, published.revision)?.atlas, true);
-  await store.run({ operation: "rollback-publication", baseRevision: 2, publishedRevision: 0 });
+  await store.run({ operation: "rollback-publication", baseRevision: release.workspaceRevision, publishedRevision: 0 });
   assert.deepEqual((await store.read("published")).dataset.collections.settings, []);
   assert.deepEqual((await store.read("draft")).dataset, draft.dataset);
-  await store.run({ operation: "rollback", baseRevision: 3, draftRevision: 0 });
+  await store.run({ operation: "rollback", baseRevision: release.workspaceRevision + 1, draftRevision: 0 });
   assert.deepEqual((await store.read("draft")).dataset.collections.settings, []);
 });

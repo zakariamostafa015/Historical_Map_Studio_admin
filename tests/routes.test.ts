@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { reviewAndPublish } from "./fixtures/review-publication";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -151,7 +152,7 @@ test("workspace checks the exact shared impact set, preserves draft privacy and 
   await assert.rejects(store.run({ ...command, sharedLegConfirmations: impacts }), errorCode("stale_workspace"));
   assert.equal(saved.dataset.collections.routes[0].revision, fixture.collections.routes[0].revision);
   assert.notDeepEqual((await store.read("published")).dataset.collections["shared-route-legs"][0].geometry, shared.geometry);
-  const published = await store.run({ operation: "publish", baseRevision: saved.workspaceRevision });
+  const published = await reviewAndPublish(store);
   assert.ok("dataset" in published && published.history?.at(-1)?.routePublication);
   assert.deepEqual((await store.read("published")).dataset.collections["shared-route-legs"][0].geometry, shared.geometry);
   await store.run({ operation: "rollback-publication", baseRevision: published.workspaceRevision, publishedRevision: 0 });

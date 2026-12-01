@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Star } from "lucide-react";
 import { canonicalJson } from "../domain/data-transfer";
+import { previewLocationMerge } from "../domain/dataset-maintenance";
 import type { Position } from "../domain/data-values";
 import type { StudioDataset } from "../domain/studio-data";
 import { locationAccuracy, locationConfidence } from "../map/location-browser";
@@ -20,16 +21,22 @@ export type LocationPreview = { geometry: NonNullable<Location["geometry"]>; kin
 
 const emptyProvenance = { description: "", citationIds: [] };
 
-function LocationDuplicates({ dataset, form }: { dataset: StudioDataset; form: LocationForm }) {
+function LocationDuplicates({ dataset, form, state, onReview }: {
+  dataset: StudioDataset; form: LocationForm; state: AdminDraft; onReview: () => void;
+}) {
+  const [preview, setPreview] = useState<{ id: string; base: StudioDataset; result: ReturnType<typeof previewLocationMerge> }>();
   const geometry = formGeometry(form);
   const location = { ...form.record, geometry };
   const matches = findLocationDuplicates(dataset, location, form.aliases);
+  const canMerge = state.reviewEnabled && !form.dirty && dataset.collections.locations.some(row => row.id === location.id);
   if (!matches.length) return null;
   return (
     <details className="admin-change">
       <summary>مواقع متشابهة ({matches.length})</summary>
       <p className="admin-note">افحص الأسماء والموقع والمراجع قبل اعتماد أي دمج.</p>
-      {matches.slice(0, 25).map(({ record, sameName, nearby }) => (
+      {matches.slice(0, 25).map(({ record, sameName, nearby }) => {
+        const result = preview?.id === record.id && preview.base === dataset ? preview.result : undefined;
+        return (
         <details key={record.id} className="admin-change">
           <summary>معاينة دمج مع {record.name.ar}</summary>
           <p>{[sameName && "اسم مشترك", nearby && "نقطتان متقاربتان من الفئة نفسها"].filter(Boolean).join(" · ")}</p>
@@ -41,9 +48,28 @@ function LocationDuplicates({ dataset, form }: { dataset: StudioDataset; form: L
           <ul>{locationMergeReferences(dataset, record.id, location.id).map(({ collection, id }) => (
             <li key={`${collection}:${id}`}><bdi dir="ltr">{collection} / {id}</bdi></li>
           ))}</ul>
-          <p className="admin-note">معاينة للقراءة فقط. تبقى المعرّفات والمراجع محفوظة.</p>
+          <div className="admin-stack">
+            <button type="button" className="admin-button" disabled={!canMerge}
+              onClick={() => setPreview({ id: record.id, base: dataset, result: previewLocationMerge(dataset, location.id, record.id) })}>
+              معاينة الدمج مع الاحتفاظ بالموقع الحالي
+            </button>
+            {result?.ok === false && <div role="status"><p>تعذّر الدمج بسبب تعارض في الروابط أو الهندسة.</p>
+              <ul>{result.issues.map(({ collection, recordId, code, path }) => <li key={[collection, recordId, code, ...path].join("/")}>
+                <bdi dir="ltr">{[collection, recordId, ...path].join(" / ")}</bdi>
+              </li>)}</ul>
+            </div>}
+            {result?.ok && <>
+              <ul>{result.changes.map(({ collection, id, after }) => <li key={`${collection}/${id}`}>
+                {after ? "تعديل الرابط" : "إزالة السجل"} · <bdi dir="ltr">{collection} / {id}</bdi>
+              </li>)}</ul>
+              <button type="button" className="admin-button" disabled={!canMerge} onClick={() => {
+                if (window.confirm(`هل تؤكد دمج «${record.name.ar}» في «${location.name.ar}»؟ تبقى النسخة السابقة في سجل الاستعادة.`) &&
+                    state.stageLocation(result.dataset)) onReview();
+              }}>تأكيد الدمج وإضافته إلى التغييرات</button>
+            </>}
+          </div>
         </details>
-      ))}
+      ); })}
     </details>
   );
 }
@@ -104,7 +130,8 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
     <form className="admin-stack" onSubmit={event => { event.preventDefault(); review(); }}>
       <div className="admin-record-heading">
         <div><h3 dir="auto">{record.name.ar.trim() || "موقع جديد"}</h3>
-          <p className="admin-note">{editorialLabels[record.editorialStatus]} · المراجعة {record.revision}</p></div>
+          <p className="admin-note">{editorialLabels[form.dirty || !dataset.collections.locations.some(row => row.id === record.id)
+            ? "draft" : state.recordStatus("locations", record.id)]} · المراجعة {record.revision}</p></div>
         {onFavorite && <button type="button" className="admin-icon-button" aria-label="المفضلة" aria-pressed={favorite} onClick={onFavorite}>
           <Star fill={favorite ? "currentColor" : "none"} aria-hidden="true" />
         </button>}
@@ -241,7 +268,7 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
               {media.title.ar}</label>
           )) : <p className="admin-note">لا توجد وسائط في مساحة العمل.</p>}
         </details>
-        <LocationDuplicates dataset={dataset} form={form} />
+        <LocationDuplicates dataset={dataset} form={form} state={state} onReview={onReview} />
       </fieldset>
       {error && <p className="admin-field-error" role="alert">{error}</p>}
       <div className="admin-actions">

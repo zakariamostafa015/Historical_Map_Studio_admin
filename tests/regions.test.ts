@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { reviewAndPublish } from "./fixtures/review-publication";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -237,9 +238,10 @@ test("region releases validate evidence, expose committed draft history locally,
   assert.equal((await store.read("draft", first.revision)).dataset.collections.regions[0].boundaryEvidence, undefined);
   assert.equal((await store.read("draft", 0)).dataset.collections.regions.length, 0);
   await assert.rejects(store.run({ operation: "publish", baseRevision: first.workspaceRevision }), { code: "stale_workspace" });
-  const release = await store.run({ operation: "publish", baseRevision: saved.workspaceRevision }) as StudioSnapshot;
+  assert.ok(saved.workspaceRevision > first.workspaceRevision);
+  const release = await reviewAndPublish(store);
   const published = await store.read("published");
-  assert.deepEqual(mapFeatureRollback(release.history, published.revision), { revision: 0, regions: true });
+  assert.deepEqual(mapFeatureRollback(release.history, published.revision), { revision: 0, regions: true, editorial: true });
   assert.ok(supportedRegionBoundary(published.dataset.collections.regions[0]));
   await store.run({ operation: "rollback-publication", baseRevision: release.workspaceRevision, publishedRevision: 0 });
   assert.equal((await store.read("published")).dataset.collections.regions.length, 0);

@@ -38,11 +38,11 @@ export function sharedLegImpacts(before: StudioDataset, after: StudioDataset): S
   });
 }
 
-export function routePublicationIssues(changes: RecordDiff[], dataset: StudioDataset): DataIssue[] {
+export function routePublicationIssues(changes: RecordDiff[], dataset: StudioDataset, approved?: ReadonlySet<string>): DataIssue[] {
   const issues: DataIssue[] = [];
   const { collections } = dataset;
   const index = routeIndex(collections);
-  const reviews = new Set(collections["editorial-reviews"].filter(review => review.editorialStatus === "approved")
+  const reviews = approved ?? new Set(collections["editorial-reviews"].filter(review => review.editorialStatus === "approved")
     .map(review => `${review.collection}/${review.recordId}/${review.recordRevision}`));
   const changedWaypoints = new Set(changes.filter(change => change.collection === "route-waypoints").map(change => change.id));
   const changedLegs = new Set(changes.filter(change => change.collection === "route-segments" ||
@@ -59,7 +59,10 @@ export function routePublicationIssues(changes: RecordDiff[], dataset: StudioDat
     if (collection === "routes" && "interpretation" in after) {
       if (after.interpretation === "illustrative" || after.confidence === "illustrative") {
         require(after.explanation, "explanation", "Explain the illustrative reconstruction.");
-        require(reviews.has(`${collection}/${id}/${after.revision}`), "editorialStatus", "Approve this saved illustrative revision.");
+        if (!reviews.has(`${collection}/${id}/${after.revision}`)) {
+          issues.push({ collection, recordId: id, path: ["editorialStatus"], code: "missing_route_review",
+            message: "Approve this saved illustrative revision." });
+        }
       }
       if (after.variantOfRouteId && after.interpretation === "disputed" && changed("interpretation", "variantOfRouteId", "explanation")) {
         require(after.explanation, "explanation", "Describe the evidence for this alternative interpretation.");
@@ -92,10 +95,10 @@ export function routePublicationIssues(changes: RecordDiff[], dataset: StudioDat
         !(route && changedRoutes.has(route.id)))) continue;
       if (leg.confidence !== "illustrative" && (leg.status === "shared" || !route ||
         route.interpretation !== "illustrative" && route.confidence !== "illustrative")) continue;
-      if (!leg.explanation || !reviews.has(`${collection}/${leg.id}/${leg.revision}`)) {
-        issues.push({ collection, recordId: leg.id, path: [leg.explanation ? "editorialStatus" : "explanation"],
-          code: "missing_route_review", message: "Add a research note and approve this saved illustrative leg revision." });
-      }
+      if (!leg.explanation) issues.push({ collection, recordId: leg.id, path: ["explanation"],
+        code: "missing_route_evidence", message: "Add a research note for this illustrative leg." });
+      if (!reviews.has(`${collection}/${leg.id}/${leg.revision}`)) issues.push({ collection, recordId: leg.id,
+        path: ["editorialStatus"], code: "missing_route_review", message: "Approve this saved illustrative leg revision." });
     }
   }
   return issues;

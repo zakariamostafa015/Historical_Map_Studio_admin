@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { defaultLabelStyle, defaultMapStyle, labelDefaults, rasterByMode, type BasemapMode } from "../domain/appearance";
 import { locationAppearanceSchema, locationStyleSettingsSchema } from "../domain/location-appearance";
 import { matchingRegions, type Region, type RegionFilters } from "../domain/regions";
-import type { StudioRecord } from "../domain/studio-data";
+import type { CollectionName, StudioRecord } from "../domain/studio-data";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
 import { RegionControls, RegionList } from "../map/region-browser";
 import { regionFeatures } from "../map/region-features";
@@ -16,11 +16,12 @@ import {
   type AdminSection, type Entity,
 } from "./admin-entities";
 import { DraftFeedback, DraftPanel, ExportPanel } from "./draft-panel";
+import { BulkRouteVisibility, CompletenessPanel } from "./editorial-panel";
 import { EntityPicker } from "./entity-picker";
 import { LocationEditor, type LocationPreview } from "./location-editor";
 import { DrawnVertices } from "./location-geometry";
 import { createLocationForm, formGeometry, setMapCoordinate, type LocationForm, type MapTarget } from "./location-form";
-import { newRecordMetadata, readDecimal, readLocationPoint, readLocationPolygon, type Location } from "./location-draft";
+import { readDecimal, readLocationPoint, readLocationPolygon, type Location } from "./location-draft";
 import { inLocationMap, locationRadius, type LocationOverlay } from "../map/location-layers";
 import type { Position } from "../domain/data-values";
 import { RecordInspector } from "./record-inspector";
@@ -33,7 +34,7 @@ import { useCompactAdmin, WorkspacePanel } from "./workspace-layout";
 import { workbenchCollection } from "../domain/workbench";
 import { WorkbenchEditor, workbenchLabels, type WorkbenchTarget } from "./workbench-editor";
 import type { Route } from "../domain/routes";
-import { RouteEditor, type RouteReviewTarget } from "./route-editor";
+import { RouteEditor } from "./route-editor";
 import { assembleRoute, makeRouteForm, newRouteVariant, type RouteForm, type RouteMapTarget } from "./route-form";
 import { useRouteBuilder } from "./use-route-builder";
 import { AtlasDisplayFields } from "./atlas-display-fields";
@@ -84,8 +85,8 @@ function AdminWorkspace() {
   const state = useAdminDraft(keys => setPreferences(previous => ({
     ...previous, recentlyEdited: Array.from(new Set([...keys, ...previous.recentlyEdited])).slice(0, 12),
   })));
-  const { dataset, changes } = state;
-  const entities = useMemo(() => dataset ? listEntities(dataset, changes) : [], [dataset, changes]);
+  const { dataset, changes, statuses } = state;
+  const entities = useMemo(() => dataset ? listEntities(dataset, changes, statuses) : [], [dataset, changes, statuses]);
   const active = entities.find(entity => entity.key === selected);
   const locationsVisible = section.id === "locations";
   const regionsVisible = section.id === "regions";
@@ -222,8 +223,38 @@ function AdminWorkspace() {
     setInspectorView("selection");
     setMapPreviewOpen(false);
     if (next.id === "styles" || next.id === "locations" || next.id === "regions" || next.id === "routes") setPreview("working");
-    if (next.id === "preview" || next.id === "exports" || next.id === "styles") {
+    if (next.id === "reviews") {
+      openInspector("changes", browserButton.current);
+    } else if (next.id === "preview" || next.id === "exports" || next.id === "styles" || next.id === "maintenance") {
       openInspector("selection", browserButton.current);
+    }
+  }
+
+  function openGap(collection: CollectionName, id: string) {
+    if (!dataset) return;
+    const rows = dataset.collections;
+    const row = rows[collection].find(record => record.id === id);
+    if (!row) return;
+    let entity = entities.find(candidate => candidate.key === entityKey(collection, id));
+    if (!entity) {
+      if ("eventId" in row) entity = entities.find(candidate => candidate.key === entityKey("events", row.eventId));
+      else if (collection === "location-names" && "locationId" in row && row.locationId) {
+        const key = entityKey("locations", row.locationId);
+        entity = entities.find(candidate => candidate.key === key);
+      }
+      else if ("personId" in row) entity = entities.find(candidate => candidate.key === entityKey("characters", row.personId));
+      else {
+        const segment = "position" in row ? rows["route-segments"].find(item => item.id === row.segmentId ||
+          !!row.sharedLegId && item.sharedLegId === row.sharedLegId)
+          : collection === "shared-route-legs" ? rows["route-segments"].find(item => item.sharedLegId === id) : undefined;
+        const routeId = "routeId" in row ? row.routeId : segment?.routeId;
+        if (routeId) entity = entities.find(candidate => candidate.key === entityKey("routes", routeId));
+      }
+    }
+    if (entity) chooseEntity(entity);
+    else if (collection === "shared-route-legs" || collection === "route-waypoints") {
+      chooseSection(adminSections.find(item => item.id === "routes")!);
+      openInspector("selection");
     }
   }
 
@@ -313,22 +344,15 @@ function AdminWorkspace() {
     openInspector("changes");
   }
 
-  function reviewRoute(target: RouteReviewTarget, reviewer: string, notes: string) {
-    const saved = state.confirmed?.dataset.collections[target.collection].find(row => row.id === target.id);
-    if (!dataset || !state.writable || state.dirty || routeBuilder.dirty || saved?.revision !== target.revision) return;
-    const review: StudioRecord<"editorial-reviews"> = { ...newRecordMetadata(`route-review-${crypto.randomUUID()}`),
-      editorialStatus: "approved", citationIds: [], collection: target.collection, recordId: target.id,
-      recordRevision: saved.revision, reviewer, notes };
-    if (state.stageRoute({ ...dataset, collections: { ...dataset.collections,
-      "editorial-reviews": [...dataset.collections["editorial-reviews"], review] } })) openInspector("changes");
-  }
-
   function removeRoute() {
     if (!dataset || !routeForm) return;
     const id = routeForm.route.id;
     const segmentIds = new Set(dataset.collections["route-segments"].filter(row => row.routeId === id).map(row => row.id));
     const childLinks = new Set(dataset.collections["route-event-links"].filter(row => row.routeId === id).map(row => row.id));
-    if (!window.confirm(`هل تريد إزالة «${routeForm.route.title.ar}» ومراحله وارتباطاته ومراجعاته من المسودة؟`)) return;
+    const affected = [...dataset.collections["route-event-links"].filter(row => childLinks.has(row.id))
+      .map(row => dataset.collections.events.find(event => event.id === row.eventId)?.title.ar ?? row.eventId),
+    ...dataset.collections.routes.filter(row => row.variantOfRouteId === id).map(row => row.title.ar)];
+    if (!window.confirm([`هل تريد إزالة «${routeForm.route.title.ar}» ومراحله وارتباطاته ومراجعاته من المسودة؟`, ...affected].join("\n"))) return;
     const rows = dataset.collections;
     const points = new Set(rows["route-waypoints"].filter(row => row.segmentId && segmentIds.has(row.segmentId)).map(row => row.id));
     if (!state.stageRoute({ ...dataset, collections: { ...rows, routes: rows.routes.filter(row => row.id !== id),
@@ -720,7 +744,7 @@ function AdminWorkspace() {
               : routesVisible && dataset ? (routeForm ? <RouteEditor key={routeForm.route.id}
                 form={routeForm} dataset={dataset} saved={state.writable && !state.dirty ? state.confirmed?.dataset : undefined}
                 dirty={routeBuilder.dirty} disabled={state.busy || !!state.conflict}
-                onChange={next => { routeBuilder.edit(next); setPreview("working"); }} onMap={captureRoute} onStage={stageRoute} onReview={reviewRoute}
+                onChange={next => { routeBuilder.edit(next); setPreview("working"); }} onMap={captureRoute} onStage={stageRoute} onReview={() => openInspector("changes")}
                 onFit={routeBuilder.fit && (() => {
                   routeBuilder.fit?.();
                   if (compact) setInspectorOpen(false);
@@ -732,6 +756,7 @@ function AdminWorkspace() {
                 onDelete={active?.collection === "routes" ? removeRoute : undefined} />
                 : <div className="admin-stack"><p>اختر مسارًا من السجلات أو أضف رحلة جديدة.</p>
                   <button type="button" className="admin-button" onClick={() => openRoute()}>إضافة مسار</button>
+                  <BulkRouteVisibility dataset={dataset} state={state} onStage={() => { setPreview("working"); openInspector("changes"); }} />
                 </div>)
               : workbenchTarget && dataset ? (
                 <WorkbenchEditor key={entityKey(workbenchTarget.collection, workbenchTarget.id ?? "new")} target={workbenchTarget}
@@ -767,6 +792,7 @@ function AdminWorkspace() {
                     onChange={value => { state.setAtlasDisplay(value); setPreview("working"); openInspector("changes"); }} />}
                 </>
               ) : section.id === "exports" ? <ExportPanel state={state} />
+              : section.id === "maintenance" && dataset ? <CompletenessPanel dataset={dataset} onOpen={openGap} />
               : <p className="admin-note">افتح السجلات واختر عنصرًا لعرض تفاصيله. ابدأ بخريطة أساس لتعديل اسمها.</p>}
           </WorkspacePanel>
         )}

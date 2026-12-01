@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { approveInAdmin } from "./editorial-qa.mjs";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -215,6 +216,7 @@ async function verifyLocalEditing() {
     await button(page, localLabel).waitFor();
 
     await button(page, "التغييرات").click();
+    await approveInAdmin(page);
     await respondToDialog(page, "confirm", true, () => button(page, "نشر المسودة").click());
     await waitText(page, "نُشرت المسودة محليًا.");
     const published = await snapshot(context, local, "published");

@@ -5,12 +5,13 @@ import { z } from "zod";
 import { outsideAppearanceChanges } from "../../domain/appearance";
 import { canonicalJson, datasetContentDiff, datasetDiff, previewImport, recordContent } from "../../domain/data-transfer";
 import { validateDataset } from "../../domain/data-validation";
-import { mapFeaturePublication, regionEvidenceIssues } from "../../domain/location-publication";
-import { routePublicationIssues, sharedLegImpacts } from "../../domain/route-publication";
+import { publicationEvidence, reviewKey } from "../../domain/editorial";
+import { mapFeaturePublication } from "../../domain/location-publication";
+import { sharedLegImpacts } from "../../domain/route-publication";
 import { datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
-import { evidenceReplacementIssues, workbenchContent, workbenchEvidenceIssues } from "../../domain/workbench";
+import { evidenceReplacementIssues, workbenchContent } from "../../domain/workbench";
 import { StudioDataError } from "./data-error";
-import { mapFeatureRollback, logEntrySchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
+import { mapFeatureRollback, logEntrySchema, reviewDecisionSchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
 
 const generationId = z.uuid();
 const pointerSchema = z.strictObject({ active: generationId });
@@ -21,6 +22,7 @@ const generationSchema = z.strictObject({
   draft: z.strictObject({ revision: workspaceRevision, dataset: datasetSchema }),
   published: z.strictObject({ revision: workspaceRevision, dataset: datasetSchema }),
   history: z.array(logEntrySchema),
+  reviews: z.array(reviewDecisionSchema).optional(),
 });
 
 type Generation = z.infer<typeof generationSchema>;
@@ -56,7 +58,7 @@ function snapshot(state: State, kind: SnapshotKind): StudioSnapshot {
   return {
     kind, writable: true, revision: state[kind].revision, workspaceRevision: state.revision,
     dataset: state[kind].dataset,
-    ...(kind === "draft" ? { history: state.history } : {}),
+    ...(kind === "draft" ? { history: state.history, reviews: state.reviews ?? [] } : {}),
   };
 }
 
@@ -163,6 +165,38 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
   return validated;
 }
 
+function recordReview(input: Extract<StudioOperation, { operation: "review" }>, state: State, at: string) {
+  const { dataset: draft } = state.draft;
+  const { dataset: published } = state.published;
+  const evidence = publicationEvidence(datasetContentDiff(published, draft), published, draft);
+  const active = new Set(evidence.items.map(({ target }) => reviewKey(target)));
+  const reviews = new Map((state.reviews ?? []).map(review => [reviewKey(review.target), review]));
+  const seen = new Set<string>();
+  const reviewer = input.reviewer.trim();
+  const notes = input.notes?.trim() || undefined;
+  if (!reviewer || (input.decision === "reject" && !notes) || (input.decision === "approve" && !input.checklistConfirmed)) {
+    throw new StudioDataError(422, "incomplete_review", "Enter the reviewer and confirm the checklist or provide a reason for rejection.");
+  }
+  for (const target of input.targets) {
+    const key = reviewKey(target);
+    if (!active.has(key)) throw new StudioDataError(409, "stale_record", "The saved review target changed.");
+    if (seen.has(key)) throw new StudioDataError(422, "duplicate_review_target", "Each record may be reviewed once per request.");
+    seen.add(key);
+    const previous = reviews.get(key)?.status;
+    if (input.decision === "submit" ? previous && previous !== "rejected" : previous !== "in-review") {
+      throw new StudioDataError(422, "invalid_review_transition", "Submit the saved record for review before making a decision.");
+    }
+    if (input.decision === "approve") {
+      const issues = [...evidence.workbench, ...evidence.locations, ...evidence.regions, ...evidence.routes]
+        .filter(issue => issue.collection === target.collection && issue.recordId === target.id);
+      if (issues.length) throw new StudioDataError(422, "invalid_review_evidence", "Resolve the record's evidence issues before approval.", issues);
+    }
+    const status = { submit: "in-review", approve: "approved", reject: "rejected" } as const;
+    reviews.set(key, { target, status: status[input.decision], reviewer, notes, at });
+  }
+  return [...reviews.values()];
+}
+
 export class StudioWorkspace {
   private queue: Promise<unknown> = Promise.resolve();
   private readonly root: string;
@@ -261,7 +295,7 @@ export class StudioWorkspace {
     const current = snapshot(state, kind);
     if (revision === undefined || revision === current.revision) return structuredClone(current);
     const dataset = await this.previousDataset(state, kind, revision);
-    return structuredClone({ ...current, revision, dataset, history: undefined });
+    return structuredClone({ ...current, revision, dataset, history: undefined, reviews: undefined });
   }
 
   async run(operation: StudioOperation): Promise<StudioSnapshot | ImportReport> {
@@ -302,10 +336,14 @@ export class StudioWorkspace {
     const at = this.io.now?.() ?? new Date().toISOString();
     let draft = state.draft.dataset;
     let published = state.published;
+    let reviews = state.reviews ?? [];
     let featureScope: ReturnType<typeof mapFeaturePublication>;
     let workbenchPublication = false;
     let changedRecords: number;
-    if (operation === "preview-import" || operation === "apply-import") {
+    if (operation === "review") {
+      reviews = recordReview(input, state, at);
+      changedRecords = input.targets.length;
+    } else if (operation === "preview-import" || operation === "apply-import") {
       const imported = getImport(draft, input.dataset);
       const fingerprint = createHash("sha256").update(canonicalJson({ revision: state.revision, dataset: input.dataset })).digest("hex");
       if (operation === "preview-import") return { baseRevision: state.revision, fingerprint, diff: imported.diff };
@@ -317,9 +355,10 @@ export class StudioWorkspace {
     } else if (operation === "publish") {
       draft = validateCandidate(draft);
       const changes = datasetContentDiff(state.published.dataset, draft);
-      const workbenchIssues = workbenchEvidenceIssues(changes);
+      const evidence = publicationEvidence(changes, state.published.dataset, draft);
+      const workbenchIssues = evidence.workbench.filter(issue => issue.code !== "linked_evidence_replacement");
       if (workbenchIssues.length) throw new StudioDataError(422, "missing_workbench_evidence", "Review the claims before publishing.", workbenchIssues);
-      const routeIssues = routePublicationIssues(changes, draft);
+      const routeIssues = evidence.routes;
       if (routeIssues.length) throw new StudioDataError(422, "missing_route_evidence", "Review the routes before publishing.", routeIssues);
       featureScope = mapFeaturePublication(changes, draft);
       const appearanceBlockers = input.appearanceOnly
@@ -328,12 +367,16 @@ export class StudioWorkspace {
       if (unrelated.length) throw new StudioDataError(422, "mixed_publication", "Review unrelated changes before publishing.", unrelated.map(({ collection, id }) => ({
         collection, recordId: id, path: [], code: "mixed_publication", message: "This record is outside the publication scope.",
       })));
-      const regionIssues = changes.flatMap(({ after, before, collection }) =>
-        collection === "regions" && after && "alternateNames" in after
-          ? regionEvidenceIssues(after, before && "alternateNames" in before ? before : undefined) : []);
+      const regionIssues = evidence.regions;
       if (regionIssues.length) throw new StudioDataError(422, "missing_region_evidence", "Review the region evidence before publishing.", regionIssues);
-      const evidenceIssues = evidenceReplacementIssues(changes, state.published.dataset);
+      const evidenceIssues = evidence.workbench.filter(issue => issue.code === "linked_evidence_replacement");
       if (evidenceIssues.length) throw new StudioDataError(422, "linked_evidence_replacement", "Create a replacement for linked evidence.", evidenceIssues);
+      if (evidence.locations.length) throw new StudioDataError(422, "missing_location_evidence", "Review the place claims and coordinates before publishing.", evidence.locations);
+      const approved = new Set(reviews.filter(review => review.status === "approved").map(review => reviewKey(review.target)));
+      const unapproved = evidence.items.filter(({ target }) => !approved.has(reviewKey(target)));
+      if (unapproved.length) throw new StudioDataError(422, "unapproved_publication", "Approve every saved change before publishing.",
+        unapproved.map(({ target }) => ({ collection: target.collection, recordId: target.id, path: ["editorialStatus"],
+          code: "unapproved_publication", message: "Approve this saved revision before publishing." })));
       workbenchPublication = changes.some(({ collection }) => workbenchContent(collection) &&
         (!featureScope || collection !== "sources" && collection !== "citations"));
       published = { revision, dataset: draft };
@@ -346,7 +389,7 @@ export class StudioWorkspace {
       const previous = await this.previousDataset(state, "published", input.publishedRevision);
       const changes = datasetContentDiff(previous, published.dataset);
       const scope = mapFeaturePublication(changes, published.dataset);
-      if (scope ? scope.blockers.length > 0 : !target.workbench && !target.routes && !target.atlas) {
+      if (!target.editorial && (scope ? scope.blockers.length > 0 : !target.workbench && !target.routes && !target.atlas)) {
         throw new StudioDataError(422, "mixed_publication", "The publication includes unrelated changes.");
       }
       published = { revision, dataset: restoreDataset(published.dataset, previous, revision, at) };
@@ -371,21 +414,31 @@ export class StudioWorkspace {
     }
     if (!changedRecords && operation !== "rollback") return structuredClone(snapshot(state, "draft"));
 
+    if (operation === "rollback" || published !== state.published) reviews = [];
+    else if (operation !== "review" && reviews.length) {
+      const evidence = publicationEvidence(datasetContentDiff(published.dataset, draft), published.dataset, draft);
+      const active = new Set(evidence.items.map(({ target }) => reviewKey(target)));
+      reviews = reviews.filter(review => active.has(reviewKey(review.target)));
+    }
+    const draftChanged = operation !== "review" && published === state.published;
+
     const next: State = {
       id: null,
       previous: state.id,
       revision,
-      draft: published !== state.published ? state.draft : { revision, dataset: draft },
+      draft: draftChanged ? { revision, dataset: draft } : state.draft,
       published,
+      reviews,
       history: [...state.history, {
         revision, operation, at, changedRecords,
-        draftRevision: published !== state.published ? state.draft.revision : revision,
+        draftRevision: draftChanged ? revision : state.draft.revision,
         publishedRevision: published.revision,
         ...(featureScope?.locations ? { locationPublication: true } : {}),
         ...(featureScope?.regions ? { regionPublication: true } : {}),
         ...(workbenchPublication ? { workbenchPublication: true } : {}),
         ...(featureScope?.routes ? { routePublication: true } : {}),
         ...(featureScope?.atlas ? { atlasPublication: true } : {}),
+        ...(operation === "publish" ? { editorialPublication: true } : {}),
       }],
     };
     await this.commit(next);

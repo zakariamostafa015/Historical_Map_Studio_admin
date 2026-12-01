@@ -60,4 +60,4 @@ The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and Git
 
 Original map assets belong outside the web root. See the [asset inventory](docs/asset-inventory.md) and [issue register](docs/issues.md) for provenance and open work.
 
-Run `npm run dev:edit` and open `/admin` to edit a basemap label, compare the draft with the published version, and publish locally. Local changes are stored in `.studio-data`. In production, use Exports to download proposed changes for review. [Editing and recovery instructions](docs/security-and-deployment.md)
+Run `npm run dev:edit` and open `/admin` to edit a basemap label, compare it with the published version, and submit the saved revision for review. Approve the saved changes in **التغييرات** before publishing locally. Use **اكتمال البيانات** to see research gaps. Local changes are stored in `.studio-data`. In production, use Exports to download proposed changes for review. [Editing and recovery instructions](docs/security-and-deployment.md)

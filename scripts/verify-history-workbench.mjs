@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { approveInAdmin } from "./editorial-qa.mjs";
 import { spawn } from "node:child_process";
 import { access, mkdir, readFile, realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -209,6 +210,7 @@ async function correctCitation(page) {
   await panel.getByRole("checkbox", { name: /qa-valley-founding-record\/summaryCitationIds/ }).check();
   await button(panel, "إضافة إلى مراجعة التغييرات").click();
   await action(page, "حفظ المسودة");
+  await approveInAdmin(page);
   await action(page, "نشر المسودة");
   const published = (await snapshot()).dataset.collections;
   assert.deepEqual(published.events.find(row => row.id === "qa-valley-founding-record").summaryCitationIds,
@@ -236,6 +238,7 @@ try {
   await update({ operation: "apply-import", baseRevision: 0, dataset: fixture, fingerprint: preview.fingerprint });
   await visit(desktop, "/admin");
   await createAndDeleteDraftEvent(desktop);
+  await approveInAdmin(desktop);
   await action(desktop, "نشر المسودة");
   await verifyPublic(desktop, 1440);
   for (const [width, height] of [[390, 844], [320, 640]]) {

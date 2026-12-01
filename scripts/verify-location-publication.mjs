@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { approveInAdmin } from "./editorial-qa.mjs";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -221,6 +222,7 @@ try {
   assert.equal(await button(pub, "اختيار موقع من الخريطة").count(), 0);
   await visit(admin, `${local}/admin`);
   await button(admin, "التغييرات").click();
+  await approveInAdmin(admin);
   await button(panel, "نشر المسودة").click();
   await admin.getByText("نُشرت المسودة محليًا.", { exact: true }).waitFor();
   await visit(pub, local);

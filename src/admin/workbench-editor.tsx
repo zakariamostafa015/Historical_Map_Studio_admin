@@ -170,6 +170,15 @@ export function WorkbenchEditor({ target, dataset, published, state, onDirty, on
       </li>)}</ul>}
       <button type="button" className="admin-button" onClick={startReplacement}>إنشاء بديل</button>
     </div>}
+    {copyRequired && collection === "sources" && id && <div className="admin-stack">
+      <p className="admin-note">يمكن تسجيل تاريخ فحص المصدر مع الاحتفاظ ببياناته واستشهاداته.</p>
+      <button type="button" className="admin-button" disabled={state.busy || !!state.conflict} onClick={() => {
+        const source = dataset.collections.sources.find(row => row.id === id);
+        if (!source) return;
+        const sources = dataset.collections.sources.map(row => row.id === id ? { ...row, lastCheckedAt: new Date().toISOString() } : row);
+        if (state.stageWorkbench({ ...dataset, collections: { ...dataset.collections, sources } })) onReview(id);
+      }}>تسجيل فحص المصدر الآن</button>
+    </div>}
     {error && <p role="alert" className="admin-field-error">{error}</p>}
     <fieldset className="admin-stack" disabled={state.busy || !!state.conflict || copyRequired}>
       <legend>بيانات السجل</legend>
