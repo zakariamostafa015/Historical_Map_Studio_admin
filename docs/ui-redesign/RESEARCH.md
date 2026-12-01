@@ -1,6 +1,6 @@
 # Redesign research
 
-Last reviewed 2026-12-01. The setup audit used source inspection, a read-only local browser walkthrough, and prior phase evidence. UI-01 will capture comparable screenshots and performance measurements for sign-off.
+Last reviewed 2026-12-01. The setup audit used source inspection, a read-only local browser walkthrough, and prior phase evidence. UI-01 adds the fresh production baseline, a disposable editorial walkthrough, and proposed layouts. [UI-01 review](UI-01-REVIEW.md)
 
 ## Findings from Historical Map Studio
 
@@ -15,6 +15,13 @@ Last reviewed 2026-12-01. The setup audit used source inspection, a read-only lo
 | R-07 | Prior production measurements and offline QA | Phase 13 measured terrain, startup bytes, frame times, and heap separately. The Admin startup-byte reduction missed its target and camera readiness regressed. Preserve lazy loading and cache behavior. Compare like-for-like medians before accepting heavier layout or motion. [Performance table](../phase-13-verification.md#performance) · [Offline architecture](../../ARCHITECTURE_DECISIONS.md#phase-13--public-offline-cache) | UI-01, UI-03, UI-07, UI-08 |
 
 The local walkthrough observed an existing loopback development editor using its available atlas. The browser blocked non-read requests, external requests, and service workers. It did not exercise save, publish, offline behavior, screen-reader output, or physical devices. A development hot-reload warning occurred on one 390 px Admin visit. The historical Phase 12 and 13 reports cover production and disposable-editor scenarios separately. The source audit and automated tests establish the starting behavior rather than a usability or WCAG conformance score.
+
+### UI-01 production and workflow evidence
+
+- The bundled public canvas opens with 271 px visible at 1440 × 900 and none at 390 × 844 or 320 × 640. At 390 px, reduced-motion journey controls are visible while the paused 1 AH canvas starts at 979 px. Put the transport beside the canvas and put advanced map tools behind named controls.
+- The Admin Records modal focus return passed on narrow widths. The fictional location walkthrough recovered from an invalid coordinate, saved a revision, and left the previous publication intact. The four-width comparison exposed the exact values and blocked Publish but used nested disclosures for scanning and source evidence. Use these checks when introducing the hybrid desktop workspace and compact Map / Records / Review switch.
+- The existing shell harness stopped at its Natural Earth credit viewport assertion on desktop. Verify initial and post-interaction attribution visibility as the public viewport is redesigned. Use the dedicated UI-01 captures for the current baseline.
+- The fresh production 390 px terrain median was 1,200 ms and 7,175 ms under throttling. The throttled median misses the existing 7-second target by 175 ms. Keep that miss distinct from a later regression, using the raw runs as the baseline. [Metrics and screenshot locations](UI-01-REVIEW.md#performance-and-verification)
 
 ## External guidance and decisions
 

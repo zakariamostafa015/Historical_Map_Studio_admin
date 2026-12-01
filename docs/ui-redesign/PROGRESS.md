@@ -5,8 +5,8 @@
 | Item | Status |
 | --- | --- |
 | Docs-only setup | Approved by the owner on 2026-12-01. Verified and ready for manual PR handoff. |
-| Current implementation phase | None authorized. |
-| Recommended next phase | [UI-01 · Baseline and visual direction](phases/phase-01.md). Awaiting explicit owner approval. |
+| Current phase | [UI-01 · Baseline and visual direction](phases/phase-01.md). Owner selected the primary visual reference on 2026-12-01. Review package ready for manual handoff. |
+| Next phase | [UI-02 · Shared design system and shell](phases/phase-02.md). Implementation plan ready for owner approval. |
 | Original roadmap | Phase 13 accepted by the owner. Phase 14 paused until explicit authorization. |
 
 ## Setup log
@@ -25,5 +25,13 @@ Use `Awaiting approval`, `In progress`, `Blocked`, `Ready for manual PR`, or `Ac
 
 | Date | Task ID | Outcome | Checks and evidence | Remaining risk or next task |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 | UI-01 entry | Plan approved. The owner selected context-aware desktop Admin panes and a mobile Map / Records / Review switch with state preserved. | Initial SHA-256 manifest covers 336 source, data, workspace, public, test, script, schema, ignore and dependency files. | Capture the four-width baseline in production and disposable editor contexts. |
+| 2026-12-01 | UI-01-T01 | Captured 43 baseline screenshots in Chromium 157 using packaged production data and a disposable Valley workspace. | Opening, tools, playback, Admin Records, record editing, comparison, and evidence screens at four widths. Capture measurements in `.tools/ui-01-evidence/baseline.json`. | Public opening canvas is below the first viewport at 390 and 320 px. The local development planning screenshots use a different atlas and remain separate. |
+| 2026-12-01 | UI-01-T02 | Verified 15 workflow and viewport checks. | Arabic alias and unlocated search, year-zero recovery, playback in both motion modes, stable-ID Admin search, coordinate validation, draft save, publication separation and blocker, source checklist, and focus return. | Use the observed gaps in the mockups. Input coverage uses keyboard and touch emulation. |
+| 2026-12-01 | UI-01-T03 | Measured the fresh production build with the Phase 13 harness. | Six profiles with three fresh Chromium contexts each. Public mobile terrain median was 1,200 ms, or 7,175 ms under the matching throttled profile. Raw measurements in `.tools/ui-01-evidence/performance.jsonl`. | Carry the existing 175 ms miss against the 7-second target into downstream comparisons. |
+| 2026-12-01 | UI-01-T04 | Prepared ten desktop and phone mockups and five annotated comparisons for review. | [UI-01 review package](UI-01-REVIEW.md), local board at `.tools/ui-01-evidence/review.html`, and static frame checks at four widths. | Await owner visual approval. Verify interaction, accessibility, and map performance in later authorized application phases. |
+| 2026-12-01 | UI-01 handoff | Production build, 68 tests, and data validation passed. | Protected source, data, live workspace, public assets, and other files match the 336-file starting digest. The original shell check stopped on desktop attribution visibility. The baseline includes independent workflow and screenshot evidence. | Keep original Phase 14 paused and wait for separate UI-02 authorization. |
+| 2026-12-01 | Visual direction | Owner selected the attached board as the primary reference and approved its overall visual direction. | [Reference image](references/approved-visual-direction.png) retained in the repository docs. [Design system](DESIGN_SYSTEM.md) records the palette, Arabic-first type, layout priorities, and contrast starting values. | Use the attachment for visual direction and the UI-01 baseline for workflow and measurement. Board sample content establishes no new historical or product facts. |
+| 2026-12-01 | UI-02 plan | Prepared three implementation tasks and the verification and handoff criteria for the shared foundations. | [UI-02 implementation plan](phases/phase-02.md). | Await implementation approval. Subsequent UI phases remain separately gated. |
 
 At handoff, link the phase file, local test and screenshot evidence, and any blocked or unverified environments. Record the owner's PR link and acceptance date when supplied. The owner performs all Git and GitHub actions. The new shared `AGENTS.md` needs explicit force-staging and the updated `AGENT.md` remains local unless the owner chooses to share it. [Manual staging details](MASTER_PLAN.md#manual-staging-for-the-setup)

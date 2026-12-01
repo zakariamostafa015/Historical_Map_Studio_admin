@@ -13,3 +13,5 @@ Start after explicit owner approval of UI-01 and completion of the docs-only set
 
 - Use the existing [shell verifier](../../../scripts/verify-shells.mjs) and [Phase 13 measurement script](../../../scripts/measure-phase-13.mjs) against the production loopback URL. Use the [editorial fixture](../../../tests/fixtures/review-publication.ts) only in a disposable editor, following the [Phase 13 setup](../../phase-13-verification.md#environment-and-reproducibility). Reuse previous evidence for context and capture fresh comparable screenshots for the baseline.
 - Link the evidence and approved visual direction in [Research](../RESEARCH.md), [Design system](../DESIGN_SYSTEM.md), and [Progress](../PROGRESS.md). Hand off to the owner for acceptance. UI-02 requires explicit approval.
+
+The [UI-01 review](../UI-01-REVIEW.md) contains the baseline findings, workflow proposals, measurement table, and artifact locations. The owner selected the [attached board](../references/approved-visual-direction.png) as the primary visual reference. The [design system](../DESIGN_SYSTEM.md#approved-visual-direction) records the approved direction.
