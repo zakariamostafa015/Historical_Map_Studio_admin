@@ -4,9 +4,10 @@ import { canonicalJson } from "../domain/data-transfer";
 import { previewLocationMerge } from "../domain/dataset-maintenance";
 import type { Position } from "../domain/data-values";
 import type { StudioDataset } from "../domain/studio-data";
-import { locationAccuracy, locationConfidence } from "../map/location-browser";
+import { locationAccuracy, locationConfidence } from "../map/location-presentation";
 import { normalizePlaceName, placeCategories, type PlaceCandidate } from "../services/places/search";
-import { editorialLabels } from "./admin-entities";
+import { StudioDataError } from "../services/studio/data-error";
+import { EditorSection } from "./editor-section";
 import { ValidatedText } from "./editor-fields";
 import { LocationDateFields } from "./location-date";
 import { newRecordMetadata, findLocationDuplicates, locationMergeReferences, unknownDate, type Location, type LocationEvidence, type LocationSourceDraft } from "./location-draft";
@@ -122,22 +123,22 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
       const next = materializeLocation(dataset, form);
       if (state.stageLocation(next)) { setError(""); onReview(); }
     } catch (error) {
-      setError(error instanceof Error ? error.message : "تعذّرت مراجعة الموقع.");
+      if (error instanceof StudioDataError) { setError(""); state.reportError(error); }
+      else setError(error instanceof Error ? error.message : "تعذّرت مراجعة الموقع.");
     }
   }
 
   return (
-    <form className="admin-stack" onSubmit={event => { event.preventDefault(); review(); }}>
+    <form className="admin-stack" data-studio-record={record.id} onSubmit={event => { event.preventDefault(); review(); }}>
       <div className="admin-record-heading">
-        <div><h3 dir="auto">{record.name.ar.trim() || "موقع جديد"}</h3>
-          <p className="admin-note">{editorialLabels[form.dirty || !dataset.collections.locations.some(row => row.id === record.id)
-            ? "draft" : state.recordStatus("locations", record.id)]} · المراجعة {record.revision}</p></div>
+        <h3 dir="auto">{record.name.ar.trim() || "موقع جديد"}</h3>
         {onFavorite && <button type="button" className="admin-icon-button" aria-label="المفضلة" aria-pressed={favorite} onClick={onFavorite}>
           <Star fill={favorite ? "currentColor" : "none"} aria-hidden="true" />
         </button>}
       </div>
       <fieldset className="admin-stack" disabled={state.busy || !!state.conflict}>
         <legend>تعريف الموقع</legend>
+        <EditorSection title="الاسم والفئة" fields="name featureType">
         <ValidatedText label="اسم الموقع بالعربية" language="ar" value={record.name.ar} required
           onChange={ar => update({ name: { ...record.name, ar } })} />
         <ValidatedText label="اسم الموقع بالإنجليزية" language="en" value={record.name.en ?? ""}
@@ -148,9 +149,11 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
             {!Object.hasOwn(placeCategories, record.featureType) && <option value={record.featureType}>{record.featureType}</option>}
           </select>
         </label>
+        </EditorSection>
+        <EditorSection title="المراجع والإحداثيات" fields="accuracy uncertaintyRadiusMeters uncertaintyArea">
         <LocationReferenceSearch candidate={form.candidate} onPreview={previewCandidate}
           onConfirm={candidate => onChange({ ...acceptModernReference(form, candidate), candidate: undefined })} />
-        <details className="admin-change" open={form.modernEnabled ? true : undefined}>
+        <details className="admin-change" data-studio-field="modernReference" open={form.modernEnabled ? true : undefined}>
           <summary>المرجع الحديث</summary>
           <div className="admin-stack">
             <label className="admin-checkbox"><input type="checkbox" checked={form.modernEnabled}
@@ -168,7 +171,7 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
             </>}
           </div>
         </details>
-        <fieldset className="admin-stack">
+        <fieldset className="admin-stack" data-studio-field="geometry">
           <legend>الموضع التاريخي</legend>
           <label className="admin-field">نوع الهندسة التاريخية
             <select value={form.shape} onChange={event => onChange({ ...form, shape: event.target.value as LocationForm["shape"], dirty: true })}>
@@ -192,7 +195,7 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
               </select>
             </label>
           </div>
-          {form.shape !== "unknown" && <>
+          {form.shape !== "unknown" && <div className="admin-stack" data-studio-field="coordinateProvenance">
             <label className="admin-field">مصدر الإحداثيات التاريخية
               <textarea rows={2} dir="auto" value={provenance.description} onChange={event => update({
                 coordinateProvenance: { ...provenance, description: event.target.value },
@@ -200,7 +203,7 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
             </label>
             <CitationChoices label="استشهادات الإحداثيات التاريخية" citations={historicalCitations} value={provenance.citationIds}
               onChange={citationIds => update({ coordinateProvenance: { ...provenance, citationIds } })} />
-          </>}
+          </div>}
           <details className="admin-change">
             <summary>مساحة عدم اليقين</summary>
             <div className="admin-stack">
@@ -212,24 +215,25 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
             </div>
           </details>
         </fieldset>
+        </EditorSection>
         <details className="admin-change">
           <summary>مظهر هذا الموقع</summary>
           <LocationStyleFields category={record.featureType} value={record.appearance}
             styles={dataset.collections.settings[0]?.locationAppearance} onChange={appearance => update({ appearance })} />
         </details>
-        <details className="admin-change">
+        <details className="admin-change" data-studio-field="validDuring notes">
           <summary>الأسماء البديلة والفترة والملاحظات</summary>
           <div className="admin-stack">
-            <LocationDateFields label="فترة استخدام الموقع" optional value={record.validDuring} onChange={validDuring => update({ validDuring })} />
+            <LocationDateFields label="فترة استخدام الموقع" field="validDuring" optional value={record.validDuring} onChange={validDuring => update({ validDuring })} />
             {form.aliases.map((alias, index) => {
               const changeAlias = (changes: Partial<typeof alias>) => onChange({ ...form, dirty: true,
                 aliases: form.aliases.map(row => row.id === alias.id ? { ...row, ...changes } : row) });
-              return <fieldset key={alias.id} className="admin-stack admin-change">
+              return <fieldset key={alias.id} className="admin-stack admin-change" data-studio-record={alias.id}>
                 <legend>اسم بديل {index + 1}</legend>
-                <label className="admin-field">الاسم البديل<input value={alias.name} dir="auto" onChange={event => changeAlias({ name: event.target.value })} /></label>
+                <label className="admin-field">الاسم البديل<input data-studio-field="name" value={alias.name} dir="auto" onChange={event => changeAlias({ name: event.target.value })} /></label>
                 <div className="admin-style-fields">
-                  <label className="admin-field">رمز اللغة<input value={alias.language} dir="ltr" onChange={event => changeAlias({ language: event.target.value })} /></label>
-                  <label className="admin-field">رمز نظام الكتابة<input value={alias.script} dir="ltr" onChange={event => changeAlias({ script: event.target.value })} /></label>
+                  <label className="admin-field">رمز اللغة<input data-studio-field="language" value={alias.language} dir="ltr" onChange={event => changeAlias({ language: event.target.value })} /></label>
+                  <label className="admin-field">رمز نظام الكتابة<input data-studio-field="script" value={alias.script} dir="ltr" onChange={event => changeAlias({ script: event.target.value })} /></label>
                 </div>
                 <LocationDateFields label="فترة استخدام الاسم" value={alias.validDuring} onChange={validDuring => changeAlias({ validDuring: validDuring ?? unknownDate })} />
                 <CitationChoices label="استشهادات الاسم" citations={historicalCitations} value={alias.citationIds}
@@ -256,6 +260,7 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
             })} /></label>
           </div>
         </details>
+        <EditorSection title="الأدلة والوسائط" fields="citationIds mediaIds">
         <CitationChoices label="استشهادات وصف الموقع" citations={historicalCitations} value={record.citationIds}
           onChange={citationIds => update({ citationIds })} />
         <LocationSourceFields sources={sources} onAdd={addEvidence} draft={form.sourceDraft}
@@ -268,10 +273,11 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
               {media.title.ar}</label>
           )) : <p className="admin-note">لا توجد وسائط في مساحة العمل.</p>}
         </details>
+        </EditorSection>
         <LocationDuplicates dataset={dataset} form={form} state={state} onReview={onReview} />
       </fieldset>
       {error && <p className="admin-field-error" role="alert">{error}</p>}
-      <div className="admin-actions">
+      <div className="admin-actions admin-primary-actions">
         <button type="submit" className="admin-button admin-primary" disabled={!form.dirty || state.busy || !!state.conflict}>مراجعة وحفظ الموقع</button>
         {onMapPreview && <button type="button" className="admin-button" onClick={onMapPreview}>عرض معاينة الخريطة</button>}
         <button type="button" className="admin-button" onClick={onCancel}>إغلاق محرر الموقع</button>

@@ -18,6 +18,13 @@
 }
 
 .map-toolbar { justify-content: space-between; margin-block-end: .65rem; }
+.map-layer-controls { margin-block-end: .45rem; }
+.map-layer-controls summary { display: list-item; inline-size: fit-content; cursor: pointer; }
+.map-layer-controls .map-location-controls { margin-block-start: .35rem; }
+.map-layer-controls input { margin-inline-end: .25rem; }
+.map-action[aria-pressed="true"] { color: var(--color-paper); background: var(--color-ink); border-color: var(--color-ink); }
+.map-loading { display: grid; place-items: center; }
+.map-offline-status { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; margin-block: .5rem; color: var(--color-muted); }
 .map-reset-icon { display: none; }
 .map-modes { gap: .25rem; }
 .map-modes button, .map-action, .reference-search input {
@@ -285,14 +292,19 @@
 .map-journey-container { container: journey-map / inline-size; }
 .map-journey-layout > .map-journey-story { margin-block: .45rem 0; }
 @container journey-map (min-width: 57rem) {
-  .map-journey-layout:has(> .map-journey-story:not([hidden])) {
+  .map-journey-layout:has(> .map-journey-story:not([hidden]) > .map-journey-disclosure[open]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 25%);
     gap: .65rem;
     align-items: start;
   }
-  .map-journey-layout > .map-journey-story { margin: 0; max-block-size: clamp(18rem, calc(69svh - 1.5rem), 64rem); overflow: auto; }
+  .map-journey-layout > .map-journey-story:has(.map-journey-disclosure[open]) { margin: 0; max-block-size: clamp(18rem, calc(69svh - 1.5rem), 64rem); overflow: auto; }
 }
+.map-journey-disclosure > summary { display: list-item; inline-size: fit-content; }
+.map-journey-story-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: .55rem; margin-block-start: .65rem; }
+.map-journey-year { font-variant-numeric: tabular-nums; }
+.map-journey-summary dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .2rem .6rem; }
+.map-journey-summary dd { margin: 0; overflow-wrap: anywhere; }
 .map-journey-people > summary { width: fit-content; cursor: pointer; }
 .map-journey-people > label, .map-journey-focus { display: flex; gap: .4rem; align-items: center; min-block-size: 44px; }
 .map-journey-focus select { min-block-size: 44px; max-inline-size: 100%; }

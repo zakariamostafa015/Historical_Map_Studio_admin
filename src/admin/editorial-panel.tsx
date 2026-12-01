@@ -115,11 +115,11 @@ function RecordReview({ item, state, reviewer }: { item: ReviewItem; state: Admi
   </details>;
 }
 
-export function ReviewQueue({ state }: { state: AdminDraft }) {
+export function ReviewQueue({ state, headingId }: { state: AdminDraft; headingId: string }) {
   const [reviewer, setReviewer] = useState("");
   if (!state.reviewItems.length) return null;
   return <section className="admin-stack" aria-label="المراجعة التحريرية">
-    <h3>المراجعة التحريرية</h3>
+    <h3 id={headingId} tabIndex={-1}>المراجعة التحريرية</h3>
     <p role="status">{state.pendingReviews ? `بانتظار الاعتماد: ${state.pendingReviews}` : "اعتُمدت جميع المراجعات المطلوبة."}</p>
     {state.dirty && <p className="admin-note">احفظ التعديلات الحالية قبل متابعة المراجعة.</p>}
     <label className="admin-field">اسم المراجع<input value={reviewer} onChange={event => setReviewer(event.target.value)} /></label>

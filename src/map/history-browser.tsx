@@ -6,6 +6,7 @@ import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
 import type { TimelineView } from "../domain/timeline";
 import { RouteDetails, RouteDirectory, RouteList } from "./route-browser";
+import { normalizePlaceName } from "../services/places/search";
 
 type Event = StudioRecord<"events">;
 type Character = StudioRecord<"characters">;
@@ -14,9 +15,6 @@ export type HistorySelection = { collection: HistoryType; id?: string; routeIds?
 export type HistoryNavigation = { onChoose: (selection: HistorySelection) => void; onPlace: (id: string) => void; onRegion: (id: string) => void };
 
 const names = { characters: "الشخصيات", events: "الأحداث", routes: "المسارات" };
-function normalize(value: string) {
-  return value.normalize("NFKC").toLowerCase().replace(/\p{M}|ـ/gu, "").replace(/[أإآٱ]/g, "ا").trim();
-}
 
 function EventList({ events, onChoose }: { events: Event[]; onChoose: HistoryNavigation["onChoose"] }) {
   return <ul className="map-history-list">{events.map(event => <li key={event.id}>
@@ -38,8 +36,8 @@ export function HistoryDirectory({ collection, dataset, timeline, onChoose }: {
   collection: Exclude<HistoryType, "routes">; dataset: StudioDataset; timeline: TimelineView; onChoose: HistoryNavigation["onChoose"];
 }) {
   const [query, setQuery] = useState("");
-  const search = useDeferredValue(normalize(query));
-  const has = (...values: (string | undefined)[]) => !search || values.some(value => value && normalize(value).includes(search));
+  const search = useDeferredValue(normalizePlaceName(query));
+  const has = (...values: (string | undefined)[]) => !search || values.some(value => value && normalizePlaceName(value).includes(search));
   const results = dataset.collections[collection];
   const eventMatches = ({ record }: TimelineView["events"][number]) => has(record.id, record.title.ar, record.title.en);
   const events = collection === "events" ? timeline.events.filter(eventMatches).map(entry => entry.record) : [];

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { resolveLocationAppearance, type LocationAppearance, type LocationStyleSettings } from "../domain/location-appearance";
 import type { StudioDataset } from "../domain/studio-data";
-import { categoryName } from "../map/location-browser";
+import { categoryName } from "../map/location-presentation";
 import { placeCategories } from "../services/places/search";
 import { ColorField, NumberField } from "./style-fields";
 

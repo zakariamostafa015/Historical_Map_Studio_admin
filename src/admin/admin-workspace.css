@@ -82,7 +82,20 @@
 }
 .admin-panel-header h2 { font-weight: 600; font-size: 1.05rem; }
 .admin-panel-header h2:focus { outline: none; }
-.admin-panel-body { min-height: 0; padding: .75rem; overflow: auto; overscroll-behavior: contain; }
+.admin-panel-body { min-height: 0; padding: .75rem; overflow: auto; overscroll-behavior: contain; scroll-padding-block: 4.5rem; }
+.admin-primary-actions {
+  position: sticky;
+  inset-block-end: -.75rem;
+  z-index: 2;
+  padding: .5rem .25rem max(.5rem, env(safe-area-inset-bottom));
+  background: var(--color-paper);
+  border-block-start: 1px solid var(--color-rule);
+}
+.admin-primary-actions-top { inset-block-start: -.75rem; inset-block-end: auto; border-block-start: 0; border-block-end: 1px solid var(--color-rule); }
+.admin-editorial-state { padding-block-end: .45rem; margin-block-end: .55rem; border-block-end: 1px solid var(--color-rule); }
+.admin-editorial-state strong { font-weight: 600; }
+.admin-editor-section > summary { font-weight: 600; }
+.admin-editor-section > div { padding-block-end: .25rem; }
 
 .admin-bottom-sheet {
   position: fixed;

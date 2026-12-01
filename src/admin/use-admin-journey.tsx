@@ -1,14 +1,17 @@
 import { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, type HistoricalAnchor, type HistoricalCalendar, type HistoricalYear }
   from "../domain/historical-year";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import type { Position } from "../domain/data-values";
 import { deriveTimeline, timelineIndex, type TimelineFilters, type TimelineMode } from "../domain/timeline";
-import { EventDetails } from "../map/history-browser";
-import { JourneyControls, JourneyStory, JourneyTimelineCards, useJourneyEnvironment } from "../map/journey-controls";
+import { JourneyControls, JourneyTimelineCards, useJourneyEnvironment } from "../map/journey-controls";
 import { createJourneyPlayback, type JourneyPlayback } from "../map/journey-playback";
 import { routeFeatures } from "../map/route-features";
 import { TimelineControls, TimelineEventCards } from "../map/timeline-controls";
+
+const EventDetails = dynamic(() => import("../map/history-browser.tsx").then(module => module.EventDetails));
+const JourneyStory = dynamic(() => import("../map/journey-story.tsx").then(module => module.JourneyStory));
 
 export function useAdminJourney(dataset: StudioDataset | undefined, previewRouteId: string | undefined, writable: boolean) {
   const [calendarChoice, setCalendar] = useState<HistoricalCalendar>();

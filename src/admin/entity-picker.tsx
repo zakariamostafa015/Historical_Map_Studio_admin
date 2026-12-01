@@ -1,8 +1,8 @@
-import { useDeferredValue, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { workbenchCollection, type WorkbenchCollection } from "../domain/workbench";
-import { workbenchLabels } from "./workbench-editor";
+import { normalizePlaceName } from "../services/places/search";
 import {
-  adminSections, datePrecision, datePrecisions, editorialLabels, matchesEntity,
+  adminSections, datePrecision, datePrecisions, editorialLabels, workbenchLabels,
   type AdminSection, type DatePrecision, type Entity, type PickerPreferences,
 } from "./admin-entities";
 
@@ -38,13 +38,15 @@ export function EntityPicker({ entities, section, selected, preferences, onSecti
   const [filter, setFilter] = useState<"all" | "favorites" | "recent">("all");
   const [draftOnly, setDraftOnly] = useState(false);
   const [precision, setPrecision] = useState<DatePrecision | "">("");
-  const query = useDeferredValue(search.trim());
-  const byKey = new Map(entities.map(entity => [entity.key, entity]));
+  const query = useDeferredValue(normalizePlaceName(search));
+  const byKey = useMemo(() => new Map(entities.map(entity => [entity.key, entity])), [entities]);
+  const terms = useMemo(() => new Map(entities.map(entity => [entity.key,
+    [entity.name.ar, entity.name.en ?? "", entity.record.id, ...(entity.aliases ?? [])].map(normalizePlaceName)])), [entities]);
   const keys = filter === "favorites" ? preferences.favorites : preferences.recentlyEdited;
   const sectionEntities = entities.filter(entity => query || entity.section === section);
   const candidates = filter === "all" ? sectionEntities : keys.flatMap(key => byKey.get(key) ?? []);
   const results = candidates.filter(entity =>
-    (!query || matchesEntity(entity, query)) && (!draftOnly || entity.isDraft) &&
+    (!query || terms.get(entity.key)?.some(term => term.includes(query))) && (!draftOnly || entity.isDraft) &&
     (!precision || (entity.date && datePrecision(entity.date) === precision)),
   );
 

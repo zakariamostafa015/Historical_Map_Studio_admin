@@ -1,8 +1,19 @@
 # Historical Map Studio progress
 
-Current phase 12 — Editorial Workflow, Validation and Dataset Maintenance (Ready for manual PR).
-The roadmap has 16 phases. Phases 00–11 were accepted by the owner. Phases 13–14 have not started.
+Current phase 13 — Performance, Offline Strategy, UX and Accessibility Polish (Ready for manual PR).
+The roadmap has 16 phases. Phases 00–12 were accepted by the owner. Phase 14 has not started.
 The user owns all Git and GitHub operations.
+
+## Phase 13 — Performance, Offline Strategy, UX and Accessibility Polish
+
+- Entry confirmed. The owner accepted Phase 12 and approved the Phase 13 implementation plan. Captured hashes for the 22 bundled data files, 59 live workspace files and the dependency lockfile.
+- P13-T01 baseline captured on the Phase 12 production build in Chromium 157 at 1440, 390 and 320 px. The public map reached terrain readiness in 1.29 s at 390 px and 7.78 s in the throttled profile.
+- P13-T02 and T06. Added versioned XYZ tile URLs and a production public-map cache restricted to the published snapshot, public assets and viewed Natural Earth tiles. Verified immutable tile responses, PMTiles byte ranges and cross-origin headers in the local proof.
+- P13-T03 and T04. Started MapLibre alongside the public snapshot, split out long editors and history details, indexed location labels, and added independent map controls, cluster expansion and a paginated chooser.
+- P13-T05. Added a collapsible journey story, improved active traces and camera follow, and reorganized long RTL forms with persistent actions, editorial states and field-level error navigation.
+- P13-V01. All 68 tests passed. Data validation, lint, type checking and the production build passed. Chromium passed the production browser matrix at 1440, 768, 390 and 320 px, the 5,000-point chooser, failure recovery and offline release upgrade. The pinned install preserved the lockfile. Draft, review, rejection, approval, publication and rollback passed in a disposable editor.
+- P13-T01 and A01. Public terrain readiness improved from 1,316 to 1,192 ms at 390 px and from 7,221 to 6,693 ms under throttling. Tile traffic and frame intervals stayed steady. The public JavaScript transfer increased 0.8%, Admin transfer fell 3.3% against the 10% target, and Admin camera readiness regressed. The verification records the retained and pre-collection heap results.
+- P13-H01. Confirmed identical hashes for all 81 bundled and live workspace files after the final production build. The owner’s manual PR checkpoint is ready with the recorded performance exceptions. [Verification evidence](docs/phase-13-verification.md) · [Phase guide](docs/phase-guide.md#phase-13--layers-journey-story-and-offline-reopening)
 
 ## Phase 12 — Editorial Workflow, Validation and Dataset Maintenance
 

@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { terrainVersion } from "../../src/map/terrain-version";
 
 export function readVerifiedTiles(entries: unknown, root: string) {
   if (!entries || typeof entries !== "object" || Array.isArray(entries)) {
@@ -37,6 +38,7 @@ if (require.main === module) {
   const defaultSource = join(root, "processing", "phase-01-proof", "site", "tiles");
   try {
     const manifest = JSON.parse(readFileSync(join(root, "docs", "evidence", "phase-01", "tile-manifest.json"), "utf8"));
+    if (!manifest.archive?.sha256?.startsWith(terrainVersion)) throw new Error("Update the terrain URL version for this manifest.");
     const tiles = readVerifiedTiles(manifest.archive.tiles, process.argv[2] ?? defaultSource);
     if (tiles.length !== 78) throw new Error(`Expected 78 tiles, received ${tiles.length}.`);
 

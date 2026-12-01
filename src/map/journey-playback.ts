@@ -6,7 +6,7 @@ import { deriveTimeline, timelineBounds, type TimelineFilters, type TimelineMode
 import { inLocationMap } from "./location-layers";
 import { routeFeatures, routeMapData, type JourneyMarker, type RouteLine, type RouteMapData } from "./route-features";
 
-type JourneyFrame = { data: RouteMapData; follow?: Position };
+type JourneyFrame = { data: RouteMapData; follow?: Pick<JourneyMarker, "id" | "point" | "confidence"> };
 type Speed = 0.5 | 1 | 2;
 type JourneySnapshot = {
   cursor?: JourneyCursor;
@@ -66,7 +66,7 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
       const markers: JourneyMarker[] = [];
       const features: RouteLine[] = [];
       for (const line of lines.features) {
-        const { routeId, color, offset } = line.properties;
+        const { routeId, color, offset, confidence } = line.properties;
         if (routeHidden(routeId)) continue;
         const sample = samples.get(routeId);
         if (reducedMotion) {
@@ -80,7 +80,7 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
         const segmentId = String(line.id);
         const marker = sample.marker;
         if (marker?.segmentId === segmentId && inLocationMap(marker.point)) markers.push({
-          id: routeId, personId: owner.get(routeId) ?? "", ...marker, color, offset,
+          id: routeId, personId: owner.get(routeId) ?? "", ...marker, color, offset, confidence,
         });
         const end = sample.ends.get(segmentId);
         if (!end) continue;
@@ -95,7 +95,8 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
         if (coordinates.length > 1) features.push({ ...line, properties, geometry: { type: "LineString", coordinates } });
       }
       frame = { data: routeMapData({ type: "FeatureCollection", features }, markers),
-        follow: cursor?.status === "playing" && !followSuspended ? markers.find(marker => marker.personId === followPersonId && !marker.stopped)?.point : undefined };
+        follow: cursor?.status === "playing" && !followSuspended && !reducedMotion
+          ? markers.find(marker => marker.personId === followPersonId && !marker.stopped) : undefined };
     } else if (updateMap) frame = undefined;
     if (updateMap) {
       lastMapUpdate = now;
@@ -211,11 +212,17 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
       update(true);
     },
     toggleRoute(id: string) {
-      if (!hidden.delete(id)) hidden.add(id);
+      if (!hidden.delete(id)) {
+        hidden.add(id);
+        if (frame?.follow?.id === id) followSuspended = true;
+      }
       update(true);
     },
     togglePerson(id: string) {
-      if (!hiddenPeople.delete(id)) hiddenPeople.add(id);
+      if (!hiddenPeople.delete(id)) {
+        hiddenPeople.add(id);
+        if (followPersonId === id) followSuspended = true;
+      }
       update(true);
     },
     setFollow(id?: string) {

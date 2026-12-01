@@ -1,30 +1,10 @@
 import { useId, useState } from "react";
-import { Download, X } from "lucide-react";
+import { Download } from "lucide-react";
 import { canonicalJson, type RecordDiff } from "../domain/data-transfer";
 import { recordDependencies } from "../domain/dataset-maintenance";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { FieldComparison, ReviewQueue } from "./editorial-panel";
 import type { AdminDraft } from "./use-admin-draft";
-
-export function DraftFeedback({ notice, onDismiss }: {
-  notice: AdminDraft["notice"];
-  onDismiss: () => void;
-}) {
-  if (!notice) return null;
-  return (
-    <div className="admin-notice" data-kind={notice.kind}>
-      <div role={notice.kind === "error" ? "alert" : "status"}>
-        <p>{notice.message}</p>
-        {notice.issues && (
-          <ul>{notice.issues.map((issue, index) => (
-            <li key={index}><bdi dir="ltr">{[issue.collection, issue.recordId, ...issue.path].filter(part => part !== null).join(" / ")}</bdi></li>
-          ))}</ul>
-        )}
-      </div>
-      <button type="button" className="admin-icon-button" aria-label="إخفاء الرسالة" onClick={onDismiss}><X aria-hidden="true" /></button>
-    </div>
-  );
-}
 
 function LabelComparison({ before, after, beforeTitle, afterTitle }: {
   before?: StudioRecord<"maps">["label"];
@@ -71,6 +51,7 @@ function ChangeList({ changes, published }: { changes: RecordDiff[]; published?:
 
 export function DraftPanel({ state }: { state: AdminDraft }) {
   const saveHelp = useId();
+  const reviewHeadingId = useId();
   const review = state.conflict === "stale" ? undefined : state.conflict;
   const blocked = review?.pending.some(record => record.blocked);
   const evidence = state.evidence;
@@ -84,7 +65,7 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
             : <p>لا توجد رحلات مرتبطة.</p>}
         </div>)}
       </section>}
-      <div className="admin-actions">
+      <div className="admin-actions admin-primary-actions admin-primary-actions-top">
         <button type="button" className={state.writable ? "admin-button admin-primary" : "admin-button"}
           disabled={!state.canSave} aria-describedby={!state.writable && state.dataset ? saveHelp : undefined}
           onClick={() => void state.save()}>حفظ المسودة</button>
@@ -93,6 +74,10 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
         ) : (
           <ProposalDownloadButton state={state} />
         )}
+        {state.reviewItems.length > 0 && <button type="button" className="admin-button"
+          onClick={() => document.getElementById(reviewHeadingId)?.focus()}>انتقل إلى المراجعة</button>}
+      </div>
+      <div className="admin-actions">
         {state.writable && state.rollbackTarget !== undefined && (
           <button type="button" className="admin-button" disabled={state.dirty || state.busy || !!state.conflict}
             onClick={() => void state.rollbackPublication()}>
@@ -154,7 +139,7 @@ export function DraftPanel({ state }: { state: AdminDraft }) {
           {blocked && <ProposalDownloadButton state={state} />}
         </section>
       )}
-      <ReviewQueue state={state} />
+      <ReviewQueue state={state} headingId={reviewHeadingId} />
       <ChangeList changes={state.changes} published={state.published?.dataset} />
     </div>
   );

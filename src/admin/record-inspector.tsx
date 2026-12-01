@@ -4,7 +4,7 @@ import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { confidenceNames } from "../domain/history-presentation";
 import { citationFields } from "../domain/workbench";
 import { HistoricalEvidence } from "../shared/historical-evidence";
-import { editorialLabels, type Entity } from "./admin-entities";
+import type { Entity } from "./admin-entities";
 import { DraftSaveHelp, ProposalDownloadButton } from "./draft-panel";
 import { DateDetails, labelErrors, SourcePicker, ValidatedText } from "./editor-fields";
 import type { AdminDraft } from "./use-admin-draft";
@@ -81,8 +81,6 @@ export function RecordInspector({ entity, state, favorite, onFavorite, onDiff }:
       {map && <BasemapLabelFields map={map} state={state} onDiff={onDiff} />}
       <dl className="admin-facts">
         <dt>المعرّف</dt><dd><bdi dir="ltr">{record.id}</bdi></dd>
-        <dt>المراجعة</dt><dd>{record.revision}</dd>
-        <dt>الحالة التحريرية</dt><dd>{editorialLabels[entity.status]}</dd>
         {entity.isDraft && <><dt>مساحة العمل</dt><dd>مسودة</dd></>}
         {"confidence" in record && <><dt>درجة التوثيق</dt><dd>{confidenceNames[record.confidence]}</dd></>}
         {entity.date && <DateDetails date={entity.date} />}

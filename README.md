@@ -52,6 +52,8 @@ Use **السجلات → الأقاليم** to edit cited historical names, labe
 
 Choose **تشغيل الرحلات** on the public map to explore the bundled Hijrah sample through 3 AH. In admin, preview cited journeys against the working, saved, or published version. [Journey playback guide](docs/phase-guide.md#phase-11--play-and-preview-journeys)
 
+The production public map can reopen offline after an online visit. Wait for **الخريطة جاهزة للفتح دون اتصال** before leaving. The cached view includes published history and viewed Natural Earth terrain on the same browser and origin. [Phase 13 guide](docs/phase-guide.md#phase-13--layers-journey-story-and-offline-reopening)
+
 ## Verification and workflow
 
 Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 21 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 07 verification](docs/phase-07-verification.md)

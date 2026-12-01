@@ -1,6 +1,7 @@
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { categoryNames, historicalDateText } from "../domain/history-presentation";
 import { newRecordMetadata, unknownDate } from "./location-draft";
+import { EditorSection } from "./editor-section";
 import { ClaimChoices, ConfidenceField, LocalizedFields, MediaChoices, OptionsField,
   ReferenceField, RelationFields, SourceDate, TextField } from "./workbench-fields";
 
@@ -17,6 +18,7 @@ export function CharacterFields({ draft, dataset, onChange }: {
   const update = (values: Partial<Character>) => onChange({ ...draft, record: { ...record, ...values } });
   const locations = dataset.collections.locations.map(row => ({ id: row.id, label: row.name.ar }));
   return <>
+    <EditorSection title="هوية الشخصية" fields="name explorerId color aliases citationIds">
     <LocalizedFields label="الاسم" value={record.name} onChange={name => update({ name })} />
     <div className="admin-style-fields">
       <TextField label="معرّف الشخصية في المستكشف" ltr value={record.explorerId} onChange={id => update({ explorerId: id || undefined })} />
@@ -33,12 +35,16 @@ export function CharacterFields({ draft, dataset, onChange }: {
       <button type="button" className="admin-button" onClick={() => update({ aliases: [...record.aliases, { ar: "" }] })}>إضافة اسم بديل</button>
     </fieldset>
     <ClaimChoices dataset={dataset} label="استشهادات هوية الشخصية" ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
+    </EditorSection>
+    <EditorSection title="السيرة والأدلة" fields="biography biographyUrl biographyCitationIds mediaIds">
     <LocalizedFields label="نبذة السيرة" value={record.biography} area optional
       onChange={biography => update({ biography: biography.ar || biography.en ? biography : undefined })} />
     <TextField label="رابط السيرة" ltr url value={record.biographyUrl} onChange={url => update({ biographyUrl: url || undefined })} />
     <ClaimChoices dataset={dataset} label="استشهادات السيرة" ids={record.biographyCitationIds}
       onChange={biographyCitationIds => update({ biographyCitationIds })} />
     <MediaChoices dataset={dataset} value={record.mediaIds} onChange={mediaIds => update({ mediaIds })} />
+    </EditorSection>
+    <EditorSection title="ارتباطات المواقع" fields="locationId role">
     <RelationFields<StudioRecord<"person-locations">> title="ارتباطات الشخصية بالمواقع" addLabel="إضافة ارتباط بموقع" rows={associations} dataset={dataset}
       onChange={associations => onChange({ ...draft, associations })}
       create={() => ({ ...newRecordMetadata("person-location-" + crypto.randomUUID()), personId: record.id, locationId: "",
@@ -49,6 +55,7 @@ export function CharacterFields({ draft, dataset, onChange }: {
         <ConfidenceField value={row.confidence} onChange={confidence => updateRow({ confidence })} />
       </>}
     </RelationFields>
+    </EditorSection>
   </>;
 }
 
@@ -63,6 +70,7 @@ export function EventFields({ draft, dataset, onChange }: {
     label: [row.name.ar, row.era?.ar, historicalDateText(row.validDuring)].filter(Boolean).join(" · ") }));
   const narrative = record.narrative ?? [];
   return <>
+    <EditorSection title="هوية الحدث وتاريخه" fields="title category confidence regionIds citationIds">
     <LocalizedFields label="العنوان" value={record.title} onChange={title => update({ title })} />
     <div className="admin-style-fields">
       <label className="admin-field">الفئة
@@ -77,6 +85,8 @@ export function EventFields({ draft, dataset, onChange }: {
     <OptionsField label="فترات الأقاليم المرتبطة" options={periods} value={record.regionIds ?? []}
       onChange={regionIds => update({ regionIds })} empty="لا توجد أقاليم لاختيارها." />
     <ClaimChoices dataset={dataset} label="استشهادات الحدث وتاريخه" ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
+    </EditorSection>
+    <EditorSection title="السرد والأدلة" fields="summary summaryCitationIds detail detailCitationIds narrative mediaIds">
     <LocalizedFields label="الملخص" value={record.summary} area onChange={summary => update({ summary })} />
     <ClaimChoices dataset={dataset} label="استشهادات الملخص" ids={record.summaryCitationIds} onChange={summaryCitationIds => update({ summaryCitationIds })} />
     {record.detail && <fieldset className="admin-stack">
@@ -107,6 +117,8 @@ export function EventFields({ draft, dataset, onChange }: {
         { id: "section-" + crypto.randomUUID(), body: { ar: "" }, citationIds: [] }] })}>إضافة قسم سرد</button>
     </fieldset>
     <MediaChoices dataset={dataset} value={record.mediaIds} onChange={mediaIds => update({ mediaIds })} />
+    </EditorSection>
+    <EditorSection title="المشاركون والمواقع" fields="personId locationId role">
     <RelationFields title="مشاركو الحدث" addLabel="إضافة مشارك" rows={participants} dataset={dataset}
       onChange={participants => onChange({ ...draft, participants })}
       create={() => ({ ...newRecordMetadata("participant-" + crypto.randomUUID()), eventId: record.id, personId: "", role: "", citationIds: [] })}>
@@ -121,5 +133,6 @@ export function EventFields({ draft, dataset, onChange }: {
         <ConfidenceField value={row.confidence} onChange={confidence => updateRow({ confidence })} />
       </>}
     </RelationFields>
+    </EditorSection>
   </>;
 }

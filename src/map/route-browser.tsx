@@ -5,6 +5,7 @@ import type { StudioDataset } from "../domain/studio-data";
 import type { TimelineView } from "../domain/timeline";
 import { HistoricalEvidence } from "../shared/historical-evidence";
 import type { HistoryNavigation } from "./history-browser";
+import { normalizePlaceName } from "../services/places/search";
 
 export function RouteList({ routes, onChoose }: { routes: Route[]; onChoose: HistoryNavigation["onChoose"] }) {
   return <ul className="map-history-list">{routes.map(route => <li key={route.id}>
@@ -18,12 +19,11 @@ export function RouteDirectory({ dataset, timeline, hasYear, ids, onChoose }: {
   dataset: StudioDataset; timeline: TimelineView; hasYear: boolean; ids?: string[]; onChoose: HistoryNavigation["onChoose"];
 }) {
   const [query, setQuery] = useState("");
-  const normalize = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[\p{M}ـ]/gu, "").replace(/[أإآٱ]/g, "ا").trim();
-  const search = useDeferredValue(normalize(query));
+  const search = useDeferredValue(normalizePlaceName(query));
   const people = new Map(dataset.collections.characters.map(person => [person.id, person.name]));
   const routes = dataset.collections.routes.filter(route => route.visible && (!ids || ids.includes(route.id)));
   const matches = new Set(routes.filter(route => [route.id, route.title.ar, route.title.en, people.get(route.personId)?.ar,
-    people.get(route.personId)?.en].some(value => value && normalize(value).includes(search))).map(route => route.id));
+    people.get(route.personId)?.en].some(value => value && normalizePlaceName(value).includes(search))).map(route => route.id));
   const dated = timeline.routes.flatMap(({ record }) => matches.has(record.id) ? [record] : []);
   const undated = timeline.undatedRoutes.flatMap(({ record }) => matches.has(record.id) ? [record] : []);
   return <div className="map-location-list">
