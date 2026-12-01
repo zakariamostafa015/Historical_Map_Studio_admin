@@ -20,6 +20,24 @@
   },
   {
     "claim": {
+      "ar": "تذكر عائشة مرض أبي بكر في المدينة بعد الهجرة وزيارتها له.",
+      "en": "Aisha recalls Abu Bakr’s illness in Medina after the migration and describes visiting him there."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-abu-bakr-medina-presence",
+    "locator": {
+      "kind": "narration",
+      "value": "Ṣaḥīḥ al-Bukhārī 3926"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "sahih-al-bukhari",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://sunnah.com/bukhari:3926"
+  },
+  {
+    "claim": {
       "ar": "تتناول الدراسة تولّي أبو بكر الصديق الخلافة وسياقه.",
       "en": "Madelung discusses the accession of Abu Bakr al-Siddiq and its context."
     },

@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 12 — Editorial Workflow, Validation and Dataset Maintenance
+
+- Review saved record revisions with source checklists, approval and rejection reasons before local publication.
+- Compare geometry and appearance, preview duplicate-location merges and bulk route visibility, and import, export or restore saved datasets.
+- Browse gaps in coverage, dates and citations. The bundled Hijrah sample now includes the two cited Medina associations.
+
 ## Phase 07 — Historical Regions, Names, and Time-Sensitive Borders
 
 - Added historical region editing, cited alternate names, polygon ring editing, and single-region draft restoration.

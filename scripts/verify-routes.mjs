@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { approveFixture, approveInAdmin } from "./editorial-qa.mjs";
 import { spawn } from "node:child_process";
 import { access, mkdir, realpath, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -143,6 +144,7 @@ async function desktopEditor() {
   assert.equal(await button(page, "المسودة المحفوظة").getAttribute("aria-pressed"), "true");
   await button(page, "معاينة المنشور").click();
   assert.equal(await button(page, "معاينة المنشور").getAttribute("aria-pressed"), "true");
+  await approveInAdmin(page);
   await button(panel, "نشر المسودة").click();
   await page.getByText("نُشرت المسودة محليًا.", { exact: true }).waitFor();
   assert.deepEqual(geometry(await snapshot())[1], [40.66, 22.93]);
@@ -278,7 +280,8 @@ try {
   const fixture = makeValleyRoutes(true);
   const preview = await mutate({ operation: "preview-import", baseRevision: 0, dataset: fixture });
   const imported = await mutate({ operation: "apply-import", baseRevision: 0, dataset: fixture, fingerprint: preview.fingerprint });
-  await mutate({ operation: "publish", baseRevision: imported.workspaceRevision });
+  const approved = await approveFixture(imported, await snapshot(), mutate);
+  await mutate({ operation: "publish", baseRevision: approved.workspaceRevision });
   console.log(`Fictional QA Data at ${origin}`);
   if (process.argv.includes("--manual")) await new Promise(ready => process.once("SIGINT", ready));
   else await verifyWorkshop();

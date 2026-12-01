@@ -43,3 +43,7 @@ GeoNames supplies modern city and mountain points. The approved Wikidata entries
 ## Phase 09 — Shared route legs
 
 Store reusable legs and their waypoint order in an independent collection. Journey segments retain their own IDs, direction, and citations for using the leg. A shared-leg edit lists affected journey and character IDs and commits through the existing revision-checked batch. Older version 1 snapshots load with an empty reusable-leg collection. [Data contracts](docs/data-contracts.md#route-authoring-and-shared-geometry)
+
+## Phase 12 — Local editorial decisions
+
+Local workspace generations store review decisions alongside the saved draft and publication. The write lock and workspace revision protect review, publication and recovery. Dataset exports retain the version 1 record contract. Source evidence stays on historical records, while the generation history retains local reviewer names, decisions and reasons. [Editorial contracts](docs/data-contracts.md#editorial-decisions-and-research-gaps)

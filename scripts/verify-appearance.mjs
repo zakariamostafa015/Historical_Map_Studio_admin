@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { approveInAdmin } from "./editorial-qa.mjs";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -161,6 +162,7 @@ async function localWorkflow() {
     assert.ok(await inspector(page).getByRole("checkbox", { name: "تلوين الخريطة" }).isChecked());
     await button(inspector(page), "مراجعة التغييرات").click();
     page.once("dialog", dialog => dialog.accept());
+    await approveInAdmin(page);
     await button(inspector(page), "نشر المسودة").click();
     await page.getByText("نُشرت المسودة محليًا.", { exact: true }).waitFor();
     const published = await snapshot(page, "published");

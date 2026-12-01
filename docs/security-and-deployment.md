@@ -10,7 +10,7 @@ Ordinary development and production read the published seed packaged in the buil
 
 1. Open `/admin` and choose **السجلات**. Pick a record in **خرائط الأساس**.
 2. Edit the Arabic label and optional English label in the inspector. **مراجعة التغييرات** compares the working version with the published version.
-3. In the local editor, choose **حفظ المسودة**, then choose **نشر المسودة** in **التغييرات** when the saved draft is ready. The public map at `/` reads the published labels.
+3. In the local editor, choose **حفظ المسودة**, send the saved change for review, and approve it in **التغييرات**. Choose **نشر المسودة** to publish the approved revision. The public map at `/` reads the published labels.
 4. If another tab saves first, use **تحميل أحدث نسخة** to compare the latest labels with your pending edits. Review the differences before reapplying your edits and saving again.
 
 In preview mode, **حفظ المسودة** is disabled. Choose **تنزيل JSON** directly in the inspector or review panel to keep a copy of your working labels before switching to the local editor. **التصدير** also downloads the working dataset as JSON.
@@ -24,7 +24,11 @@ $draft = Invoke-RestMethod "$($studioEndpoint)?snapshot=draft"
 $published = Invoke-RestMethod "$($studioEndpoint)?snapshot=published"
 ```
 
-POST accepts `edit`, `preview-import`, `apply-import`, `publish` and `rollback`. Each operation carries the latest `baseRevision` from the response's `workspaceRevision`. Edits list upsert and delete operations with a collection, ID and expected record revision. Use null for the expected revision on creation. The server assigns revision and timestamp metadata to direct edits. See [the protocol](../src/services/studio/protocol.ts) for the request fields.
+POST accepts `edit`, `preview-import`, `apply-import`, `review`, `publish`, `rollback` and `rollback-publication`. Each operation carries the latest `baseRevision` from the response's `workspaceRevision`. Edits list upsert and delete operations with a collection, ID and expected record revision. Use null for the expected revision on creation. The server assigns revision and timestamp metadata to direct edits. See [the protocol](../src/services/studio/protocol.ts) for the request fields.
+
+Send `review` with `decision` set to `submit`, `approve`, or `reject`, a `reviewer`, and the saved `targets`. Each target names `collection`, `id`, `revision` and `kind`. For `upsert`, use the saved draft record revision. For `delete`, use the published record revision for the pending deletion. Approval requires `checklistConfirmed: true`. Rejection requires a reason in `notes`. Each successful review returns a new workspace revision while preserving the saved draft revision. Read the latest draft after each decision. The loopback workspace stores the decisions and reasons in its generation history. [Editorial steps](phase-guide.md#phase-12--review-changes-and-maintain-the-dataset)
+
+Publish after the required saved targets are approved. An unapproved batch returns `422 unapproved_publication` with the affected records.
 
 ```powershell
 $headers = @{ Origin = $studioOrigin }
@@ -38,11 +42,11 @@ The client adapter exposes repositories, query and mutation options, and `export
 
 ## Backup and recovery
 
-The ignored `.studio-data` directory contains immutable generation files and `active.json`. Each generation holds both complete snapshots and identifies its predecessor. Take a directory backup after shutting down the editor for a consistent copy. Preserve the directory across development restarts.
+The ignored `.studio-data` directory contains immutable generation files and `active.json`. Each generation holds both complete snapshots, the current local review decisions, and its predecessor. Shut down the editor and copy the entire directory to a separate backup location. Keep the pointer and generation files together. The saved-draft and published JSON downloads in **التصدير** provide validated dataset copies. Keep the workspace directory backup for restoring revision history and local review decisions.
 
 The appearance editor uses the same revision-checked local draft. Its publication request checks the saved changes before activating a new version. If the draft also contains unrelated records or basemap configuration changes, the Changes panel lists them and keeps the draft available for review.
 
-For a normal rollback, POST `rollback` with the current `baseRevision` and an earlier `draftRevision` listed in the change log. Revision 0 restores the seed into a new draft. Publish explicitly if the recovered draft should become the new local publication.
+For a normal rollback, use **استعادة المسودة** in Exports or POST `rollback` with the current `baseRevision` and an earlier `draftRevision` listed in the change log. Revision 0 restores the seed into a new draft. Review the restored changes before a new publication.
 
 ```powershell
 $draft = Invoke-RestMethod "$($studioEndpoint)?snapshot=draft"

@@ -6,14 +6,14 @@ import { includesAppearanceChanges, outsideAppearanceChanges, type BasemapMode }
 import { datasetContentDiff } from "../domain/data-transfer";
 import { validateDataset } from "../domain/data-validation";
 import type { LocationStyleSettings } from "../domain/location-appearance";
-import { mapFeaturePublication, regionEvidenceIssues } from "../domain/location-publication";
-import { routePublicationIssues, sharedLegImpacts } from "../domain/route-publication";
+import { publicationEvidence, reviewKey, type ReviewDecision } from "../domain/editorial";
+import { mapFeaturePublication } from "../domain/location-publication";
+import { sharedLegImpacts } from "../domain/route-publication";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
-import { evidenceReplacementIssues, workbenchEvidenceIssues } from "../domain/workbench";
 import { createStudioClient } from "../services/studio/client";
 import { StudioDataError } from "../services/studio/data-error";
 import { StudioEditingSession } from "../services/studio/editing-session";
-import { mapFeatureRollback, type StudioSnapshot } from "../services/studio/protocol";
+import { mapFeatureRollback, type ImportReport, type StudioOperation, type StudioSnapshot } from "../services/studio/protocol";
 import type { AtlasDisplay } from "../domain/atlas-display";
 import { entityKey } from "./admin-entities";
 import { reapplyDraftChanges, reviewDraftChanges, upsertStudioRecord } from "./draft-conflicts";
@@ -55,14 +55,22 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   const featureScope = useMemo(() => draft.data && mapFeaturePublication(savedChanges, draft.data.dataset), [draft.data, savedChanges]);
   const publishingAppearance = !featureScope && includesAppearanceChanges(savedChanges);
   const publicationBlockers = featureScope?.blockers ?? (publishingAppearance ? outsideAppearanceChanges(savedChanges, historicalMapId) : []);
-  const regionPublicationIssues = useMemo(() => savedChanges.flatMap(({ collection, before, after }) =>
-    collection === "regions" && after && "alternateNames" in after
-      ? regionEvidenceIssues(after, before && "alternateNames" in before ? before : undefined) : []), [savedChanges]);
-  const workbenchPublicationIssues = useMemo(() => [
-    ...workbenchEvidenceIssues(savedChanges),
-    ...(publishedDataset ? evidenceReplacementIssues(savedChanges, publishedDataset) : []),
-  ], [savedChanges, publishedDataset]);
-  const routeIssues = useMemo(() => draft.data ? routePublicationIssues(savedChanges, draft.data.dataset) : [], [savedChanges, draft.data]);
+  const evidence = useMemo(() => draft.data && publishedDataset && publicationEvidence(savedChanges, publishedDataset, draft.data.dataset),
+    [savedChanges, draft.data, publishedDataset]);
+  const reviewItems = evidence ? evidence.items : [];
+  const decisions = useMemo(() => new Map(draft.data?.reviews?.map(review => [reviewKey(review.target), review])), [draft.data]);
+  const statuses = useMemo(() => {
+    const result = new Map<string, StudioRecord["editorialStatus"]>();
+    for (const { target, before, after } of evidence ? evidence.items : []) {
+      if (before !== after) result.set(entityKey(target.collection, target.id), decisions.get(reviewKey(target))?.status ?? "draft");
+    }
+    if (working && confirmed) {
+      for (const { collection, id } of datasetContentDiff(confirmed.dataset, working)) result.set(entityKey(collection, id), "draft");
+    }
+    return result;
+  }, [evidence, decisions, working, confirmed]);
+  const pendingReviews = reviewItems.filter(({ target }) => decisions.get(reviewKey(target))?.status !== "approved").length;
+  const reviewEnabled = writable && !!draft.data && !working && !conflict && !busy;
   const sharedImpacts = useMemo(() => working && draft.data ? sharedLegImpacts(draft.data.dataset, working) : [], [working, draft.data]);
   const sharedImpactLabels = sharedImpacts.map(({ legId, usages }) => ({
     id: legId,
@@ -206,7 +214,8 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   async function publish() {
     if (!draft.data || !writable || working || conflict || !savedChanges.length || publicationBlockers.length ||
-      regionPublicationIssues.length || workbenchPublicationIssues.length || routeIssues.length || locked.current) return;
+      !evidence || evidence.regions.length || evidence.workbench.length || evidence.locations.length || evidence.routes.length ||
+      pendingReviews || locked.current) return;
     if (!window.confirm("هل تريد نشر المسودة المحفوظة في مساحة العمل المحلية؟")) return;
     const baseRevision = draft.data.workspaceRevision;
     await perform(async () => {
@@ -215,7 +224,7 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
       queryClient.setQueryData(draftQuery.queryKey, saved);
       if (publication) {
         const snapshot: StudioSnapshot = {
-          ...saved, kind: "published", revision: publication.publishedRevision, history: undefined,
+          ...saved, kind: "published", revision: publication.publishedRevision, history: undefined, reviews: undefined,
         };
         queryClient.setQueryData(publishedQuery.queryKey, snapshot);
       } else {
@@ -223,6 +232,57 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
       }
       setNotice({ kind: "info", message: "نُشرت المسودة محليًا." });
     });
+  }
+
+  async function review(command: Omit<Extract<StudioOperation, { operation: "review" }>, "operation" | "baseRevision">) {
+    if (!reviewEnabled || !draft.data) return;
+    const baseRevision = draft.data.workspaceRevision;
+    await perform(async () => {
+      const snapshot = await studio.mutate({ operation: "review", baseRevision, ...command });
+      queryClient.setQueryData(draftQuery.queryKey, snapshot);
+      setNotice({ kind: "info", message: "حُفظ قرار المراجعة." });
+    });
+  }
+
+  async function previewImport(input: string) {
+    if (!reviewEnabled || !draft.data) return;
+    const baseRevision = draft.data.workspaceRevision;
+    let result: { report: ImportReport; dataset: unknown } | undefined;
+    await perform(async () => {
+      let incoming: unknown;
+      try { incoming = JSON.parse(input); }
+      catch { setNotice({ kind: "error", message: "ملف JSON غير صالح." }); return; }
+      result = { report: await studio.previewImport({ operation: "preview-import", baseRevision, dataset: incoming }), dataset: incoming };
+    });
+    return result;
+  }
+
+  async function applyImport(preview: { report: ImportReport; dataset: unknown }) {
+    if (!reviewEnabled || !draft.data || draft.data.workspaceRevision !== preview.report.baseRevision) return false;
+    let applied = false;
+    await perform(async () => {
+      const { baseRevision, fingerprint } = preview.report;
+      const saved = await studio.mutate({ operation: "apply-import", baseRevision, fingerprint, dataset: preview.dataset });
+      queryClient.setQueryData(draftQuery.queryKey, saved);
+      applied = true;
+      setNotice({ kind: "info", message: "أُضيفت السجلات إلى المسودة المحفوظة للمراجعة." });
+    });
+    return applied;
+  }
+
+  async function restoreDraft(draftRevision: number) {
+    if (!reviewEnabled || !draft.data || draftRevision >= draft.data.revision ||
+        !window.confirm("استعادة هذه النسخة إلى مسودة جديدة؟ ستبقى النسخة الحالية في سجل الاستعادة.")) return;
+    const baseRevision = draft.data.workspaceRevision;
+    await perform(async () => {
+      const saved = await studio.mutate({ operation: "rollback", baseRevision, draftRevision });
+      queryClient.setQueryData(draftQuery.queryKey, saved);
+      setNotice({ kind: "info", message: "استُعيدت المراجعة إلى مسودة جديدة." });
+    });
+  }
+
+  function recordStatus(collection: ReviewDecision["target"]["collection"], id: string) {
+    return statuses.get(entityKey(collection, id)) ?? "published";
   }
 
   async function rollbackPublication() {
@@ -279,14 +339,16 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     setNotice({ kind: "info", message: "أُهملت التعديلات غير المحفوظة." });
   }
 
-  function download() {
-    if (!dataset) return;
+  function download(kind?: "draft" | "published") {
+    const snapshot = kind === "draft" ? draft.data : kind === "published" ? published.data : undefined;
+    const content = kind ? snapshot?.dataset : dataset;
+    if (!content) return;
     try {
-      const { filename, file } = studio.exportProposal(dataset);
+      const { filename, file } = studio.exportProposal(content);
       const href = URL.createObjectURL(file);
       const link = document.createElement("a");
       link.href = href;
-      link.download = filename;
+      link.download = snapshot ? `historical-map-studio-${snapshot.kind}-${snapshot.revision}.json` : filename;
       document.body.append(link);
       link.click();
       link.remove();
@@ -298,17 +360,20 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   return {
     dataset, confirmed, published: published.data, changes, writable, loadError,
     isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
-    regionPublicationIssues, workbenchPublicationIssues, routeIssues, sharedImpactLabels,
+    evidence, reviewItems, decisions, pendingReviews, reviewEnabled, recordStatus, statuses, sharedImpactLabels,
+    review, previewImport, applyImport, restoreDraft,
     canSave: writable && !!working && !issues.length && !busy && !conflict,
     canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length &&
-      !regionPublicationIssues.length && !workbenchPublicationIssues.length && !routeIssues.length && !busy && !conflict,
+      !!evidence && !evidence.regions.length && !evidence.workbench.length && !evidence.routes.length &&
+      !evidence.locations.length && !pendingReviews && !busy && !conflict,
     changeLabel, changeRecord, stageLocation: (next: StudioDataset) => stageDataset(next, "location"),
     stageRegion: (next: StudioDataset) => stageDataset(next, "region"),
     stageWorkbench: (next: StudioDataset) => stageDataset(next, "workbench"),
     stageRoute: (next: StudioDataset) => stageDataset(next, "route"),
     setAppearanceDefault, setLocationAppearance, setAtlasDisplay, save, publish, discard, download, loadLatest, reapply,
     rollbackTarget, rollbackIncludesRegions: rollback?.regions || rollback?.atlas,
-    rollbackIncludesWorkbench: rollback?.workbench || rollback?.routes, rollbackPublication,
+    rollbackIncludesWorkbench: rollback?.workbench || rollback?.routes || (rollback?.editorial &&
+      !draft.data?.history?.find(entry => entry.revision === published.data?.revision)?.locationPublication), rollbackPublication,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },
   };

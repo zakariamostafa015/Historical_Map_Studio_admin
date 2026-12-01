@@ -8,6 +8,7 @@ import { StudioEditingSession } from "../src/services/studio/editing-session";
 import { createStudioHttp, editorOrigin } from "../src/services/studio/http";
 import type { StudioOperation, StudioSnapshot } from "../src/services/studio/protocol";
 import { mapOnlySeed } from "./fixtures/map-only-seed";
+import { reviewAndPublish } from "./fixtures/review-publication";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
 const at = "2026-11-23T12:00:00Z";
@@ -52,22 +53,23 @@ test("workspace serializes concurrent saves, rejects stale records, and isolates
   assert.equal(saved.dataset.collections.maps[0].label.ar, "التغيير الأول");
   assert.equal((await store.read("published")).revision, 0);
   await assert.rejects(store.run(renameMap({ ...original, workspaceRevision: 1 }, "قديم")), { code: "stale_record" });
-  await store.run({ operation: "publish", baseRevision: 1 });
+  const release = await reviewAndPublish(store);
   const published = await store.read("published");
-  assert.equal(published.revision, 2);
+  assert.equal(published.revision, 4);
   assert.equal(published.dataset.collections.maps[0].label.ar, "التغيير الأول");
 
-  await store.run(renameMap(await store.read("draft"), "التغيير الثالث"));
-  await store.run({ operation: "rollback", baseRevision: 3, draftRevision: 1 });
+  const third = await store.run(renameMap(release, "التغيير الثالث"));
+  assert.ok("dataset" in third);
+  await store.run({ operation: "rollback", baseRevision: third.workspaceRevision, draftRevision: 1 });
   const restored = await store.read("draft");
   assert.equal(restored.dataset.collections.maps[0].label.ar, "التغيير الأول");
   assert.ok(restored.dataset.collections.maps[0].revision > saved.dataset.collections.maps[0].revision);
-  assert.equal(restored.revision, 4);
-  assert.deepEqual(restored.history?.map((entry) => entry.operation), ["edit", "publish", "edit", "rollback"]);
+  assert.equal(restored.revision, 6);
+  assert.deepEqual(restored.history?.map((entry) => entry.operation), ["edit", "review", "review", "publish", "edit", "rollback"]);
   assert.deepEqual((await store.read("published")).dataset, published.dataset);
   const reopened = new StudioWorkspace(root, mapOnlySeed);
   assert.deepEqual(await reopened.read("draft"), restored);
-  assert.equal((await readdir(root)).filter((file) => file.startsWith("generation-")).length, 4);
+  assert.equal((await readdir(root)).filter((file) => file.startsWith("generation-")).length, 6);
 });
 
 test("import preview is bound to its data and revision and a batch validates before activation", async (t) => {

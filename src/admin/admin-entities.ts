@@ -12,6 +12,7 @@ export const adminSections = [
   { id: "routes", label: "المسارات", collections: ["routes"] },
   { id: "sources", label: "المصادر والوسائط", collections: ["sources", "citations", "media"] },
   { id: "reviews", label: "المراجعات", collections: ["editorial-reviews"] },
+  { id: "maintenance", label: "اكتمال البيانات", collections: [] },
   { id: "preview", label: "المعاينة", collections: [] },
   { id: "exports", label: "التصدير", collections: [] },
 ] as const satisfies readonly { id: string; label: string; collections: readonly CollectionName[] }[];
@@ -26,6 +27,7 @@ export type Entity = {
   aliases?: string[];
   date?: HistoricalDate;
   isDraft: boolean;
+  status: StudioRecord["editorialStatus"];
 };
 
 export const editorialLabels = {
@@ -59,7 +61,7 @@ function entityName(record: StudioRecord): Entity["name"] {
   return { ar: record.id };
 }
 
-export function listEntities(dataset: StudioDataset, diff: RecordDiff[]): Entity[] {
+export function listEntities(dataset: StudioDataset, diff: RecordDiff[], statuses?: ReadonlyMap<string, StudioRecord["editorialStatus"]>): Entity[] {
   const changed = new Set(diff.map(({ collection, id }) => entityKey(collection, id)));
   const aliases = new Map<string, string[]>();
   for (const { locationId, name } of dataset.collections["location-names"]) {
@@ -70,6 +72,7 @@ export function listEntities(dataset: StudioDataset, diff: RecordDiff[]): Entity
   return adminSections.flatMap(section => section.collections.map(collection =>
     dataset.collections[collection].map(record => {
       const key = entityKey(collection, record.id);
+      const status = collection === "editorial-reviews" ? record.editorialStatus : statuses?.get(key) ?? (changed.has(key) ? "draft" : "published");
       return {
         key, collection, section, record, name: entityName(record),
         aliases: collection === "locations" ? aliases.get(record.id) : "alternateNames" in record
@@ -77,7 +80,7 @@ export function listEntities(dataset: StudioDataset, diff: RecordDiff[]): Entity
           : "aliases" in record ? [...record.aliases.flatMap(name => name.en ? [name.ar, name.en] : [name.ar]),
             ...(record.explorerId ? [record.explorerId] : [])] : undefined,
         date: "date" in record ? record.date : "validDuring" in record ? record.validDuring : undefined,
-        isDraft: changed.has(key) || (collection !== "map-styles" && collection !== "label-styles" && record.editorialStatus === "draft"),
+        isDraft: status !== "published", status,
       };
     }),
   )).flat();

@@ -71,6 +71,22 @@ export function historicalDateYears(date: HistoricalDate, calendar: HistoricalCa
   return convert(start, end, date.calendar, calendar);
 }
 
+export function datesDisjoint(a: HistoricalDate, b: HistoricalDate) {
+  if (a.kind === "unknown" || b.kind === "unknown") return false;
+  if (a.calendar !== b.calendar) {
+    const left = historicalDateYears(a, a.calendar);
+    const right = historicalDateYears(b, a.calendar);
+    return !!left && !!right && (left.last < right.first || right.last < left.first);
+  }
+  const endA = a.kind === "point" ? a.date : a.end;
+  const endB = b.kind === "point" ? b.date : b.end;
+  if (!validHistoricalYear(endA.year) || !validHistoricalYear(endB.year)) return false;
+  const startA = historicalDateStart(a);
+  const startB = historicalDateStart(b);
+  return Number.isFinite(startA) && Number.isFinite(startB) &&
+    (dayBoundary(endA, a.calendar, true) < startB || dayBoundary(endB, b.calendar, true) < startA);
+}
+
 export function matchingHistoricalYear(date: HistoricalDate, { year, calendar }: HistoricalYear): YearMatch {
   const span = validHistoricalYear(year) && historicalDateYears(date, calendar);
   if (!span) return "unknown";
