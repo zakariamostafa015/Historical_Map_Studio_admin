@@ -25,18 +25,31 @@ export function LocationLabels({ map, labels, language, regionLabels, regionLang
     let frame = 0;
     let disposed = false;
     const nodes = new Map<string, HTMLElement>();
+    const pointLabels = new Map<string, { label: LocationLabel; rank: number }>();
+    const areaLabels: { label: LocationLabel; rank: number }[] = [];
+    for (const [rank, label] of labels.entries()) {
+      if (label.point) pointLabels.set(label.id, { label, rank });
+      else areaLabels.push({ label, rank });
+    }
+    let relativeBounds = new WeakMap<HTMLElement, ReturnType<typeof padded>>();
 
     function layout() {
       frame = 0;
       if (!layer || !viewport) return;
       const viewportRect = viewport.getBoundingClientRect();
+      const layerRect = layer.getBoundingClientRect();
       const controls = labelObstacles(viewport);
       const zoom = map.zoom();
-      const visiblePoints = map.unclusteredLocations();
+      const visibleLocations = [...areaLabels];
+      for (const id of map.unclusteredLocations()) {
+        const entry = pointLabels.get(id);
+        if (entry) visibleLocations.push(entry);
+      }
+      visibleLocations.sort((a, b) => a.rank - b.rank);
       const candidates: { label: LocationLabel | RegionLabel; x: number; y: number }[] = [];
-      for (const label of labels) {
+      for (const { label } of visibleLocations) {
         const { style } = label;
-        if (zoom < style.minZoom || zoom > style.maxZoom || (label.point && !visiblePoints.has(label.id))) continue;
+        if (zoom < style.minZoom || zoom > style.maxZoom) continue;
         const { x, y } = map.project(label.anchor);
         if (x < 0 || y < 0 || x > viewportRect.width || y > viewportRect.height) continue;
         candidates.push({ label, x: x + style.offsetX, y: y + style.offsetY });
@@ -89,11 +102,17 @@ export function LocationLabels({ map, labels, language, regionLabels, regionLang
         }
         node.style.left = `${x}px`;
         node.style.top = `${y}px`;
-        return { node, style };
+        return { node, style, x: layerRect.left + x, y: layerRect.top + y };
       });
       const occupied: ReturnType<typeof padded>[] = [];
-      const visibility = positioned.map(({ node, style }) => {
-        const bounds = padded(node.getBoundingClientRect(), style.haloWidth + 2);
+      const visibility = positioned.map(({ node, style, x, y }) => {
+        let offsets = relativeBounds.get(node);
+        if (!offsets) {
+          const bounds = padded(node.getBoundingClientRect(), style.haloWidth + 2);
+          offsets = { left: bounds.left - x, right: bounds.right - x, top: bounds.top - y, bottom: bounds.bottom - y };
+          relativeBounds.set(node, offsets);
+        }
+        const bounds = { left: offsets.left + x, right: offsets.right + x, top: offsets.top + y, bottom: offsets.bottom + y };
         const visible = fitsViewport(bounds, viewportRect) && !controls.some(rect => intersects(bounds, rect)) &&
           (style.collision === "allow" || !occupied.some(rect => intersects(bounds, rect)));
         if (visible) occupied.push(bounds);
@@ -110,7 +129,7 @@ export function LocationLabels({ map, labels, language, regionLabels, regionLang
     const unwatchLocations = map.watchLocationLayout(schedule);
     const resize = new ResizeObserver(schedule);
     resize.observe(viewport);
-    void document.fonts.ready.then(schedule);
+    void document.fonts.ready.then(() => { relativeBounds = new WeakMap(); schedule(); });
     schedule();
     return () => {
       disposed = true;

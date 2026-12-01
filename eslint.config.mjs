@@ -8,5 +8,6 @@ export default defineConfig([
   globalIgnores([
     ".next/**", ".tools/**", "NE1_HR_LC/**", "processing/**", "next-env.d.ts",
     "public/maps/vendor/maplibre-gl-worker.mjs",
+    "public/maps/vendor/studio-offline-worker.js",
   ]),
 ]);

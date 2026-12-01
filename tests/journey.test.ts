@@ -38,8 +38,9 @@ test("the starter journeys play as two offset routes with one sourced year-level
     const combined = routeMapData({ type: "FeatureCollection", features: [
       { ...routeLine, geometry: { type: "LineString", coordinates: prefix } },
     ] }, [{ id, personId: tracks.get(id)!.route.personId, ...sample.marker,
-      color: routeLine.properties.color, offset: routeLine.properties.offset }]);
+      color: routeLine.properties.color, offset: routeLine.properties.offset, confidence: routeLine.properties.confidence }]);
     assert.deepEqual(combined.features[1].geometry.coordinates, combined.features[0].geometry.coordinates.at(-1));
+    assert.equal(combined.features[1].properties.confidence, "illustrative");
   }
   const later = sampleJourney(plan, 3_200);
   assert.notDeepEqual(later.get(plan.tracks[0].route.id)?.marker?.point, samples.get(plan.tracks[0].route.id)?.marker?.point);

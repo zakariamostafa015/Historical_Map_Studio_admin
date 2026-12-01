@@ -86,14 +86,10 @@ export function listEntities(dataset: StudioDataset, diff: RecordDiff[], statuse
   )).flat();
 }
 
-function normalized(value: string) {
-  return value.normalize("NFKC").toLowerCase().replace(/\p{M}|ـ/gu, "").replace(/[أإآٱ]/g, "ا").trim();
-}
-
-export function matchesEntity(entity: Entity, search: string) {
-  const query = normalized(search);
-  return [entity.name.ar, entity.name.en ?? "", entity.record.id, ...(entity.aliases ?? [])].some(value => normalized(value).includes(query));
-}
+export const workbenchLabels = {
+  characters: ["إضافة شخصية", "تحرير الشخصية"], events: ["إضافة حدث", "تحرير الحدث"],
+  sources: ["إضافة مصدر", "تحرير المصدر"], citations: ["إضافة استشهاد", "تحرير الاستشهاد"], media: ["إضافة وسائط", "تحرير الوسائط"],
+} as const;
 
 export function datePrecision(date: HistoricalDate): DatePrecision {
   return date.kind === "point" ? date.date.precision : date.kind;

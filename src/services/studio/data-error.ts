@@ -5,3 +5,11 @@ export class StudioDataError extends Error {
     super(message);
   }
 }
+
+export function recordInputError(collection: NonNullable<DataIssue["collection"]>, recordId: string,
+  issues: ReadonlyArray<{ path: readonly PropertyKey[]; code: string; message: string }>, message = "راجع الحقول المحدّدة.") {
+  return new StudioDataError(422, "invalid_record_input", message, issues.map(issue => ({
+    collection, recordId, code: issue.code, message: issue.message,
+    path: issue.path.map(part => typeof part === "symbol" ? String(part) : part),
+  })));
+}

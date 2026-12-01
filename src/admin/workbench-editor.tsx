@@ -7,17 +7,14 @@ import { CharacterFields, EventFields, type CharacterDraft, type EventDraft } fr
 import { newRecordMetadata, unknownDate } from "./location-draft";
 import type { AdminDraft } from "./use-admin-draft";
 import { TextField } from "./workbench-fields";
+import { workbenchLabels } from "./admin-entities";
+import { EditorSection } from "./editor-section";
 
 type CatalogDraft = { collection: "sources"; record: StudioRecord<"sources"> }
   | { collection: "citations"; record: StudioRecord<"citations"> }
   | { collection: "media"; record: StudioRecord<"media"> };
 type WorkbenchDraft = CharacterDraft | EventDraft | CatalogDraft;
 export type WorkbenchTarget = { collection: WorkbenchCollection; id?: string };
-
-export const workbenchLabels = {
-  characters: ["إضافة شخصية", "تحرير الشخصية"], events: ["إضافة حدث", "تحرير الحدث"],
-  sources: ["إضافة مصدر", "تحرير المصدر"], citations: ["إضافة استشهاد", "تحرير الاستشهاد"], media: ["إضافة وسائط", "تحرير الوسائط"],
-} as const;
 
 function newMetadata(collection: WorkbenchCollection) {
   const prefix = { characters: "character", events: "event", sources: "source", citations: "citation", media: "media" };
@@ -158,7 +155,7 @@ export function WorkbenchEditor({ target, dataset, published, state, onDirty, on
     }
     if (state.stageWorkbench(next)) onReview(record.id);
   }
-  return <form className="admin-stack" onSubmit={event => { event.preventDefault(); stage(); }}>
+  return <form className="admin-stack" data-studio-record={draft.record.id} onSubmit={event => { event.preventDefault(); stage(); }}>
     <div className="admin-record-heading">
       <h3>{replacement ? "إنشاء بديل للدليل" : workbenchLabels[collection][id ? 1 : 0]}</h3>
       {onFavorite && <button type="button" className="admin-button" aria-pressed={favorite} onClick={onFavorite}>المفضلة</button>}
@@ -182,9 +179,9 @@ export function WorkbenchEditor({ target, dataset, published, state, onDirty, on
     {error && <p role="alert" className="admin-field-error">{error}</p>}
     <fieldset className="admin-stack" disabled={state.busy || !!state.conflict || copyRequired}>
       <legend>بيانات السجل</legend>
-      {!id || replacement ? <TextField label="المعرّف الثابت" ltr required value={draft.record.id}
+      <EditorSection title="المعرّف" fields="id">{!id || replacement ? <TextField label="المعرّف الثابت" ltr required value={draft.record.id}
         onChange={value => update({ ...draft, record: { ...draft.record, id: value } } as WorkbenchDraft)} />
-        : <p>المعرّف الثابت <bdi dir="ltr">{id}</bdi></p>}
+        : <p>المعرّف الثابت <bdi dir="ltr">{id}</bdi></p>}</EditorSection>
       {draft.collection === "characters" && <CharacterFields draft={draft} dataset={dataset} onChange={update} />}
       {draft.collection === "events" && <EventFields draft={draft} dataset={dataset} onChange={update} />}
       {draft.collection === "sources" && <SourceFields record={draft.record} onChange={record => update({ collection: "sources", record })} />}
@@ -192,7 +189,6 @@ export function WorkbenchEditor({ target, dataset, published, state, onDirty, on
         onChange={record => update({ collection: "citations", record })} correction={replacement ? useReview.uses : undefined}
         selected={relinks} onSelect={value => { setRelinks(value); onDirty(true); }} />}
       {draft.collection === "media" && <MediaFields record={draft.record} dataset={dataset} onChange={record => update({ collection: "media", record })} />}
-      <button type="submit" className="admin-button admin-primary">إضافة إلى مراجعة التغييرات</button>
     </fieldset>
     {id && !replacement && !copyRequired && <details className="admin-change" onToggle={event => setDeleting(event.currentTarget.open)}>
       <summary>حذف السجل</summary>
@@ -212,5 +208,7 @@ export function WorkbenchEditor({ target, dataset, published, state, onDirty, on
         </>}
       </div>
     </details>}
+    <div className="admin-actions admin-primary-actions"><button type="submit" className="admin-button admin-primary"
+      disabled={state.busy || !!state.conflict || copyRequired}>إضافة إلى مراجعة التغييرات</button></div>
   </form>;
 }

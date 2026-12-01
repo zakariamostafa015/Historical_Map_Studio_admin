@@ -47,3 +47,7 @@ Store reusable legs and their waypoint order in an independent collection. Journ
 ## Phase 12 — Local editorial decisions
 
 Local workspace generations store review decisions alongside the saved draft and publication. The write lock and workspace revision protect review, publication and recovery. Dataset exports retain the version 1 record contract. Source evidence stays on historical records, while the generation history retains local reviewer names, decisions and reasons. [Editorial contracts](docs/data-contracts.md#editorial-decisions-and-research-gaps)
+
+## Phase 13 — Public offline cache
+
+The production public page prepares a release-specific cache with its document, published seed, required public assets and viewed Natural Earth tiles. A new cache becomes eligible after the required shell and history resources have been stored. The worker retains the latest usable prior release during an update. Online navigation and published reads use the network first. Browser caching remains provider-controlled for OpenStreetMap Standard, and local editing stays on the revision-checked JSON workspace. [Deployment and asset preparation](docs/geospatial-pipeline.md)

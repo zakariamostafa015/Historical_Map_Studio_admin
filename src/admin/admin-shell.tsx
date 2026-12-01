@@ -1,44 +1,56 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import dynamic from "next/dynamic";
 import { List, PanelLeft, Redo2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { defaultLabelStyle, defaultMapStyle, labelDefaults, rasterByMode, type BasemapMode } from "../domain/appearance";
 import { locationAppearanceSchema, locationStyleSettingsSchema } from "../domain/location-appearance";
 import { matchingRegions, type Region, type RegionFilters } from "../domain/regions";
 import type { CollectionName, StudioRecord } from "../domain/studio-data";
+import type { DataIssue } from "../domain/data-validation";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
-import { RegionControls, RegionList } from "../map/region-browser";
+import { RegionControls } from "../map/region-browser";
 import { regionFeatures } from "../map/region-features";
 import { mapLabels } from "../services/studio/map-labels";
 import {
-  adminSections, entityKey, listEntities, readPickerPreferences, savePickerPreferences,
+  adminSections, entityKey, listEntities, readPickerPreferences, savePickerPreferences, workbenchLabels,
   type AdminSection, type Entity,
 } from "./admin-entities";
-import { DraftFeedback, DraftPanel, ExportPanel } from "./draft-panel";
-import { BulkRouteVisibility, CompletenessPanel } from "./editorial-panel";
-import { EntityPicker } from "./entity-picker";
-import { LocationEditor, type LocationPreview } from "./location-editor";
+import { DraftFeedback } from "./draft-feedback";
+import { EditorialState, focusEditorIssue } from "./editor-section";
+import type { LocationPreview } from "./location-editor";
 import { DrawnVertices } from "./location-geometry";
 import { createLocationForm, formGeometry, setMapCoordinate, type LocationForm, type MapTarget } from "./location-form";
 import { readDecimal, readLocationPoint, readLocationPolygon, type Location } from "./location-draft";
 import { inLocationMap, locationRadius, type LocationOverlay } from "../map/location-layers";
 import type { Position } from "../domain/data-values";
-import { RecordInspector } from "./record-inspector";
-import { RegionEditor } from "./region-editor";
 import { changeRing, createRegionForm, moveRegionPoint, newRegionPeriod, previewRegion, regionDrawing,
   ringCanClose, type RegionForm, type RegionMapTarget } from "./region-form";
-import { StyleEditor, type StyleTab } from "./style-editor";
+import type { StyleTab } from "./style-editor";
 import { useAdminDraft } from "./use-admin-draft";
 import { useCompactAdmin, WorkspacePanel } from "./workspace-layout";
 import { workbenchCollection } from "../domain/workbench";
-import { WorkbenchEditor, workbenchLabels, type WorkbenchTarget } from "./workbench-editor";
+import type { WorkbenchTarget } from "./workbench-editor";
 import type { Route } from "../domain/routes";
-import { RouteEditor } from "./route-editor";
 import { assembleRoute, makeRouteForm, newRouteVariant, type RouteForm, type RouteMapTarget } from "./route-form";
 import { useRouteBuilder } from "./use-route-builder";
 import { AtlasDisplayFields } from "./atlas-display-fields";
 import { useAdminJourney } from "./use-admin-journey";
+
+const editorLoading = () => <p role="status">جارٍ تحميل المحرر…</p>;
+const LocationEditor = dynamic(() => import("./location-editor.tsx").then(module => module.LocationEditor), { loading: editorLoading });
+const RegionEditor = dynamic(() => import("./region-editor.tsx").then(module => module.RegionEditor), { loading: editorLoading });
+const RouteEditor = dynamic(() => import("./route-editor.tsx").then(module => module.RouteEditor), { loading: editorLoading });
+const WorkbenchEditor = dynamic(() => import("./workbench-editor.tsx").then(module => module.WorkbenchEditor), { loading: editorLoading });
+const DraftPanel = dynamic(() => import("./draft-panel.tsx").then(module => module.DraftPanel), { loading: editorLoading });
+const ExportPanel = dynamic(() => import("./draft-panel.tsx").then(module => module.ExportPanel), { loading: editorLoading });
+const StyleEditor = dynamic(() => import("./style-editor.tsx").then(module => module.StyleEditor), { loading: editorLoading });
+const RecordInspector = dynamic(() => import("./record-inspector.tsx").then(module => module.RecordInspector), { loading: editorLoading });
+const EntityPicker = dynamic(() => import("./entity-picker.tsx").then(module => module.EntityPicker), { loading: editorLoading });
+const BulkRouteVisibility = dynamic(() => import("./editorial-panel.tsx").then(module => module.BulkRouteVisibility));
+const CompletenessPanel = dynamic(() => import("./editorial-panel.tsx").then(module => module.CompletenessPanel), { loading: editorLoading });
+const RegionList = dynamic(() => import("../map/region-details.tsx").then(module => module.RegionList), { loading: editorLoading });
 
 type InspectorView = "selection" | "changes";
 type SelectionHistory = { entries: (MapSelection | null)[]; index: number };
@@ -52,6 +64,7 @@ function AdminWorkspace() {
   const [browserOpen, setBrowserOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [inspectorView, setInspectorView] = useState<InspectorView>("selection");
+  const [pendingIssue, setPendingIssue] = useState<DataIssue>();
   const [section, setSection] = useState<AdminSection>(adminSections[0]);
   const [selected, setSelected] = useState<string | null>(null);
   const [preview, setPreview] = useState<"working" | "saved" | "published">("working");
@@ -257,6 +270,34 @@ function AdminWorkspace() {
       openInspector("selection");
     }
   }
+
+  function openIssue(issue: DataIssue) {
+    const panel = document.getElementById("admin-inspector");
+    const record = issue.recordId && panel?.querySelector(`[data-studio-record="${CSS.escape(issue.recordId)}"]`);
+    if (inspectorView === "selection" && panel && (record || issue.recordId === active?.record.id) && focusEditorIssue(panel, issue)) return;
+    if (!issue.collection || !issue.recordId) return;
+    setPendingIssue(issue);
+    openGap(issue.collection, issue.recordId);
+  }
+
+  useEffect(() => {
+    if (!pendingIssue || !inspectorOpen || inspectorView !== "selection") return;
+    const issue = pendingIssue;
+    const panel = document.getElementById("admin-inspector");
+    if (!panel) return;
+    let frame = 0;
+    function focus() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (panel && focusEditorIssue(panel, issue)) setPendingIssue(undefined);
+      });
+    }
+    const observer = new MutationObserver(focus);
+    observer.observe(panel, { childList: true, subtree: true });
+    focus();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [pendingIssue, inspectorOpen, inspectorView]);
 
   function chooseEntity(entity: Entity) {
     if (entity.collection === "locations") { openLocation(dataset?.collections.locations.find(record => record.id === entity.record.id)); return; }
@@ -506,11 +547,18 @@ function AdminWorkspace() {
     : state.dirty || locationDirty || regionForm?.dirty ? "تعديلات غير محفوظة"
     : state.writable ? `مساحة عمل محلية · المراجعة ${state.confirmed?.revision ?? "—"}`
     : state.isLoading || state.loadError ? null : "معاينة مع إمكانية تنزيل المقترحات";
-  const feedback = <DraftFeedback notice={state.notice} onDismiss={state.dismissNotice} />;
+  const feedback = <DraftFeedback notice={state.notice} onDismiss={state.dismissNotice} onIssue={openIssue} />;
   const browserVisible = browserOpen && (!compact || !inspectorOpen);
   const feedbackInSheet = compact && (inspectorOpen || browserVisible);
   const inspectorTitle = inspectorView === "changes" ? "التغييرات"
     : active && section.id !== "styles" ? "تفاصيل السجل" : section.label;
+  const editorCollection = locationForm ? "locations" : regionForm ? "regions" : routeForm ? "routes"
+    : workbenchTarget?.collection ?? active?.collection;
+  const editorId = locationForm?.record.id ?? regionForm?.record.id ?? routeForm?.route.id ?? workbenchTarget?.id ?? active?.record.id;
+  const savedRecord = editorCollection && state.confirmed?.dataset.collections[editorCollection].find(record => record.id === editorId);
+  const editorDirty = !!(locationForm?.dirty || regionForm?.dirty || routeBuilder.dirty || workbenchDirty ||
+    (editorCollection && editorId && state.recordStatus(editorCollection, editorId) === "draft" &&
+      state.savedRecordStatus(editorCollection, editorId) !== "draft"));
 
   return (
     <section className="admin-workspace" aria-labelledby="admin-title">
@@ -691,6 +739,9 @@ function AdminWorkspace() {
         {inspectorOpen && (
           <WorkspacePanel id="admin-inspector" title={inspectorTitle} compact={compact} onClose={closeInspector} focusKey={locationKey ?? regionKey ?? routeForm?.route.id ?? selected}>
             {feedbackInSheet && feedback}
+            {inspectorView === "selection" && editorCollection && <EditorialState
+              status={savedRecord ? state.savedRecordStatus(editorCollection, savedRecord.id) : "draft"}
+              revision={savedRecord?.revision} dirty={editorDirty} />}
             {inspectorView === "changes" ? <DraftPanel state={state} />
               : section.id === "styles" ? (
                 <StyleEditor state={state} tab={styleTab} mode={mode} mapStyle={mapStyle} labelStyle={labelStyle}

@@ -9,8 +9,9 @@ type LocalEditor = {
   run(operation: StudioOperation): Promise<StudioSnapshot | ImportReport>;
 };
 
-function json(data: unknown, status = 200) {
-  return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+function json(data: unknown, status = 200, publicSeed = false) {
+  return Response.json(data, { status, headers: { "Cache-Control": "no-store",
+    ...(publicSeed ? { "X-Studio-Public-Snapshot": "1" } : {}) } });
 }
 
 function failure(error: unknown): Response {
@@ -82,7 +83,7 @@ export function createStudioHttp(seed: StudioDataset, local?: LocalEditor) {
         if (local && isLocal(request, local.origin, false)) return json(await local.read(kind.data));
         if (kind.data === "draft") throw new StudioDataError(403, "read_only", "Draft access requires the local editing server.");
         const published: StudioSnapshot = { kind: "published", revision: 0, workspaceRevision: 0, writable: false, dataset: seed };
-        return json(published);
+        return json(published, 200, !local);
       } catch (error) {
         return failure(error);
       }

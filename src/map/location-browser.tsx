@@ -2,19 +2,9 @@ import { useDeferredValue, useId, useMemo, useState, type ReactNode, type Ref } 
 import type { DatePoint, HistoricalDate } from "../domain/data-values";
 import type { HistoricalLocation } from "../domain/location-appearance";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
-import { normalizePlaceName, placeCategories } from "../services/places/search";
+import { normalizePlaceName } from "../services/places/search";
 import { HistoricalEvidence } from "../shared/historical-evidence";
-
-export const locationAccuracy = { precise: "دقيقة", approximate: "تقريبية", disputed: "مختلف عليها", unknown: "غير معروفة" };
-export const locationConfidence = { documented: "موثّق", approximate: "تقريبي", disputed: "مختلف عليه", illustrative: "تصوّري", unknown: "غير معروف" };
-
-export function categoryName(id: string) {
-  return Object.hasOwn(placeCategories, id) ? placeCategories[id as keyof typeof placeCategories] : id;
-}
-
-export function locationName(location: HistoricalLocation, language: "ar" | "en") {
-  return language === "en" ? location.name.en ?? location.name.ar : location.name.ar;
-}
+import { categoryName, locationAccuracy, locationConfidence, locationName } from "./location-presentation";
 
 export function LocationList({ records, aliases, language, selected, onChoose }: {
   records: HistoricalLocation[];

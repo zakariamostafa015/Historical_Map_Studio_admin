@@ -6,6 +6,7 @@ import { illustrativeRouteWarning, routeIndex, routeInterpretationNames, type Ro
 import { oceanAreas } from "../domain/route-water";
 import type { StudioDataset } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
+import { EditorSection } from "./editor-section";
 import { RouteImport } from "./route-import";
 import { LegFields, moveItem, optionalRouteText } from "./route-leg-fields";
 import { assembleRoute, editSharedLeg, forkSegment, linkSharedLeg, mergeSegments, newRouteEvent, newSegment, promoteSegment, reverseRoute,
@@ -85,14 +86,20 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
   const selectedShared = shared.find(leg => leg.id === sharedId);
   const merge = index >= 0 ? mergeSegments(form, index) : undefined;
 
-  return <div className="admin-stack">
+  return <div className="admin-stack" data-studio-record={route.id}>
     <h3>محرر المسار</h3>
+    <EditorSection title="هوية الرحلة وتاريخها" fields="title personId movementContext">
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>بيانات الرحلة</legend>
       <LocalizedFields label="عنوان المسار" value={route.title} onChange={title => updateRoute({ title })} />
       <ReferenceField label="شخصية المسار" options={people} value={route.personId} onChange={personId => updateRoute({ personId })} />
       <SourceDate value={route.date} onChange={date => updateRoute({ date })} />
       <LocalizedFields label="سياق الرحلة" value={route.movementContext} area onChange={movementContext => updateRoute({ movementContext })} />
+    </fieldset>
+    </EditorSection>
+    <EditorSection title="الأدلة وطريقة العرض" fields="explanation citationIds participationCitationIds sourceIds interpretation confidence">
+    <fieldset className="admin-stack" disabled={disabled}>
+      <legend>توثيق الرحلة</legend>
       <label className="admin-field">تفسير المسار
         <select value={route.interpretation} onChange={event => updateRoute({ interpretation: event.target.value as Route["interpretation"] })}>
           {Object.entries(routeInterpretationNames).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
@@ -116,6 +123,8 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
       <label className="admin-checkbox"><input type="checkbox" checked={route.allowAnimation}
         onChange={event => updateRoute({ allowAnimation: event.target.checked })} />السماح بتشغيل المسار في الخط الزمني</label>
     </fieldset>
+    </EditorSection>
+    <EditorSection title="هندسة المسار والمحطات" fields="segmentIds geometry startLocationId endLocationId">
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>مراحل المسار</legend>
       {!!legs.length && <p>بداية الرحلة <bdi>{places.get(legs[0].record.startLocationId) ?? "—"}</bdi> · نهاية الرحلة <bdi>{places.get(legs.at(-1)!.record.endLocationId) ?? "—"}</bdi></p>}
@@ -142,7 +151,8 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
       {!!legs.length && <ReferenceField label="تحرير مرحلة" value={active?.record.id ?? ""}
         options={legs.map(({ record }, i) => ({ id: record.id, label: `${i + 1}. ${places.get(record.startLocationId) ?? "—"} ← ${places.get(record.endLocationId) ?? "—"}` }))}
         onChange={setActiveId} />}
-      {active && <fieldset className="admin-stack admin-detail-group" key={active.record.id}>
+      {active && <fieldset className="admin-stack admin-detail-group" data-studio-record={active.record.id}
+        data-studio-field="geometry startLocationId endLocationId citationIds" key={active.record.id}>
         <legend>المرحلة {index + 1}</legend>
         <div className="admin-actions">
           <button type="button" className="admin-button" disabled={index === 0} onClick={() => onChange({ ...form, legs: moveItem(legs, index, -1) })}>تقديم المرحلة</button>
@@ -199,6 +209,8 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
         </>}
       </fieldset>}
     </fieldset>
+    </EditorSection>
+    <EditorSection title="العلاقات التاريخية" fields="eventId">
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>الأحداث المرتبطة</legend>
       {form.links.map(link => {
@@ -213,8 +225,11 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
       <button type="button" className="admin-button" disabled={!rows.events.length}
         onClick={() => onChange({ ...form, links: [...form.links, newRouteEvent(form)] })}>ربط حدث</button>
     </fieldset>
-    <div className="admin-actions">
+    </EditorSection>
+    <div className="admin-actions admin-primary-actions">
       <button type="button" className="admin-button admin-primary" disabled={disabled} onClick={onStage}>إضافة المسار إلى مراجعة التغييرات</button>
+    </div>
+    <div className="admin-actions">
       <button type="button" className="admin-button" disabled={!legs.some(leg => leg.record.status === "drawn" || leg.record.status === "shared")}
         onClick={download}>تنزيل هندسة GeoJSON</button>
       {onVariant && <button type="button" className="admin-button" disabled={disabled} onClick={onVariant}>إنشاء رواية بديلة</button>}

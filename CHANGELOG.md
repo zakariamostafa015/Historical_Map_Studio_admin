@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 13 — Performance, Offline Strategy, UX and Accessibility Polish
+
+- Control regions, labels, locations, routes, character markers and illustrative overlays independently. Browse crowded points through cluster expansion and a paginated chooser.
+- Collapse and reopen the journey story during playback, distinguish active traces and stopped markers, and keep camera follow responsive to user navigation.
+- Edit long RTL forms in sections with persistent actions, saved editorial states and field-level validation links.
+- Reopen the production public map offline after preparing the published snapshot and viewed Natural Earth terrain. Map data and stable IDs are preserved.
+
 ## Phase 12 — Editorial Workflow, Validation and Dataset Maintenance
 
 - Review saved record revisions with source checklists, approval and rejection reasons before local publication.

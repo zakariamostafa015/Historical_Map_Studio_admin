@@ -9,6 +9,7 @@ import { RasterRequests, type RasterStatus } from "./raster-requests";
 import { createLocationLayers, inLocationMap, type LocationOverlay } from "./location-layers";
 import { createRegionLayers } from "./region-layers";
 import type { FeatureCollection } from "geojson";
+import { terrainVersion } from "./terrain-version";
 
 const protocol = "studio-raster";
 const tileSize = 256;
@@ -27,6 +28,7 @@ function rasterPaint({ raster = neutralRaster }: Partial<RasterAppearance> = {})
 }
 
 type View = { center: Coordinates; zoom: number; bearing: number };
+type LocationHit = { ids: string[]; expand?: () => void };
 type MapEvents = {
   helpId: string;
   onReady: () => void;
@@ -34,17 +36,23 @@ type MapEvents = {
   onView: (view: View) => void;
   onCursor: (coordinates: Coordinates | null) => void;
   onSelect: (coordinates: Coordinates) => void;
-  onMapClick?: (coordinates: Coordinates, selectLocations: () => Promise<string[]>, selectRegions: () => string[],
+  onMapClick?: (coordinates: Coordinates, selectLocations: () => Promise<LocationHit>, selectRegions: () => string[],
     selectRoutes: () => string[]) => void;
   onDragSelection?: (coordinates: Coordinates) => void;
   onDragRouteVertex?: (id: string, coordinates: Coordinates) => void;
   onRasterStatus: (status: RasterStatus) => void;
 };
 
-export async function createStudioMap(container: HTMLElement, events: MapEvents, signal: AbortSignal, initialCamera?: AtlasCamera) {
+let mapLibreModule: Promise<typeof import("maplibre-gl", { with: { "resolution-mode": "import" } })> | undefined;
+export function loadMapLibre() {
+  return mapLibreModule ??= import("maplibre-gl").catch(error => { mapLibreModule = undefined; throw error; });
+}
+
+export async function createStudioMap(container: HTMLElement, events: MapEvents, signal: AbortSignal, initialCamera?: AtlasCamera,
+  initialView?: View) {
   const {
     AJAXError, LngLat, LngLatBounds, Map: MapLibre, Marker, NavigationControl, addProtocol, getVersion, removeProtocol, setWorkerUrl,
-  } = await import("maplibre-gl");
+  } = await loadMapLibre();
   signal.throwIfAborted();
   setWorkerUrl(`/maps/vendor/maplibre-gl-worker.mjs?v=${getVersion()}`);
 
@@ -54,10 +62,10 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       { id: "neutral-base", type: "background", paint: { "background-color": "#dce6e8" } },
       { id: tintLayer, type: "background", paint: { "background-color": "#ffffff", "background-opacity": 0 } },
     ] },
-    ...(initialCamera && !initialCamera.bounds ? { center: initialCamera.center, zoom: initialCamera.zoom } : {
+    ...(initialView ?? (initialCamera && !initialCamera.bounds ? { center: initialCamera.center, zoom: initialCamera.zoom } : {
       bounds: initialCamera?.bounds ?? terrainBounds,
       fitBoundsOptions: { padding: 16, ...(initialCamera ? { maxZoom: initialCamera.zoom } : {}) },
-    }),
+    })),
     minZoom: 2,
     maxZoom: 17,
     maxPitch: 0,
@@ -141,7 +149,8 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
     scheduleRasterReport();
 
     try {
-      const tileUrl = urlTemplate.replace("{z}", z).replace("{x}", x).replace("{y}", y);
+      const tilePath = urlTemplate.replace("{z}", z).replace("{x}", x).replace("{y}", y);
+      const tileUrl = current.mode === "historical" ? `${tilePath}?v=${terrainVersion}` : tilePath;
       const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(12_000)]);
       const response = await fetch(tileUrl, { signal: requestSignal });
       if (!response.ok) throw new AJAXError(response.status, response.statusText, tileUrl, await response.blob());
@@ -161,7 +170,10 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   });
 
   map.addControl(new NavigationControl(), "top-left");
-  const resize = new ResizeObserver(() => map.resize());
+  let resizeFrame = 0;
+  const resize = new ResizeObserver(() => {
+    if (!resizeFrame) resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; if (!removed) map.resize(); });
+  });
   resize.observe(container);
   map.on("error", scheduleRasterReport);
   function manualNavigation() {
@@ -196,7 +208,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   map.on("click", event => {
     const coordinates = event.lngLat.toArray();
     const point: [number, number] = [event.point.x, event.point.y];
-    if (events.onMapClick) events.onMapClick(coordinates, () => locationLayers?.locationsAt(point) ?? Promise.resolve([]),
+    if (events.onMapClick) events.onMapClick(coordinates, () => locationLayers?.locationsAt(point) ?? Promise.resolve({ ids: [] }),
       () => regionLayers?.at(point) ?? [], () => routeLayers?.at(point) ?? []);
     else events.onSelect(coordinates);
   });
@@ -232,12 +244,13 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
         return;
       }
       const now = performance.now();
-      if (now - lastFollowUpdate < 150 || (map.isMoving() && !followMoving)) return;
+      if (now - lastFollowUpdate < 160 || (map.isMoving() && !followMoving)) return;
       const target = map.project(follow);
       const center = map.project(map.getCenter());
-      if (Math.hypot(target.x - center.x, target.y - center.y) < 22) return;
+      const deadZone = Math.max(24, Math.min(map.getCanvas().clientWidth, map.getCanvas().clientHeight) * 0.12);
+      if (Math.hypot(target.x - center.x, target.y - center.y) < deadZone) return;
       lastFollowUpdate = now;
-      map.easeTo({ center: follow, duration: 190, easeId: "journey-follow" }, { journeyFollow: true });
+      map.easeTo({ center: follow, duration: 320, easing: t => 1 - (1 - t) ** 2, easeId: "journey-follow" }, { journeyFollow: true });
       followMoving = true;
     },
     setRouteHandles(handles: RouteHandle[]) {
@@ -370,6 +383,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       removed = true;
       active = undefined;
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(resizeFrame);
       cancelAnimationFrame(hoverFrame);
       resize.disconnect();
       marker?.remove();

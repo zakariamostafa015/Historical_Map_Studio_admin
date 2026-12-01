@@ -3,6 +3,7 @@ import { regionEvidenceIssues } from "../domain/location-publication";
 import type { Region } from "../domain/regions";
 import { recordSchemas, type StudioDataset } from "../domain/studio-data";
 import { findAreaIssue } from "../lib/geo/validate-area";
+import { recordInputError } from "../services/studio/data-error";
 import { newRecordMetadata, readLocationPoint, unknownDate, type LocationEvidence, type LocationSourceDraft } from "./location-draft";
 import type { CoordinateFields } from "./location-form";
 
@@ -124,13 +125,15 @@ export function materializeRegion(dataset: StudioDataset, form: RegionForm): Stu
   const parsed = recordSchemas.regions.safeParse({
     ...form.record, geometry, labelAnchor: coords ? { type: "Point", coordinates: coords } : null,
   });
-  if (!parsed.success) throw new Error(`تحقّق من الاسم والحقول المطلوبة. ${parsed.error.issues.map(issue => issue.path.join(" / ")).join("، ")}`);
+  if (!parsed.success) throw recordInputError("regions", form.record.id, parsed.error.issues);
   const record = parsed.data;
   const previous = dataset.collections.regions.find(region => region.id === record.id);
   const issues = regionEvidenceIssues(record, previous);
   if (issues.length) {
-    const labels = { citationIds: "استشهادات الإقليم", boundaryEvidence: "مصدر الحدود وفترتها ودرجة الثقة", alternateNames: "استشهادات الأسماء الأخرى" };
-    throw new Error(`أكمل ${[...new Set(issues.map(issue => labels[issue.path[0] as keyof typeof labels]))].join("، ")}.`);
+    const labels = { citationIds: "استشهادات الإقليم", boundaryEvidence: "مصدر الحدود وفترتها ودرجة الثقة",
+      alternateNames: "استشهادات الأسماء الأخرى", illustrativeBoundary: "سياق النطاق التوضيحي" };
+    const required = [...new Set(issues.map(issue => labels[issue.path[0] as keyof typeof labels]).filter(Boolean))];
+    throw recordInputError("regions", record.id, issues, required.length ? `أكمل ${required.join("، ")}.` : "راجع أدلة الإقليم.");
   }
   const used = new Set([...record.citationIds, ...(record.boundaryEvidence?.citationIds ?? []),
     ...(record.illustrativeBoundary?.contextCitationIds ?? []),

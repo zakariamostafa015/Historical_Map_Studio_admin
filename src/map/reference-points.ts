@@ -1,4 +1,5 @@
 import type { Coordinates } from "./map-config";
+import { normalizePlaceName } from "../services/places/search";
 
 type ReferencePoint = { name: string; aliases: string[]; coordinates: Coordinates };
 
@@ -13,13 +14,9 @@ export const referencePoints: ReferencePoint[] = [
   { name: "ساحل مسقط", aliases: ["Muscat coast"], coordinates: [58.41, 23.61] },
 ];
 
-function normalizeName(value: string): string {
-  return value.trim().toLowerCase().normalize("NFD").replace(/\p{M}|ـ/gu, "");
-}
+const indexedPoints = referencePoints.map(point => ({ point, names: [point.name, ...point.aliases].map(normalizePlaceName) }));
 
 export function searchReferencePoints(query: string): ReferencePoint[] {
-  const normalized = normalizeName(query);
-  return referencePoints.filter(point =>
-    [point.name, ...point.aliases].some(name => normalizeName(name).includes(normalized)),
-  );
+  const normalized = normalizePlaceName(query);
+  return normalized ? indexedPoints.filter(({ names }) => names.some(name => name.includes(normalized))).map(({ point }) => point) : [];
 }

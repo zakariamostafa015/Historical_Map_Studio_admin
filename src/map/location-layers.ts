@@ -148,16 +148,22 @@ export function createLocationLayers(map: MapLibre) {
       for (const coordinates of vertices) items.push(feature({ type: "Point", coordinates }));
       map.getSource<GeoJSONSource>(previewSource)?.setData(collection(items));
     },
-    async locationsAt(at: [number, number]): Promise<string[]> {
+    async locationsAt(at: [number, number]) {
       const rendered = hits(at);
       const ids = rendered.filter(item => item.layer.id === areas || item.properties.selectable === true)
         .flatMap(item => typeof item.properties.id === "string" ? [item.properties.id] : []);
-      for (const cluster of rendered.filter(item => item.layer.id === clusters).slice(0, 3)) {
-        const source = map.getSource<GeoJSONSource>(pointSource);
-        const leaves = await source?.getClusterLeaves(Number(cluster.properties.cluster_id), 50, 0) ?? [];
-        for (const item of leaves) if (typeof item.properties?.id === "string") ids.push(item.properties.id);
+      const cluster = rendered.find(item => item.layer.id === clusters && item.geometry.type === "Point");
+      const source = map.getSource<GeoJSONSource>(pointSource);
+      if (ids.length || !cluster || !source || cluster.geometry.type !== "Point") return { ids: [...new Set(ids)] };
+
+      const clusterId = Number(cluster.properties.cluster_id);
+      const zoom = await source.getClusterExpansionZoom(clusterId);
+      if (zoom <= 13 && zoom > map.getZoom()) {
+        const [lng, lat] = cluster.geometry.coordinates;
+        return { ids, expand: () => map.easeTo({ center: [lng, lat], zoom, duration: 250 }) };
       }
-      return [...new Set(ids)];
+      const leaves = await source.getClusterLeaves(clusterId, Number(cluster.properties.point_count), 0);
+      return { ids: [...new Set(leaves.flatMap(item => typeof item.properties?.id === "string" ? [item.properties.id] : []))] };
     },
   };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { rasterByMode } from "../domain/appearance";
 import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, validHistoricalYear, type HistoricalAnchor,
   type HistoricalCalendar, type HistoricalYear } from "../domain/historical-year";
@@ -9,26 +9,48 @@ import { deriveTimeline, timelineBounds, timelineIndex, type TimelineFilters, ty
 import { readStudioSnapshot } from "../services/studio/client-transport";
 import { mapLabels } from "../services/studio/map-labels";
 import { MapWorkspace } from "./map-workspace";
-import { LocationDetails } from "./location-browser";
 import type { LocationOverlay } from "./location-features";
 import { inLocationMap } from "./location-layers";
 import { displayRegionBoundary, matchingRegions, type RegionFilters, type RegionMatch } from "../domain/regions";
-import { RegionControls, RegionDetails, RegionList } from "./region-browser";
+import { RegionControls } from "./region-browser";
 import { regionFeatures } from "./region-features";
-import { HistoryPanel, RelatedHistory, type HistoryNavigation, type HistorySelection, type HistoryType } from "./history-browser";
+import type { HistoryNavigation, HistorySelection, HistoryType } from "./history-browser";
 import { emptyRouteLines, routeFeatures } from "./route-features";
 import { TimelineControls, TimelineEventCards, UndatedTimeline, timelineYearText } from "./timeline-controls";
-import { JourneyControls, JourneyStory, JourneyTimelineCards, useJourneyEnvironment } from "./journey-controls";
-import { createJourneyPlayback } from "./journey-playback";
+import { JourneyControls, JourneyTimelineCards, useJourneyEnvironment } from "./journey-controls";
+import { createJourneyPlayback, type JourneyPlayback } from "./journey-playback";
 import type { Position } from "../domain/data-values";
+import { loadMapLibre } from "./studio-map";
+import { loadHistoryPanels, loadJourneyStory, loadLocationPanels, loadRegionPanels } from "./load-public-panels";
+
+const HistoryPanel = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryPanel })));
+const RelatedHistory = lazy(() => loadHistoryPanels().then(module => ({ default: module.RelatedHistory })));
+const LocationDetails = lazy(() => loadLocationPanels().then(module => ({ default: module.LocationDetails })));
+const RegionDetails = lazy(() => loadRegionPanels().then(module => ({ default: module.RegionDetails })));
+const RegionList = lazy(() => loadRegionPanels().then(module => ({ default: module.RegionList })));
+const JourneyStory = lazy(() => loadJourneyStory().then(module => ({ default: module.JourneyStory })));
+const OfflineMapStatus = lazy(() => import("./offline-map-status.tsx").then(module => ({ default: module.OfflineMapStatus })));
+const detailsLoading = <p role="status">جارٍ تحميل التفاصيل…</p>;
 
 const noLocations: StudioDataset["collections"]["locations"] = [];
 const noRegions: StudioDataset["collections"]["regions"] = [];
 const noLabelStyles: StudioDataset["collections"]["label-styles"] = [];
 const noRegionMatches: RegionMatch[] = [];
 
+function JourneyStorySlot({ playback, hidden, onEvent }: {
+  playback: JourneyPlayback; hidden: boolean; onEvent: (event: StudioDataset["collections"]["events"][number]) => void;
+}) {
+  const active = useSyncExternalStore(playback.subscribe, () => !!playback.getSnapshot().cursor, () => false);
+  return active ? <Suspense fallback={detailsLoading}><JourneyStory playback={playback} hidden={hidden} onEvent={onEvent} /></Suspense> : null;
+}
+
 export function PublicMapWorkspace() {
   const [dataset, setDataset] = useState<StudioDataset | null>();
+  const [snapshotAttempt, setSnapshotAttempt] = useState(0);
+  const [snapshotFailed, setSnapshotFailed] = useState(false);
+  const [terrainSettled, setTerrainSettled] = useState(false);
+  const [prepareOffline, setPrepareOffline] = useState(false);
+  const settleTerrain = useCallback(() => setTerrainSettled(true), []);
   const [localEditor, setLocalEditor] = useState(false);
   const [localDemo, setLocalDemo] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();
@@ -46,17 +68,30 @@ export function PublicMapWorkspace() {
   const [history, setHistory] = useState<HistorySelection[]>([]);
   const detailsHeading = useRef<HTMLHeadingElement>(null);
   const regionHeading = useRef<HTMLHeadingElement>(null);
+  const mountRegionHeading = useCallback((heading: HTMLHeadingElement | null) => {
+    regionHeading.current = heading;
+    heading?.focus();
+  }, []);
   const regionListHeading = useRef<HTMLHeadingElement>(null);
   const regionBrowse = useRef<HTMLButtonElement>(null);
   const eventBrowse = useRef<HTMLButtonElement>(null);
   const personBrowse = useRef<HTMLButtonElement>(null);
   const routeBrowse = useRef<HTMLButtonElement>(null);
-  const [showRoutes, setShowRoutes] = useState(false);
+  const [routeVisibility, setRouteVisibility] = useState<boolean>();
+  const showRoutes = routeVisibility ?? false;
   const [routeFocus, setRouteFocus] = useState<{ points: Position[] }>();
   const historyHeading = useRef<HTMLHeadingElement>(null);
+  const mountHistoryHeading = useCallback((heading: HTMLHeadingElement | null) => {
+    historyHeading.current = heading;
+    heading?.focus();
+  }, []);
   const historyOrigin = useRef<HTMLElement | null>(null);
   const historyReturn = useRef<{ placeId?: string; regionId?: string } | null>(null);
   const focusOrigin = useRef<HTMLElement | null>(null);
+  const mountDetailsHeading = useCallback((heading: HTMLHeadingElement | null) => {
+    detailsHeading.current = heading;
+    heading?.focus();
+  }, []);
   const records = dataset?.collections.locations ?? noLocations;
   const settings = dataset?.collections.settings[0];
   const atlas = settings?.atlasDisplay;
@@ -107,16 +142,27 @@ export function PublicMapWorkspace() {
 
   useEffect(() => {
     const request = new AbortController();
+    void loadMapLibre().catch(() => {});
     void readStudioSnapshot("published", request.signal).then(snapshot => {
       if (!request.signal.aborted) {
         setDataset(snapshot.dataset);
+        setSnapshotFailed(false);
         setLocalEditor(process.env.NODE_ENV === "development" && snapshot.writable);
       }
     }, () => {
-      if (!request.signal.aborted) setDataset(null);
+      if (!request.signal.aborted) {
+        setDataset(previous => previous ?? null);
+        setSnapshotFailed(true);
+      }
     });
     return () => request.abort();
-  }, []);
+  }, [snapshotAttempt]);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" || !dataset || !terrainSettled) return;
+    const timer = window.setTimeout(() => setPrepareOffline(true), 750);
+    return () => window.clearTimeout(timer);
+  }, [dataset, terrainSettled]);
 
   function choose(id: string, fromHistory = false) {
     playback?.pause();
@@ -273,59 +319,70 @@ export function PublicMapWorkspace() {
       <button type="button" className="map-action" ref={eventBrowse} onClick={() => browse("events")}>تصفح الأحداث</button>
       <button type="button" className="map-action" ref={personBrowse} onClick={() => browse("characters")}>تصفح الشخصيات</button>
       <button type="button" className="map-action" ref={routeBrowse} onClick={() => browse("routes")}>تصفح المسارات</button>
-      {!!dataset.collections.routes.some(route => route.visible) && <button type="button" className="map-action"
-        aria-pressed={showRoutes} onClick={() => setShowRoutes(value => !value)}>طبقة المسارات</button>}
     </div>}
-    {playback && <JourneyControls playback={playback} year={year} onYear={selectJourneyYear} onStart={() => setShowRoutes(true)}
+    {playback && <JourneyControls playback={playback} year={year} onYear={selectJourneyYear} onStart={() => setRouteVisibility(previous => previous ?? true)}
       onFit={points => setRouteFocus({ points })}
       onPeople={personIds => { playback.reset(); setFacets(previous => ({ ...previous, personIds })); }}
       demo={localEditor ? { label: "وضع تجربة الرحلات على الخريطة المحلية", enabled: localDemo,
         onChange: enabled => { playback.reset(); setLocalDemo(enabled); } } : undefined}
       detailsOpen={browsingDetails || !!regionChoices} />}
-    {dataset === undefined ? <p role="status">جارٍ تحميل الخريطة…</p> :
+    {snapshotFailed && <div className="map-feedback">
+      <p role="alert">تعذّر تحميل السجلات التاريخية.</p>
+      <button type="button" className="map-action" onClick={() => {
+        setSnapshotFailed(false);
+        setSnapshotAttempt(attempt => attempt + 1);
+      }}>إعادة تحميل السجلات</button>
+    </div>}
+    {dataset === undefined ? <div className="map-viewport map-loading" role="status">جارٍ تحميل الخريطة…</div> :
     <MapWorkspace labels={labels ?? undefined} appearances={appearances ?? undefined} atlasCamera={atlas?.initialCamera}
-      journeyStory={playback && <JourneyStory playback={playback} hidden={browsingDetails || !!regionChoices}
+      onTerrainSettled={settleTerrain}
+      journeyStory={playback && <JourneyStorySlot playback={playback} hidden={browsingDetails || !!regionChoices}
         onEvent={event => chooseHistory({ collection: "events", id: event.id })} />}
       locationControl={{ active: false, records: timeline?.locations ?? noLocations, categoryRecords: records, styles: settings?.locationAppearance,
         aliases: dataset?.collections["location-names"], selectedId: selectedLocationInView ? selectedId : undefined,
         highlightedIds: placeHighlights, focus, onChoose: id => choose(id) }}
       regionControl={{ ...regionData, focus: regionFocus, language: regionLanguage, onChoose: chooseRegion }}
-      routeControl={{ lines: showRoutes ? routeData : emptyRouteLines, playback: showRoutes ? playback : undefined,
-        focus: routeFocus, onChoose: ids => browse("routes", ids) }} />}
+      routeControl={dataset ? { lines: routeData, playback, visible: showRoutes, onVisibility: setRouteVisibility,
+        focus: routeFocus, onChoose: ids => browse("routes", ids) } : undefined} />}
+    {prepareOffline && <Suspense><OfflineMapStatus /></Suspense>}
     {regionChoices && <section className="map-location-details" aria-label="اختيار إقليم تاريخي">
       <div className="map-location-actions">
         <h2 tabIndex={-1} ref={regionListHeading}>{regionChoices === "all" ? "اختيار إقليم تاريخي" : "أقاليم متداخلة"}</h2>
         <button type="button" className="map-action" onClick={closeRegion}>إغلاق قائمة الأقاليم</button>
       </div>
-      <RegionList matches={listed} filters={filters} language={regionLanguage} onChoose={id => chooseRegion([id])} />
+      <Suspense fallback={detailsLoading}><RegionList matches={listed} filters={filters} language={regionLanguage}
+        onChoose={id => chooseRegion([id])} /></Suspense>
     </section>}
-    {dataset && selectedRegion && <RegionDetails match={selectedRegion} dataset={dataset} filters={filteredRegion ? filters : {}}
-      language={regionLanguage} heading={regionHeading} onClose={closeRegion} onFocusBoundary={regionGeometry ? () => {
+    {dataset && selectedRegion && <Suspense fallback={detailsLoading}>
+      <RegionDetails match={selectedRegion} dataset={dataset} filters={filteredRegion ? filters : {}}
+      language={regionLanguage} heading={mountRegionHeading} onClose={closeRegion} onFocusBoundary={regionGeometry ? () => {
         const polygons = regionGeometry.type === "Polygon" ? [regionGeometry.coordinates] : regionGeometry.coordinates;
         setRegionFocus({ points: polygons.flatMap(polygon => polygon[0]) });
         document.querySelector<HTMLElement>(".map-canvas canvas")?.focus();
       } : undefined}>
       {!filteredRegion && <p>هذا الإقليم خارج نتائج الفترة الحالية.</p>}
-      {links && <RelatedHistory collection="regions" id={selectedRegion.record.id} links={links} onChoose={chooseHistory} timeline={relatedTimeline} />}
-    </RegionDetails>}
-    {dataset && selected && <LocationDetails record={selected} dataset={dataset} heading={detailsHeading} onClose={close}
+      {links && <Suspense><RelatedHistory collection="regions" id={selectedRegion.record.id} links={links}
+        onChoose={chooseHistory} timeline={relatedTimeline} /></Suspense>}
+    </RegionDetails></Suspense>}
+    {dataset && selected && <Suspense fallback={detailsLoading}><LocationDetails record={selected} dataset={dataset} heading={mountDetailsHeading} onClose={close}
       onFocus={geometry && locatable && selectedLocationInView ? () => {
         setFocus({ kind: "historical", geometry });
         document.querySelector<HTMLElement>(".map-canvas canvas")?.focus();
       } : undefined}>
       {!selectedLocationInView && <p>هذا الموقع خارج نتائج العرض الحالي.</p>}
-      {links && <RelatedHistory collection="locations" id={selected.id} links={links} onChoose={chooseHistory} timeline={relatedTimeline}
-        routes={mapRoutes.filter(route => index?.stopsByRoute.get(route.id)?.includes(selected.id))} />}
-    </LocationDetails>}
-    {dataset && links && timeline && historySelection && !selected && !selectedRegion && <HistoryPanel selection={historySelection}
-      dataset={dataset} links={links} heading={historyHeading} onClose={closeHistory}
+      {links && <Suspense><RelatedHistory collection="locations" id={selected.id} links={links} onChoose={chooseHistory} timeline={relatedTimeline}
+        routes={mapRoutes.filter(route => index?.stopsByRoute.get(route.id)?.includes(selected.id))} /></Suspense>}
+    </LocationDetails></Suspense>}
+    {dataset && links && timeline && historySelection && !selected && !selectedRegion &&
+      <Suspense fallback={detailsLoading}><HistoryPanel selection={historySelection}
+      dataset={dataset} links={links} heading={mountHistoryHeading} onClose={closeHistory}
       timeline={timeline} hasYear={!!year} onFocusRoute={selectedRoutePoints.length ? () => {
-        setShowRoutes(true);
+        setRouteVisibility(true);
         setRouteFocus({ points: selectedRoutePoints });
         document.querySelector<HTMLElement>(".map-canvas canvas")?.focus();
       } : undefined}
       onBack={history.length > 1 ? () => { setHistory(previous => previous.slice(0, -1)); focusHistory(); } : undefined}
-      navigation={navigation} />}
+      navigation={navigation} /></Suspense>}
     {timeline && year && <p className="map-region-status" role="status">
       <bdi>{timelineYearText(year)}</bdi> · الأحداث {timeline.events.length} · المسارات {timeline.routes.length} · المواقع {timeline.locations.length}
     </p>}

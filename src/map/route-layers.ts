@@ -15,24 +15,29 @@ const dashPatterns = {
 export function createRouteLayers(map: MapLibreMap) {
   map.addSource(sourceId, { type: "geojson", data: emptyRouteLines });
   const size = 24;
-  const image = new Uint8Array(size * size * 4);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const distance = Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2);
-    image[(y * size + x) * 4 + 3] = Math.max(0, Math.min(255, 192 - (distance - 5) * 32));
+  for (const stopped of [false, true]) {
+    const image = new Uint8Array(size * size * 4);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const dx = x + 0.5 - size / 2;
+      const dy = y + 0.5 - size / 2;
+      const distance = stopped ? Math.abs(Math.hypot(dx, dy) - 4.7) - 2
+        : Math.max(dy - 5, (Math.abs(dx) - (dy + 7) * 0.56) * 0.9);
+      image[(y * size + x) * 4 + 3] = Math.max(0, Math.min(255, 192 - distance * 32));
+    }
+    map.addImage(stopped ? `${markerImage}-stop` : markerImage, { width: size, height: size, data: image }, { sdf: true });
   }
-  map.addImage(markerImage, { width: size, height: size, data: image }, { sdf: true });
   const layers: string[] = [];
-  for (const [confidence, dash] of Object.entries(dashPatterns)) {
-    const id = `historical-route-${confidence}`;
-    const offset = ["get", "offset"] as const;
-    for (const casing of [true, false]) {
+  for (const casing of [true, false]) {
+    for (const [confidence, dash] of Object.entries(dashPatterns)) {
+      const id = `historical-route-${confidence}`;
       const layerId = casing ? `${id}-outline` : id;
       map.addLayer({ id: layerId, source: sourceId, type: "line",
         filter: ["all", ["==", ["geometry-type"], "LineString"], ["==", ["get", "confidence"], confidence]],
         layout: { "line-cap": "round", "line-join": "round",
           "line-sort-key": ["case", ["==", ["get", "journeyState"], "drawing"], 2, ["get", "selected"], 1, 0] },
-        paint: { "line-offset": [...offset], "line-color": casing ? "#ffffef" : ["get", "color"],
-          "line-width": ["case", ["==", ["get", "journeyState"], "drawing"], casing ? 9 : 5,
+        paint: { "line-offset": ["get", "offset"],
+          "line-color": casing ? ["case", ["==", ["get", "journeyState"], "drawing"], "#243b30", "#ffffef"] : ["get", "color"],
+          "line-width": ["case", ["==", ["get", "journeyState"], "drawing"], casing ? 10.5 : 6,
             ["get", "selected"], casing ? 7 : 4.5, casing ? 5 : 3],
           "line-opacity": ["case", ["==", ["get", "journeyState"], "completed"], 0.78, 1],
           ...(dash ? { "line-dasharray": dash } : {}) },
@@ -41,7 +46,8 @@ export function createRouteLayers(map: MapLibreMap) {
     }
   }
   map.addLayer({ id: markerLayer, source: sourceId, type: "symbol", filter: ["==", ["geometry-type"], "Point"],
-    layout: { "icon-image": markerImage, "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": 1,
+    layout: { "icon-image": ["case", ["boolean", ["get", "stopped"], false], `${markerImage}-stop`, markerImage],
+      "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": 1,
       "icon-rotation-alignment": "map", "icon-pitch-alignment": "map", "icon-rotate": ["get", "bearing"],
       "icon-offset": ["get", "iconOffset"] },
     paint: { "icon-color": ["get", "color"], "icon-halo-color": "#fffdfa", "icon-halo-width": 2 } });

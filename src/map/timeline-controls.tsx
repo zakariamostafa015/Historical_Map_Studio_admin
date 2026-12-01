@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { parseHistoricalYear, stepHistoricalYear, validHistoricalYear, type HistoricalCalendar, type HistoricalYear,
   type HistoricalYearSpan } from "../domain/historical-year";
 import { categoryNames, confidenceNames, historicalDateText } from "../domain/history-presentation";
@@ -24,6 +24,7 @@ export function TimelineControls({ calendar, year, bounds, projected, mode, face
 }) {
   const [draft, setDraft] = useState<{ source: HistoricalYear | undefined; value: string }>();
   const [error, setError] = useState(false);
+  const errorId = useId();
   const yearText = draft?.source === year ? draft?.value ?? (year ? String(year.year) : "") : year ? String(year.year) : "";
   const previous = year ? stepHistoricalYear(year.year, -1) : undefined;
   const next = year ? stepHistoricalYear(year.year, 1) : undefined;
@@ -55,6 +56,7 @@ export function TimelineControls({ calendar, year, bounds, projected, mode, face
       </label>
       <label>السنة
         <input value={yearText} placeholder="أي سنة" dir="ltr" autoComplete="off" aria-invalid={error}
+          aria-describedby={error ? errorId : undefined}
           onChange={event => { setDraft({ source: year, value: event.target.value }); setError(false); }} />
       </label>
       <button type="submit" className="map-action">تطبيق السنة</button>
@@ -62,7 +64,7 @@ export function TimelineControls({ calendar, year, bounds, projected, mode, face
         onClick={() => selectYear(previous)}>السنة السابقة</button>
       <button type="button" className="map-action" disabled={next === undefined || !bounds || next > bounds.last || !validHistoricalYear(next)}
         onClick={() => selectYear(next)}>السنة التالية</button>
-      {error && <p className="map-region-hint" role="alert">أدخل سنة صحيحة غير صفرية.</p>}
+      {error && <p id={errorId} className="map-region-hint" role="alert">أدخل سنة صحيحة غير صفرية.</p>}
       {bounds && <p className="map-region-hint">نطاق البيانات <bdi>{timelineYearText({ calendar, year: bounds.first })}</bdi>
         {" – "}<bdi>{timelineYearText({ calendar, year: bounds.last })}</bdi></p>}
     </form>

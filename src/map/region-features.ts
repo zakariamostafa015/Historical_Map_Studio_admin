@@ -6,6 +6,7 @@ import { collection, feature, polygonLabelAnchor } from "./location-features";
 export type RegionLabel = {
   id: string;
   name: RegionMatch["record"]["name"];
+  illustrativeAnchor?: boolean;
   anchor: Position;
   style: {
     color: string; size: number; fontWeight: number; opacity: number; haloColor: string; haloWidth: number;
@@ -44,7 +45,7 @@ export function regionFeatures(matches: RegionMatch[], styles: StudioRecord<"lab
     const maxZoom = Math.min(record.maxZoom, label?.maxZoom ?? 24);
     if (!opacity || minZoom > maxZoom) continue;
     const mapName = illustrative ? { ar: `${name.ar} · توضيحي`, en: `${name.en ?? name.ar} · Illustrative` } : name;
-    labels.push({ id, name: mapName, anchor, priority: label?.priority ?? 0, style: {
+    labels.push({ id, name: mapName, anchor, illustrativeAnchor: illustrative && !record.labelAnchor, priority: label?.priority ?? 0, style: {
       color: appearance?.labelColor ?? label?.color ?? "#3c4234", size: appearance?.labelSize ?? label?.size ?? 32,
       opacity, minZoom, maxZoom, fontWeight: label?.fontWeight ?? 600,
       haloColor: label?.haloColor ?? "#fff8e3", haloWidth: label?.haloWidth ?? 1.2,

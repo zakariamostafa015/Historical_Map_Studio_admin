@@ -166,7 +166,7 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
         return;
       }
       if (error.issues?.length) {
-        setNotice({ kind: "error", message: "تعذّرت العملية بسبب حقول غير صالحة.", issues: error.issues });
+        setNotice({ kind: "error", message: error.code === "invalid_record_input" ? error.message : "تعذّرت العملية بسبب حقول غير صالحة.", issues: error.issues });
         return;
       }
     }
@@ -285,6 +285,11 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     return statuses.get(entityKey(collection, id)) ?? "published";
   }
 
+  function savedRecordStatus(collection: ReviewDecision["target"]["collection"], id: string) {
+    const item = reviewItems.find(({ target }) => target.collection === collection && target.id === id);
+    return item ? decisions.get(reviewKey(item.target))?.status ?? "draft" : "published";
+  }
+
   async function rollbackPublication() {
     if (!draft.data || !writable || working || conflict || rollbackTarget === undefined || locked.current) return;
     if (!window.confirm("هل تريد استعادة النسخة المنشورة السابقة؟ ستبقى المسودة المحفوظة متاحة.")) return;
@@ -358,9 +363,9 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   }
 
   return {
-    dataset, confirmed, published: published.data, changes, writable, loadError,
+    dataset, confirmed, published: published.data, changes, writable, loadError, reportError: report,
     isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
-    evidence, reviewItems, decisions, pendingReviews, reviewEnabled, recordStatus, statuses, sharedImpactLabels,
+    evidence, reviewItems, decisions, pendingReviews, reviewEnabled, recordStatus, savedRecordStatus, statuses, sharedImpactLabels,
     review, previewImport, applyImport, restoreDraft,
     canSave: writable && !!working && !issues.length && !busy && !conflict,
     canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length &&

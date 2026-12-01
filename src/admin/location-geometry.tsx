@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { Position } from "../domain/data-values";
 import { formatCoordinates } from "../map/map-config";
 import { readLocationPoint, readLocationPolygon } from "./location-draft";
@@ -8,21 +9,22 @@ export function LocationPointFields({ label, value, onChange, onMap, onPreview }
   onMap: () => void; onPreview: (value: Position) => void;
 }) {
   const point = readLocationPoint(value.longitude, value.latitude);
-  const invalid = !!(value.longitude.trim() && value.latitude.trim()) && !point;
+  const invalid = !!(value.longitude.trim() || value.latitude.trim()) && !point;
+  const errorId = useId();
   return (
-    <fieldset className="admin-stack">
+    <fieldset className="admin-stack" data-studio-field="coordinates">
       <legend>{label} <bdi dir="ltr">WGS 84</bdi></legend>
       <div className="admin-style-fields">
         <label className="admin-field">خط الطول (شرق / غرب)
-          <input dir="ltr" inputMode="decimal" value={value.longitude} aria-invalid={invalid}
+          <input dir="ltr" inputMode="decimal" value={value.longitude} aria-invalid={invalid} aria-describedby={invalid ? errorId : undefined}
             onChange={event => onChange({ ...value, longitude: event.target.value })} />
         </label>
         <label className="admin-field">خط العرض (شمال / جنوب)
-          <input dir="ltr" inputMode="decimal" value={value.latitude} aria-invalid={invalid}
+          <input dir="ltr" inputMode="decimal" value={value.latitude} aria-invalid={invalid} aria-describedby={invalid ? errorId : undefined}
             onChange={event => onChange({ ...value, latitude: event.target.value })} />
         </label>
       </div>
-      {invalid && <p role="status" className="admin-field-error">تحقّق من الترتيب والنطاق. خط الطول ±180° وخط العرض ±90°.</p>}
+      {invalid && <p id={errorId} className="admin-field-error">أدخل الإحداثيين ضمن النطاق. خط الطول ±180° وخط العرض ±90°.</p>}
       {point && looksReversed(...point) && <p role="status" className="admin-note">النقطة خارج نطاق الخريطة الإقليمية. راجع ترتيب خط الطول والعرض.</p>}
       <div className="admin-actions">
         <button type="button" className="admin-button" onClick={onMap}>تحديد على الخريطة</button>
@@ -37,14 +39,16 @@ export function LocationAreaFields({ label, target, form, onChange, onMap, onPre
   onMap: (target: MapTarget) => void; onPreview: (geometry: NonNullable<ReturnType<typeof readLocationPolygon>>) => void;
 }) {
   const area = readLocationPolygon(form[target]);
+  const invalid = !!form[target].trim() && !area;
+  const help = useId();
   return (
     <fieldset className="admin-stack">
       <legend>{label}</legend>
-      <label className="admin-field">مضلع GeoJSON
-        <textarea dir="ltr" rows={3} value={form[target]} aria-invalid={!!form[target].trim() && !area}
+      <label className="admin-field" data-studio-field="coordinates">مضلع GeoJSON
+        <textarea dir="ltr" rows={3} value={form[target]} aria-invalid={invalid} aria-describedby={help}
           onChange={event => onChange({ ...form, [target]: event.target.value, dirty: true })} />
       </label>
-      <p className="admin-note">أدخل مضلعًا مغلقًا أو حدّد ثلاثة رؤوس أو أكثر على الخريطة.</p>
+      <p id={help} className={invalid ? "admin-field-error" : "admin-note"}>أدخل مضلعًا مغلقًا أو حدّد ثلاثة رؤوس أو أكثر على الخريطة.</p>
       <div className="admin-actions">
         <button type="button" className="admin-button" onClick={() => onMap(target)}>رسم مضلع على الخريطة</button>
         <button type="button" className="admin-button" disabled={!area} onClick={() => { if (area) onPreview(area); }}>معاينة المضلع</button>

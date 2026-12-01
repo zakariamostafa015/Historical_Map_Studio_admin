@@ -8,18 +8,19 @@ export type RouteLine = Feature<LineString, { routeId: string; confidence: Route
 export type RouteLines = FeatureCollection<LineString, RouteLine["properties"]>;
 export type RouteHandle = { id: string; point: Position; position: number };
 export type JourneyMarker = { id: string; personId: string; point: Position; direction: [Position, Position];
-  color: string; offset: number; stopped?: boolean };
-type JourneyPoint = Feature<Point, { routeId: string; personId: string; color: string; iconOffset: [number, number]; bearing: number }>;
+  color: string; offset: number; confidence: Route["confidence"]; stopped?: boolean };
+type JourneyPoint = Feature<Point, { routeId: string; personId: string; color: string; iconOffset: [number, number]; bearing: number;
+  confidence: Route["confidence"]; stopped: boolean }>;
 export type RouteMapData = FeatureCollection<LineString | Point, RouteLine["properties"] | JourneyPoint["properties"]>;
 export const emptyRouteLines: RouteLines = { type: "FeatureCollection", features: [] };
 
 export function routeMapData(lines: RouteLines, markers: readonly JourneyMarker[]): RouteMapData {
   if (!markers.length) return lines;
-  const features: JourneyPoint[] = markers.map(({ id, personId, point, direction: [from, to], color, offset }) => {
+  const features: JourneyPoint[] = markers.map(({ id, personId, point, direction: [from, to], color, offset, confidence, stopped }) => {
     const radians = Math.PI / 180;
     const north = (latitude: number) => Math.log(Math.tan(Math.PI / 4 + latitude * radians / 2));
     return { type: "Feature", id: `journey-marker:${id}`, geometry: { type: "Point", coordinates: point },
-      properties: { routeId: id, personId, color, iconOffset: [offset, 0],
+      properties: { routeId: id, personId, color, confidence, stopped: !!stopped, iconOffset: [offset, 0],
         bearing: Math.atan2((to[0] - from[0]) * radians, north(to[1]) - north(from[1])) / radians } };
   });
   return { type: "FeatureCollection", features: [...lines.features, ...features] };

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { EditorSection } from "./editor-section";
 import { canonicalJson, recordContent } from "../domain/data-transfer";
 import { historicalDateLabel, illustrativeBoundaryLabel, regionConfidence, type Region } from "../domain/regions";
 import type { StudioDataset } from "../domain/studio-data";
 import { requestStudio } from "../services/studio/client-transport";
+import { StudioDataError } from "../services/studio/data-error";
 import type { StudioSnapshot } from "../services/studio/protocol";
 import { LocationDateFields } from "./location-date";
 import { CitationChoices, LocationSourceFields } from "./location-evidence";
@@ -117,12 +119,13 @@ export function RegionEditor({ form, dataset, state, onChange, onMap, onReview, 
     }
   }
 
-  return <div className="admin-stack">
+  return <div className="admin-stack" data-studio-record={record.id}>
     {record.regionGroupId && <p className="admin-note">نسخة زمنية مستقلة ضمن مجموعة <bdi>{record.regionGroupId}</bdi></p>}
     {form.restoredRevision !== undefined && <p className="admin-note">معاينة استعادة المراجعة {form.restoredRevision}. راجعها قبل الحفظ.</p>}
+    <EditorSection title="هوية الإقليم وفترته" fields="name era confidence notes">
     <LocalizedFields label="اسم الإقليم" value={record.name} onChange={name => update({ name })} />
     <LocalizedFields label="العصر" value={record.era ?? emptyNames} onChange={era => update({ era: era.ar || era.en ? era : undefined })} />
-    <LocationDateFields label="الفترة التاريخية للإقليم" value={record.validDuring} onChange={value => update({ validDuring: value ?? unknownDate })} />
+    <LocationDateFields label="الفترة التاريخية للإقليم" field="validDuring" value={record.validDuring} onChange={value => update({ validDuring: value ?? unknownDate })} />
     <label className="admin-field">درجة الثقة
       <select value={record.confidence} onChange={event => update({ confidence: event.target.value as Region["confidence"] })}>
         {Object.entries(regionConfidence).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -130,7 +133,11 @@ export function RegionEditor({ form, dataset, state, onChange, onMap, onReview, 
     </label>
     <label className="admin-field">ملاحظات الإقليم<textarea value={record.notes?.ar ?? ""} dir="auto"
       onChange={event => update({ notes: event.target.value || record.notes?.en ? { ...record.notes, ar: event.target.value } : undefined })} /></label>
-    <RegionGeometry form={form} onChange={onChange} onMap={onMap} />
+    </EditorSection>
+    <EditorSection title="الحدود والتسميات" fields="geometry boundaryMode labelAnchor">
+      <RegionGeometry form={form} onChange={onChange} onMap={onMap} />
+    </EditorSection>
+    <EditorSection title="الأدلة ومراجعة الحدود" fields="citationIds boundaryEvidence illustrativeBoundary">
     <fieldset className="admin-stack">
       <legend>مصادر الأسماء والحدود</legend>
       <CitationChoices label="استشهادات الإقليم" citations={citations} value={record.citationIds} onChange={citationIds => update({ citationIds })} />
@@ -155,7 +162,8 @@ export function RegionEditor({ form, dataset, state, onChange, onMap, onReview, 
           record: { ...record, citationIds: [...record.citationIds, evidence.citation.id] },
         })} />
     </fieldset>
-    <details className="admin-change">
+    </EditorSection>
+    <details className="admin-change" data-studio-field="alternateNames">
       <summary>الأسماء التاريخية الأخرى ({record.alternateNames.length})</summary>
       <div className="admin-stack">
         {record.alternateNames.map((alias, index) => <fieldset className="admin-stack" key={index}>
@@ -202,12 +210,15 @@ export function RegionEditor({ form, dataset, state, onChange, onMap, onReview, 
       </div>
     </details>}
     {error && <p className="admin-field-error" role="alert">{error}</p>}
-    <div className="admin-actions">
+    <div className="admin-actions admin-primary-actions">
       <button type="button" className="admin-button admin-primary" disabled={state.busy || !!state.conflict} onClick={() => {
         setError("");
         try {
           if (state.stageRegion(materializeRegion(dataset, form))) onReview();
-        } catch (error) { setError(error instanceof Error ? error.message : "تعذّرت مراجعة الإقليم."); }
+        } catch (error) {
+          if (error instanceof StudioDataError) state.reportError(error);
+          else setError(error instanceof Error ? error.message : "تعذّرت مراجعة الإقليم.");
+        }
       }}>مراجعة وحفظ الإقليم</button>
       {onPeriod && <button type="button" className="admin-button" onClick={onPeriod}>إضافة نسخة لفترة أخرى</button>}
       <button type="button" className="admin-button" onClick={onCancel}>إغلاق محرر الإقليم</button>

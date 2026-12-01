@@ -3,6 +3,7 @@ import { canonicalJson } from "../domain/data-transfer";
 import { recordSchemas, type StudioDataset } from "../domain/studio-data";
 import { cameraBounds } from "../map/map-config";
 import type { PlaceCandidate } from "../services/places/search";
+import { recordInputError } from "../services/studio/data-error";
 import {
   applyLocationUpdate, gazetteerEvidence, newLocation, readDecimal, readLocationPoint, readLocationPolygon,
   type Location, type LocationAlias, type LocationEvidence, type LocationSourceDraft,
@@ -87,10 +88,13 @@ export function formGeometry(form: LocationForm): Location["geometry"] {
 export const emptyModernReference: NonNullable<Location["modernReference"]> = { name: { ar: "" }, centroid: null, citationIds: [] };
 
 export function materializeLocation(dataset: StudioDataset, form: LocationForm): StudioDataset {
+  function invalid(path: string[], message: string): never {
+    throw recordInputError("locations", form.record.id, [{ path, message, code: "invalid_location" }], message);
+  }
   const geometry = formGeometry(form);
   const geometryChanged = canonicalJson(geometry) !== canonicalJson(form.record.geometry);
-  if (form.shape === "point" && !geometry) throw new Error("أدخل خط طول وعرض صالحين بالترتيب الموضح.");
-  if (form.shape === "area" && !geometry) throw new Error("أدخل مضلعًا مغلقًا وصالحًا للموقع.");
+  if (form.shape === "point" && !geometry) invalid(["geometry", "coordinates"], "أدخل خط طول وعرض صالحين بالترتيب الموضح.");
+  if (form.shape === "area" && !geometry) invalid(["geometry", "coordinates"], "أدخل مضلعًا مغلقًا وصالحًا للموقع.");
   const area = form.uncertainty.trim() ? readLocationPolygon(form.uncertainty) : null;
   if (area === undefined) throw new Error("أدخل مضلع عدم يقين مغلقًا وصالحًا.");
   const radius = form.radius.trim() ? readDecimal(form.radius) : null;
@@ -105,7 +109,7 @@ export function materializeLocation(dataset: StudioDataset, form: LocationForm):
   const provenance = form.record.coordinateProvenance;
   const existing = dataset.collections.locations.find(location => location.id === form.record.id);
   const accuracyChanged = form.record.accuracy !== existing?.accuracy;
-  if (geometry && !provenance?.description.trim()) throw new Error("صف مصدر الإحداثيات التاريخية.");
+  if (geometry && !provenance?.description.trim()) invalid(["coordinateProvenance", "description"], "صف مصدر الإحداثيات التاريخية.");
   if (geometry && (geometryChanged || accuracyChanged) && form.record.accuracy === "unknown") throw new Error("حدّد دقة الهندسة التاريخية.");
   const modernCitationIds = form.modernEnabled ? modern.citationIds : [];
   const modernOnly = (id: string) => id.startsWith("gazetteer-reference-") &&
@@ -121,10 +125,11 @@ export function materializeLocation(dataset: StudioDataset, form: LocationForm):
     modernReference: form.modernEnabled ? { ...modern, centroid: modernCoordinates ? { type: "Point", coordinates: modernCoordinates } : null } : null,
     coordinateProvenance: provenance?.description.trim() ? provenance : null,
   });
-  if (!parsed.success) throw new Error("أدخل اسم الموقع بالعربية وتحقق من البيانات المطلوبة.");
+  if (!parsed.success) throw recordInputError("locations", form.record.id, parsed.error.issues);
   const aliases = form.aliases.map(alias => ({ ...alias, name: alias.name.trim() }));
-  if (aliases.some(alias => !recordSchemas["location-names"].safeParse(alias).success)) {
-    throw new Error("أكمل الاسم البديل ولغته ونظام كتابته.");
+  for (const alias of aliases) {
+    const result = recordSchemas["location-names"].safeParse(alias);
+    if (!result.success) throw recordInputError("location-names", alias.id, result.error.issues, "أكمل الاسم البديل ولغته ونظام كتابته.");
   }
   return applyLocationUpdate(dataset, { location: parsed.data, aliases, evidence: form.evidence });
 }
