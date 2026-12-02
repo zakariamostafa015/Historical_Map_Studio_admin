@@ -43,7 +43,8 @@ function VertexList({ legId, vertices, dataset, onChange, onMap, onSplit }: {
       <button type="button" className="admin-button" onClick={() => onChange([...vertices, newVertex()])}>إضافة رأس بالإحداثيات</button>
       <button type="button" className="admin-button" onClick={() => onMap({ legId })}>إضافة وتحريك الرؤوس على الخريطة</button>
     </div>
-    {vertices.map((vertex, i) => <div key={vertex.record.id} className="admin-stack admin-detail-group">
+    {vertices.map((vertex, i) => <div key={vertex.record.id} className="admin-stack admin-detail-group" data-studio-record={vertex.record.id}
+      data-studio-related={"route-waypoints:" + vertex.record.id}>
       <div className="admin-actions">
         <strong>الرأس {i + 1}</strong>
         {vertex.record.locationId && <span><bdi>{dataset.collections.locations.find(row => row.id === vertex.record.locationId)?.name.ar}</bdi></span>}

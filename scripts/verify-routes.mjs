@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { approveFixture, approveInAdmin } from "./editorial-qa.mjs";
+import { approveFixture, approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
 import { spawn } from "node:child_process";
 import { access, mkdir, realpath, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -80,10 +80,8 @@ async function pageHealth(page) {
 }
 
 async function openRoute(page, name) {
-  const browserPanel = page.locator("#admin-browser");
-  if (!(await browserPanel.isVisible())) await button(page, "السجلات").click();
-  await button(browserPanel, "المسارات").click();
-  await button(browserPanel, name).click();
+  const browserPanel = await openAdminScope(page, "routes");
+  await browserPanel.getByText(name, { exact: true }).click();
   await inspector(page).getByRole("heading", { name: "محرر المسار" }).waitFor();
 }
 
@@ -227,9 +225,7 @@ async function mobileEditor(width, height) {
 }
 
 async function importRoute(page) {
-  const browserPanel = page.locator("#admin-browser");
-  if (!(await browserPanel.isVisible())) await button(page, "السجلات").click();
-  await button(browserPanel, "المسارات").click();
+  const browserPanel = await openAdminScope(page, "routes", { actions: true });
   await button(browserPanel, "إضافة مسار").click();
   const panel = inspector(page);
   const title = "مسار GeoJSON في اختبار المتصفح";

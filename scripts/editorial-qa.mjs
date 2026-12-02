@@ -28,3 +28,19 @@ export async function approveFixture(draft, published, run) {
   return run({ operation: "review", baseRevision: submitted.workspaceRevision, targets, reviewer, decision: "approve",
     checklistConfirmed: true });
 }
+
+export async function openAdminScope(page, collection, { actions = false } = {}) {
+  const records = page.locator("#admin-browser");
+  if (!await records.isVisible()) {
+    const results = page.getByRole("button", { name: /^(العودة إلى|إظهار) نتائج البحث$/ });
+    if (await results.isVisible()) await results.click();
+    else await page.getByRole("navigation", { name: "مساحات الإدارة" }).getByRole("button", { name: "السجلات", exact: true }).click();
+  }
+  await records.getByLabel("المجموعة").selectOption(collection);
+  await records.getByRole("searchbox").clear();
+  if (actions) {
+    const summary = records.getByText("إضافة وأدوات", { exact: true });
+    if (!await summary.evaluate(element => element.parentElement.open)) await summary.click();
+  }
+  return records;
+}

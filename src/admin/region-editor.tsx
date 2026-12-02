@@ -73,8 +73,8 @@ function RegionStyle({ record, dataset, onChange }: {
   </details>;
 }
 
-export function RegionEditor({ form, dataset, state, onChange, onMap, onReview, onCancel, onPeriod, onRestore }: {
-  form: RegionForm; dataset: StudioDataset; state: AdminDraft; onChange: (form: RegionForm) => void;
+export function RegionEditor({ form, dataset, base, state, onChange, onMap, onReview, onCancel, onPeriod, onRestore }: {
+  form: RegionForm; dataset: StudioDataset; base?: StudioDataset; state: AdminDraft; onChange: (form: RegionForm) => void;
   onMap: (target: RegionMapTarget) => void; onReview: () => void; onCancel: () => void;
   onPeriod?: () => void; onRestore: (record: Region, revision: number, from: RegionForm) => void;
 }) {
@@ -214,14 +214,14 @@ export function RegionEditor({ form, dataset, state, onChange, onMap, onReview, 
       <button type="button" className="admin-button admin-primary" disabled={state.busy || !!state.conflict} onClick={() => {
         setError("");
         try {
-          if (state.stageRegion(materializeRegion(dataset, form))) onReview();
+          if (state.stageRegion(materializeRegion(base ?? dataset, form), base)) onReview();
         } catch (error) {
           if (error instanceof StudioDataError) state.reportError(error);
           else setError(error instanceof Error ? error.message : "تعذّرت مراجعة الإقليم.");
         }
       }}>مراجعة وحفظ الإقليم</button>
       {onPeriod && <button type="button" className="admin-button" onClick={onPeriod}>إضافة نسخة لفترة أخرى</button>}
-      <button type="button" className="admin-button" onClick={onCancel}>إغلاق محرر الإقليم</button>
+      <button type="button" className="admin-button" onClick={onCancel}>{form.dirty ? "تجاهل تعديلات الإقليم" : "إغلاق محرر الإقليم"}</button>
     </div>
   </div>;
 }

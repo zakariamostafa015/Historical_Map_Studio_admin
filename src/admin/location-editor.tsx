@@ -75,8 +75,8 @@ function LocationDuplicates({ dataset, form, state, onReview }: {
   );
 }
 
-export function LocationEditor({ form, dataset, state, onChange, onReview, onMap, onPreview, onMapPreview, onCancel, favorite, onFavorite }: {
-  form: LocationForm; dataset: StudioDataset; state: AdminDraft; onChange: (form: LocationForm) => void;
+export function LocationEditor({ form, dataset, base, state, onChange, onReview, onMap, onPreview, onMapPreview, onCancel, favorite, onFavorite }: {
+  form: LocationForm; dataset: StudioDataset; base?: StudioDataset; state: AdminDraft; onChange: (form: LocationForm) => void;
   onReview: () => void; onMap: (target: MapTarget) => void; onPreview: (preview: LocationPreview) => void;
   onCancel: () => void; favorite?: boolean; onFavorite?: () => void;
   onMapPreview?: () => void;
@@ -120,8 +120,8 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
 
   function review() {
     try {
-      const next = materializeLocation(dataset, form);
-      if (state.stageLocation(next)) { setError(""); onReview(); }
+      const next = materializeLocation(base ?? dataset, form);
+      if (state.stageLocation(next, base)) { setError(""); onReview(); }
     } catch (error) {
       if (error instanceof StudioDataError) { setError(""); state.reportError(error); }
       else setError(error instanceof Error ? error.message : "تعذّرت مراجعة الموقع.");
@@ -228,7 +228,7 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
             {form.aliases.map((alias, index) => {
               const changeAlias = (changes: Partial<typeof alias>) => onChange({ ...form, dirty: true,
                 aliases: form.aliases.map(row => row.id === alias.id ? { ...row, ...changes } : row) });
-              return <fieldset key={alias.id} className="admin-stack admin-change" data-studio-record={alias.id}>
+              return <fieldset key={alias.id} className="admin-stack admin-change" data-studio-record={alias.id} data-studio-related={"location-names:" + alias.id}>
                 <legend>اسم بديل {index + 1}</legend>
                 <label className="admin-field">الاسم البديل<input data-studio-field="name" value={alias.name} dir="auto" onChange={event => changeAlias({ name: event.target.value })} /></label>
                 <div className="admin-style-fields">
@@ -280,7 +280,7 @@ export function LocationEditor({ form, dataset, state, onChange, onReview, onMap
       <div className="admin-actions admin-primary-actions">
         <button type="submit" className="admin-button admin-primary" disabled={!form.dirty || state.busy || !!state.conflict}>مراجعة وحفظ الموقع</button>
         {onMapPreview && <button type="button" className="admin-button" onClick={onMapPreview}>عرض معاينة الخريطة</button>}
-        <button type="button" className="admin-button" onClick={onCancel}>إغلاق محرر الموقع</button>
+        <button type="button" className="admin-button" onClick={onCancel}>{form.dirty ? "تجاهل تعديلات الموقع" : "إغلاق محرر الموقع"}</button>
       </div>
     </form>
   );

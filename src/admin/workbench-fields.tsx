@@ -78,7 +78,8 @@ export function MediaChoices({ dataset, value, onChange }: {
 
 type Relation = Pick<StudioRecord<"event-participants">, "id" | "role" | "citationIds">;
 
-export function RelationFields<T extends Relation>({ title, addLabel, rows, onChange, create, dataset, children }: {
+export function RelationFields<T extends Relation>({ collection, title, addLabel, rows, onChange, create, dataset, children }: {
+  collection: "event-participants" | "event-locations" | "person-locations";
   title: string; addLabel: string; rows: T[]; onChange: (rows: T[]) => void; create: () => T;
   dataset: StudioDataset; children: (row: T, update: (values: Partial<T>) => void) => ReactNode;
 }) {
@@ -86,7 +87,8 @@ export function RelationFields<T extends Relation>({ title, addLabel, rows, onCh
     <legend>{title}</legend>
     {rows.map((row, index) => {
       const update = (values: Partial<T>) => onChange(rows.map(item => item.id === row.id ? { ...row, ...values } : item));
-      return <fieldset key={row.id} className="admin-stack admin-detail-group">
+      return <fieldset key={row.id} className="admin-stack admin-detail-group" data-studio-record={row.id}
+        data-studio-related={collection + ":" + row.id}>
         <legend>{title} {index + 1}</legend>
         {children(row, update)}
         <TextField label="معرّف الدور" ltr value={row.role} required onChange={role => update({ role } as Partial<T>)} />

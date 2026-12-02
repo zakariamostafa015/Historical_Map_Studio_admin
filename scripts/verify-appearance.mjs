@@ -20,10 +20,9 @@ const camera = page => viewport(page).evaluate(element => [element.dataset.cente
 const shown = (page, index) => page.locator(`.map-label-preview [data-sample="${index}"]`);
 
 async function openStyles(page) {
-  await button(page, "السجلات").click();
-  await button(page.locator("#admin-browser"), "الأنماط").click();
+  await button(page, "الخريطة").click();
+  await button(page, "الأنماط").click();
   await button(inspector(page), "مظهر الخريطة").waitFor();
-  if (page.viewportSize().width > 959) await button(page, "السجلات").click();
 }
 
 async function snapshot(page, kind) {
@@ -203,7 +202,7 @@ async function mobileProposal(width, height) {
     const initial = await size.inputValue();
     await size.press("ArrowRight");
     assert.notEqual(await size.inputValue(), initial);
-    assert.equal(await page.locator("dialog:modal").count(), 1);
+    assert.equal(await page.locator(".admin-map").isVisible(), false);
     await page.screenshot({ path: join(output, `mobile-editor-${width}.png`) });
     await button(inspector(page), "عرض المعاينة على الخريطة").tap();
     await button(page, "العودة إلى الأنماط").waitFor();

@@ -6,21 +6,24 @@ import { illustrativeRouteWarning, routeIndex, routeInterpretationNames, type Ro
 import { oceanAreas } from "../domain/route-water";
 import type { StudioDataset } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
-import { EditorSection } from "./editor-section";
+import { EditorSection, type RelatedRecordFocus } from "./editor-section";
 import { RouteImport } from "./route-import";
 import { LegFields, moveItem, optionalRouteText } from "./route-leg-fields";
 import { assembleRoute, editSharedLeg, forkSegment, linkSharedLeg, mergeSegments, newRouteEvent, newSegment, promoteSegment, reverseRoute,
   reverseSegment, splitSegment, type RouteForm, type RouteMapTarget, type SharedLegForm } from "./route-form";
 import { ClaimChoices, ConfidenceField, LocalizedFields, OptionsField, ReferenceField, SourceDate } from "./workbench-fields";
 
-export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, onReview, onVariant, onDelete, onFit,
+export function RouteEditor({ form, dataset, related, saved, onChange, onMap, onStage, onReview, onVariant, onDelete, onFit,
   onUndo, onRedo, disabled, dirty }: {
+  related?: RelatedRecordFocus;
   form: RouteForm; dataset: StudioDataset; saved?: StudioDataset; disabled: boolean; dirty: boolean;
   onChange: (form: RouteForm) => void; onMap: (target: RouteMapTarget) => void; onStage: () => void;
   onReview: () => void;
   onVariant?: () => void; onDelete?: () => void; onFit?: () => void; onUndo?: () => void; onRedo?: () => void;
 }) {
-  const [activeId, setActiveId] = useState("");
+  const [choice, setChoice] = useState<{ id: string; related?: RelatedRecordFocus }>();
+  const activeId = choice && choice.related === related ? choice.id : related?.legId;
+  const setActiveId = (id: string) => setChoice({ id, related });
   const [sharedId, setSharedId] = useState("");
   const [ocean, setOcean] = useState<Area[] | null>();
   const [exportError, setExportError] = useState("");
@@ -32,6 +35,8 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
     ...form.shared.map(item => item.record)];
   const sharedRecord = active?.record.sharedLegId ? shared.find(item => item.id === active.record.sharedLegId) : undefined;
   const sharedDraft = sharedRecord && form.shared.find(item => item.record.id === sharedRecord.id);
+  const sharedView = sharedDraft ?? (sharedRecord && related?.sharedId === sharedRecord.id && active?.record.id === related.legId
+    ? editSharedLeg(dataset, sharedRecord) : undefined);
   const illustrative = route.interpretation === "illustrative" || route.confidence === "illustrative";
   const people = rows.characters.map(row => ({ id: row.id, label: row.name.ar }));
   const places = new Map(rows.locations.map(row => [row.id, row.name.ar]));
@@ -151,7 +156,7 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
       {!!legs.length && <ReferenceField label="تحرير مرحلة" value={active?.record.id ?? ""}
         options={legs.map(({ record }, i) => ({ id: record.id, label: `${i + 1}. ${places.get(record.startLocationId) ?? "—"} ← ${places.get(record.endLocationId) ?? "—"}` }))}
         onChange={setActiveId} />}
-      {active && <fieldset className="admin-stack admin-detail-group" data-studio-record={active.record.id}
+      {active && <fieldset className="admin-stack admin-detail-group" data-studio-record={active.record.id} data-studio-related={"route-segments:" + active.record.id}
         data-studio-field="geometry startLocationId endLocationId citationIds" key={active.record.id}>
         <legend>المرحلة {index + 1}</legend>
         <div className="admin-actions">
@@ -185,13 +190,14 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
                   shared: form.shared.filter(item => item.record.id !== sharedRecord.id) });
               }}>فصل المرحلة إلى نسخة مستقلة</button>
           </div>
-          {sharedDraft && <fieldset className="admin-stack admin-detail-group">
+          {sharedView && <fieldset className="admin-stack admin-detail-group" data-studio-record={sharedView.record.id}
+            data-studio-related={"shared-route-legs:" + sharedView.record.id}>
             <legend>أصل المرحلة المشتركة</legend>
             <p>يعرض قسم التغييرات الرحلات والشخصيات المتأثرة لتأكيد التعديل قبل الحفظ.</p>
-            <LocalizedFields label="اسم المرحلة المشتركة" value={sharedDraft.record.title}
-              onChange={title => updateShared({ ...sharedDraft, record: { ...sharedDraft.record, title } })} />
-            <LegFields leg={sharedDraft.record} vertices={sharedDraft.vertices} dataset={dataset} ocean={ocean} onMap={onMap} lockedStops
-              onChange={record => updateShared({ ...sharedDraft, record })} onVertices={vertices => updateShared({ ...sharedDraft, vertices })} />
+            <LocalizedFields label="اسم المرحلة المشتركة" value={sharedView.record.title}
+              onChange={title => updateShared({ ...sharedView, record: { ...sharedView.record, title } })} />
+            <LegFields leg={sharedView.record} vertices={sharedView.vertices} dataset={dataset} ocean={ocean} onMap={target => { if (!sharedDraft) updateShared(sharedView); onMap(target); }} lockedStops
+              onChange={record => updateShared({ ...sharedView, record })} onVertices={vertices => updateShared({ ...sharedView, vertices })} />
           </fieldset>}
           {sharedRecord.confidence === "illustrative" && sharedRecord.status === "drawn" && review("shared-route-legs", sharedRecord.id)}
         </> : <>
@@ -215,7 +221,8 @@ export function RouteEditor({ form, dataset, saved, onChange, onMap, onStage, on
       <legend>الأحداث المرتبطة</legend>
       {form.links.map(link => {
         const change = (values: Partial<typeof link>) => onChange({ ...form, links: form.links.map(item => item.id === link.id ? { ...item, ...values } : item) });
-        return <div key={link.id} className="admin-stack admin-detail-group">
+        return <div key={link.id} className="admin-stack admin-detail-group" data-studio-record={link.id}
+          data-studio-related={"route-event-links:" + link.id}>
           <ReferenceField label="الحدث" value={link.eventId} options={rows.events.map(event => ({ id: event.id, label: event.title.ar }))}
             onChange={eventId => change({ eventId })} />
           <ClaimChoices dataset={dataset} label="استشهادات ارتباط الحدث بالمسار" ids={link.citationIds} onChange={citationIds => change({ citationIds })} />

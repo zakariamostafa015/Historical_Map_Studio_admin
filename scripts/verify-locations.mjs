@@ -1,3 +1,4 @@
+import { openAdminScope } from "./editorial-qa.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -44,17 +45,13 @@ async function snapshot(page, kind = "draft") {
 }
 
 async function openLocations(page) {
-  const list = page.locator("#admin-browser");
-  if (!await list.isVisible()) await button(page, "السجلات").click();
-  await button(list, "المواقع").click();
-  return list;
+  return openAdminScope(page, "locations");
 }
 
 async function newLocation(page, name) {
-  const list = await openLocations(page);
+  const list = await openAdminScope(page, "locations", { actions: true });
   await button(list, "إضافة موقع").click();
   await inspector(page).getByLabel("اسم الموقع بالعربية", { exact: true }).fill(name);
-  if (page.viewportSize().width > 959) await button(page, "السجلات").click();
 }
 
 async function confirmReference(page, query, label) {
@@ -171,6 +168,7 @@ async function desktop() {
     await list.getByLabel("البحث في السجلات").fill("مكة للتجربة");
     await list.getByRole("button", { name: /مكة التجريبية/ }).click();
     assert.equal(await inspector(page).getByLabel("اسم الموقع بالعربية", { exact: true }).inputValue(), "مكة التجريبية");
+    await openLocations(page);
     await list.getByLabel("البحث في السجلات").fill("موضع تجريبي مجهول");
     await list.getByRole("button", { name: /موضع تجريبي مجهول.*الموضع غير معروف/ }).waitFor();
 

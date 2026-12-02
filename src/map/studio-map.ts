@@ -185,7 +185,10 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   map.addControl(new NavigationControl(), "top-left");
   let resizeFrame = 0;
   const resize = new ResizeObserver(() => {
-    if (!resizeFrame) resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; if (!removed) map.resize(); });
+    if (!resizeFrame) resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      if (!removed && container.clientWidth > 0 && container.clientHeight > 0) map.resize();
+    });
   });
   resize.observe(container);
   map.on("error", scheduleRasterReport);

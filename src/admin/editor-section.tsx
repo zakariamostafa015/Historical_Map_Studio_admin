@@ -3,6 +3,8 @@ import type { DataIssue } from "../domain/data-validation";
 import type { StudioRecord } from "../domain/studio-data";
 import { editorialLabels } from "./admin-entities";
 
+export type RelatedRecordFocus = { key: string; legId?: string; sharedId?: string };
+
 export function EditorSection({ title, fields, children }: { title: string; fields?: string; children: ReactNode }) {
   return <details className="admin-change admin-editor-section" data-studio-field={fields} open>
     <summary>{title}</summary><div className="admin-stack">{children}</div>

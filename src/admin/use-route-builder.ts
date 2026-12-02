@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, type SetStateAction } from "react";
 import type { Position } from "../domain/data-values";
 import type { StudioDataset } from "../domain/studio-data";
 import { routeIndex, routeLegs } from "../domain/routes";
@@ -7,21 +7,15 @@ import { emptyRouteLines, routeFeatures } from "../map/route-features";
 import { assembleRoute, setRouteMapPoint, vertexPosition, type RouteForm, type RouteMapTarget } from "./route-form";
 
 type History = { versions: RouteForm[]; index: number };
+export type RouteEditState = { history?: History; target?: RouteMapTarget; error?: string };
 
-export function useRouteBuilder(previewDataset: StudioDataset | undefined, enabled: boolean, working: boolean) {
-  const [history, setHistory] = useState<History>();
-  const [target, setTarget] = useState<RouteMapTarget>();
+export function useRouteBuilder(previewDataset: StudioDataset | undefined, enabled: boolean, working: boolean,
+  editState: RouteEditState | undefined, change: (action: SetStateAction<RouteEditState | undefined>) => void, captureActive: boolean) {
+  const { history, target: pendingTarget, error } = editState ?? {};
+  const target = captureActive ? pendingTarget : undefined;
   const [focus, setFocus] = useState<{ points: Position[] }>();
-  const [error, setError] = useState("");
   const form = history?.versions[history.index];
   const dirty = !!history && history.index > 0;
-
-  useEffect(() => {
-    if (!dirty) return;
-    function guard(event: BeforeUnloadEvent) { event.preventDefault(); }
-    window.addEventListener("beforeunload", guard);
-    return () => window.removeEventListener("beforeunload", guard);
-  }, [dirty]);
 
   const display = useMemo(() => previewDataset && working && form && enabled ? assembleRoute(previewDataset, form) : previewDataset,
     [previewDataset, working, form, enabled]);
@@ -44,21 +38,26 @@ export function useRouteBuilder(previewDataset: StudioDataset | undefined, enabl
     return point ? [{ id: vertex.record.id, point, position: i + 1 }] : [];
   }) : [], [activeLeg]);
 
-  function reset(form?: RouteForm) {
-    setHistory(form ? { versions: [form], index: 0 } : undefined);
-    setTarget(undefined);
-    setFocus(undefined);
-    setError("");
+  function setTarget(next?: RouteMapTarget) {
+    change(previous => ({ ...previous, target: next }));
   }
-  function edit(change: RouteForm | ((form: RouteForm) => RouteForm)) {
-    setHistory(previous => {
-      if (!previous) return previous;
-      const candidate = typeof change === "function" ? change(previous.versions[previous.index]) : change;
-      return { versions: [...previous.versions.slice(0, previous.index + 1), candidate], index: previous.index + 1 };
+  function edit(update: RouteForm | ((form: RouteForm) => RouteForm)) {
+    change(previous => {
+      const current = previous?.history;
+      if (!current) return previous;
+      const candidate = typeof update === "function" ? update(current.versions[current.index]) : update;
+      return { ...previous, history: { versions: [...current.versions.slice(0, current.index + 1), candidate], index: current.index + 1 } };
     });
   }
   function step(amount: number) {
-    setHistory(previous => previous && { ...previous, index: Math.max(0, Math.min(previous.index + amount, previous.versions.length - 1)) });
+    change(previous => {
+      const current = previous?.history;
+      if (!current) return previous;
+      return { ...previous, history: { ...current, index: Math.max(0, Math.min(current.index + amount, current.versions.length - 1)) } };
+    });
+  }
+  function setError(next: string) {
+    change(previous => ({ ...previous, error: next }));
   }
   function capture(target: RouteMapTarget, point: Position) {
     if (!inLocationMap(point)) { setError("النقطة خارج نطاق العرض. أدخل إحداثياتها في المحرر."); return false; }
@@ -67,7 +66,7 @@ export function useRouteBuilder(previewDataset: StudioDataset | undefined, enabl
     return true;
   }
 
-  return { form, dirty, reset, edit, target, setTarget, error, display, lines, focus, handles,
+  return { form, dirty, clearFocus: () => setFocus(undefined), edit, target, setTarget, error, display, lines, focus, handles,
     fit: points.length > 0 ? () => setFocus({ points }) : undefined, capture,
     undo: history && history.index > 0 ? () => step(-1) : undefined,
     redo: history && history.index < history.versions.length - 1 ? () => step(1) : undefined,

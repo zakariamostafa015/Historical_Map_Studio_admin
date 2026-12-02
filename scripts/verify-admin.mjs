@@ -61,16 +61,15 @@ async function verifyReady(page, origin) {
 }
 
 async function ensurePicker(page) {
-  if (!await picker(page).count()) await button(page, "السجلات").click();
+  if (!await picker(page).isVisible()) await button(page, "السجلات").click();
   await picker(page).getByRole("searchbox").waitFor();
 }
 
 async function chooseMap(page) {
   await ensurePicker(page);
-  await button(picker(page), "خرائط الأساس").click();
+  await picker(page).getByLabel("المجموعة").selectOption("maps");
   await picker(page).getByRole("searchbox").fill(mapId);
-  await page.waitForFunction(() => document.querySelectorAll("#admin-browser .admin-result").length === 1);
-  await picker(page).locator(".admin-result").click();
+  await picker(page).locator('[data-result-key="maps:' + mapId + '"]').click();
   await arabicName(page).waitFor();
 }
 
@@ -119,6 +118,7 @@ async function verifyLocalEditing() {
     await page.getByRole("link", { name: "الإدارة", exact: true }).click();
     await verifyReady(page, local);
     assert.ok(await page.locator("html.mdl-js").count());
+    await button(page, "الخريطة").click();
     const ratio = await page.locator(".map-viewport").evaluate(element => {
       const { top } = document.querySelector("main").getBoundingClientRect();
       const map = element.getBoundingClientRect();
@@ -146,8 +146,11 @@ async function verifyLocalEditing() {
     assert.equal(await arabicName(page).inputValue(), mapRecord(baseline.dataset).label.ar);
     assert.ok(await inspector(page).getByLabel("المصدر المرتبط").isVisible());
     await button(page, "المفضلة").click();
+    await ensurePicker(page);
+    await picker(page).getByText("عوامل التصفية", { exact: true }).click();
     await picker(page).getByLabel("عرض السجلات").selectOption("favorites");
     assert.equal(await picker(page).locator(".admin-result").count(), 1);
+    await picker(page).locator(".admin-result").click();
     await arabicName(page).fill("  ");
     await waitText(page, "أدخل اسمًا بالعربية.");
     assert.ok(await button(page, "حفظ المسودة").isDisabled());
@@ -205,16 +208,20 @@ async function verifyLocalEditing() {
     await button(page, "حفظ المسودة").click();
     await waitText(page, "حُفظت المسودة محليًا.");
     assert.equal(await button(page, "المفضلة").getAttribute("aria-pressed"), "true");
+    await ensurePicker(page);
+    await picker(page).getByText("عوامل التصفية", { exact: true }).click();
     await picker(page).getByLabel("عرض السجلات").selectOption("recent");
     assert.equal(await picker(page).locator(".admin-result").count(), 1);
     await picker(page).getByRole("checkbox", { name: "المسودات فقط" }).check();
     assert.equal(await picker(page).locator(".admin-result").count(), 1);
-    await button(picker(page), "المعاينة").click();
+    await button(page, "الخريطة").click();
+    await button(page, "المعاينة").click();
     await inspector(page).getByRole("radio", { name: "النسخة المنشورة" }).check();
     await button(page, mapRecord(baseline.dataset).label.ar).waitFor();
     await inspector(page).getByRole("radio", { name: "نسخة العمل" }).check();
     await button(page, localLabel).waitFor();
 
+    await button(page, "المراجعة").click();
     await button(page, "التغييرات").click();
     await approveInAdmin(page);
     await respondToDialog(page, "confirm", true, () => button(page, "نشر المسودة").click());
@@ -226,10 +233,12 @@ async function verifyLocalEditing() {
     const afterOther = { ...published.dataset.collections, maps: published.dataset.collections.maps.filter(map => map.id !== mapId) };
     assert.deepEqual(afterOther, beforeOther);
     await page.getByRole("link", { name: "الخريطة", exact: true }).click();
+    await button(page, "إعدادات الخريطة").click();
     await button(page, localLabel).waitFor();
     assert.equal(await button(page, localLabel).getAttribute("title"), publishedEnglish);
 
     await page.goto(`${local}/admin`);
+    await verifyReady(page, local);
     await chooseMap(page);
     await arabicName(page).fill("تعديل سيتم تجاهله");
     await button(page, "مراجعة التغييرات").click();
@@ -251,7 +260,18 @@ async function verifyProduction(width, height) {
   let locationCalls = 0;
   const writes = [];
   const workers = [];
+  let resolveProposal;
+  let proposalsWithoutFile = 0;
   try {
+    await context.exposeBinding("reportStudioProposal", (_source, proposal) => resolveProposal?.(proposal));
+    await context.addInitScript(() => {
+      document.addEventListener("click", event => {
+        const link = event.target instanceof HTMLAnchorElement ? event.target : null;
+        if (!link?.download || !link.href.startsWith("blob:")) return;
+        void fetch(link.href).then(response => response.text()).then(text =>
+          window.reportStudioProposal({ filename: link.download, text }));
+      }, true);
+    });
     await context.exposeFunction("recordLocationCall", () => { locationCalls += 1; });
     await context.addInitScript(() => {
       for (const name of ["getCurrentPosition", "watchPosition"]) {
@@ -283,16 +303,23 @@ async function verifyProduction(width, height) {
     await page.screenshot({ path: join(output, `workspace-${width}.png`) });
     if (touch) await button(page, "السجلات").tap();
     else await button(page, "السجلات").press("Enter");
-    await button(picker(page), "المواقع").click();
-    await picker(page).getByText("لا توجد سجلات في هذا القسم.").waitFor();
-    if (touch) {
-      assert.equal(await page.locator("dialog:modal").count(), 1);
-      await page.keyboard.press("Escape");
-      await picker(page).waitFor({ state: "detached" });
-      await page.waitForFunction(() => document.activeElement?.textContent?.trim() === "السجلات");
+    await picker(page).getByLabel("المجموعة").selectOption("locations");
+    if ((await snapshot(context, production, "published")).dataset.collections.locations.length === 0) {
+      await picker(page).getByText("لا توجد سجلات في هذه المجموعة.").waitFor();
     } else {
-      assert.equal(await picker(page).getByRole("navigation", { name: "أقسام الإدارة" }).getByRole("button").count(), 11);
-      await button(picker(page), "الأنماط").click();
+      const search = picker(page).getByRole("searchbox");
+      await search.fill("سجل تحقق غير موجود 9341");
+      await picker(page).getByText("لا توجد سجلات مطابقة.").waitFor();
+      await search.clear();
+    }
+    assert.equal(await picker(page).locator("optgroup option").count(), 21);
+    if (touch) {
+      await page.keyboard.press("Escape");
+      await picker(page).waitFor({ state: "hidden" });
+      await page.waitForFunction(() => document.activeElement?.textContent?.trim() === "الخريطة");
+    } else {
+      await button(page, "الخريطة").click();
+      await button(page, "الأنماط").click();
       await button(inspector(page), "أنماط التسميات").click();
       await button(inspector(page), "إنشاء نمط").click();
       const size = inspector(page).getByRole("slider", { name: "حجم التسميات" });
@@ -307,27 +334,42 @@ async function verifyProduction(width, height) {
     assert.ok(await button(inspector(page), "حفظ المسودة").isDisabled());
     await inspector(page).getByText("وضع المعاينة. حفظ المسودة متاح في محرر الاستوديو المحلي.").waitFor();
     await page.screenshot({ path: join(output, `proposal-${width}.png`) });
-    const [directDownload] = await Promise.all([page.waitForEvent("download"), button(inspector(page), "تنزيل JSON").click()]);
-    const directProposal = await readFile(await directDownload.path(), "utf8");
+    async function checkProposal(control) {
+      const emitted = new Promise(resolve => { resolveProposal = resolve; });
+      const [download] = await Promise.all([page.waitForEvent("download"), control.click()]);
+      const proposal = await Promise.race([emitted, new Promise((_, reject) => {
+        setTimeout(() => reject(new Error("Proposal Blob was not readable")), 8_000).unref();
+      })]);
+      resolveProposal = undefined;
+      assert.equal(download.suggestedFilename(), proposal.filename);
+      const failure = await download.failure();
+      if (failure === "canceled") proposalsWithoutFile += 1;
+      else {
+        assert.equal(failure, null);
+        assert.equal(await readFile(await download.path(), "utf8"), proposal.text);
+      }
+      return proposal;
+    }
+    const directProposal = await checkProposal(button(inspector(page), "تنزيل JSON"));
+
     await button(inspector(page), "مراجعة التغييرات").click();
     assert.ok(await button(inspector(page), "حفظ المسودة").isDisabled());
 
-    if (touch) await page.keyboard.press("Escape");
-    await ensurePicker(page);
-    await button(picker(page), "التصدير").click();
-    const [download] = await Promise.all([page.waitForEvent("download"), button(page, "تنزيل JSON").click()]);
-    assert.equal(download.suggestedFilename(), "historical-map-studio-v1.json");
-    const exported = await readFile(await download.path(), "utf8");
-    assert.equal(exported, directProposal);
-    const proposed = JSON.parse(exported);
+    await button(page, "التصدير والاستيراد").click();
+    const exported = await checkProposal(button(page, "تنزيل JSON"));
+    assert.equal(exported.filename, "historical-map-studio-v1.json");
+    assert.deepEqual(exported, directProposal);
+    const proposed = JSON.parse(exported.text);
     const current = await snapshot(context, production, "published");
     assert.equal(mapRecord(proposed).label.ar, "اسم مقترح من المتصفح");
     assert.equal(mapRecord(current.dataset).label.ar, historicalLabel);
     assert.deepEqual(protectedMapFields(mapRecord(proposed)), protectedMapFields(mapRecord(current.dataset)));
+    assert.equal((await context.request.get(production + "/api/studio-data?snapshot=draft")).status(), 403);
     assert.deepEqual(writes, []);
     assert.equal(locationCalls, 0);
     assert.equal(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === "running").length), 0);
-    console.log(`Production ${width} × ${height}: empty collection, proposal download, denied geolocation, and reduced motion passed.`);
+    console.log(`Production ${width} × ${height}: collection feedback, proposal contents, denied geolocation, and reduced motion passed.`);
+    if (proposalsWithoutFile) console.log(`Chromium cancelled ${proposalsWithoutFile} file writes after emitting readable proposal Blobs.`);
   } finally {
     await context.close();
   }
@@ -336,8 +378,8 @@ async function verifyProduction(width, height) {
 try {
   await mkdir(output, { recursive: true });
   console.log("Chromium", browser.version());
-  await verifyLocalEditing();
-  for (const [width, height] of [[1440, 900], [390, 844], [320, 640]]) {
+  if (!process.argv.includes("--production-only")) await verifyLocalEditing();
+  for (const [width, height] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
     await verifyProduction(width, height);
   }
   assert.deepEqual(problems, []);
