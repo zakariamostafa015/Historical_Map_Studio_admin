@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { approveInAdmin } from "./editorial-qa.mjs";
+import { approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
 import { spawn } from "node:child_process";
 import { access, mkdir, readFile, realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -91,12 +91,11 @@ async function action(page, name) {
 }
 
 async function pick(page, section) {
-  await button(page, "السجلات").click();
-  await button(page.locator("#admin-browser"), section).click();
+  await openAdminScope(page, section);
 }
 
 async function createAndDeleteDraftEvent(page) {
-  await pick(page, "الأحداث");
+  await openAdminScope(page, "events", { actions: true });
   await button(page.locator("#admin-browser"), "إضافة حدث").click();
   const panel = inspector(page);
   await panel.getByLabel("المعرّف الثابت").fill("qa-valley-temporary");
@@ -109,6 +108,7 @@ async function createAndDeleteDraftEvent(page) {
   const draft = await snapshot("draft");
   assert.equal(draft.dataset.collections.events.find(row => row.id === "qa-valley-temporary")?.date.kind, "unknown");
   assert.equal((await snapshot()).dataset.collections.events.length, 0);
+  await pick(page, "events");
   await button(page.locator("#admin-browser"), /حدث مؤقت/).click();
   await panel.locator("summary").filter({ hasText: "حذف السجل" }).click();
   await button(panel, "تأكيد حذف السجل من المسودة").click();
@@ -183,7 +183,7 @@ async function verifyPublic(page, width) {
 
 async function editCharacter(page, width) {
   await visit(page, "/admin");
-  await pick(page, "الشخصيات");
+  await pick(page, "characters");
   const picker = page.locator("#admin-browser");
   await picker.getByRole("searchbox").fill("كاتبة الوادي");
   await button(picker, /كاتبة السجل/).click();
@@ -198,7 +198,7 @@ async function editCharacter(page, width) {
 
 async function correctCitation(page) {
   await visit(page, "/admin");
-  await pick(page, "المصادر والوسائط");
+  await pick(page, "citations");
   const picker = page.locator("#admin-browser");
   await picker.getByRole("searchbox").fill("qa-valley-citation-foundation-summary");
   await button(picker, /ملخص المشاركة التجريبية/).click();

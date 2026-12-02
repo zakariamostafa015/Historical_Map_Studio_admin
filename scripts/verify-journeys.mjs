@@ -1,3 +1,4 @@
+import { openAdminScope } from "./editorial-qa.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -278,16 +279,15 @@ async function reducedPlayback(page) {
 }
 
 async function adminPreview(page) {
-  const records = page.locator("#admin-browser");
-  if (!(await records.isVisible())) await button(page, "السجلات").click();
-  await button(records, "المسارات").click();
+  const records = await openAdminScope(page, "routes", { actions: bundled });
   const temporary = page.getByRole("checkbox", { name: previewLabel, exact: true });
   if (bundled) {
+    await button(records, "أدوات المسارات").click();
     await controlsFor(page).waitFor();
     assert.equal(await temporary.count(), 0);
     return;
   }
-  await records.getByRole("button", { name: "هجرة النبي ﷺ" }).click();
+  await records.getByText("هجرة النبي ﷺ", { exact: true }).click();
   const animation = page.getByRole("checkbox", { name: "السماح بتشغيل المسار في الخط الزمني" });
   assert.equal(await animation.isChecked(), false);
   assert.equal(await temporary.isChecked(), false);
@@ -311,8 +311,8 @@ async function adminPreview(page) {
   }
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.locator("[data-raster-status=ready]").waitFor();
-  if (!(await records.isVisible())) await button(page, "السجلات").click();
-  await button(records, "المسارات").click();
+  await openAdminScope(page, "routes", { actions: true });
+  await button(records, "أدوات المسارات").click();
   await temporary.waitFor();
   assert.equal(await temporary.isChecked(), false);
 }

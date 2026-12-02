@@ -34,13 +34,15 @@ Use **التصدير** or **تنزيل JSON** to download a proposal. Ordinary d
 
 ## Phase 04 — Find and review records
 
-In `/admin`, open **السجلات** to browse collections, search by name or ID, and filter the list. Open a record to see its available details and controls. Favorite records you use often. On a narrow screen, the record and details panels open over the map.
+In `/admin`, use **الخريطة** for map tools and snapshot previews, **السجلات** for search and editing, and **المراجعة** for Changes, completeness, and export or recovery. Records opens with search across all collections. Choose a collection to narrow it, or select **البحث في كل السجلات** to broaden the current query. Use **عوامل التصفية** for favorites, recents, drafts, and date precision. Related results name the parent and take you to its editor section. Use **إضافة وأدوات** for creation and route utilities.
 
-To change a basemap name, open **السجلات → خرائط الأساس**, select a map, and enter its Arabic label and optional English label. Review it in **التغييرات**. If another tab saves first, use **تحميل أحدث نسخة** and review the pending edits before reapplying them.
+On desktop, the map stays visible beside your current task. On wide screens the results and editor can stay open together. Drag a divider or focus it and use the arrow keys, Home, or End. The smaller and larger buttons also resize the panel. On compact screens use the workspace switch and **العودة إلى نتائج البحث** to return to your list position. **المحررات غير المحفوظة** lists open drafts you can resume in this visit. Review shows the changes you have explicitly added for review.
+
+To change a basemap name, open **الخريطة → خرائط الأساس**, select a map, and enter its Arabic label and optional English label. Review it in **التغييرات**. If another tab saves first, use **تحميل أحدث نسخة** and review the pending edits before reapplying them.
 
 ## Phase 05 — Save and activate a map style
 
-1. Open **السجلات → الأنماط → مظهر الخريطة**. Choose the historical or reference basemap, then create a style from a preset or duplicate an existing style.
+1. Open **الخريطة → الأنماط → مظهر الخريطة**. Choose the historical or reference basemap, then create a style from a preset or duplicate an existing style.
 2. Adjust brightness, contrast, saturation, hue, opacity, or the whole-map tint. Switch between **مظهر العمل** and **المظهر المنشور** to compare the same area.
 3. Select **تعيين كنمط افتراضي** for the basemap that should use this style on the public map. Saving a variation makes it available in the editor. Setting it as the default selects it for public display after publication.
 4. Choose **حفظ المسودة**, then open **التغييرات** and review the saved styles and any location edits before publishing them together. Refresh `/` and select the matching basemap to verify the result.
@@ -86,7 +88,7 @@ With a year selected, a cited historical name with stated or approximate validit
 
 ## Phase 09 — Build and publish routes
 
-1. Open **السجلات → المسارات → إضافة مسار**. Choose one character, preserve the date and precision supplied by the source, and add separate citations for the journey context and the character’s participation. Link events and dated region records explicitly.
+1. Open **السجلات → المسارات → إضافة وأدوات → إضافة مسار**. Choose one character, preserve the date and precision supplied by the source, and add separate citations for the journey context and the character’s participation. Link events and dated region records explicitly.
 2. Choose **إضافة مرحلة** and select the start and end locations. Leave a gap as **مرحلة غير مرسومة** when only the stops are known. For a drawn leg, enter longitude and latitude or choose **إضافة وتحريك الرؤوس على الخريطة**. Click or tap to add, drag a handle to move, or focus the map with the keyboard and use **استخدام مركز الخريطة للمسار**. The editor supports vertex reorder, explicit snapping to historical points, split at a named stop, merge of compatible neighbors, reversal, undo and redo.
 3. Use **استيراد GeoJSON** to preview a line or multiline. Assign both endpoints to each part, then add the parts in order. Insert an undrawn stage wherever the parts need a gap. **تنزيل هندسة GeoJSON** downloads the traces. Use the full JSON export when you also need gaps, citations and relationships.
 4. To reuse a leg, choose **إتاحة هذه المرحلة لإعادة الاستخدام**, then link it from another route and cite that character’s use of the shared leg. To update the original, use **تحرير أصل المرحلة المشتركة**. Review the complete impact list in **التغييرات** and confirm at save. **فصل المرحلة إلى نسخة مستقلة** copies the leg and its evidence for an independent interpretation. **إنشاء رواية بديلة** makes a new route record with disputed confidence.
@@ -114,9 +116,9 @@ In the local atlas or bundled sample, select **1 AH** to find the two Hijrah rou
 
 1. Save your draft and open **التغييرات**. Under **المراجعة التحريرية**, enter the reviewer name and expand a record. Compare the geometry or appearance and inspect the cited claims and locators. Choose **إرسال للمراجعة**. Confirm the checklist and choose **اعتماد المراجعة**, or provide a reason and choose **رفض المراجعة**. Correct a rejected record and submit the saved revision again. An edit requires a fresh review for that record.
 2. Review additions, changes and deletions in the queue. Approve required illustrative routes and legs with their research notes. When every required revision is approved and the draft passes validation, choose **نشر المسودة**. Refresh the public map. Use **استعادة النشر السابق** or the contextual map restore action to recover the previous publication. The saved draft remains available for review.
-3. Open **السجلات → اكتمال البيانات** to inspect characters without routes, events without mapped sites, unlocated places, non-overlapping dates on linked records, missing evidence and sources due for a check. Open a record from its result. In Sources, use **تسجيل فحص المصدر الآن** after checking an existing linked source, then review the updated record.
+3. Open **المراجعة → اكتمال البيانات** to inspect characters without routes, events without mapped sites, unlocated places, non-overlapping dates on linked records, missing evidence and sources due for a check. Open a record from its result. In Sources, use **تسجيل فحص المصدر الآن** after checking an existing linked source, then review the updated record.
 4. In a saved location, open **مواقع متشابهة** to compare it with a candidate. The merge preview keeps the current location, transfers its counterpart’s links, and shows any conflicts before you confirm. Keep both sites when the evidence distinguishes them. In the Routes section, use **تعديل ظهور عدة مسارات** to preview a visibility change, then add it to Changes and save.
-5. Open **السجلات → التصدير** to download working, saved-draft or published JSON. Select a file and choose **معاينة الاستيراد**, then **تطبيق الاستيراد على المسودة** to save validated additions. Use **استعادة المسودة** to stage an earlier saved revision as a new draft. A full workspace backup includes the generation history and local review decisions. [Backup procedure](security-and-deployment.md#backup-and-recovery)
+5. Open **المراجعة → التصدير والاستيراد** to download working, saved-draft or published JSON. Select a file and choose **معاينة الاستيراد**, then **تطبيق الاستيراد على المسودة** to save validated additions. Use **استعادة المسودة** to stage an earlier saved revision as a new draft. A full workspace backup includes the generation history and local review decisions. [Backup procedure](security-and-deployment.md#backup-and-recovery)
 
 The packaged sample includes separate Medina associations for Muhammad ﷺ and Abu Bakr. The published map shows them in the place and character details. Abu Bakr’s association preserves the source’s undated precision.
 

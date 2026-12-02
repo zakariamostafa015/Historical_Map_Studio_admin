@@ -2,51 +2,84 @@ import { useState, type FormEvent } from "react";
 import { atlasCameraProblem, atlasDisplaySchema, type AtlasDisplay } from "../domain/atlas-display";
 import { readDecimal } from "./location-draft";
 
-export function AtlasDisplayFields({ value, disabled, onChange }: {
+function fieldsFrom(value?: AtlasDisplay) {
+  return { ar: value?.title.ar ?? "", en: value?.title.en ?? "",
+    lon: value ? String(value.initialCamera.center[0]) : "", lat: value ? String(value.initialCamera.center[1]) : "",
+    zoom: value ? String(value.initialCamera.zoom) : "", bounds: value?.initialCamera.bounds?.join(", ") ?? "" };
+}
+
+export function AtlasDisplayFields({ value, disabled, onChange, onDirty }: {
   value?: AtlasDisplay;
   disabled: boolean;
   onChange: (value?: AtlasDisplay) => void;
+  onDirty: (dirty: boolean) => void;
 }) {
-  const [error, setError] = useState(false);
+  const [edit, setEdit] = useState<{ base?: AtlasDisplay; fields: ReturnType<typeof fieldsFrom> }>();
+  const [error, setError] = useState("");
+  const fields = edit?.fields ?? fieldsFrom(value);
+
+  function field(key: keyof typeof fields) {
+    return { name: key, value: fields[key], onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+      const text = event.target.value;
+      setEdit(previous => ({ base: previous ? previous.base : value, fields: { ...fields, [key]: text } }));
+      setError("");
+      onDirty(true);
+    } };
+  }
+
+  function apply(next?: AtlasDisplay) {
+    setEdit(undefined);
+    setError("");
+    onDirty(false);
+    onChange(next);
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const input = (key: string) => String(fields.get(key) ?? "").trim();
-    const bounds = input("bounds");
+    if (edit && JSON.stringify(edit.base) !== JSON.stringify(value)) {
+      setError("تغيّرت إعدادات الأطلس منذ فتح النموذج. ما زالت مدخلاتك محفوظة هنا.");
+      return;
+    }
     const parsed = atlasDisplaySchema.safeParse({
-      title: { ar: input("ar"), en: input("en") },
+      title: { ar: fields.ar.trim(), en: fields.en.trim() },
       initialCamera: {
-        center: [readDecimal(input("lon")), readDecimal(input("lat"))],
-        zoom: readDecimal(input("zoom")),
-        bounds: bounds ? bounds.split(",").map(readDecimal) : undefined,
+        center: [readDecimal(fields.lon), readDecimal(fields.lat)],
+        zoom: readDecimal(fields.zoom),
+        bounds: fields.bounds.trim() ? fields.bounds.split(",").map(readDecimal) : undefined,
       },
     });
     if (!parsed.success || atlasCameraProblem(parsed.data.initialCamera)) {
-      setError(true);
+      setError("تحقّق من العنوانين والإحداثيات والحدود ومستوى التكبير من ٢ إلى ١٧.");
       return;
     }
-    setError(false);
-    onChange(parsed.data);
+    apply(parsed.data);
+  }
+
+  function discardInput() {
+    if (!window.confirm("هل تريد تجاهل تعديلات عرض الأطلس؟")) return;
+    setEdit(undefined);
+    setError("");
+    onDirty(false);
   }
 
   return <form className="admin-stack" onSubmit={submit}>
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>عرض الأطلس</legend>
-      <label className="admin-field">عنوان الأطلس بالعربية<input name="ar" dir="rtl" defaultValue={value?.title.ar} required /></label>
-      <label className="admin-field">عنوان الأطلس بالإنجليزية<input name="en" dir="ltr" defaultValue={value?.title.en} required /></label>
+      <label className="admin-field">عنوان الأطلس بالعربية<input {...field("ar")} dir="rtl" required /></label>
+      <label className="admin-field">عنوان الأطلس بالإنجليزية<input {...field("en")} dir="ltr" required /></label>
       <div className="admin-style-fields">
-        <label className="admin-field">خط طول المركز<input name="lon" dir="ltr" inputMode="decimal" defaultValue={value?.initialCamera.center[0]} required /></label>
-        <label className="admin-field">خط عرض المركز<input name="lat" dir="ltr" inputMode="decimal" defaultValue={value?.initialCamera.center[1]} required /></label>
-        <label className="admin-field">مستوى التكبير<input name="zoom" dir="ltr" inputMode="decimal" defaultValue={value?.initialCamera.zoom} required /></label>
+        <label className="admin-field">خط طول المركز<input {...field("lon")} dir="ltr" inputMode="decimal" required /></label>
+        <label className="admin-field">خط عرض المركز<input {...field("lat")} dir="ltr" inputMode="decimal" required /></label>
+        <label className="admin-field">مستوى التكبير<input {...field("zoom")} dir="ltr" inputMode="decimal" required /></label>
       </div>
       <label className="admin-field">حدود العرض (غرب، جنوب، شرق، شمال)
-        <input name="bounds" dir="ltr" placeholder="38.3, 21.1, 40.5, 24.9" defaultValue={value?.initialCamera.bounds?.join(", ")} />
+        <input {...field("bounds")} dir="ltr" placeholder="38.3, 21.1, 40.5, 24.9" />
       </label>
-      {error && <p role="alert">تحقّق من العنوانين والإحداثيات والحدود ومستوى التكبير من ٢ إلى ١٧.</p>}
+      {error && <p role="alert" className="admin-field-error">{error}</p>}
       <div className="admin-actions">
         <button type="submit" className="admin-button admin-primary">إضافة عرض الأطلس إلى التغييرات</button>
-        {value && <button type="button" className="admin-button" onClick={() => onChange()}>استخدام العرض الإقليمي</button>}
+        {edit && <button type="button" className="admin-button" onClick={discardInput}>تجاهل تعديلات عرض الأطلس</button>}
+        {value && !edit && <button type="button" className="admin-button" onClick={() => apply()}>استخدام العرض الإقليمي</button>}
       </div>
     </fieldset>
   </form>;

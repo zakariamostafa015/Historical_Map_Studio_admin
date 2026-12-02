@@ -89,7 +89,7 @@ export type PublicMapParts = {
 };
 
 export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl, locationControl, regionControl, routeControl,
-  atlasCamera, journeyStory, onTerrainSettled, publicLayout }: {
+  atlasCamera, journeyStory, onTerrainSettled, publicLayout, compactControls = false }: {
   labels?: BasemapLabels;
   appearances?: Partial<Record<BasemapMode, RasterAppearance | undefined>>;
   labelPreview?: LabelAppearance;
@@ -102,6 +102,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   atlasCamera?: AtlasCamera;
   journeyStory?: ReactNode;
   onTerrainSettled?: () => void;
+  compactControls?: boolean;
   publicLayout?: { render: (parts: PublicMapParts) => ReactNode; onLocationChoices: () => void; onCloseLocationChoices: () => void };
 }) {
   const container = useRef<HTMLDivElement>(null);
@@ -375,7 +376,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
     locationControl?.onChoose(id);
   }
 
-  const viewControls = <>
+  const viewToolbar = (
     <div className="map-toolbar">
       <div className="map-modes" role="group" aria-label="طبقة الأساس">
         {(["historical", "reference"] as const).map(item => (
@@ -395,8 +396,24 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
         <span className="map-reset-label">{atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}</span>
       </button>
     </div>
-
-    {(locationControl || regionControl || routeControl) && <details className="map-layer-controls" open>
+  );
+  const locationOptions = (categoryRecords.length > 0 && <div className="map-location-controls" role="group" aria-label="خيارات المواقع التاريخية">
+      <div className="map-location-select">
+        <label htmlFor={categoryId}>الفئة</label>
+        <select id={categoryId} value={currentCategory} onChange={event => setCategory(event.target.value)}>
+          <option value="">جميع الفئات</option>
+          {categories.map(item => <option value={item} key={item}>{categoryName(item)}</option>)}
+        </select>
+      </div>
+      <div className="map-location-select">
+        <label htmlFor={languageId}>لغة التسميات</label>
+        <select id={languageId} value={language} onChange={event => setLanguage(event.target.value === "en" ? "en" : "ar")}>
+          <option value="ar">العربية</option><option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  );
+  const layerOptions = (locationControl || regionControl || routeControl) && <details className="map-layer-controls" open={!compactControls}>
       <summary className="map-action">طبقات الخريطة</summary>
       <div className="map-location-controls" role="group" aria-label="طبقات الخريطة">
         {regionControl && <><label><input type="checkbox" checked={showRegions} onChange={event => setShowRegions(event.target.checked)} /> حدود الأقاليم</label>
@@ -416,23 +433,10 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
             if (!visible && playback?.getFrame()?.follow?.confidence === "illustrative") playback.suspendFollow();
           }} /> العناصر التوضيحية</label>}
       </div>
-    </details>}
-    {categoryRecords.length > 0 && <div className="map-location-controls" role="group" aria-label="خيارات المواقع التاريخية">
-      <div className="map-location-select">
-        <label htmlFor={categoryId}>الفئة</label>
-        <select id={categoryId} value={currentCategory} onChange={event => setCategory(event.target.value)}>
-          <option value="">جميع الفئات</option>
-          {categories.map(item => <option value={item} key={item}>{categoryName(item)}</option>)}
-        </select>
-      </div>
-      <div className="map-location-select">
-        <label htmlFor={languageId}>لغة التسميات</label>
-        <select id={languageId} value={language} onChange={event => setLanguage(event.target.value === "en" ? "en" : "ar")}>
-          <option value="ar">العربية</option><option value="en">English</option>
-        </select>
-      </div>
-    </div>}
-  </>;
+    {compactControls && locationOptions}
+  </details>;
+  const viewControls = compactControls ? <div className="admin-map-controls">{viewToolbar}{layerOptions}</div>
+    : <>{viewToolbar}{layerOptions}{locationOptions}</>;
   const referenceSearch = mode === "reference" && ready && !locationControl?.active && !regionCapture && !routeCapture && (
     <div className="reference-search" role="search" aria-label="البحث المحلي عن نقاط مرجعية">
       <label htmlFor={searchId}>بحث محلي عن نقاط مرجعية</label>

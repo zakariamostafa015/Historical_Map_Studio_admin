@@ -25,6 +25,7 @@ export type Entity = {
   record: StudioRecord;
   name: { ar: string; en?: string };
   aliases?: string[];
+  relationship?: { parentKey?: string; legId?: string; sharedId?: string; uses?: ReadonlyArray<{ parentKey: string; legId: string }> };
   date?: HistoricalDate;
   isDraft: boolean;
   status: StudioRecord["editorialStatus"];

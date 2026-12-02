@@ -296,8 +296,10 @@ async function verifyAdmin(width, height) {
     await status(page, "ready");
     const browse = button(page, "السجلات");
     await browse.press("Enter");
-    await button(page, "المواقع").click();
-    await button(page, "إضافة موقع").first().click();
+    const records = page.locator("#admin-browser");
+    await records.getByLabel("المجموعة").selectOption("locations");
+    await records.getByText("إضافة وأدوات", { exact: true }).click();
+    await button(records, "إضافة موقع").click();
     const panel = page.locator("#admin-inspector");
     await panel.getByRole("heading", { name: "موقع جديد", exact: true }).waitFor();
     await panel.getByLabel("اسم الموقع بالعربية").fill("اختبار واجهة التحرير");
@@ -350,8 +352,10 @@ async function verifyEditorial() {
     await page.goto(editor + "/admin", { waitUntil: "domcontentloaded", timeout: 90_000 });
     await status(page, "ready");
     await button(page, "السجلات").press("Enter");
-    await button(page, "المواقع").click();
-    await page.locator("#admin-browser .admin-results").getByText(place.name.ar, { exact: true }).click();
+    const records = page.locator("#admin-browser");
+    await records.getByLabel("المجموعة").selectOption("locations");
+    await records.getByRole("searchbox").fill(place.id);
+    await records.getByText(place.name.ar, { exact: true }).click();
     const panel = page.locator("#admin-inspector");
     await panel.locator("[data-editorial-state=published]").waitFor();
     await panel.getByLabel("اسم الموقع بالعربية", { exact: true }).fill(label);

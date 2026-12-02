@@ -108,8 +108,16 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (active) stage(active, upsertStudioRecord(dataset, collection, record));
   }
 
-  function stageDataset(next: StudioDataset, kind: "location" | "region" | "workbench" | "route"): boolean {
+  function stageDataset(next: StudioDataset, kind: "location" | "region" | "workbench" | "route", base?: StudioDataset): boolean {
     if (!confirmed || !dataset || locked.current || conflict) return false;
+    if (base && base !== dataset) {
+      const pending = reviewDraftChanges(datasetContentDiff(base, next), dataset);
+      if (pending.some(change => change.blocked || change.overlapping)) {
+        setNotice({ kind: "error", message: "تغيّرت بيانات مرتبطة بهذا المحرر أثناء العمل. بقيت مدخلاتك هنا. راجع أحدث نسخة قبل تجاهل التعديلات أو إعادة إدخالها." });
+        return false;
+      }
+      next = reapplyDraftChanges(dataset, pending);
+    }
     const validation = validateDataset(next);
     if (!validation.ok) {
       const messages = { location: "راجع الحقول المرتبطة بالموقع.", region: "راجع الحقول المرتبطة بالإقليم.",
@@ -371,10 +379,10 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length &&
       !!evidence && !evidence.regions.length && !evidence.workbench.length && !evidence.routes.length &&
       !evidence.locations.length && !pendingReviews && !busy && !conflict,
-    changeLabel, changeRecord, stageLocation: (next: StudioDataset) => stageDataset(next, "location"),
-    stageRegion: (next: StudioDataset) => stageDataset(next, "region"),
-    stageWorkbench: (next: StudioDataset) => stageDataset(next, "workbench"),
-    stageRoute: (next: StudioDataset) => stageDataset(next, "route"),
+    changeLabel, changeRecord, stageLocation: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "location", base),
+    stageRegion: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "region", base),
+    stageWorkbench: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "workbench", base),
+    stageRoute: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "route", base),
     setAppearanceDefault, setLocationAppearance, setAtlasDisplay, save, publish, discard, download, loadLatest, reapply,
     rollbackTarget, rollbackIncludesRegions: rollback?.regions || rollback?.atlas,
     rollbackIncludesWorkbench: rollback?.workbench || rollback?.routes || (rollback?.editorial &&

@@ -6,8 +6,8 @@
 | --- | --- |
 | Docs-only setup | Approved by the owner on 2026-12-01. Verified and ready for manual PR handoff. |
 | Accepted foundation | [UI-02 · Shared design system and shell](phases/phase-02.md). Accepted by the owner on 2026-12-02. |
-| Current phase | [UI-03 · Public map layout and discovery](phases/phase-03.md). Ready for manual PR. The owner approved implementation on 2026-12-02. |
-| Next phase | [UI-04 · Admin dashboard and record navigation](phases/phase-04.md). Awaiting separate owner approval. |
+| Current phase | [UI-04 · Admin dashboard and record navigation](phases/phase-04.md). Ready for the owner-managed PR with verification and browser limitations recorded. |
+| Next phase | UI-05 awaits UI-04 acceptance and separate authorization. |
 | Original roadmap | Phase 13 accepted by the owner. Phase 14 paused until explicit authorization. |
 
 ## Setup log
@@ -48,5 +48,10 @@ Use `Awaiting approval`, `In progress`, `Blocked`, `Ready for manual PR`, or `Ac
 | 2026-12-02 | UI-03 layout gate | All four opening and paused playback targets passed. | At 320 × 640, the map starts at 134 px, with 407 px usable on arrival and 163 px with settings open. See the local screenshot gallery. | Finish the recovery and paired terrain runs. |
 | 2026-12-02 | UI-03 browser gate | Both providers remained visible and focusable at four widths. Phase 13 UI, recovery, scale, offline, and upgrade checks all passed. | Final undated-record links and focus return under touch are under targeted verification. | Keep the throttled performance history and increased transfer numbers in the handoff. |
 | 2026-12-02 | UI-03 handoff | Ready for the owner-managed PR. | All four layout targets, the 68 tests, application gates, shell, public discovery, recovery, offline and upgrade verification, and Admin geometry regressions passed. [Report and staging list](UI-03-REVIEW.md). | The previous attribution failure is verified fixed. Keep the 7 s terrain target and increased tile transfer in the verification backlog. UI-04 awaits separate approval. |
+| 2026-12-02 | UI-03 acceptance and UI-04 entry | Owner accepted UI-03 and approved the UI-04 implementation plan. | UI-03 handoff remains the baseline. | Carry forward 209 KB → 465 KB mobile terrain transfer, physical-device testing, and manual screen-reader verification. |
+| 2026-12-02 | UI-04-T01 | Added Map, Records, and Review workspaces and a responsive split layout with keyboard and pointer panel sizing. | Pinned type check passed. The before build was captured at all four review widths. | Verify the new entry points and actual pane sizes in Chromium. |
+| 2026-12-02 | UI-04-T02 | Added scoped search across 21 collections and linked relationship results to their editor rows. | Pinned type check passed after the search and focus integration. | Verify Arabic, English, ID, filtered, shared and parentless cases in the browser. |
+| 2026-12-02 | UI-04-T03 | Kept unfinished editors and geometry in record-keyed sessions and applied resumed edits through existing validation. | The desktop and three compact navigation checks passed, including camera identity, candidate scope, two unfinished editors, and map drawing handoff. | Run the shared-edit overlap check and final production regressions. |
+| 2026-12-02 | UI-04 verification and handoff | Completed the application gates, four-width Chromium matrix, local publication and rollback, browser proposal payload checks, and shared public-map regressions. | 68 tests passed and 83 protected hashes matched. Chromium cancelled disk writes even on the plain-text control. [Evidence and staging notes](UI-04-REVIEW.md). | Keep the 209 KB → 465 KB terrain transfer increase, physical devices, manual screen reader, and verification of saving a proposal file to disk in the backlog. UI-05 awaits acceptance and separate approval. |
 
 At handoff, link the phase file, local test and screenshot evidence, and any blocked or unverified environments. Record the owner's PR link and acceptance date when supplied. The owner performs all Git and GitHub actions. The new shared `AGENTS.md` needs explicit force-staging and the updated `AGENT.md` remains local unless the owner chooses to share it. [Manual staging details](MASTER_PLAN.md#manual-staging-for-the-setup)

@@ -45,7 +45,7 @@ export function CharacterFields({ draft, dataset, onChange }: {
     <MediaChoices dataset={dataset} value={record.mediaIds} onChange={mediaIds => update({ mediaIds })} />
     </EditorSection>
     <EditorSection title="ارتباطات المواقع" fields="locationId role">
-    <RelationFields<StudioRecord<"person-locations">> title="ارتباطات الشخصية بالمواقع" addLabel="إضافة ارتباط بموقع" rows={associations} dataset={dataset}
+    <RelationFields<StudioRecord<"person-locations">> collection="person-locations" title="ارتباطات الشخصية بالمواقع" addLabel="إضافة ارتباط بموقع" rows={associations} dataset={dataset}
       onChange={associations => onChange({ ...draft, associations })}
       create={() => ({ ...newRecordMetadata("person-location-" + crypto.randomUUID()), personId: record.id, locationId: "",
         role: "", date: unknownDate, confidence: "unknown", citationIds: [] })}>
@@ -119,12 +119,12 @@ export function EventFields({ draft, dataset, onChange }: {
     <MediaChoices dataset={dataset} value={record.mediaIds} onChange={mediaIds => update({ mediaIds })} />
     </EditorSection>
     <EditorSection title="المشاركون والمواقع" fields="personId locationId role">
-    <RelationFields title="مشاركو الحدث" addLabel="إضافة مشارك" rows={participants} dataset={dataset}
+    <RelationFields collection="event-participants" title="مشاركو الحدث" addLabel="إضافة مشارك" rows={participants} dataset={dataset}
       onChange={participants => onChange({ ...draft, participants })}
       create={() => ({ ...newRecordMetadata("participant-" + crypto.randomUUID()), eventId: record.id, personId: "", role: "", citationIds: [] })}>
       {(row, updateRow) => <ReferenceField label="الشخصية" options={people} value={row.personId} onChange={personId => updateRow({ personId })} />}
     </RelationFields>
-    <RelationFields<StudioRecord<"event-locations">> title="مواقع الحدث" addLabel="إضافة موقع للحدث" rows={locations} dataset={dataset}
+    <RelationFields<StudioRecord<"event-locations">> collection="event-locations" title="مواقع الحدث" addLabel="إضافة موقع للحدث" rows={locations} dataset={dataset}
       onChange={locations => onChange({ ...draft, locations })}
       create={() => ({ ...newRecordMetadata("event-location-" + crypto.randomUUID()), eventId: record.id, locationId: "", role: "",
         confidence: "unknown", citationIds: [] })}>

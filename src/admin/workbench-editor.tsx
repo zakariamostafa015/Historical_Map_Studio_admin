@@ -3,42 +3,13 @@ import { safeWebLink } from "../domain/narrative";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { evidenceUses, evidenceUsageKey, relinkCitation, workbenchRecordName, type WorkbenchCollection } from "../domain/workbench";
 import { CitationFields, MediaFields, SourceFields } from "./catalog-fields";
-import { CharacterFields, EventFields, type CharacterDraft, type EventDraft } from "./history-fields";
-import { newRecordMetadata, unknownDate } from "./location-draft";
+import { CharacterFields, EventFields } from "./history-fields";
 import type { AdminDraft } from "./use-admin-draft";
 import { TextField } from "./workbench-fields";
 import { workbenchLabels } from "./admin-entities";
 import { EditorSection } from "./editor-section";
 
-type CatalogDraft = { collection: "sources"; record: StudioRecord<"sources"> }
-  | { collection: "citations"; record: StudioRecord<"citations"> }
-  | { collection: "media"; record: StudioRecord<"media"> };
-type WorkbenchDraft = CharacterDraft | EventDraft | CatalogDraft;
-export type WorkbenchTarget = { collection: WorkbenchCollection; id?: string };
-
-function newMetadata(collection: WorkbenchCollection) {
-  const prefix = { characters: "character", events: "event", sources: "source", citations: "citation", media: "media" };
-  return newRecordMetadata(prefix[collection] + "-" + crypto.randomUUID());
-}
-
-function createDraft({ collection, id }: WorkbenchTarget, { collections: rows }: StudioDataset): WorkbenchDraft {
-  switch (collection) {
-    case "characters": return { collection, record: rows.characters.find(row => row.id === id) ??
-      { ...newMetadata(collection), name: { ar: "" }, color: "#38665d", aliases: [], citationIds: [] },
-    associations: rows["person-locations"].filter(row => row.personId === id) };
-    case "events": return { collection, record: rows.events.find(row => row.id === id) ??
-      { ...newMetadata(collection), title: { ar: "" }, summary: { ar: "" }, category: "other", confidence: "unknown",
-        date: unknownDate, citationIds: [] }, participants: rows["event-participants"].filter(row => row.eventId === id),
-    locations: rows["event-locations"].filter(row => row.eventId === id) };
-    case "sources": return { collection, record: rows.sources.find(row => row.id === id) ??
-      { ...newMetadata(collection), kind: "book", title: { ar: "" }, authors: [], rights: "" } };
-    case "citations": return { collection, record: rows.citations.find(row => row.id === id) ??
-      { ...newMetadata(collection), sourceId: "", claim: { ar: "" }, locator: { kind: "page", value: "" } } };
-    case "media": return { collection, record: rows.media.find(row => row.id === id) ??
-      { ...newMetadata(collection), kind: "document", title: { ar: "" }, url: "", sourceId: "",
-        rights: "", attribution: "", restrictions: "", citationIds: [] } };
-  }
-}
+import { newMetadata, type CatalogDraft, type WorkbenchDraft, type WorkbenchEditState, type WorkbenchTarget } from "./workbench-draft";
 
 function upsert<T extends StudioRecord>(rows: T[], record: T) {
   return rows.some(row => row.id === record.id) ? rows.map(row => row.id === record.id ? record : row) : [...rows, record];
@@ -103,16 +74,14 @@ function removeRecord(dataset: StudioDataset, collection: WorkbenchCollection, i
   return next;
 }
 
-export function WorkbenchEditor({ target, dataset, published, state, onDirty, onReview, favorite, onFavorite }: {
-  target: WorkbenchTarget; dataset: StudioDataset; published?: StudioDataset; state: AdminDraft;
-  onDirty: (dirty: boolean) => void; onReview: (id: string | null) => void;
+export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit, onReview, favorite, onFavorite }: {
+  edit: WorkbenchEditState; dataset: StudioDataset; base: StudioDataset; published?: StudioDataset; state: AdminDraft;
+  onEdit: (edit: WorkbenchEditState) => void; onReview: (id: string | null) => void;
   favorite: boolean; onFavorite?: () => void;
 }) {
-  const [draft, setDraft] = useState(() => createDraft(target, dataset));
-  const [replacement, setReplacement] = useState(false);
-  const [relinks, setRelinks] = useState<string[]>([]);
+  const { target, draft, replacement, relinks, error } = edit;
   const [deleting, setDeleting] = useState(false);
-  const [error, setError] = useState("");
+  const setError = (next: string) => onEdit({ ...edit, error: next });
   const { collection, id } = target;
   const evidence = collection === "sources" || collection === "citations" ? collection : undefined;
   const useReview = useMemo(() => {
@@ -128,14 +97,12 @@ export function WorkbenchEditor({ target, dataset, published, state, onDirty, on
     ...dataset.collections["event-participants"], ...dataset.collections["event-locations"],
   ].filter(row => row.eventId === id) : [];
   function update(next: WorkbenchDraft) {
-    setDraft(next);
-    setError("");
-    onDirty(true);
+    onEdit({ ...edit, draft: next, title: workbenchRecordName(next.record), error: "", dirty: true });
   }
   function startReplacement() {
-    setReplacement(true);
     if (draft.collection === "sources" || draft.collection === "citations") {
-      update({ ...draft, record: { ...draft.record, ...newMetadata(draft.collection) } } as CatalogDraft);
+      onEdit({ ...edit, replacement: true, dirty: true,
+        draft: { ...draft, record: { ...draft.record, ...newMetadata(draft.collection) } } as CatalogDraft });
     }
   }
   function stage() {
@@ -149,11 +116,11 @@ export function WorkbenchEditor({ target, dataset, published, state, onDirty, on
       setError("استخدم رابط HTTP أو HTTPS صالحًا.");
       return;
     }
-    const next = updateDraft(dataset, draft);
+    const next = updateDraft(base, draft);
     if (replacement && id && collection === "citations") {
       relinkCitation(next, id, record.id, useReview.uses.filter(use => relinks.includes(evidenceUsageKey(use))));
     }
-    if (state.stageWorkbench(next)) onReview(record.id);
+    if (state.stageWorkbench(next, base)) onReview(record.id);
   }
   return <form className="admin-stack" data-studio-record={draft.record.id} onSubmit={event => { event.preventDefault(); stage(); }}>
     <div className="admin-record-heading">
@@ -187,7 +154,7 @@ export function WorkbenchEditor({ target, dataset, published, state, onDirty, on
       {draft.collection === "sources" && <SourceFields record={draft.record} onChange={record => update({ collection: "sources", record })} />}
       {draft.collection === "citations" && <CitationFields record={draft.record} dataset={dataset}
         onChange={record => update({ collection: "citations", record })} correction={replacement ? useReview.uses : undefined}
-        selected={relinks} onSelect={value => { setRelinks(value); onDirty(true); }} />}
+        selected={relinks} onSelect={value => onEdit({ ...edit, relinks: value, dirty: true })} />}
       {draft.collection === "media" && <MediaFields record={draft.record} dataset={dataset} onChange={record => update({ collection: "media", record })} />}
     </fieldset>
     {id && !replacement && !copyRequired && <details className="admin-change" onToggle={event => setDeleting(event.currentTarget.open)}>

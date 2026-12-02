@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { approveInAdmin } from "./editorial-qa.mjs";
+import { approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -60,7 +60,7 @@ async function verifyReadOnlyProposal() {
     if (request.url().endsWith("/api/studio-data") && request.method() === "POST") writes.push(request.url());
   });
   await visit(page, `${production}/admin`);
-  await button(page, "السجلات").click();
+  await button(page, "الخريطة").click();
   await button(page, "الأنماط").click();
   const panel = inspector(page);
   await button(panel, "أنماط المواقع").click();
@@ -160,7 +160,7 @@ try {
   const initial = await snapshot(admin);
   assert.equal(initial.workspaceRevision, 0, "Use a fresh, disposable local workspace.");
   await visit(admin, `${local}/admin`);
-  await button(admin, "السجلات").click();
+  await button(admin, "الخريطة").click();
   await button(admin, "الأنماط").click();
   const panel = inspector(admin);
   await button(panel, "أنماط المواقع").click();
@@ -169,9 +169,7 @@ try {
   await panel.getByLabel("شكل العلامة").selectOption("diamond");
   await button(panel, "حفظ المسودة").click();
   await admin.getByText("حُفظت المسودة محليًا.", { exact: true }).waitFor();
-  await button(admin, "المواقع").click();
-  await button(admin.locator("#admin-browser"), "إضافة موقع").click();
-  await button(admin, "السجلات").click();
+  await button(await openAdminScope(admin, "locations", { actions: true }), "إضافة موقع").click();
   await panel.getByLabel("اسم الموقع بالعربية", { exact: true }).fill("مكة المكرمة");
   await panel.getByLabel("اسم الموقع بالإنجليزية", { exact: true }).fill("Mecca");
   await panel.getByLabel("نوع الهندسة التاريخية").selectOption("point");
@@ -221,7 +219,7 @@ try {
   await visit(pub, local);
   assert.equal(await button(pub, "اختيار موقع من الخريطة").count(), 0);
   await visit(admin, `${local}/admin`);
-  await button(admin, "التغييرات").click();
+  await button(admin, "المراجعة").click();
   await approveInAdmin(admin);
   await button(panel, "نشر المسودة").click();
   await admin.getByText("نُشرت المسودة محليًا.", { exact: true }).waitFor();
