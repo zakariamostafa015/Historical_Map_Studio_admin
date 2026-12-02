@@ -326,14 +326,14 @@ export function PublicMapWorkspace() {
       demo={localEditor ? { label: "وضع تجربة الرحلات على الخريطة المحلية", enabled: localDemo,
         onChange: enabled => { playback.reset(); setLocalDemo(enabled); } } : undefined}
       detailsOpen={browsingDetails || !!regionChoices} />}
-    {snapshotFailed && <div className="map-feedback">
+    {snapshotFailed && <div className="map-feedback studio-status" data-kind="error">
       <p role="alert">تعذّر تحميل السجلات التاريخية.</p>
       <button type="button" className="map-action" onClick={() => {
         setSnapshotFailed(false);
         setSnapshotAttempt(attempt => attempt + 1);
       }}>إعادة تحميل السجلات</button>
     </div>}
-    {dataset === undefined ? <div className="map-viewport map-loading" role="status">جارٍ تحميل الخريطة…</div> :
+    {dataset === undefined ? <div className="map-viewport map-loading"><p className="studio-status" data-kind="pending" role="status">جارٍ تحميل الخريطة…</p></div> :
     <MapWorkspace labels={labels ?? undefined} appearances={appearances ?? undefined} atlasCamera={atlas?.initialCamera}
       onTerrainSettled={settleTerrain}
       journeyStory={playback && <JourneyStorySlot playback={playback} hidden={browsingDetails || !!regionChoices}

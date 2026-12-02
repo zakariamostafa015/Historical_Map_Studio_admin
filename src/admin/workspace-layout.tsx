@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type FocusEvent, type ReactNode } from "react";
 
 const compactLayout = "(max-width: 959px)";
 const getCompact = () => window.matchMedia(compactLayout).matches;
@@ -15,6 +15,33 @@ function subscribeCompact(update: () => void) {
 
 export function useCompactAdmin() {
   return useSyncExternalStore(subscribeCompact, getCompact, getDesktop);
+}
+
+
+function revealPanelFocus(event: FocusEvent<HTMLDivElement>) {
+  const { currentTarget: body, target } = event;
+  if (!(target instanceof HTMLElement) || target.closest(".admin-primary-actions")) return;
+
+  const stickyActions = body.querySelector<HTMLElement>(".admin-primary-actions");
+  if (!stickyActions) return;
+
+  requestAnimationFrame(() => {
+    if (document.activeElement !== target || !stickyActions.isConnected) return;
+    const field = target.getBoundingClientRect();
+    const panel = body.getBoundingClientRect();
+    const actions = stickyActions.getBoundingClientRect();
+    const focusSpace = 5;
+    const fieldContext = target.matches("input, select, textarea") ? 64 : focusSpace;
+    const actionsAtTop = stickyActions.classList.contains("admin-primary-actions-top");
+    const top = actionsAtTop ? Math.max(panel.top, actions.bottom) : panel.top;
+    const bottom = actionsAtTop ? panel.bottom : Math.min(panel.bottom, actions.top);
+
+    if (field.top < top + focusSpace) {
+      body.scrollBy(0, field.top - top - focusSpace);
+    } else if (field.bottom > bottom - fieldContext) {
+      body.scrollBy(0, field.bottom - bottom + fieldContext);
+    }
+  });
 }
 
 export function WorkspacePanel({ id, title, compact, onClose, children, focusKey }: {
@@ -47,7 +74,7 @@ export function WorkspacePanel({ id, title, compact, onClose, children, focusKey
           <X aria-hidden="true" />
         </button>
       </header>
-      <div className="admin-panel-body">{children}</div>
+      <div className="admin-panel-body" onFocus={revealPanelFocus}>{children}</div>
     </>
   );
 

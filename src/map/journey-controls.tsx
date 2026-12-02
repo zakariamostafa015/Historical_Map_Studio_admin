@@ -73,7 +73,7 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
         onChange={event => demo.onChange(event.target.checked)} />{demo.label}</label>}
     </div>
     <div className="map-journey-actions">
-      <button type="button" className="map-action" disabled={!enabled} onClick={play}>
+      <button type="button" className="map-action studio-button-primary" disabled={!enabled} onClick={play}>
         {playing ? "إيقاف مؤقت" : cursor?.status === "paused" ? "استئناف" : "تشغيل الرحلات"}
       </button>
       <button type="button" className="map-action" disabled={!enabled} onClick={() => start(true)}>إعادة عرض السنة</button>

@@ -5,8 +5,8 @@
 | Item | Status |
 | --- | --- |
 | Docs-only setup | Approved by the owner on 2026-12-01. Verified and ready for manual PR handoff. |
-| Current phase | [UI-01 · Baseline and visual direction](phases/phase-01.md). Owner selected the primary visual reference on 2026-12-01. Review package ready for manual handoff. |
-| Next phase | [UI-02 · Shared design system and shell](phases/phase-02.md). Implementation plan ready for owner approval. |
+| Current phase | [UI-02 · Shared design system and shell](phases/phase-02.md). In progress. The owner approved implementation on 2026-12-01. |
+| Next phase | [UI-03 · Public map layout and discovery](phases/phase-03.md). Awaiting separate owner approval. |
 | Original roadmap | Phase 13 accepted by the owner. Phase 14 paused until explicit authorization. |
 
 ## Setup log
@@ -33,5 +33,10 @@ Use `Awaiting approval`, `In progress`, `Blocked`, `Ready for manual PR`, or `Ac
 | 2026-12-01 | UI-01 handoff | Production build, 68 tests, and data validation passed. | Protected source, data, live workspace, public assets, and other files match the 336-file starting digest. The original shell check stopped on desktop attribution visibility. The baseline includes independent workflow and screenshot evidence. | Keep original Phase 14 paused and wait for separate UI-02 authorization. |
 | 2026-12-01 | Visual direction | Owner selected the attached board as the primary reference and approved its overall visual direction. | [Reference image](references/approved-visual-direction.png) retained in the repository docs. [Design system](DESIGN_SYSTEM.md) records the palette, Arabic-first type, layout priorities, and contrast starting values. | Use the attachment for visual direction and the UI-01 baseline for workflow and measurement. Board sample content establishes no new historical or product facts. |
 | 2026-12-01 | UI-02 plan | Prepared three implementation tasks and the verification and handoff criteria for the shared foundations. | [UI-02 implementation plan](phases/phase-02.md). | Await implementation approval. Subsequent UI phases remain separately gated. |
+| 2026-12-01 | UI-02 entry | Owner approved the shared shell, reusable controls, and UI styling independent of the historical map. | Approved board and design-system brief; starting SHA-256 measurements recorded. | Finish T01 through T03 and stop at the manual PR handoff. |
+| 2026-12-01 | UI-02-T01 | Added dedicated application roles for color, type, spacing, shape, elevation and feedback in global CSS. | Existing legacy theme roles still resolve independently. Protected-data and renderer hashes recorded for the final comparison. | Measure actual contrast when applying the recipes. |
+| 2026-12-01 | UI-02-T02 | Applied one compact forest masthead to both routes with the existing compass mark, gold current-page indicator, and responsive navigation. | The skip link, Arabic names and document navigation anchors retain their behavior. | Verify browser sizing and focus at all widths, plus dirty exit in the disposable editor. |
+| 2026-12-01 | UI-02-T03 | Applied shared recipes to action hierarchy, native inputs and disclosures, layer controls, Admin panes and sheets, and loading, error and disabled feedback. | Route CSS retains placement and map symbol styling. Existing events and native controls remain in place. | Run the pinned gates and paired browser verification. |
+| 2026-12-01 | UI-02 handoff | Shared foundations verified at the manual PR checkpoint. | Pinned build, lint, typecheck, validation and 68 tests pass. The 19 focused Chromium checks and 15 workflow checks passed, with 43 before-and-after pairs and 220 matching protected hashes. [UI-02 report and staging list](UI-02-REVIEW.md). | Existing desktop attribution assertion and 7 s throttled terrain target remain open. UI-03 awaits separate approval. Original Phase 14 is paused. |
 
 At handoff, link the phase file, local test and screenshot evidence, and any blocked or unverified environments. Record the owner's PR link and acceptance date when supplied. The owner performs all Git and GitHub actions. The new shared `AGENTS.md` needs explicit force-staging and the updated `AGENT.md` remains local unless the owner chooses to share it. [Manual staging details](MASTER_PLAN.md#manual-staging-for-the-setup)

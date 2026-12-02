@@ -2,7 +2,7 @@
 
 ## Approval and scope
 
-Implementation awaits the owner's approval of this plan and acceptance of the UI-01 handoff. The [approved board](../references/approved-visual-direction.png) governs visual direction. The [design system](../DESIGN_SYSTEM.md) supplies the starting tokens, and the [UI-01 review](../UI-01-REVIEW.md) supplies the measured baseline. This phase ships the shared shell, tokens, and representative control and panel treatments on `/` and `/admin`. Original Phase 14 stays paused.
+The owner approved implementation on 2026-12-01 under the visual direction selected in UI-01. The [approved board](../references/approved-visual-direction.png) governs visual direction. The [design system](../DESIGN_SYSTEM.md) supplies the starting tokens, and the [UI-01 review](../UI-01-REVIEW.md) supplies the measured baseline. This phase ships the shared shell, tokens, and representative control and panel treatments on `/` and `/admin`. Original Phase 14 stays paused.
 
 ## Implementation sequence
 
@@ -16,7 +16,9 @@ UI-03 owns the map-first layout, the measured canvas target, and the full attrib
 
 ## Verification and handoff
 
+The [UI-02 verification report](../UI-02-REVIEW.md) collects the tests, measured contrast and header sizes, screenshot pairs, and manual PR notes.
+
 - Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build` using the pinned runtime. Use the [shell tests](../../../tests/shells.test.tsx) and test direct loading on the production build for both routes. Verify the dirty-exit dialog against the existing behavior using a disposable editor. Compare SHA-256 hashes for canonical data and the live workspace. [Verification gate](../MASTER_PLAN.md#verification-gate)
 - Use the production bundled atlas and the disposable editorial fixture for matched before-and-after screenshots at 1440 × 900, 768 × 1024, 390 × 844, and 320 × 640. Check 959/960 px, a short viewport, 200% text enlargement, keyboard focus and escape, touch controls, and both motion preferences. At 320 px, review mixed Arabic and LTR technical values, sticky actions, and error recovery. Include one screen-reader smoke check for the shell and compact dialog if available, with the environment or coverage limit recorded.
-- Run the [existing browser shell verifier](../../../scripts/verify-shells.mjs) and report the actual result. The UI-01 run stopped at Natural Earth attribution visibility. Recheck camera, zoom, keyboard access, and attribution using the dedicated current production smoke path as well, and record any existing attribution limitation separately from new regressions. Reference 7.175 s as the measured throttled terrain baseline against the existing 7 s target. Treat a paired change over 10% as a review item. [UI-01 measurements and limitations](../UI-01-REVIEW.md#performance-and-verification)
+- Run the [existing browser shell verifier](../../../scripts/verify-shells.mjs) and report the actual result. The UI-01 run stopped at the viewport assertion for the reference basemap credit after switching modes. Recheck camera, zoom, keyboard access, and attribution using the dedicated current production smoke path as well, and record any existing attribution limitation separately from new regressions. Reference 7.175 s as the measured throttled terrain baseline against the existing 7 s target. Treat a paired change over 10% as a review item. [UI-01 measurements and limitations](../UI-01-REVIEW.md#performance-and-verification)
 - At handoff, provide the token and component summary, screenshot pairs, measured header sizes, contrast table, tests, and any deviations or baseline failures. Log each completed task in [Progress](../PROGRESS.md), stop at the owner-managed PR handoff, and await separate approval before UI-03. No API, schema, or data migration is needed for UI-02.

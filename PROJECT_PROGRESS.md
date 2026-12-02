@@ -1,7 +1,9 @@
 # Historical Map Studio progress
 
-Current phase 13 — Performance, Offline Strategy, UX and Accessibility Polish (Ready for manual PR).
-The roadmap has 16 phases. Phases 00–12 were accepted by the owner. Phase 14 has not started.
+Original Phase 13 — Performance, Offline Strategy, UX and Accessibility Polish (accepted).
+The original roadmap has 16 phases. Phases 00–13 were accepted by the owner. Original Phase 14 is paused.
+
+The separate UI redesign uses the [UI progress tracker](docs/ui-redesign/PROGRESS.md) and [UI-02 verification and PR notes](docs/ui-redesign/UI-02-REVIEW.md).
 The user owns all Git and GitHub operations.
 
 ## Phase 13 — Performance, Offline Strategy, UX and Accessibility Polish

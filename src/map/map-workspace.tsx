@@ -466,7 +466,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
             )}
             {failed && (
               <div className="map-startup">
-                <p role="alert">تعذّر تشغيل الخريطة التفاعلية. يلزم متصفح يدعم WebGL.</p>
+                <p className="studio-status" data-kind="error" role="alert">تعذّر تشغيل الخريطة التفاعلية. يلزم متصفح يدعم WebGL.</p>
                 <button type="button" className="map-action" onClick={() => {
                   setMapState("loading");
                   setAttempt(value => value + 1);
@@ -474,7 +474,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
               </div>
             )}
             {ready && (
-              <a className="map-credit" dir="ltr" lang="en" href={source.creditUrl}>{source.credit}</a>
+              <a className="map-credit studio-focus-over-map" dir="ltr" lang="en" href={source.creditUrl}>{source.credit}</a>
             )}
           </div>
           {journeyStory}
