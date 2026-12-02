@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { storyInterval } from "../domain/journey";
 import { historicalDateText } from "../domain/history-presentation";
 import { illustrativeRouteWarning, routeIndex, routeLegs } from "../domain/routes";
@@ -13,7 +13,6 @@ export function JourneyStory({ playback, hidden, onEvent }: {
   const { cursor, plan, notices, samples, hidden: hiddenRoutes, hiddenPeople, reducedMotion } =
     useSyncExternalStore(playback.subscribe, playback.getSnapshot, playback.getServerSnapshot);
   const [focusPerson, setFocusPerson] = useState<string>();
-  const storyToggle = useRef<HTMLElement>(null);
   const index = useMemo(() => routeIndex(playback.dataset.collections), [playback.dataset]);
   const activeCard = cursor && plan ? plan.events[Math.min(plan.events.length - 1, Math.floor(cursor.elapsed / storyInterval))] : undefined;
   const eventId = activeCard?.record.id;
@@ -35,13 +34,6 @@ export function JourneyStory({ playback, hidden, onEvent }: {
     route.confidence === "illustrative" || route.interpretation === "illustrative" ||
     routeLegs(route, index).some(leg => leg.record.confidence === "illustrative" || leg.segment.confidence === "illustrative")));
   return <section className="map-location-details map-journey-story" aria-label="قصة الرحلات" hidden={hidden}>
-    <details className="map-journey-disclosure" open onKeyDown={event => {
-      if (event.key === "Escape" && event.currentTarget.open && !event.defaultPrevented) {
-        event.currentTarget.open = false;
-        storyToggle.current?.focus();
-      }
-    }}>
-      <summary className="map-action" ref={storyToggle}>قصة الرحلات</summary>
     <div className="map-journey-story-content">
     <h2 className="map-journey-year"><bdi>{timelineYearText({ calendar: playback.calendar, year: cursor.year })}</bdi></h2>
     {playback.preview && <p className="map-location-alt">معاينة مؤقتة لهذه الجلسة.</p>}
@@ -117,7 +109,6 @@ export function JourneyStory({ playback, hidden, onEvent }: {
       </label>)}</div>
     </details>}
     </div>
-    </details>
   </section>;
 }
 

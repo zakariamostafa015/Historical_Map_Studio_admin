@@ -79,8 +79,17 @@ const emptyOverlays: LocationOverlay[] = [];
 const emptyRegionLabels: RegionLabel[] = [];
 const emptyRegionFeatures = collection([]);
 
+export type PublicMapParts = {
+  viewport: ReactNode;
+  settings: ReactNode;
+  status: ReactNode;
+  locationDirectory: ReactNode;
+  locationChoices: ReactNode;
+  clearLocationChoices: () => void;
+};
+
 export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl, locationControl, regionControl, routeControl,
-  atlasCamera, journeyStory, onTerrainSettled }: {
+  atlasCamera, journeyStory, onTerrainSettled, publicLayout }: {
   labels?: BasemapLabels;
   appearances?: Partial<Record<BasemapMode, RasterAppearance | undefined>>;
   labelPreview?: LabelAppearance;
@@ -93,8 +102,11 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   atlasCamera?: AtlasCamera;
   journeyStory?: ReactNode;
   onTerrainSettled?: () => void;
+  publicLayout?: { render: (parts: PublicMapParts) => ReactNode; onLocationChoices: () => void; onCloseLocationChoices: () => void };
 }) {
   const container = useRef<HTMLDivElement>(null);
+  const coverOverview = !!publicLayout;
+  const onLocationChoices = useRef(publicLayout?.onLocationChoices);
   const map = useRef<Awaited<ReturnType<typeof createStudioMap>> | null>(null);
   const openingCamera = useRef(atlasCamera);
   const lastView = useRef<{ center: Coordinates; zoom: number; bearing: number } | undefined>(undefined);
@@ -178,6 +190,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   }, [choiceIds, filtered]);
 
   useEffect(() => { locationRef.current = locationControl; }, [locationControl]);
+  useEffect(() => { onLocationChoices.current = publicLayout?.onLocationChoices; }, [publicLayout?.onLocationChoices]);
   useEffect(() => { regionRef.current = regionControl; }, [regionControl]);
   useEffect(() => { routeRef.current = routeControl; }, [routeControl]);
   useEffect(() => { mapClickId.current++; }, [filtered, showLocations]);
@@ -245,6 +258,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
           if (ids.length === 1) { setChoiceIds([]); locationRef.current?.onChoose(ids[0]); }
           else if (ids.length) {
             setChoiceIds(ids);
+            onLocationChoices.current?.();
             requestAnimationFrame(() => chooser.current?.focus());
           } else remaining();
         }, () => {
@@ -258,7 +272,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
           setCursor(nextCursor);
         });
       },
-    }, initialization.signal, openingCamera.current, lastView.current).then(instance => {
+    }, initialization.signal, openingCamera.current, lastView.current, coverOverview).then(instance => {
       if (initialization.signal.aborted) instance.remove();
       else {
         map.current = instance;
@@ -276,7 +290,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
       map.current?.remove();
       map.current = null;
     };
-  }, [attempt, helpId, locationEnabled, regionEnabled, selectAndCopy]);
+  }, [attempt, coverOverview, helpId, locationEnabled, regionEnabled, selectAndCopy]);
 
   useEffect(() => {
     if (mapState === "ready") map.current?.setBasemap(mode);
@@ -352,200 +366,229 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
 
   function closeChooser() {
     setChoiceIds([]);
-    chooserButton.current?.focus();
+    if (publicLayout) publicLayout.onCloseLocationChoices();
+    else chooserButton.current?.focus();
   }
 
   function chooseLocation(id: string) {
-    setChoiceIds([]);
+    if (!publicLayout) setChoiceIds([]);
     locationControl?.onChoose(id);
   }
 
-  return (
-    <>
-      <div className="map-toolbar">
-        <div className="map-modes" role="group" aria-label="طبقة الأساس">
-          {(["historical", "reference"] as const).map(item => (
-            <button key={item} type="button" aria-pressed={mode === item} title={labels?.[item]?.en}
-              onClick={() => setMode(item)}>
-              {labels?.[item]?.ar.trim() || basemaps[item].label}
-            </button>
-          ))}
-        </div>
-        <button className="map-action map-reset" type="button" disabled={!ready} onClick={() => {
-          playback?.suspendFollow();
-          map.current?.reset(atlasCamera);
-        }}
-          aria-label={atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}
-          title={atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}>
-          <RotateCcw className="map-reset-icon" aria-hidden="true" />
-          <span className="map-reset-label">{atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}</span>
-        </button>
+  const viewControls = <>
+    <div className="map-toolbar">
+      <div className="map-modes" role="group" aria-label="طبقة الأساس">
+        {(["historical", "reference"] as const).map(item => (
+          <button key={item} type="button" aria-pressed={mode === item} title={labels?.[item]?.en}
+            onClick={() => setMode(item)}>
+            {labels?.[item]?.ar.trim() || basemaps[item].label}
+          </button>
+        ))}
       </div>
+      <button className="map-action map-reset" type="button" disabled={!ready} onClick={() => {
+        playback?.suspendFollow();
+        map.current?.reset(atlasCamera);
+      }}
+        aria-label={atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}
+        title={atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}>
+        <RotateCcw className="map-reset-icon" aria-hidden="true" />
+        <span className="map-reset-label">{atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}</span>
+      </button>
+    </div>
 
-      {(locationControl || regionControl || routeControl) && <details className="map-layer-controls" open>
-        <summary className="map-action">طبقات الخريطة</summary>
-        <div className="map-location-controls" role="group" aria-label="طبقات الخريطة">
-          {regionControl && <><label><input type="checkbox" checked={showRegions} onChange={event => setShowRegions(event.target.checked)} /> حدود الأقاليم</label>
-            <label><input type="checkbox" checked={showRegionLabels} onChange={event => setShowRegionLabels(event.target.checked)} /> تسميات الأقاليم</label></>}
-          {locationControl && <><label><input type="checkbox" checked={showLocations} onChange={event => setShowLocations(event.target.checked)} /> المواقع على الخريطة</label>
-            <label><input type="checkbox" checked={showLabels} onChange={event => setShowLabels(event.target.checked)} /> تسميات المواقع</label></>}
-          {routeControl && <><button type="button" className="map-action" aria-pressed={showRoutes}
-            onClick={() => (routeControl.onVisibility ?? setShowLocalRoutes)(!showRoutes)}>طبقة المسارات</button>
-            <label><input type="checkbox" checked={showCharacters} onChange={event => {
-              setShowCharacters(event.target.checked);
-              if (!event.target.checked) playback?.suspendFollow();
-            }} /> مؤشرات الشخصيات</label></>}
-          {(regionControl || routeControl) && <label><input type="checkbox" checked={showIllustrative}
-            onChange={event => {
-              const visible = event.target.checked;
-              setShowIllustrative(visible);
-              if (!visible && playback?.getFrame()?.follow?.confidence === "illustrative") playback.suspendFollow();
-            }} /> العناصر التوضيحية</label>}
-        </div>
-      </details>}
-      {categoryRecords.length > 0 && <div className="map-location-controls" role="group" aria-label="خيارات المواقع التاريخية">
-        <div className="map-location-select">
-          <label htmlFor={categoryId}>الفئة</label>
-          <select id={categoryId} value={currentCategory} onChange={event => setCategory(event.target.value)}>
-            <option value="">جميع الفئات</option>
-            {categories.map(item => <option value={item} key={item}>{categoryName(item)}</option>)}
-          </select>
-        </div>
-        <div className="map-location-select">
-          <label htmlFor={languageId}>لغة التسميات</label>
-          <select id={languageId} value={language} onChange={event => setLanguage(event.target.value === "en" ? "en" : "ar")}>
-            <option value="ar">العربية</option><option value="en">English</option>
-          </select>
-        </div>
-      </div>}
-
-      {labelPreview && (
-        <div className="map-preview-controls" role="group" aria-label="مستويات تكبير معاينة التسميات">
-          <span>عينات تسميات تقريبية</span>
-          {[4, 6, 9].map(zoom => (
-            <button key={zoom} className="map-action" type="button" disabled={!ready}
-              aria-label={`معاينة التسميات عند التكبير ${zoom}`}
-              onClick={() => map.current?.showPreviewZoom(referencePoints[0].coordinates, zoom)}>{zoom}</button>
-          ))}
+    {(locationControl || regionControl || routeControl) && <details className="map-layer-controls" open>
+      <summary className="map-action">طبقات الخريطة</summary>
+      <div className="map-location-controls" role="group" aria-label="طبقات الخريطة">
+        {regionControl && <><label><input type="checkbox" checked={showRegions} onChange={event => setShowRegions(event.target.checked)} /> حدود الأقاليم</label>
+          <label><input type="checkbox" checked={showRegionLabels} onChange={event => setShowRegionLabels(event.target.checked)} /> تسميات الأقاليم</label></>}
+        {locationControl && <><label><input type="checkbox" checked={showLocations} onChange={event => setShowLocations(event.target.checked)} /> المواقع على الخريطة</label>
+          <label><input type="checkbox" checked={showLabels} onChange={event => setShowLabels(event.target.checked)} /> تسميات المواقع</label></>}
+        {routeControl && <><button type="button" className="map-action" aria-pressed={showRoutes}
+          onClick={() => (routeControl.onVisibility ?? setShowLocalRoutes)(!showRoutes)}>طبقة المسارات</button>
+          <label><input type="checkbox" checked={showCharacters} onChange={event => {
+            setShowCharacters(event.target.checked);
+            if (!event.target.checked) playback?.suspendFollow();
+          }} /> مؤشرات الشخصيات</label></>}
+        {(regionControl || routeControl) && <label><input type="checkbox" checked={showIllustrative}
+          onChange={event => {
+            const visible = event.target.checked;
+            setShowIllustrative(visible);
+            if (!visible && playback?.getFrame()?.follow?.confidence === "illustrative") playback.suspendFollow();
+          }} /> العناصر التوضيحية</label>}
+      </div>
+    </details>}
+    {categoryRecords.length > 0 && <div className="map-location-controls" role="group" aria-label="خيارات المواقع التاريخية">
+      <div className="map-location-select">
+        <label htmlFor={categoryId}>الفئة</label>
+        <select id={categoryId} value={currentCategory} onChange={event => setCategory(event.target.value)}>
+          <option value="">جميع الفئات</option>
+          {categories.map(item => <option value={item} key={item}>{categoryName(item)}</option>)}
+        </select>
+      </div>
+      <div className="map-location-select">
+        <label htmlFor={languageId}>لغة التسميات</label>
+        <select id={languageId} value={language} onChange={event => setLanguage(event.target.value === "en" ? "en" : "ar")}>
+          <option value="ar">العربية</option><option value="en">English</option>
+        </select>
+      </div>
+    </div>}
+  </>;
+  const referenceSearch = mode === "reference" && ready && !locationControl?.active && !regionCapture && !routeCapture && (
+    <div className="reference-search" role="search" aria-label="البحث المحلي عن نقاط مرجعية">
+      <label htmlFor={searchId}>بحث محلي عن نقاط مرجعية</label>
+      <input id={searchId} type="search" dir="auto" autoComplete="off"
+        value={query} onChange={event => setQuery(event.target.value)} />
+      {query.trim() && (
+        results.length ? (
+          <ul className="reference-results" aria-label="نتائج البحث">
+            {results.map(({ name, coordinates }) => (
+              <li key={name}>
+                <button type="button" className="map-action" onClick={() => {
+                  ++copyRequest.current;
+                  setCopyStatus("");
+                  setSelection({ name, coordinates });
+                  map.current?.select(coordinates, true);
+                }}>{name}</button>
+              </li>
+            ))}
+          </ul>
+        ) : <p role="status">لا توجد نقطة مرجعية مطابقة.</p>
+      )}
+    </div>
+  );
+  const viewport = (
+    <div className="map-viewport" data-raster-status={ready ? rasterStatus : mapState}
+      data-region-boundary-count={visibleRegions.features.length}
+      data-route-count={new Set(visibleLines.features.map(line => line.properties.routeId)).size}
+      data-zoom={view?.zoom} data-bearing={view?.bearing} data-center={view && formatCoordinates(view.center)}>
+      <div className="map-canvas" ref={container} />
+      {ready && loadedMap && labelPreview &&
+        <Suspense><LabelPreview style={labelPreview} map={loadedMap} layoutKey={selection} /></Suspense>}
+      {ready && loadedMap && (locationData.labels.length > 0 || regionLabels.length > 0) &&
+        <LocationLabels map={loadedMap} labels={locationData.labels} language={language} regionLabels={regionLabels}
+          regionLanguage={regionControl?.language ?? "ar"} onChooseRegion={chooseRegionLabel} referenceQuery={mode === "reference" ? query : ""} />}
+      {!publicLayout && referenceSearch}
+      {failed && (
+        <div className="map-startup">
+          <p className="studio-status" data-kind="error" role="alert">تعذّر تشغيل الخريطة التفاعلية. يلزم متصفح يدعم WebGL.</p>
+          <button type="button" className="map-action" onClick={() => {
+            setMapState("loading");
+            setAttempt(value => value + 1);
+          }}>إعادة تشغيل الخريطة</button>
         </div>
       )}
-      <div className="map-journey-container">
-        <div className="map-journey-layout">
-          <div className="map-viewport" data-raster-status={ready ? rasterStatus : mapState}
-            data-region-boundary-count={visibleRegions.features.length}
-            data-route-count={new Set(visibleLines.features.map(line => line.properties.routeId)).size}
-            data-zoom={view?.zoom} data-bearing={view?.bearing} data-center={view && formatCoordinates(view.center)}>
-            <div className="map-canvas" ref={container} />
-            {ready && loadedMap && labelPreview &&
-              <Suspense><LabelPreview style={labelPreview} map={loadedMap} layoutKey={selection} /></Suspense>}
-            {ready && loadedMap && (locationData.labels.length > 0 || regionLabels.length > 0) &&
-              <LocationLabels map={loadedMap} labels={locationData.labels} language={language} regionLabels={regionLabels}
-                regionLanguage={regionControl?.language ?? "ar"} onChooseRegion={chooseRegionLabel} referenceQuery={mode === "reference" ? query : ""} />}
-            {mode === "reference" && ready && !locationControl?.active && !regionCapture && !routeCapture && (
-              <div className="reference-search" role="search" aria-label="البحث المحلي عن نقاط مرجعية">
-                <label htmlFor={searchId}>بحث محلي عن نقاط مرجعية</label>
-                <input id={searchId} type="search" dir="auto" autoComplete="off"
-                  value={query} onChange={event => setQuery(event.target.value)} />
-                {query.trim() && (
-                  results.length ? (
-                    <ul className="reference-results" aria-label="نتائج البحث">
-                      {results.map(({ name, coordinates }) => (
-                        <li key={name}>
-                          <button type="button" className="map-action" onClick={() => {
-                            ++copyRequest.current;
-                            setCopyStatus("");
-                            setSelection({ name, coordinates });
-                            map.current?.select(coordinates, true);
-                          }}>{name}</button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : <p role="status">لا توجد نقطة مرجعية مطابقة.</p>
-                )}
-              </div>
-            )}
-            {failed && (
-              <div className="map-startup">
-                <p className="studio-status" data-kind="error" role="alert">تعذّر تشغيل الخريطة التفاعلية. يلزم متصفح يدعم WebGL.</p>
-                <button type="button" className="map-action" onClick={() => {
-                  setMapState("loading");
-                  setAttempt(value => value + 1);
-                }}>إعادة تشغيل الخريطة</button>
-              </div>
-            )}
-            {ready && (
-              <a className="map-credit studio-focus-over-map" dir="ltr" lang="en" href={source.creditUrl}>{source.credit}</a>
-            )}
-          </div>
-          {journeyStory}
-        </div>
+      {ready && (
+        <a className="map-credit studio-focus-over-map" dir="ltr" lang="en" href={source.creditUrl}>{source.credit}</a>
+      )}
+    </div>
+  );
+  const feedback = (
+    <div className="map-feedback">
+      <p id={helpId}>{capture ? "حدّد موضعًا على الخريطة أو استخدم مفاتيح الأسهم ثم اختر مركز العرض."
+        : records.length > 0 ? "اختر موقعًا لعرض تفاصيله. انقر على الخريطة لنسخ الإحداثيات، أو حدّد مركز العرض بلوحة المفاتيح."
+          : "انقر على الخريطة لنسخ الإحداثيات، أو استخدم مفاتيح الأسهم وحدّد مركز العرض."}</p>
+      {!publicLayout && !failed && <p role="status">{ready ? statusText[rasterStatus] : statusText.loading}</p>}
+      {!publicLayout && ready && rasterFailed && (
+        <button type="button" className="map-action" onClick={() => map.current?.setBasemap(mode)}>
+          إعادة تحميل الخلفية
+        </button>
+      )}
+      {enlarged && <p>تضاريس مكبّرة فوق دقتها الأصلية. اعرض المنطقة كاملة لرؤية التضاريس بوضوح.</p>}
+      {overlayKinds.length > 0 && <ul className="map-location-legend" aria-label="مفتاح معاينة الموقع">
+        {overlayKinds.map(kind => <li key={kind} data-kind={kind}>{overlayLabels[kind]}</li>)}
+      </ul>}
+      {!!visibleLines.features.length && <ul className="map-location-legend map-route-legend" aria-label="مفتاح المسارات">
+        {[...new Set(visibleLines.features.map(line => line.properties.confidence))].map(confidence =>
+          <li key={confidence} data-confidence={confidence}>{confidenceNames[confidence]}</li>)}
+      </ul>}
+      {visibleLines.features.some(line => line.properties.confidence === "illustrative") &&
+        <p className="map-route-warning">{illustrativeRouteWarning}</p>}
+      {showLocations && !overlayKinds.includes("uncertainty") && locationData.uncertainty.features.length > 0 &&
+        <ul className="map-location-legend" aria-label="مفتاح المواقع التاريخية">
+          <li data-kind="uncertainty">{overlayLabels.uncertainty}</li>
+        </ul>}
+    </div>
+  );
+  const coordinatesBar = (
+    <div className="coordinates-bar">
+      <div>
+        <p>{cursor ? "المؤشر" : "مركز العرض"} <bdi dir="ltr">WGS 84</bdi></p>
+        <code dir="ltr">{coordinates ? formatCoordinates(coordinates) : "—"}</code>
       </div>
+      <button type="button" className="map-action" disabled={!ready || !view} onClick={() => {
+        if (view && routeCapture) routeControl?.onCapture?.(view.center);
+        else if (view && regionCapture) regionControl?.onCapture?.(view.center);
+        else if (view && capture) locationControl?.onCapture?.(view.center);
+        else if (view) selectAndCopy(view.center);
+      }}>{routeCapture ? "استخدام مركز الخريطة للمسار" : regionCapture ? "استخدام مركز الخريطة للإقليم" :
+        capture ? "استخدام مركز الخريطة للموقع" : "تحديد المركز ونسخه"}</button>
+      {!publicLayout && !capture && records.length > 0 && <button type="button" className="map-action" ref={chooserButton}
+        aria-expanded={chooserOpen} aria-controls={chooserOpen ? chooserId : undefined}
+        onClick={() => { setChoiceIds("all"); requestAnimationFrame(() => chooser.current?.focus()); }}>اختيار موقع من الخريطة</button>}
+      {!capture && selection && (
+        <div className="map-selection">
+          <p>{selection.name ? `${selection.name} · نقطة مرجعية تقريبية` : "النقطة المحدّدة"}</p>
+          <code dir="ltr">{formatCoordinates(selection.coordinates)}</code>
+          <button type="button" className="map-action" onClick={() => void copy(selection.coordinates)}>
+            نسخ الإحداثيات
+          </button>
+        </div>
+      )}
+      <p role="status">{copyStatus}</p>
+    </div>
+  );
+  const locationChoices = !capture && chooserOpen && (
+    <div className="map-location-details map-location-chooser" id={chooserId} ref={chooser} tabIndex={-1} role="region" aria-label="اختيار موقع"
+      onKeyDown={event => { if (event.key === "Escape" && !publicLayout) closeChooser(); }}>
+      <div className="map-location-actions"><h3>اختيار موقع</h3><button type="button" className="map-action" onClick={closeChooser}>إغلاق قائمة المواقع</button></div>
+      <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
+        <LocationList key={choiceIds === "all" ? "all" : choiceIds.join(",")} records={choiceIds === "all" ? filtered : choiceRecords}
+          aliases={aliases} language={language} selected={selectedId} onChoose={chooseLocation} paginationFirst={!!publicLayout} />
+      </Suspense>
+      {choiceIds !== "all" && (
+        <button type="button" className="map-action" onClick={() => publicLayout ? closeChooser() : setChoiceIds("all")}>البحث في كل المواقع</button>
+      )}
+    </div>
+  );
 
-          <div className="map-feedback">
-            <p id={helpId}>{capture ? "حدّد موضعًا على الخريطة أو استخدم مفاتيح الأسهم ثم اختر مركز العرض."
-              : records.length > 0 ? "اختر موقعًا لعرض تفاصيله. انقر على الخريطة لنسخ الإحداثيات، أو حدّد مركز العرض بلوحة المفاتيح."
-                : "انقر على الخريطة لنسخ الإحداثيات، أو استخدم مفاتيح الأسهم وحدّد مركز العرض."}</p>
-            {!failed && <p role="status">{ready ? statusText[rasterStatus] : statusText.loading}</p>}
-            {ready && rasterFailed && (
-              <button type="button" className="map-action" onClick={() => map.current?.setBasemap(mode)}>
-                إعادة تحميل الخلفية
-              </button>
-            )}
-            {enlarged && <p>تضاريس مكبّرة فوق دقتها الأصلية. اعرض المنطقة كاملة لرؤية التضاريس بوضوح.</p>}
-            {overlayKinds.length > 0 && <ul className="map-location-legend" aria-label="مفتاح معاينة الموقع">
-              {overlayKinds.map(kind => <li key={kind} data-kind={kind}>{overlayLabels[kind]}</li>)}
-            </ul>}
-            {!!visibleLines.features.length && <ul className="map-location-legend map-route-legend" aria-label="مفتاح المسارات">
-              {[...new Set(visibleLines.features.map(line => line.properties.confidence))].map(confidence =>
-                <li key={confidence} data-confidence={confidence}>{confidenceNames[confidence]}</li>)}
-            </ul>}
-            {visibleLines.features.some(line => line.properties.confidence === "illustrative") &&
-              <p className="map-route-warning">{illustrativeRouteWarning}</p>}
-            {showLocations && !overlayKinds.includes("uncertainty") && locationData.uncertainty.features.length > 0 &&
-              <ul className="map-location-legend" aria-label="مفتاح المواقع التاريخية">
-                <li data-kind="uncertainty">{overlayLabels.uncertainty}</li>
-              </ul>}
-          </div>
+  if (publicLayout) return publicLayout.render({
+    viewport,
+    settings: <>{viewControls}{referenceSearch}{coordinatesBar}{feedback}</>,
+    status: !failed && rasterStatus !== "ready" && (
+      <div className="atlas-raster-status">
+        <p className="studio-status" role="status">{ready ? statusText[rasterStatus] : statusText.loading}</p>
+        {ready && rasterFailed && <button className="map-action" type="button" onClick={() => map.current?.setBasemap(mode)}>
+          إعادة تحميل الخلفية
+        </button>}
+      </div>
+    ),
+    locationDirectory: <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
+      <LocationList records={filtered} aliases={aliases} language={language} selected={selectedId} paginationFirst onChoose={id => {
+        setChoiceIds([]);
+        locationControl?.onChoose(id);
+      }} />
+    </Suspense>,
+    locationChoices: Array.isArray(choiceIds) && choiceIds.length > 0 ? locationChoices : null,
+    clearLocationChoices: () => setChoiceIds([]),
+  });
 
-          <div className="coordinates-bar">
-            <div>
-              <p>{cursor ? "المؤشر" : "مركز العرض"} <bdi dir="ltr">WGS 84</bdi></p>
-              <code dir="ltr">{coordinates ? formatCoordinates(coordinates) : "—"}</code>
-            </div>
-            <button type="button" className="map-action" disabled={!ready || !view} onClick={() => {
-              if (view && routeCapture) routeControl?.onCapture?.(view.center);
-              else if (view && regionCapture) regionControl?.onCapture?.(view.center);
-              else if (view && capture) locationControl?.onCapture?.(view.center);
-              else if (view) selectAndCopy(view.center);
-            }}>{routeCapture ? "استخدام مركز الخريطة للمسار" : regionCapture ? "استخدام مركز الخريطة للإقليم" :
-              capture ? "استخدام مركز الخريطة للموقع" : "تحديد المركز ونسخه"}</button>
-            {!capture && records.length > 0 && <button type="button" className="map-action" ref={chooserButton}
-              aria-expanded={chooserOpen} aria-controls={chooserOpen ? chooserId : undefined}
-              onClick={() => { setChoiceIds("all"); requestAnimationFrame(() => chooser.current?.focus()); }}>اختيار موقع من الخريطة</button>}
-            {!capture && selection && (
-              <div className="map-selection">
-                <p>{selection.name ? `${selection.name} · نقطة مرجعية تقريبية` : "النقطة المحدّدة"}</p>
-                <code dir="ltr">{formatCoordinates(selection.coordinates)}</code>
-                <button type="button" className="map-action" onClick={() => void copy(selection.coordinates)}>
-                  نسخ الإحداثيات
-                </button>
-              </div>
-            )}
-            <p role="status">{copyStatus}</p>
-          </div>
-          {!capture && chooserOpen && (
-            <div className="map-location-details map-location-chooser" id={chooserId} ref={chooser} tabIndex={-1} role="region" aria-label="اختيار موقع"
-              onKeyDown={event => { if (event.key === "Escape") closeChooser(); }}>
-              <div className="map-location-actions"><h3>اختيار موقع</h3><button type="button" className="map-action" onClick={closeChooser}>إغلاق قائمة المواقع</button></div>
-              <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
-                <LocationList key={choiceIds === "all" ? "all" : choiceIds.join(",")} records={choiceIds === "all" ? filtered : choiceRecords}
-                  aliases={aliases} language={language} selected={selectedId} onChoose={chooseLocation} />
-              </Suspense>
-              {choiceIds !== "all" && (
-                <button type="button" className="map-action" onClick={() => setChoiceIds("all")}>البحث في كل المواقع</button>
-              )}
-            </div>
-          )}
-        </>
-    );
+  return <>
+    {viewControls}
+    {labelPreview && (
+      <div className="map-preview-controls" role="group" aria-label="مستويات تكبير معاينة التسميات">
+        <span>عينات تسميات تقريبية</span>
+        {[4, 6, 9].map(zoom => (
+          <button key={zoom} className="map-action" type="button" disabled={!ready}
+            aria-label={`معاينة التسميات عند التكبير ${zoom}`}
+            onClick={() => map.current?.showPreviewZoom(referencePoints[0].coordinates, zoom)}>{zoom}</button>
+        ))}
+      </div>
+    )}
+    <div className="map-journey-container">
+      <div className="map-journey-layout">{viewport}{journeyStory}</div>
+    </div>
+    {feedback}
+    {coordinatesBar}
+    {locationChoices}
+  </>;
 }

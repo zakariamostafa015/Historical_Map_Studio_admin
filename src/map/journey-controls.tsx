@@ -1,8 +1,8 @@
+import { BookOpen, ChevronLeft, ChevronRight, Pause, Play, Settings2 } from "lucide-react";
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import type { Position } from "../domain/data-values";
 import type { HistoricalYear } from "../domain/historical-year";
 import type { JourneyPlayback } from "./journey-playback";
-import { timelineYearText } from "./timeline-controls";
 
 const seekKeys = /^(Arrow(Left|Right|Up|Down)|Page(Up|Down)|Home|End)$/;
 
@@ -23,15 +23,22 @@ export function useJourneyEnvironment(playback: JourneyPlayback | undefined) {
   }, [playback]);
 }
 
-export function JourneyControls({ playback, year, onYear, onStart, onFit, detailsOpen, onPeople, demo }: {
+type JourneyControlsProps = {
   playback: JourneyPlayback; year?: HistoricalYear; onYear: (year: HistoricalYear) => void;
   onStart?: () => void; onFit?: (points: Position[]) => void; detailsOpen?: boolean;
   onPeople: (ids?: string[]) => void;
+  onOptions?: React.MouseEventHandler<HTMLButtonElement>;
+  onStory?: React.MouseEventHandler<HTMLButtonElement>;
+  activePanel?: string;
+  panelId?: string;
   demo?: { label: string; enabled: boolean; onChange: (enabled: boolean) => void };
-}) {
+};
+
+export function JourneyControls({ playback, year, onYear, onStart, onFit, detailsOpen, onPeople, demo, onOptions, onStory,
+  activePanel, panelId, optionsOnly }: JourneyControlsProps & { optionsOnly?: boolean }) {
   const { cursor, plan, speed, reducedMotion, followPersonId, followSuspended } =
     useSyncExternalStore(playback.subscribe, playback.getSnapshot, playback.getServerSnapshot);
-  const { bounds, calendar } = playback;
+  const { bounds } = playback;
   const characters = playback.dataset.collections.characters;
   const selectedIds = new Set(playback.people.map(person => person.id));
   const hasSelection = playback.people.length > 0 || characters.length === 0;
@@ -54,7 +61,7 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
     else start(false);
   }
 
-  return <section className="map-journey-tools" aria-label="تشغيل الرحلات" data-journey-status={cursor?.status ?? "idle"}>
+  if (optionsOnly) return <div className="atlas-journey-options">
     <div className="map-journey-actions">
       {characters.length > 0 && <details className="map-journey-people">
         <summary className="map-action">اختيار الشخصيات <bdi>({selectedIds.size})</bdi></summary>
@@ -73,9 +80,6 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
         onChange={event => demo.onChange(event.target.checked)} />{demo.label}</label>}
     </div>
     <div className="map-journey-actions">
-      <button type="button" className="map-action studio-button-primary" disabled={!enabled} onClick={play}>
-        {playing ? "إيقاف مؤقت" : cursor?.status === "paused" ? "استئناف" : "تشغيل الرحلات"}
-      </button>
       <button type="button" className="map-action" disabled={!enabled} onClick={() => start(true)}>إعادة عرض السنة</button>
       <label>السرعة <select dir="ltr" value={speed} onChange={event => playback.setSpeed(Number(event.target.value) as typeof speed)}>
         <option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option>
@@ -90,13 +94,25 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
       {followPersonId && followSuspended && <button type="button" className="map-action"
         onClick={() => playback.setFollow(followPersonId)}>استئناف متابعة الخريطة</button>}
     </div>}
-    {cursor && plan && <div className="map-journey-actions">
+  </div>;
+
+  const playLabel = playing ? "إيقاف مؤقت" : cursor?.status === "paused" ? "استئناف" : "تشغيل الرحلات";
+  return <section className="map-journey-tools atlas-transport" aria-label="تشغيل الرحلات" data-journey-status={cursor?.status ?? "idle"}>
+    <div className="atlas-transport-actions">
+      <button type="button" className="map-action studio-button-primary atlas-play" disabled={!enabled} onClick={play}
+        aria-label={playLabel} title={playLabel}>
+        {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+        <span>{playLabel}</span>
+      </button>
+      {cursor && plan && <div className="atlas-transport-progress">
       {reducedMotion ? <>
         <button type="button" className="map-action" disabled={previousStep === undefined || detailsOpen}
-          onClick={() => { playback.pause(); playback.seek(previousStep ?? 0); }}>الخطوة السابقة</button>
+          aria-label="الخطوة السابقة" title="الخطوة السابقة"
+          onClick={() => { playback.pause(); playback.seek(previousStep ?? 0); }}><ChevronRight aria-hidden="true" /></button>
         <button type="button" className="map-action" disabled={nextStep === undefined || detailsOpen}
-          onClick={() => { playback.pause(); playback.seek(nextStep ?? 0); }}>الخطوة التالية</button>
-      </> : <label className="map-journey-seek">تقدّم العرض في السنة
+          aria-label="الخطوة التالية" title="الخطوة التالية"
+          onClick={() => { playback.pause(); playback.seek(nextStep ?? 0); }}><ChevronLeft aria-hidden="true" /></button>
+      </> : <label className="map-journey-seek"><span className="sr-only">تقدّم العرض في السنة</span>
         <input type="range" min={0} max={100} step={0.1} value={Math.round(elapsed / plan.duration * 1000) / 10} disabled={detailsOpen}
           aria-valuetext={`${Math.round(elapsed / plan.duration * 100)}٪ من العرض`}
           onPointerDown={event => { playback.beginScrub(); event.currentTarget.setPointerCapture(event.pointerId); }}
@@ -106,8 +122,16 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
           onBlur={playback.endScrub}
           onChange={event => playback.seek(Number(event.target.value) / 100 * plan.duration)} />
       </label>}
-      <bdi>{timelineYearText({ calendar, year: cursor.year })}</bdi>
-    </div>}
+      </div>}
+      {cursor && <button type="button" className="map-action atlas-story-button" aria-label="قصة الرحلات" title="قصة الرحلات"
+        aria-expanded={activePanel === "story"} aria-controls={activePanel === "story" ? panelId : undefined} onClick={onStory}>
+        <BookOpen aria-hidden="true" /><span>القصة والمصادر</span>
+      </button>}
+      <button type="button" className="map-action atlas-option-button" aria-label="خيارات الرحلات" title="خيارات الرحلات"
+        aria-expanded={activePanel === "journey"} aria-controls={activePanel === "journey" ? panelId : undefined} onClick={onOptions}>
+        <Settings2 aria-hidden="true" /><span>خيارات الرحلات</span>
+      </button>
+    </div>
     {!bounds && <p>لا توجد سنوات مؤرخة لعرضها.</p>}
     {bounds && !inRange && <p>اختر سنة ضمن نطاق البيانات لتشغيل الرحلات.</p>}
     {!hasSelection && <p>اختر شخصية واحدة على الأقل لتشغيل الرحلات.</p>}

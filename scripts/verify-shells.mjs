@@ -27,6 +27,7 @@ async function inspect(page, path, width, label) {
   assert.equal(await page.locator("main [role=alert], nextjs-dialog").count(), 0);
   await rasterStatus(page, "ready");
   assert.equal(await page.locator("canvas").count(), 1);
+  if (width >= 500) await page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== "running"));
   const state = await page.evaluate(async () => {
     await document.fonts.ready;
     const root = document.documentElement;
@@ -59,6 +60,19 @@ async function snapshotCamera(page) {
   return { attributes, marker };
 }
 
+async function verifyCredit(page, name, href) {
+  const credit = page.getByRole("link", { name, exact: true });
+  await credit.waitFor();
+  assert.equal(await credit.getAttribute("href"), href);
+  assert.ok(await credit.evaluate(link => {
+    const box = link.getBoundingClientRect();
+    return box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth &&
+      document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === link;
+  }), name + " must be in the viewport and unobstructed");
+  await credit.focus();
+  assert.equal(await credit.evaluate(link => document.activeElement === link && window.scrollY === 0), true);
+}
+
 async function verifyMap(page, context, width) {
   const mode = name => page.getByRole("button", { name, exact: true });
   const activate = async name => (width < 500 ? mode(name).tap() : mode(name).click());
@@ -84,7 +98,10 @@ async function verifyMap(page, context, width) {
   assert.equal((await page.goto(origin))?.status(), 200);
   await rasterStatus(page, "ready");
   assert.equal(referenceRequests, 0);
-  await page.getByRole("link", { name: "Made with Natural Earth" }).waitFor();
+  const historicalCredit = () => verifyCredit(page, "Made with Natural Earth", "https://www.naturalearthdata.com/about/terms-of-use/");
+  await historicalCredit();
+  await activate("إعدادات الخريطة");
+  await historicalCredit();
 
   const canvas = page.locator("canvas");
   if (width < 500) {
@@ -103,10 +120,7 @@ async function verifyMap(page, context, width) {
 
   await activate(referenceMode);
   await rasterStatus(page, "ready");
-  const credit = page.getByRole("link", { name: "© OpenStreetMap contributors" });
-  assert.equal(await credit.getAttribute("href"), "https://www.openstreetmap.org/copyright");
-  const creditBox = await credit.boundingBox();
-  assert.ok(creditBox.y >= 0 && creditBox.y + creditBox.height <= page.viewportSize().height);
+  await verifyCredit(page, "© OpenStreetMap contributors", "https://www.openstreetmap.org/copyright");
   const search = page.getByRole("searchbox");
   await search.fill("Makkah");
   await page.getByRole("button", { name: "مكة", exact: true }).click();
@@ -200,16 +214,17 @@ async function verifyWebGLRetry() {
 try {
   await mkdir(output, { recursive: true });
   console.log("Chromium", browser.version());
-  for (const [width, height] of [[1440, 900], [390, 844], [320, 640]]) {
+  for (const [width, height] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
     const touch = width < 500;
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch,
-      reducedMotion: touch ? "reduce" : "no-preference", locale: "ar" });
+      reducedMotion: touch ? "reduce" : "no-preference", locale: "ar", serviceWorkers: "block" });
     const page = await context.newPage();
     const workers = [];
     page.on("worker", worker => workers.push(worker.url()));
     page.on("pageerror", error => problems.push(error.message));
     page.on("console", message => {
       if (["warning", "error"].includes(message.type()) &&
+          message.text() !== "Service Worker registration blocked by Playwright" &&
           !/Failed to load resource: (the server responded with a status of 404|net::ERR_(INTERNET_DISCONNECTED|ABORTED))/.test(message.text())) {
         problems.push(`${message.location().url} ${message.text()}`);
       }

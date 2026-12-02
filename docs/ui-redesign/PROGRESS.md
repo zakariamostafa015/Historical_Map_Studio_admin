@@ -5,8 +5,9 @@
 | Item | Status |
 | --- | --- |
 | Docs-only setup | Approved by the owner on 2026-12-01. Verified and ready for manual PR handoff. |
-| Current phase | [UI-02 · Shared design system and shell](phases/phase-02.md). In progress. The owner approved implementation on 2026-12-01. |
-| Next phase | [UI-03 · Public map layout and discovery](phases/phase-03.md). Awaiting separate owner approval. |
+| Accepted foundation | [UI-02 · Shared design system and shell](phases/phase-02.md). Accepted by the owner on 2026-12-02. |
+| Current phase | [UI-03 · Public map layout and discovery](phases/phase-03.md). Ready for manual PR. The owner approved implementation on 2026-12-02. |
+| Next phase | [UI-04 · Admin dashboard and record navigation](phases/phase-04.md). Awaiting separate owner approval. |
 | Original roadmap | Phase 13 accepted by the owner. Phase 14 paused until explicit authorization. |
 
 ## Setup log
@@ -38,5 +39,14 @@ Use `Awaiting approval`, `In progress`, `Blocked`, `Ready for manual PR`, or `Ac
 | 2026-12-01 | UI-02-T02 | Applied one compact forest masthead to both routes with the existing compass mark, gold current-page indicator, and responsive navigation. | The skip link, Arabic names and document navigation anchors retain their behavior. | Verify browser sizing and focus at all widths, plus dirty exit in the disposable editor. |
 | 2026-12-01 | UI-02-T03 | Applied shared recipes to action hierarchy, native inputs and disclosures, layer controls, Admin panes and sheets, and loading, error and disabled feedback. | Route CSS retains placement and map symbol styling. Existing events and native controls remain in place. | Run the pinned gates and paired browser verification. |
 | 2026-12-01 | UI-02 handoff | Shared foundations verified at the manual PR checkpoint. | Pinned build, lint, typecheck, validation and 68 tests pass. The 19 focused Chromium checks and 15 workflow checks passed, with 43 before-and-after pairs and 220 matching protected hashes. [UI-02 report and staging list](UI-02-REVIEW.md). | Existing desktop attribution assertion and 7 s throttled terrain target remain open. UI-03 awaits separate approval. Original Phase 14 is paused. |
+| 2026-12-02 | UI-02 acceptance | Owner accepted the shared design system. | The production screenshots informed the structural UI-03 plan. | Retain the attribution and throttled terrain verification issues. |
+| 2026-12-02 | UI-03 entry | Owner approved the map-first plan and interactive compact sheets. | Existing UI-02 production captures and a starting SHA-256 inventory. | Complete T01 through T04 and stop at the verified local handoff. |
+| 2026-12-02 | UI-03-T01 | Implemented the compact atlas toolbar, persistent map stage, and playback dock. | Static typecheck passed. First-viewport and playback measurements are pending browser verification. | Verify the four widths and both motion preferences. |
+| 2026-12-02 | UI-03-T02 | Added the public settings placement around the existing shared map and relocated provider attribution. | Shared map callbacks and resize behavior stay in place. | Verify both credits, map continuity, and Admin drawing. |
+| 2026-12-02 | UI-03-T03 | Added a scope-based discovery panel with the existing directories, details, and choice lists. | Search and details use the typed published snapshot. | Verify keyboard and touch search, focus return, and large choices. |
+| 2026-12-02 | UI-03-T04 | Placed snapshot, tile, and WebGL feedback beside the public canvas and kept offline preparation running in settings. | Protected-file hashes captured for comparison. | Run the production recovery, offline, upgrade, and performance checks. |
+| 2026-12-02 | UI-03 layout gate | All four opening and paused playback targets passed. | At 320 × 640, the map starts at 134 px, with 407 px usable on arrival and 163 px with settings open. See the local screenshot gallery. | Finish the recovery and paired terrain runs. |
+| 2026-12-02 | UI-03 browser gate | Both providers remained visible and focusable at four widths. Phase 13 UI, recovery, scale, offline, and upgrade checks all passed. | Final undated-record links and focus return under touch are under targeted verification. | Keep the throttled performance history and increased transfer numbers in the handoff. |
+| 2026-12-02 | UI-03 handoff | Ready for the owner-managed PR. | All four layout targets, the 68 tests, application gates, shell, public discovery, recovery, offline and upgrade verification, and Admin geometry regressions passed. [Report and staging list](UI-03-REVIEW.md). | The previous attribution failure is verified fixed. Keep the 7 s terrain target and increased tile transfer in the verification backlog. UI-04 awaits separate approval. |
 
 At handoff, link the phase file, local test and screenshot evidence, and any blocked or unverified environments. Record the owner's PR link and acceptance date when supplied. The owner performs all Git and GitHub actions. The new shared `AGENTS.md` needs explicit force-staging and the updated `AGENT.md` remains local unless the owner chooses to share it. [Manual staging details](MASTER_PLAN.md#manual-staging-for-the-setup)

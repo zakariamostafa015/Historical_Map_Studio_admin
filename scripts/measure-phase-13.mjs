@@ -25,7 +25,7 @@ function frames(page, duration) {
   }), duration);
 }
 
-async function measure(browser, path, width, height, throttled) {
+async function measure(browser, origin, path, width, height, throttled) {
   const context = await browser.newContext({ viewport: { width, height }, locale: "ar", isMobile: width < 500, hasTouch: width < 500 });
   const page = await context.newPage();
   const client = await context.newCDPSession(page);
@@ -65,18 +65,21 @@ async function measure(browser, path, width, height, throttled) {
       await page.waitForTimeout(125);
     }
     const panP95 = await panFrames;
-    const filters = page.locator(".map-region-filters");
-    await filters.locator("summary").click();
-    const year = filters.getByLabel("السنة", { exact: true });
+    const mapFirst = await page.locator(".atlas").count() > 0;
+    const time = mapFirst ? page.getByRole("button", { name: /^الخط الزمني والأقاليم/ }) : page.locator(".map-region-filters summary");
+    await time.click();
+    const year = page.getByLabel("السنة", { exact: true });
     await year.fill("1");
     await year.press("Enter");
-    await filters.locator("summary").click();
+    await time.click();
     const play = page.getByRole("button", { name: "تشغيل الرحلات", exact: true });
     await play.click();
     await page.locator("[data-journey-status=playing]").waitFor();
     const journeyP95 = await frames(page, 1550);
+    if (mapFirst) await page.getByRole("button", { name: "خيارات الرحلات", exact: true }).click();
     const follow = page.getByLabel("متابعة شخصية");
     await follow.selectOption("prophet-muhammad");
+    if (mapFirst) await page.getByRole("button", { name: "إغلاق اللوحة", exact: true }).click();
     const followP95 = await frames(page, 1550);
     const heap = await client.send("Runtime.getHeapUsage");
     await client.send("HeapProfiler.collectGarbage");
@@ -92,15 +95,21 @@ function median(runs) {
   return Object.fromEntries(Object.keys(runs[0]).map(key => [key, runs.map(run => run[key]).sort((a, b) => a - b)[1]]));
 }
 
+const targets = process.argv[3] ? [origin, new URL(process.argv[3]).origin] : [origin];
 for (const [path, width, height, throttled] of [
-  ["/", 1440, 900, false], ["/", 390, 844, false], ["/", 320, 640, false], ["/", 390, 844, true],
+  ["/", 390, 844, true], ["/", 1440, 900, false], ["/", 390, 844, false], ["/", 320, 640, false],
   ["/admin", 1440, 900, false], ["/admin", 390, 844, false],
 ]) {
   const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
   try {
-    const runs = [];
-    for (let run = 0; run < 3; run++) runs.push(await measure(browser, path, width, height, throttled));
-    console.log(JSON.stringify({ origin, chromium: browser.version(), path, width, height, throttled, median: median(runs), runs }));
+    const pairs = new Map(targets.map(target => [target, []]));
+    for (let run = 0; run < 3; run++) {
+      const order = run % 2 ? targets.toReversed() : targets;
+      for (const target of order) pairs.get(target).push(await measure(browser, target, path, width, height, throttled));
+    }
+    for (const [origin, runs] of pairs) {
+      console.log(JSON.stringify({ origin, chromium: browser.version(), path, width, height, throttled, median: median(runs), runs }));
+    }
   } finally {
     await browser.close();
   }

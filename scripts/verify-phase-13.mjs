@@ -15,7 +15,10 @@ const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROM
 const output = process.env.STUDIO_PHASE_13_EVIDENCE || join(tmpdir(), "studio-phase-13-evidence");
 await mkdir(output, { recursive: true });
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
-const story = page => page.getByRole("region", { name: "قصة الرحلات", exact: true });
+const story = page => page.locator(".map-journey-story");
+const storyToggle = page => button(page, "قصة الرحلات");
+const mapSettings = page => button(page, "إعدادات الخريطة");
+const discovery = page => button(page, "البحث في الأطلس");
 const viewport = page => page.locator(".map-viewport[data-center]");
 const atlas = page => viewport(page).locator("canvas.maplibregl-canvas");
 const status = (page, kind) => page.locator(`[data-raster-status="${kind}"]`).waitFor();
@@ -38,7 +41,7 @@ async function testPage(width, height, motion, fn, serviceWorkers = "block") {
 async function beginJourney(page) {
   const play = button(page, "تشغيل الرحلات");
   await play.press("Enter");
-  await story(page).waitFor();
+  await storyToggle(page).waitFor();
 }
 
 async function observeRoutes(page) {
@@ -62,8 +65,7 @@ async function verifyStory(width, height, motion) {
     assert.ok(await samePage(page));
     await beginJourney(page);
     const controls = page.getByRole("region", { name: "تشغيل الرحلات" });
-    const disclosure = story(page).locator(".map-journey-disclosure");
-    const toggle = disclosure.locator("summary").first();
+    const toggle = storyToggle(page);
     await button(controls, "إيقاف مؤقت").click();
     if (motion === "reduce") {
       assert.equal(await controls.getByLabel("متابعة شخصية").count(), 0);
@@ -74,11 +76,13 @@ async function verifyStory(width, height, motion) {
       await page.waitForFunction(() => window.studioRouteFrame.filter(item => item.geometry.type === "Point").length === 2);
       const state = await seek.inputValue();
       await toggle.press("Enter");
-      assert.equal(await disclosure.getAttribute("open"), null);
+      assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+      await story(page).waitFor();
       assert.equal(await controls.getAttribute("data-journey-status"), "paused");
       await toggle.press("Enter");
       assert.equal(await seek.inputValue(), state);
 
+      await mapSettings(page).click();
       await button(page, "طبقة المسارات").click();
       await page.waitForFunction(() => window.studioRouteFrame.length === 2 && window.studioRouteFrame.every(item => item.geometry.type === "Point"));
       await button(page, "طبقة المسارات").click();
@@ -87,14 +91,19 @@ async function verifyStory(width, height, motion) {
       await page.getByLabel("مؤشرات الشخصيات", { exact: true }).check();
       await page.getByLabel("العناصر التوضيحية", { exact: true }).uncheck();
       await page.waitForFunction(() => window.studioRouteFrame.length === 0);
-      assert.ok(await story(page).locator("[data-journey-active]").count());
+      await storyToggle(page).click();
+      await story(page).locator("[data-journey-active]").first().waitFor();
+      await mapSettings(page).click();
       await page.getByLabel("العناصر التوضيحية", { exact: true }).check();
+      await mapSettings(page).click();
     }
     const selected = await viewport(page).getAttribute("data-center");
+    await mapSettings(page).click();
     await page.getByLabel("حدود الأقاليم", { exact: true }).uncheck();
     assert.equal(await page.getByLabel("تسميات الأقاليم", { exact: true }).isChecked(), true);
     await page.getByLabel("تسميات الأقاليم", { exact: true }).uncheck();
     assert.equal(await viewport(page).getAttribute("data-center"), selected);
+    await mapSettings(page).click();
 
     await button(controls, "استئناف").click();
     await toggle.press("Enter");
@@ -111,6 +120,7 @@ async function verifyOffline() {
   await testPage(390, 844, "reduce", async (page, context) => {
     assert.ok((await page.goto(origin))?.ok());
     await status(page, "ready");
+    await mapSettings(page).click();
     await page.locator("[data-offline-ready=true]").waitFor({ timeout: 40_000 });
     const names = await page.evaluate(async () => {
       const names = (await caches.keys()).filter(name => name.startsWith("studio-public-"));
@@ -123,12 +133,13 @@ async function verifyOffline() {
     const reopened = await context.newPage();
     assert.ok((await reopened.goto(origin, { timeout: 12_000 }))?.ok());
     await status(reopened, "ready");
-    await button(reopened, "تصفح الشخصيات").click();
-    const people = reopened.getByRole("region", { name: "الشخصيات", exact: true });
+    await discovery(reopened).click();
+    await button(reopened, "الشخصيات").click();
+    const people = reopened.getByRole("region", { name: "البحث في الأطلس", exact: true });
     const search = people.getByRole("searchbox");
     await search.fill("أبو بكر");
     await people.getByRole("button", { name: /أبو بكر/ }).first().waitFor();
-    await button(reopened, "إغلاق الشخصيات").click();
+    await button(reopened, "إغلاق اللوحة").click();
     await beginJourney(reopened);
     const draft = await reopened.evaluate(() => fetch("/api/studio-data?snapshot=draft").then(() => "unexpected", () => "offline"));
     assert.equal(draft, "offline");
@@ -150,7 +161,7 @@ async function verifyOffline() {
     const neutral = await context.newPage();
     assert.ok((await neutral.goto(origin))?.ok());
     await status(neutral, "unavailable");
-    await button(neutral, "تصفح الشخصيات").waitFor();
+    assert.equal(await discovery(neutral).isEnabled(), true);
   }, "allow");
   await testPage(320, 640, "reduce", async (page, context) => {
     await context.setOffline(true);
@@ -190,9 +201,11 @@ async function verifyOfflineUpgrade() {
   try {
     await testPage(390, 844, "reduce", async (page, context) => {
       await page.goto(upgradeOrigin);
+      await mapSettings(page).click();
       await page.locator("[data-offline-ready=true]").waitFor({ timeout: 40_000 });
       release = "interrupted";
       await page.reload();
+      await mapSettings(page).click();
       await page.getByText("النسخة السابقة متاحة دون اتصال. تعذّر تجهيز التحديث.", { exact: true }).waitFor({ timeout: 40_000 });
       await context.setOffline(true);
       const offline = await context.newPage();
@@ -203,6 +216,7 @@ async function verifyOfflineUpgrade() {
       release = "restored";
       await context.setOffline(false);
       await page.reload();
+      await mapSettings(page).click();
       await page.locator("[data-offline-ready=true]").waitFor({ timeout: 40_000 });
       const names = await page.evaluate(() => caches.keys());
       assert.equal(names.filter(name => name.startsWith("studio-public-")).length, 2);
@@ -225,7 +239,7 @@ async function verifyRecovery() {
     await status(page, "unavailable");
     await context.unroute(snapshot);
     await button(page, "إعادة تحميل السجلات").click();
-    await button(page, "تصفح الشخصيات").waitFor();
+    await page.locator(".atlas-search:enabled").waitFor();
     await context.unroute(tiles);
     const before = await viewport(page).getAttribute("data-center");
     await button(page, "إعادة تحميل الخلفية").click();
@@ -244,7 +258,7 @@ async function verifyRecovery() {
     await page.goto(origin);
     const retry = button(page, "إعادة تشغيل الخريطة");
     await retry.waitFor();
-    await button(page, "تصفح الشخصيات").waitFor();
+    await page.locator(".atlas-search:enabled").waitFor();
     await page.evaluate(() => { window.allowStudioWebGL = true; });
     await retry.click();
     await status(page, "ready");
@@ -376,7 +390,7 @@ async function verifyEditorial() {
 }
 
 try {
-  if (checks.has("ui")) for (const [width, height] of [[1440, 900], [768, 950], [390, 844], [320, 640]]) {
+  if (checks.has("ui")) for (const [width, height] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
     for (const motion of ["no-preference", "reduce"]) await verifyStory(width, height, motion);
     await verifyAdmin(width, height);
     console.log(`Story, layers and Admin passed at ${width} × ${height}.`);

@@ -49,23 +49,36 @@ export function loadMapLibre() {
 }
 
 export async function createStudioMap(container: HTMLElement, events: MapEvents, signal: AbortSignal, initialCamera?: AtlasCamera,
-  initialView?: View) {
+  initialView?: View, coverOverview = false) {
   const {
-    AJAXError, LngLat, LngLatBounds, Map: MapLibre, Marker, NavigationControl, addProtocol, getVersion, removeProtocol, setWorkerUrl,
+    AJAXError, LngLat, LngLatBounds, Map: MapLibre, Marker, MercatorCoordinate, NavigationControl, addProtocol, getVersion, removeProtocol, setWorkerUrl,
   } = await loadMapLibre();
   signal.throwIfAborted();
   setWorkerUrl(`/maps/vendor/maplibre-gl-worker.mjs?v=${getVersion()}`);
 
+  function overviewCamera() {
+    const [west, south, east, north] = terrainBounds;
+    const corner = MercatorCoordinate.fromLngLat([west, north]);
+    const opposite = MercatorCoordinate.fromLngLat([east, south]);
+    const width = opposite.x - corner.x;
+    const height = opposite.y - corner.y;
+    // MapLibre's zoom-zero projection is 512 CSS pixels wide. Crop the existing terrain extent to the viewport.
+    const pixels = Math.max(container.clientWidth / width, container.clientHeight / height);
+    return { center: new MercatorCoordinate(corner.x + width / 2, corner.y + height / 2, 0).toLngLat(), zoom: Math.log2(pixels / 512), bearing: 0 };
+  }
+
+  const savedCamera = initialCamera && !initialCamera.bounds ? { center: initialCamera.center, zoom: initialCamera.zoom } : undefined;
+  const opening = initialView ?? savedCamera ?? (coverOverview && !initialCamera ? overviewCamera() : {
+    bounds: initialCamera?.bounds ?? terrainBounds,
+    fitBoundsOptions: { padding: 16, ...(initialCamera ? { maxZoom: initialCamera.zoom } : {}) },
+  });
   const map = new MapLibre({
     container,
     style: { version: 8, transition: { duration: 0 }, sources: {}, layers: [
       { id: "neutral-base", type: "background", paint: { "background-color": "#dce6e8" } },
       { id: tintLayer, type: "background", paint: { "background-color": "#ffffff", "background-opacity": 0 } },
     ] },
-    ...(initialView ?? (initialCamera && !initialCamera.bounds ? { center: initialCamera.center, zoom: initialCamera.zoom } : {
-      bounds: initialCamera?.bounds ?? terrainBounds,
-      fitBoundsOptions: { padding: 16, ...(initialCamera ? { maxZoom: initialCamera.zoom } : {}) },
-    })),
+    ...opening,
     minZoom: 2,
     maxZoom: 17,
     maxPitch: 0,
@@ -370,7 +383,8 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       if (locate) map.jumpTo({ center: coordinates });
     },
     reset(camera?: AtlasCamera) {
-      if (camera && !camera.bounds) map.jumpTo({ center: camera.center, zoom: camera.zoom, bearing: 0 });
+      if (!camera && coverOverview) map.jumpTo(overviewCamera());
+      else if (camera && !camera.bounds) map.jumpTo({ center: camera.center, zoom: camera.zoom, bearing: 0 });
       else map.fitBounds(camera?.bounds ?? terrainBounds, {
         padding: 16, bearing: 0, duration: 0, ...(camera ? { maxZoom: camera.zoom } : {}),
       });
