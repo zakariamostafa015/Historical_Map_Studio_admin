@@ -6,12 +6,13 @@ import { normalizePlaceName } from "../services/places/search";
 import { HistoricalEvidence } from "../shared/historical-evidence";
 import { categoryName, locationAccuracy, locationConfidence, locationName } from "./location-presentation";
 
-export function LocationList({ records, aliases, language, selected, onChoose }: {
+export function LocationList({ records, aliases, language, selected, onChoose, paginationFirst = false }: {
   records: HistoricalLocation[];
   aliases?: StudioRecord<"location-names">[];
   language: "ar" | "en";
   selected?: string;
   onChoose: (id: string) => void;
+  paginationFirst?: boolean;
 }) {
   const searchId = useId();
   const [query, setQuery] = useState("");
@@ -33,10 +34,17 @@ export function LocationList({ records, aliases, language, selected, onChoose }:
   const lastPage = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
   const start = Math.min(page, lastPage) * pageSize;
 
+  const pagination = lastPage > 0 && <div className="map-location-actions">
+      <button type="button" className="map-action" disabled={start === 0} onClick={() => setPage(start / pageSize - 1)}>الصفحة السابقة</button>
+      <span role="status">{start + 1}–{Math.min(start + pageSize, matches.length)} / {matches.length}</span>
+      <button type="button" className="map-action" disabled={start / pageSize === lastPage} onClick={() => setPage(start / pageSize + 1)}>الصفحة التالية</button>
+    </div>;
+
   return <div className="map-location-list">
     <label htmlFor={searchId}>البحث في المواقع التاريخية</label>
     <input id={searchId} type="search" autoComplete="off" dir="auto" value={query}
       onChange={event => { setQuery(event.target.value); setPage(0); }} />
+    {paginationFirst && pagination}
     {matches.length > 0 ? <ul>
       {matches.slice(start, start + pageSize).map(({ record }) => <li key={record.id}>
         <button type="button" className="map-action" aria-pressed={record.id === selected} onClick={() => onChoose(record.id)}>
@@ -45,11 +53,7 @@ export function LocationList({ records, aliases, language, selected, onChoose }:
         </button>
       </li>)}
     </ul> : <p role="status">لا توجد مواقع مطابقة.</p>}
-    {lastPage > 0 && <div className="map-location-actions">
-      <button type="button" className="map-action" disabled={start === 0} onClick={() => setPage(start / pageSize - 1)}>الصفحة السابقة</button>
-      <span role="status">{start + 1}–{Math.min(start + pageSize, matches.length)} / {matches.length}</span>
-      <button type="button" className="map-action" disabled={start / pageSize === lastPage} onClick={() => setPage(start / pageSize + 1)}>الصفحة التالية</button>
-    </div>}
+    {!paginationFirst && pagination}
   </div>;
 }
 

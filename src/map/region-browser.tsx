@@ -8,10 +8,10 @@ import {
 const calendarLabels = { hijri: "هجري", gregorian: "ميلادي" };
 const shortCalendars = { hijri: "هـ", gregorian: "م" };
 
-export function RegionControls({ records, matches, filters, onFilters, language, onLanguage, onBrowse, browseRef, timeline }: {
+export function RegionControls({ records, matches, filters, onFilters, language, onLanguage, onBrowse, browseRef, timeline, inPanel }: {
   records: Region[]; matches: RegionMatch[]; filters: RegionFilters; onFilters: (value: RegionFilters) => void;
   language: "ar" | "en"; onLanguage: (value: "ar" | "en") => void;
-  onBrowse?: () => void; browseRef?: Ref<HTMLButtonElement>; timeline?: ReactNode;
+  onBrowse?: () => void; browseRef?: Ref<HTMLButtonElement>; timeline?: ReactNode; inPanel?: boolean;
 }) {
   const yearId = useId();
   const [draft, setDraft] = useState<{ calendar?: HistoricalCalendar; year?: string }>({});
@@ -55,6 +55,7 @@ export function RegionControls({ records, matches, filters, onFilters, language,
 
   return <div className="map-regions-tools">
     <div className="map-region-actions">
+      {inPanel ? <div className="map-region-form map-timeline-controls">{eraControl}{timeline}</div> :
       <details className="map-region-filters">
         <summary className="map-action">{timeline ? "الخط الزمني والأقاليم" : "الأقاليم والفترة"}</summary>
         {timeline ? <div className="map-region-form map-timeline-controls">{eraControl}{timeline}{languageControl}</div> :
@@ -85,7 +86,7 @@ export function RegionControls({ records, matches, filters, onFilters, language,
             }}><bdi>{value} {shortCalendars[calendar]}</bdi></button>)}</div>
           </div>}
         </form>}
-      </details>
+      </details>}
       {onBrowse && <button ref={browseRef} type="button" className="map-action" onClick={onBrowse}>اختيار إقليم</button>}
       {activeFilters && <button type="button" className="map-action" onClick={() => { onFilters({}); setDraft({}); setError(false); }}>
         عرض بلا تاريخ

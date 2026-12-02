@@ -1,6 +1,15 @@
 # UI-03 · Public map layout and discovery
 
-Start after UI-02 is accepted and the owner approves UI-03. Improve the public composition around the shared MapLibre surface. Keep Admin map behaviors intact while changing shared controls.
+The owner accepted UI-02 and approved UI-03 on 2026-12-02. Build one public atlas layout around a persistent MapLibre canvas. Put search, historical context, and map settings in one toolbar. Keep playback at the foot of the map. Use one right-side drawer at 960 px and above and one bounded, nonmodal bottom sheet at smaller widths. Keep zoom, attribution, and playback accessible when a panel opens. Keep Admin map behavior intact.
+
+| Viewport | Maximum canvas top | Minimum unobscured opening height | Minimum unobscured playback height |
+| --- | ---: | ---: | ---: |
+| 1440 × 900 | 160 px | 650 px | 600 px |
+| 768 × 1024 | 160 px | 790 px | 720 px |
+| 390 × 844 | 160 px | 600 px | 540 px |
+| 320 × 640 | 160 px | 400 px | 350 px |
+
+Measure at scroll position zero and default text size. Measure continuous interactive terrain across at least 70% of the map width. An open compact sheet leaves at least 25% of the viewport height available for map interaction. [UI-02 baseline](../UI-02-REVIEW.md)
 
 | Task | Work and dependency | Risk | Acceptance and verification |
 | --- | --- | --- | --- |
@@ -13,3 +22,5 @@ Start after UI-02 is accepted and the owner approves UI-03. Improve the public c
 
 - Use the [shell verifier](../../../scripts/verify-shells.mjs) and [Phase 13 production verifier](../../../scripts/verify-phase-13.mjs) with `STUDIO_PHASE_13_CHECKS=ui,recovery,scale,offline,upgrade`. Run the [measurement script](../../../scripts/measure-phase-13.mjs) on the UI-01 profile. Smoke-test Admin preview and the active map editing controls separately. [Production browser setup](../../phase-13-verification.md#environment-and-reproducibility)
 - Capture the initial viewport, expanded tools, record details, and failure/recovery pair at representative widths. Record first-viewport measurements and behavior evidence against the [common gate](../MASTER_PLAN.md#verification-gate).
+
+[UI-03 verification report and manual handoff](../UI-03-REVIEW.md)
