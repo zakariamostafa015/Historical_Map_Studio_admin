@@ -2,6 +2,8 @@
 
 Use this guide to set up the Studio, explore the map, and publish local edits.
 
+Use **الخريطة** for the public atlas and **الإدارة** for the editor. The masthead marks the current page. From the keyboard, **انتقل إلى المحتوى** skips the navigation. The browser asks before leaving a dirty editor.
+
 ## Phase 00 — Start the Studio
 
 Use the pinned Node.js **26.13.1** and npm **11.20.0**. On Windows, the [README](../README.md#local-setup) shows how to install and verify the pinned runtime. From the Studio folder, run these commands for a fresh setup with the Phase 01 terrain files available.

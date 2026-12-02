@@ -1,6 +1,6 @@
 # Historical Map Studio design system
 
-The owner selected the [attached design board](references/approved-visual-direction.png) as the primary visual reference on 2026-12-01. The [UI-01 review](UI-01-REVIEW.md) supplies the workflow evidence and sizing targets. The next application change is the [UI-02 shell and design foundations plan](phases/phase-02.md), which awaits separate approval. [Progress](PROGRESS.md)
+The owner selected the [attached design board](references/approved-visual-direction.png) as the primary visual reference on 2026-12-01. The [UI-01 review](UI-01-REVIEW.md) supplies the workflow evidence and sizing targets. The [UI-02 shell and design foundations](phases/phase-02.md) apply this direction to the shared navigation and existing controls on both routes. [Progress](PROGRESS.md)
 
 ## Approved visual direction
 
@@ -19,7 +19,7 @@ The board guides hierarchy, density, palette, panel treatment, and the relations
 
 The Phase 13 report measured primary text at 11.62:1, muted text at 5.79:1, and the focus outline at 4.92:1 against paper. Re-measure after changes. Target WCAG 2.2 AA and use 44 × 44 CSS px as the project goal for primary and touch controls. Check the AA target-size and spacing criteria for secondary controls. [Current global styles](../../src/app/globals.css) · [Layout and local fonts](../../src/app/layout.tsx) · [Phase 13 contrast evidence](../phase-13-verification.md#feature-checks) · [WCAG target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 
-### Starting semantic palette for UI-02
+### Semantic palette
 
 | Role | Starting value | Use |
 | --- | --- | --- |
@@ -31,6 +31,18 @@ The Phase 13 report measured primary text at 11.62:1, muted text at 5.79:1, and 
 | Validation | `#8A3328` error on light | Preserve visible error copy, the affected field association, and explicit disabled or blocked reasons. Keep status terms and their source in the existing workflow. |
 
 Calculated starting pairs include ink on ivory at 13.13:1, ivory on forest at 11.70:1, ivory on teal at 5.08:1, and teal on its selected tint at 4.72:1. Decorative gold on ivory measures 2.35:1 and the decorative rule on ivory 1.31:1. Use gold only as an accent on ivory and use the stronger boundary role where that boundary conveys meaning. Verify at least 4.5:1 for regular text and 3:1 for applicable control boundaries and visible state indicators. Validate translucent and over-map combinations in context. [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+
+## Reusing the UI-02 patterns
+
+Use the application roles in [global CSS](../../src/app/globals.css) on shell and tool surfaces. Keep layout in the route styles. The original theme roles remain available to legacy consumers. Character swatches, confidence lines, region fills and labels, and map symbols continue to use their historical appearance data and renderer rules.
+
+| Pattern | Use in the current app and in later phases |
+| --- | --- |
+| Navigation | Use `.studio-nav` on the masthead navigation and `aria-current="page"` on the current anchor. The forest masthead uses a gold compass and current-page indicator. Anchors retain document navigation, including the editor's dirty-exit guard. The bar wraps with enlarged text and retains 44 px link targets. |
+| Actions | Use `.studio-button` on a native button. Add `.studio-button-primary` for the main available action or `.studio-button-icon` with an accessible name for icon actions. The existing Admin and map button classes share this treatment. Active basemap and primary actions use solid teal. Toggle actions use a light selected surface and retain `aria-pressed` or `aria-expanded`. Native disabled buttons use a subdued surface. |
+| Fields and validation | Use `.studio-field` on a field group or individual input, select or textarea. Preserve native pickers and scoped checkbox, radio and range accents. Give invalid fields `aria-invalid` and associate supporting error text with `aria-describedby`. Use `.studio-field-error` for that text. Keep signed and English values in their existing direction. |
+| Panels and disclosures | Use `.studio-panel`, `.studio-panel-header` and `.studio-panel-title` for a raised tool surface. Pair `.studio-disclosure` with a native `summary` in `details`. The native marker stays visible and the expanded summary gets a selected tint. The Admin dialog retains native modality and focus return. Its scrim and shadow sit above the map and its overlays. Sticky actions sit above their scrolling panel content. |
+| Feedback and focus | Use `.studio-status` with `data-kind="pending"` or `data-kind="error"` when appropriate. Use the existing visible state message and its live semantics. Ivory controls get a dark gold focus outline. Add `.studio-focus-over-map` for a two-tone ring when the surrounding background varies. Transitions apply to interaction colors and turn off for reduced motion. |
 
 ## Layout and control patterns
 
