@@ -13,6 +13,7 @@ export type AdminEditorSession = {
   section: AdminSection;
   base: StudioDataset;
   related?: RelatedRecordFocus;
+  dateInputs?: Map<string, { number: number; raw: string }>;
   locationForm?: LocationForm;
   locationTarget?: MapTarget;
   locationError?: string;
@@ -20,6 +21,7 @@ export type AdminEditorSession = {
   regionTarget?: RegionMapTarget;
   regionError?: string;
   route?: RouteEditState;
+  routeChoice?: { id: string; related?: string };
   workbench?: WorkbenchEditState;
 };
 
@@ -52,7 +54,6 @@ export function useAdminEditorSessions() {
   }
 
   function park() {
-    if (active && !isFormDirty(active) && !active.locationTarget && !active.regionTarget && !active.route?.target) remove(active.key);
     setKey(undefined);
   }
 

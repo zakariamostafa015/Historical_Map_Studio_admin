@@ -4,6 +4,7 @@ import { routeCrossesOcean } from "../domain/route-water";
 import type { Area } from "../domain/data-values";
 import type { StudioDataset } from "../domain/studio-data";
 import { newVertex, vertexPosition, type RouteMapTarget, type VertexForm } from "./route-form";
+import { locationOptions } from "./record-reference";
 import { ClaimChoices, ConfidenceField, LocalizedFields, ReferenceField, TextField } from "./workbench-fields";
 
 export function optionalRouteText(value: { ar: string; en?: string }) {
@@ -20,9 +21,7 @@ export function moveItem<T>(items: T[], index: number, step: number) {
 export function NamedStop({ label, dataset, value, onChange }: {
   label: string; dataset: StudioDataset; value: string; onChange: (id: string) => void;
 }) {
-  return <ReferenceField label={label} options={dataset.collections.locations.map(place => ({
-    id: place.id, label: place.name.ar + (place.geometry ? "" : " · الموضع غير معروف"),
-  }))} value={value} onChange={onChange} />;
+  return <ReferenceField collection="locations" label={label} options={locationOptions(dataset)} value={value} onChange={onChange} />;
 }
 
 function VertexList({ legId, vertices, dataset, onChange, onMap, onSplit }: {

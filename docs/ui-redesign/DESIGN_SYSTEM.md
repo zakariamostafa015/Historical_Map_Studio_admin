@@ -59,6 +59,12 @@ Pick breakpoints from content and CSS behavior, using the existing Admin 959 px 
 
 ## State and motion
 
+### Admin record editors
+
+- Put the record name, edit state, and available action in the editor header and action rail. Use the section list at desktop sizes and **القسم** on a narrow screen. A section summary can name missing requirements, optional fields, or the available links and evidence. Expand one task section at a time and place stable IDs and raw GeoJSON in Advanced disclosures.
+- Show a citation’s source title, exact locator, and supported claim. Keep selected evidence visible first and let editors search the eligible list. Open the existing related editor from its own relationship row. Returning restores the parent field, section, and scroll position.
+- A map handoff identifies the feature being edited and exposes typed entry and keyboard map-centre picking. Apply returns to the initiating control. Cancel restores the geometry from before capture. Keep the camera and record selection through panel changes.
+
 - Specify default, hover, focus-visible, selected or expanded, disabled, pending, empty, error and recovery states where applicable. Use the existing editorial vocabulary for statuses. Announce consequential state changes without repeating transient information. Preserve the same useful focus position when layouts or data update.
 - Use brief transitions for color or opacity feedback, with UI-02 starting at 120 ms ease-out on opt-in control states. Skip nonessential transitions in reduced motion. Reserve panel and camera motion for cases covered by later phases, and preserve immediate operability and visible focus.
 - Use camera movement only for a user-requested context change or the existing opt-in journey follow. Manual pan still suspends follow. Closing a panel or toggling overlays should preserve camera and playhead when the current behavior calls for it. Never present playback timing as historical travel time.

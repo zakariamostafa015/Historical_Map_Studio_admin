@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { atlasCameraProblem, atlasDisplaySchema, type AtlasDisplay } from "../domain/atlas-display";
+import { EditorSection, EditorSections, revealInvalidField } from "./editor-section";
 import { readDecimal } from "./location-draft";
 
 function fieldsFrom(value?: AtlasDisplay) {
@@ -62,19 +63,28 @@ export function AtlasDisplayFields({ value, disabled, onChange, onDirty }: {
     onDirty(false);
   }
 
-  return <form className="admin-stack" onSubmit={submit}>
+  return <form className="admin-stack" onInvalidCapture={revealInvalidField} onSubmit={submit}>
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>عرض الأطلس</legend>
+      <EditorSections>
+      <EditorSection title="عنوان الأطلس" fields="title" initial
+        missing={[fields.ar.trim() ? "" : "العنوان بالعربية", fields.en.trim() ? "" : "العنوان بالإنجليزية"]}>
       <label className="admin-field">عنوان الأطلس بالعربية<input {...field("ar")} dir="rtl" required /></label>
       <label className="admin-field">عنوان الأطلس بالإنجليزية<input {...field("en")} dir="ltr" required /></label>
+      </EditorSection>
+      <EditorSection title="مركز العرض والتكبير" fields="center zoom" optional="العرض الإقليمي الافتراضي">
       <div className="admin-style-fields">
         <label className="admin-field">خط طول المركز<input {...field("lon")} dir="ltr" inputMode="decimal" required /></label>
         <label className="admin-field">خط عرض المركز<input {...field("lat")} dir="ltr" inputMode="decimal" required /></label>
         <label className="admin-field">مستوى التكبير<input {...field("zoom")} dir="ltr" inputMode="decimal" required /></label>
       </div>
+      </EditorSection>
+      <EditorSection title="حدود العرض المتقدمة" fields="bounds" optional="حدود مخصصة">
       <label className="admin-field">حدود العرض (غرب، جنوب، شرق، شمال)
         <input {...field("bounds")} dir="ltr" placeholder="38.3, 21.1, 40.5, 24.9" />
       </label>
+      </EditorSection>
+      </EditorSections>
       {error && <p role="alert" className="admin-field-error">{error}</p>}
       <div className="admin-actions">
         <button type="submit" className="admin-button admin-primary">إضافة عرض الأطلس إلى التغييرات</button>

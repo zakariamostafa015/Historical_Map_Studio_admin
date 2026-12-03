@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { approveFixture, approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
+import { openEditorSection, approveFixture, approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
 import { spawn } from "node:child_process";
 import { access, mkdir, realpath, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.STUDIO_PLAYWRIGHT || resolve(".tools/phase-01-browser/node_modules/playwright"));
 const scratch = await realpath(process.argv[2]);
 assert.equal(dirname(scratch).toLowerCase(), (await realpath(tmpdir())).toLowerCase());
-assert.match(basename(scratch), /^studio-phase09-[a-z0-9-]+$/);
+assert.match(basename(scratch), /^studio-phase09-[a-z0-9-]+$/i);
 await assert.rejects(access(join(scratch, ".studio-data")), { code: "ENOENT" });
 const output = join(scratch, "qa-output");
 await mkdir(output, { recursive: true });
@@ -82,7 +82,8 @@ async function pageHealth(page) {
 async function openRoute(page, name) {
   const browserPanel = await openAdminScope(page, "routes");
   await browserPanel.getByText(name, { exact: true }).click();
-  await inspector(page).getByRole("heading", { name: "محرر المسار" }).waitFor();
+  await inspector(page).getByRole("heading", { name }).waitFor();
+  await openEditorSection(inspector(page), "المحطات والمراحل والهندسة");
 }
 
 function geometry(snapshot) {
@@ -120,7 +121,7 @@ async function desktopEditor() {
   await page.mouse.move(x + 20, y - 10, { steps: 10 });
   await page.mouse.up();
   const toolbar = page.getByLabel("رسم المسار على الخريطة");
-  await button(toolbar, "العودة إلى محرر المسار").click();
+  await button(toolbar, "اعتماد والعودة إلى محرر المسار").click();
   assert.notEqual(await panel.getByLabel("خط طول الرأس 2").inputValue(), "40.67");
   await button(panel, "تراجع عن تعديل المسار").click();
   assert.equal(await panel.getByLabel("خط طول الرأس 2").inputValue(), "40.67");
@@ -215,7 +216,8 @@ async function mobileEditor(width, height) {
   await button(panel, "ملاءمة المسار في الخريطة").tap();
   assert.equal(await panel.isVisible(), false);
   await button(page, "فتح محرر المسار").tap();
-  await panel.getByRole("heading", { name: "محرر المسار" }).waitFor();
+  await panel.getByRole("heading", { name: names.alternate }).waitFor();
+  await openEditorSection(panel, "الروايات البديلة والأدوات المتقدمة");
   const download = page.waitForEvent("download");
   await button(panel, "تنزيل هندسة GeoJSON").tap();
   assert.equal((await download).suggestedFilename(), `${ids.alternate}.geojson`);
@@ -232,7 +234,9 @@ async function importRoute(page) {
   await panel.getByLabel("عنوان المسار بالعربية").fill(title);
   await panel.getByLabel("سياق الرحلة بالعربية").fill("مسار اصطناعي للتحقق من الاستيراد.");
   await panel.getByLabel("شخصية المسار").selectOption("qa-valley-narrator");
+  await openEditorSection(panel, "الأدلة وطريقة العرض");
   await panel.getByLabel("تفسير المسار").selectOption("approximate");
+  await openEditorSection(panel, "الروايات البديلة والأدوات المتقدمة");
   await panel.getByText("استيراد GeoJSON", { exact: true }).click();
   const coordinates = [[40.62, 22.9], [40.66, 22.91234], [40.72, 22.94]];
   await panel.getByLabel("ملف GeoJSON").setInputFiles({
@@ -241,6 +245,7 @@ async function importRoute(page) {
   await panel.getByLabel("بداية الجزء 1").selectOption(ids.archive);
   await panel.getByLabel("نهاية الجزء 1").selectOption(ids.courtyard);
   await button(panel, "إضافة الأجزاء بالترتيب المعروض").click();
+  await openEditorSection(panel, "المحطات والمراحل والهندسة");
   assert.equal(await panel.getByLabel("خط عرض الرأس 2").inputValue(), "22.91234");
   await button(panel, "إضافة المسار إلى مراجعة التغييرات").click();
   await button(panel, "حفظ المسودة").click();
@@ -255,7 +260,9 @@ async function importRoute(page) {
 
 async function verifyWorkshop() {
   browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
-  for (const [width, height] of [[1440, 900], [390, 844], [320, 640]]) await publicMap(width, height);
+  if (!process.argv.includes("--editor-only")) {
+    for (const [width, height] of [[1440, 900], [390, 844], [320, 640]]) await publicMap(width, height);
+  }
   for (const [width, height] of [[390, 844], [320, 640]]) await mobileEditor(width, height);
   const desktop = await desktopEditor();
   await button(inspector(desktop), "استعادة النشر السابق").click();

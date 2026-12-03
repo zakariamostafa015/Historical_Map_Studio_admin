@@ -77,16 +77,19 @@ export function moveRegionPoint(form: RegionForm, target: RegionMapTarget, point
     : { ...ring, vertices: ring.vertices.map((vertex, index) => index === target.vertex ? fields : vertex) });
 }
 
-export function regionDrawing(form: RegionForm) {
+export function regionDrawing(form: RegionForm, target?: RegionMapTarget) {
+  const rings = target && target.kind !== "anchor"
+    ? form.polygons[target.part]?.slice(target.ring, target.ring + 1) ?? []
+    : target?.kind === "anchor" ? [] : form.polygons.flat();
   return {
     anchor: readRegionCoordinate(form.anchor),
-    paths: form.polygons.flatMap(polygon => polygon.map(ring => {
+    paths: rings.map(ring => {
       const points = ring.vertices.flatMap(vertex => {
         const point = readRegionCoordinate(vertex);
         return point ? [point] : [];
       });
       return ring.closed && points.length >= 3 ? [...points, points[0]] : points;
-    })),
+    }),
   };
 }
 

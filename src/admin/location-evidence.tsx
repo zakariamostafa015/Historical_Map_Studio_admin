@@ -2,28 +2,7 @@ import { useState } from "react";
 import { recordSchemas, type StudioRecord } from "../domain/studio-data";
 import { newRecordMetadata, type LocationEvidence, type LocationSourceDraft } from "./location-draft";
 
-export function CitationChoices({ label, citations, value, onChange }: {
-  label: string; citations: StudioRecord<"citations">[]; value: string[]; onChange: (value: string[]) => void;
-}) {
-  return (
-    <details className="admin-change">
-      <summary>{label} ({value.length})</summary>
-      {citations.length ? citations.map(citation => (
-        <label className="admin-checkbox" key={citation.id}>
-          <input type="checkbox" checked={value.includes(citation.id)} onChange={event => onChange(event.target.checked
-            ? [...value, citation.id] : value.filter(id => id !== citation.id))} />
-          <span dir="auto">{citation.claim.ar} · {citation.locator.value}</span>
-        </label>
-      )) : <p className="admin-note">أضف استشهادًا في قسم المصادر.</p>}
-      {citations.filter(citation => value.includes(citation.id) && citation.url).map(citation => (
-        <div key={citation.id} className="admin-stack">
-          <a href={citation.url} target="_blank" rel="noreferrer" className="admin-text-link">فتح مصدر {citation.claim.ar}</a>
-          {citation.notes && <p className="admin-note" dir="auto">{citation.notes}</p>}
-        </div>
-      ))}
-    </details>
-  );
-}
+export { CitationChoices } from "./citation-choices";
 
 const emptyDraft: LocationSourceDraft = { sourceId: "", title: "", rights: "", url: "", claim: "", locator: "", kind: "section", target: "location" };
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { EditorSection } from "./editor-section";
+import { EditorSection, EditorSections } from "./editor-section";
 import { canonicalJson, recordContent } from "../domain/data-transfer";
 import { historicalDateLabel, illustrativeBoundaryLabel, regionConfidence, type Region } from "../domain/regions";
 import type { StudioDataset } from "../domain/studio-data";
@@ -120,9 +120,11 @@ export function RegionEditor({ form, dataset, base, state, onChange, onMap, onRe
   }
 
   return <div className="admin-stack" data-studio-record={record.id}>
-    {record.regionGroupId && <p className="admin-note">نسخة زمنية مستقلة ضمن مجموعة <bdi>{record.regionGroupId}</bdi></p>}
+    <h3 dir="auto">{record.name.ar || "إقليم جديد"}</h3>
+    <EditorSections>
     {form.restoredRevision !== undefined && <p className="admin-note">معاينة استعادة المراجعة {form.restoredRevision}. راجعها قبل الحفظ.</p>}
-    <EditorSection title="هوية الإقليم وفترته" fields="name era confidence notes">
+    <EditorSection title="هوية الإقليم وفترته" fields="name era validDuring confidence notes" initial
+      missing={[record.name.ar.trim() ? "" : "اسم الإقليم"]} complete={historicalDateLabel(record.validDuring)}>
     <LocalizedFields label="اسم الإقليم" value={record.name} onChange={name => update({ name })} />
     <LocalizedFields label="العصر" value={record.era ?? emptyNames} onChange={era => update({ era: era.ar || era.en ? era : undefined })} />
     <LocationDateFields label="الفترة التاريخية للإقليم" field="validDuring" value={record.validDuring} onChange={value => update({ validDuring: value ?? unknownDate })} />
@@ -134,18 +136,21 @@ export function RegionEditor({ form, dataset, base, state, onChange, onMap, onRe
     <label className="admin-field">ملاحظات الإقليم<textarea value={record.notes?.ar ?? ""} dir="auto"
       onChange={event => update({ notes: event.target.value || record.notes?.en ? { ...record.notes, ar: event.target.value } : undefined })} /></label>
     </EditorSection>
-    <EditorSection title="الحدود والتسميات" fields="geometry boundaryMode labelAnchor">
+    <EditorSection title="الحدود وموضع التسمية" fields="geometry boundaryMode labelAnchor"
+      complete={form.polygons.length ? `أجزاء الحدود (${form.polygons.length})` : "إقليم دون حدود مرسومة"}>
       <RegionGeometry form={form} onChange={onChange} onMap={onMap} />
     </EditorSection>
-    <EditorSection title="الأدلة ومراجعة الحدود" fields="citationIds boundaryEvidence illustrativeBoundary">
+    <EditorSection title="أدلة الإقليم والحدود" fields="citationIds boundaryEvidence illustrativeBoundary"
+      missing={[record.citationIds.length ? "" : "استشهاد اسم الإقليم وفترته",
+        !form.polygons.length || illustration || record.boundaryEvidence?.citationIds.length ? "" : "استشهاد الحدود"]}>
     <fieldset className="admin-stack">
       <legend>مصادر الأسماء والحدود</legend>
-      <CitationChoices label="استشهادات الإقليم" citations={citations} value={record.citationIds} onChange={citationIds => update({ citationIds })} />
+      <CitationChoices dataset={dataset} sources={sources} label="استشهادات الإقليم" required citations={citations} value={record.citationIds} onChange={citationIds => update({ citationIds })} />
       {illustration ? <>
         <p className="admin-note">{illustrativeBoundaryLabel.ar} · <bdi lang="en">{illustrativeBoundaryLabel.en}</bdi></p>
         <LocalizedFields label="شرح النطاق التوضيحي" value={illustration.explanation}
           onChange={explanation => update({ illustrativeBoundary: { ...illustration, explanation } })} />
-        <CitationChoices label="استشهادات السياق الجغرافي" citations={citations} value={illustration.contextCitationIds}
+        <CitationChoices dataset={dataset} sources={sources} label="استشهادات السياق الجغرافي" citations={citations} value={illustration.contextCitationIds}
           onChange={contextCitationIds => update({ illustrativeBoundary: { ...illustration, contextCitationIds } })} />
       </> : (form.polygons.length > 0 || record.boundaryEvidence) && <>
         <label className="admin-field">شرح أدلة الحدود
@@ -154,7 +159,7 @@ export function RegionEditor({ form, dataset, base, state, onChange, onMap, onRe
               explanation: { ...record.boundaryEvidence?.explanation, ar: event.target.value } },
           })} />
         </label>
-        <CitationChoices label="استشهادات الحدود" citations={citations} value={record.boundaryEvidence?.citationIds ?? []}
+        <CitationChoices dataset={dataset} sources={sources} label="استشهادات الحدود" required citations={citations} value={record.boundaryEvidence?.citationIds ?? []}
           onChange={citationIds => update({ boundaryEvidence: { citationIds, explanation: record.boundaryEvidence?.explanation ?? emptyNames } })} />
       </>}
       <LocationSourceFields region sources={sources} draft={form.sourceDraft} onChange={sourceDraft => onChange({ ...form, sourceDraft, dirty: true })}
@@ -163,13 +168,13 @@ export function RegionEditor({ form, dataset, base, state, onChange, onMap, onRe
         })} />
     </fieldset>
     </EditorSection>
-    <details className="admin-change" data-studio-field="alternateNames">
-      <summary>الأسماء التاريخية الأخرى ({record.alternateNames.length})</summary>
+    <EditorSection title="الأسماء التاريخية الأخرى" fields="alternateNames" optional="الأسماء الأخرى"
+      complete={record.alternateNames.length ? `أسماء مرتبطة (${record.alternateNames.length})` : undefined}>
       <div className="admin-stack">
-        {record.alternateNames.map((alias, index) => <fieldset className="admin-stack" key={index}>
+        {record.alternateNames.map((alias, index) => <fieldset className="admin-stack" key={index} data-studio-index={index}>
           <legend>الاسم {index + 1}</legend>
           <LocalizedFields label="الاسم الآخر" value={alias.name} onChange={name => updateAlias(index, { name })} />
-          <LocationDateFields label="فترة استعمال الاسم" value={alias.validDuring} onChange={value => updateAlias(index, { validDuring: value ?? unknownDate })} />
+          <LocationDateFields draftKey={"alternate-" + index} label="فترة استعمال الاسم" value={alias.validDuring} onChange={value => updateAlias(index, { validDuring: value ?? unknownDate })} />
           <label className="admin-checkbox">
             <input type="checkbox" checked={alias.preferredForDisplay ?? false}
               onChange={event => updateAlias(index, { preferredForDisplay: event.target.checked || undefined })} />
@@ -177,7 +182,7 @@ export function RegionEditor({ form, dataset, base, state, onChange, onMap, onRe
           </label>
           <LocalizedFields label="شرح الاسم" value={alias.explanation ?? emptyNames}
             onChange={explanation => updateAlias(index, { explanation: explanation.ar || explanation.en ? explanation : undefined })} />
-          <CitationChoices label="استشهادات الاسم الآخر" citations={citations} value={alias.citationIds}
+          <CitationChoices dataset={dataset} sources={sources} label="استشهادات الاسم الآخر" citations={citations} value={alias.citationIds}
             onChange={citationIds => updateAlias(index, { citationIds })} />
           <button type="button" className="admin-button" onClick={() => update({ alternateNames: record.alternateNames.filter((_, offset) => offset !== index) })}>
             إزالة الاسم {index + 1}
@@ -187,8 +192,13 @@ export function RegionEditor({ form, dataset, base, state, onChange, onMap, onRe
           alternateNames: [...record.alternateNames, { name: emptyNames, validDuring: unknownDate, citationIds: [] }],
         })}>إضافة اسم تاريخي آخر</button>
       </div>
-    </details>
-    <RegionStyle record={record} dataset={dataset} onChange={update} />
+    </EditorSection>
+    <EditorSection title="العرض على الخريطة" fields="appearance minZoom maxZoom labelStyleId softBorder" optional="المظهر والتسمية">
+      <RegionStyle record={record} dataset={dataset} onChange={update} />
+    </EditorSection>
+    <EditorSection title="إعدادات الإقليم المتقدمة" fields="id regionGroupId">
+      <p>المعرّف الثابت <bdi dir="ltr">{record.id}</bdi></p>
+      {record.regionGroupId && <p>معرّف مجموعة الفترات <bdi dir="ltr">{record.regionGroupId}</bdi></p>}
     {current && revisions.length > 0 && <details className="admin-change">
       <summary>استعادة نسخة سابقة من الإقليم</summary>
       <div className="admin-stack">
@@ -209,6 +219,8 @@ export function RegionEditor({ form, dataset, base, state, onChange, onMap, onRe
         </>}
       </div>
     </details>}
+    </EditorSection>
+    </EditorSections>
     {error && <p className="admin-field-error" role="alert">{error}</p>}
     <div className="admin-actions admin-primary-actions">
       <button type="button" className="admin-button admin-primary" disabled={state.busy || !!state.conflict} onClick={() => {

@@ -6,7 +6,7 @@ import type { StudioDataset } from "../domain/studio-data";
 export type RouteLine = Feature<LineString, { routeId: string; confidence: Route["confidence"]; color: string; offset: number;
   selected: boolean; journeyState?: "drawing" | "completed" }>;
 export type RouteLines = FeatureCollection<LineString, RouteLine["properties"]>;
-export type RouteHandle = { id: string; point: Position; position: number };
+export type RouteHandle = { id: string; point: Position; position: number; selected?: boolean };
 export type JourneyMarker = { id: string; personId: string; point: Position; direction: [Position, Position];
   color: string; offset: number; confidence: Route["confidence"]; stopped?: boolean };
 type JourneyPoint = Feature<Point, { routeId: string; personId: string; color: string; iconOffset: [number, number]; bearing: number;

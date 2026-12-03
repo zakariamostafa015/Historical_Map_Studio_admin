@@ -1,13 +1,16 @@
+import { Star } from "lucide-react";
 import { useMemo, useState } from "react";
 import { safeWebLink } from "../domain/narrative";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { evidenceUses, evidenceUsageKey, relinkCitation, workbenchRecordName, type WorkbenchCollection } from "../domain/workbench";
+import { evidenceUseLabel } from "./evidence-label";
+import { RelatedRecordButton } from "./record-reference";
 import { CitationFields, MediaFields, SourceFields } from "./catalog-fields";
 import { CharacterFields, EventFields } from "./history-fields";
 import type { AdminDraft } from "./use-admin-draft";
 import { TextField } from "./workbench-fields";
 import { workbenchLabels } from "./admin-entities";
-import { EditorSection } from "./editor-section";
+import { EditorSection, EditorSections, revealInvalidField } from "./editor-section";
 
 import { newMetadata, type CatalogDraft, type WorkbenchDraft, type WorkbenchEditState, type WorkbenchTarget } from "./workbench-draft";
 
@@ -122,15 +125,18 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
     }
     if (state.stageWorkbench(next, base)) onReview(record.id);
   }
-  return <form className="admin-stack" data-studio-record={draft.record.id} onSubmit={event => { event.preventDefault(); stage(); }}>
+  return <form className="admin-stack" data-studio-record={draft.record.id} onInvalidCapture={revealInvalidField} onSubmit={event => { event.preventDefault(); stage(); }}>
     <div className="admin-record-heading">
-      <h3>{replacement ? "إنشاء بديل للدليل" : workbenchLabels[collection][id ? 1 : 0]}</h3>
-      {onFavorite && <button type="button" className="admin-button" aria-pressed={favorite} onClick={onFavorite}>المفضلة</button>}
+      <div className="admin-record-fields-header"><h3 dir="auto">{id && !replacement ? workbenchRecordName(draft.record) : ""}</h3>
+        <p className="admin-note">{replacement ? "إنشاء بديل للدليل" : workbenchLabels[collection][id ? 1 : 0]}</p></div>
+      {onFavorite && <button type="button" className="admin-icon-button" aria-label="المفضلة" aria-pressed={favorite} onClick={onFavorite}>
+        <Star fill={favorite ? "currentColor" : "none"} aria-hidden="true" />
+      </button>}
     </div>
     {copyRequired && <div className="admin-notice">
       <p>هذا الدليل مرتبط بسجلات. أنشئ بديلًا للحفاظ على الاستشهادات الحالية ثم اختر الروابط التي تحتاج إلى التصحيح.</p>
       {!!useReview.uses.length && <ul>{useReview.uses.map(use => <li key={evidenceUsageKey(use)}>
-        <bdi>{use.name}</bdi> · <bdi dir="ltr">{evidenceUsageKey(use)}</bdi>
+        <RelatedRecordButton collection={use.collection} id={use.id}>{evidenceUseLabel(use, dataset)}</RelatedRecordButton>
       </li>)}</ul>}
       <button type="button" className="admin-button" onClick={startReplacement}>إنشاء بديل</button>
     </div>}
@@ -146,9 +152,7 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
     {error && <p role="alert" className="admin-field-error">{error}</p>}
     <fieldset className="admin-stack" disabled={state.busy || !!state.conflict || copyRequired}>
       <legend>بيانات السجل</legend>
-      <EditorSection title="المعرّف" fields="id">{!id || replacement ? <TextField label="المعرّف الثابت" ltr required value={draft.record.id}
-        onChange={value => update({ ...draft, record: { ...draft.record, id: value } } as WorkbenchDraft)} />
-        : <p>المعرّف الثابت <bdi dir="ltr">{id}</bdi></p>}</EditorSection>
+      <EditorSections>
       {draft.collection === "characters" && <CharacterFields draft={draft} dataset={dataset} onChange={update} />}
       {draft.collection === "events" && <EventFields draft={draft} dataset={dataset} onChange={update} />}
       {draft.collection === "sources" && <SourceFields record={draft.record} onChange={record => update({ collection: "sources", record })} />}
@@ -156,6 +160,12 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
         onChange={record => update({ collection: "citations", record })} correction={replacement ? useReview.uses : undefined}
         selected={relinks} onSelect={value => onEdit({ ...edit, relinks: value, dirty: true })} />}
       {draft.collection === "media" && <MediaFields record={draft.record} dataset={dataset} onChange={record => update({ collection: "media", record })} />}
+      <EditorSection title="الإعدادات المتقدمة" fields="id" missing={[draft.record.id.trim() ? "" : "المعرّف الثابت"]}>
+        {!id || replacement ? <TextField label="المعرّف الثابت" ltr required value={draft.record.id}
+          onChange={value => update({ ...draft, record: { ...draft.record, id: value } } as WorkbenchDraft)} />
+          : <p>المعرّف الثابت <bdi dir="ltr">{id}</bdi></p>}
+      </EditorSection>
+      </EditorSections>
     </fieldset>
     {id && !replacement && !copyRequired && <details className="admin-change" onToggle={event => setDeleting(event.currentTarget.open)}>
       <summary>حذف السجل</summary>

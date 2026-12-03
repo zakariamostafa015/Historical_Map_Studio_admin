@@ -1,3 +1,4 @@
+import { EditorSection, EditorSections } from "./editor-section";
 import { Star } from "lucide-react";
 import { useId, useState } from "react";
 import {
@@ -161,7 +162,7 @@ export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, 
   onStyle: (id: string) => void;
   onMode: (mode: BasemapMode) => void;
   onDiff: () => void;
-  onMapPreview?: () => void;
+  onMapPreview?: (origin: HTMLButtonElement) => void;
   onWorking: () => void;
 }) {
   const [preset, setPreset] = useState<Preset>("neutral");
@@ -205,7 +206,7 @@ export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, 
         <button type="button" className="admin-button" aria-pressed={tab === "labels"} onClick={() => onTab("labels")}>أنماط التسميات</button>
         <button type="button" className="admin-button" aria-pressed={tab === "locations"} onClick={() => onTab("locations")}>أنماط المواقع</button>
       </div>
-      {onMapPreview && <button type="button" className="admin-button" onClick={onMapPreview}>عرض المعاينة على الخريطة</button>}
+      {onMapPreview && <button type="button" className="admin-button" onClick={event => onMapPreview(event.currentTarget)}>عرض المعاينة على الخريطة</button>}
       {tab === "raster" && (
         <label className="admin-field">خريطة الأساس
           <select value={mode} onChange={event => onMode(event.target.value === "reference" ? "reference" : "historical")}>
@@ -242,18 +243,31 @@ export function StyleEditor({ state, tab, mode, mapStyle, labelStyle, favorite, 
             </button>
           )}
         </div>
+        <EditorSections>
         {tab === "raster" && mapStyle && (
           <>
-            <StyleName name={mapStyle.name} onChange={name => state.changeRecord("map-styles", { ...mapStyle, name })} />
-            <RasterFields style={mapStyle} onChange={next => state.changeRecord("map-styles", next)} />
+            <EditorSection title="اسم نمط الخريطة" fields="name" initial missing={[mapStyle.name.ar.trim() ? "" : "الاسم بالعربية"]}>
+              <StyleName name={mapStyle.name} onChange={name => state.changeRecord("map-styles", { ...mapStyle, name })} />
+            </EditorSection>
+            <EditorSection title="ألوان التضاريس والتلوين" fields="raster overlayTint">
+              <RasterFields style={mapStyle} onChange={next => state.changeRecord("map-styles", next)} />
+            </EditorSection>
           </>
         )}
         {tab === "labels" && labelStyle && (
           <>
-            <StyleName name={labelStyle.name} onChange={name => state.changeRecord("label-styles", { ...labelStyle, name })} />
-            <LabelFields style={labelStyle} issues={issues} onChange={next => state.changeRecord("label-styles", next)} />
+            <EditorSection title="اسم نمط التسميات" fields="name" initial missing={[labelStyle.name.ar.trim() ? "" : "الاسم بالعربية"]}>
+              <StyleName name={labelStyle.name} onChange={name => state.changeRecord("label-styles", { ...labelStyle, name })} />
+            </EditorSection>
+            <EditorSection title="خط التسميات وظهورها" complete={labelStyle.language === "ar" ? "العربية" : "English"}>
+              <LabelFields style={labelStyle} issues={issues} onChange={next => state.changeRecord("label-styles", next)} />
+            </EditorSection>
           </>
         )}
+        {style && <EditorSection title="الإعدادات المتقدمة" fields="id" optional="المعرّف">
+          <p>المعرّف الثابت <bdi dir="ltr">{style.id}</bdi></p>
+        </EditorSection>}
+        </EditorSections>
         {style && (
           <button type="button" className="admin-button" disabled={!validStyle || activeDefault?.id === style.id}
             onClick={() => state.setAppearanceDefault(collection, style.id, mode)}>

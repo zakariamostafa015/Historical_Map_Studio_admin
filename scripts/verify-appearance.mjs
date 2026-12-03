@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { approveInAdmin } from "./editorial-qa.mjs";
+import { openEditorSection, approveInAdmin } from "./editorial-qa.mjs";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -62,6 +62,7 @@ async function localWorkflow() {
     const initial = await snapshot(page, "published");
     await page.goto(local);
     await ready(page);
+    await button(page, "إعدادات الخريطة").click();
     const publicBefore = await pixels(page);
     await button(page, "الخريطة المرجعية").click();
     await ready(page);
@@ -76,10 +77,12 @@ async function localWorkflow() {
     const original = await pixels(page);
     await inspector(page).getByLabel("إعداد جاهز").selectOption("muted");
     await button(inspector(page), "إنشاء نمط").click();
+    await openEditorSection(inspector(page), "ألوان التضاريس والتلوين");
     assert.equal(await inspector(page).getByRole("slider", { name: "التشبّع" }).inputValue(), "-0.3");
     await verifyChangedPixels(page, original);
     const tinted = await pixels(page);
     const requestCount = tileRequests.length;
+    await openEditorSection(inspector(page), "ألوان التضاريس والتلوين");
     await inspector(page).getByRole("checkbox", { name: "تلوين الخريطة" }).check();
     await verifyChangedPixels(page, tinted);
     await button(page, "المظهر المنشور").click();
@@ -112,6 +115,7 @@ async function localWorkflow() {
     await ready(page);
     await button(inspector(page), "أنماط التسميات").click();
     await button(inspector(page), "إنشاء نمط").click();
+    await openEditorSection(inspector(page), "خط التسميات وظهورها");
     await inspector(page).getByLabel("لغة التسميات").selectOption("en");
     await button(page, "معاينة التسميات عند التكبير 6").click();
     await shown(page, 0).waitFor({ state: "visible" });
@@ -158,6 +162,7 @@ async function localWorkflow() {
     await ready(page);
     await openStyles(page);
     assert.equal(await inspector(page).getByLabel("الأنماط المتاحة").inputValue(), originalStyle);
+    await openEditorSection(inspector(page), "ألوان التضاريس والتلوين");
     assert.ok(await inspector(page).getByRole("checkbox", { name: "تلوين الخريطة" }).isChecked());
     await button(inspector(page), "مراجعة التغييرات").click();
     page.once("dialog", dialog => dialog.accept());
@@ -173,8 +178,9 @@ async function localWorkflow() {
     }
     await page.goto(local);
     await ready(page);
+    await button(page, "إعدادات الخريطة").click();
     await verifyChangedPixels(page, publicBefore);
-    assert.equal(await page.locator(".map-label-preview").count(), 0);
+    assert.equal(await page.locator(".map-label-preview [data-sample]").count(), 0);
     await button(page, "الخريطة المرجعية").click();
     await ready(page);
     await verifyChangedPixels(page, publicReferenceBefore);
@@ -198,6 +204,7 @@ async function mobileProposal(width, height) {
     await openStyles(page);
     await button(inspector(page), "أنماط التسميات").tap();
     await button(inspector(page), "إنشاء نمط").tap();
+    await openEditorSection(inspector(page), "خط التسميات وظهورها");
     const size = inspector(page).getByRole("slider", { name: "حجم التسميات" });
     const initial = await size.inputValue();
     await size.press("ArrowRight");
@@ -216,6 +223,7 @@ async function mobileProposal(width, height) {
     assert.ok(await credit.evaluate(element => element.getBoundingClientRect().bottom <= innerHeight));
     await page.screenshot({ path: join(output, `mobile-map-${width}.png`) });
     await button(page, "العودة إلى الأنماط").press("Enter");
+    await page.waitForFunction(() => document.activeElement?.textContent?.trim() === "عرض المعاينة على الخريطة");
     assert.ok(await button(inspector(page), "حفظ المسودة").isDisabled());
     const download = async () => {
       const [file] = await Promise.all([page.waitForEvent("download"), button(inspector(page), "تنزيل JSON").tap()]);
@@ -225,7 +233,7 @@ async function mobileProposal(width, height) {
     assert.equal(await download(), first);
     assert.equal(JSON.parse(first).collections["label-styles"][0].size, Number(await size.inputValue()));
     await page.keyboard.press("Escape");
-    await inspector(page).waitFor({ state: "detached" });
+    await inspector(page).waitFor({ state: "hidden" });
     assert.deepEqual(writes, []);
     console.log(`Production ${width} × ${height}: preview focus, same map, keyboard controls and repeatable download passed.`);
   } finally {
@@ -235,7 +243,7 @@ async function mobileProposal(width, height) {
 
 try {
   await mkdir(output, { recursive: true });
-  await localWorkflow();
+  if (!process.argv.includes("--production-only")) await localWorkflow();
   await mobileProposal(390, 844);
   await mobileProposal(320, 640);
   assert.deepEqual(problems, []);

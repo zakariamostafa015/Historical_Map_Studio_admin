@@ -44,3 +44,15 @@ export async function openAdminScope(page, collection, { actions = false } = {})
   }
   return records;
 }
+
+
+export async function openEditorSection(scope, title) {
+  const section = scope.locator('[data-editor-section="' + title + '"]');
+  if (await section.getAttribute("open") === null) {
+    await scope.locator("[data-editor-menu]:visible").first().waitFor();
+    const menu = scope.getByRole("navigation", { name: "أقسام تحرير السجل" });
+    if (await menu.isVisible()) await menu.getByRole("button", { name: new RegExp("^" + title) }).click();
+    else await scope.locator(".admin-section-chooser select:visible").selectOption(title);
+  }
+  return section;
+}

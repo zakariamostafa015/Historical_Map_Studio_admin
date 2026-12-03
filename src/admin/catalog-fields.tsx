@@ -1,11 +1,12 @@
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { type EvidenceUse, evidenceUsageKey } from "../domain/workbench";
+import { EditorSection } from "./editor-section";
+import { evidenceUseLabel } from "./evidence-label";
+import { locatorNames } from "./citation-choices";
 import { ClaimChoices, LocalizedFields, OptionsField, ReferenceField, TextField } from "./workbench-fields";
 
 const sourceKinds = { book: "كتاب", article: "مقال", "primary-text": "نص أولي", archive: "أرشيف",
   dataset: "مجموعة بيانات", website: "موقع ويب", map: "خريطة" };
-const locatorKinds = { page: "صفحة", section: "قسم", narration: "رواية", "archive-id": "معرّف أرشيف",
-  "dataset-version": "إصدار البيانات", url: "رابط محدد" };
 const mediaKinds = { image: "صورة", audio: "صوت", video: "فيديو", document: "مستند" };
 type Source = StudioRecord<"sources">;
 type Citation = StudioRecord<"citations">;
@@ -24,6 +25,8 @@ function KindField<T extends string>({ label, kinds, value, onChange }: {
 export function SourceFields({ record, onChange }: { record: Source; onChange: (record: Source) => void }) {
   const update = (values: Partial<Source>) => onChange({ ...record, ...values });
   return <>
+    <EditorSection title="بيانات المصدر" fields="kind title authors publisher publicationDate edition" initial
+      missing={[record.title.ar.trim() ? "" : "عنوان المصدر"]} optional="المؤلفون والطبعة والناشر">
     <KindField label="نوع المصدر" kinds={sourceKinds} value={record.kind} onChange={kind => update({ kind })} />
     <LocalizedFields label="عنوان المصدر" value={record.title} onChange={title => update({ title })} />
     <fieldset className="admin-stack">
@@ -41,15 +44,21 @@ export function SourceFields({ record, onChange }: { record: Source; onChange: (
       <TextField label="الناشر" value={record.publisher} onChange={publisher => update({ publisher: publisher || undefined })} />
       <TextField label="تاريخ النشر" value={record.publicationDate} onChange={date => update({ publicationDate: date || undefined })} />
       <TextField label="الطبعة" value={record.edition} onChange={edition => update({ edition: edition || undefined })} />
+    </div>
+    </EditorSection>
+    <EditorSection title="الرابط وحقوق الاستخدام" fields="url rights attribution"
+      missing={[record.rights.trim() ? "" : "حقوق الاستخدام"]} optional="الرابط والنسبة">
+      <TextField label="رابط المصدر" ltr url value={record.url} onChange={url => update({ url: url || undefined })} />
+      <TextField label="حقوق الاستخدام" value={record.rights} required onChange={rights => update({ rights })} />
+      <TextField label="النسبة المطلوبة" value={record.attribution} onChange={attribution => update({ attribution: attribution || undefined })} />
+    </EditorSection>
+    <EditorSection title="فحص المصدر والملاحظات" fields="lastCheckedAt notes" optional="تاريخ الفحص والملاحظات التحريرية">
       <label className="admin-field">آخر تحقق من المصدر
         <input type="date" dir="ltr" value={record.lastCheckedAt?.slice(0, 10) ?? ""}
           onChange={event => update({ lastCheckedAt: event.target.value ? event.target.value + "T00:00:00Z" : undefined })} />
       </label>
-    </div>
-    <TextField label="رابط المصدر" ltr url value={record.url} onChange={url => update({ url: url || undefined })} />
-    <TextField label="حقوق الاستخدام" value={record.rights} required onChange={rights => update({ rights })} />
-    <TextField label="النسبة المطلوبة" value={record.attribution} onChange={attribution => update({ attribution: attribution || undefined })} />
     <TextField label="ملاحظات تحريرية" area value={record.notes} onChange={notes => update({ notes: notes || undefined })} />
+    </EditorSection>
   </>;
 }
 
@@ -59,30 +68,40 @@ export function CitationFields({ record, dataset, onChange, correction, selected
 }) {
   const update = (values: Partial<Citation>) => onChange({ ...record, ...values });
   return <>
-    <ReferenceField label="المصدر الببليوغرافي" options={dataset.collections.sources.map(row => ({ id: row.id, label: row.title.ar }))}
+    <EditorSection title="المصدر والادعاء والموضع" fields="sourceId claim locator" initial
+      missing={[record.sourceId ? "" : "المصدر", record.claim.ar.trim() ? "" : "الادعاء", record.locator.value.trim() ? "" : "الموضع المحدد"]}>
+    <ReferenceField collection="sources" label="المصدر الببليوغرافي" options={dataset.collections.sources.map(row => ({ id: row.id, label: row.title.ar, search: row.title.en }))}
       value={record.sourceId} onChange={sourceId => update({ sourceId })} />
     <LocalizedFields label="نص الادعاء الذي يدعمه الاستشهاد" value={record.claim} area onChange={claim => update({ claim })} />
-    <KindField label="نوع الموضع" kinds={locatorKinds} value={record.locator.kind}
+    <KindField label="نوع الموضع" kinds={locatorNames} value={record.locator.kind}
       onChange={kind => update({ locator: { ...record.locator, kind } })} />
     <TextField label="الموضع المحدد" required ltr={record.locator.kind === "url"} url={record.locator.kind === "url"}
       value={record.locator.value} onChange={value => update({ locator: { ...record.locator, value } })} />
+    </EditorSection>
+    <EditorSection title="رابط الاستشهاد والنص المقتبس" fields="url quote notes" optional="الرابط والاقتباس والملاحظات">
     <TextField label="رابط الاستشهاد" value={record.url} ltr url onChange={url => update({ url: url || undefined })} />
     <TextField label="اقتباس قصير، حتى 500 حرف" value={record.quote} area onChange={quote => update({ quote: quote || undefined })} />
     <TextField label="ملاحظات تحريرية" value={record.notes} area onChange={notes => update({ notes: notes || undefined })} />
-    {correction && <OptionsField label="الادعاءات التي ستستخدم الاستشهاد البديل" value={selected} onChange={onSelect}
-      options={correction.map(use => ({ id: evidenceUsageKey(use), label: use.name + " · " + evidenceUsageKey(use) }))}
-      empty="لا توجد ادعاءات مرتبطة بالاستشهاد السابق في مسودة العمل." />}
+    </EditorSection>
+    {correction && <EditorSection title="روابط الاستشهاد البديل" fields="citations" complete={"الروابط المختارة (" + selected.length + ")"}><OptionsField label="الادعاءات التي ستستخدم الاستشهاد البديل" value={selected} onChange={onSelect}
+      options={correction.map(use => ({ id: evidenceUsageKey(use), label: evidenceUseLabel(use, dataset) }))}
+      empty="لا توجد ادعاءات مرتبطة بالاستشهاد السابق في مسودة العمل." /></EditorSection>}
   </>;
 }
 
 export function MediaFields({ record, dataset, onChange }: { record: Media; dataset: StudioDataset; onChange: (record: Media) => void }) {
   const update = (values: Partial<Media>) => onChange({ ...record, ...values });
   return <>
+    <EditorSection title="تعريف الوسائط ومصدرها" fields="kind title sourceId url" initial
+      missing={[record.title.ar.trim() ? "" : "العنوان", record.sourceId ? "" : "المصدر", record.url.trim() ? "" : "رابط الوسائط"]}>
     <KindField label="نوع الوسائط" kinds={mediaKinds} value={record.kind} onChange={kind => update({ kind })} />
     <LocalizedFields label="عنوان الوسائط" value={record.title} onChange={title => update({ title })} />
-    <ReferenceField label="مصدر الوسائط" options={dataset.collections.sources.map(row => ({ id: row.id, label: row.title.ar }))}
+    <ReferenceField collection="sources" label="مصدر الوسائط" options={dataset.collections.sources.map(row => ({ id: row.id, label: row.title.ar }))}
       value={record.sourceId} onChange={sourceId => update({ sourceId })} />
     <TextField label="رابط الوسائط" required ltr url value={record.url} onChange={url => update({ url })} />
+    </EditorSection>
+    <EditorSection title="الترخيص والنسبة والعرض العام" fields="rights attribution restrictions allowPublicLink"
+      missing={[record.rights.trim() ? "" : "حقوق الاستخدام", record.attribution.trim() ? "" : "النسبة", record.restrictions.trim() ? "" : "قيود الاستخدام"]}>
     <TextField label="حقوق الاستخدام" required value={record.rights} onChange={rights => update({ rights })} />
     <TextField label="النسبة المطلوبة" required value={record.attribution} onChange={attribution => update({ attribution })} />
     <TextField label="قيود الاستخدام" required area value={record.restrictions} onChange={restrictions => update({ restrictions })} />
@@ -91,6 +110,9 @@ export function MediaFields({ record, dataset, onChange }: { record: Media; data
         onChange={event => update({ allowPublicLink: event.target.checked || undefined })} />
       تسمح الحقوق بإظهار رابط الوسائط للزائر
     </label>
-    <ClaimChoices dataset={dataset} ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
+    </EditorSection>
+    <EditorSection title="أدلة الوسائط" fields="citationIds" optional="إرفاق دليل للوسائط">
+    <ClaimChoices required={false} dataset={dataset} ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
+    </EditorSection>
   </>;
 }

@@ -1,14 +1,103 @@
-import type { ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { DataIssue } from "../domain/data-validation";
 import type { StudioRecord } from "../domain/studio-data";
 import { editorialLabels } from "./admin-entities";
 
 export type RelatedRecordFocus = { key: string; legId?: string; sharedId?: string };
 
-export function EditorSection({ title, fields, children }: { title: string; fields?: string; children: ReactNode }) {
-  return <details className="admin-change admin-editor-section" data-studio-field={fields} open>
-    <summary>{title}</summary><div className="admin-stack">{children}</div>
+const SectionGroup = createContext<string | undefined>(undefined);
+
+export function EditorSections({ children }: { children: ReactNode }) {
+  const name = useId();
+  const scope = useRef<HTMLDivElement>(null);
+  const [menu, setMenu] = useState({ active: "", items: [] as { title: string; hint: string }[] });
+
+  function show(title: string) {
+    for (const section of scope.current?.querySelectorAll<HTMLDetailsElement>("[data-editor-section]") ?? []) {
+      if (section.dataset.editorSection === title) section.open = true;
+    }
+  }
+
+  useEffect(() => {
+    const root = scope.current;
+    if (!root) return;
+    let frame = 0;
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const sections = Array.from(root.querySelectorAll<HTMLDetailsElement>("[data-editor-section]"));
+        const items = sections.map(section => ({
+          title: section.dataset.editorSection!, hint: section.querySelector(":scope > summary > small")?.textContent ?? "",
+        }));
+        const active = sections.find(section => section.open)?.dataset.editorSection ?? "";
+        setMenu(previous => previous.active === active && previous.items.length === items.length &&
+          previous.items.every((item, index) => item.title === items[index].title && item.hint === items[index].hint)
+          ? previous : { active, items });
+      });
+    };
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { childList: true, characterData: true, subtree: true });
+    root.addEventListener("toggle", sync, true);
+    sync();
+    return () => {
+      observer.disconnect();
+      root.removeEventListener("toggle", sync, true);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return <SectionGroup.Provider value={name}>
+    <div className="admin-editor-sections admin-stack" data-editor-menu={menu.items.length > 1 || undefined} ref={scope}>
+      {menu.items.length > 1 && <>
+        <nav className="admin-section-nav" aria-label="أقسام تحرير السجل">
+          {menu.items.map(({ title, hint }) => <button key={title} type="button" className="admin-button"
+            aria-pressed={menu.active === title} onClick={() => show(title)}>
+            <span>{title}</span>{hint && <small>{hint}</small>}
+          </button>)}
+        </nav>
+        <div className="admin-field admin-section-chooser">
+          <label htmlFor={name + "-chooser"}>القسم</label>
+          <select id={name + "-chooser"} value={menu.active} onChange={event => show(event.target.value)}>
+            <option value="" disabled>اختر قسمًا من النموذج</option>
+            {menu.items.map(({ title, hint }) => <option value={title} key={title}>{hint ? title + " · " + hint : title}</option>)}
+          </select>
+        </div>
+      </>}
+      {children}
+    </div>
+  </SectionGroup.Provider>;
+}
+
+export function EditorSection({ title, fields, children, initial, missing, optional, complete, icon }: {
+  title: string; fields?: string; children: ReactNode; initial?: boolean;
+  missing?: string[]; optional?: string; complete?: string; icon?: ReactNode;
+}) {
+  const group = useContext(SectionGroup);
+  const summary = missing?.filter(Boolean);
+  return <details name={group} className="admin-change admin-editor-section" data-studio-field={fields}
+    data-editor-section={title} open={!group || initial ? true : undefined}>
+    <summary><span>{icon}{title}</span>
+      {summary?.length ? <small className="admin-section-missing">مطلوب · {summary.join("، ")}</small>
+        : complete ? <small>{complete}</small> : optional ? <small>اختياري · {optional}</small> : null}
+    </summary><div className="admin-stack">{children}</div>
   </details>;
+}
+
+export function focusEditorControl(element: HTMLElement, scroll = true) {
+  for (let current: HTMLElement | null = element; current; current = current.parentElement) {
+    if (current instanceof HTMLDetailsElement) current.open = true;
+  }
+  if (scroll) element.scrollIntoView({ block: "nearest", inline: "nearest" });
+  element.focus({ preventScroll: true });
+}
+
+export function revealInvalidField(event: React.InvalidEvent<HTMLElement>) {
+  if (event.target instanceof HTMLElement) {
+    const field = event.target;
+    const form = field.closest("form");
+    const first = form?.querySelector<HTMLElement>("input:invalid, select:invalid, textarea:invalid");
+    if (!first || first === field) focusEditorControl(field);
+  }
 }
 
 export function EditorialState({ status, revision, dirty }: {
@@ -23,6 +112,10 @@ export function EditorialState({ status, revision, dirty }: {
 
 export function editorIssueLabel(issue: DataIssue) {
   const path = issue.path.join(".");
+  if (issue.code === "invalid_range") return "اختر نهاية تقع في بداية الفترة أو بعدها.";
+  if (issue.code === "duplicate_relationship") return "هذا الارتباط مضاف بالفعل. راجع السجل المرتبط والدور.";
+  if (path.endsWith(".year")) return "أدخل سنة صحيحة غير صفرية.";
+  if (path.endsWith(".day")) return "أدخل يومًا صالحًا في الشهر والتقويم المختارين.";
   if (/citation|evidence|source/i.test(path)) return "راجع الاستشهاد أو المصدر المرتبط.";
   if (/geometry|coordinate|vertex|waypoint/i.test(path)) return "راجع الإحداثيات أو شكل الهندسة.";
   if (/date|validDuring|year|calendar/i.test(path)) return "راجع التاريخ ودقّته.";
@@ -33,20 +126,48 @@ export function editorIssueLabel(issue: DataIssue) {
 export function focusEditorIssue(panel: HTMLElement, issue: DataIssue) {
   const record = issue.recordId && panel.querySelector<HTMLElement>(`[data-studio-record="${CSS.escape(issue.recordId)}"]`);
   const scope = record || panel;
-  const keys = issue.path.filter((part): part is string => typeof part === "string").reverse();
-  const field = keys.map(key => {
-    const selector = `[data-studio-field~="${CSS.escape(key)}"]`;
-    return scope.matches(selector) ? scope : scope.querySelector<HTMLElement>(selector);
-  })
-    .find(element => element !== null);
-  if (!field) return false;
+  let field: HTMLElement = scope;
+  const selectors = issue.path.map(key => typeof key === "number" ? `[data-studio-index="${key}"]`
+    : `[data-studio-field~="${CSS.escape(key)}"]`);
+  for (const selector of selectors) {
+    field = field.querySelector<HTMLElement>(selector) ?? field;
+  }
+  if (field === scope) {
+    if (!record) return false;
+    field = scope.querySelector<HTMLElement>("h3, legend, summary") ?? scope;
+  }
 
   for (let ancestor: HTMLElement | null = field; ancestor && ancestor !== panel; ancestor = ancestor.parentElement) {
     if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
   }
-  const controls = 'input:not([disabled]), select:not([disabled]), textarea:not([disabled])';
-  const target = field.matches(controls) ? field : field.querySelector<HTMLElement>(controls) ?? field;
+  const controls = 'input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button[data-editor-focus]:not([disabled])';
+  if (field instanceof HTMLDetailsElement) field.open = true;
+  const target = field.matches(controls) ? field
+    : field.querySelector<HTMLElement>('[aria-invalid="true"]') ?? field.querySelector<HTMLElement>(controls) ?? field;
   if (!target.matches(controls)) target.tabIndex = -1;
+  if (target.matches("input, select, textarea")) {
+    const wrapper = target.closest(".admin-field");
+    if (wrapper && !target.hasAttribute("data-editor-linked-issue")) {
+      const message = document.createElement("small");
+      message.id = "admin-linked-field-error-" + crypto.randomUUID();
+      message.className = "admin-field-error";
+      message.dataset.editorLinkedError = "";
+      message.textContent = editorIssueLabel(issue);
+      const description = target.getAttribute("aria-describedby") ?? "";
+      target.setAttribute("aria-describedby", [description, message.id].filter(Boolean).join(" "));
+      target.setAttribute("aria-invalid", "true");
+      target.dataset.editorLinkedIssue = "";
+      if (wrapper instanceof HTMLLabelElement) wrapper.after(message);
+      else wrapper.append(message);
+      target.addEventListener("input", () => {
+        message.remove();
+        if (description) target.setAttribute("aria-describedby", description);
+        else target.removeAttribute("aria-describedby");
+        target.removeAttribute("aria-invalid");
+        delete target.dataset.editorLinkedIssue;
+      }, { once: true });
+    }
+  }
   target.scrollIntoView({ block: "center", inline: "nearest" });
   target.focus({ preventScroll: true });
   return true;

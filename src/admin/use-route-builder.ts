@@ -35,8 +35,8 @@ export function useRouteBuilder(previewDataset: StudioDataset | undefined, enabl
   const activeLeg = working && target && form ? [...form.legs, ...form.shared].find(leg => leg.record.id === target.legId) : undefined;
   const handles = useMemo(() => activeLeg?.record.status === "drawn" ? activeLeg.vertices.flatMap((vertex, i) => {
     const point = vertexPosition(vertex);
-    return point ? [{ id: vertex.record.id, point, position: i + 1 }] : [];
-  }) : [], [activeLeg]);
+    return point ? [{ id: vertex.record.id, point, position: i + 1, selected: vertex.record.id === target?.vertexId }] : [];
+  }) : [], [activeLeg, target?.vertexId]);
 
   function setTarget(next?: RouteMapTarget) {
     change(previous => ({ ...previous, target: next }));
