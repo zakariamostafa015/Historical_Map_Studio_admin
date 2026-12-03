@@ -1,6 +1,7 @@
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { categoryNames, historicalDateText } from "../domain/history-presentation";
 import { newRecordMetadata, unknownDate } from "./location-draft";
+import { locationOptions, RelatedRecordButton } from "./record-reference";
 import { EditorSection } from "./editor-section";
 import { ClaimChoices, ConfidenceField, LocalizedFields, MediaChoices, OptionsField,
   ReferenceField, RelationFields, SourceDate, TextField } from "./workbench-fields";
@@ -16,14 +17,11 @@ export function CharacterFields({ draft, dataset, onChange }: {
 }) {
   const { record, associations } = draft;
   const update = (values: Partial<Character>) => onChange({ ...draft, record: { ...record, ...values } });
-  const locations = dataset.collections.locations.map(row => ({ id: row.id, label: row.name.ar }));
+  const locations = locationOptions(dataset);
   return <>
-    <EditorSection title="هوية الشخصية" fields="name explorerId color aliases citationIds">
+    <EditorSection title="الهوية والأسماء" fields="name aliases citationIds" initial
+      missing={[record.name.ar.trim() ? "" : "اسم الشخصية"]} complete={record.name.en ? "الاسم متاح باللغتين" : undefined} optional="الاسم بالإنجليزية">
     <LocalizedFields label="الاسم" value={record.name} onChange={name => update({ name })} />
-    <div className="admin-style-fields">
-      <TextField label="معرّف الشخصية في المستكشف" ltr value={record.explorerId} onChange={id => update({ explorerId: id || undefined })} />
-      <TextField label="لون الشخصية" ltr value={record.color} required onChange={color => update({ color })} />
-    </div>
     <fieldset className="admin-stack">
       <legend>الأسماء البديلة</legend>
       {record.aliases.map((alias, index) => <div className="admin-stack" key={index}>
@@ -36,25 +34,39 @@ export function CharacterFields({ draft, dataset, onChange }: {
     </fieldset>
     <ClaimChoices dataset={dataset} label="استشهادات هوية الشخصية" ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
     </EditorSection>
-    <EditorSection title="السيرة والأدلة" fields="biography biographyUrl biographyCitationIds mediaIds">
+    <EditorSection title="السيرة والأدلة" fields="biography biographyUrl biographyCitationIds mediaIds"
+      optional="السيرة والرابط والوسائط" complete={record.biography?.ar ? "أضيف نص السيرة" : undefined}>
     <LocalizedFields label="نبذة السيرة" value={record.biography} area optional
       onChange={biography => update({ biography: biography.ar || biography.en ? biography : undefined })} />
     <TextField label="رابط السيرة" ltr url value={record.biographyUrl} onChange={url => update({ biographyUrl: url || undefined })} />
-    <ClaimChoices dataset={dataset} label="استشهادات السيرة" ids={record.biographyCitationIds}
+    <ClaimChoices dataset={dataset} label="استشهادات السيرة" required={!!(record.biography || record.biographyUrl)} ids={record.biographyCitationIds}
       onChange={biographyCitationIds => update({ biographyCitationIds })} />
     <MediaChoices dataset={dataset} value={record.mediaIds} onChange={mediaIds => update({ mediaIds })} />
     </EditorSection>
-    <EditorSection title="ارتباطات المواقع" fields="locationId role">
+    <EditorSection title="ارتباطات المواقع" fields="locationId role" optional="لا توجد ارتباطات"
+      complete={associations.length ? "ارتباطات المواقع (" + associations.length + ")" : undefined}>
     <RelationFields<StudioRecord<"person-locations">> collection="person-locations" title="ارتباطات الشخصية بالمواقع" addLabel="إضافة ارتباط بموقع" rows={associations} dataset={dataset}
       onChange={associations => onChange({ ...draft, associations })}
       create={() => ({ ...newRecordMetadata("person-location-" + crypto.randomUUID()), personId: record.id, locationId: "",
         role: "", date: unknownDate, confidence: "unknown", citationIds: [] })}>
       {(row, updateRow) => <>
-        <ReferenceField label="الموقع" options={locations} value={row.locationId} onChange={locationId => updateRow({ locationId })} />
-        <SourceDate value={row.date} onChange={date => updateRow({ date })} />
+        <ReferenceField collection="locations" label="الموقع" options={locations} value={row.locationId} onChange={locationId => updateRow({ locationId })} />
+        <SourceDate draftKey={row.id} label="تاريخ ارتباط الشخصية بالموقع" value={row.date} onChange={date => updateRow({ date })} />
         <ConfidenceField value={row.confidence} onChange={confidence => updateRow({ confidence })} />
       </>}
     </RelationFields>
+    </EditorSection>
+    <EditorSection title="الأحداث والرحلات المرتبطة" fields="eventId routeId" optional="تعرض الروابط من سجلات الأحداث والرحلات">
+      {dataset.collections.events.filter(event => dataset.collections["event-participants"].some(row => row.eventId === event.id && row.personId === record.id))
+        .map(event => <RelatedRecordButton key={event.id} collection="events" id={event.id}><bdi>{event.title.ar}</bdi></RelatedRecordButton>)}
+      {dataset.collections.routes.filter(route => route.personId === record.id)
+        .map(route => <RelatedRecordButton key={route.id} collection="routes" id={route.id}><bdi>{route.title.ar}</bdi></RelatedRecordButton>)}
+      <p className="admin-note">عدّل المشاركة في محرر الحدث أو الرحلة.</p>
+    </EditorSection>
+    <EditorSection title="معرّف المستكشف واللون" fields="explorerId color"
+      missing={[record.color.trim() ? "" : "لون الشخصية"]} optional="معرّف الربط بالمستكشف">
+      <TextField label="معرّف الشخصية في المستكشف" ltr value={record.explorerId} onChange={id => update({ explorerId: id || undefined })} />
+      <TextField label="لون الشخصية" ltr value={record.color} required onChange={color => update({ color })} />
     </EditorSection>
   </>;
 }
@@ -64,13 +76,16 @@ export function EventFields({ draft, dataset, onChange }: {
 }) {
   const { record, participants, locations } = draft;
   const update = (values: Partial<EventRecord>) => onChange({ ...draft, record: { ...record, ...values } });
-  const people = dataset.collections.characters.map(row => ({ id: row.id, label: row.name.ar }));
+  const people = dataset.collections.characters.map(row => ({ id: row.id, label: row.name.ar,
+    search: [row.name.en, ...row.aliases.flatMap(alias => [alias.ar, alias.en])].filter(Boolean).join(" ") }));
   const sites = dataset.collections.locations.map(row => ({ id: row.id, label: row.name.ar }));
   const periods = dataset.collections.regions.map(row => ({ id: row.id,
-    label: [row.name.ar, row.era?.ar, historicalDateText(row.validDuring)].filter(Boolean).join(" · ") }));
+    label: [row.name.ar, row.era?.ar, historicalDateText(row.validDuring)].filter(Boolean).join(" · "),
+    search: [row.name.en, row.era?.en, ...row.alternateNames.flatMap(alias => [alias.name.ar, alias.name.en])].filter(Boolean).join(" ") }));
   const narrative = record.narrative ?? [];
   return <>
-    <EditorSection title="هوية الحدث وتاريخه" fields="title category confidence regionIds citationIds">
+    <EditorSection title="بيانات الحدث" fields="title category confidence" initial
+      missing={[record.title.ar.trim() ? "" : "عنوان الحدث"]} optional={record.title.en ? undefined : "العنوان بالإنجليزية"}>
     <LocalizedFields label="العنوان" value={record.title} onChange={title => update({ title })} />
     <div className="admin-style-fields">
       <label className="admin-field">الفئة
@@ -81,20 +96,27 @@ export function EventFields({ draft, dataset, onChange }: {
       </label>
       <ConfidenceField value={record.confidence} onChange={confidence => update({ confidence })} />
     </div>
-    <SourceDate value={record.date} onChange={date => update({ date })} />
-    <OptionsField label="فترات الأقاليم المرتبطة" options={periods} value={record.regionIds ?? []}
-      onChange={regionIds => update({ regionIds })} empty="لا توجد أقاليم لاختيارها." />
+    </EditorSection>
+    <EditorSection title="التاريخ التاريخي" fields="date citationIds" complete={historicalDateText(record.date)}>
+    <SourceDate label="تاريخ الحدث في المصدر" value={record.date} onChange={date => update({ date })} />
     <ClaimChoices dataset={dataset} label="استشهادات الحدث وتاريخه" ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
     </EditorSection>
-    <EditorSection title="السرد والأدلة" fields="summary summaryCitationIds detail detailCitationIds narrative mediaIds">
+    <EditorSection title="المواقع وفترات الأقاليم" fields="regionIds" optional="ربط فترة إقليمية">
+    <OptionsField collection="regions" label="فترات الأقاليم المرتبطة" options={periods} value={record.regionIds ?? []}
+      onChange={regionIds => update({ regionIds })} empty="لا توجد أقاليم لاختيارها." />
+    </EditorSection>
+    <EditorSection title="السرد والأدلة" fields="summary summaryCitationIds detail detailCitationIds narrative mediaIds"
+      missing={[record.summary.ar.trim() ? "" : "ملخص الحدث"]} optional="التفاصيل وأقسام السرد والوسائط">
     <LocalizedFields label="الملخص" value={record.summary} area onChange={summary => update({ summary })} />
     <ClaimChoices dataset={dataset} label="استشهادات الملخص" ids={record.summaryCitationIds} onChange={summaryCitationIds => update({ summaryCitationIds })} />
+    {!record.detail && <button type="button" className="admin-button" onClick={() => update({ detail: { ar: "" } })}>إضافة تفاصيل نصية</button>}
     {record.detail && <fieldset className="admin-stack">
       <legend>التفاصيل النصية</legend>
       <LocalizedFields label="التفاصيل" value={record.detail} area optional
-        onChange={detail => update({ detail: detail.ar || detail.en ? detail : undefined })} />
+        onChange={detail => update({ detail })} />
       <ClaimChoices dataset={dataset} label="استشهادات التفاصيل" ids={record.detailCitationIds}
         onChange={detailCitationIds => update({ detailCitationIds })} />
+      <button type="button" className="admin-button" onClick={() => update({ detail: undefined })}>إزالة التفاصيل النصية</button>
     </fieldset>}
     <fieldset className="admin-stack">
       <legend>أقسام السرد</legend>
@@ -103,7 +125,7 @@ export function EventFields({ draft, dataset, onChange }: {
         function change(values: Partial<typeof entry>) {
           update({ narrative: narrative.map(section => section.id === entry.id ? { ...section, ...values } : section) });
         }
-        return <fieldset key={entry.id} className="admin-stack admin-detail-group">
+        return <fieldset key={entry.id} data-studio-index={index} className="admin-stack admin-detail-group">
           <legend>قسم السرد {index + 1}</legend>
           <LocalizedFields label="عنوان القسم" value={entry.heading} optional
             onChange={heading => change({ heading: heading.ar || heading.en ? heading : undefined })} />
@@ -118,18 +140,24 @@ export function EventFields({ draft, dataset, onChange }: {
     </fieldset>
     <MediaChoices dataset={dataset} value={record.mediaIds} onChange={mediaIds => update({ mediaIds })} />
     </EditorSection>
-    <EditorSection title="المشاركون والمواقع" fields="personId locationId role">
+    <EditorSection title="المشاركون" fields="personId role"
+      missing={participants.some(row => !row.personId || !row.role) ? ["اسم المشارك ودوره"] : []}
+      optional="لا يوجد مشاركون مرتبطون" complete={participants.length ? "المشاركون (" + participants.length + ")" : undefined}>
     <RelationFields collection="event-participants" title="مشاركو الحدث" addLabel="إضافة مشارك" rows={participants} dataset={dataset}
       onChange={participants => onChange({ ...draft, participants })}
       create={() => ({ ...newRecordMetadata("participant-" + crypto.randomUUID()), eventId: record.id, personId: "", role: "", citationIds: [] })}>
-      {(row, updateRow) => <ReferenceField label="الشخصية" options={people} value={row.personId} onChange={personId => updateRow({ personId })} />}
+      {(row, updateRow) => <ReferenceField collection="characters" label="الشخصية" options={people} value={row.personId} onChange={personId => updateRow({ personId })} />}
     </RelationFields>
+    </EditorSection>
+    <EditorSection title="مواقع الحدث" fields="locationId role" optional="لا توجد مواقع مرتبطة"
+      missing={locations.some(row => !row.locationId || !row.role) ? ["الموقع ودوره في الحدث"] : []}
+      complete={locations.length ? "المواقع (" + locations.length + ")" : undefined}>
     <RelationFields<StudioRecord<"event-locations">> collection="event-locations" title="مواقع الحدث" addLabel="إضافة موقع للحدث" rows={locations} dataset={dataset}
       onChange={locations => onChange({ ...draft, locations })}
       create={() => ({ ...newRecordMetadata("event-location-" + crypto.randomUUID()), eventId: record.id, locationId: "", role: "",
         confidence: "unknown", citationIds: [] })}>
       {(row, updateRow) => <>
-        <ReferenceField label="الموقع" options={sites} value={row.locationId} onChange={locationId => updateRow({ locationId })} />
+        <ReferenceField collection="locations" label="الموقع" options={sites} value={row.locationId} onChange={locationId => updateRow({ locationId })} />
         <ConfidenceField value={row.confidence} onChange={confidence => updateRow({ confidence })} />
       </>}
     </RelationFields>

@@ -1,3 +1,4 @@
+import { openEditorSection } from "./editorial-qa.mjs";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir } from "node:fs/promises";
@@ -92,6 +93,7 @@ async function desktop() {
     await select(page, "event-participants", participant.id);
     await assertFocus(page, target(page, "event-participants", participant.id));
     assert.match(await result(page, "event-participants", participant.id).innerText(), /يفتح في/);
+    await openEditorSection(editor(page), "بيانات الحدث");
     const eventTitle = editor(page).getByLabel("العنوان بالعربية");
     await eventTitle.fill("مسودة اختبار الحدث");
 
@@ -99,6 +101,11 @@ async function desktop() {
     const form = await editor(page).boundingBox();
     const map = await page.locator(".map-viewport").boundingBox();
     assert.ok(list.width >= 288 && form.width >= 416 && map.width >= 384);
+    await button(editor(page), "توسيع المحرر").click();
+    assert.ok((await editor(page).boundingBox()).width > form.width);
+    assert.ok((await page.locator(".map-viewport").boundingBox()).width >= 384);
+    await button(page, "إظهار نتائج البحث").click();
+    assert.equal((await editor(page).boundingBox()).width, form.width);
     const divider = page.locator('[role="separator"][aria-controls="admin-browser"]');
     const initialSize = Number(await divider.getAttribute("aria-valuenow"));
     await divider.press("ArrowRight");
@@ -161,7 +168,7 @@ async function desktop() {
     await button(nav(page), "الخريطة").click();
     await button(page, "استئناف التحديد على الخريطة").click();
     await button(page, "استخدام مركز الخريطة للمسار").waitFor();
-    await button(page, "العودة إلى محرر المسار").click();
+    await button(page, "اعتماد والعودة إلى محرر المسار").click();
     await editor(page).getByRole("heading", { name: "تفاصيل السجل" }).waitFor();
     await select(page, "routes", ids.narrator);
     await select(page, "shared-route-legs", ids.shared);

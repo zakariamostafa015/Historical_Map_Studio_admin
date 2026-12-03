@@ -19,6 +19,7 @@ import {
 } from "./admin-entities";
 import { discoveryEntities, relationshipTarget } from "./record-discovery";
 import { DraftFeedback } from "./draft-feedback";
+import { EditorLinksContext, readEditorView, restoreEditorView, type EditorView } from "./editor-view";
 import { EditorialState, focusEditorIssue } from "./editor-section";
 import type { LocationPreview } from "./location-editor";
 import { DrawnVertices } from "./location-geometry";
@@ -37,7 +38,7 @@ import { editorName, isFormDirty, isLocationDirty, useAdminEditorSessions, type 
 import type { RelatedRecordFocus } from "./editor-section";
 import type { Route } from "../domain/routes";
 import { assembleRoute, makeRouteForm, newRouteVariant, type RouteForm, type RouteMapTarget } from "./route-form";
-import { useRouteBuilder } from "./use-route-builder";
+import { useRouteBuilder, type RouteEditState } from "./use-route-builder";
 import { AtlasDisplayFields } from "./atlas-display-fields";
 import { useAdminJourney } from "./use-admin-journey";
 
@@ -73,6 +74,9 @@ const noRegions: Region[] = [];
 const noRegionStyles: StudioRecord<"label-styles">[] = [];
 const noVertices: Position[] = [];
 
+type CaptureCheckpoint = { view?: EditorView; location?: LocationForm; region?: RegionForm; route?: RouteEditState; locationFocus?: LocationPreview };
+type RelatedReturn = { parent: string; child: string; view?: EditorView; select?: (id: string) => void };
+
 function AdminWorkspace() {
   const compactViewport = useCompactAdmin();
   const layoutRef = useRef<HTMLDivElement>(null);
@@ -107,10 +111,17 @@ function AdminWorkspace() {
   const [styleIds, setStyleIds] = useState<Partial<Record<BasemapMode | "labels", string>>>({});
   const [mapPreviewOpen, setMapPreviewOpen] = useState(false);
   const editors = useAdminEditorSessions();
+  const editorViews = useRef(new Map<string, EditorView>());
+  const editorFocus = useRef<HTMLElement>(null);
+  const editorWidthBeforeExpansion = useRef<number>(undefined);
+  const checkpoints = useRef(new Map<string, CaptureCheckpoint>());
+  const [relatedReturns, setRelatedReturns] = useState<RelatedReturn[]>([]);
   const activeEditor = editors.active;
   const [capturing, setCapturing] = useState(false);
   const [locationFocus, setLocationFocus] = useState<LocationPreview>();
   const { locationForm, regionForm, workbench, locationError: drawingError, regionError } = activeEditor ?? {};
+  const hasPendingCapture = !!(activeEditor?.locationTarget || activeEditor?.regionTarget || activeEditor?.route?.target);
+  const returnLink = relatedReturns.at(-1);
   const mapTarget = capturing ? activeEditor?.locationTarget : undefined;
   const regionTarget = capturing ? activeEditor?.regionTarget : undefined;
   const workbenchTarget = workbench?.target;
@@ -132,6 +143,7 @@ function AdminWorkspace() {
   const inspectorButton = useRef<HTMLButtonElement>(null);
   const changeButton = useRef<HTMLButtonElement>(null);
   const backToStyles = useRef<HTMLButtonElement>(null);
+  const styleReturn = useRef<{ field?: HTMLElement; scroll: number; page: number }>(undefined);
   const backToLocation = useRef<HTMLDivElement>(null);
   const backToRegion = useRef<HTMLDivElement>(null);
   const backToRoute = useRef<HTMLDivElement>(null);
@@ -148,7 +160,7 @@ function AdminWorkspace() {
   const locationsVisible = section.id === "locations";
   const regionsVisible = section.id === "regions";
   const routesVisible = section.id === "routes";
-  const previewDataset = preview === "published" ? state.published?.dataset : preview === "saved" ? state.confirmed?.dataset : dataset;
+  const previewDataset = preview === "published" ? state.published?.dataset : preview === "saved" && state.writable ? state.confirmed?.dataset : dataset;
   const previewAtlas = previewDataset?.collections.settings[0]?.atlasDisplay;
   const routePreview = routesVisible || activeWorkspace === "map" && mapTool === "preview" && previewVisited;
   const routeBuilder = useRouteBuilder(previewDataset, routePreview, preview === "working",
@@ -166,7 +178,7 @@ function AdminWorkspace() {
   const regionMatches = useMemo(() => matchingRegions(mapRegions, regionFilters), [mapRegions, regionFilters]);
   const regionData = useMemo(() => regionFeatures(regionMatches, regionStyleRecords), [regionMatches, regionStyleRecords]);
   const drawingRegion = !!regionTarget || !!workingRegion?.polygons.some(polygon => polygon.some(ring => !ring.closed));
-  const regionOverlay = useMemo(() => workingRegion && drawingRegion ? regionDrawing(workingRegion) : undefined, [workingRegion, drawingRegion]);
+  const regionOverlay = useMemo(() => workingRegion && drawingRegion ? regionDrawing(workingRegion, regionTarget) : undefined, [workingRegion, drawingRegion, regionTarget]);
   const regionKey = regionForm && entityKey("regions", regionForm.record.id);
   const previewSettings = previewDataset?.collections.settings[0]?.locationAppearance;
   const locationStyles = useMemo(() => {
@@ -274,6 +286,10 @@ function AdminWorkspace() {
   }
 
   function showResults(restore = false, keepEditor = false) {
+    if (editorWidthBeforeExpansion.current !== undefined) {
+      panels.sizes(false, true).inspector.change(editorWidthBeforeExpansion.current);
+      editorWidthBeforeExpansion.current = undefined;
+    }
     setCapturing(false);
     setWorkspace("records");
     setBrowserOpen(true);
@@ -329,6 +345,24 @@ function AdminWorkspace() {
     focusPanel("admin-inspector-title");
   }
 
+  function returnFromStylePreview() {
+    setMapPreviewOpen(false);
+    openMapTool("styles");
+    const view = styleReturn.current;
+    styleReturn.current = undefined;
+    if (!view) return;
+    requestAnimationFrame(() => {
+      const body = document.querySelector<HTMLElement>("#admin-inspector .admin-panel-body");
+      window.scrollTo({ top: view.page, behavior: "instant" });
+      body?.scrollTo({ top: view.scroll, behavior: "instant" });
+      if (body && view.field?.isConnected) {
+        body.dataset.restoringEditor = "";
+        view.field.focus({ preventScroll: true });
+        delete body.dataset.restoringEditor;
+      }
+    });
+  }
+
   function openReviewTool(tool: ReviewTool) {
     setCapturing(false);
     setWorkspace("review");
@@ -360,6 +394,7 @@ function AdminWorkspace() {
       frame = requestAnimationFrame(() => {
         const target = panel?.querySelector<HTMLElement>('[data-studio-related="' + CSS.escape(related!.key) + '"]');
         if (!target || target === highlighted || target.closest("[hidden]")) return;
+        if (target instanceof HTMLDetailsElement) target.open = true;
         for (let wrapper = target.parentElement; wrapper && wrapper !== panel; wrapper = wrapper.parentElement) {
           if (wrapper instanceof HTMLDetailsElement) wrapper.open = true;
         }
@@ -475,35 +510,94 @@ function AdminWorkspace() {
     openMapTool(entity.collection === "maps" ? "basemaps" : "styles");
   }
 
+  function rememberEditorView(from?: HTMLElement) {
+    const view = readEditorView(from ?? (editorFocus.current?.isConnected ? editorFocus.current : undefined));
+    if (activeEditor && view) editorViews.current.set(activeEditor.key, view);
+    return view;
+  }
+
   function activateEditor(next: AdminEditorSession) {
     setRelated(next.related);
     setSelectedResult(next.related?.key ?? next.selected);
     if (activeEditor?.key !== next.key) {
+      rememberEditorView();
       editors.park();
       setLocationFocus(undefined);
       routeBuilder.clearFocus();
       setRegionChoice(undefined);
     }
-    editors.open(next);
+    editors.open({ ...next, dateInputs: next.dateInputs ?? new Map() });
     setSection(next.section);
     setSelected(next.selected);
     openInspector("selection");
+    if (!next.related) restoreEditorView(editorViews.current.get(next.key));
   }
 
   function resumableEditor(key: string) {
     const existing = editors.find(key);
-    if (existing && (existing.base === dataset || isFormDirty(existing) || existing.locationTarget || existing.regionTarget || existing.route?.target)) return existing;
+    if (existing && (existing.base === dataset || isFormDirty(existing) || existing.locationTarget || existing.regionTarget || existing.route?.target ||
+        relatedReturns.some(item => item.parent === key))) return existing;
   }
 
   function resumeEditor(next: AdminEditorSession) {
     setRelatedFallback(undefined);
     activateEditor(next);
+    if (next.related) restoreEditorView(editorViews.current.get(next.key));
+  }
+
+  function openLinkedRecord(collection: CollectionName, id: string, from: HTMLElement) {
+    const entity = byKey.get(entityKey(collection, id));
+    if (!activeEditor || !entity || entity.key === activeEditor.key) return;
+    const view = rememberEditorView(from);
+    const child = relationshipTarget(entity, selected)?.parentKey ?? entity.key;
+    setRelatedReturns(previous => [...previous, { parent: activeEditor.key, child, view }]);
+    chooseEntity(entity);
+  }
+
+  function createLinkedRecord(collection: CollectionName, select: (id: string) => void, from: HTMLElement) {
+    if (!activeEditor) return;
+    const view = rememberEditorView(from);
+    const child = collection === "locations" ? openLocation() : collection === "regions" ? openRegion()
+      : workbenchCollection(collection) ? openWorkbench({ collection }) : undefined;
+    if (child) setRelatedReturns(previous => [...previous, { parent: activeEditor.key, child, view, select }]);
+  }
+
+  function returnToParent(link: RelatedReturn) {
+    const parent = editors.find(link.parent);
+    if (!parent) return false;
+    rememberEditorView();
+    setRelatedReturns(previous => previous.slice(0, -1));
+    activateEditor(parent);
+    restoreEditorView(link.view);
+    return true;
+  }
+
+  function startCapture(checkpoint: Omit<CaptureCheckpoint, "view">) {
+    if (activeEditor && !checkpoints.current.has(activeEditor.key)) {
+      checkpoints.current.set(activeEditor.key, { ...checkpoint, view: rememberEditorView() });
+    }
+  }
+
+  function endCapture(cancel: boolean) {
+    const checkpoint = activeEditor && checkpoints.current.get(activeEditor.key);
+    if (activeEditor) checkpoints.current.delete(activeEditor.key);
+    if (cancel && checkpoint?.route) editors.update("route", checkpoint.route);
+    if (cancel && checkpoint?.region) setRegionForm(checkpoint.region);
+    if (cancel && checkpoint?.location) {
+      setLocationForm(checkpoint.location);
+      setLocationFocus(checkpoint.locationFocus);
+    }
+    openInspector("selection");
+    restoreEditorView(checkpoint?.view);
   }
 
   function discardEditor() {
     if (!activeEditor) return;
     if (isFormDirty(activeEditor) && !window.confirm("هل تريد تجاهل التعديلات غير المضافة إلى المراجعة لهذا السجل؟")) return;
+    checkpoints.current.delete(activeEditor.key);
+    editorViews.current.delete(activeEditor.key);
     editors.remove(activeEditor.key);
+    if (returnLink?.child === activeEditor.key && returnToParent(returnLink)) return;
     setCapturing(false);
     setLocationFocus(undefined);
     routeBuilder.clearFocus();
@@ -512,7 +606,15 @@ function AdminWorkspace() {
   }
 
   function finishEditor(next: string | null) {
-    if (activeEditor) editors.remove(activeEditor.key);
+    if (activeEditor) {
+      checkpoints.current.delete(activeEditor.key);
+      editorViews.current.delete(activeEditor.key);
+      editors.remove(activeEditor.key);
+    }
+    if (returnLink?.select && returnLink.child === activeEditor?.key && next && returnToParent(returnLink)) {
+      returnLink.select(next.slice(next.indexOf(":") + 1));
+      return;
+    }
     setCapturing(false);
     setLocationFocus(undefined);
     routeBuilder.clearFocus();
@@ -534,6 +636,7 @@ function AdminWorkspace() {
   }
 
   function captureRoute(target: RouteMapTarget) {
+    startCapture({ route: activeEditor?.route });
     setPreview("working");
     routeBuilder.setTarget(target);
     if (compact) showMap();
@@ -541,9 +644,9 @@ function AdminWorkspace() {
     requestAnimationFrame(() => backToRoute.current?.focus());
   }
 
-  function returnFromRoute() {
+  function returnFromRoute(cancel = false) {
+    endCapture(cancel);
     routeBuilder.setTarget(undefined);
-    openInspector("selection");
   }
 
   function stageRoute() {
@@ -582,11 +685,12 @@ function AdminWorkspace() {
     const existing = selected ? resumableEditor(selected) : undefined;
     if (existing) {
       activateEditor({ ...existing, related: focus });
-      return;
+      return existing.key;
     }
     const workbench = createWorkbenchEdit(target, dataset);
     const key = selected ?? entityKey(target.collection, workbench.draft.record.id);
     activateEditor({ key, selected, base: dataset, section: next, workbench, related: focus });
+    return key;
   }
 
   function openLocation(record?: Location, focus?: RelatedRecordFocus) {
@@ -595,11 +699,12 @@ function AdminWorkspace() {
     const existing = selected ? resumableEditor(selected) : undefined;
     if (existing) {
       activateEditor({ ...existing, related: focus });
-      return;
+      return existing.key;
     }
     const locationForm = createLocationForm(dataset, record);
     const key = selected ?? entityKey("locations", locationForm.record.id);
     activateEditor({ key, selected, base: dataset, section: adminSections[2], locationForm, related: focus });
+    return key;
   }
 
   function openRegion(record?: Region, form?: RegionForm, focus?: RelatedRecordFocus) {
@@ -608,11 +713,12 @@ function AdminWorkspace() {
     const existing = selected ? resumableEditor(selected) : undefined;
     if (existing && !form) {
       activateEditor({ ...existing, related: focus });
-      return;
+      return existing.key;
     }
     const regionForm = form ?? createRegionForm(record);
     const key = selected ?? entityKey("regions", regionForm.record.id);
     activateEditor({ key, selected, base: dataset, section: adminSections[3], regionForm, related: focus });
+    return key;
   }
 
   function chooseRegion(ids: string[] | "all") {
@@ -629,6 +735,7 @@ function AdminWorkspace() {
   }
 
   function captureRegion(target: RegionMapTarget) {
+    startCapture({ region: regionForm });
     setRegionTarget(target);
     setRegionError("");
     setPreview("working");
@@ -637,10 +744,10 @@ function AdminWorkspace() {
     requestAnimationFrame(() => backToRegion.current?.focus());
   }
 
-  function returnFromRegionMap() {
+  function returnFromRegionMap(cancel = false) {
+    endCapture(cancel);
     setRegionTarget(undefined);
     setRegionError("");
-    openInspector("selection", inspectorButton.current);
   }
 
   function setRegionPoint(point: Position) {
@@ -648,7 +755,13 @@ function AdminWorkspace() {
     if (!inLocationMap(point)) { setRegionError("النقطة خارج نطاق الخريطة. أدخل الإحداثيات يدويًا."); return; }
     setRegionForm(previous => previous ? moveRegionPoint(previous, regionTarget, point) : previous);
     setRegionError("");
-    if (regionTarget.kind !== "append") returnFromRegionMap();
+  }
+
+  function undoRegionVertex() {
+    if (!activeEditor || !regionForm || regionTarget?.kind !== "append") return;
+    const before = checkpoints.current.get(activeEditor.key)?.region?.polygons[regionTarget.part]?.[regionTarget.ring]?.vertices.length ?? 0;
+    setRegionForm(changeRing(regionForm, regionTarget, ring => ring.vertices.length > before
+      ? { ...ring, vertices: ring.vertices.slice(0, -1) } : ring));
   }
 
   function closeRegionRing() {
@@ -663,11 +776,13 @@ function AdminWorkspace() {
   }
 
   function showLocationMap() {
+    rememberEditorView();
     showMap();
     requestAnimationFrame(() => backToLocation.current?.focus());
   }
 
   function captureLocation(target: MapTarget) {
+    startCapture({ location: locationForm, locationFocus });
     setDrawingError("");
     setPreview("working");
     setMapTarget(target);
@@ -675,18 +790,17 @@ function AdminWorkspace() {
       if (!previous) return previous;
       return { ...previous, candidate: undefined, drawn: target === "area" || target === "uncertainty" ? { target, vertices: [] } : undefined };
     });
-    const fields = target === "point" ? locationForm?.point : target === "modern" ? locationForm?.modernPoint : undefined;
-    const point = fields && readLocationPoint(fields.longitude, fields.latitude);
-    if (point) setLocationFocus({ kind: target === "modern" ? "modern" : "historical", geometry: { type: "Point", coordinates: point } });
-    if (compact) showLocationMap();
+    if (compact) showMap();
     setCapturing(true);
+    requestAnimationFrame(() => backToLocation.current?.focus());
   }
 
-  function returnFromLocationMap() {
+  function returnFromLocationMap(cancel = false) {
+    endCapture(cancel);
     setMapTarget(undefined);
     setDrawingError("");
-    setLocationForm(previous => previous ? { ...previous, drawn: undefined } : previous);
-    openInspector("selection", inspectorButton.current);
+    if (!cancel) setLocationForm(previous => previous ? { ...previous, drawn: undefined } : previous);
+    if (!mapTarget) restoreEditorView(activeEditor && editorViews.current.get(activeEditor.key));
   }
 
   function setLocationPoint(point: Position) {
@@ -775,6 +889,8 @@ function AdminWorkspace() {
         </div>
       </header>
       {activeWorkspace === "map" && <div className="admin-actions admin-context-actions" role="group" aria-label="أدوات الخريطة">
+        {mapToolsOpen && returnLink && returnLink.parent === activeEditor?.key &&
+          <button type="button" className="admin-button" onClick={() => returnToParent(returnLink)}>العودة إلى السجل السابق</button>}
         <button type="button" className="admin-button" onClick={() => openMapTool("basemaps")}>خرائط الأساس</button>
         <button type="button" className="admin-button" onClick={() => openMapTool("styles")}>الأنماط</button>
         <button type="button" className="admin-button" onClick={() => openMapTool("preview")}>المعاينة</button>
@@ -804,6 +920,8 @@ function AdminWorkspace() {
             onClick={() => openInspector("selection")}>متابعة تحرير السجل</button>}
         </div>}
       {activeWorkspace === "review" && <div className="admin-actions admin-context-actions" role="group" aria-label="أدوات المراجعة">
+        {returnLink && !activeEditor &&
+          <button type="button" className="admin-button" onClick={() => returnToParent(returnLink)}>العودة إلى السجل السابق</button>}
         <button type="button" className="admin-button" aria-pressed={reviewOpen && reviewTool === "changes"}
           onClick={() => openReviewTool("changes")}>التغييرات</button>
         <button type="button" className="admin-button" aria-pressed={reviewOpen && reviewTool === "maintenance"}
@@ -843,7 +961,7 @@ function AdminWorkspace() {
               <legend>نسخة الخريطة المعروضة</legend>
               <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "working"}
                 onChange={() => setPreview("working")} /> نسخة العمل</label>
-              <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "saved"}
+              <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "saved"} disabled={!state.writable || !state.confirmed}
                 onChange={() => setPreview("saved")} /> المسودة المحفوظة</label>
               <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "published"}
                 onChange={() => setPreview("published")} /> النسخة المنشورة</label>
@@ -872,7 +990,7 @@ function AdminWorkspace() {
               favorite={preferences.favorites.includes(toolEntity.key)} onFavorite={() => toggleFavorite(toolEntity.key)}
               onDiff={() => openInspector("changes")} />}
           </div>}
-          {activeWorkspace === "map" && mapTool === "styles" && mapToolsOpen && <StyleEditor
+          {stylesVisible && <div hidden={!mapToolsOpen}><StyleEditor
             state={state} tab={styleTab} mode={mode} mapStyle={mapStyle} labelStyle={labelStyle}
             favorite={!!styleKey && preferences.favorites.includes(styleKey)}
             onFavorite={() => { if (styleKey) toggleFavorite(styleKey); }}
@@ -883,12 +1001,29 @@ function AdminWorkspace() {
             }}
             onWorking={() => setPreview("working")}
             onDiff={() => { setMapPreviewOpen(false); openInspector("changes"); }}
-            onMapPreview={compact ? () => {
+            onMapPreview={compact ? field => {
+              const body = document.querySelector<HTMLElement>("#admin-inspector .admin-panel-body");
+              styleReturn.current = { field, scroll: body?.scrollTop ?? 0, page: window.scrollY };
               setMapToolsOpen(false);
               setMapPreviewOpen(true);
               requestAnimationFrame(() => backToStyles.current?.focus());
-            } : undefined} />}
-          <div id="admin-record-editor" hidden={!recordInspector}>
+            } : undefined} /></div>}
+          <div id="admin-record-editor" hidden={!recordInspector} onFocusCapture={event => {
+            if (event.target instanceof HTMLElement && event.target.closest("[data-studio-record]")) editorFocus.current = event.target;
+          }}>
+            {triple && browserVisible && recordInspector && <button type="button" className="admin-button"
+              onClick={() => {
+                editorWidthBeforeExpansion.current = paneSize.inspector.value;
+                const expanded = panels.sizes(false, true).inspector;
+                expanded.change(expanded.max);
+                setBrowserOpen(false);
+                focusPanel("admin-inspector-title");
+              }}>توسيع المحرر</button>}
+            {returnLink && activeEditor?.key === returnLink.child &&
+              <button type="button" className="admin-button" onClick={() => returnToParent(returnLink)}>العودة إلى السجل السابق</button>}
+            {hasPendingCapture && !capturing && <p className="admin-note">أكمل التحديد من الخريطة أو ألغِه لمتابعة تحرير السجل.</p>}
+            <EditorLinksContext.Provider value={{ open: openLinkedRecord, create: createLinkedRecord, dateInputs: activeEditor?.dateInputs }}>
+            <div inert={hasPendingCapture || undefined}>
             {activeWorkspace === "records" && editorCollection && <EditorialState
               status={savedRecord ? state.savedRecordStatus(editorCollection, savedRecord.id) : "draft"}
               revision={savedRecord?.revision} dirty={editorDirty} />}
@@ -915,7 +1050,8 @@ function AdminWorkspace() {
                   {active?.collection === "regions" && <button type="button" className="admin-button" onClick={() => chooseEntity(active)}>تحرير الإقليم المحدد</button>}
                 </div>)
               : routesVisible && dataset ? (routeForm ? <RouteEditor key={routeForm.route.id}
-                form={routeForm} dataset={dataset} related={related} saved={state.writable && !state.dirty ? state.confirmed?.dataset : undefined}
+                form={routeForm} dataset={dataset} related={related} choice={activeEditor?.routeChoice}
+                onChooseLeg={choice => editors.update("routeChoice", choice)} saved={state.writable && !state.dirty ? state.confirmed?.dataset : undefined}
                 dirty={routeBuilder.dirty} disabled={state.busy || !!state.conflict}
                 onChange={next => { routeBuilder.edit(next); setPreview("working"); }} onMap={captureRoute} onStage={stageRoute} onReview={() => openInspector("changes")}
                 onFit={routeBuilder.fit && (() => {
@@ -948,6 +1084,8 @@ function AdminWorkspace() {
                 </button>
               )
               : <p className="admin-note">اختر سجلًا من نتائج البحث.</p>)}
+            </div>
+            </EditorLinksContext.Provider>
             {activeEditor && !locationForm && !regionForm && isFormDirty(activeEditor) &&
               <button type="button" className="admin-button" onClick={discardEditor}>تجاهل تعديلات المحرر</button>}
           </div>
@@ -958,25 +1096,23 @@ function AdminWorkspace() {
             <bdi lang="en" dir="ltr">{previewAtlas.title.en}</bdi></p>}
           {routesVisible && !routeBuilder.target && <div className="admin-actions admin-location-map-actions" role="group" aria-label="معاينة المسارات">
             <button type="button" className="admin-button" aria-pressed={preview === "working"} onClick={() => setPreview("working")}>معاينة العمل</button>
-            <button type="button" className="admin-button" aria-pressed={preview === "saved"} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
+            <button type="button" className="admin-button" aria-pressed={preview === "saved"} disabled={!state.writable || !state.confirmed} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
             <button type="button" className="admin-button" aria-pressed={preview === "published"} onClick={() => setPreview("published")}>معاينة المنشور</button>
             {routeForm && <button type="button" className="admin-button" onClick={() => openInspector("selection")}>فتح محرر المسار</button>}
           </div>}
           {(locationsVisible || stylesVisible && styleTab === "locations") && !mapTarget && (
             <div className="admin-actions admin-style-comparison" role="group" aria-label="مقارنة معاينة المواقع">
               <button type="button" className="admin-button" aria-pressed={preview === "working"} onClick={() => setPreview("working")}>معاينة العمل</button>
-              <button type="button" className="admin-button" aria-pressed={preview === "saved"} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
+              <button type="button" className="admin-button" aria-pressed={preview === "saved"} disabled={!state.writable || !state.confirmed} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
               <button type="button" className="admin-button" aria-pressed={preview === "published"} onClick={() => setPreview("published")}>معاينة المنشور</button>
-              {mapPreviewOpen && <button type="button" className="admin-button" ref={backToStyles} onClick={() => {
-                setMapPreviewOpen(false);
-                openMapTool("styles");
-              }}>العودة إلى الأنماط</button>}
+              {mapPreviewOpen && <button type="button" className="admin-button" ref={backToStyles}
+                onClick={returnFromStylePreview}>العودة إلى الأنماط</button>}
             </div>
           )}
           {regionsVisible && !regionTarget && <>
             <div className="admin-actions admin-style-comparison" role="group" aria-label="مقارنة معاينة الأقاليم">
               <button type="button" className="admin-button" aria-pressed={preview === "working"} onClick={() => setPreview("working")}>معاينة العمل</button>
-              <button type="button" className="admin-button" aria-pressed={preview === "saved"} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
+              <button type="button" className="admin-button" aria-pressed={preview === "saved"} disabled={!state.writable || !state.confirmed} onClick={() => setPreview("saved")}>المسودة المحفوظة</button>
               <button type="button" className="admin-button" aria-pressed={preview === "published"} onClick={() => setPreview("published")}>معاينة المنشور</button>
             </div>
             <RegionControls records={mapRegions} matches={regionMatches} filters={regionFilters} onFilters={setRegionFilters}
@@ -992,10 +1128,8 @@ function AdminWorkspace() {
               <button type="button" className="admin-button" aria-pressed={preview === "published"}
                 onClick={() => setPreview("published")}>المظهر المنشور</button>
               {mapPreviewOpen && (
-                <button type="button" className="admin-button" ref={backToStyles} onClick={() => {
-                  setMapPreviewOpen(false);
-                  openMapTool("styles");
-                }}>العودة إلى الأنماط</button>
+                <button type="button" className="admin-button" ref={backToStyles}
+                  onClick={returnFromStylePreview}>العودة إلى الأنماط</button>
               )}
             </div>
           )}
@@ -1003,10 +1137,13 @@ function AdminWorkspace() {
             tabIndex={-1} ref={backToLocation} aria-label="أدوات تحديد الموقع على الخريطة">
             {mapTarget && <p>{mapTarget === "point" ? "تحديد النقطة التاريخية" : mapTarget === "modern" ? "تحديد النقطة المرجعية الحديثة" : "حدّد رؤوس المضلع على الخريطة"}</p>}
             {mapTarget && locationForm.drawn ? <DrawnVertices vertices={locationForm.drawn.vertices}
-              onCancel={returnFromLocationMap} onFinish={finishLocationDrawing}
+              onCancel={() => returnFromLocationMap(true)} onFinish={finishLocationDrawing}
               onUndo={() => setLocationForm(previous => previous?.drawn
                 ? { ...previous, drawn: { ...previous.drawn, vertices: previous.drawn.vertices.slice(0, -1) } } : previous)} />
-              : <button type="button" className="admin-button" onClick={returnFromLocationMap}>العودة إلى محرر الموقع</button>}
+              : <div className="admin-actions">
+                <button type="button" className="admin-button" onClick={() => returnFromLocationMap()}>{mapTarget ? "اعتماد والعودة إلى محرر الموقع" : "العودة إلى محرر الموقع"}</button>
+                {mapTarget && <button type="button" className="admin-button" onClick={() => returnFromLocationMap(true)}>إلغاء تحديد الموضع</button>}
+              </div>}
             {drawingError && <p className="admin-field-error" role="alert">{drawingError}</p>}
           </div>}
           {regionsVisible && regionForm && regionTarget && <div className="admin-stack admin-location-map-actions"
@@ -1014,8 +1151,13 @@ function AdminWorkspace() {
             <p>{regionTarget.kind === "anchor" ? "حدّد موضع التسمية على الخريطة."
               : regionTarget.kind === "move" ? "حدّد الموضع الجديد للرأس." : "أضف رؤوس الحلقة بالنقر أو باستخدام مركز الخريطة."}</p>
             <div className="admin-actions">
-              {regionTarget.kind === "append" && <button type="button" className="admin-button" onClick={closeRegionRing}>إغلاق الحلقة والعودة</button>}
-              <button type="button" className="admin-button" onClick={returnFromRegionMap}>العودة إلى محرر الإقليم</button>
+              {regionTarget.kind === "append" && <>
+                <button type="button" className="admin-button admin-primary" onClick={closeRegionRing}>إغلاق الحلقة والعودة</button>
+                <button type="button" className="admin-button" onClick={undoRegionVertex}>تراجع عن آخر رأس مضاف</button>
+              </>}
+              {regionTarget.kind !== "append" && <button type="button" className="admin-button" onClick={() => returnFromRegionMap()}>اعتماد والعودة إلى محرر الإقليم</button>}
+              {regionTarget.kind === "append" && <button type="button" className="admin-button" onClick={() => returnFromRegionMap()}>متابعة تحرير الحلقة يدويًا</button>}
+              <button type="button" className="admin-button" onClick={() => returnFromRegionMap(true)}>إلغاء تحديد حدود الإقليم</button>
             </div>
             {regionError && <p className="admin-field-error" role="alert">{regionError}</p>}
           </div>}
@@ -1023,7 +1165,8 @@ function AdminWorkspace() {
             aria-label="رسم المسار على الخريطة">
             <p>{routeBuilder.target.vertexId ? "حدّد الموضع الجديد للرأس." : "انقر لإضافة رأس، أو اسحب أحد الرؤوس الظاهرة لتحريكه."}</p>
             <div className="admin-actions">
-              <button type="button" className="admin-button" onClick={returnFromRoute}>العودة إلى محرر المسار</button>
+              <button type="button" className="admin-button admin-primary" onClick={() => returnFromRoute()}>اعتماد والعودة إلى محرر المسار</button>
+              <button type="button" className="admin-button" onClick={() => returnFromRoute(true)}>إلغاء تعديل الهندسة</button>
               <button type="button" className="admin-button" disabled={!routeBuilder.undo} onClick={routeBuilder.undo}>تراجع عن تعديل المسار</button>
               <button type="button" className="admin-button" disabled={!routeBuilder.redo} onClick={routeBuilder.redo}>إعادة تعديل المسار</button>
               {routeBuilder.fit && <button type="button" className="admin-button" onClick={routeBuilder.fit}>ملاءمة المسار في الخريطة</button>}
@@ -1049,7 +1192,7 @@ function AdminWorkspace() {
               focus: routeBuilder.focus ?? journey?.focus, handles: routeBuilder.handles,
               onCapture: routeBuilder.target ? point => {
                 const target = routeBuilder.target!;
-                if (routeBuilder.capture(target, point) && target.vertexId) returnFromRoute();
+                routeBuilder.capture(target, point);
               } : undefined,
               onDrag: routeBuilder.target ? (vertexId, point) => {
                 routeBuilder.capture({ legId: routeBuilder.target!.legId, vertexId }, point);

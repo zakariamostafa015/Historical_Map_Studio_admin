@@ -80,7 +80,6 @@ export function RecordInspector({ entity, state, favorite, onFavorite, onDiff }:
       </div>
       {map && <BasemapLabelFields map={map} state={state} onDiff={onDiff} />}
       <dl className="admin-facts">
-        <dt>المعرّف</dt><dd><bdi dir="ltr">{record.id}</bdi></dd>
         {entity.isDraft && <><dt>مساحة العمل</dt><dd>مسودة</dd></>}
         {"confidence" in record && <><dt>درجة التوثيق</dt><dd>{confidenceNames[record.confidence]}</dd></>}
         {entity.date && <DateDetails date={entity.date} />}
@@ -102,6 +101,10 @@ export function RecordInspector({ entity, state, favorite, onFavorite, onDiff }:
         )}
         {"reviewer" in record && <><dt>المراجع</dt><dd dir="auto">{record.reviewer}</dd><dt>الملاحظات</dt><dd dir="auto">{record.notes}</dd></>}
       </dl>
+      <details className="admin-change"><summary>الإعدادات المتقدمة</summary>
+        <p>المعرّف الثابت <bdi dir="ltr">{record.id}</bdi></p>
+        {map && <dl className="admin-facts"><dt>دقة التضاريس الأصلية</dt><dd><bdi dir="ltr">{map.nativeDetailZoom}</bdi></dd></dl>}
+      </details>
       {state.dataset && <Evidence key={entity.key} record={record} dataset={state.dataset} />}
     </div>
   );

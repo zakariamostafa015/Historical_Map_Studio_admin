@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { approveInAdmin } from "./editorial-qa.mjs";
+import { openEditorSection, approveInAdmin } from "./editorial-qa.mjs";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -17,6 +17,7 @@ const competingEnglish = "Concurrent English label";
 const publishedEnglish = "Regional Terrain Map";
 const mapId = "natural-earth-ii";
 const problems = [];
+const frameworkWarnings = new Set();
 
 const button = (page, name) => page.getByRole("button", { name, exact: true });
 const arabicName = page => page.getByRole("textbox", { name: "الاسم بالعربية", exact: true });
@@ -27,6 +28,10 @@ function monitor(page) {
   page.setDefaultTimeout(45_000);
   page.on("pageerror", error => problems.push(error.message));
   page.on("console", message => {
+    if (message.type() === "warning" && /global-error\.css.*was preloaded using link preload but not used/.test(message.text())) {
+      frameworkWarnings.add("Next.js development preloaded its unused global error stylesheet.");
+      return;
+    }
     if (!["error", "warning"].includes(message.type())) return;
     if (/\/api\/studio-data$/.test(message.location().url) && /status of (503|409)\b/.test(message.text())) return;
     problems.push(`${message.location().url} ${message.text()}`);
@@ -322,6 +327,7 @@ async function verifyProduction(width, height) {
       await button(page, "الأنماط").click();
       await button(inspector(page), "أنماط التسميات").click();
       await button(inspector(page), "إنشاء نمط").click();
+      await openEditorSection(inspector(page), "خط التسميات وظهورها");
       const size = inspector(page).getByRole("slider", { name: "حجم التسميات" });
       const before = await size.inputValue();
       await size.press("ArrowRight");
@@ -383,6 +389,7 @@ try {
     await verifyProduction(width, height);
   }
   assert.deepEqual(problems, []);
+  for (const warning of frameworkWarnings) console.log(warning);
 } finally {
   await browser.close();
 }

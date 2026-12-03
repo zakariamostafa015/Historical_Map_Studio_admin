@@ -275,7 +275,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       for (const [id, handle] of routeMarkers) {
         if (!ids.has(id)) { handle.remove(); routeMarkers.delete(id); }
       }
-      for (const { id, point, position } of visible) {
+      for (const { id, point, position, selected } of visible) {
         let handle = routeMarkers.get(id);
         if (!handle) {
           const element = document.createElement("span");
@@ -287,6 +287,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
           handle = next;
         }
         const element = handle.getElement();
+        element.toggleAttribute("data-selected", !!selected);
         element.title = `تحريك الرأس ${position}`;
         element.textContent = String(position);
         handle.setLngLat(point);

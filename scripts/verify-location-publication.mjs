@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
+import { openEditorSection, approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -7,9 +7,11 @@ import { join, resolve } from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.STUDIO_PLAYWRIGHT || resolve(".tools/browser/node_modules/playwright"));
 const [local = "http://127.0.0.1:3410", production = "http://127.0.0.1:3411", output = ".tools/phase-06a-browser"] = process.argv.slice(2);
+const editorOnly = process.argv.includes("--editor-only");
 const tile = await readFile("public/maps/tiles/natural-earth-ii/6/38/28.webp");
 const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
 const errors = [];
+const frameworkWarnings = new Set();
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const inspector = page => page.locator("#admin-inspector");
 const canvas = page => page.locator(".maplibregl-canvas");
@@ -37,6 +39,10 @@ async function newPage(viewport, { unavailable = false } = {}) {
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", message => {
     if (!["error", "warning"].includes(message.type())) return;
+    if (message.type() === "warning" && /global-error\.css.*was preloaded using link preload but not used/.test(message.text())) {
+      frameworkWarnings.add("Next.js development preloaded its unused global error stylesheet.");
+      return;
+    }
     if (unavailable && /tile\.openstreetmap\.org|HTTP status code 503|Service Unavailable/.test(message.text())) return;
     errors.push(message.text());
   });
@@ -172,6 +178,7 @@ try {
   await button(await openAdminScope(admin, "locations", { actions: true }), "إضافة موقع").click();
   await panel.getByLabel("اسم الموقع بالعربية", { exact: true }).fill("مكة المكرمة");
   await panel.getByLabel("اسم الموقع بالإنجليزية", { exact: true }).fill("Mecca");
+  await openEditorSection(panel, "الموضع التاريخي");
   await panel.getByLabel("نوع الهندسة التاريخية").selectOption("point");
   const historical = panel.getByRole("group", { name: /النقطة التاريخية/ });
   await historical.getByLabel(/خط الطول/).fill("39.826");
@@ -181,20 +188,26 @@ try {
   await panel.getByLabel("مصدر الإحداثيات التاريخية").fill("إحداثيات معزولة لاختبار العرض");
   await summary(panel, "مساحة عدم اليقين").click();
   await panel.getByLabel("نصف قطر عدم اليقين بالأمتار").fill("150");
+  await openEditorSection(panel, "الأدلة والوسائط");
   await summary(panel, "إضافة استشهاد للموقع").click();
-  await panel.getByLabel("عنوان المصدر").fill("مرجع التحقق المعزول");
+  await panel.getByLabel("عنوان المصدر", { exact: true }).fill("مرجع التحقق المعزول");
   await panel.getByLabel("حقوق الاستخدام").fill("عينة تحقق");
   await panel.getByLabel("نص الاستشهاد").fill("وصف اختبار الموقع");
   await panel.getByLabel("موضع الاستشهاد").fill("12");
   await panel.getByLabel("يدعم الاستشهاد").selectOption("history");
   await button(panel, "إرفاق الاستشهاد").click();
-  await summary(panel, "مظهر هذا الموقع").click();
+  await panel.getByLabel("نص الاستشهاد", { exact: true }).fill("اسم الموقع وفئته في عينة التحقق");
+  await panel.getByLabel("موضع الاستشهاد", { exact: true }).fill("13");
+  await panel.getByLabel("يدعم الاستشهاد").selectOption("location");
+  await button(panel, "إرفاق الاستشهاد").click();
+  await openEditorSection(panel, "المظهر والإعدادات المتقدمة");
   assert.equal(await panel.getByRole("spinbutton", { name: "حجم العلامة", exact: true }).inputValue(), "18");
   assert.equal(await panel.getByLabel("شكل العلامة").inputValue(), "diamond");
   await panel.getByRole("spinbutton", { name: "حجم العلامة", exact: true }).fill("22");
   await summary(panel, "تسمية الموقع").click();
   await panel.getByLabel("حجم النص", { exact: true }).fill("20");
   await panel.getByLabel("الحد الأدنى للتكبير").fill("7");
+  await openEditorSection(panel, "الموضع التاريخي");
   await button(historical, "معاينة النقطة").click();
   await labels(admin).filter({ hasText: "مكة المكرمة" }).waitFor();
   const initialCamera = await camera(admin);
@@ -223,6 +236,12 @@ try {
   await approveInAdmin(admin);
   await button(panel, "نشر المسودة").click();
   await admin.getByText("نُشرت المسودة محليًا.", { exact: true }).waitFor();
+  const publishedLocation = (await snapshot(admin, "published")).dataset.collections.locations.find(record => record.id === mecca.id);
+  assert.ok(publishedLocation);
+  for (const field of ["name", "geometry", "coordinateProvenance", "appearance", "citationIds", "confidence", "accuracy"]) {
+    assert.deepEqual(publishedLocation[field], mecca[field]);
+  }
+  if (!editorOnly) {
   await visit(pub, local);
   await chooseList(pub, "مَكَّة", /مكة المكرمة/);
   await pub.getByText("مرجع التحقق المعزول", { exact: true }).waitFor();
@@ -273,17 +292,23 @@ try {
     await mobile.close();
   }
 
+  }
   await button(panel, "استعادة النشر السابق للمواقع").click();
   await admin.getByText("استُعيدت النسخة المنشورة السابقة.", { exact: true }).waitFor();
-  await visit(pub, local);
-  assert.equal(await button(pub, "اختيار موقع من الخريطة").count(), 0);
+  assert.equal((await snapshot(admin, "published")).dataset.collections.locations.some(record => record.id === mecca.id), false);
   assert.deepEqual((await snapshot(admin)).dataset, saved.dataset);
-  await visit(pub, production);
-  assert.equal((await pub.request.get(`${production}/api/studio-data?snapshot=draft`)).status(), 403);
-  await verifyReadOnlyProposal();
-  await verifyDenseMap(saved, mecca);
+  if (!editorOnly) {
+    await visit(pub, local);
+    assert.equal(await button(pub, "اختيار موقع من الخريطة").count(), 0);
+    await visit(pub, production);
+    assert.equal((await pub.request.get(`${production}/api/studio-data?snapshot=draft`)).status(), 403);
+    await verifyReadOnlyProposal();
+    await verifyDenseMap(saved, mecca);
+  }
   assert.deepEqual(errors, []);
-  process.stdout.write("Location styles, snapshot isolation, public selection and publication rollback passed at desktop, 390px and 320px.\n");
+  for (const warning of frameworkWarnings) console.log(warning);
+  process.stdout.write(editorOnly ? "Location styles, all three previews, publication and rollback passed in the disposable editor.\n"
+    : "Location styles, snapshot isolation, public selection and publication rollback passed at desktop, 390px and 320px.\n");
 } finally {
   await browser.close();
 }

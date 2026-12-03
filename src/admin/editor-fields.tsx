@@ -24,7 +24,7 @@ export function ValidatedText({ label, value, onChange, error, language, require
   return (
     <div className="admin-field">
       <label htmlFor={id}>{label}</label>
-      <input id={id} value={value} onChange={event => onChange(event.target.value)} type="text"
+      <input id={id} data-studio-field={language} value={value} onChange={event => onChange(event.target.value)} type="text"
         dir={language === "ar" ? "rtl" : "ltr"} lang={language} required={required}
         aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} />
       {error && <small id={`${id}-error`} className="admin-field-error">{error}</small>}

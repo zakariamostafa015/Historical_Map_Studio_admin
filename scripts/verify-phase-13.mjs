@@ -1,3 +1,4 @@
+import { openEditorSection } from "./editorial-qa.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -303,14 +304,14 @@ async function verifyAdmin(width, height) {
     const panel = page.locator("#admin-inspector");
     await panel.getByRole("heading", { name: "موقع جديد", exact: true }).waitFor();
     await panel.getByLabel("اسم الموقع بالعربية").fill("اختبار واجهة التحرير");
+    await openEditorSection(panel, "الموضع التاريخي");
     await panel.getByLabel("نوع الهندسة التاريخية").selectOption("point");
     const lng = panel.getByLabel("خط الطول (شرق / غرب)").last();
     await lng.fill("200");
     assert.equal(await lng.getAttribute("aria-invalid"), "true");
     assert.ok(await lng.getAttribute("aria-describedby"));
-    const summary = panel.getByText("المراجع والإحداثيات", { exact: true });
-    await summary.click();
-    await summary.click();
+    await openEditorSection(panel, "الاسم والفئة");
+    await openEditorSection(panel, "الموضع التاريخي");
     assert.equal(await lng.inputValue(), "200");
     const stage = button(panel, "مراجعة وحفظ الموقع");
     const sticky = await stage.evaluate((element) => getComputedStyle(element.parentElement).position);
@@ -318,12 +319,11 @@ async function verifyAdmin(width, height) {
     assert.equal(await panel.locator("[data-editorial-state=draft]").count(), 1);
     if (width === 320) {
       await panel.getByLabel("نوع الهندسة التاريخية").selectOption("unknown");
-      const names = panel.getByText("الأسماء البديلة والفترة والملاحظات", { exact: true });
-      await names.click();
+      await openEditorSection(panel, "الأسماء البديلة والفترة والملاحظات");
       await panel.getByLabel("نوع الفترة").selectOption("point");
       const year = panel.locator("[data-studio-field=year]");
       await year.fill("0");
-      await names.click();
+      await openEditorSection(panel, "الاسم والفئة");
       await stage.click();
       const jump = button(page, "انتقال إلى الحقل").first();
       await jump.click();

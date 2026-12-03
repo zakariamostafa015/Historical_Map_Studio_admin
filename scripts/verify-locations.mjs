@@ -1,4 +1,4 @@
-import { openAdminScope } from "./editorial-qa.mjs";
+import { openEditorSection, openAdminScope } from "./editorial-qa.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -9,6 +9,7 @@ const { chromium } = require(process.env.STUDIO_PLAYWRIGHT || resolve(".tools/br
 const [local = "http://127.0.0.1:3405", production = "http://127.0.0.1:3406", output = ".tools/phase-06-browser"] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
 const problems = [];
+const frameworkWarnings = new Set();
 const tile = await readFile("public/maps/tiles/natural-earth-ii/6/38/28.webp");
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const inspector = page => page.locator("#admin-inspector");
@@ -24,6 +25,10 @@ async function monitor(page, failTiles = false) {
   page.on("pageerror", error => problems.push(error.message));
   page.on("console", message => {
     const url = message.location().url;
+    if (message.type() === "warning" && /global-error\.css.*was preloaded using link preload but not used/.test(message.text())) {
+      frameworkWarnings.add("Next.js development preloaded its unused global error stylesheet.");
+      return;
+    }
     if (["error", "warning"].includes(message.type()) && !(/\/api\/studio-data$/.test(url) && /status of 503\b/.test(message.text())) &&
         !(failTiles && url.includes("tile.openstreetmap.org"))) problems.push(`${url} ${message.text()}`);
   });
@@ -56,6 +61,7 @@ async function newLocation(page, name) {
 
 async function confirmReference(page, query, label) {
   const panel = inspector(page);
+  await openEditorSection(panel, "المرجع الحديث");
   await openSummary(panel, "البحث عن مرجع حديث").click();
   await panel.getByLabel("اسم المكان أو الاسم البديل").fill(query);
   await panel.getByLabel("اسم المكان أو الاسم البديل").press("Enter");
@@ -95,13 +101,14 @@ async function desktop() {
     assert.deepEqual(await camera(page), beforeSwitch);
 
     const panel = inspector(page);
+    await openEditorSection(panel, "الموضع التاريخي");
     await panel.getByLabel("نوع الهندسة التاريخية").selectOption("point");
     const historical = panel.getByRole("group", { name: /النقطة التاريخية/ });
     await historical.getByLabel(/خط الطول/).fill("20");
     await historical.getByLabel(/خط العرض/).fill("120");
     assert.equal(await historical.getByLabel(/خط العرض/).getAttribute("aria-invalid"), "true");
     await editor(page).click();
-    await panel.getByRole("alert").filter({ hasText: "خط طول وعرض صالحين" }).waitFor();
+    await page.getByRole("alert").filter({ hasText: "خط طول وعرض صالحين" }).waitFor();
     await button(historical, "تحديد على الخريطة").click();
     await button(page, "استخدام مركز الخريطة للموقع").press("Enter");
     const marker = page.locator(".selected-point-draggable");
@@ -112,7 +119,7 @@ async function desktop() {
     await page.mouse.move(markerBox.x + 65, markerBox.y + 46, { steps: 8 });
     await page.mouse.up();
     assert.notEqual(await historical.getByLabel(/خط الطول/).inputValue(), "39.82563");
-    await button(page, "العودة إلى محرر الموقع").click();
+    await button(page, "اعتماد والعودة إلى محرر الموقع").click();
     await panel.getByLabel("دقة الموضع").selectOption("approximate");
     await panel.getByLabel("مصدر الإحداثيات التاريخية").fill("نقطة اختبار من الخريطة في مساحة التحقق المعزولة");
     await openSummary(panel, "مساحة عدم اليقين").click();
@@ -125,7 +132,7 @@ async function desktop() {
     }
     await button(page, "إغلاق المضلع").click();
     assert.equal(JSON.parse(await panel.getByLabel("مضلع GeoJSON").inputValue()).type, "Polygon");
-    await openSummary(panel, "الأسماء البديلة والفترة والملاحظات").click();
+    await openEditorSection(panel, "الأسماء البديلة والفترة والملاحظات");
     await button(panel, "إضافة اسم بديل").click();
     await panel.getByLabel("الاسم البديل", { exact: true }).fill("مكة للتجربة");
     const legend = page.getByRole("list", { name: "مفتاح معاينة الموقع" });
@@ -166,13 +173,14 @@ async function desktop() {
     await page.reload();
     const list = await openLocations(page);
     await list.getByLabel("البحث في السجلات").fill("مكة للتجربة");
-    await list.getByRole("button", { name: /مكة التجريبية/ }).click();
+    await list.locator('[data-result-key="locations:' + mecca.id + '"]').click();
     assert.equal(await inspector(page).getByLabel("اسم الموقع بالعربية", { exact: true }).inputValue(), "مكة التجريبية");
     await openLocations(page);
     await list.getByLabel("البحث في السجلات").fill("موضع تجريبي مجهول");
     await list.getByRole("button", { name: /موضع تجريبي مجهول.*الموضع غير معروف/ }).waitFor();
 
     await newLocation(page, "موقع متداخل للاختبار");
+    await openEditorSection(inspector(page), "الموضع التاريخي");
     await inspector(page).getByLabel("نوع الهندسة التاريخية").selectOption("point");
     const overlapping = inspector(page).getByRole("group", { name: /النقطة التاريخية/ });
     await overlapping.getByLabel(/خط الطول/).fill(String(mecca.geometry.coordinates[0]));
@@ -187,12 +195,21 @@ async function desktop() {
     await reviewLocation(page);
     await saveLocation(page);
     await button(page, "إغلاق التغييرات").click();
+    const locations = await openLocations(page);
+    await locations.getByRole("searchbox").fill("موضع تجريبي مجهول");
+    await locations.getByRole("button", { name: /^موضع تجريبي مجهول/ }).click();
+    await inspector(page).getByLabel("اسم الموقع بالعربية", { exact: true }).waitFor();
+    // Test coincident points above the clustering zoom.
+    for (let zoom = Number((await camera(page))[1]); zoom < 14; zoom = Number((await camera(page))[1])) {
+      await button(page, "تكبير").click();
+      await page.waitForFunction(previous => Number(document.querySelector(".map-viewport")?.dataset.zoom) > previous, zoom);
+    }
     const size = await canvas(page).boundingBox();
     assert.ok(size);
     await canvas(page).click({ position: { x: size.width / 2, y: size.height / 2 } });
     const chooser = page.getByLabel("اختيار موقع", { exact: true });
-    await button(chooser, "مكة التجريبية").waitFor();
-    await button(chooser, "موقع متداخل للاختبار").press("Enter");
+    await chooser.getByRole("button", { name: /^مكة التجريبية/ }).waitFor();
+    await chooser.getByRole("button", { name: /^موقع متداخل للاختبار/ }).press("Enter");
     assert.equal(await inspector(page).getByLabel("اسم الموقع بالعربية", { exact: true }).inputValue(), "موقع متداخل للاختبار");
     assert.deepEqual(external, []);
     process.stdout.write("Desktop location workflow passed\n");
@@ -216,22 +233,26 @@ async function compact(width, height) {
     await newLocation(page, "مقترح موقع");
     await confirmReference(page, "Quba", "مسجد قباء");
     const panel = inspector(page);
-    await openSummary(panel, "إضافة استشهاد للموقع").click();
-    await panel.getByLabel("عنوان المصدر").fill("مصدر اختبار محلي");
+    await openEditorSection(panel, "الأدلة والوسائط");
+    const sourceFields = openSummary(panel, "إضافة استشهاد للموقع");
+    if (await sourceFields.locator("..").getAttribute("open") === null) await sourceFields.click();
+    await panel.getByLabel("عنوان المصدر", { exact: true }).fill("مصدر اختبار محلي");
     await panel.getByLabel("حقوق الاستخدام").fill("اختبار محلي");
     await panel.getByLabel("نص الاستشهاد").fill("استشهاد تجريبي");
     await panel.getByLabel("موضع الاستشهاد").fill("قسم الاختبار");
+    await openEditorSection(panel, "الموضع التاريخي");
     await panel.getByLabel("نوع الهندسة التاريخية").selectOption("point");
     const historical = panel.getByRole("group", { name: /النقطة التاريخية/ });
     await button(historical, "تحديد على الخريطة").tap();
     await canvas(page).tap({ position: { x: 120, y: 130 } });
-    await button(page, "العودة إلى محرر الموقع").tap();
+    await button(page, "اعتماد والعودة إلى محرر الموقع").tap();
     assert.equal(await panel.getByLabel("اسم الموقع بالعربية", { exact: true }).inputValue(), "مقترح موقع");
     assert.ok(await historical.getByLabel(/خط الطول/).inputValue());
     await panel.getByLabel("دقة الموضع").selectOption("approximate");
     await panel.getByLabel("مصدر الإحداثيات التاريخية").fill("اختيار تجريبي من الخريطة");
-    await openSummary(panel, "إضافة استشهاد للموقع").click();
-    assert.equal(await panel.getByLabel("عنوان المصدر").inputValue(), "مصدر اختبار محلي");
+    await openEditorSection(panel, "الأدلة والوسائط");
+    if (await sourceFields.locator("..").getAttribute("open") === null) await sourceFields.click();
+    assert.equal(await panel.getByLabel("عنوان المصدر", { exact: true }).inputValue(), "مصدر اختبار محلي");
     assert.equal(await panel.getByLabel("موضع الاستشهاد").inputValue(), "قسم الاختبار");
     await button(panel, "إرفاق الاستشهاد").tap();
     await page.screenshot({ path: join(output, `location-${width}.png`), animations: "disabled" });
@@ -263,4 +284,5 @@ try {
   await compact(390, 844);
   await compact(320, 640);
   assert.deepEqual(problems, []);
+  for (const warning of frameworkWarnings) console.log(warning);
 } finally { await browser.close(); }

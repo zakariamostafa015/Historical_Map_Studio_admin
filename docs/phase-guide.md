@@ -40,10 +40,18 @@ On desktop, the map stays visible beside your current task. On wide screens the 
 
 To change a basemap name, open **الخريطة → خرائط الأساس**, select a map, and enter its Arabic label and optional English label. Review it in **التغييرات**. If another tab saves first, use **تحميل أحدث نسخة** and review the pending edits before reapplying them.
 
+## Edit a historical record
+
+Choose a task section from the editor overview or use **القسم** on a phone. The section summary identifies missing information and optional fields. Stable IDs, raw GeoJSON, and advanced display settings are available in the relevant advanced section.
+
+An evidence picker lists selected citations first. Choose **إرفاق استشهاد** to search by source title, claim, locator, or linked record. Open **تفاصيل الاستشهاد** for the source and locator without closing the editor. Use **فتح السجل المرتبط** to inspect a relationship and **العودة إلى السجل السابق** to return to the same section and controls.
+
+When picking geometry, enter coordinates or select a position on the map. **اعتماد والعودة** applies the capture to the working form. **إلغاء** restores the geometry before capture and leaves other edits in place. Choose the record editor’s primary action to add your edits to Changes before saving the local draft.
+
 ## Phase 05 — Save and activate a map style
 
 1. Open **الخريطة → الأنماط → مظهر الخريطة**. Choose the historical or reference basemap, then create a style from a preset or duplicate an existing style.
-2. Adjust brightness, contrast, saturation, hue, opacity, or the whole-map tint. Switch between **مظهر العمل** and **المظهر المنشور** to compare the same area.
+2. Open **ألوان التضاريس والتلوين**. Adjust brightness, contrast, saturation, hue, opacity, or the whole-map tint. Switch between **مظهر العمل** and **المظهر المنشور** to compare the same area.
 3. Select **تعيين كنمط افتراضي** for the basemap that should use this style on the public map. Saving a variation makes it available in the editor. Setting it as the default selects it for public display after publication.
 4. Choose **حفظ المسودة**, then open **التغييرات** and review the saved styles and any location edits before publishing them together. Refresh `/` and select the matching basemap to verify the result.
 
@@ -52,13 +60,13 @@ Use **أنماط التسميات** to try general typography, halos, priority a
 ## Phase 06 — Add or edit a historical location
 
 1. Open **السجلات → المواقع** and choose **إضافة موقع** or open an existing place. Enter the name and category.
-2. Use **البحث عن مرجع حديث** to search the offline catalog in Arabic or English. Inspect the result and its source before choosing **اعتماد كنقطة مرجعية حديثة**. Keep present-day references in the modern reference fields.
+2. Open **المرجع الحديث**, then use **البحث عن مرجع حديث** to search the offline catalog in Arabic or English. Inspect the result and its source before choosing **اعتماد كنقطة مرجعية حديثة**. Keep present-day references in the modern reference fields.
 3. Under **الموضع التاريخي**, enter sourced coordinates, place a pin, or draw a polygon. Record provenance, accuracy and citations. Use **مساحة عدم اليقين** for an approximate radius or area. For a place with an unresolved historical position, use **موضع غير معروف**.
 4. Add aliases, notes and period information as available. Open **مواقع متشابهة** to review duplicate candidates and their links. Choose **مراجعة وحفظ الموقع**, then **حفظ المسودة** to persist it locally.
 
 ## Phase 06A — Style and publish locations
 
-Use **الأنماط → أنماط المواقع** to set a shared marker or label style for all locations or a category. Open **مظهر هذا الموقع** in a location editor for an individual override. To return a field to its inherited value, choose **استخدام الموروث**.
+Use **الأنماط → أنماط المواقع** to set a shared marker or label style for all locations or a category. Open **المظهر والإعدادات المتقدمة** in a location editor for an individual override. To return a field to its inherited value, choose **استخدام الموروث**.
 
 Compare **معاينة العمل**, **المسودة المحفوظة**, and **معاينة المنشور** on the map. A saved draft can include location records, related evidence, map and label styles, and appearance defaults in one publication. Review the complete list in **التغييرات** before choosing **نشر المسودة**. If the panel lists an unrelated change, review the named record before publishing.
 

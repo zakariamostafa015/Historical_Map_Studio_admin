@@ -6,7 +6,7 @@ import { illustrativeRouteWarning, routeIndex, routeInterpretationNames, type Ro
 import { oceanAreas } from "../domain/route-water";
 import type { StudioDataset } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
-import { EditorSection, type RelatedRecordFocus } from "./editor-section";
+import { EditorSections, EditorSection, type RelatedRecordFocus } from "./editor-section";
 import { RouteImport } from "./route-import";
 import { LegFields, moveItem, optionalRouteText } from "./route-leg-fields";
 import { assembleRoute, editSharedLeg, forkSegment, linkSharedLeg, mergeSegments, newRouteEvent, newSegment, promoteSegment, reverseRoute,
@@ -14,22 +14,22 @@ import { assembleRoute, editSharedLeg, forkSegment, linkSharedLeg, mergeSegments
 import { ClaimChoices, ConfidenceField, LocalizedFields, OptionsField, ReferenceField, SourceDate } from "./workbench-fields";
 
 export function RouteEditor({ form, dataset, related, saved, onChange, onMap, onStage, onReview, onVariant, onDelete, onFit,
-  onUndo, onRedo, disabled, dirty }: {
+  onUndo, onRedo, disabled, dirty, choice, onChooseLeg }: {
   related?: RelatedRecordFocus;
+  choice?: { id: string; related?: string }; onChooseLeg: (choice: { id: string; related?: string }) => void;
   form: RouteForm; dataset: StudioDataset; saved?: StudioDataset; disabled: boolean; dirty: boolean;
   onChange: (form: RouteForm) => void; onMap: (target: RouteMapTarget) => void; onStage: () => void;
   onReview: () => void;
   onVariant?: () => void; onDelete?: () => void; onFit?: () => void; onUndo?: () => void; onRedo?: () => void;
 }) {
-  const [choice, setChoice] = useState<{ id: string; related?: RelatedRecordFocus }>();
-  const activeId = choice && choice.related === related ? choice.id : related?.legId;
-  const setActiveId = (id: string) => setChoice({ id, related });
+  const activeId = choice && choice.related === related?.key ? choice.id : related?.legId;
+  const setActiveId = (id: string) => onChooseLeg({ id, related: related?.key });
   const [sharedId, setSharedId] = useState("");
   const [ocean, setOcean] = useState<Area[] | null>();
   const [exportError, setExportError] = useState("");
   const { route, legs } = form;
   const rows = dataset.collections;
-  const active = legs.find(leg => leg.record.id === activeId) ?? legs.at(-1);
+  const active = legs.find(leg => leg.record.id === activeId) ?? legs[0];
   const index = active ? legs.indexOf(active) : -1;
   const shared = [...rows["shared-route-legs"].filter(leg => !form.shared.some(item => item.record.id === leg.id)),
     ...form.shared.map(item => item.record)];
@@ -38,7 +38,8 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
   const sharedView = sharedDraft ?? (sharedRecord && related?.sharedId === sharedRecord.id && active?.record.id === related.legId
     ? editSharedLeg(dataset, sharedRecord) : undefined);
   const illustrative = route.interpretation === "illustrative" || route.confidence === "illustrative";
-  const people = rows.characters.map(row => ({ id: row.id, label: row.name.ar }));
+  const people = rows.characters.map(row => ({ id: row.id, label: row.name.ar,
+    search: [row.name.en, ...row.aliases.flatMap(alias => [alias.ar, alias.en])].filter(Boolean).join(" ") }));
   const places = new Map(rows.locations.map(row => [row.id, row.name.ar]));
   const repeated = legs.some((leg, i) => legs.slice(0, i).some(other => other.record.startLocationId === leg.record.startLocationId &&
     other.record.endLocationId === leg.record.endLocationId && other.record.status === leg.record.status));
@@ -92,17 +93,20 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
   const merge = index >= 0 ? mergeSegments(form, index) : undefined;
 
   return <div className="admin-stack" data-studio-record={route.id}>
-    <h3>محرر المسار</h3>
-    <EditorSection title="هوية الرحلة وتاريخها" fields="title personId movementContext">
+    <h3 dir="auto">{route.title.ar || "محرر المسار"}</h3>
+    <EditorSections>
+    <EditorSection title="هوية الرحلة وتاريخها" fields="title personId date movementContext" initial
+      missing={[route.title.ar.trim() ? "" : "عنوان المسار", route.personId ? "" : "شخصية الرحلة"]} optional="سياق الرحلة">
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>بيانات الرحلة</legend>
       <LocalizedFields label="عنوان المسار" value={route.title} onChange={title => updateRoute({ title })} />
-      <ReferenceField label="شخصية المسار" options={people} value={route.personId} onChange={personId => updateRoute({ personId })} />
-      <SourceDate value={route.date} onChange={date => updateRoute({ date })} />
+      <ReferenceField collection="characters" label="شخصية المسار" options={people} value={route.personId} onChange={personId => updateRoute({ personId })} />
+      <SourceDate label="تاريخ الرحلة في المصدر" value={route.date} onChange={date => updateRoute({ date })} />
       <LocalizedFields label="سياق الرحلة" value={route.movementContext} area onChange={movementContext => updateRoute({ movementContext })} />
     </fieldset>
     </EditorSection>
-    <EditorSection title="الأدلة وطريقة العرض" fields="explanation citationIds participationCitationIds sourceIds interpretation confidence">
+    <EditorSection title="الأدلة وطريقة العرض" fields="explanation citationIds participationCitationIds sourceIds interpretation confidence"
+      complete={route.citationIds.length ? "استشهادات سياق الرحلة (" + route.citationIds.length + ")" : "دليل سياق الرحلة غير مرفق"}>
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>توثيق الرحلة</legend>
       <label className="admin-field">تفسير المسار
@@ -117,10 +121,10 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
       <ClaimChoices dataset={dataset} label="استشهادات سياق الرحلة وتاريخها" ids={route.citationIds} onChange={citationIds => updateRoute({ citationIds })} />
       <ClaimChoices dataset={dataset} label="استشهادات مشاركة هذه الشخصية" ids={route.participationCitationIds}
         onChange={participationCitationIds => updateRoute({ participationCitationIds })} />
-      <OptionsField label="المصادر المرجعية" options={rows.sources.map(row => ({ id: row.id, label: row.title.ar }))}
+      <OptionsField collection="sources" label="المصادر المرجعية" options={rows.sources.map(row => ({ id: row.id, label: row.title.ar, search: row.title.en }))}
         value={route.sourceIds} onChange={sourceIds => updateRoute({ sourceIds })} empty="أضف مصدرًا من قسم المصادر والوسائط." />
-      <OptionsField label="فترات الأقاليم المرتبطة" options={rows.regions.map(row => ({ id: row.id,
-        label: row.name.ar + (row.era ? ` · ${row.era.ar}` : "") }))} value={route.regionIds ?? []}
+      <OptionsField collection="regions" label="فترات الأقاليم المرتبطة" options={rows.regions.map(row => ({ id: row.id,
+        label: row.name.ar + (row.era ? ` · ${row.era.ar}` : ""), search: row.name.en }))} value={route.regionIds ?? []}
         onChange={regionIds => updateRoute({ regionIds })} empty="أضف فترة من قسم الأقاليم." />
       <label className="admin-checkbox"><input type="checkbox" checked={route.visible} onChange={event => updateRoute({ visible: event.target.checked })} />
         إظهار المسار للزوار عند النشر
@@ -129,7 +133,8 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
         onChange={event => updateRoute({ allowAnimation: event.target.checked })} />السماح بتشغيل المسار في الخط الزمني</label>
     </fieldset>
     </EditorSection>
-    <EditorSection title="هندسة المسار والمحطات" fields="segmentIds geometry startLocationId endLocationId">
+    <EditorSection title="المحطات والمراحل والهندسة" fields="segmentIds geometry startLocationId endLocationId"
+      missing={legs.length ? [] : ["محطات الرحلة"]} complete={legs.length ? "مراحل الرحلة (" + legs.length + ")" : undefined}>
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>مراحل المسار</legend>
       {!!legs.length && <p>بداية الرحلة <bdi>{places.get(legs[0].record.startLocationId) ?? "—"}</bdi> · نهاية الرحلة <bdi>{places.get(legs.at(-1)!.record.endLocationId) ?? "—"}</bdi></p>}
@@ -147,14 +152,10 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
           <button type="button" className="admin-button" disabled={!selectedShared} onClick={() => { if (selectedShared) attach(selectedShared, true); }}>ربط بالاتجاه العكسي</button>
         </div>
       </details>}
-      <RouteImport places={rows.locations} onApply={parts => {
-        const imported = parts.map(part => newSegment(form, part.start, part.end, part.points));
-        onChange({ ...form, legs: [...legs, ...imported] });
-        setActiveId(imported[0]?.record.id ?? "");
-      }} />
+
       {repeated && <p className="admin-note" role="status">تظهر مرحلة مكررة بين المحطتين نفسيهما. راجع الترتيب ومصادر التكرار.</p>}
       {!!legs.length && <ReferenceField label="تحرير مرحلة" value={active?.record.id ?? ""}
-        options={legs.map(({ record }, i) => ({ id: record.id, label: `${i + 1}. ${places.get(record.startLocationId) ?? "—"} ← ${places.get(record.endLocationId) ?? "—"}` }))}
+        options={legs.map(({ record }, i) => ({ id: record.id, label: `${i + 1}. ${places.get(record.startLocationId) ?? "—"} ← ${places.get(record.endLocationId) ?? "—"} · ${record.status === "shared" ? "مشتركة" : record.status === "undrawn" ? "دون خط" : "مرسومة"}` }))}
         onChange={setActiveId} />}
       {active && <fieldset className="admin-stack admin-detail-group" data-studio-record={active.record.id} data-studio-related={"route-segments:" + active.record.id}
         data-studio-field="geometry startLocationId endLocationId citationIds" key={active.record.id}>
@@ -193,7 +194,9 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
           {sharedView && <fieldset className="admin-stack admin-detail-group" data-studio-record={sharedView.record.id}
             data-studio-related={"shared-route-legs:" + sharedView.record.id}>
             <legend>أصل المرحلة المشتركة</legend>
-            <p>يعرض قسم التغييرات الرحلات والشخصيات المتأثرة لتأكيد التعديل قبل الحفظ.</p>
+            <p>تعديل الأصل يؤثر في الرحلات التي تستخدمه. يُطلب تأكيد التعديل في التغييرات قبل الحفظ.</p>
+            <ul>{rows.routes.filter(journey => rows["route-segments"].some(segment => segment.routeId === journey.id && segment.sharedLegId === sharedView.record.id))
+              .map(journey => <li key={journey.id}><bdi>{journey.title.ar}</bdi></li>)}</ul>
             <LocalizedFields label="اسم المرحلة المشتركة" value={sharedView.record.title}
               onChange={title => updateShared({ ...sharedView, record: { ...sharedView.record, title } })} />
             <LegFields leg={sharedView.record} vertices={sharedView.vertices} dataset={dataset} ocean={ocean} onMap={target => { if (!sharedDraft) updateShared(sharedView); onMap(target); }} lockedStops
@@ -216,14 +219,15 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
       </fieldset>}
     </fieldset>
     </EditorSection>
-    <EditorSection title="العلاقات التاريخية" fields="eventId">
+    <EditorSection title="الأحداث المرتبطة" fields="eventId" optional="ربط أحداث بالرحلة"
+      complete={form.links.length ? "الأحداث المرتبطة (" + form.links.length + ")" : undefined}>
     <fieldset className="admin-stack" disabled={disabled}>
       <legend>الأحداث المرتبطة</legend>
       {form.links.map(link => {
         const change = (values: Partial<typeof link>) => onChange({ ...form, links: form.links.map(item => item.id === link.id ? { ...item, ...values } : item) });
         return <div key={link.id} className="admin-stack admin-detail-group" data-studio-record={link.id}
           data-studio-related={"route-event-links:" + link.id}>
-          <ReferenceField label="الحدث" value={link.eventId} options={rows.events.map(event => ({ id: event.id, label: event.title.ar }))}
+          <ReferenceField collection="events" label="الحدث" value={link.eventId} options={rows.events.map(event => ({ id: event.id, label: event.title.ar, search: event.title.en }))}
             onChange={eventId => change({ eventId })} />
           <ClaimChoices dataset={dataset} label="استشهادات ارتباط الحدث بالمسار" ids={link.citationIds} onChange={citationIds => change({ citationIds })} />
           <button type="button" className="admin-button" onClick={() => onChange({ ...form, links: form.links.filter(item => item !== link) })}>إزالة ارتباط الحدث</button>
@@ -233,9 +237,13 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
         onClick={() => onChange({ ...form, links: [...form.links, newRouteEvent(form)] })}>ربط حدث</button>
     </fieldset>
     </EditorSection>
-    <div className="admin-actions admin-primary-actions">
-      <button type="button" className="admin-button admin-primary" disabled={disabled} onClick={onStage}>إضافة المسار إلى مراجعة التغييرات</button>
-    </div>
+<EditorSection title="الروايات البديلة والأدوات المتقدمة" fields="id variantOfRouteId" optional="المعرّف واستيراد الهندسة وتنزيلها">
+      <p>المعرّف الثابت <bdi dir="ltr">{route.id}</bdi></p>
+      <RouteImport places={rows.locations} onApply={parts => {
+        const imported = parts.map(part => newSegment(form, part.start, part.end, part.points));
+        onChange({ ...form, legs: [...legs, ...imported] });
+        setActiveId(imported[0]?.record.id ?? "");
+      }} />
     <div className="admin-actions">
       <button type="button" className="admin-button" disabled={!legs.some(leg => leg.record.status === "drawn" || leg.record.status === "shared")}
         onClick={download}>تنزيل هندسة GeoJSON</button>
@@ -243,5 +251,10 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
       {onDelete && <button type="button" className="admin-button" disabled={disabled} onClick={onDelete}>إزالة المسار من المسودة</button>}
     </div>
     {exportError && <p role="alert" className="admin-field-error">{exportError}</p>}
+    </EditorSection>
+    </EditorSections>
+    <div className="admin-actions admin-primary-actions">
+      <button type="button" className="admin-button admin-primary" disabled={disabled} onClick={onStage}>إضافة المسار إلى مراجعة التغييرات</button>
+    </div>
   </div>;
 }

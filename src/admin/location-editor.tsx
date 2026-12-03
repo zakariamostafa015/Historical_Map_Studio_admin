@@ -7,7 +7,7 @@ import type { StudioDataset } from "../domain/studio-data";
 import { locationAccuracy, locationConfidence } from "../map/location-presentation";
 import { normalizePlaceName, placeCategories, type PlaceCandidate } from "../services/places/search";
 import { StudioDataError } from "../services/studio/data-error";
-import { EditorSection } from "./editor-section";
+import { EditorSection, EditorSections, revealInvalidField } from "./editor-section";
 import { ValidatedText } from "./editor-fields";
 import { LocationDateFields } from "./location-date";
 import { newRecordMetadata, findLocationDuplicates, locationMergeReferences, unknownDate, type Location, type LocationEvidence, type LocationSourceDraft } from "./location-draft";
@@ -129,7 +129,7 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
   }
 
   return (
-    <form className="admin-stack" data-studio-record={record.id} onSubmit={event => { event.preventDefault(); review(); }}>
+    <form className="admin-stack" data-studio-record={record.id} onInvalidCapture={revealInvalidField} onSubmit={event => { event.preventDefault(); review(); }}>
       <div className="admin-record-heading">
         <h3 dir="auto">{record.name.ar.trim() || "موقع جديد"}</h3>
         {onFavorite && <button type="button" className="admin-icon-button" aria-label="المفضلة" aria-pressed={favorite} onClick={onFavorite}>
@@ -137,8 +137,11 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
         </button>}
       </div>
       <fieldset className="admin-stack" disabled={state.busy || !!state.conflict}>
-        <legend>تعريف الموقع</legend>
-        <EditorSection title="الاسم والفئة" fields="name featureType">
+        <legend>تحرير الموقع</legend>
+        <EditorSections>
+        <EditorSection title="الاسم والفئة" fields="name featureType" initial
+          missing={[record.name.ar.trim() ? "" : "الاسم بالعربية"]} optional={record.name.en ? undefined : "الاسم بالإنجليزية"}
+          complete={record.name.en ? "الاسم والفئة محددان" : undefined}>
         <ValidatedText label="اسم الموقع بالعربية" language="ar" value={record.name.ar} required
           onChange={ar => update({ name: { ...record.name, ar } })} />
         <ValidatedText label="اسم الموقع بالإنجليزية" language="en" value={record.name.en ?? ""}
@@ -150,12 +153,13 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
           </select>
         </label>
         </EditorSection>
-        <EditorSection title="المراجع والإحداثيات" fields="accuracy uncertaintyRadiusMeters uncertaintyArea">
+        <EditorSection title="المرجع الحديث" fields="modernReference"
+          missing={form.modernEnabled ? [modern.name.ar.trim() ? "" : "اسم المرجع"] : undefined}
+          optional={form.modernEnabled ? undefined : "يمكن حفظ مرجع معاصر مستقل"}
+          complete={form.modernEnabled && modern.name.ar.trim() ? modern.name.ar : undefined}>
         <LocationReferenceSearch candidate={form.candidate} onPreview={previewCandidate}
           onConfirm={candidate => onChange({ ...acceptModernReference(form, candidate), candidate: undefined })} />
-        <details className="admin-change" data-studio-field="modernReference" open={form.modernEnabled ? true : undefined}>
-          <summary>المرجع الحديث</summary>
-          <div className="admin-stack">
+        <div className="admin-stack">
             <label className="admin-checkbox"><input type="checkbox" checked={form.modernEnabled}
               onChange={event => onChange({ ...form, modernEnabled: event.target.checked, dirty: true })} /> حفظ مرجع حديث</label>
             {form.modernEnabled && <>
@@ -166,11 +170,16 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
                 onChange={en => update({ modernReference: { ...modern, name: { ...modern.name, en: en.trim() ? en : undefined } } })} />
               <LocationPointFields label="النقطة المرجعية الحديثة" value={form.modernPoint} onMap={() => onMap("modern")}
                 onChange={point => onChange(setManualModernPoint(form, point))} onPreview={point => previewPoint("modern", point)} />
-              <CitationChoices label="استشهادات المرجع الحديث" citations={citations} value={modern.citationIds}
+              <CitationChoices dataset={dataset} sources={sources} label="استشهادات المرجع الحديث" citations={citations} value={modern.citationIds}
                 onChange={citationIds => update({ modernReference: { ...modern, citationIds } })} />
             </>}
           </div>
-        </details>
+        </EditorSection>
+        <EditorSection title="الموضع التاريخي" fields="geometry coordinateProvenance accuracy uncertaintyRadiusMeters uncertaintyArea"
+          missing={form.shape === "unknown" ? [] : [formGeometry(form) ? "" : form.shape === "point" ? "الإحداثيات" : "حدود المساحة",
+            provenance.description.trim() ? "" : "مصدر الإحداثيات",
+            record.accuracy !== "unknown" || record.geometry ? "" : "دقة الموضع"]}
+          complete={form.shape === "unknown" ? "الموضع غير معروف" : form.shape === "point" ? "نقطة تاريخية" : "مساحة تاريخية"}>
         <fieldset className="admin-stack" data-studio-field="geometry">
           <legend>الموضع التاريخي</legend>
           <label className="admin-field">نوع الهندسة التاريخية
@@ -201,7 +210,7 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
                 coordinateProvenance: { ...provenance, description: event.target.value },
               })} />
             </label>
-            <CitationChoices label="استشهادات الإحداثيات التاريخية" citations={historicalCitations} value={provenance.citationIds}
+            <CitationChoices dataset={dataset} sources={sources} label="استشهادات الإحداثيات التاريخية" citations={historicalCitations} value={provenance.citationIds}
               onChange={citationIds => update({ coordinateProvenance: { ...provenance, citationIds } })} />
           </div>}
           <details className="admin-change">
@@ -216,13 +225,13 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
           </details>
         </fieldset>
         </EditorSection>
-        <details className="admin-change">
-          <summary>مظهر هذا الموقع</summary>
+        <EditorSection title="المظهر والإعدادات المتقدمة" fields="appearance id" optional="المظهر والمعرّف الثابت">
           <LocationStyleFields category={record.featureType} value={record.appearance}
             styles={dataset.collections.settings[0]?.locationAppearance} onChange={appearance => update({ appearance })} />
-        </details>
-        <details className="admin-change" data-studio-field="validDuring notes">
-          <summary>الأسماء البديلة والفترة والملاحظات</summary>
+        <details className="admin-change"><summary>المعرّف الثابت</summary><bdi dir="ltr">{record.id}</bdi></details>
+        </EditorSection>
+        <EditorSection title="الأسماء البديلة والفترة والملاحظات" fields="validDuring notes"
+          optional="الأسماء والفترة والملاحظات" complete={form.aliases.length ? `الأسماء المرتبطة (${form.aliases.length})` : undefined}>
           <div className="admin-stack">
             <LocationDateFields label="فترة استخدام الموقع" field="validDuring" optional value={record.validDuring} onChange={validDuring => update({ validDuring })} />
             {form.aliases.map((alias, index) => {
@@ -235,8 +244,8 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
                   <label className="admin-field">رمز اللغة<input data-studio-field="language" value={alias.language} dir="ltr" onChange={event => changeAlias({ language: event.target.value })} /></label>
                   <label className="admin-field">رمز نظام الكتابة<input data-studio-field="script" value={alias.script} dir="ltr" onChange={event => changeAlias({ script: event.target.value })} /></label>
                 </div>
-                <LocationDateFields label="فترة استخدام الاسم" value={alias.validDuring} onChange={validDuring => changeAlias({ validDuring: validDuring ?? unknownDate })} />
-                <CitationChoices label="استشهادات الاسم" citations={historicalCitations} value={alias.citationIds}
+                <LocationDateFields draftKey={alias.id} label="فترة استخدام الاسم" value={alias.validDuring} onChange={validDuring => changeAlias({ validDuring: validDuring ?? unknownDate })} />
+                <CitationChoices dataset={dataset} sources={sources} label="استشهادات الاسم" citations={historicalCitations} value={alias.citationIds}
                   onChange={citationIds => changeAlias({ citationIds })} />
                 <button type="button" className="admin-button" onClick={() => onChange({ ...form, dirty: true,
                   aliases: form.aliases.filter(row => row.id !== alias.id) })}>إزالة الاسم البديل من المسودة</button>
@@ -259,9 +268,10 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
               notes: event.target.value.trim() || record.notes?.ar ? { ar: record.notes?.ar ?? "", en: event.target.value.trim() ? event.target.value : undefined } : undefined,
             })} /></label>
           </div>
-        </details>
-        <EditorSection title="الأدلة والوسائط" fields="citationIds mediaIds">
-        <CitationChoices label="استشهادات وصف الموقع" citations={historicalCitations} value={record.citationIds}
+        </EditorSection>
+        <EditorSection title="الأدلة والوسائط" fields="citationIds mediaIds"
+          complete={record.citationIds.length ? `الاستشهادات المرفقة (${record.citationIds.length})` : "لم يُرفق دليل وصف الموقع"}>
+        <CitationChoices dataset={dataset} sources={sources} label="استشهادات وصف الموقع" citations={historicalCitations} value={record.citationIds}
           onChange={citationIds => update({ citationIds })} />
         <LocationSourceFields sources={sources} onAdd={addEvidence} draft={form.sourceDraft}
           onChange={sourceDraft => onChange({ ...form, sourceDraft })} />
@@ -274,6 +284,7 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
           )) : <p className="admin-note">لا توجد وسائط في مساحة العمل.</p>}
         </details>
         </EditorSection>
+        </EditorSections>
         <LocationDuplicates dataset={dataset} form={form} state={state} onReview={onReview} />
       </fieldset>
       {error && <p className="admin-field-error" role="alert">{error}</p>}

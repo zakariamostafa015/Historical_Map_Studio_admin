@@ -12,9 +12,12 @@ export function DraftFeedback({ notice, onDismiss, onIssue }: {
       <p>{notice.message}</p>
       {notice.issues && <ul>{notice.issues.map((issue, index) => <li key={index}>
         <p>{editorIssueLabel(issue)}</p>
-        <bdi dir="ltr">{[issue.collection, issue.recordId, ...issue.path].filter(part => part !== null).join(" / ")}</bdi>
         {!!issue.recordId && issue.path.length > 0 && <button type="button" className="admin-button"
           onClick={() => onIssue(issue)}>انتقال إلى الحقل</button>}
+        <details className="admin-change">
+          <summary>تفاصيل الحقل المتقدمة</summary>
+          <bdi dir="ltr">{[issue.collection, issue.recordId, ...issue.path].filter(part => part !== null).join(" / ")}</bdi>
+        </details>
       </li>)}</ul>}
     </div>
     <button type="button" className="admin-icon-button" aria-label="إخفاء الرسالة" onClick={onDismiss}><X aria-hidden="true" /></button>

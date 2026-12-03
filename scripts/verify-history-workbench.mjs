@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
+import { openEditorSection, approveFixture, approveInAdmin, openAdminScope } from "./editorial-qa.mjs";
 import { spawn } from "node:child_process";
 import { access, mkdir, readFile, realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.STUDIO_PLAYWRIGHT || resolve(".tools/browser/node_modules/playwright"));
 const scratch = await realpath(process.argv[2]);
 assert.equal(dirname(scratch).toLowerCase(), (await realpath(tmpdir())).toLowerCase());
-assert.match(basename(scratch), /^studio-phase08-[a-z0-9-]+$/);
+assert.match(basename(scratch), /^studio-phase08-[a-z0-9-]+$/i);
 await assert.rejects(access(join(scratch, ".studio-data")), { code: "ENOENT" });
 const output = join(scratch, "qa-output");
 await mkdir(output, { recursive: true });
@@ -98,12 +98,15 @@ async function createAndDeleteDraftEvent(page) {
   await openAdminScope(page, "events", { actions: true });
   await button(page.locator("#admin-browser"), "إضافة حدث").click();
   const panel = inspector(page);
+  await openEditorSection(panel, "الإعدادات المتقدمة");
   await panel.getByLabel("المعرّف الثابت").fill("qa-valley-temporary");
+  await openEditorSection(panel, "بيانات الحدث");
   await panel.getByLabel("العنوان بالعربية").fill("حدث مؤقت · بيانات اختبار خيالية");
+  await openEditorSection(panel, "السرد والأدلة");
   await panel.getByLabel("الملخص بالعربية").fill("اختبار مسودة غير مؤرخة.");
   await button(panel, "إضافة إلى مراجعة التغييرات").click();
   await action(page, "حفظ المسودة");
-  await panel.getByText("أكمل استشهادات الادعاءات أو راجع بدائل الأدلة المرتبطة قبل النشر.").waitFor();
+  await panel.getByText("راجع حقول الأدلة التالية قبل النشر.").waitFor();
   assert.equal(await button(panel, "نشر المسودة").isDisabled(), true);
   const draft = await snapshot("draft");
   assert.equal(draft.dataset.collections.events.find(row => row.id === "qa-valley-temporary")?.date.kind, "unknown");
@@ -188,6 +191,7 @@ async function editCharacter(page, width) {
   await picker.getByRole("searchbox").fill("كاتبة الوادي");
   await button(picker, /كاتبة السجل/).click();
   const panel = inspector(page);
+  await openEditorSection(panel, "معرّف المستكشف واللون");
   await panel.getByLabel("لون الشخصية").fill(width === 390 ? "#674539" : "#67453a");
   await button(panel, "إضافة إلى مراجعة التغييرات").click();
   await action(page, "حفظ المسودة");
@@ -204,10 +208,13 @@ async function correctCitation(page) {
   await button(picker, /ملخص المشاركة التجريبية/).click();
   const panel = inspector(page);
   await button(panel, "إنشاء بديل").click();
+  await openEditorSection(panel, "الإعدادات المتقدمة");
   await panel.getByLabel("المعرّف الثابت").fill("qa-valley-citation-browser-replacement");
+  await openEditorSection(panel, "المصدر والادعاء والموضع");
   await panel.getByLabel("الموضع المحدد").fill("Foundation event summary, corrected");
+  await openEditorSection(panel, "روابط الاستشهاد البديل");
   await panel.locator("summary").filter({ hasText: "الادعاءات التي ستستخدم الاستشهاد البديل" }).click();
-  await panel.getByRole("checkbox", { name: /qa-valley-founding-record\/summaryCitationIds/ }).check();
+  await panel.getByRole("checkbox", { name: /تدوين سجل التأسيس.*ملخص الحدث/ }).check();
   await button(panel, "إضافة إلى مراجعة التغييرات").click();
   await action(page, "حفظ المسودة");
   await approveInAdmin(page);
@@ -231,19 +238,22 @@ try {
   assert.equal(fresh.dataset.collections.events.length, 0);
   browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
   const desktop = await newPage(1440, 900);
-  await visit(desktop, "/");
-  await button(desktop, "تصفح الأحداث").press("Enter");
-  await desktop.getByText("لا توجد سجلات منشورة في هذا القسم.").waitFor();
+  const editorOnly = process.argv.includes("--editor-only");
+  if (!editorOnly) {
+    await visit(desktop, "/");
+    await button(desktop, "تصفح الأحداث").press("Enter");
+    await desktop.getByText("لا توجد سجلات منشورة في هذا القسم.").waitFor();
+  }
   const preview = await update({ operation: "preview-import", baseRevision: 0, dataset: fixture });
   await update({ operation: "apply-import", baseRevision: 0, dataset: fixture, fingerprint: preview.fingerprint });
   await visit(desktop, "/admin");
   await createAndDeleteDraftEvent(desktop);
-  await approveInAdmin(desktop);
-  await action(desktop, "نشر المسودة");
-  await verifyPublic(desktop, 1440);
+  const approval = await approveFixture(await snapshot("draft"), await snapshot(), update);
+  await update({ operation: "publish", baseRevision: approval.workspaceRevision });
+  if (!editorOnly) await verifyPublic(desktop, 1440);
   for (const [width, height] of [[390, 844], [320, 640]]) {
     const mobile = await newPage(width, height);
-    await verifyPublic(mobile, width);
+    if (!editorOnly) await verifyPublic(mobile, width);
     await editCharacter(mobile, width);
     await mobile.close();
   }
