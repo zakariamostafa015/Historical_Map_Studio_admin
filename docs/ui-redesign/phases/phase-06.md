@@ -1,6 +1,6 @@
 # UI-06 · Drafts, review, comparison, and publishing
 
-Start after UI-05 is accepted and the owner approves UI-06. Build a clearer presentation of existing editorial states and comparisons. Existing services and revision checks determine the available operations.
+The owner accepted UI-05 and approved UI-06 on 2026-12-03. Existing services and revision checks determine action eligibility. The overview counts additions, modifications, deletions, outstanding approvals, and publication blockers. Deletions and shared-route changes identify affected characters, events, and journeys where linked. Publish, restore, and recovery explain the revision, the effect, and the fate of the current draft before applying.
 
 | Task | Work and dependency | Risk | Acceptance and verification |
 | --- | --- | --- | --- |

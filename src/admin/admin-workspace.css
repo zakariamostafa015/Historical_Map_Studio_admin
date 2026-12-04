@@ -321,3 +321,84 @@
 }
 
 .admin-map .map-route-vertex[data-selected] { outline: 3px solid var(--studio-focus); outline-offset: 2px; }
+
+.admin-review-summary {
+  padding: var(--studio-space-3);
+  background: var(--studio-selected);
+  border: 1px solid var(--studio-line);
+  border-radius: var(--studio-radius-panel);
+}
+.admin-review-summary :is(h3, p, dl, dd) { margin: 0; }
+.admin-review-revisions, .admin-review-counts {
+  display: grid;
+  gap: var(--studio-space-2);
+}
+.admin-review-revisions { grid-template-columns: repeat(auto-fit, minmax(min(6.625rem, 100%), 1fr)); }
+.admin-review-counts { grid-template-columns: repeat(auto-fit, minmax(min(4.75rem, 100%), 1fr)); }
+.admin-review-revisions dt, .admin-review-counts dt { color: var(--color-muted); font-size: .875rem; }
+.admin-review-counts > div {
+  padding: var(--studio-space-2);
+  border: 1px solid var(--studio-line);
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-surface);
+}
+.admin-review-counts dd { font-size: 1.25rem; font-weight: 600; }
+
+.admin-review-comparison { container-type: inline-size; min-inline-size: 0; }
+.admin-review-card, .admin-review-field { min-inline-size: 0; }
+.admin-review-field, .admin-review-impact {
+  padding: var(--studio-space-3);
+  border: 1px solid var(--studio-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-surface);
+}
+.admin-review-impact { border-inline-start: 3px solid var(--studio-gold); }
+.admin-review-impact-groups, .admin-review-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--studio-space-2);
+}
+.admin-review-field :is(h4, h5, p, ul, ol, dl, dd), .admin-review-impact :is(p, dl, dd), .admin-review-values, .admin-review-values dd {
+  margin: 0;
+}
+.admin-review-field h5 { margin-block-end: var(--studio-space-2); font-size: 1rem; }
+.admin-review-values > div {
+  min-inline-size: 0;
+  padding: var(--studio-space-2);
+  background: var(--studio-canvas);
+  border-inline-start: 2px solid var(--studio-line);
+  overflow-wrap: anywhere;
+}
+.admin-review-values > div + div { border-inline-start-color: var(--studio-teal); }
+.admin-review-values dt, .admin-review-card-meta { color: var(--studio-muted); font-size: .875rem; }
+.admin-review-values > div > dt { margin-block-end: var(--studio-space-1); font-weight: 600; }
+.admin-review-values dd > :is(bdi, small), .admin-review-citations :is(span, p > bdi) { display: block; }
+.admin-review-values :is(ol, ul), .admin-review-impact ul { padding-inline-start: var(--studio-space-5); }
+.admin-review-citations > li + li, .admin-review-properties > div + div { margin-block-start: var(--studio-space-2); }
+.admin-review-card-meta { overflow-wrap: anywhere; }
+.admin-review-card-meta > * + * { margin-inline-start: var(--studio-space-2); }
+.admin-review-impact-groups { margin-block-start: var(--studio-space-2); }
+.admin-review-impact-groups dt { font-weight: 600; }
+.admin-review-impact summary { min-block-size: var(--studio-target); }
+@container (min-width: 30rem) {
+  .admin-review-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.admin-review-list { padding: 0; list-style: none; }
+.admin-review-decision, .admin-review-publication, .admin-review-issues > li {
+  padding: var(--studio-space-3);
+  border: 1px solid var(--studio-line);
+  border-radius: var(--studio-radius-panel);
+}
+.admin-review-publication { background: var(--studio-inset); }
+.admin-review-issues { list-style: none; padding: 0; }
+.admin-review-issues > li { border-inline-start-color: var(--studio-error); overflow-wrap: anywhere; }
+.admin-review-issues :is(p, ul), .admin-review-decision :is(p, h4), .admin-review-publication :is(p, h3, h4) { margin: 0; }
+.admin-review-issues details { margin-block-start: var(--studio-space-1); }
+.admin-review-issues button { margin-block-start: var(--studio-space-2); }
+.admin-review-issues summary { min-block-size: var(--studio-target); }
+
+.admin-review-vertex { margin-block-start: var(--studio-space-2); }
+
+.admin-review-revisions [data-review-current] dt { color: var(--studio-ink); font-weight: 600; }
+.admin-review-impact li > small { display: block; color: var(--studio-muted); }

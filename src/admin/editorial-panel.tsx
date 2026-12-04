@@ -1,129 +1,111 @@
-import { useMemo, useState } from "react";
-import { canonicalJson, type RecordDiff } from "../domain/data-transfer";
+import { useId, useMemo, useRef, useState } from "react";
 import { datasetCompleteness, previewRouteVisibility } from "../domain/dataset-maintenance";
 import { reviewKey, type ReviewItem } from "../domain/editorial";
-import type { CollectionName, StudioDataset, StudioRecord } from "../domain/studio-data";
-import { citationFields, workbenchRecordName } from "../domain/workbench";
-import { HistoricalEvidence } from "../shared/historical-evidence";
+import type { CollectionName, StudioDataset } from "../domain/studio-data";
+import { workbenchRecordName } from "../domain/workbench";
 import { editorialLabels } from "./admin-entities";
+import { collectionLabels } from "./record-discovery";
+import { changeKind, DeletionImpact, RecordComparison, reviewRecordName, type ComparisonPair, type ReviewIssueHandler } from "./review-comparison";
+import { ReviewIssues } from "./review-issues";
+import { publicationIssues } from "./review-summary";
 import type { AdminDraft } from "./use-admin-draft";
 
-const fieldLabels: Record<string, string> = {
-  geometry: "الهندسة والإحداثيات", position: "إحداثيات الرأس", segmentIds: "ترتيب المراحل",
-  startLocationId: "بداية المرحلة", endLocationId: "نهاية المرحلة", waypointIds: "ترتيب الرؤوس",
-  sharedLegId: "المرحلة المشتركة", sharedDirection: "اتجاه المرحلة", appearance: "مظهر السجل",
-  raster: "ألوان الخريطة وتباينها", overlayTint: "صبغة الخريطة", region: "نمط الإقليم", layers: "الطبقات",
-  locationAppearance: "مظهر المواقع", mapStyleIdsByMode: "أنماط الخرائط الافتراضية", defaultLabelStyleId: "نمط التسميات الافتراضي",
-  visible: "إظهار المسار", coordinateProvenance: "دليل الإحداثيات", modernReference: "المرجع الحديث",
-  labelAnchor: "موضع تسمية الإقليم", uncertaintyRadiusMeters: "نطاق عدم اليقين بالأمتار", uncertaintyArea: "مساحة عدم اليقين",
-};
-
-function citationLabel(path: readonly (string | number)[]) {
-  const labels: Record<string, string> = {
-    citationIds: "الادعاء وتوقيته", participationCitationIds: "مشاركة الشخصية", biographyCitationIds: "السيرة",
-    summaryCitationIds: "الملخص", detailCitationIds: "التفاصيل", coordinateProvenance: "الموضع التاريخي",
-    modernReference: "المرجع الحديث", boundaryEvidence: "دليل الحدود", illustrativeBoundary: "سياق الحدود التصورية",
-    alternateNames: "الاسم التاريخي البديل", narrative: "قسم السرد",
-  };
-  const label = labels[String(path[0])] ?? "استشهادات السجل";
-  return typeof path[1] === "number" ? `${label} ${path[1] + 1}` : label;
-}
-
-function comparableFields(collection: CollectionName, before: StudioRecord | null, after: StudioRecord | null) {
-  const previous = (before ?? {}) as Record<string, unknown>;
-  const next = (after ?? {}) as Record<string, unknown>;
-  const style = collection === "map-styles" || collection === "label-styles";
-  return [...new Set([...Object.keys(previous), ...Object.keys(next)])]
-    .filter(field => (Object.hasOwn(fieldLabels, field) || style && !["createdAt", "updatedAt", "revision", "id", "schemaVersion"].includes(field)) &&
-      canonicalJson(previous[field]) !== canonicalJson(next[field]))
-    .map(field => ({ field, before: previous[field], after: next[field] }));
-}
-
-export function FieldComparison({ collection, before, after }: RecordDiff) {
-  const fields = comparableFields(collection, before, after);
-  if (!fields.length) return null;
-  return <details className="admin-change">
-    <summary>مقارنة الهندسة أو المظهر قبل التعديل وبعده</summary>
-    {fields.map(({ field, before, after }) => <div key={field}>
-      <h4>{fieldLabels[field] ?? <bdi dir="ltr">{field}</bdi>}</h4>
-      <dl className="admin-comparison">
-        <div><dt>المنشور</dt><dd><pre dir="ltr">{before === undefined ? "—" : canonicalJson(before)}</pre></dd></div>
-        <div><dt>المسودة</dt><dd><pre dir="ltr">{after === undefined ? "—" : canonicalJson(after)}</pre></dd></div>
-      </dl>
-    </div>)}
-  </details>;
-}
-
-function RecordReview({ item, state, reviewer }: { item: ReviewItem; state: AdminDraft; reviewer: string }) {
+function RecordReview({ item, state, pair, reviewer, onIssue }: {
+  item: ReviewItem; state: AdminDraft; pair: ComparisonPair; reviewer: string; onIssue: ReviewIssueHandler;
+}) {
   const [notes, setNotes] = useState("");
   const [checklistConfirmed, setChecklistConfirmed] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const { target, after, before } = item;
-  const record = after ?? before;
+  const hintId = useId();
+  const summary = useRef<HTMLElement>(null);
+  const { target, before, after } = item;
+  const change = { collection: target.collection, id: target.id, before, after };
+  const kind = changeKind(change);
   const decision = state.decisions.get(reviewKey(target));
   const status = decision?.status ?? "draft";
-  const dataset = after ? state.confirmed?.dataset : state.published?.dataset;
-  if (!record || !dataset) return null;
-  const fields = citationFields(record).filter(field => field.ids.length);
-  const standaloneCitation = target.collection === "citations" ? [target.id] : [];
-  const sourceIds = "sourceId" in record ? [record.sourceId] : "sourceIds" in record ? record.sourceIds : [];
-  const citing = new Set(fields.flatMap(field => field.ids).concat(standaloneCitation));
-  const citedSources = new Set(dataset.collections.citations.filter(citation => citing.has(citation.id)).map(citation => citation.sourceId));
-  const sources = dataset.collections.sources.filter(source => sourceIds.includes(source.id) && !citedSources.has(source.id));
-  const evidence = state.evidence;
-  const recordIssues = evidence ? [...evidence.locations, ...evidence.regions, ...evidence.routes, ...evidence.workbench]
-    .filter(issue => issue.collection === target.collection && issue.recordId === target.id) : [];
+  const name = reviewRecordName(after ? pair.after : pair.before, target, after ?? before ?? undefined);
+  const recordIssues = publicationIssues(state).filter(issue => issue.collection === target.collection && issue.recordId === target.id);
   const enabled = state.reviewEnabled && !!reviewer.trim();
-  return <details className="admin-change" data-review-status={status} onToggle={event => setExpanded(event.currentTarget.open)}>
-    <summary><bdi>{workbenchRecordName(record)}</bdi> · {editorialLabels[status]}{target.kind === "delete" ? " · حذف" : ""}</summary>
-    {expanded && <div className="admin-stack">
-      <bdi dir="ltr">{target.collection} / {target.id} / {target.revision}</bdi>
-      {decision && <p className="admin-note"><bdi>{decision.reviewer}</bdi>{decision.notes && <> · <bdi>{decision.notes}</bdi></>}</p>}
-      <FieldComparison collection={target.collection} id={target.id} before={before} after={after} />
-      <details className="admin-change">
-        <summary>بيانات السجل في هذه المراجعة</summary>
-        <dl className="admin-comparison">
-          <div><dt>المنشور</dt><dd><pre dir="ltr">{before ? canonicalJson(before) : "—"}</pre></dd></div>
-          <div><dt>المسودة</dt><dd><pre dir="ltr">{after ? canonicalJson(after) : "—"}</pre></dd></div>
-        </dl>
-      </details>
-      <h4>قائمة تحقق المصادر</h4>
-      {fields.map(({ path, ids }) => <div key={path.join("/")}>
-        <p>{citationLabel(path)}</p><HistoricalEvidence ids={ids} dataset={dataset} />
-      </div>)}
-      {standaloneCitation.length > 0 && <HistoricalEvidence ids={standaloneCitation} dataset={dataset} />}
-      {sources.length > 0 && <ul>{sources.map(source => <li key={source.id}><bdi>{source.title.ar}</bdi></li>)}</ul>}
-      {!fields.length && !standaloneCitation.length && !sources.length && <p className="admin-note">لا توجد استشهادات مرتبطة بهذا السجل.</p>}
-      {recordIssues.length > 0 && <ul>{recordIssues.map(({ code, path }) => <li key={`${code}/${path.join("/")}`}>
-        راجع الدليل المطلوب للحقل <bdi dir="ltr">{path.join(" / ") || target.id}</bdi>
-      </li>)}</ul>}
-      {status === "draft" || status === "rejected" ? <button type="button" className="admin-button" disabled={!enabled}
-        onClick={() => { setNotes(""); setChecklistConfirmed(false); void state.review({ targets: [target], decision: "submit", reviewer }); }}>إرسال للمراجعة</button> : null}
-      {status === "in-review" && <>
-        <label className="admin-checkbox"><input type="checkbox" checked={checklistConfirmed}
-          onChange={event => setChecklistConfirmed(event.target.checked)} /> راجعت التغيير ومصادره وعلاقاته</label>
-        <label className="admin-field">ملاحظات المراجعة أو سبب الرفض<textarea value={notes} onChange={event => setNotes(event.target.value)} /></label>
-        <div className="admin-actions">
-          <button type="button" className="admin-button" disabled={!enabled || !checklistConfirmed || !!recordIssues.length}
-            onClick={() => void state.review({ targets: [target], decision: "approve", reviewer, notes: notes.trim() || undefined,
-              checklistConfirmed: true })}>اعتماد المراجعة</button>
-          <button type="button" className="admin-button" disabled={!enabled || !notes.trim()}
-            onClick={() => void state.review({ targets: [target], decision: "reject", reviewer, notes })}>رفض المراجعة</button>
-        </div>
-      </>}
-    </div>}
-  </details>;
+  const hint = !state.reviewEnabled ? "تتاح القرارات عند استقرار المسودة المحفوظة."
+    : !reviewer.trim() ? "أدخل اسم المراجع."
+    : status === "in-review" ? "للاعتماد، أكّد التحقق من الأدلة. للرفض، اكتب السبب." : null;
+
+  async function decide(command: Parameters<AdminDraft["review"]>[0]) {
+    const focused = document.activeElement;
+    await state.review(command);
+    requestAnimationFrame(() => {
+      if (summary.current?.closest("[hidden]")) return;
+      if (document.activeElement === document.body || document.activeElement === focused) summary.current?.focus();
+    });
+  }
+
+  return <article className="admin-review-card admin-stack">
+    <details className="admin-change" data-review-status={status} data-review-target={reviewKey(target)}
+      data-review-record={target.collection + ":" + target.id} onToggle={event => setExpanded(event.currentTarget.open)}>
+      <summary ref={summary}><bdi>{name}</bdi><span className="admin-review-card-meta"> · {kind.label} · {editorialLabels[status]}</span></summary>
+      {expanded && <div className="admin-stack">
+        <p className="admin-review-card-meta">{collectionLabels[target.collection]} · <bdi dir="ltr">{target.id}</bdi>
+          <span>{target.kind === "delete" ? "مراجعة السجل المنشور المراد حذفه" : "مراجعة السجل المحفوظ"} <bdi>{target.revision}</bdi></span>
+        </p>
+        {decision && <div className="admin-review-decision">
+          <strong>{status === "rejected" ? "سبب الرفض" : editorialLabels[status]}</strong>
+          {decision.notes && <p><bdi>{decision.notes}</bdi></p>}
+          <small>المراجع <bdi>{decision.reviewer}</bdi> · <bdi dir="ltr">{decision.at.slice(0, 10)}</bdi></small>
+        </div>}
+        <RecordComparison change={change} pair={pair} />
+        {recordIssues.length > 0 && <section className="admin-stack">
+          <h4>أدلة مطلوبة للاعتماد</h4>
+          <ReviewIssues issues={recordIssues} snapshot={pair.after} onIssue={onIssue} />
+        </section>}
+        {status !== "approved" && <section className="admin-stack admin-review-decision">
+          <h4>قرار المراجعة</h4>
+          {hint && <p className="admin-note" id={hintId}>{hint}</p>}
+          {(status === "draft" || status === "rejected") && <>
+            {status === "rejected" && after && <button type="button" className="admin-button"
+              onClick={() => onIssue({ collection: target.collection, recordId: target.id, path: [], code: "open_record", message: "" })}>
+              فتح السجل للتصحيح
+            </button>}
+            <button type="button" className={enabled ? "admin-button admin-primary" : "admin-button"}
+              aria-describedby={hint ? hintId : undefined} disabled={!enabled}
+              onClick={() => { setNotes(""); setChecklistConfirmed(false); void decide({ targets: [target], decision: "submit", reviewer }); }}>
+              إرسال للمراجعة
+            </button>
+          </>}
+          {status === "in-review" && <>
+            <label className="admin-checkbox"><input type="checkbox" checked={checklistConfirmed} disabled={!state.reviewEnabled}
+              onChange={event => setChecklistConfirmed(event.target.checked)} /> راجعت التغيير ومصادره وعلاقاته</label>
+            <label className="admin-field">ملاحظات المراجعة أو سبب الرفض<textarea value={notes} disabled={!state.reviewEnabled}
+              onChange={event => setNotes(event.target.value)} /></label>
+            <div className="admin-actions">
+              <button type="button" className={enabled && checklistConfirmed && !recordIssues.length ? "admin-button admin-primary" : "admin-button"}
+                disabled={!enabled || !checklistConfirmed || !!recordIssues.length} aria-describedby={hint ? hintId : undefined}
+                onClick={() => void decide({ targets: [target], decision: "approve", reviewer, notes: notes.trim() || undefined,
+                  checklistConfirmed: true })}>اعتماد المراجعة</button>
+              <button type="button" className="admin-button" disabled={!enabled || !notes.trim()}
+                aria-describedby={hint ? hintId : undefined}
+                onClick={() => void decide({ targets: [target], decision: "reject", reviewer, notes })}>رفض المراجعة</button>
+            </div>
+          </>}
+        </section>}
+      </div>}
+    </details>
+    <DeletionImpact change={change} snapshot={pair.before} />
+  </article>;
 }
 
-export function ReviewQueue({ state, headingId }: { state: AdminDraft; headingId: string }) {
+export function ReviewQueue({ state, headingId, pair, onIssue }: {
+  state: AdminDraft; headingId: string; pair: ComparisonPair; onIssue: ReviewIssueHandler;
+}) {
   const [reviewer, setReviewer] = useState("");
   if (!state.reviewItems.length) return null;
   return <section className="admin-stack" aria-label="المراجعة التحريرية">
     <h3 id={headingId} tabIndex={-1}>المراجعة التحريرية</h3>
-    <p role="status">{state.pendingReviews ? `بانتظار الاعتماد: ${state.pendingReviews}` : "اعتُمدت جميع المراجعات المطلوبة."}</p>
+    <p>القرارات تخص {pair.after.label}.</p>
+    <p role="status">{state.pendingReviews ? "بانتظار الاعتماد: " + state.pendingReviews : "اعتُمدت جميع المراجعات المطلوبة."}</p>
     {state.dirty && <p className="admin-note">احفظ التعديلات الحالية قبل متابعة المراجعة.</p>}
     <label className="admin-field">اسم المراجع<input value={reviewer} onChange={event => setReviewer(event.target.value)} /></label>
-    {state.reviewItems.map(item => <RecordReview key={reviewKey(item.target)} item={item} state={state} reviewer={reviewer} />)}
+    {state.reviewItems.map(item => <RecordReview key={reviewKey(item.target)} item={item} state={state}
+      pair={pair} reviewer={reviewer} onIssue={onIssue} />)}
   </section>;
 }
 
@@ -136,6 +118,7 @@ export function CompletenessPanel({ dataset, onOpen }: { dataset: StudioDataset;
   const [now] = useState(Date.now);
   const gaps = useMemo(() => datasetCompleteness(dataset, now), [dataset, now]);
   return <section className="admin-stack" aria-label="اكتمال البيانات">
+    <p>افتح السجل من أي قائمة لمراجعة الفجوة في البيانات.</p>
     {Object.entries(gaps).map(([key, rows]) => <details className="admin-change" key={key}>
       <summary>{gapLabels[key as keyof typeof gapLabels]} ({rows.length})</summary>
       {rows.length ? <ul className="admin-stack">{rows.map(({ collection, id, detail }, index) => {
@@ -168,9 +151,11 @@ export function BulkRouteVisibility({ dataset, state, onStage }: { dataset: Stud
       </label>)}
       <button type="button" className="admin-button" disabled={!selected.length}
         onClick={() => setPreview({ base: dataset, result: previewRouteVisibility(dataset, new Set(selected), visible) })}>معاينة تعديل الظهور</button>
+      {preview && !currentPreview && <p role="status">تغيّرت نسخة العمل. أعد معاينة الظهور.</p>}
       {currentPreview && <>
+        <p>سيُضاف تعديل الظهور إلى نسخة العمل. تبقى المسودة <bdi>{state.confirmed?.revision}</bdi> محفوظة حتى تختار الحفظ.</p>
         {currentPreview.changes.length ? <ul>{currentPreview.changes.map(change => <li key={change.id}>
-          <bdi>{change.after ? workbenchRecordName(change.after) : change.id}</bdi> · {visible ? "مخفي ← ظاهر" : "ظاهر ← مخفي"}
+          <bdi>{change.after ? workbenchRecordName(change.after) : change.id}</bdi> · كان {visible ? "مخفيًا" : "ظاهرًا"}، وسيصبح {visible ? "ظاهرًا" : "مخفيًا"}
         </li>)}</ul> : <p>الظهور المحدد مطابق للوضع الحالي.</p>}
         <button type="button" className="admin-button" disabled={!currentPreview.changes.length || state.busy || !!state.conflict}
           onClick={() => { if (state.stageRoute(currentPreview.dataset)) { setPreview(undefined); onStage(); } }}>إضافة تعديل الظهور إلى التغييرات</button>

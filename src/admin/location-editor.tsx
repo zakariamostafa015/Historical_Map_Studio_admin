@@ -42,9 +42,14 @@ function LocationDuplicates({ dataset, form, state, onReview }: {
           <summary>معاينة دمج مع {record.name.ar}</summary>
           <p>{[sameName && "اسم مشترك", nearby && "نقطتان متقاربتان من الفئة نفسها"].filter(Boolean).join(" · ")}</p>
           <div className="admin-comparison">
-            <div><h4>الموقع الحالي</h4><pre dir="ltr">{canonicalJson(location)}</pre></div>
-            <div><h4>الموقع المطابق</h4><pre dir="ltr">{canonicalJson(record)}</pre></div>
+            <div><h4>الموقع الذي سيبقى</h4><bdi>{location.name.ar}</bdi></div>
+            <div><h4>الموقع المقترح دمجه</h4><bdi>{record.name.ar}</bdi></div>
           </div>
+          <details className="admin-change">
+            <summary>بيانات الموقعين الدقيقة</summary>
+            <p>الموقع الذي سيبقى</p><pre dir="ltr">{canonicalJson(location)}</pre>
+            <p>الموقع المقترح دمجه</p><pre dir="ltr">{canonicalJson(record)}</pre>
+          </details>
           <h4>المراجع المرتبطة بالموقعين</h4>
           <ul>{locationMergeReferences(dataset, record.id, location.id).map(({ collection, id }) => (
             <li key={`${collection}:${id}`}><bdi dir="ltr">{collection} / {id}</bdi></li>
@@ -59,12 +64,15 @@ function LocationDuplicates({ dataset, form, state, onReview }: {
                 <bdi dir="ltr">{[collection, recordId, ...path].join(" / ")}</bdi>
               </li>)}</ul>
             </div>}
+            {preview?.id === record.id && !result && <p role="status">تغيّرت نسخة العمل. أعد معاينة الدمج.</p>}
             {result?.ok && <>
+              <p>التأكيد ينقل الروابط إلى <bdi>{location.name.ar}</bdi> ويزيل السجل الآخر من نسخة العمل.
+                تبقى المسودة <bdi>{state.confirmed?.revision}</bdi> محفوظة حتى تختار الحفظ.</p>
               <ul>{result.changes.map(({ collection, id, after }) => <li key={`${collection}/${id}`}>
                 {after ? "تعديل الرابط" : "إزالة السجل"} · <bdi dir="ltr">{collection} / {id}</bdi>
               </li>)}</ul>
               <button type="button" className="admin-button" disabled={!canMerge} onClick={() => {
-                if (window.confirm(`هل تؤكد دمج «${record.name.ar}» في «${location.name.ar}»؟ تبقى النسخة السابقة في سجل الاستعادة.`) &&
+                if (window.confirm(`هل تؤكد دمج «${record.name.ar}» في «${location.name.ar}» في نسخة العمل؟ تبقى المسودة ${state.confirmed?.revision} محفوظة حتى تختار الحفظ.`) &&
                     state.stageLocation(result.dataset)) onReview();
               }}>تأكيد الدمج وإضافته إلى التغييرات</button>
             </>}

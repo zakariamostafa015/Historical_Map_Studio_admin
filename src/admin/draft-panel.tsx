@@ -1,146 +1,185 @@
-import { useId, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { Download } from "lucide-react";
-import { canonicalJson, type RecordDiff } from "../domain/data-transfer";
-import { recordDependencies } from "../domain/dataset-maintenance";
-import type { StudioDataset, StudioRecord } from "../domain/studio-data";
-import { FieldComparison, ReviewQueue } from "./editorial-panel";
+import type { RecordDiff } from "../domain/data-transfer";
+import type { DataIssue } from "../domain/data-validation";
+import { sharedLegImpacts } from "../domain/route-publication";
+import { ReviewQueue } from "./editorial-panel";
+import { collectionLabels } from "./record-discovery";
+import {
+  changeKind, DeletionImpact, RecordComparison, reviewRecordName, reviewSnapshot, SharedRouteImpact,
+  type ComparisonPair, type ReviewIssueHandler,
+} from "./review-comparison";
+import { ReviewIssues } from "./review-issues";
+import { publicationIssues, ReviewSummary, reviewActionHint, snapshotNames } from "./review-summary";
 import type { AdminDraft } from "./use-admin-draft";
 
-function LabelComparison({ before, after, beforeTitle, afterTitle }: {
-  before?: StudioRecord<"maps">["label"];
-  after?: StudioRecord<"maps">["label"];
-  beforeTitle: string;
-  afterTitle: string;
+function ChangeList({ changes, pair }: { changes: RecordDiff[]; pair: ComparisonPair }) {
+  if (!changes.length) return <p className="admin-note">لا توجد فروق بين النسختين.</p>;
+  return <ul className="admin-stack admin-review-list">
+    {changes.map(change => <li className="admin-review-card admin-stack" key={change.collection + ":" + change.id}>
+      <ChangeCard change={change} pair={pair} />
+      <DeletionImpact change={change} snapshot={pair.before} />
+    </li>)}
+  </ul>;
+}
+
+function ChangeCard({ change, pair }: { change: RecordDiff; pair: ComparisonPair }) {
+  const [expanded, setExpanded] = useState(false);
+  const { collection, id, before, after } = change;
+  const kind = changeKind(change);
+  const name = reviewRecordName(after ? pair.after : pair.before, change, after ?? before ?? undefined);
+  return <details className="admin-change" data-review-record={collection + ":" + id}
+    onToggle={event => setExpanded(event.currentTarget.open)}>
+    <summary><bdi>{name}</bdi><span className="admin-review-card-meta"> · {kind.label}</span></summary>
+    {expanded && <div className="admin-stack">
+      <p className="admin-review-card-meta">{collectionLabels[collection]} · <bdi dir="ltr">{id}</bdi></p>
+      <RecordComparison change={change} pair={pair} />
+    </div>}
+  </details>;
+}
+
+function labelAt(name: string, revision: number) {
+  return name + " · " + revision;
+}
+
+export function DraftPanel({ state, hasPendingEditors, onIssue }: {
+  state: AdminDraft; hasPendingEditors: boolean; onIssue: ReviewIssueHandler;
 }) {
-  return (
-    <dl className="admin-comparison">
-      <div><dt>{beforeTitle}</dt><dd><bdi>{before?.ar || "—"}</bdi>{before?.en && <bdi lang="en">{before.en}</bdi>}</dd></div>
-      <div><dt>{afterTitle}</dt><dd><bdi>{after?.ar || "—"}</bdi>{after?.en && <bdi lang="en">{after.en}</bdi>}</dd></div>
-    </dl>
-  );
-}
-
-function ChangeList({ changes, published }: { changes: RecordDiff[]; published?: StudioDataset }) {
-  if (!changes.length) return <p className="admin-note">لا توجد فروق عن النسخة المنشورة.</p>;
-  return (
-    <ul className="admin-stack">
-      {changes.map(({ collection, id, before, after }) => {
-        const affected = !after && published ? recordDependencies(published, collection, id) : [];
-        return (
-        <li className="admin-change" key={`${collection}:${id}`}>
-          <bdi dir="ltr">{id}</bdi>
-          {collection === "maps" && (
-            <LabelComparison before={before && "label" in before ? before.label : undefined}
-              after={after && "label" in after ? after.label : undefined} beforeTitle="المنشور" afterTitle="المسودة" />
-          )}
-          <FieldComparison collection={collection} id={id} before={before} after={after} />
-          {affected.length > 0 && <details>
-            <summary>السجلات المرتبطة بالحذف ({affected.length})</summary>
-            <ul>{affected.map(item => <li key={`${item.collection}/${item.id}`}><bdi dir="ltr">{item.collection} / {item.id}</bdi></li>)}</ul>
-          </details>}
-          <details>
-            <summary>بيانات السجل قبل التعديل وبعده</summary>
-            <p>المنشور</p><pre dir="ltr">{canonicalJson(before)}</pre>
-            <p>المسودة</p><pre dir="ltr">{canonicalJson(after)}</pre>
-          </details>
-        </li>
-      ); })}
-    </ul>
-  );
-}
-
-export function DraftPanel({ state }: { state: AdminDraft }) {
   const saveHelp = useId();
   const reviewHeadingId = useId();
-  const review = state.conflict === "stale" ? undefined : state.conflict;
-  const blocked = review?.pending.some(record => record.blocked);
-  const evidence = state.evidence;
+  const actionHint = useId();
+  const publishHelp = useId();
+  const panel = useRef<HTMLDivElement>(null);
+  const { confirmed, published, dataset, writable, dirty, conflict } = state;
+  const latest = conflict === "stale" ? undefined : conflict;
+  const pairs = useMemo(() => {
+    if (!dataset || !published || !confirmed) return undefined;
+    const current = reviewSnapshot(dirty ? snapshotNames.working : labelAt(writable ? snapshotNames.saved : snapshotNames.published, confirmed.revision), dataset);
+    const publicSide = reviewSnapshot(labelAt(snapshotNames.published, published.revision), published.dataset);
+    const saved = writable ? { before: publicSide, after: dirty
+      ? reviewSnapshot(labelAt(snapshotNames.saved, confirmed.revision), confirmed.dataset) : current } : undefined;
+    return {
+      current: { before: publicSide, after: current },
+      saved,
+      conflict: latest ? { before: reviewSnapshot(labelAt("أحدث نسخة محفوظة", latest.draft.revision), latest.draft.dataset),
+        after: reviewSnapshot("تعديلاتك غير المحفوظة", dataset) } : undefined,
+    };
+  }, [dataset, published, confirmed, dirty, writable, latest]);
+  const currentImpacts = useMemo(() => published && dataset ? sharedLegImpacts(published.dataset, dataset) : [], [published, dataset]);
+  const savedImpacts = useMemo(() => dirty && published && confirmed && writable
+    ? sharedLegImpacts(published.dataset, confirmed.dataset) : [], [confirmed, dirty, published, writable]);
+  const evidenceIssues = publicationIssues(state);
+  const blockedReapply = latest?.pending.some(record => record.blocked);
+  const conflictPair = pairs?.conflict;
+  const savedPair = pairs?.saved;
+
+  function openComparison(card: HTMLDetailsElement | null | undefined) {
+    if (!card) return false;
+    card.open = true;
+    card.querySelector("summary")?.focus();
+    return true;
+  }
+
+  function openOutstandingReview() {
+    const card = panel.current?.querySelector<HTMLDetailsElement>('[data-review-status]:not([data-review-status="approved"])');
+    if (!openComparison(card)) document.getElementById(reviewHeadingId)?.focus();
+  }
+
+  function showIssueComparison({ collection, recordId }: DataIssue) {
+    if (!collection || !recordId) return;
+    const key = CSS.escape(collection + ":" + recordId);
+    const savedCard = panel.current?.querySelector<HTMLDetailsElement>('[data-review-status][data-review-record="' + key + '"]');
+    const card = savedCard ?? panel.current?.querySelector<HTMLDetailsElement>('[data-review-record="' + key + '"]');
+    openComparison(card);
+  }
+
   return (
-    <div className="admin-stack">
-      {state.sharedImpactLabels.length > 0 && <section className="admin-notice" aria-label="تأثير تعديل المراحل المشتركة">
-        <h3>الرحلات والشخصيات المتأثرة</h3>
-        {state.sharedImpactLabels.map(({ id, name, journeys }) => <div key={id}>
-          <p dir="auto">{name}</p>
-          {journeys.length ? <ul>{journeys.map(journey => <li key={journey.key}><bdi>{journey.label}</bdi></li>)}</ul>
-            : <p>لا توجد رحلات مرتبطة.</p>}
-        </div>)}
+    <div ref={panel} className="admin-stack">
+      <ReviewSummary state={state} hasPendingEditors={hasPendingEditors} />
+      {dataset && <p id={actionHint} className="admin-note">{reviewActionHint(state)}</p>}
+      <div className="admin-actions admin-review-actions">
+        <button type="button" className={state.canSave ? "admin-button admin-primary" : "admin-button"}
+          disabled={!state.canSave} aria-describedby={writable ? actionHint : saveHelp} onClick={() => void state.save()}>حفظ المسودة</button>
+        {!writable && <ProposalDownloadButton state={state} />}
+        {conflict === "stale" && <button type="button" className="admin-button admin-primary" disabled={state.busy}
+          aria-describedby={actionHint} onClick={() => void state.loadLatest()}>تحميل أحدث نسخة</button>}
+        {state.reviewItems.length > 0 && <button type="button"
+          className={state.reviewEnabled && state.pendingReviews && !evidenceIssues.length && !state.publicationBlockers.length ? "admin-button admin-primary" : "admin-button"}
+          onClick={openOutstandingReview}>انتقل إلى المراجعة</button>}
+      </div>
+      {!writable && dataset && <DraftSaveHelp id={saveHelp} />}
+      {conflict === "stale" && <p className="admin-note">يحمّل هذا الإجراء أحدث نسخة للمقارنة مع المراجعة {confirmed?.revision} الحالية.
+        تبقى التعديلات غير المحفوظة متاحة للمقارنة. لا يكتب التحميل في المسودة أو النسخة المنشورة.</p>}
+      {pairs && state.issues.length > 0 && <section className="admin-stack">
+        <h3>حقول تحتاج إلى تصحيح قبل الحفظ</h3>
+        <ReviewIssues issues={state.issues} snapshot={pairs.current.after} onIssue={onIssue} />
       </section>}
-      <div className="admin-actions admin-primary-actions admin-primary-actions-top">
-        <button type="button" className={state.writable ? "admin-button admin-primary" : "admin-button"}
-          disabled={!state.canSave} aria-describedby={!state.writable && state.dataset ? saveHelp : undefined}
-          onClick={() => void state.save()}>حفظ المسودة</button>
-        {state.writable ? (
-          <button type="button" className="admin-button" disabled={!state.canPublish} onClick={() => void state.publish()}>نشر المسودة</button>
-        ) : (
-          <ProposalDownloadButton state={state} />
-        )}
-        {state.reviewItems.length > 0 && <button type="button" className="admin-button"
-          onClick={() => document.getElementById(reviewHeadingId)?.focus()}>انتقل إلى المراجعة</button>}
-      </div>
-      <div className="admin-actions">
-        {state.writable && state.rollbackTarget !== undefined && (
-          <button type="button" className="admin-button" disabled={state.dirty || state.busy || !!state.conflict}
-            onClick={() => void state.rollbackPublication()}>
-            {state.rollbackIncludesWorkbench ? "استعادة النشر السابق" :
-              state.rollbackIncludesRegions ? "استعادة النشر السابق للخريطة" : "استعادة النشر السابق للمواقع"}
-          </button>
-        )}
-        <button type="button" className="admin-button" disabled={!state.dirty || state.busy} onClick={() => void state.discard()}>
-          تجاهل التعديلات
-        </button>
-      </div>
-      {!state.writable && state.dataset && <DraftSaveHelp id={saveHelp} />}
-      {state.dirty && state.issues.length > 0 && <p className="admin-note">صحّح الحقول المحدّدة قبل الحفظ أو التصدير.</p>}
-      {evidence && [evidence.regions, evidence.workbench, evidence.routes, evidence.locations].some(group => group.length > 0) &&
-        <div className="admin-change" role="status">
-          <p>راجع حقول الأدلة التالية قبل النشر.</p>
-          <ul>{[...evidence.regions, ...evidence.workbench, ...evidence.routes, ...evidence.locations]
-            .map(({ collection, recordId, path, code }) => <li key={[collection, recordId, ...path, code].join("/")}>
-              <bdi dir="ltr">{[collection, recordId, ...path].join(" / ")}</bdi>
-            </li>)}</ul>
-        </div>}
-      {state.publicationBlockers.length > 0 && (
-        <div className="admin-notice" data-kind="error">
-          <div role="status">
-            <p>تتضمن المسودة تغييرات خارج نطاق النشر. راجع السجلات التالية قبل النشر.</p>
-            <ul>{state.publicationBlockers.map(({ collection, id }) => (
-              <li key={`${collection}:${id}`}><bdi dir="ltr">{collection} / {id}</bdi></li>
-            ))}</ul>
-          </div>
+      {latest && conflictPair && <section className="admin-stack admin-change" aria-labelledby="admin-conflict-title">
+        <h3 id="admin-conflict-title">مراجعة أحدث نسخة</h3>
+        <p>أحدث مسودة محفوظة هي المراجعة <bdi>{latest.draft.revision}</bdi>. راجع ما سيُعاد إلى نسخة العمل قبل المتابعة.</p>
+        {latest.pending.map(conflictRecord => {
+          const { collection, id, latest, after, overlapping, blocked, fields } = conflictRecord;
+          const change = { collection, id, before: latest, after };
+          return <div className="admin-stack" key={collection + ":" + id}>
+            <h4>{collectionLabels[collection]} · <bdi>{reviewRecordName(after ? conflictPair.after : conflictPair.before, change, after ?? latest ?? undefined)}</bdi></h4>
+            <p><bdi dir="ltr">{id}</bdi></p>
+            {overlapping && !blocked && <p className="admin-note">تغيّر حقل عدّلته أيضًا. ستستخدم نسخة العمل قيمتك لهذا الحقل عند إعادة التطبيق.</p>}
+            {blocked && <p className="admin-note">يتعذر تطبيق هذا التغيير تلقائيًا بسبب اختلاف السجل أو معرّفه في أحدث مسودة.</p>}
+            <RecordComparison change={change} pair={conflictPair} fields={fields} />
+          </div>;
+        })}
+        {blockedReapply ? <p>يمكنك تنزيل مقترحك قبل تجاهل التعديلات والانتقال إلى أحدث مسودة محفوظة.</p>
+          : <p>ستُعاد تعديلاتك إلى نسخة العمل فوق المراجعة <bdi>{latest.draft.revision}</bdi>. تبقى هذه المسودة محفوظة حتى تختار الحفظ.</p>}
+        <div className="admin-actions">
+          <button type="button" className="admin-button admin-primary" disabled={blockedReapply || state.busy}
+            onClick={state.reapply}>إعادة تطبيق تعديلاتي</button>
+          {blockedReapply && <ProposalDownloadButton state={state} />}
         </div>
-      )}
-      {state.conflict === "stale" && (
-        <button type="button" className="admin-button" disabled={state.busy} onClick={() => void state.loadLatest()}>تحميل أحدث نسخة</button>
-      )}
-      {review && (
-        <section className="admin-stack admin-change" aria-labelledby="admin-conflict-title">
-          <h3 id="admin-conflict-title">مراجعة أحدث نسخة</h3>
-          {review.pending.map(({ collection, id, latest, after, overlapping, blocked, fields }) => (
-            <div key={`${collection}:${id}`}>
-              <bdi dir="ltr">{id}</bdi>
-              {fields.length > 0 && <p className="admin-note">الحقول المعدّلة <bdi dir="ltr">{fields.join(", ")}</bdi></p>}
-              {overlapping && !blocked && <p className="admin-note">تغيّر حقل عدّلته أيضًا. إعادة التطبيق تستخدم قيمتك لهذا الحقل.</p>}
-              {collection === "maps" && after && "label" in after ? (
-                <LabelComparison before={latest && "label" in latest ? latest.label : undefined}
-                  after={after.label} beforeTitle="أحدث نسخة محفوظة" afterTitle="تعديلك" />
-              ) : (
-                <details>
-                  <summary>مقارنة أحدث نسخة بتعديلك</summary>
-                  <p>أحدث نسخة محفوظة</p><pre dir="ltr">{canonicalJson(latest)}</pre>
-                  <p>تعديلك</p><pre dir="ltr">{canonicalJson(after)}</pre>
-                </details>
-              )}
-            </div>
-          ))}
-          {blocked && <p className="admin-note">حُذف سجل معدّل أو استُخدم معرّف جديد في أحدث نسخة. يمكنك تنزيل مقترحك قبل تجاهل التعديلات.</p>}
-          <button type="button" className="admin-button" disabled={blocked || state.busy} onClick={state.reapply}>
-            إعادة تطبيق تعديلاتي
-          </button>
-          {blocked && <ProposalDownloadButton state={state} />}
-        </section>
-      )}
-      <ReviewQueue state={state} headingId={reviewHeadingId} />
-      <ChangeList changes={state.changes} published={state.published?.dataset} />
+      </section>}
+      {pairs?.saved && confirmed && published && <section className="admin-stack admin-review-publication" aria-labelledby="admin-publication-title">
+        <h3 id="admin-publication-title">النشر المحلي</h3>
+        <p id={publishHelp}>ستصبح المسودة المحفوظة <bdi>{confirmed.revision}</bdi> النسخة التي تعرضها الخريطة العامة المحلية،
+          بدلًا من المراجعة المنشورة <bdi>{published.revision}</bdi>. تبقى المسودة المحفوظة متاحة.</p>
+        {(evidenceIssues.length > 0 || state.publicationBlockers.length > 0) && <section className="admin-stack">
+          <h4>عوائق النشر</h4>
+          <ReviewIssues issues={evidenceIssues} snapshot={pairs.saved.after} onIssue={onIssue} onReviewRecord={showIssueComparison} />
+          <ReviewIssues issues={state.publicationBlockers.map(({ collection, id }) =>
+            ({ collection, recordId: id, path: [], code: "mixed_publication", message: "This record is outside the publication scope." }))}
+            snapshot={pairs.saved.after} onReviewRecord={showIssueComparison} />
+        </section>}
+        <div className="admin-actions">
+          <button type="button" className={state.canPublish ? "admin-button admin-primary" : "admin-button"}
+            aria-describedby={publishHelp + " " + actionHint} disabled={!state.canPublish} onClick={() => void state.publish()}>نشر المسودة</button>
+        </div>
+      </section>}
+      {pairs && (dirty || !writable) && <section className="admin-stack">
+        <h3>{dirty ? "تغييرات نسخة العمل" : "مقارنة التغييرات"}</h3>
+        {currentImpacts.map(impact => <SharedRouteImpact key={impact.legId} impact={impact} pair={pairs.current} />)}
+        <ChangeList changes={state.changes} pair={pairs.current} />
+      </section>}
+      {savedPair && <>
+        {(dirty ? savedImpacts : currentImpacts).map(impact => <SharedRouteImpact key={impact.legId} impact={impact} pair={savedPair} />)}
+        <ReviewQueue state={state} headingId={reviewHeadingId} pair={savedPair} onIssue={onIssue} />
+      </>}
+      {(dirty || writable && state.rollbackTarget !== undefined) && <section className="admin-change admin-review-recovery admin-stack">
+        <h3>استعادة النسخ أو تجاهل التعديلات</h3>
+        <div className="admin-stack">
+          {dirty && <div className="admin-stack">
+            <p>سيُزال العمل غير المحفوظ وتعود إلى {latest ? "أحدث مسودة محفوظة" : writable ? "المسودة المحفوظة" : "النسخة المنشورة"}
+              {" "}<bdi>{latest?.draft.revision ?? confirmed?.revision}</bdi>. تبقى النسخ المحفوظة والمنشورة على القرص.</p>
+            <button type="button" className="admin-button" disabled={state.busy} onClick={() => void state.discard()}>تجاهل التعديلات</button>
+          </div>}
+          {writable && state.rollbackTarget !== undefined && <div className="admin-stack">
+            <p>تعرض الخريطة العامة المحلية محتوى المراجعة المنشورة السابقة <bdi>{state.rollbackTarget}</bdi>
+              {" "}في إصدار جديد بدلًا من المراجعة <bdi>{published?.revision}</bdi>. تبقى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> متاحة.</p>
+            <button type="button" className="admin-button" disabled={dirty || state.busy || !!conflict}
+              onClick={() => void state.rollbackPublication()}>
+              {state.rollbackIncludesWorkbench ? "استعادة النشر السابق" :
+                state.rollbackIncludesRegions ? "استعادة النشر السابق للخريطة" : "استعادة النشر السابق للمواقع"}
+            </button>
+          </div>}
+        </div>
+      </section>}
     </div>
   );
 }
@@ -171,7 +210,14 @@ export function ExportPanel({ state }: { state: AdminDraft }) {
   const [reading, setReading] = useState(false);
   const [preview, setPreview] = useState<Awaited<ReturnType<AdminDraft["previewImport"]>>>();
   const [revision, setRevision] = useState("");
-  const currentPreview = preview?.report.baseRevision === state.confirmed?.workspaceRevision ? preview : undefined;
+  const confirmed = state.writable ? state.confirmed : undefined;
+  const currentPreview = preview?.report.baseRevision === confirmed?.workspaceRevision ? preview : undefined;
+  const importPair = useMemo(() => currentPreview && confirmed ? {
+    before: reviewSnapshot(labelAt(snapshotNames.saved, confirmed.revision), confirmed.dataset),
+    after: reviewSnapshot("الإضافات المقترحة", confirmed.dataset, currentPreview.report.diff),
+  } : undefined, [confirmed, currentPreview]);
+  const importActionHint = useId();
+  const restoreHint = useId();
   const revisions = [...new Set([...(state.confirmed?.history?.map(entry => entry.draftRevision) ?? []), 0])]
     .filter(value => value < (state.confirmed?.revision ?? 0)).sort((a, b) => b - a);
   async function previewFile() {
@@ -203,9 +249,12 @@ export function ExportPanel({ state }: { state: AdminDraft }) {
             onClick={() => void previewFile()}>معاينة الاستيراد</button>
           {fileError && <p role="alert">{fileError}</p>}
           {preview && !currentPreview && <p role="status">تغيّرت مساحة العمل. أعد معاينة الملف.</p>}
-          {currentPreview && <>
-            <ChangeList changes={currentPreview.report.diff} />
-            <button type="button" className="admin-button" disabled={!state.reviewEnabled || !currentPreview.report.diff.length}
+          {currentPreview && importPair && <>
+            <p id={importActionHint}>ستُضاف السجلات الجديدة إلى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> في مراجعة جديدة.
+              تبقى السجلات الحالية في المسودة متاحة وتستمر الخريطة العامة في عرض المراجعة <bdi>{state.published?.revision}</bdi>.</p>
+            <ChangeList changes={currentPreview.report.diff} pair={importPair} />
+            <button type="button" className="admin-button" aria-describedby={importActionHint}
+              disabled={!state.reviewEnabled || !currentPreview.report.diff.length}
               onClick={async () => { if (await state.applyImport(currentPreview)) setPreview(undefined); }}>تطبيق الاستيراد على المسودة</button>
           </>}
         </section>
@@ -215,7 +264,10 @@ export function ExportPanel({ state }: { state: AdminDraft }) {
             <option value="">اختر مراجعة</option>
             {revisions.map(value => <option key={value} value={value}>{value}</option>)}
           </select></label>
-          <button type="button" className="admin-button" disabled={!state.reviewEnabled || !revision || !revisions.includes(Number(revision))}
+          {revision !== "" && <p id={restoreHint}>سيصبح محتوى المسودة <bdi>{revision}</bdi> مسودة جديدة.
+            تبقى المسودة الحالية <bdi>{confirmed?.revision}</bdi> في سجل الاستعادة، وتظل النسخة المنشورة كما هي.</p>}
+          <button type="button" className="admin-button" aria-describedby={revision !== "" ? restoreHint : undefined}
+            disabled={!state.reviewEnabled || !revision || !revisions.includes(Number(revision))}
             onClick={() => void state.restoreDraft(Number(revision))}>استعادة إلى مسودة جديدة</button>
         </section>}
       </>}

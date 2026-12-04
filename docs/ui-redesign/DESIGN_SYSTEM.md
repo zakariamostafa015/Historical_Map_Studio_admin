@@ -57,6 +57,12 @@ Use the application roles in [global CSS](../../src/app/globals.css) on shell an
 
 Pick breakpoints from content and CSS behavior, using the existing Admin 959 px compact switch as a baseline. Verify at 1440 × 900, 768 × 1024, 390 × 844, and 320 × 640, plus the actual breakpoint boundary and text enlargement. Give Arabic labels room to wrap and keep identifiers and evidence readable. Preserve touch and pointer access when moving between panel layouts. [Admin panel implementation](../../src/admin/workspace-layout.tsx) · [Public map layout CSS](../../src/map/map-workspace.css)
 
+## Editorial review
+
+- Lead Changes with the revision and counts. When the working copy has staged edits, label the change counts as working and the approval and blocker counts as saved. Keep unfinished record forms distinct from staged changes.
+- Put each saved record comparison and its decision controls together. Repeat snapshot labels on paired values and stack the pair in the same reading order in narrow panes. Show named dependencies, readable claims, and exact locators. Keep full records in a disclosure.
+- Explain the target revision, effect, and draft preservation beside publish, restore, or recovery. Field links return to the affected editor, with a path back to the review context.
+
 ## State and motion
 
 ### Admin record editors

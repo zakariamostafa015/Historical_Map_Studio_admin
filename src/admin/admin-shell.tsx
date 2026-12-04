@@ -103,6 +103,7 @@ function AdminWorkspace() {
   const [reviewKey, setReviewKey] = useState<string>();
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [pendingIssue, setPendingIssue] = useState<DataIssue>();
+  const [reviewReturn, setReviewReturn] = useState<{ field: HTMLElement | null; scroll: number; tool: ReviewTool }>();
   const [section, setSection] = useState<AdminSection>(adminSections[0]);
   const [selected, setSelected] = useState<string | null>(null);
   const [preview, setPreview] = useState<"working" | "saved" | "published">("working");
@@ -439,33 +440,68 @@ function AdminWorkspace() {
     }
   }
 
+  function openReviewIssue(issue: DataIssue) {
+    if (!issue.collection || !issue.recordId) return;
+    const body = document.querySelector<HTMLElement>("#admin-inspector .admin-panel-body");
+    setReviewReturn({
+      field: document.activeElement instanceof HTMLElement ? document.activeElement : null,
+      scroll: body?.scrollTop ?? 0,
+      tool: reviewTool,
+    });
+    openIssue(issue);
+  }
+
+  function returnToReview() {
+    if (!reviewReturn) return;
+    openReviewTool(reviewReturn.tool);
+    setReviewReturn(undefined);
+    setPendingIssue(undefined);
+    requestAnimationFrame(() => {
+      const body = document.querySelector<HTMLElement>("#admin-inspector .admin-panel-body");
+      body?.scrollTo({ top: reviewReturn.scroll, behavior: "instant" });
+      if (reviewReturn.field?.isConnected && !reviewReturn.field.closest("[hidden]")) {
+        reviewReturn.field.focus({ preventScroll: true });
+      }
+    });
+  }
+
   function openIssue(issue: DataIssue) {
     const panel = document.getElementById("admin-record-editor");
     const record = issue.recordId && panel?.querySelector(`[data-studio-record="${CSS.escape(issue.recordId)}"]`);
     if (inspectorOpen && !resultsOnly && activeWorkspace === "records" && panel && (record || issue.recordId === active?.record.id) && focusEditorIssue(panel, issue)) return;
     if (!issue.collection || !issue.recordId) return;
-    setPendingIssue(issue);
+    if (issue.path.length) setPendingIssue(issue);
+    else setPendingIssue(undefined);
     openGap(issue.collection, issue.recordId);
   }
 
   useEffect(() => {
-    if (!pendingIssue || !inspectorOpen || activeWorkspace !== "records" || resultsOnly) return;
+    if (!pendingIssue) return;
+    const recordVisible = activeWorkspace === "records" && inspectorOpen && !resultsOnly;
+    const mapVisible = activeWorkspace === "map" && mapToolsOpen;
+    if (!recordVisible && !mapVisible) return;
     const issue = pendingIssue;
-    const panel = document.getElementById("admin-record-editor");
+    const panel = document.getElementById(recordVisible ? "admin-record-editor" : "admin-inspector");
     if (!panel) return;
     let frame = 0;
     function focus() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        if (panel && focusEditorIssue(panel, issue)) setPendingIssue(undefined);
+        if (panel && focusEditorIssue(panel, issue)) {
+          setPendingIssue(undefined);
+        } else if (panel && (panel.querySelector("[data-studio-record]:not([hidden]), [data-studio-related]:not([hidden])") ||
+          mapVisible && panel.querySelector(".admin-field"))) {
+          document.getElementById("admin-inspector-title")?.focus();
+          setPendingIssue(undefined);
+        }
       });
     }
     const observer = new MutationObserver(focus);
     observer.observe(panel, { childList: true, subtree: true });
     focus();
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [pendingIssue, inspectorOpen, activeWorkspace, resultsOnly]);
+  }, [pendingIssue, inspectorOpen, activeWorkspace, resultsOnly, mapToolsOpen]);
 
   function chooseEntity(entity: Entity, origin?: HTMLButtonElement, focus?: RelatedRecordFocus) {
     if (origin) {
@@ -820,7 +856,7 @@ function AdminWorkspace() {
   }
 
   const status = state.busy ? "جارٍ تنفيذ العملية…" : state.writable
-    ? "مساحة عمل محلية · المراجعة " + (state.confirmed?.revision ?? "—")
+    ? "مساحة عمل محلية · المسودة المحفوظة " + (state.confirmed?.revision ?? "—")
     : state.isLoading || state.loadError ? null : "معاينة مع إمكانية تنزيل المقترحات";
   const feedback = <DraftFeedback notice={state.notice} onDismiss={state.dismissNotice} onIssue={openIssue} />;
   const recordInspector = activeWorkspace === "records" && inspectorOpen && !resultsOnly;
@@ -956,6 +992,8 @@ function AdminWorkspace() {
         {!compact && browserVisible && <PaneDivider title="السجلات" controls="admin-browser" size={paneSize.browser} />}
         <WorkspacePanel id="admin-inspector" title={inspectorTitle} visible={inspectorVisible} onClose={closeInspector}
           size={compact ? undefined : paneSize.inspector}>
+          {reviewReturn && activeWorkspace !== "review" && <button type="button" className="admin-button"
+            onClick={returnToReview}>العودة إلى المراجعة</button>}
           {previewVisited && <div hidden={activeWorkspace !== "map" || mapTool !== "preview"}>
             <fieldset className="admin-stack">
               <legend>نسخة الخريطة المعروضة</legend>
@@ -965,15 +1003,20 @@ function AdminWorkspace() {
                 onChange={() => setPreview("saved")} /> المسودة المحفوظة</label>
               <label className="admin-checkbox"><input name="admin-preview" type="radio" checked={preview === "published"}
                 onChange={() => setPreview("published")} /> النسخة المنشورة</label>
+              <p className="admin-note">
+                {preview === "working" ? "تعرض الخريطة نسخة العمل الحالية." : <>تعرض الخريطة المراجعة <bdi>
+                  {preview === "saved" ? state.confirmed?.revision : state.published?.revision}
+                </bdi>.</>}
+              </p>
             </fieldset>
             {dataset && <div data-studio-related={dataset.collections.settings[0] && entityKey("settings", dataset.collections.settings[0].id)}>
               <AtlasDisplayFields onDirty={setAtlasDirty}
               value={dataset.collections.settings[0]?.atlasDisplay} disabled={state.busy || !!state.conflict}
               onChange={value => { state.setAtlasDisplay(value); setPreview("working"); openInspector("changes"); }} /></div>}
           </div>}
-          {changesVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "changes"}><DraftPanel state={state} /></div>}
+          {changesVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "changes"}><DraftPanel state={state} hasPendingEditors={hasPendingEditors} onIssue={openReviewIssue} /></div>}
           {transferVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "exports"}><ExportPanel state={state} /></div>}
-          {activeWorkspace === "review" && reviewTool === "maintenance" && dataset && <CompletenessPanel dataset={dataset} onOpen={openGap} />}
+          {activeWorkspace === "review" && reviewTool === "maintenance" && dataset && <CompletenessPanel dataset={dataset} onOpen={(collection, recordId) => openReviewIssue({ collection, recordId, path: [], code: "open_record", message: "" })} />}
           {activeWorkspace === "review" && reviewTool === "record" && reviewEntity && <RecordInspector entity={reviewEntity}
             state={state} favorite={preferences.favorites.includes(reviewEntity.key)} onFavorite={() => toggleFavorite(reviewEntity.key)}
             onDiff={() => openInspector("changes")} />}
