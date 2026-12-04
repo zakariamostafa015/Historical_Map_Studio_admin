@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { parseHistoricalYear, stepHistoricalYear, validHistoricalYear, type HistoricalCalendar, type HistoricalYear,
   type HistoricalYearSpan } from "../domain/historical-year";
 import { categoryNames, confidenceNames, historicalDateText } from "../domain/history-presentation";
@@ -16,10 +16,11 @@ export function timelineYearText({ year, calendar }: HistoricalYear) {
 type Facets = Pick<TimelineFilters, "personIds" | "category" | "routeConfidence">;
 
 export function TimelineControls({ calendar, year, bounds, projected, mode, facets, categories, onCalendar, onYear,
-  onMode, onFacets }: {
+  onMode, onFacets, eraControl, onOverview }: {
   calendar: HistoricalCalendar; year?: HistoricalYear; bounds?: HistoricalYearSpan; projected: boolean; mode: TimelineMode;
   facets: Facets; categories: string[];
   onCalendar: (calendar: HistoricalCalendar) => void; onYear: (year?: number) => void;
+  eraControl?: ReactNode; onOverview?: () => void;
   onMode: (mode: TimelineMode) => void; onFacets: (facets: Facets) => void;
 }) {
   const [draft, setDraft] = useState<{ source: HistoricalYear | undefined; value: string }>();
@@ -44,6 +45,7 @@ export function TimelineControls({ calendar, year, bounds, projected, mode, face
   }
 
   return <>
+    {eraControl}
     <form className="map-timeline-year" onSubmit={applyYear}>
       <label>التقويم
         <select value={calendar} onChange={event => {
@@ -64,10 +66,16 @@ export function TimelineControls({ calendar, year, bounds, projected, mode, face
         onClick={() => selectYear(previous)}>السنة السابقة</button>
       <button type="button" className="map-action" disabled={next === undefined || !bounds || next > bounds.last || !validHistoricalYear(next)}
         onClick={() => selectYear(next)}>السنة التالية</button>
-      {error && <p id={errorId} className="map-region-hint" role="alert">أدخل سنة صحيحة غير صفرية.</p>}
+      {onOverview && <button type="button" className="map-action" onClick={() => {
+        setDraft(undefined);
+        setError(false);
+        onOverview();
+      }}>عرض بلا تاريخ</button>}
+      {error && <p id={errorId} className="map-region-hint studio-field-error" role="alert">أدخل سنة صحيحة غير صفرية.</p>}
       {bounds && <p className="map-region-hint">نطاق البيانات <bdi>{timelineYearText({ calendar, year: bounds.first })}</bdi>
         {" – "}<bdi>{timelineYearText({ calendar, year: bounds.last })}</bdi></p>}
     </form>
+    {projected && <p className="map-region-hint">السنة المعروضة تقريبية بعد التحويل بين التقويمين. تبقى تواريخ المصادر كما وردت.</p>}
     <label>عرض الخط الزمني
       <select value={mode} onChange={event => onMode(event.target.value as TimelineMode)}>
         <option value="historical-progress">التراكم التاريخي</option><option value="year-snapshot">لقطة السنة</option>
@@ -88,7 +96,6 @@ export function TimelineControls({ calendar, year, bounds, projected, mode, face
         {Object.entries(confidenceNames).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
       </select>
     </label>
-    {projected && <p className="map-region-hint">السنة المعروضة تقريبية بعد التحويل بين التقويمين. تبقى تواريخ المصادر كما وردت.</p>}
   </>;
 }
 

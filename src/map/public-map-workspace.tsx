@@ -13,8 +13,8 @@ import { mapLabels } from "../services/studio/map-labels";
 import { MapWorkspace, type PublicMapParts } from "./map-workspace";
 import type { LocationOverlay } from "./location-features";
 import { inLocationMap } from "./location-layers";
-import { displayRegionBoundary, matchingRegions, regionEras, type RegionFilters, type RegionMatch } from "../domain/regions";
-import { RegionControls } from "./region-browser";
+import { displayRegionBoundary, matchingRegions, regionEras, type RegionMatch } from "../domain/regions";
+import { RegionPeriodNotes } from "./region-browser";
 import { regionFeatures } from "./region-features";
 import type { HistoryNavigation, HistorySelection } from "./history-browser";
 import { emptyRouteLines, routeFeatures } from "./route-features";
@@ -331,10 +331,10 @@ export function PublicMapWorkspace() {
     setRegionChoices(previous => previous === "all" ? previous : undefined);
   }
 
-  function changeRegionFilters(next: RegionFilters) {
+  function resetPeriod() {
     playback?.reset();
-    setEra(next.era);
-    if (!next.year) setAnchor(undefined);
+    setEra(undefined);
+    setAnchor(undefined);
     resetMapFocus();
   }
 
@@ -523,9 +523,20 @@ export function PublicMapWorkspace() {
             </div>
           </div>}
           <div className="atlas-panel-scroll" hidden={panel !== "period"}>
-            {dataset && <RegionControls inPanel records={regions} matches={matches} filters={filters} onFilters={changeRegionFilters}
-              timeline={<TimelineControls calendar={calendar} year={year} bounds={bounds} projected={!!year && anchor?.calendar !== calendar}
+            {dataset && <div className="map-region-form map-timeline-controls">
+              <TimelineControls calendar={calendar} year={year} bounds={bounds} projected={!!year && anchor?.calendar !== calendar}
                 mode={mode} facets={facets} categories={categories}
+                eraControl={<label>العصر
+                  <select value={era ?? ""} onChange={event => {
+                    playback?.reset();
+                    setEra(event.target.value || undefined);
+                    resetMapFocus();
+                  }}>
+                    <option value="">جميع العصور</option>
+                    {eras.map(([id, name]) => <option key={id} value={id}>{name.ar}</option>)}
+                  </select>
+                </label>}
+                onOverview={resetPeriod}
                 onCalendar={value => { playback?.reset(); setCalendarChoice(value); resetMapFocus(); }}
                 onYear={value => {
                   playback?.reset();
@@ -533,11 +544,15 @@ export function PublicMapWorkspace() {
                   resetMapFocus();
                 }}
                 onMode={value => { playback?.reset(); setModeChoice(value); resetMapFocus(); }}
-                onFacets={value => { playback?.reset(); setFacets(value); resetMapFocus(); }} />}
-              language={regionLanguage} onLanguage={setRegionLanguage} />}
-            {timeline && year && <p className="map-region-status" role="status">
-              <bdi>{timelineYearText(year)}</bdi> · الأحداث {timeline.events.length} · المسارات {timeline.routes.length} · المواقع {timeline.locations.length}
-            </p>}
+                onFacets={value => { playback?.reset(); setFacets(value); resetMapFocus(); }} />
+            </div>}
+            {timeline && <section className="atlas-period-results" aria-label="نتائج الفترة">
+              <p className="map-region-status" role="status">
+                {year ? <bdi>{timelineYearText(year)}</bdi> : eraName ? <bdi>{eraName}</bdi> : "عرض بلا تاريخ"}
+                {" · "}الأحداث {timeline.events.length} · المسارات {mapRoutes.length} · المواقع {timeline.locations.length} · الأقاليم {matches.length}
+              </p>
+              <RegionPeriodNotes matches={matches} filters={filters} showPeriod={false} />
+            </section>}
             {playback && timeline && year && <JourneyTimelineCards playback={playback}>
               <TimelineEventCards events={timeline.events} year={year} onChoose={chooseHistory} hidden={false} />
             </JourneyTimelineCards>}

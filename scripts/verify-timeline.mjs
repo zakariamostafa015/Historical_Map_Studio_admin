@@ -28,8 +28,8 @@ const button = (scope, name) => scope.getByRole("button", { name, exact: true })
 const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
 const errors = [];
 try {
-  for (const width of [1440, 390, 320]) {
-    const page = await browser.newPage({ viewport: { width, height: width === 1440 ? 900 : 844 },
+  for (const [width, height] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
+    const page = await browser.newPage({ viewport: { width, height },
       locale: "ar", reducedMotion: "reduce", isMobile: width < 500, hasTouch: width < 500 });
     page.setDefaultTimeout(20_000);
     page.on("pageerror", error => errors.push(error.message));
@@ -44,8 +44,17 @@ try {
       assert.ok(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches));
       const map = page.locator(".map-viewport");
       await page.locator("[data-raster-status=ready]").waitFor();
-      const controls = page.locator(".map-region-filters");
-      await controls.locator("summary").click();
+      const period = page.getByRole("button", { name: /^الخط الزمني والأقاليم/ });
+      const openPeriod = () => period.click();
+      const openSettings = () => button(page, "إعدادات الخريطة").click();
+      const openOptions = () => button(page, "خيارات الرحلات").click();
+      const controls = page.locator(".atlas-panel .map-timeline-controls");
+      async function toggleRoutes() {
+        await openSettings();
+        await button(page, "طبقة المسارات").click();
+        await openPeriod();
+      }
+      await openPeriod();
       const input = controls.getByLabel("السنة", { exact: true });
       const apply = button(controls, "تطبيق السنة");
       const select = name => controls.getByRole("combobox", { name, exact: true });
@@ -64,7 +73,7 @@ try {
       if (seed) {
         await button(cards, nameOf("event-hijrah-to-medina")).waitFor();
         assert.equal(await button(controls, "السنة التالية").isEnabled(), true);
-        await button(page, "طبقة المسارات").click();
+        await toggleRoutes();
         await countRoutes(2);
         await button(controls, "السنة التالية").click();
         await button(cards, nameOf("event-battle-of-badr")).waitFor();
@@ -76,13 +85,24 @@ try {
         await page.getByRole("heading", { name: "الحجاز" }).waitFor();
         await page.getByText("هذا الإقليم خارج نتائج الفترة الحالية.").waitFor();
         await button(page, "إغلاق تفاصيل الإقليم").click();
+        await calendar.selectOption("gregorian");
+        await controls.getByText(/السنة المعروضة تقريبية/).waitFor();
+        await calendar.selectOption("hijri");
+        assert.equal(await input.inputValue(), "2");
+        await input.fill("4");
+        await apply.click();
+        await cards.getByText("لا توجد أحداث مؤرخة تطابق العرض الحالي.").waitFor();
+        assert.equal(await button(controls, "السنة التالية").isEnabled(), false);
+        await button(controls, "عرض بلا تاريخ").click();
+        assert.equal(await input.inputValue(), "");
+        assert.equal(await mode.inputValue(), "year-snapshot");
       } else {
         const hijrah = nameOf("event-hijrah-to-medina");
         const badr = nameOf("event-battle-of-badr");
         const uhud = nameOf("event-battle-of-uhud");
         await button(cards, hijrah).waitFor();
         assert.equal(await button(cards, hijrah).count(), 1);
-        await button(page, "طبقة المسارات").click();
+        await toggleRoutes();
         await countRoutes(2);
         await button(controls, "السنة التالية").click();
         await button(cards, badr).waitFor();
@@ -103,6 +123,7 @@ try {
         await controls.getByText(/السنة المعروضة تقريبية/).waitFor();
         await calendar.selectOption("hijri");
         assert.equal(await input.inputValue(), "3");
+        await openOptions();
         const people = page.locator(".map-journey-people");
         await people.locator("summary").click();
         const abuBakr = snapshot.dataset.collections.characters.find(person => person.id === "abu-bakr-al-siddiq");
@@ -110,11 +131,14 @@ try {
           await people.getByRole("checkbox", { name: person.name.ar, exact: true }).uncheck();
         }
         await countRoutes(1);
+        await openPeriod();
         await select("توثيق المسار").selectOption("documented");
         await countRoutes(0);
         await select("توثيق المسار").selectOption("");
-        await button(people, "تحديد جميع الشخصيات").click();
+        await openOptions();
         await people.locator("summary").click();
+        await button(people, "تحديد جميع الشخصيات").click();
+        await openPeriod();
         await select("فئة الحدث").selectOption("battle");
         assert.equal(await button(cards, hijrah).count(), 0);
         await button(cards, uhud).click();
@@ -131,7 +155,7 @@ try {
         await tray.locator("summary").click();
         await tray.getByRole("heading", { name: "أحداث غير مؤرخة" }).waitFor();
         await tray.getByRole("heading", { name: "مسارات غير مؤرخة" }).waitFor();
-        await button(page, "طبقة المسارات").click();
+        await toggleRoutes();
         await countRoutes(0);
         await input.fill("1");
         await apply.click();

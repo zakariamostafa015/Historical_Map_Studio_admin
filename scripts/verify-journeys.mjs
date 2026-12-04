@@ -1,4 +1,4 @@
-import { openAdminScope } from "./editorial-qa.mjs";
+import { openAdminScope, openEditorSection } from "./editorial-qa.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -8,6 +8,7 @@ import { join, resolve } from "node:path";
 const origin = process.argv[2] ?? "http://127.0.0.1:3000";
 assert.match(origin, /^http:\/\/127\.0\.0\.1:\d{4,5}$/);
 const bundled = process.argv.includes("--seed");
+const adminOnly = process.argv.includes("--admin-only");
 const evidence = join(process.env.STUDIO_JOURNEY_EVIDENCE ?? tmpdir(), "studio-phase-11-refinement", bundled ? "seed" : "atlas");
 await mkdir(evidence, { recursive: true });
 const require = createRequire(import.meta.url);
@@ -31,13 +32,24 @@ const demoLabel = "وضع تجربة الرحلات على الخريطة الم
 const previewLabel = "تشغيل مؤقت للمسارات في المعاينة";
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const controlsFor = page => page.getByRole("region", { name: play });
-const storyFor = page => page.getByRole("region", { name: "قصة الرحلات" });
+const storyFor = page => page.locator(".map-journey-story");
+const atlasPanel = page => page.locator(".atlas-panel");
+const periodControl = page => page.getByRole("button", { name: /^الخط الزمني والأقاليم/ });
+const periodFor = page => atlasPanel(page).locator(".map-timeline-controls");
+async function showAtlasPanel(page, name) {
+  const trigger = typeof name === "string" ? button(page, name) : periodControl(page);
+  if (await trigger.getAttribute("aria-expanded") !== "true") await trigger.click();
+}
+const showOptions = page => showAtlasPanel(page, "خيارات الرحلات");
+const showStory = page => showAtlasPanel(page, "قصة الرحلات");
+const showPeriod = page => showAtlasPanel(page);
+const camera = page => page.locator(".map-viewport").evaluate(map => [map.dataset.center, map.dataset.zoom, map.dataset.bearing]);
 const card = (story, id) => story.locator(`[data-journey-event="${id}"]`);
 const screenshot = (page, name) => page.screenshot({ path: join(evidence, name + ".png"), fullPage: true });
 const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
 
-async function open(width, reducedMotion, path, verify) {
-  const page = await browser.newPage({ viewport: { width, height: width === 1440 ? 900 : 844 },
+async function open(width, height, reducedMotion, path, verify, prepare) {
+  const page = await browser.newPage({ viewport: { width, height },
     locale: "ar", reducedMotion, isMobile: width < 500, hasTouch: width < 500 });
   page.setDefaultTimeout(18_000);
   const problems = [];
@@ -61,6 +73,7 @@ async function open(width, reducedMotion, path, verify) {
     };
   });
   try {
+    await prepare?.(page);
     assert.ok((await page.goto(origin + path, { waitUntil: "domcontentloaded", timeout: 90_000 }))?.ok());
     assert.equal(page.url(), origin + path);
     assert.match(await page.title(), /\S/);
@@ -125,26 +138,35 @@ function lengthFor(features, routeId) {
 }
 
 async function checkYearProgress(page, filters, controls, story) {
-  await controls.getByLabel("السرعة").selectOption("2");
+  await showOptions(page);
+  await atlasPanel(page).getByLabel("السرعة").selectOption("2");
+  await showStory(page);
   await button(controls, resume).click();
   await controls.getByRole("slider").fill("99.9");
   await card(story, "event-battle-of-badr").waitFor();
   await page.waitForFunction(() => window.routeFrame.some(feature => feature.properties.journeyState === "completed"));
   await card(story, "event-battle-of-uhud").waitFor();
-  await button(controls, finish).click();
+  await showOptions(page);
+  await button(atlasPanel(page), finish).click();
+  await showPeriod(page);
   await filters.getByRole("combobox", { name: "عرض الخط الزمني", exact: true }).selectOption("year-snapshot");
   await setYear(filters, 2);
   await button(controls, play).click();
+  await showStory(page);
   await card(story, "event-battle-of-badr").waitFor();
   await page.waitForFunction(() => window.routeFrame.length === 0);
+  await showPeriod(page);
   await setYear(filters, 1);
-  await button(controls, "إعادة عرض السنة").click();
+  await showOptions(page);
+  await button(atlasPanel(page), "إعادة عرض السنة").click();
   await controls.getByRole("slider").fill("99.9");
   await button(controls, resume).waitFor();
+  await showPeriod(page);
   assert.equal(await filters.getByLabel("السنة", { exact: true }).inputValue(), "1");
   if (!bundled) {
     await setYear(filters, 4);
     await button(controls, play).click();
+    await showStory(page);
     await story.getByText("لا توجد أحداث مؤرخة تطابق هذه السنة.").waitFor();
     await page.waitForFunction(() => document.querySelector(".map-timeline-year input").value === "5");
   }
@@ -154,7 +176,8 @@ async function checkFollow(page, controls, slider) {
   const viewport = page.locator(".map-viewport");
   await slider.fill("10");
   const before = await viewport.getAttribute("data-center");
-  const follow = controls.getByRole("combobox", { name: "متابعة شخصية", exact: true });
+  await showOptions(page);
+  const follow = atlasPanel(page).getByRole("combobox", { name: "متابعة شخصية", exact: true });
   assert.equal(await follow.inputValue(), "");
   await follow.selectOption(prophetPerson);
   await button(controls, resume).click();
@@ -162,27 +185,28 @@ async function checkFollow(page, controls, slider) {
   const zoom = page.locator(".maplibregl-ctrl-zoom-in");
   const beforeZoom = Number(await viewport.getAttribute("data-zoom"));
   await zoom.click();
-  await button(controls, "استئناف متابعة الخريطة").waitFor();
+  await button(atlasPanel(page), "استئناف متابعة الخريطة").waitFor();
   await page.waitForFunction(previous => Number(document.querySelector(".map-viewport").dataset.zoom) > previous, beforeZoom);
   await follow.selectOption("");
   await button(controls, pause).click();
 }
 
 async function publicPlayback(page) {
+  await showOptions(page);
   await chooseDemo(page);
   const controls = controlsFor(page);
   const story = storyFor(page);
-  const filters = page.locator(".map-region-filters");
-  await filters.locator("summary").click();
+  const filters = periodFor(page);
+  await showPeriod(page);
   await setYear(filters, 1);
-  await filters.locator("summary").click();
-  const selector = controls.locator(".map-journey-people");
+  await showOptions(page);
+  const selector = atlasPanel(page).locator(".map-journey-people");
   await selector.locator("summary").click();
   for (const person of people.filter(person => ![prophetPerson, abuBakrPerson].includes(person.id))) {
     await selector.getByRole("checkbox", { name: person.name.ar, exact: true }).uncheck();
   }
   await selector.locator("summary").click();
-  await controls.getByLabel("السرعة").selectOption("0.5");
+  await atlasPanel(page).getByLabel("السرعة").selectOption("0.5");
   const start = button(controls, play);
   if (page.viewportSize().width < 500) await start.tap(); else await start.press("Enter");
   await markers(page, 2);
@@ -204,6 +228,8 @@ async function publicPlayback(page) {
   await slider.fill("9");
   await page.waitForFunction(() => window.routeFrame.filter(feature => feature.geometry.type === "LineString").length === 2);
   assert.deepEqual(await frame(page), early);
+  await showStory(page);
+  await card(story, "event-hijrah-to-medina").waitFor();
   assert.equal(await card(story, "event-hijrah-to-medina").count(), 1);
   await story.getByText(/مسار تصوري للتوضيح/).waitFor();
 
@@ -228,6 +254,7 @@ async function publicPlayback(page) {
   await page.waitForFunction(() => document.activeElement?.textContent?.trim() === "تفاصيل الحدث ومصادره");
 
   if (page.viewportSize().width === 1440) {
+    await verifyTravelerFit(page);
     await checkFollow(page, controls, slider);
     await button(controls, resume).click();
     await slider.scrollIntoViewIfNeeded();
@@ -240,10 +267,10 @@ async function publicPlayback(page) {
     await page.locator('[data-journey-status="playing"]').waitFor();
     await button(controls, pause).click();
   }
-  await filters.locator("summary").click();
   await checkYearProgress(page, filters, controls, story);
   if (!bundled) {
     await page.reload({ waitUntil: "domcontentloaded" });
+    await showOptions(page);
     const demo = page.getByRole("checkbox", { name: demoLabel, exact: true });
     await demo.waitFor();
     assert.equal(await demo.isChecked(), false);
@@ -251,31 +278,120 @@ async function publicPlayback(page) {
 }
 
 async function reducedPlayback(page) {
+  await showOptions(page);
   await chooseDemo(page);
-  const filters = page.locator(".map-region-filters");
-  await filters.locator("summary").click();
+  const filters = periodFor(page);
+  await showPeriod(page);
   await setYear(filters, 1);
   const controls = controlsFor(page);
   const story = storyFor(page);
-  await controls.getByLabel("السرعة").selectOption("0.5");
+  await showOptions(page);
+  await atlasPanel(page).getByLabel("السرعة").selectOption("0.5");
   await button(controls, play).click();
+  assert.equal(await atlasPanel(page).getByRole("combobox", { name: "متابعة شخصية", exact: true }).count(), 0);
+  await showStory(page);
   await card(story, "event-hijrah-to-medina").waitFor();
   await page.waitForFunction(() => window.routeFrame.filter(feature => feature.geometry.type === "LineString").length === 5);
   await markers(page, 0);
   assert.equal(await controls.getByRole("slider").count(), 0);
-  assert.equal(await controls.getByRole("combobox", { name: "متابعة شخصية", exact: true }).count(), 0);
   await button(controls, "الخطوة التالية").press("Enter");
   const stop = story.locator("[data-journey-stop]");
   await stop.waitFor();
   await stop.getByText("مصادر المحطة", { exact: true }).click();
   assert.ok(await stop.locator("details[open]").isVisible());
   await screenshot(page, "reduced-" + page.viewportSize().width);
-  await button(controls, finish).click();
+  await showOptions(page);
+  await button(atlasPanel(page), finish).click();
+  await showPeriod(page);
   const calendar = filters.getByRole("combobox", { name: "التقويم", exact: true });
   await calendar.selectOption("gregorian");
   await button(controls, play).click();
   await calendar.selectOption("hijri");
   assert.equal(await filters.getByLabel("السنة", { exact: true }).inputValue(), "1");
+}
+
+async function verifyTravelerFit(page, { admin = false } = {}) {
+  const controls = controlsFor(page);
+  const story = storyFor(page);
+  const viewport = page.locator(".map-viewport");
+  const map = viewport.locator("canvas.maplibregl-canvas");
+  const traveler = story.getByLabel("الشخصية في القصة");
+  const other = async () => (await traveler.inputValue()) === prophetPerson ? abuBakrPerson : prophetPerson;
+  const slider = controls.getByRole("slider");
+  const progress = await slider.inputValue();
+  await map.press("+");
+  await map.press("ArrowRight");
+  await page.waitForTimeout(360);
+  const before = await camera(page);
+  const selected = await other();
+  await traveler.focus();
+  await traveler.selectOption(selected);
+  await page.waitForFunction(center => document.querySelector(".map-viewport").dataset.center !== center, before[0]);
+  await page.waitForTimeout(360);
+  const fitted = await camera(page);
+  assert.equal(fitted[2], before[2], "Traveler fit preserves bearing");
+  assert.equal(await slider.inputValue(), progress, "Traveler fit preserves playhead");
+  assert.ok(await traveler.evaluate(control => control === document.activeElement));
+
+  await slider.fill("30");
+  await page.waitForTimeout(340);
+  assert.deepEqual(await camera(page), fitted, "Story sampling leaves the fitted camera alone");
+  if (admin) return;
+
+  await traveler.selectOption(await other());
+  const zoom = viewport.locator(".maplibregl-ctrl-zoom-in");
+  await zoom.click();
+  await page.waitForTimeout(360);
+  const manual = await camera(page);
+  assert.ok(Number(manual[1]) > Number(fitted[1]), "Manual zoom takes over from framing");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await slider.waitFor({ state: "detached" });
+  await button(controls, "الخطوة التالية").waitFor();
+  await markers(page, 0);
+  await traveler.selectOption(await other());
+  await page.waitForFunction(center => document.querySelector(".map-viewport").dataset.center !== center, manual[0]);
+  const staticView = await camera(page);
+  await button(controls, "الخطوة التالية").click();
+  await page.waitForTimeout(120);
+  assert.deepEqual(await camera(page), staticView, "Reduced motion steps leave the camera alone");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await slider.waitFor();
+  await slider.fill(progress);
+}
+
+async function knownLocationFallback(page) {
+  await showPeriod(page);
+  await setYear(periodFor(page), 1);
+  const controls = controlsFor(page);
+  await button(controls, play).click();
+  await button(controls, pause).click();
+  await showStory(page);
+  const story = storyFor(page);
+  const traveler = story.getByLabel("الشخصية في القصة");
+  if (await traveler.inputValue() === abuBakrPerson) await traveler.selectOption(prophetPerson);
+  const before = await camera(page);
+  await traveler.selectOption(abuBakrPerson);
+  const locate = button(story, "ملاءمة المواقع المعروفة على الخريطة");
+  await locate.waitFor();
+  assert.deepEqual(await camera(page), before, "Selecting a stops-only traveler leaves the camera in place");
+  await story.getByText("مراحل الرحلة", { exact: true }).click();
+  await story.locator("[data-journey-segment-state=gap]").first().waitFor();
+  assert.equal((await frame(page)).filter(feature => feature.properties.routeId === abuBakr).length, 0);
+  await locate.click();
+  await page.waitForFunction(center => document.querySelector(".map-viewport").dataset.center !== center, before[0]);
+  await screenshot(page, "known-location-fit");
+}
+
+async function serveUndrawnFixture(page) {
+  const fixture = structuredClone(snapshot);
+  for (const segment of fixture.dataset.collections["route-segments"].filter(leg => leg.routeId === abuBakr)) {
+    segment.status = "undrawn";
+    segment.geometry = null;
+    segment.waypointIds = [];
+    delete segment.sharedLegId;
+    delete segment.sharedDirection;
+  }
+  await page.route("**/api/studio-data?snapshot=published", route => route.fulfill({ json: fixture }));
 }
 
 async function adminPreview(page) {
@@ -288,8 +404,10 @@ async function adminPreview(page) {
     return;
   }
   await records.getByText("هجرة النبي ﷺ", { exact: true }).click();
+  await openEditorSection(page.locator("#admin-inspector"), "الأدلة وطريقة العرض");
   const animation = page.getByRole("checkbox", { name: "السماح بتشغيل المسار في الخط الزمني" });
   assert.equal(await animation.isChecked(), false);
+  await controlsFor(page).locator(".map-journey-settings > summary").click();
   assert.equal(await temporary.isChecked(), false);
   await temporary.check();
   const filters = page.locator(".admin-journey-filters");
@@ -307,23 +425,30 @@ async function adminPreview(page) {
     await controls.getByRole("slider").fill("40");
     await page.waitForFunction(() => window.routeFrame.filter(feature => feature.geometry.type === "LineString").length === 4);
     assertAligned(await frame(page), [prophet, abuBakr]);
+    if (index === 0) await verifyTravelerFit(page, { admin: true });
     await screenshot(page, "admin-snapshot-" + index);
   }
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.locator("[data-raster-status=ready]").waitFor();
   await openAdminScope(page, "routes", { actions: true });
   await button(records, "أدوات المسارات").click();
+  await controlsFor(page).locator(".map-journey-settings > summary").click();
   await temporary.waitFor();
   assert.equal(await temporary.isChecked(), false);
 }
 
 try {
-  for (const width of [1440, 390, 320]) {
-    await open(width, "no-preference", "/", publicPlayback);
-    await open(width, "reduce", "/", reducedPlayback);
+  const sizes = [[1440, 900], [768, 1024], [390, 844], [320, 640]];
+  for (const [width, height] of adminOnly ? [] : sizes) {
+    await open(width, height, "no-preference", "/", publicPlayback);
+    await open(width, height, "reduce", "/", reducedPlayback);
     console.log(`${bundled ? "Bundled playback" : "Local demo"} passed at ${width}px with and without reduced motion`);
   }
-  await open(1440, "no-preference", "/admin", adminPreview);
+  if (bundled && !adminOnly) {
+    await open(390, 844, "reduce", "/", knownLocationFallback, serveUndrawnFixture);
+    console.log("Stops-only geometry keeps the camera until the known-location fit is requested");
+  }
+  await open(1440, 900, "no-preference", "/admin", adminPreview);
   console.log(bundled ? "Production admin override is absent" : "Temporary admin playback passed in all three snapshots and reset on reload");
   console.log(`Screenshots: ${evidence}`);
 } finally {
