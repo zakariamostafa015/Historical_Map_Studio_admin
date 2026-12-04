@@ -6,9 +6,16 @@
 | --- | --- |
 | Docs-only setup | Approved by the owner on 2026-12-01. Verified and ready for manual PR handoff. |
 | Accepted foundation | [UI-02 · Shared design system and shell](phases/phase-02.md). Accepted by the owner on 2026-12-02. |
-| Current phase | [UI-05 · Record editing and map handoffs](phases/phase-05.md). Ready for the owner-managed PR. |
-| Next phase | UI-06 awaits UI-05 acceptance and separate authorization. |
+| Previous phase | [UI-05 · Record editing and map handoffs](phases/phase-05.md). Accepted by the owner on 2026-12-03. |
+| Current phase | [UI-06 · Drafts, review, comparison, and publishing](phases/phase-06.md). Approved on 2026-12-03. Ready for manual PR. |
+| Next phase | UI-07 awaits UI-06 acceptance and separate authorization. |
 | Original roadmap | Phase 13 accepted by the owner. Phase 14 paused until explicit authorization. |
+
+## UI-05 backlog
+
+- Intermittent coincident-point chooser case. The legacy Location verifier can open one location directly when it expects a chooser. The UI-04 baseline reproduced it. [UI-05 evidence](UI-05-REVIEW.md)
+- Narrow editor layout concerns remain open for later review on small screens and with enlarged Arabic text.
+- Physical-device and manual screen-reader verification for UI-05 remain outstanding.
 
 ## Setup log
 
@@ -53,16 +60,19 @@ Use `Awaiting approval`, `In progress`, `Blocked`, `Ready for manual PR`, or `Ac
 | 2026-12-02 | UI-04-T02 | Added scoped search across 21 collections and linked relationship results to their editor rows. | Pinned type check passed after the search and focus integration. | Verify Arabic, English, ID, filtered, shared and parentless cases in the browser. |
 | 2026-12-02 | UI-04-T03 | Kept unfinished editors and geometry in record-keyed sessions and applied resumed edits through existing validation. | The desktop and three compact navigation checks passed, including camera identity, candidate scope, two unfinished editors, and map drawing handoff. | Run the shared-edit overlap check and final production regressions. |
 | 2026-12-02 | UI-04 verification and handoff | Completed the application gates, four-width Chromium matrix, local publication and rollback, browser proposal payload checks, and shared public-map regressions. | 68 tests passed and 83 protected hashes matched. Chromium cancelled disk writes even on the plain-text control. [Evidence and staging notes](UI-04-REVIEW.md). | Keep the 209 KB → 465 KB terrain transfer increase, physical devices, manual screen reader, and verification of saving a proposal file to disk in the backlog. UI-05 awaits acceptance and separate approval. |
-
 | 2026-12-02 | UI-04 acceptance and UI-05 entry | Owner accepted UI-04 and approved the seven-task UI-05 plan, including required and optional section summaries, Advanced controls, and exact editor return. | Captured the UI-04 source baseline in a disposable copy and recorded 83 protected-file digests. | Finish UI-05 and stop at the owner-managed PR handoff. |
-
 | 2026-12-02 | UI-05-T01 | Added Location task sections, section summaries, claim search, and guided date controls. | Pinned typecheck passed. | Verify exact error focus and incomplete inputs with the browser gate. |
-
 | 2026-12-02 | UI-05-T02 | Grouped Region periods, names, boundaries and evidence. Added explicit map apply/cancel and return context. | Pinned typecheck queued with the integrated editor. | Exercise region and location capture in the disposable workspace. |
 | 2026-12-02 | UI-05-T03 | Grouped Character and Event tasks, added Arabic role summaries and linking back to the parent editor. | Pinned typecheck passed before catalogue changes. | Check exact section, scroll and focus on related-record return. |
 | 2026-12-02 | UI-05-T04 | Grouped routes and kept leg choice with the parked draft. Added named shared origins and geometry apply/cancel. | Pinned typecheck passed before catalogue changes. | Verify route operations and shared-origin overlaps. |
 | 2026-12-02 | UI-05-T05 | Grouped evidence catalogue fields and displayed readable citation uses alongside exact relinking keys. | Integrated typecheck queued. | Verify replacement and search by claim, locator, title and context. |
 | 2026-12-02 | UI-05-T06 | Grouped appearance and atlas controls, added Advanced IDs, and tied saved preview availability to the local draft. | Integrated typecheck passed. | Run appearance, preview and production proposal regressions. |
 | 2026-12-03 | UI-05-T07 | Verified the application gate and browser flows, captured 20 matched editor screenshot pairs, and prepared the owner-managed handoff. | 68 tests passed, all 83 protected hashes matched, and the four-width editor, navigation, and production checks passed. [Verification and staging notes](UI-05-REVIEW.md) | Manual screen reader, physical devices, and the inherited coincident-point chooser case are recorded in the handoff. UI-06 awaits separate approval. |
+| 2026-12-03 | UI-05 acceptance and UI-06 entry | Owner accepted UI-05 and approved all four UI-06 tasks, with clear summary counts, relationship impact, and revision-specific action consequences. | Captured the UI-05 source in a disposable workspace and recorded the protected-file digests. | Keep the UI-05 backlog open and stop at the UI-06 manual PR handoff. |
+| 2026-12-03 | UI-06-T01 | Added a review overview with active snapshot, saved and published revisions, change counts, outstanding approvals, and publication blockers. Added the selected revision to the map preview. | Source checks complete. Browser and application gates run against the integrated phase. | Reuse this overview as the entry point for comparison and decision recovery. |
+| 2026-12-03 | UI-06-T02 | Added readable snapshot pairs, labeled changed fields, side-specific claims and locators, exact records, and named deletion and shared-route impact. | Compared the rendering paths with the existing diff, reference, evidence, and shared-leg helpers. Integrated browser verification pending. | Verify matching before-and-after evidence at the four widths. |
+| 2026-12-03 | UI-06-T03 | Integrated saved revision comparisons with review decisions and actionable blockers. Added the draft and public revision to publication guidance and confirmation. | Existing review targets, approval prerequisites and publication action guards are reused. End-to-end verification pending. | Verify rejection, stale decisions, and publication snapshots. |
+| 2026-12-03 | UI-06-T04 | Added separate revision consequences for draft and publication restore, conflict recovery, import, merge, and bulk visibility. Kept the completeness links and added return to the review context. | Existing operation handlers and confirmations remain the persistence entry points. Integrated verification pending. | Run the disposable workflow matrix and prepare the owner-managed handoff. |
+| 2026-12-03 | UI-06 verification and handoff | Completed all four tasks and stopped at the owner-managed PR checkpoint. | 68 tests, all pinned application gates, twelve matched screenshot pairs, four-width browser and proposal checks, the disposable editorial walkthrough, and 84 protected hashes passed. Narrator verified the expanded review disclosure. [Review and staging notes](UI-06-REVIEW.md) | Physical devices and Arabic voice quality remain open. UI-07 awaits separate authorization. |
 
 At handoff, link the phase file, local test and screenshot evidence, and any blocked or unverified environments. Record the owner's PR link and acceptance date when supplied. The owner performs all Git and GitHub actions. The new shared `AGENTS.md` needs explicit force-staging and the updated `AGENT.md` remains local unless the owner chooses to share it. [Manual staging details](MASTER_PLAN.md#manual-staging-for-the-setup)

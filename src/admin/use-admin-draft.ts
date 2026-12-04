@@ -224,7 +224,8 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
     if (!draft.data || !writable || working || conflict || !savedChanges.length || publicationBlockers.length ||
       !evidence || evidence.regions.length || evidence.workbench.length || evidence.locations.length || evidence.routes.length ||
       pendingReviews || locked.current) return;
-    if (!window.confirm("هل تريد نشر المسودة المحفوظة في مساحة العمل المحلية؟")) return;
+    if (!window.confirm("نشر المسودة " + draft.data.revision + " على الخريطة العامة المحلية بدل المراجعة " +
+      published.data?.revision + "؟ ستبقى المسودة المحفوظة متاحة.")) return;
     const baseRevision = draft.data.workspaceRevision;
     await perform(async () => {
       const saved = await studio.mutate({ operation: "publish", baseRevision, appearanceOnly: publishingAppearance ? true : undefined });
@@ -280,7 +281,8 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   async function restoreDraft(draftRevision: number) {
     if (!reviewEnabled || !draft.data || draftRevision >= draft.data.revision ||
-        !window.confirm("استعادة هذه النسخة إلى مسودة جديدة؟ ستبقى النسخة الحالية في سجل الاستعادة.")) return;
+        !window.confirm("استعادة محتوى المسودة " + draftRevision + " في مراجعة جديدة؟ ستبقى المسودة " +
+          draft.data.revision + " في سجل الاستعادة وتظل النسخة المنشورة كما هي.")) return;
     const baseRevision = draft.data.workspaceRevision;
     await perform(async () => {
       const saved = await studio.mutate({ operation: "rollback", baseRevision, draftRevision });
@@ -300,7 +302,8 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   async function rollbackPublication() {
     if (!draft.data || !writable || working || conflict || rollbackTarget === undefined || locked.current) return;
-    if (!window.confirm("هل تريد استعادة النسخة المنشورة السابقة؟ ستبقى المسودة المحفوظة متاحة.")) return;
+    if (!window.confirm("استعادة محتوى النسخة المنشورة " + rollbackTarget + " بدل المراجعة " + published.data?.revision +
+      "؟ ستبقى المسودة المحفوظة " + draft.data.revision + " متاحة.")) return;
     const baseRevision = draft.data.workspaceRevision;
     await perform(async () => {
       const saved = await studio.mutate({ operation: "rollback-publication", baseRevision, publishedRevision: rollbackTarget });
@@ -345,7 +348,9 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
 
   async function discard() {
     if (!session.current || locked.current) return;
-    if (!await session.current.discard(() => window.confirm("هل تريد تجاهل التعديلات غير المحفوظة؟"))) return;
+    const preserved = conflict && conflict !== "stale" ? conflict.draft : confirmed;
+    if (!await session.current.discard(() => window.confirm("تجاهل التعديلات غير المحفوظة؟ ستبقى " +
+      (writable ? "المسودة المحفوظة " : "النسخة المنشورة ") + preserved?.revision + " متاحة."))) return;
     setWorking(null);
     attachSession(null);
     if (conflict && conflict !== "stale") acceptLatest(conflict);

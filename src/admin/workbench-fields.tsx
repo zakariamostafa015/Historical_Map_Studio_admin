@@ -5,6 +5,7 @@ import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { CitationChoices } from "./location-evidence";
 import { LocationDateFields } from "./location-date";
 import { OptionsField } from "./record-reference";
+import { roleLabels } from "./record-roles";
 
 type Localized = { ar: string; en?: string };
 export { OptionsField, ReferenceField } from "./record-reference";
@@ -55,13 +56,6 @@ export function MediaChoices({ dataset, value, onChange }: {
 
 type Relation = Pick<StudioRecord<"event-participants">, "id" | "role" | "citationIds">;
 
-const roleLabels: Record<string, string> = {
-  "present-at-badr": "حضر بدرًا", commander: "قائد", combatant: "مقاتل", "travel-companion": "رفيق الرحلة",
-  provisioning: "تجهيز المؤن", traveler: "مسافر", narrator: "راوٍ", scribe: "كاتب السجل", site: "موضع الحدث",
-  departure: "موضع الانطلاق", destination: "الوجهة", "attested-stop": "محطة موثقة", "primary-site": "الموضع الرئيس",
-  "associated-site": "موضع مرتبط", "reported-site": "موضع مروي", "attested-presence": "وجود موثق بالموقع",
-  arrival: "وصل إلى الموقع", associated: "ارتباط بالموقع",
-};
 const rolesByCollection = {
   "event-participants": ["present-at-badr", "commander", "combatant", "travel-companion", "provisioning", "traveler", "narrator", "scribe"],
   "event-locations": ["site", "departure", "destination", "attested-stop", "primary-site", "associated-site", "reported-site"],

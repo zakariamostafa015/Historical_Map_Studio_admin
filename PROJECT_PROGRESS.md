@@ -3,7 +3,7 @@
 Original Phase 13 — Performance, Offline Strategy, UX and Accessibility Polish (accepted).
 The original roadmap has 16 phases. Phases 00–13 were accepted by the owner. Original Phase 14 is paused.
 
-The owner accepted UI-04 and approved [UI-05 · Record editing and map handoffs](docs/ui-redesign/phases/phase-05.md) on 2026-12-02. See the [UI-05 handoff](docs/ui-redesign/UI-05-REVIEW.md) and [UI progress tracker](docs/ui-redesign/PROGRESS.md) for verification, screenshots, and the owner-managed PR checkpoint.
+The owner accepted UI-05 and authorized [UI-06 · Drafts, review, comparison, and publishing](docs/ui-redesign/phases/phase-06.md) on 2026-12-03. UI-06 is ready for the owner-managed PR. The five pinned gates, disposable editorial transitions, and four-width browser checks passed. Captured twelve matched screenshot pairs and verified 84 protected-file digests. Physical-device checks remain open. [UI-06 handoff](docs/ui-redesign/UI-06-REVIEW.md) · [Redesign progress and backlog](docs/ui-redesign/PROGRESS.md)
 The user owns all Git and GitHub operations.
 
 ## Phase 13 — Performance, Offline Strategy, UX and Accessibility Polish

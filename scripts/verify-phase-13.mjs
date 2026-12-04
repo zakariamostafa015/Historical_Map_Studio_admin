@@ -367,7 +367,7 @@ async function verifyEditorial() {
     const queue = panel.getByRole("region", { name: "المراجعة التحريرية" });
     await queue.getByLabel("اسم المراجع").fill("مراجع اختبار المرحلة");
     const item = queue.locator("[data-review-status=draft]");
-    await item.locator(":scope > summary").click();
+    if (await item.getAttribute("open") === null) await item.locator(":scope > summary").click();
     await button(queue, "إرسال للمراجعة").click();
     await queue.locator("[data-review-status=in-review]").waitFor();
     assert.equal(await button(panel, "نشر المسودة").isDisabled(), true);
