@@ -37,7 +37,7 @@ export function createRouteLayers(map: MapLibreMap) {
           "line-sort-key": ["case", ["==", ["get", "journeyState"], "drawing"], 2, ["get", "selected"], 1, 0] },
         paint: { "line-offset": ["get", "offset"],
           "line-color": casing ? ["case", ["==", ["get", "journeyState"], "drawing"], "#243b30", "#ffffef"] : ["get", "color"],
-          "line-width": ["case", ["==", ["get", "journeyState"], "drawing"], casing ? 10.5 : 6,
+          "line-width": ["case", ["==", ["get", "journeyState"], "drawing"], casing ? 10.5 : 5.5,
             ["get", "selected"], casing ? 7 : 4.5, casing ? 5 : 3],
           "line-opacity": ["case", ["==", ["get", "journeyState"], "completed"], 0.78, 1],
           ...(dash ? { "line-dasharray": dash } : {}) },
@@ -50,7 +50,7 @@ export function createRouteLayers(map: MapLibreMap) {
       "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": 1,
       "icon-rotation-alignment": "map", "icon-pitch-alignment": "map", "icon-rotate": ["get", "bearing"],
       "icon-offset": ["get", "iconOffset"] },
-    paint: { "icon-color": ["get", "color"], "icon-halo-color": "#fffdfa", "icon-halo-width": 2 } });
+    paint: { "icon-color": ["get", "color"], "icon-halo-color": "#fffdfa", "icon-halo-width": 2.5 } });
   return {
     setData: (data: RouteMapData) => (map.getSource(sourceId) as GeoJSONSource).setData(data),
     raiseMarkers: () => map.moveLayer(markerLayer),

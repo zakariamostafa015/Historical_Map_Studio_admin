@@ -152,12 +152,29 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     raf = requestAnimationFrame(tick);
   }
 
+  function focusLines(routeId: string, showIllustrative: boolean, staticTraces: boolean) {
+    if (!plan || !lines || routeHidden(routeId)) return [];
+    const track = plan.tracks.find(candidate => candidate.route.id === routeId);
+    const drawable = new Set(track?.stages.filter(stage => stage.kind === "draw").map(stage => stage.segmentId));
+    const staticTrace = staticTraces || plan.staticRouteIds.has(routeId);
+    return lines.features.filter(line => line.properties.routeId === routeId &&
+      (showIllustrative || line.properties.confidence !== "illustrative") && (staticTrace || drawable.has(String(line.id))));
+  }
+
   return {
     calendar, bounds,
     index, people, dataset, preview,
     getSnapshot: () => snapshot,
     getServerSnapshot: () => initial,
     getFrame: () => frame,
+    getRouteFocusPoints(routeId: string, showIllustrative: boolean) {
+      return focusLines(routeId, showIllustrative, reducedMotion)
+        .flatMap(line => (line.geometry.coordinates as Position[]).filter(inLocationMap));
+    },
+    hasRouteFocusPoints(routeId: string, showIllustrative: boolean, staticTraces: boolean) {
+      return focusLines(routeId, showIllustrative, staticTraces)
+        .some(line => (line.geometry.coordinates as Position[]).some(inLocationMap));
+    },
     subscribe(listener: () => void) { views.add(listener); return () => { views.delete(listener); }; },
     subscribeFrame(listener: () => void) { frames.add(listener); return () => { frames.delete(listener); }; },
     start(year: number, replay: boolean, setYear: (year: HistoricalYear) => void) {

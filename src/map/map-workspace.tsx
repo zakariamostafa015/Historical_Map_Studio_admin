@@ -21,6 +21,7 @@ import { illustrativeRouteWarning } from "../domain/routes";
 import type { AtlasCamera } from "../domain/atlas-display";
 import { emptyRouteLines, type RouteHandle, type RouteLines } from "./route-features";
 import type { JourneyPlayback } from "./journey-playback";
+import { JourneyMapFocusContext, type JourneyFocusRequest } from "./journey-map-focus";
 import { loadLocationPanels } from "./load-public-panels";
 
 const LocationList = lazy(() => loadLocationPanels().then(module => ({ default: module.LocationList })));
@@ -359,6 +360,21 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   }, [mapState, loadedMap, routeFocus]);
 
   const ready = mapState === "ready";
+  const canFrameJourney = ready && !capture && !!playback;
+  const requestJourneyFocus = useCallback((request: JourneyFocusRequest) => {
+    if (!canFrameJourney || !loadedMap || request.playback !== playback) return;
+    loadedMap.cancelJourneyFit();
+    playback.suspendFollow();
+    const points = request.kind === "locations" ? request.points
+      : showRoutes && request.routeId ? playback.getRouteFocusPoints(request.routeId, showIllustrative) : [];
+    if (points.length) loadedMap.fitJourney(points, container.current?.closest(".atlas-stage")
+      ?.querySelector(".atlas-panel:not([hidden])")?.getBoundingClientRect());
+  }, [canFrameJourney, loadedMap, playback, showRoutes, showIllustrative]);
+  const journeyMapFocus = useMemo(() => ({ ready: canFrameJourney, showRoutes, showIllustrative, requestFocus: requestJourneyFocus }),
+    [canFrameJourney, showRoutes, showIllustrative, requestJourneyFocus]);
+  useEffect(() => {
+    if (canFrameJourney) return () => loadedMap?.cancelJourneyFit();
+  }, [canFrameJourney, loadedMap, playback]);
   const failed = mapState === "failed";
   const rasterFailed = rasterStatus === "partial" || rasterStatus === "unavailable";
   const source = basemaps[mode];
@@ -555,7 +571,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
     </div>
   );
 
-  if (publicLayout) return publicLayout.render({
+  if (publicLayout) return <JourneyMapFocusContext value={journeyMapFocus}>{publicLayout.render({
     viewport,
     settings: <>{viewControls}{referenceSearch}{coordinatesBar}{feedback}</>,
     status: !failed && rasterStatus !== "ready" && (
@@ -574,7 +590,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
     </Suspense>,
     locationChoices: Array.isArray(choiceIds) && choiceIds.length > 0 ? locationChoices : null,
     clearLocationChoices: () => setChoiceIds([]),
-  });
+  })}</JourneyMapFocusContext>;
 
   return <>
     {viewControls}
@@ -589,7 +605,9 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
       </div>
     )}
     <div className="map-journey-container">
-      <div className="map-journey-layout">{viewport}{journeyStory}</div>
+      <div className="map-journey-layout">{viewport}
+        <JourneyMapFocusContext value={journeyMapFocus}>{journeyStory}</JourneyMapFocusContext>
+      </div>
     </div>
     {feedback}
     {coordinatesBar}

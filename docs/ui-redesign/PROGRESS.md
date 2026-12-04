@@ -7,8 +7,8 @@
 | Docs-only setup | Approved by the owner on 2026-12-01. Verified and ready for manual PR handoff. |
 | Accepted foundation | [UI-02 · Shared design system and shell](phases/phase-02.md). Accepted by the owner on 2026-12-02. |
 | Previous phase | [UI-05 · Record editing and map handoffs](phases/phase-05.md). Accepted by the owner on 2026-12-03. |
-| Current phase | [UI-06 · Drafts, review, comparison, and publishing](phases/phase-06.md). Approved on 2026-12-03. Ready for manual PR. |
-| Next phase | UI-07 awaits UI-06 acceptance and separate authorization. |
+| Most recently accepted | [UI-06 · Drafts, review, comparison, and publishing](phases/phase-06.md). Accepted by the owner on 2026-12-04. |
+| Current phase | [UI-07 · Historical periods, journey stages, and motion](phases/phase-07.md). Approved by the owner on 2026-12-04. Ready for manual PR. |
 | Original roadmap | Phase 13 accepted by the owner. Phase 14 paused until explicit authorization. |
 
 ## UI-05 backlog
@@ -16,6 +16,10 @@
 - Intermittent coincident-point chooser case. The legacy Location verifier can open one location directly when it expects a chooser. The UI-04 baseline reproduced it. [UI-05 evidence](UI-05-REVIEW.md)
 - Narrow editor layout concerns remain open for later review on small screens and with enlarged Arabic text.
 - Physical-device and manual screen-reader verification for UI-05 remain outstanding.
+
+## Editorial review backlog
+
+- Allow detailed editorial comparisons to open in an expanded review workspace while preserving the map camera, layers, and selection.
 
 ## Setup log
 
@@ -74,5 +78,10 @@ Use `Awaiting approval`, `In progress`, `Blocked`, `Ready for manual PR`, or `Ac
 | 2026-12-03 | UI-06-T03 | Integrated saved revision comparisons with review decisions and actionable blockers. Added the draft and public revision to publication guidance and confirmation. | Existing review targets, approval prerequisites and publication action guards are reused. End-to-end verification pending. | Verify rejection, stale decisions, and publication snapshots. |
 | 2026-12-03 | UI-06-T04 | Added separate revision consequences for draft and publication restore, conflict recovery, import, merge, and bulk visibility. Kept the completeness links and added return to the review context. | Existing operation handlers and confirmations remain the persistence entry points. Integrated verification pending. | Run the disposable workflow matrix and prepare the owner-managed handoff. |
 | 2026-12-03 | UI-06 verification and handoff | Completed all four tasks and stopped at the owner-managed PR checkpoint. | 68 tests, all pinned application gates, twelve matched screenshot pairs, four-width browser and proposal checks, the disposable editorial walkthrough, and 84 protected hashes passed. Narrator verified the expanded review disclosure. [Review and staging notes](UI-06-REVIEW.md) | Physical devices and Arabic voice quality remain open. UI-07 awaits separate authorization. |
+| 2026-12-04 | UI-06 acceptance and UI-07 entry | Owner accepted UI-06 and approved the UI-07 public and Admin preview plan. | Pre-change production build and protected-file inventory captured for comparison. | Complete UI-07-T01–T04 and stop at the local handoff. |
+| 2026-12-04 | UI-07-T01 | Grouped era, calendar and year controls, undated reset, display mode, and result context in the Period panel. | Existing anchor, filter, and result helpers are reused. | Run the production timeline checks. |
+| 2026-12-04 | UI-07-T02 | Added stage steps to the shared transport and reorganized the story around the journey, stops, events, gaps, and evidence. | Existing timeline and route playback data drive both presentations. | Verify shared traces, stop evidence, and the no-trace story. |
+| 2026-12-04 | UI-07-T03 | Added one-shot traveler framing and known-location fit to the shared public and Admin story. | Map transitions follow the system motion preference and are interruptible. | Verify both previews, follow, and the responsive layout. |
+| 2026-12-04 | UI-07-T04 | Verified the public atlas and all three Admin preview modes and prepared the local PR handoff. | 68 tests and all application gates passed. Four-width production checks covered historical time, both motion modes, framing, accessibility, map recovery and offline. The disposable editor passed focused drawing and editorial checks. All 167 protected data, workspace and pin digests matched. [Review and evidence](UI-07-REVIEW.md) | The isolated throttled phone repeat was 7.450 s against a 7 s target. Physical devices, other browser engines and Arabic voice quality remain open. UI-07 awaits owner acceptance. |
 
 At handoff, link the phase file, local test and screenshot evidence, and any blocked or unverified environments. Record the owner's PR link and acceptance date when supplied. The owner performs all Git and GitHub actions. The new shared `AGENTS.md` needs explicit force-staging and the updated `AGENT.md` remains local unless the owner chooses to share it. [Manual staging details](MASTER_PLAN.md#manual-staging-for-the-setup)

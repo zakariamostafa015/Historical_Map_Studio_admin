@@ -1,11 +1,14 @@
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { Fragment, memo, useContext, useMemo, useState, useSyncExternalStore } from "react";
+import { historicalDateStart, matchingHistoricalYear } from "../domain/historical-year";
 import { storyInterval } from "../domain/journey";
-import { historicalDateText } from "../domain/history-presentation";
-import { illustrativeRouteWarning, routeIndex, routeLegs } from "../domain/routes";
+import { confidenceNames, historicalDateText } from "../domain/history-presentation";
+import { illustrativeRouteWarning, legDisplayConfidence, routeIndex, routeLegs } from "../domain/routes";
 import type { StudioRecord } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
 import type { JourneyPlayback } from "./journey-playback";
 import { timelineYearText } from "./timeline-controls";
+import { JourneyMapFocusContext } from "./journey-map-focus";
+import { inLocationMap } from "./location-layers";
 
 export function JourneyStory({ playback, hidden, onEvent }: {
   playback: JourneyPlayback; hidden?: boolean; onEvent: (event: StudioRecord<"events">) => void;
@@ -13,55 +16,69 @@ export function JourneyStory({ playback, hidden, onEvent }: {
   const { cursor, plan, notices, samples, hidden: hiddenRoutes, hiddenPeople, reducedMotion } =
     useSyncExternalStore(playback.subscribe, playback.getSnapshot, playback.getServerSnapshot);
   const [focusPerson, setFocusPerson] = useState<string>();
+  const mapFocus = useContext(JourneyMapFocusContext);
   const index = useMemo(() => routeIndex(playback.dataset.collections), [playback.dataset]);
+  const legsByRoute = useMemo(() => new Map(plan?.routes.map(route => [route.id, routeLegs(route, index)])), [plan, index]);
   const activeCard = cursor && plan ? plan.events[Math.min(plan.events.length - 1, Math.floor(cursor.elapsed / storyInterval))] : undefined;
   const eventId = activeCard?.record.id;
-  if (!cursor || !plan) return null;
   const visible = playback.people.filter(person => !hiddenPeople.has(person.id));
   const routeVisible = (route: JourneyYearRoute) => !hiddenRoutes.has(route.id) && !hiddenPeople.has(route.personId);
   const person = visible.find(person => person.id === focusPerson) ??
-    visible.find(person => plan.tracks.some(track => track.route.personId === person.id && routeVisible(track.route) &&
+    visible.find(person => plan?.tracks.some(track => track.route.personId === person.id && routeVisible(track.route) &&
       samples.get(track.route.id)?.status === "active")) ?? visible[0];
-  const tracks = plan.tracks.filter(track => track.route.personId === person?.id && routeVisible(track.route));
-  const track = tracks.find(track => samples.get(track.route.id)?.status === "active") ??
-    tracks.find(track => samples.get(track.route.id)?.status === "upcoming") ?? tracks.at(-1);
+  function journeyFor(personId?: string) {
+    const tracks = plan?.tracks.filter(track => track.route.personId === personId && routeVisible(track.route)) ?? [];
+    const track = tracks.find(candidate => samples.get(candidate.route.id)?.status === "active") ??
+      tracks.find(candidate => samples.get(candidate.route.id)?.status === "upcoming") ?? tracks.at(-1);
+    if (track) return { track, route: track.route };
+    const routes = plan?.routes.filter(route => route.personId === personId && routeVisible(route)) ?? [];
+    routes.sort((a, b) => historicalDateStart(b.date) - historicalDateStart(a.date) || a.id.localeCompare(b.id, "en"));
+    const current = cursor && routes.find(route => {
+      const match = matchingHistoricalYear(route.date, { calendar: playback.calendar, year: cursor.year });
+      return match === "source" || match === "estimated";
+    });
+    return { track, route: current ?? routes[0] };
+  }
+  const { track, route } = journeyFor(person?.id);
   const sample = track && samples.get(track.route.id);
-  const focusedEvents = track ? plan.events.filter(({ record }) => record.id !== eventId &&
-    playback.index.links.routesByEvent.get(record.id)?.some(link => link.routeId === track.route.id)) : [];
+  const legs = route && legsByRoute.get(route.id);
+  const hasDrawableTrace = !!(mapFocus?.showRoutes && route &&
+    playback.hasRouteFocusPoints(route.id, mapFocus.showIllustrative, reducedMotion));
+  if (!cursor || !plan) return null;
+  const focusedEvents = route ? plan.events.filter(({ record }) => record.id !== eventId &&
+    playback.index.links.routesByEvent.get(record.id)?.some(link => link.routeId === route.id)) : [];
   const linked = new Set(playback.index.links.routesByEvent.get(eventId ?? "")?.map(link => link.routeId));
   const eventRoutes = plan.routes.filter(route => linked.has(route.id) && routeVisible(route));
   const hasIllustration = plan.routes.some(route => routeVisible(route) && (
     route.confidence === "illustrative" || route.interpretation === "illustrative" ||
-    routeLegs(route, index).some(leg => leg.record.confidence === "illustrative" || leg.segment.confidence === "illustrative")));
+    legsByRoute.get(route.id)?.some(leg => legDisplayConfidence(route, leg) === "illustrative")));
   return <section className="map-location-details map-journey-story" aria-label="قصة الرحلات" hidden={hidden}>
     <div className="map-journey-story-content">
-    <h2 className="map-journey-year"><bdi>{timelineYearText({ calendar: playback.calendar, year: cursor.year })}</bdi></h2>
+    <h2 className="map-journey-year"><bdi key={cursor.year} className="journey-change">{timelineYearText({ calendar: playback.calendar, year: cursor.year })}</bdi></h2>
     {playback.preview && <p className="map-location-alt">معاينة مؤقتة لهذه الجلسة.</p>}
     {visible.length > 1 && <label className="map-journey-focus">الشخصية في القصة
-      <select value={person?.id ?? ""} onChange={event => setFocusPerson(event.target.value)}>
+      <select value={person?.id ?? ""} onChange={event => {
+        const id = event.target.value;
+        setFocusPerson(id);
+        mapFocus?.requestFocus({ kind: "route", playback, routeId: journeyFor(id).route?.id });
+      }}>
         {visible.map(person => <option key={person.id} value={person.id}>{person.name.ar}</option>)}
       </select>
     </label>}
-    <p className="map-location-alt">{reducedMotion ? "عرض ثابت للمسارات مع خطوات نصية." :
-      "المؤشر رمزي وسرعة العرض تعليمية. لا يحددان زمن السفر أو موضع الشخصية في تاريخ بعينه."}</p>
-    {hasIllustration && <p className="map-route-warning">{illustrativeRouteWarning}</p>}
-    <div role="status" className="map-journey-notices">
-      {reducedMotion && <span className="sr-only">{timelineYearText({ calendar: playback.calendar, year: cursor.year })}
-        {activeCard && ` · ${activeCard.record.title.ar}`}</span>}
-      {notices.map(({ routeId, label }) => <p key={routeId}>
-        <bdi>{plan.routes.find(route => route.id === routeId)?.title.ar}</bdi> · {label}
-      </p>)}
-    </div>
     {person && <div className="map-journey-summary">
-      <h3><span className="map-journey-swatch" style={{ backgroundColor: person.color }} aria-hidden="true" /> <bdi>{person.name.ar}</bdi></h3>
-      {track && sample ? <>
-        <p data-journey-active={track.route.id}><bdi>{track.route.title.ar}</bdi>{track.route.variantOfRouteId && " · رواية بديلة"}
-          {" · "}{({ active: "قيد العرض", completed: "مكتملة", upcoming: "قادمة" })[sample.status]}</p>
-        <dl>
+      <h3><span className="map-journey-swatch" style={{ backgroundColor: person.color }} aria-hidden="true" /> <bdi key={person.id} className="journey-change">{person.name.ar}</bdi></h3>
+      {route ? <>
+        <p data-journey-active={route.id}><bdi key={route.id} className="journey-change">{route.title.ar}</bdi>
+          {route.variantOfRouteId && " · رواية بديلة"}
+          {" · "}{sample ? ({ active: "قيد العرض", completed: "مكتملة", upcoming: "قادمة" })[sample.status] :
+            plan.staticRouteIds.has(route.id) ? "من الرحلات السابقة" : "سجل الرحلة"}</p>
+        <p className="map-location-alt"><bdi>{historicalDateText(route.date)}</bdi></p>
+        {mapFocus && !hasDrawableTrace && legs && <KnownLocationFit legs={legs} index={index} playback={playback} />}
+        {sample && <dl>
           <dt>المحطة الحالية أو الأخيرة</dt><dd>{sample.currentStop?.name ?? "—"}</dd>
           <dt>المحطة الموثّقة التالية</dt><dd>{sample.nextStop?.name ?? "—"}</dd>
-        </dl>
-        {sample.stage?.kind === "stop" && <article className="map-journey-stop" data-journey-stop={sample.stage.id}>
+        </dl>}
+        {sample?.stage?.kind === "stop" && <article className="map-journey-stop" data-journey-stop={sample.stage.id}>
           <h4>محطة موثّقة · <bdi>{sample.stage.name}</bdi></h4>
           <details>
             <summary onClick={event => {
@@ -72,23 +89,32 @@ export function JourneyStory({ playback, hidden, onEvent }: {
         </article>}
         {focusedEvents.map(({ record }) => <button type="button" className="map-action" key={record.id}
           onClick={() => { playback.pause(); onEvent(record); }}>حدث مرتبط · <bdi>{record.title.ar}</bdi></button>)}
+    {hasIllustration && <p className="map-route-warning">{illustrativeRouteWarning}</p>}
         <details className="map-journey-segments">
           <summary>مراحل الرحلة</summary>
-          <ol>{routeLegs(track.route, index).map(({ segment, coordinates }) => {
-            const end = sample.ends.get(segment.id);
-            const stage = track.stages.find(stage => stage.segmentId === segment.id && stage.kind === "draw");
-            const state = !stage || !coordinates ? "gap" : sample.activeSegment === segment.id && sample.stage?.kind !== "gap"
-              ? "drawing" : end && end.vertex === coordinates.length - 1 ? "completed" : "upcoming";
-            const label = { gap: "غير مرسومة", drawing: "قيد العرض", completed: "مكتملة", upcoming: "قادمة" }[state];
-            return <li key={segment.id} data-journey-segment-state={state}><bdi>
-              {playback.index.links.places.get(segment.startLocationId)?.name.ar ?? "—"} · {
-                playback.index.links.places.get(segment.endLocationId)?.name.ar ?? "—"}</bdi> <span>{label}</span></li>;
+          <ol>{legs?.map(leg => {
+            const { segment, coordinates } = leg;
+            const end = sample?.ends.get(segment.id);
+            const draw = track?.stages.find(stage => stage.segmentId === segment.id && stage.kind === "draw");
+            const gap = track?.stages.find(stage => stage.segmentId === segment.id && stage.kind === "gap");
+            const state = !coordinates || track && !draw ? "gap"
+              : sample?.activeSegment === segment.id && sample.stage?.kind !== "gap" ? "drawing"
+              : end && end.vertex === coordinates.length - 1 || plan.staticRouteIds.has(route.id) ? "completed"
+              : track ? "upcoming" : "static";
+            const label = { gap: "غير مرسومة", drawing: "قيد العرض", completed: "مكتملة", upcoming: "قادمة", static: "مرحلة مسجّلة" }[state];
+            return <Fragment key={segment.id}>
+              {gap && draw && <li data-journey-segment-state="gap">فجوة غير مرسومة قبل هذه المرحلة</li>}
+              <li data-journey-segment-state={state} aria-current={sample?.activeSegment === segment.id ? "step" : undefined}>
+                <JourneyLegEvidence route={route} leg={leg} index={index} dataset={playback.dataset} label={label} gap={state === "gap"}
+                  pause={playback.pause} />
+              </li>
+            </Fragment>;
           })}</ol>
         </details>
-      </> : <p className="map-location-alt">لا توجد رحلة متحركة لهذه الشخصية في هذه السنة.</p>}
+      </> : <p className="map-location-alt">لا توجد رحلة لهذه الشخصية في هذه السنة.</p>}
     </div>}
     {activeCard ? <article className="map-timeline-card" data-journey-event={eventId}>
-      <h3><bdi>{activeCard.record.title.ar}</bdi></h3>
+      <h3><bdi key={eventId} className="journey-change">{activeCard.record.title.ar}</bdi></h3>
       <p className="map-location-alt"><bdi>{historicalDateText(activeCard.record.date)}</bdi>
         {activeCard.estimated && " · تداخل تقريبي"}</p>
       <p dir="auto">{activeCard.record.summary.ar}</p>
@@ -97,6 +123,15 @@ export function JourneyStory({ playback, hidden, onEvent }: {
         تفاصيل الحدث ومصادره
       </button>
     </article> : <p>لا توجد أحداث مؤرخة تطابق هذه السنة.</p>}
+    <p className="map-location-alt">{reducedMotion && "عرض ثابت للمسارات مع خطوات نصية. "}
+      المؤشر رمزي وسرعة العرض تعليمية. لا يحددان زمن السفر أو موضع الشخصية في تاريخ بعينه.</p>
+    <div role="status" className="map-journey-notices">
+      {reducedMotion && <span className="sr-only">{timelineYearText({ calendar: playback.calendar, year: cursor.year })}
+        {activeCard && ` · ${activeCard.record.title.ar}`}</span>}
+      {notices.map(({ routeId, label }) => <p key={routeId}>
+        <bdi>{plan.routes.find(route => route.id === routeId)?.title.ar}</bdi> · {label}
+      </p>)}
+    </div>
     {plan.routes.length > 0 && <details className="map-journey-visibility">
       <summary className="map-action">المسارات المعروضة</summary>
       {playback.people.map(person => <label key={person.id}>
@@ -113,3 +148,47 @@ export function JourneyStory({ playback, hidden, onEvent }: {
 }
 
 type JourneyYearRoute = StudioRecord<"routes">;
+
+const JourneyLegEvidence = memo(function JourneyLegEvidence({ route, leg, index, dataset, label, gap, pause }: {
+  route: JourneyYearRoute; leg: ReturnType<typeof routeLegs>[number]; index: ReturnType<typeof routeIndex>;
+  dataset: JourneyPlayback["dataset"]; label: string; gap: boolean; pause: () => void;
+}) {
+  const { segment, shared } = leg;
+  return <>
+    <bdi>{index.places.get(segment.startLocationId)?.name.ar ?? "—"}</bdi> · <bdi>{index.places.get(segment.endLocationId)?.name.ar ?? "—"}</bdi>
+    <p className="map-location-alt">{label}{!gap && ` · ${confidenceNames[legDisplayConfidence(route, leg)]}`}
+      {shared && <> · مرحلة مشتركة · <bdi>{shared.title.ar}</bdi></>}</p>
+    <details>
+      <summary onClick={event => { if (!event.currentTarget.parentElement?.hasAttribute("open")) pause(); }}>
+        {shared ? "استشهادات استخدام المرحلة المشتركة" : "استشهادات المرحلة"}
+      </summary>
+      <HistoricalEvidence ids={segment.citationIds} dataset={dataset} />
+    </details>
+    {shared && <details>
+      <summary onClick={event => { if (!event.currentTarget.parentElement?.hasAttribute("open")) pause(); }}>
+        استشهادات أصل المرحلة المشتركة
+      </summary>
+      <HistoricalEvidence ids={shared.citationIds} dataset={dataset} />
+    </details>}
+  </>;
+});
+
+const KnownLocationFit = memo(function KnownLocationFit({ legs, index, playback }: {
+  legs: ReturnType<typeof routeLegs>; index: ReturnType<typeof routeIndex>; playback: JourneyPlayback;
+}) {
+  const mapFocus = useContext(JourneyMapFocusContext);
+  const ids = new Set(legs.flatMap(({ segment, waypoints }) =>
+    [segment.startLocationId, segment.endLocationId, ...waypoints.flatMap(point => point.locationId ?? [])]));
+  const points = [...ids].flatMap(id => {
+    const geometry = index.places.get(id)?.geometry;
+    return geometry?.type === "Point" ? [geometry.coordinates] : geometry?.coordinates[0] ?? [];
+  }).filter(inLocationMap);
+  return <div className="map-journey-focus-help">
+    <p className="map-location-alt">{points.length ? "لا يظهر خط لهذه الرحلة في العرض الحالي."
+      : "لا تتوفر لهذه الرحلة مواقع معروفة قابلة للعرض على الخريطة."}</p>
+    {points.length > 0 && <button className="map-action" type="button" disabled={!mapFocus?.ready}
+      onClick={() => mapFocus?.requestFocus({ kind: "locations", playback, points })}>
+      ملاءمة المواقع المعروفة على الخريطة
+    </button>}
+  </div>;
+});

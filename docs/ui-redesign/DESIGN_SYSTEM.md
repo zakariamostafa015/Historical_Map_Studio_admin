@@ -76,6 +76,12 @@ Pick breakpoints from content and CSS behavior, using the existing Admin 959 px 
 - Use camera movement only for a user-requested context change or the existing opt-in journey follow. Manual pan still suspends follow. Closing a panel or toggling overlays should preserve camera and playhead when the current behavior calls for it. Never present playback timing as historical travel time.
 - In UI-07, keep a compact playback bar beside the canvas and a keyboard-accessible story and source panel. Retain progressive drawing through the existing player and renderable route geometry, with source-backed stops, undrawn gaps, and existing illustrative warnings. Retain play and pause, seek, previous and next where supported, speed, replay, traveler selection, and eligible follow. Reduced motion offers static traces and text steps through the same stages and sources.
 
+### Historical periods and journey preview
+
+- Group the era, calendar, year, and undated reset at the top of the public Period drawer. Follow with view mode, optional filters, and results. Use the shared dock for transport and year progress and the bounded sheet for the story at compact widths.
+- Put the current traveler and journey first, then show the stop and stage information with its evidence. Use text to identify undrawn stages and to distinguish shared-route evidence from a traveler’s use of that route.
+- Keep traveler changes a deliberate, one-shot camera action in the story. Fit the visible trace, or let visitors explicitly fit the linked historical locations when the trace is unavailable. Manual navigation takes control, and reduced motion fits immediately.
+
 ## Pattern approval and maintenance
 
 For each proposed pattern, record the workflow it improves, the reference state to compare, its responsive and keyboard behavior, its error or empty state, and any deliberate deviation supported by the phase evidence. Keep this document aligned with the shared CSS and the two route-specific styles. Record accepted decisions here and link their task and evidence in [Progress](PROGRESS.md).
