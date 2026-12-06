@@ -25,12 +25,24 @@ Run these commands from the repository root. Use Node 26.13.1 and npm 11.20.0 on
 $scenarioCopy = Join-Path ([IO.Path]::GetTempPath()) ('studio-phase08-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $scenarioCopy | Out-Null
 Copy-Item -LiteralPath 'package.json','package-lock.json','.npmrc','.nvmrc','tsconfig.json','tsconfig.test.json','eslint.config.mjs','next.config.ts','postcss.config.mjs' -Destination $scenarioCopy
-Copy-Item -LiteralPath 'src','data','scripts','docs','tests','public' -Destination $scenarioCopy -Recurse
+Copy-Item -LiteralPath 'src','scripts','docs','tests','public' -Destination $scenarioCopy -Recurse
+$scenarioSeed = Join-Path $scenarioCopy 'data'
+New-Item -ItemType Directory -Path $scenarioSeed | Out-Null
+$scenarioConfig = 'schema-version.json','maps.json','map-styles.json','label-styles.json','settings.json','sources.json','citations.json'
+Get-ChildItem -LiteralPath 'data' -Filter '*.json' -File | ForEach-Object {
+  if ($_.Name -in $scenarioConfig) {
+    Copy-Item -LiteralPath $_.FullName -Destination $scenarioSeed
+  } else {
+    Set-Content -LiteralPath (Join-Path $scenarioSeed $_.Name) -Value '[]' -Encoding ascii
+  }
+}
 Push-Location -LiteralPath $scenarioCopy
 npm ci --strict-peer-deps --prefer-offline --no-fund --no-audit
 node scripts/geospatial/stage-map-worker.mjs
 Pop-Location
 ```
+
+The disposable seed retains the Studio configuration and source catalog and starts without people, events, places, or routes so the first public visit can verify draft privacy.
 
 For browser verification, set `STUDIO_PLAYWRIGHT` to the absolute path of an installed Playwright package and `STUDIO_CHROMIUM` to a Chromium executable. Run the verifier from the repository root. It starts and checks its own loopback server and stores screenshots in the temporary copy’s `qa-output` directory.
 
