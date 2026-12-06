@@ -106,7 +106,7 @@ async function createAndDeleteDraftEvent(page) {
   await panel.getByLabel("الملخص بالعربية").fill("اختبار مسودة غير مؤرخة.");
   await button(panel, "إضافة إلى مراجعة التغييرات").click();
   await action(page, "حفظ المسودة");
-  await panel.getByText("راجع حقول الأدلة التالية قبل النشر.").waitFor();
+  await panel.getByRole("heading", { name: "عوائق النشر", exact: true }).waitFor();
   assert.equal(await button(panel, "نشر المسودة").isDisabled(), true);
   const draft = await snapshot("draft");
   assert.equal(draft.dataset.collections.events.find(row => row.id === "qa-valley-temporary")?.date.kind, "unknown");
@@ -119,15 +119,24 @@ async function createAndDeleteDraftEvent(page) {
   assert.equal((await snapshot("draft")).dataset.collections.events.length, 2);
 }
 
+async function openEventDirectory(page) {
+  await button(page, "البحث في الأطلس").press("Enter");
+  const discovery = page.getByRole("region", { name: "البحث في الأطلس", exact: true });
+  await button(discovery, "الأحداث").press("Enter");
+  return discovery;
+}
+
 async function verifyPublic(page, width) {
   await visit(page, "/");
-  const events = button(page, "تصفح الأحداث");
-  await events.press("Enter");
-  const list = page.getByRole("region", { name: "الأحداث", exact: true });
-  await list.getByRole("heading", { name: "الأحداث", exact: true }).waitFor();
-  await list.getByRole("searchbox").fill("التأسيس");
-  assert.equal(await button(list, /تدوين سجل التأسيس/).count(), 1);
-  await button(list, /تدوين سجل التأسيس/).press("Enter");
+  const discovery = await openEventDirectory(page);
+  const list = discovery.getByRole("region", { name: "الأحداث", exact: true });
+  await button(discovery, "الشخصيات").press("Enter");
+  await discovery.getByRole("searchbox").fill("كاتبة الوادي");
+  await button(discovery, /^كاتبة السجل/).waitFor();
+  await button(discovery, "الأحداث").press("Enter");
+  await discovery.getByRole("searchbox").fill("التأسيس");
+  const founding = button(discovery, /تدوين سجل التأسيس/);
+  await founding.press("Enter");
   await list.getByRole("heading", { name: /تدوين سجل التأسيس/ }).waitFor();
   await page.waitForFunction(() => document.activeElement?.matches(".map-location-details h2"));
   assert.match(await list.textContent(), /5 – 7 هـ.*تقريبي/s);
@@ -154,12 +163,12 @@ async function verifyPublic(page, width) {
   assert.equal(await button(location, "عرض الموقع على الخريطة").count(), 0);
   await button(location, "إغلاق تفاصيل الموقع").click();
   await list.getByRole("heading", { name: /ظهور سجل التوسع/ }).waitFor();
-  const regionFilters = page.locator(".map-region-filters");
   async function selectYear(year) {
-    await regionFilters.locator("summary").click();
-    await regionFilters.getByLabel("السنة", { exact: true }).fill(String(year));
-    await button(regionFilters, "تطبيق السنة").click();
-    await regionFilters.locator("summary").click();
+    await button(page, /^الخط الزمني والأقاليم/).click();
+    const input = page.getByRole("region", { name: "الخط الزمني والأقاليم", exact: true }).getByLabel("السنة", { exact: true });
+    await input.fill(String(year));
+    await input.press("Enter");
+    await button(page, "البحث في الأطلس").click();
   }
   await selectYear(61);
   await button(list, /عصر التوسع التجريبي/).click();
@@ -168,9 +177,11 @@ async function verifyPublic(page, width) {
   assert.equal(await button(expansionRegion, /ظهور سجل التوسع/).count(), 1);
   await button(expansionRegion, "إغلاق تفاصيل الإقليم").click();
   await button(list, "إغلاق الأحداث").press("Enter");
-  assert.equal(await events.evaluate(node => node === document.activeElement), true);
-  await events.press("Enter");
-  await button(list, /تدوين سجل التأسيس/).press("Enter");
+  await page.waitForFunction(() => document.activeElement?.textContent?.includes("تدوين سجل التأسيس"));
+  await button(discovery, "إغلاق اللوحة").press("Enter");
+  await page.waitForFunction(() => document.activeElement?.matches(".atlas-search"));
+  await openEventDirectory(page);
+  await founding.press("Enter");
   await selectYear(6);
   await button(list, /عصر التأسيس التجريبي/).click();
   const foundationRegion = page.getByRole("region", { name: "اسم ثاني" });
@@ -224,7 +235,22 @@ async function correctCitation(page) {
     ["qa-valley-citation-browser-replacement"]);
   assert.equal(published.citations.find(row => row.id === "qa-valley-citation-foundation-summary").locator.value,
     "Foundation event summary");
-  await action(page, "استعادة النشر السابق");
+  const visitor = await newPage(1440, 900);
+  async function verifyPublishedLocator(locator) {
+    await visit(visitor, "/");
+    const discovery = await openEventDirectory(visitor);
+    await button(discovery, /تدوين سجل التأسيس/).click();
+    const event = discovery.getByRole("region", { name: "الأحداث", exact: true });
+    await event.locator("summary").filter({ hasText: "استشهادات الملخص" }).click();
+    await event.getByText(locator, { exact: true }).waitFor();
+  }
+  try {
+    await verifyPublishedLocator("Foundation event summary, corrected");
+    await action(page, "استعادة النشر السابق");
+    await verifyPublishedLocator("Foundation event summary");
+  } finally {
+    await visitor.close();
+  }
   assert.equal((await snapshot("draft")).dataset.collections.citations.some(row => row.id === "qa-valley-citation-browser-replacement"), true);
   assert.equal((await snapshot()).dataset.collections.citations.some(row => row.id === "qa-valley-citation-browser-replacement"), false);
 }
@@ -241,8 +267,8 @@ try {
   const editorOnly = process.argv.includes("--editor-only");
   if (!editorOnly) {
     await visit(desktop, "/");
-    await button(desktop, "تصفح الأحداث").press("Enter");
-    await desktop.getByText("لا توجد سجلات منشورة في هذا القسم.").waitFor();
+    const discovery = await openEventDirectory(desktop);
+    await discovery.getByText("لا توجد سجلات منشورة في هذا القسم.").waitFor();
   }
   const preview = await update({ operation: "preview-import", baseRevision: 0, dataset: fixture });
   await update({ operation: "apply-import", baseRevision: 0, dataset: fixture, fingerprint: preview.fingerprint });
@@ -251,7 +277,7 @@ try {
   const approval = await approveFixture(await snapshot("draft"), await snapshot(), update);
   await update({ operation: "publish", baseRevision: approval.workspaceRevision });
   if (!editorOnly) await verifyPublic(desktop, 1440);
-  for (const [width, height] of [[390, 844], [320, 640]]) {
+  for (const [width, height] of [[768, 1024], [390, 844], [320, 640]]) {
     const mobile = await newPage(width, height);
     if (!editorOnly) await verifyPublic(mobile, width);
     await editCharacter(mobile, width);
