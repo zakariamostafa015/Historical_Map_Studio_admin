@@ -1,0 +1,62 @@
+{
+  "source": "Islamic History Explorer",
+  "auditDate": "2026-12-07",
+  "hash": "SHA-256 over original file bytes",
+  "files": [
+    {
+      "path": "src/data/event-participants.json",
+      "sha256": "cfb64094216fce7f85fa5d2c61553612d8278cfff76bf54ca1a4e8059cfdf16d",
+      "rows": 178
+    },
+    {
+      "path": "src/data/events.json",
+      "sha256": "05f03f6461e1be781096036e648c3192f2916c946e7678e5b71d8b65a9db15e3",
+      "rows": 67
+    },
+    {
+      "path": "src/data/genealogy-configurations.json",
+      "sha256": "148512df55812816b33274ec86867aa00f2840d52445a73a2f36b4ed6f5e60db",
+      "rows": 6
+    },
+    {
+      "path": "src/data/locations.json",
+      "sha256": "ebc7f6442591ec4b1de6a1c3d012de89ad209e7554c82d93d3d8cd928cc4d887",
+      "rows": 45
+    },
+    {
+      "path": "src/data/media.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "rows": 0
+    },
+    {
+      "path": "src/data/person-locations.json",
+      "sha256": "57eca94dbc4501b57083c41afb213e156864bb497420cef74a733fd58910a766",
+      "rows": 79
+    },
+    {
+      "path": "src/data/persons.json",
+      "sha256": "7f6dc49bbdb6eef943a15c2d954e6796c4fa88b511259b32f80d660e22cac5ff",
+      "rows": 122
+    },
+    {
+      "path": "src/data/relationships.json",
+      "sha256": "5cbefab0e90376595a3f8feaf987fab71ea2d72f8cd0e281878b0f258abed293",
+      "rows": 92
+    },
+    {
+      "path": "src/data/routes.json",
+      "sha256": "ef3ba9e4ffcbc51e15090f5c4b192a1309607a5e3d3fd6ac7f2589c760689a1b",
+      "rows": 2
+    },
+    {
+      "path": "src/data/settings.json",
+      "sha256": "265eaa1b40407514e2fc6606f80065193b1517c0b54dcd49eda8e418a9fd53d6",
+      "rows": 1
+    },
+    {
+      "path": "src/data/sources.json",
+      "sha256": "486ec16c78d7c8766f8ed6af0813d4d7097ff22c98a9ac37abfe091599942c9d",
+      "rows": 195
+    }
+  ]
+}

@@ -2,7 +2,7 @@ Mandatory agent instructions
 
 The repository entry point for Codex is now [AGENTS.md](AGENTS.md). Before redesign work, read the [master plan](docs/ui-redesign/MASTER_PLAN.md), [research](docs/ui-redesign/RESEARCH.md), [progress](docs/ui-redesign/PROGRESS.md), and the current phase linked from the [phase index](docs/ui-redesign/PHASES.md).
 
-The owner accepted original Phase 13 and paused original Phase 14. Resuming original Phase 14 requires explicit authorization. For the separate UI redesign, each phase requires explicit owner approval to start. The original roadmap's phase acceptance rule below applies to the original roadmap and is subject to the Phase 14 pause.
+The owner accepted original Phase 13. The reverse-integration program supersedes original Phase 14; legacy integration work has no authorization. For the separate UI redesign, each phase requires explicit owner approval to start. The original roadmap's phase acceptance rule applies only to that historical roadmap.
 
 1- Read the complete blueprint and the user's original Explorer blueprint before coding.
 
@@ -12,7 +12,7 @@ The owner accepted original Phase 13 and paused original Phase 14. Resuming orig
 
 4- Divide each phase into small local tasks and update the tracker immediately after each task.
 
-5- The user owns all Git and GitHub operations. Agents must never run Git or GitHub CLI commands, use Git or GitHub tools, or perform any Git or GitHub action, including read-only checks, creating branches, staging, committing, pushing, opening PRs, merging, and accepting PRs. Stop at each manual PR handoff. The user's confirmation that they accepted the phase's PR authorizes the next phase. Stop after Phase 14.
+5- The user owns all Git and GitHub operations. Agents must never run Git or GitHub CLI commands, use Git or GitHub tools, or perform any Git or GitHub action, including read-only checks, creating branches, staging, committing, pushing, opening PRs, merging, and accepting PRs. Stop at each manual PR handoff. For the original roadmap, PR acceptance closed the current phase. For UI and INT work, obtain separate explicit authorization before starting the next phase.
 
 6- Respect versions in Section 3. No canary releases, dependency upgrades or unapproved substitutions.
 
@@ -42,4 +42,10 @@ The owner accepted original Phase 13 and paused original Phase 14. Resuming orig
 
 19- Record tests, commands, browser outcomes, build result, missing environments and remaining research gaps at every phase.
 
-20- After Phase 14, report readiness and stop. A separate review/authorization is necessary to import into Islamic History Explorer or build production authentication/backend.
+20- Report readiness and stop at each owner checkpoint. The superseded Phase 14 provides no authorization to import into Explorer or build production authentication/backend.
+
+## Reverse-integration planning and phase gates
+
+For the Historical Platform Integration Program, start with the [master blueprint](docs/platform-integration/MASTER_BLUEPRINT.md), [progress and current phase](docs/platform-integration/PROGRESS.md) and [phase specifications](docs/platform-integration/ROADMAP.md). Read the current owner-approved phase before changing code. Consult the [decision log](docs/platform-integration/ARCHITECTURE_DECISIONS.md), [current data contracts](docs/data-contracts.md), [proposed contracts](docs/platform-integration/DATA_MODEL.md), [migration plan](docs/platform-integration/MIGRATION_STRATEGY.md), [Admin dependency matrix](docs/platform-integration/ADMIN_EXTRACTION.md) and [UI and integration skills](docs/platform-integration/SKILLS.md).
+
+Studio is canonical. The sibling Islamic History Explorer repository is read-only. Preparation ends at master blueprint review. Every INT phase, including INT-01, needs separate explicit owner authorization. Every new domain feature completes Admin management, validation, evidence, review, preview and publication before phase acceptance. Account for every legacy input and retain the reason, evidence and identity mapping for its disposition.

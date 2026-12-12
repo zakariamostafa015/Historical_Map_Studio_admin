@@ -1,0 +1,28 @@
+# Acceptance and owner checkpoints
+
+## Master blueprint checkpoint
+
+The approved preparation scope covers INT-00. The next authorized action at handoff is owner review of the [master blueprint](MASTER_BLUEPRINT.md). Record any corrections in INT-00. Mark phase acceptance only on owner confirmation. Begin INT-01 only after **separate explicit approval**, even if the blueprint or an owner-created PR is accepted.
+
+| Owner decision | At what point | Consequence |
+| --- | --- | --- |
+| Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |
+| Approve INT-01 and its dependency and public-read scope | Before any implementation | Start only the boundary work and its tests. Original Phase 14 is superseded. |
+| Approve contract evolution and mapping/report semantics | Before INT-02 schema work | Preserve v1 contract support; authorize only the specified additive changes. |
+| Approve biography source anchors, claim semantics/dispute visibility, and any renderer pin proposal | Relevant INT-03/04 entry | Resolve meaningful evidence loss and validate graph behavior before public release. |
+| Confirm pilot identity/evidence and authorize historical writes | Pilot milestone | Two cited claims require independent editorial review. Unsupported claims stay held. |
+| Authorize each wider wave, any bulk/destructive action with backup, and unresolved historical dispositions | INT-09 and applicable releases | Review ledger, target revision, preview, conflicts and recovery evidence before apply. |
+| Decide open UI-08 physical, speech and terrain items, plus any remote writes or physical Admin extraction | Separate owner decisions | Preserve each program's recorded approval history and current deployment limits. |
+
+## Feature-phase gates and handoff
+
+1. Verify domain rules, typed contracts, data compatibility and services through their ordinary entry points.
+2. For each new domain feature supply evidence of **Admin management, validation, evidence attachment, review, preview and publication** in the same phase. Link the six receipts to named tasks and accepted records. Verify rollback and published-only public access.
+3. Attach public flow results, accessibility and motion coverage, migration/reconciliation evidence where relevant, screenshots for visible changes and any unavailable environment. Resolve failures or record an explicit owner disposition in the relevant tracker.
+4. Update progress after each task. At Ready for Manual PR, give the owner the change list, test commands, results, risks, external prerequisites and suggested PR notes. The owner handles every Git/GitHub action, including read-only checks. Acceptance and next-phase authorization are distinct.
+
+## INT-00 manual handoff notes
+
+Suggested title: **Document Studio reverse integration, Admin extraction boundaries and full catalog coverage**. Include the integration documentation workspace, six new skill folders and both Studio root instruction edits according to the owner's staging decision.
+
+The current Studio root [.gitignore](../../.gitignore) contains no entry for either root instruction filename. The earlier UI handoff describes older rules. Explorer's root [.gitignore](<../../../Islamic History/.gitignore>) explicitly excludes both filenames. Its files are read-only reference material. Global or repository-private excludes and current tracking status were outside this audit. If a desired Studio instruction file is excluded in the owner's checkout, the owner can explicitly stage that file, including force-staging if required. [Verification evidence](VERIFICATION.md)

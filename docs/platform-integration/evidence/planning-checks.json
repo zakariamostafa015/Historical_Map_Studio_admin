@@ -1,0 +1,102 @@
+{
+  "auditDate": "2026-12-07",
+  "package": {
+    "markdown": 34,
+    "localLinks": 340,
+    "diagrams": 8,
+    "phaseFiles": 12,
+    "taskIds": 99,
+    "features": 22,
+    "skills": 11,
+    "inputs": 11,
+    "rows": 787,
+    "historical": 780,
+    "configuration": 7,
+    "candidateRows": 85
+  },
+  "diagramRenders": [
+    {
+      "name": "ADMIN_EXTRACTION.md",
+      "viewBox": "0 0 1844 294",
+      "nodes": 7,
+      "edges": 6
+    },
+    {
+      "name": "ARCHITECTURE.md",
+      "viewBox": "0 0 1462.546875 714",
+      "nodes": 14,
+      "edges": 13
+    },
+    {
+      "name": "ARCHITECTURE.md",
+      "viewBox": "0 0 1349.66015625 557",
+      "nodes": 11,
+      "edges": 15
+    },
+    {
+      "name": "ARCHITECTURE.md",
+      "viewBox": "0 0 1127.859375 314",
+      "nodes": 8,
+      "edges": 7
+    },
+    {
+      "name": "DATA_MODEL.md",
+      "viewBox": "0 0 1188.7890625 510",
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "name": "EDITORIAL_INTEGRATION.md",
+      "viewBox": "0 0 510.5625 939.78125",
+      "nodes": 9,
+      "edges": 10
+    },
+    {
+      "name": "MIGRATION_STRATEGY.md",
+      "viewBox": "0 0 586 1094",
+      "nodes": 10,
+      "edges": 9
+    },
+    {
+      "name": "PUBLIC_EXPLORER.md",
+      "viewBox": "0 0 1766.0625 326",
+      "nodes": 9,
+      "edges": 8
+    }
+  ],
+  "skills": {
+    "existing": 5,
+    "new": 6,
+    "validator": "skill-creator quick_validate.py",
+    "passed": 11
+  },
+  "existingSuites": {
+    "studio": {
+      "passed": 68,
+      "failed": 0
+    },
+    "explorer": {
+      "passed": 84,
+      "failed": 0
+    }
+  },
+  "dataValidation": {
+    "studio": "schema v1, 21 collections",
+    "explorer": "11 files and references"
+  },
+  "architecture": {
+    "baselineExit": 0,
+    "strictExit": 1,
+    "knownFindings": 8,
+    "negativeFixture": {
+      "environment": "Disposable copy only",
+      "exit": 1,
+      "rejected": [
+        "Admin dynamic import of public page",
+        "map re-export of Admin shell",
+        "domain type-only import of map UI",
+        "computed dynamic import needing review"
+      ]
+    }
+  }
+}

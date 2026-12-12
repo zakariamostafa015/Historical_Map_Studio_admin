@@ -1,0 +1,14 @@
+# One Admin for the expanded platform
+
+Extend the existing Records, Map and Review workspaces. The selected record and parked form are owned by the editor session. Shared presentation receives a revision-labelled view model. The source of truth for historical changes is a saved and reviewed Studio revision.
+
+| Entry and editor | Manage and validate | Preview and release responsibility |
+| --- | --- | --- |
+| Characters → biography | Names, aliases, source wording, narrative sections, inline references, associated records and media rights. Validate safe blocks, source locators and broken refs. | Preview public profile at working, saved and published states. Review the changed claim and affected incoming links. |
+| Characters → family links | Add, edit, retire or correct a claim from either endpoint. Select canonical people and relation direction, specify confidence, time, evidence and alternatives. Show existing pair before save. | Preview the same tree and keyboard list around each affected person. Show cycles, duplicate claims, missing evidence and impact on comparisons. Review deletion as a revision-scoped change. |
+| Events and places | Edit categories, participants, dated region/place associations and narrative links through existing forms. Keep unmapped places discoverable. | Preview the shared event once in both characters' histories and in each time mode. Link blockers to the exact field. |
+| Journeys and legs | Use the route builder, preserve independent alternatives and provenance. Require explicit impact confirmation for shared legs. | Preview a gap, route alternative and shared traveler before and after; retain the working draft during map handoff. |
+| Comparison, search and period views | Edit authoritative inputs through the owning form. A comparison roster, source filter or return location is presentation state. | Show how the modified record affects comparisons, search and map selection. New curated copy requires an approved authoring model. |
+| Review → migration and completeness | Show candidate ID matches, evidence and competing claims; inspect one-to-many target sets, withheld items and wave totals. Batch scopes need revision/fingerprint checks. | Show per-record outcomes, reasons, reviewers, affected records and publication revision. Export a coverage report for editorial signoff. |
+
+A separate global family workspace would duplicate character discovery and record ownership. Start within Characters, expose reverse links and a review queue, and reconsider a cross-family workspace only if editor evidence shows a navigation bottleneck. Reuse the existing record inspector, source picker, comparison, status vocabulary and recovery actions. [Admin user guide](../admin-user-guide.md) · [extraction matrix](ADMIN_EXTRACTION.md) · [editorial gates](EDITORIAL_INTEGRATION.md)

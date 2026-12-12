@@ -1,0 +1,61 @@
+{
+  "auditDate": "2026-12-07",
+  "algorithm": "SHA-256(path + NUL + lowercase per-file SHA-256 + LF for each path in ordinal order). File paths use forward slashes relative to the respective repository.",
+  "excluded": [
+    ".git",
+    "node_modules",
+    ".next",
+    ".tools",
+    "processing",
+    "NE1_HR_LC",
+    "public/maps/tiles"
+  ],
+  "studioOutputExceptions": [
+    "docs/platform-integration",
+    "AGENT.md",
+    "AGENTS.md",
+    ".agents/skills/integration-architecture",
+    ".agents/skills/historical-domain-modeling",
+    ".agents/skills/genealogy-modeling",
+    ".agents/skills/editorial-integrity",
+    ".agents/skills/historical-data-migration",
+    ".agents/skills/integration-testing"
+  ],
+  "repositories": [
+    {
+      "repository": "Historical Map Studio",
+      "count": 350,
+      "endingCount": 350,
+      "before": "6e7c51691e375c3dc9a05563b1d4aa3f1f6e8d9e5779961495460a25d46d7da6",
+      "after": "6e7c51691e375c3dc9a05563b1d4aa3f1f6e8d9e5779961495460a25d46d7da6",
+      "differences": [],
+      "groups": {
+        ".agents": 5,
+        "(root)": 18,
+        ".studio-data": 59,
+        "data": 22,
+        "docs": 58,
+        "public": 4,
+        "scripts": 35,
+        "src": 131,
+        "tests": 18
+      }
+    },
+    {
+      "repository": "Islamic History Explorer",
+      "count": 188,
+      "endingCount": 188,
+      "before": "ed54d307992e80305ab0745efb7f8235a76b425025b97e82c453eab09dbb172f",
+      "after": "ed54d307992e80305ab0745efb7f8235a76b425025b97e82c453eab09dbb172f",
+      "differences": [],
+      "groups": {
+        "(root)": 19,
+        "docs": 12,
+        "public": 8,
+        "scripts": 5,
+        "src": 136,
+        "tests": 8
+      }
+    }
+  ]
+}
