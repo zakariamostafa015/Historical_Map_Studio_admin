@@ -8,30 +8,32 @@ import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, valid
   type HistoricalCalendar, type HistoricalYear } from "../domain/historical-year";
 import type { StudioDataset } from "../domain/studio-data";
 import { deriveTimeline, timelineBounds, timelineIndex, type TimelineFilters, type TimelineMode } from "../domain/timeline";
-import { readStudioSnapshot } from "../services/studio/client-transport";
+import type { PublishedReader } from "../services/studio/published-reader";
 import { mapLabels } from "../services/studio/map-labels";
-import { MapWorkspace, type PublicMapParts } from "./map-workspace";
-import type { LocationOverlay } from "./location-features";
-import { inLocationMap } from "./location-layers";
+import { MapWorkspace, type MapLayoutParts } from "../map/map-workspace";
+import type { LocationOverlay } from "../map/location-features";
+import { inLocationMap } from "../map/location-layers";
 import { displayRegionBoundary, matchingRegions, regionEras, type RegionMatch } from "../domain/regions";
-import { RegionPeriodNotes } from "./region-browser";
-import { regionFeatures } from "./region-features";
+import { RegionPeriodNotes } from "../map/region-controls";
+import { regionFeatures } from "../map/region-features";
 import type { HistoryNavigation, HistorySelection } from "./history-browser";
-import { emptyRouteLines, routeFeatures } from "./route-features";
-import { TimelineControls, TimelineEventCards, UndatedTimeline, timelineYearText } from "./timeline-controls";
-import { JourneyControls, JourneyTimelineCards, useJourneyEnvironment } from "./journey-controls";
-import { createJourneyPlayback, type JourneyPlayback } from "./journey-playback";
+import { UndatedTimeline } from "./undated-timeline";
+import { emptyRouteLines, routeFeatures } from "../map/route-features";
+import { TimelineControls, TimelineEventCards, timelineYearText } from "../map/timeline-view";
+import { JourneyControls, JourneyTimelineCards, useJourneyEnvironment } from "../map/journey-transport";
+import { createJourneyPlayback, type JourneyPlayback } from "../map/journey-playback";
 import type { Position } from "../domain/data-values";
-import { loadMapLibre } from "./studio-map";
-import { loadHistoryPanels, loadJourneyStory, loadLocationPanels, loadRegionPanels } from "./load-public-panels";
+import { loadMapLibre } from "../map/studio-map";
+import { loadHistoryPanels, loadJourneyStory, loadLocationList, loadLocationPanels, loadRegionPanels } from "./load-public-panels";
 
 const HistoryDirectory = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryDirectory })));
 const RouteDirectory = lazy(() => import("./route-browser.tsx").then(module => ({ default: module.RouteDirectory })));
 const HistoryPanel = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryPanel })));
 const RelatedHistory = lazy(() => loadHistoryPanels().then(module => ({ default: module.RelatedHistory })));
+const LocationList = lazy(() => loadLocationList().then(module => ({ default: module.LocationList })));
 const LocationDetails = lazy(() => loadLocationPanels().then(module => ({ default: module.LocationDetails })));
 const RegionDetails = lazy(() => loadRegionPanels().then(module => ({ default: module.RegionDetails })));
-const RegionList = lazy(() => loadRegionPanels().then(module => ({ default: module.RegionList })));
+const RegionList = lazy(() => import("../map/region-list.tsx").then(module => ({ default: module.RegionList })));
 const JourneyStory = lazy(() => loadJourneyStory().then(module => ({ default: module.JourneyStory })));
 const OfflineMapStatus = lazy(() => import("./offline-map-status.tsx").then(module => ({ default: module.OfflineMapStatus })));
 const detailsLoading = <p role="status">جارٍ تحميل التفاصيل…</p>;
@@ -57,7 +59,7 @@ function JourneyStorySlot({ playback, hidden, onEvent }: {
   return active ? <Suspense fallback={detailsLoading}><JourneyStory playback={playback} hidden={hidden} onEvent={onEvent} /></Suspense> : null;
 }
 
-export function PublicMapWorkspace() {
+export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: PublishedReader; localDemoOrigin?: string }) {
   const [dataset, setDataset] = useState<StudioDataset | null>();
   const [snapshotAttempt, setSnapshotAttempt] = useState(0);
   const [snapshotFailed, setSnapshotFailed] = useState(false);
@@ -165,11 +167,11 @@ export function PublicMapWorkspace() {
   useEffect(() => {
     const request = new AbortController();
     void loadMapLibre().catch(() => {});
-    void readStudioSnapshot("published", request.signal).then(snapshot => {
+    void reader.readPublished(request.signal).then(snapshot => {
       if (!request.signal.aborted) {
         setDataset(snapshot.dataset);
         setSnapshotFailed(false);
-        setLocalEditor(process.env.NODE_ENV === "development" && snapshot.writable);
+        setLocalEditor(process.env.NODE_ENV === "development" && window.location.origin === localDemoOrigin);
       }
     }, () => {
       if (!request.signal.aborted) {
@@ -178,7 +180,7 @@ export function PublicMapWorkspace() {
       }
     });
     return () => request.abort();
-  }, [snapshotAttempt]);
+  }, [reader, snapshotAttempt, localDemoOrigin]);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !dataset || !terrainSettled) return;
@@ -445,7 +447,7 @@ export function PublicMapWorkspace() {
   </div>;
 
   function layout({ viewport, status, settings, locationDirectory, locationChoices, clearLocationChoices }:
-    Pick<PublicMapParts, "viewport"> & Partial<Omit<PublicMapParts, "viewport">>) {
+    Pick<MapLayoutParts, "viewport"> & Partial<Omit<MapLayoutParts, "viewport">>) {
     const inChoices = scope === "locations" && !!locationChoices;
     const details = browsingDetails || (scope === "regions" && !!regionChoices) || inChoices;
     return <>
@@ -554,7 +556,7 @@ export function PublicMapWorkspace() {
               <RegionPeriodNotes matches={matches} filters={filters} showPeriod={false} />
             </section>}
             {playback && timeline && year && <JourneyTimelineCards playback={playback}>
-              <TimelineEventCards events={timeline.events} year={year} onChoose={chooseHistory} hidden={false} />
+              <TimelineEventCards events={timeline.events} year={year} onChoose={id => chooseHistory({ collection: "events", id })} hidden={false} />
             </JourneyTimelineCards>}
             {timeline && <UndatedTimeline view={timeline} navigation={navigation} hidden={false} />}
           </div>
@@ -594,7 +596,10 @@ export function PublicMapWorkspace() {
     {dataset === undefined ? layout({
       viewport: <div className="map-viewport map-loading"><p className="studio-status" data-kind="pending" role="status">جارٍ تحميل الخريطة…</p></div>,
     }) : <MapWorkspace labels={labels ?? undefined} appearances={appearances ?? undefined} atlasCamera={atlas?.initialCamera}
-      onTerrainSettled={settleTerrain} publicLayout={{ render: layout, onLocationChoices: chooseLocationChoices,
+      onTerrainSettled={settleTerrain} layout={{ render: layout, onLocationChoices: chooseLocationChoices,
+        renderLocationDirectory: props => <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
+          <LocationList {...props} paginationFirst />
+        </Suspense>,
         onCloseLocationChoices: () => requestAnimationFrame(() => {
           (directory.current?.querySelector<HTMLInputElement>('input[type="search"]') ?? panelHeading.current)?.focus({ preventScroll: true });
         }),

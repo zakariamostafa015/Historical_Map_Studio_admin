@@ -2,7 +2,7 @@
 
 ## Master blueprint checkpoint
 
-The approved preparation scope covers INT-00. The next authorized action at handoff is owner review of the [master blueprint](MASTER_BLUEPRINT.md). Record any corrections in INT-00. Mark phase acceptance only on owner confirmation. Begin INT-01 only after **separate explicit approval**, even if the blueprint or an owner-created PR is accepted.
+On 2026-12-12 the owner accepted the INT-00 PR and separately authorized INT-01. The [tracker](PROGRESS.md) records the approvals and the [INT-01 handoff](INT-01-REVIEW.md) supplies local verification. Mark each phase accepted only on owner confirmation and obtain separate explicit approval before starting the next phase.
 
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |

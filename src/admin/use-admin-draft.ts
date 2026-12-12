@@ -10,7 +10,7 @@ import { publicationEvidence, reviewKey, type ReviewDecision } from "../domain/e
 import { mapFeaturePublication } from "../domain/location-publication";
 import { sharedLegImpacts } from "../domain/route-publication";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
-import { createStudioClient } from "../services/studio/client";
+import { editorSnapshotQuery, type StudioEditorPort } from "../services/studio/editor-port";
 import { StudioDataError } from "../services/studio/data-error";
 import { StudioEditingSession } from "../services/studio/editing-session";
 import { mapFeatureRollback, type ImportReport, type StudioOperation, type StudioSnapshot } from "../services/studio/protocol";
@@ -18,9 +18,6 @@ import type { AtlasDisplay } from "../domain/atlas-display";
 import { entityKey } from "./admin-entities";
 import { reapplyDraftChanges, reviewDraftChanges, upsertStudioRecord } from "./draft-conflicts";
 
-const studio = createStudioClient();
-const publishedQuery = studio.snapshotQuery("published");
-const draftQuery = studio.snapshotQuery("draft");
 const querySettings = { staleTime: Infinity, retry: false, refetchOnWindowFocus: false };
 type MapRecord = StudioRecord<"maps">;
 type Notice = { kind: "info" | "error"; message: string; issues?: StudioDataError["issues"] };
@@ -30,8 +27,10 @@ type ConflictReview = {
   pending: ReturnType<typeof reviewDraftChanges>;
 };
 
-export function useAdminDraft(onSaved: (keys: string[]) => void) {
+export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]) => void) {
   const queryClient = useQueryClient();
+  const publishedQuery = editorSnapshotQuery(studio, "published");
+  const draftQuery = editorSnapshotQuery(studio, "draft");
   const published = useQuery({ ...publishedQuery, ...querySettings });
   const draft = useQuery({ ...draftQuery, ...querySettings, enabled: published.data?.writable === true });
   const writable = published.data?.writable === true;
@@ -197,20 +196,13 @@ export function useAdminDraft(onSaved: (keys: string[]) => void) {
   async function save() {
     const active = session.current;
     if (!active || !working || !draft.data || !writable || issues.length || conflict) return;
-    const previous = draft.data;
-    const candidate = working;
     if (sharedImpacts.length && !window.confirm(["هل تؤكد تعديل المراحل المشتركة التالية؟", ...sharedImpactLabels.map(leg =>
       [leg.name, ...(leg.journeys.length ? leg.journeys.map(journey => journey.label) : ["لا توجد رحلات مرتبطة."])].join("\n"))].join("\n\n"))) return;
     const editedKeys = active.preview().map(({ collection, id }) => entityKey(collection, id));
     await perform(async () => {
       const saved = await active.save(async command => {
         await queryClient.cancelQueries({ queryKey: draftQuery.queryKey });
-        queryClient.setQueryData(draftQuery.queryKey, { ...previous, dataset: candidate });
-        try { return await studio.mutate(sharedImpacts.length ? { ...command, sharedLegConfirmations: sharedImpacts } : command); }
-        catch (error) {
-          queryClient.setQueryData(draftQuery.queryKey, previous);
-          throw error;
-        }
+        return studio.mutate(sharedImpacts.length ? { ...command, sharedLegConfirmations: sharedImpacts } : command);
       });
       queryClient.setQueryData(draftQuery.queryKey, saved);
       attachSession(null);

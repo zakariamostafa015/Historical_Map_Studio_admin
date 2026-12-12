@@ -143,3 +143,7 @@ The packaged sample includes separate Medina associations for Muhammad ﷺ and A
 The atlas opens on the map, with **البحث في الأطلس**, the current year or era, and **إعدادات الخريطة** above it. The playback dock stays beside the map. The credit follows the current basemap and links to its provider. The public overview fills the opening viewport when the published atlas has no saved camera. A saved atlas camera defines its own framing.
 
 Search opens on **المواقع**. Choose a record type to search its published records. Close a record to return to the result. Use **إغلاق اللوحة** or Escape to return focus to the opening control. The right-side drawer on desktop and the bottom sheet on smaller screens keep the exposed map interactive. On phones, use two fingers to pan or the on-map zoom controls.
+
+## INT-01 — Compare Admin previews
+
+In Admin, open **الخريطة → المعاينة** or the preview controls in a region or route editor. **نسخة العمل** can include edits in progress. **المسودة المحفوظة** shows the last draft confirmed by the editor server, including while a save is pending. **النسخة المنشورة** shows the revision visitors can read. Refresh the public atlas after local publication to see that revision.

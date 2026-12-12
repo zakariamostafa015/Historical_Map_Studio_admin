@@ -1,14 +1,14 @@
-import { mutationOptions, queryOptions, type QueryClient } from "@tanstack/react-query";
+import { mutationOptions, type QueryClient } from "@tanstack/react-query";
 import { serializeDataset } from "../../domain/data-transfer";
 import { validateDataset } from "../../domain/data-validation";
 import { readStudioSnapshot, requestStudio } from "./client-transport";
 import { StudioDataError } from "./data-error";
+import { editorSnapshotQuery, studioQueryRoot, type StudioEditorPort } from "./editor-port";
 import type { ImportReport, SnapshotKind, StudioOperation, StudioSnapshot } from "./protocol";
 import { createStudioRepositories } from "./repositories";
 
-type PreviewOperation = Extract<StudioOperation, { operation: "preview-import" }>;
-type Mutation = Exclude<StudioOperation, PreviewOperation>;
-const queryRoot = ["studio-data"] as const;
+type PreviewOperation = Parameters<StudioEditorPort["previewImport"]>[0];
+type Mutation = Parameters<StudioEditorPort["mutate"]>[0];
 
 export function createStudioClient(fetchRequest: typeof fetch = fetch) {
   function read(kind: SnapshotKind, signal?: AbortSignal): Promise<StudioSnapshot> {
@@ -26,14 +26,11 @@ export function createStudioClient(fetchRequest: typeof fetch = fetch) {
     repositories: createStudioRepositories(read),
     previewImport: (operation: PreviewOperation) => post<ImportReport>(operation),
     mutate: (operation: Mutation) => post<StudioSnapshot>(operation),
-    snapshotQuery: (kind: SnapshotKind) => queryOptions({
-      queryKey: [...queryRoot, kind],
-      queryFn: ({ signal }) => read(kind, signal),
-    }),
+    snapshotQuery: (kind: SnapshotKind) => editorSnapshotQuery({ read }, kind),
     mutationOptions: (queryClient: QueryClient) => mutationOptions({
       mutationFn: (operation: Mutation) => post<StudioSnapshot>(operation),
       async onSuccess() {
-        await queryClient.invalidateQueries({ queryKey: queryRoot });
+        await queryClient.invalidateQueries({ queryKey: studioQueryRoot });
       },
     }),
     exportProposal(input: unknown) {

@@ -3,7 +3,7 @@ import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import type { Position } from "../domain/data-values";
 import type { HistoricalYear } from "../domain/historical-year";
 import type { JourneyPlayback } from "./journey-playback";
-import { timelineYearText } from "./timeline-controls";
+import { timelineYearText } from "./timeline-view";
 
 const seekKeys = /^(Arrow(Left|Right|Up|Down)|Page(Up|Down)|Home|End)$/;
 

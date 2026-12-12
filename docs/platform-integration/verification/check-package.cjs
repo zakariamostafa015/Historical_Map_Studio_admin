@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Preserve the documented CommonJS CLI. */
 // Read-only INT-00 audit. The optional argument locates the Explorer source checkout.
 const fs = require("node:fs")
 const path = require("node:path")

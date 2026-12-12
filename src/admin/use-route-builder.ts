@@ -12,7 +12,7 @@ export type RouteEditState = { history?: History; target?: RouteMapTarget; error
 export function useRouteBuilder(previewDataset: StudioDataset | undefined, enabled: boolean, working: boolean,
   editState: RouteEditState | undefined, change: (action: SetStateAction<RouteEditState | undefined>) => void, captureActive: boolean) {
   const { history, target: pendingTarget, error } = editState ?? {};
-  const target = captureActive ? pendingTarget : undefined;
+  const target = working && captureActive ? pendingTarget : undefined;
   const [focus, setFocus] = useState<{ points: Position[] }>();
   const form = history?.versions[history.index];
   const dirty = !!history && history.index > 0;

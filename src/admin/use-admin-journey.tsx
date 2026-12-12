@@ -5,13 +5,13 @@ import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, type 
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import type { Position } from "../domain/data-values";
 import { deriveTimeline, timelineIndex, type TimelineFilters, type TimelineMode } from "../domain/timeline";
-import { JourneyControls, JourneyTimelineCards, useJourneyEnvironment } from "../map/journey-controls";
+import { JourneyControls, JourneyTimelineCards, useJourneyEnvironment } from "../map/journey-transport";
 import { createJourneyPlayback, type JourneyPlayback } from "../map/journey-playback";
 import { routeFeatures } from "../map/route-features";
-import { TimelineControls, TimelineEventCards } from "../map/timeline-controls";
+import { TimelineControls, TimelineEventCards } from "../map/timeline-view";
 
-const EventDetails = dynamic(() => import("../map/history-browser.tsx").then(module => module.EventDetails));
-const JourneyStory = dynamic(() => import("../map/journey-story.tsx").then(module => module.JourneyStory));
+const EventDetails = dynamic(() => import("../map/event-details.tsx").then(module => module.EventDetails));
+const JourneyStory = dynamic(() => import("../map/journey-story-view.tsx").then(module => module.JourneyStory));
 
 export function useAdminJourney(dataset: StudioDataset | undefined, previewRouteId: string | undefined, writable: boolean) {
   const [calendarChoice, setCalendar] = useState<HistoricalCalendar>();
@@ -77,7 +77,7 @@ export function useAdminJourney(dataset: StudioDataset | undefined, previewRoute
     details: <>
       {year && preview && <JourneyTimelineCards playback={playback}>
         <TimelineEventCards year={year} events={preview.events} hidden={!!event}
-          onChoose={({ id }) => { const record = id && index.links.events.get(id); if (record) revealEvent(record); }} />
+          onChoose={id => { const record = index.links.events.get(id); if (record) revealEvent(record); }} />
       </JourneyTimelineCards>}
       {event && <section className="map-location-details" aria-label="تفاصيل الحدث في المعاينة">
         <div className="map-location-actions">
@@ -87,7 +87,7 @@ export function useAdminJourney(dataset: StudioDataset | undefined, previewRoute
             requestAnimationFrame(() => origin.current?.focus());
           }}>إغلاق تفاصيل الحدث</button>
         </div>
-        <EventDetails record={event} dataset={dataset} links={index.links} />
+        <EventDetails record={event} dataset={dataset} />
       </section>}
     </>,
   };

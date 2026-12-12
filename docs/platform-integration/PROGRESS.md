@@ -2,15 +2,15 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-00 · Ready for Manual PR. Master blueprint awaiting owner approval. |
-| Authorization | On 2026-12-07 the owner approved blueprint preparation, repository analysis, documentation and skills. Scope includes the full eligible catalog with a reviewed genealogy pilot first. |
+| Phase and status | INT-01 · Ready for Manual PR. INT-00 accepted by the owner. |
+| Authorization | On 2026-12-12 the owner confirmed acceptance of the INT-00 PR and explicitly authorized the INT-01 boundary, preview and verification plan. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | INT-01 through INT-11 are Proposed. Each requires separate owner approval. |
-| Completed | INT-00-T01 through T06 and V01/V02 verified. Local handoff prepared. |
-| Pending approval | Owner review of the master blueprint and separate authorization for INT-01. No PR or phase acceptance has been recorded. |
+| Implementation | INT-01 authorized. INT-02 through INT-11 are Proposed and require separate owner approval. |
+| Completed | INT-00 accepted. INT-01-T01 through T03 and V01/V02 verified. [INT-01 review and evidence](INT-01-REVIEW.md). |
+| Pending approval | INT-01 manual PR review and phase acceptance after local verification. |
 | Blockers and risks | Preparation complete. Historical eligibility, pilot evidence, claim semantics, UI-08 device/terrain results and future deployment prerequisites remain open for their respective owners. |
-| Next authorized action | Owner reviews the blueprint. Agent work stops at this checkpoint. |
-| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-00.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
+| Next authorized action | Owner reviews and handles the INT-01 PR. INT-02 requires separate explicit authorization. |
+| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-01.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
 
@@ -25,3 +25,11 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-07 | INT-00-V01 | Local links and heading anchors, all 12 phase files, 99 unique task IDs, feature source/test traceability, residue-free ledger and 11 skill definitions validated. Rendered eight Mermaid diagrams locally. |
 | 2026-12-07 | INT-00-V02 | Fresh disposable suites passed 68/68 and 84/84, both data validators passed, import probe measured eight existing findings, and all 538 protected paths matched the pre-edit inventory. |
 | 2026-12-07 | INT-00-H01 | Prepared [review notes](ACCEPTANCE.md) and [verification evidence](VERIFICATION.md). INT-00 is ready for the owner-managed handoff. Await owner blueprint decision and separate INT-01 approval. |
+| 2026-12-12 | INT-00 acceptance | Owner confirmed PR acceptance. The PR number was not supplied. |
+| 2026-12-12 | INT-01 approval | Owner authorized the implementation plan for the shared map composition, published-only reads, Admin previews and verification. |
+| 2026-12-12 | INT-01-T01 | Reproduced eight findings across 124 modules with the pinned runtime. Added route import chains and passed all seven analyzer fixtures. The recorded direct edges are temporarily allowed in baseline mode. Next is shared view extraction. |
+| 2026-12-12 | INT-01-T02 | Atlas navigation and lazy panels now live in the public composition. Extracted the shared choosers, event evidence and journey views. TypeScript and the planning-package link check passed. The import probe reports only the public transport edge, owned by T03. |
+| 2026-12-12 | INT-01-T03 | Injected the published reader and the Admin editor port. Preview resolution distinguishes workspace edits, confirmed draft and publication, including during an in-flight save. The 71-test suite, data validator, typecheck and production build passed. Strict source boundaries report zero findings. Browser and built asset checks follow. |
+| 2026-12-12 | INT-01-V01 | Strict probe found zero violations across 134 modules. Eight boundary fixtures passed. The production atlas manifest and 20 loaded JS assets passed the editorial isolation checks. The built editor provided a positive command-signature control. The production published GET returned 200 and draft/history/write attempts returned 403. |
+| 2026-12-12 | INT-01-V02 | Chromium verified the parked region form, stale save/review rejections, exact revision approval and local publication visibility. Four-width atlas and Admin checks, all three Admin journey previews, basemap switches, RTL, keyboard and reduced motion, coincident chooser and offline reopening passed. |
+| 2026-12-12 | INT-01-H01 | Prepared [PR notes, reproducible commands and evidence paths](INT-01-REVIEW.md). Matched 226 protected file digests. Owner acceptance pending. |

@@ -6,7 +6,7 @@ import { illustrativeRouteWarning, legDisplayConfidence, routeIndex, routeLegs }
 import type { StudioRecord } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
 import type { JourneyPlayback } from "./journey-playback";
-import { timelineYearText } from "./timeline-controls";
+import { timelineYearText } from "./timeline-view";
 import { JourneyMapFocusContext } from "./journey-map-focus";
 import { inLocationMap } from "./location-layers";
 

@@ -22,9 +22,9 @@ import type { AtlasCamera } from "../domain/atlas-display";
 import { emptyRouteLines, type RouteHandle, type RouteLines } from "./route-features";
 import type { JourneyPlayback } from "./journey-playback";
 import { JourneyMapFocusContext, type JourneyFocusRequest } from "./journey-map-focus";
-import { loadLocationPanels } from "./load-public-panels";
+import type { LocationListProps } from "./location-list";
 
-const LocationList = lazy(() => loadLocationPanels().then(module => ({ default: module.LocationList })));
+const LocationList = lazy(() => import("./location-list.tsx").then(module => ({ default: module.LocationList })));
 const LabelPreview = lazy(() => import("./label-preview.tsx").then(module => ({ default: module.LabelPreview })));
 
 const statusText: Record<RasterStatus, string> = {
@@ -80,7 +80,7 @@ const emptyOverlays: LocationOverlay[] = [];
 const emptyRegionLabels: RegionLabel[] = [];
 const emptyRegionFeatures = collection([]);
 
-export type PublicMapParts = {
+export type MapLayoutParts = {
   viewport: ReactNode;
   settings: ReactNode;
   status: ReactNode;
@@ -90,7 +90,7 @@ export type PublicMapParts = {
 };
 
 export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl, locationControl, regionControl, routeControl,
-  atlasCamera, journeyStory, onTerrainSettled, publicLayout, compactControls = false }: {
+  atlasCamera, journeyStory, onTerrainSettled, layout, compactControls = false }: {
   labels?: BasemapLabels;
   appearances?: Partial<Record<BasemapMode, RasterAppearance | undefined>>;
   labelPreview?: LabelAppearance;
@@ -104,11 +104,12 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   journeyStory?: ReactNode;
   onTerrainSettled?: () => void;
   compactControls?: boolean;
-  publicLayout?: { render: (parts: PublicMapParts) => ReactNode; onLocationChoices: () => void; onCloseLocationChoices: () => void };
+  layout?: { render: (parts: MapLayoutParts) => ReactNode; renderLocationDirectory: (props: LocationListProps) => ReactNode;
+    onLocationChoices: () => void; onCloseLocationChoices: () => void };
 }) {
   const container = useRef<HTMLDivElement>(null);
-  const coverOverview = !!publicLayout;
-  const onLocationChoices = useRef(publicLayout?.onLocationChoices);
+  const coverOverview = !!layout;
+  const onLocationChoices = useRef(layout?.onLocationChoices);
   const map = useRef<Awaited<ReturnType<typeof createStudioMap>> | null>(null);
   const openingCamera = useRef(atlasCamera);
   const lastView = useRef<{ center: Coordinates; zoom: number; bearing: number } | undefined>(undefined);
@@ -192,7 +193,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   }, [choiceIds, filtered]);
 
   useEffect(() => { locationRef.current = locationControl; }, [locationControl]);
-  useEffect(() => { onLocationChoices.current = publicLayout?.onLocationChoices; }, [publicLayout?.onLocationChoices]);
+  useEffect(() => { onLocationChoices.current = layout?.onLocationChoices; }, [layout?.onLocationChoices]);
   useEffect(() => { regionRef.current = regionControl; }, [regionControl]);
   useEffect(() => { routeRef.current = routeControl; }, [routeControl]);
   useEffect(() => { mapClickId.current++; }, [filtered, showLocations]);
@@ -383,12 +384,12 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
 
   function closeChooser() {
     setChoiceIds([]);
-    if (publicLayout) publicLayout.onCloseLocationChoices();
+    if (layout) layout.onCloseLocationChoices();
     else chooserButton.current?.focus();
   }
 
   function chooseLocation(id: string) {
-    if (!publicLayout) setChoiceIds([]);
+    if (!layout) setChoiceIds([]);
     locationControl?.onChoose(id);
   }
 
@@ -487,7 +488,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
       {ready && loadedMap && (locationData.labels.length > 0 || regionLabels.length > 0) &&
         <LocationLabels map={loadedMap} labels={locationData.labels} language={language} regionLabels={regionLabels}
           regionLanguage={regionControl?.language ?? "ar"} onChooseRegion={chooseRegionLabel} referenceQuery={mode === "reference" ? query : ""} />}
-      {!publicLayout && referenceSearch}
+      {!layout && referenceSearch}
       {failed && (
         <div className="map-startup">
           <p className="studio-status" data-kind="error" role="alert">تعذّر تشغيل الخريطة التفاعلية. يلزم متصفح يدعم WebGL.</p>
@@ -507,8 +508,8 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
       <p id={helpId}>{capture ? "حدّد موضعًا على الخريطة أو استخدم مفاتيح الأسهم ثم اختر مركز العرض."
         : records.length > 0 ? "اختر موقعًا لعرض تفاصيله. انقر على الخريطة لنسخ الإحداثيات، أو حدّد مركز العرض بلوحة المفاتيح."
           : "انقر على الخريطة لنسخ الإحداثيات، أو استخدم مفاتيح الأسهم وحدّد مركز العرض."}</p>
-      {!publicLayout && !failed && <p role="status">{ready ? statusText[rasterStatus] : statusText.loading}</p>}
-      {!publicLayout && ready && rasterFailed && (
+      {!layout && !failed && <p role="status">{ready ? statusText[rasterStatus] : statusText.loading}</p>}
+      {!layout && ready && rasterFailed && (
         <button type="button" className="map-action" onClick={() => map.current?.setBasemap(mode)}>
           إعادة تحميل الخلفية
         </button>
@@ -542,7 +543,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
         else if (view) selectAndCopy(view.center);
       }}>{routeCapture ? "استخدام مركز الخريطة للمسار" : regionCapture ? "استخدام مركز الخريطة للإقليم" :
         capture ? "استخدام مركز الخريطة للموقع" : "تحديد المركز ونسخه"}</button>
-      {!publicLayout && !capture && records.length > 0 && <button type="button" className="map-action" ref={chooserButton}
+      {!layout && !capture && records.length > 0 && <button type="button" className="map-action" ref={chooserButton}
         aria-expanded={chooserOpen} aria-controls={chooserOpen ? chooserId : undefined}
         onClick={() => { setChoiceIds("all"); requestAnimationFrame(() => chooser.current?.focus()); }}>اختيار موقع من الخريطة</button>}
       {!capture && selection && (
@@ -559,19 +560,19 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   );
   const locationChoices = !capture && chooserOpen && (
     <div className="map-location-details map-location-chooser" id={chooserId} ref={chooser} tabIndex={-1} role="region" aria-label="اختيار موقع"
-      onKeyDown={event => { if (event.key === "Escape" && !publicLayout) closeChooser(); }}>
+      onKeyDown={event => { if (event.key === "Escape" && !layout) closeChooser(); }}>
       <div className="map-location-actions"><h3>اختيار موقع</h3><button type="button" className="map-action" onClick={closeChooser}>إغلاق قائمة المواقع</button></div>
       <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
         <LocationList key={choiceIds === "all" ? "all" : choiceIds.join(",")} records={choiceIds === "all" ? filtered : choiceRecords}
-          aliases={aliases} language={language} selected={selectedId} onChoose={chooseLocation} paginationFirst={!!publicLayout} />
+          aliases={aliases} language={language} selected={selectedId} onChoose={chooseLocation} paginationFirst={!!layout} />
       </Suspense>
       {choiceIds !== "all" && (
-        <button type="button" className="map-action" onClick={() => publicLayout ? closeChooser() : setChoiceIds("all")}>البحث في كل المواقع</button>
+        <button type="button" className="map-action" onClick={() => layout ? closeChooser() : setChoiceIds("all")}>البحث في كل المواقع</button>
       )}
     </div>
   );
 
-  if (publicLayout) return <JourneyMapFocusContext value={journeyMapFocus}>{publicLayout.render({
+  if (layout) return <JourneyMapFocusContext value={journeyMapFocus}>{layout.render({
     viewport,
     settings: <>{viewControls}{referenceSearch}{coordinatesBar}{feedback}</>,
     status: !failed && rasterStatus !== "ready" && (
@@ -582,12 +583,12 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
         </button>}
       </div>
     ),
-    locationDirectory: <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
-      <LocationList records={filtered} aliases={aliases} language={language} selected={selectedId} paginationFirst onChoose={id => {
+    locationDirectory: layout.renderLocationDirectory({ records: filtered, aliases, language, selected: selectedId,
+      onChoose: id => {
         setChoiceIds([]);
         locationControl?.onChoose(id);
-      }} />
-    </Suspense>,
+      },
+    }),
     locationChoices: Array.isArray(choiceIds) && choiceIds.length > 0 ? locationChoices : null,
     clearLocationChoices: () => setChoiceIds([]),
   })}</JourneyMapFocusContext>;

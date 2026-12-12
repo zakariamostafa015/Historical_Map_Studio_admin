@@ -10,9 +10,11 @@ import { matchingRegions, type Region, type RegionFilters } from "../domain/regi
 import type { CollectionName, StudioRecord } from "../domain/studio-data";
 import type { DataIssue } from "../domain/data-validation";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
-import { RegionControls } from "../map/region-browser";
+import { RegionControls } from "../map/region-controls";
 import { regionFeatures } from "../map/region-features";
 import { mapLabels } from "../services/studio/map-labels";
+import type { StudioEditorPort } from "../services/studio/editor-port";
+import { adminMapPreview, type AdminPreviewMode } from "./admin-preview";
 import {
   adminSections, entityKey, readPickerPreferences, savePickerPreferences, workbenchLabels,
   type AdminSection, type Entity,
@@ -54,7 +56,7 @@ const RecordInspector = dynamic(() => import("./record-inspector.tsx").then(modu
 const EntityPicker = dynamic(() => import("./entity-picker.tsx").then(module => module.EntityPicker), { loading: editorLoading });
 const BulkRouteVisibility = dynamic(() => import("./editorial-panel.tsx").then(module => module.BulkRouteVisibility));
 const CompletenessPanel = dynamic(() => import("./editorial-panel.tsx").then(module => module.CompletenessPanel), { loading: editorLoading });
-const RegionList = dynamic(() => import("../map/region-details.tsx").then(module => module.RegionList), { loading: editorLoading });
+const RegionList = dynamic(() => import("../map/region-list.tsx").then(module => module.RegionList), { loading: editorLoading });
 
 type InspectorView = "selection" | "changes";
 type Workspace = "map" | "records" | "review";
@@ -77,7 +79,7 @@ const noVertices: Position[] = [];
 type CaptureCheckpoint = { view?: EditorView; location?: LocationForm; region?: RegionForm; route?: RouteEditState; locationFocus?: LocationPreview };
 type RelatedReturn = { parent: string; child: string; view?: EditorView; select?: (id: string) => void };
 
-function AdminWorkspace() {
+function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   const compactViewport = useCompactAdmin();
   const layoutRef = useRef<HTMLDivElement>(null);
   const panels = useAdminPanelSize(layoutRef);
@@ -106,7 +108,8 @@ function AdminWorkspace() {
   const [reviewReturn, setReviewReturn] = useState<{ field: HTMLElement | null; scroll: number; tool: ReviewTool }>();
   const [section, setSection] = useState<AdminSection>(adminSections[0]);
   const [selected, setSelected] = useState<string | null>(null);
-  const [preview, setPreview] = useState<"working" | "saved" | "published">("working");
+  const [preview, setPreview] = useState<AdminPreviewMode>("working");
+  const workingPreview = preview === "working";
   const [mode, setMode] = useState<BasemapMode>("historical");
   const [styleTab, setStyleTab] = useState<StyleTab>("raster");
   const [styleIds, setStyleIds] = useState<Partial<Record<BasemapMode | "labels", string>>>({});
@@ -123,8 +126,8 @@ function AdminWorkspace() {
   const { locationForm, regionForm, workbench, locationError: drawingError, regionError } = activeEditor ?? {};
   const hasPendingCapture = !!(activeEditor?.locationTarget || activeEditor?.regionTarget || activeEditor?.route?.target);
   const returnLink = relatedReturns.at(-1);
-  const mapTarget = capturing ? activeEditor?.locationTarget : undefined;
-  const regionTarget = capturing ? activeEditor?.regionTarget : undefined;
+  const mapTarget = workingPreview && capturing ? activeEditor?.locationTarget : undefined;
+  const regionTarget = workingPreview && capturing ? activeEditor?.regionTarget : undefined;
   const workbenchTarget = workbench?.target;
   const setLocationForm = (action: React.SetStateAction<LocationForm | undefined>) => editors.update("locationForm", action);
   const setRegionForm = (action: React.SetStateAction<RegionForm | undefined>) => editors.update("regionForm", action);
@@ -149,7 +152,7 @@ function AdminWorkspace() {
   const backToRegion = useRef<HTMLDivElement>(null);
   const backToRoute = useRef<HTMLDivElement>(null);
   const regionChoiceHeading = useRef<HTMLHeadingElement>(null);
-  const state = useAdminDraft(keys => setPreferences(previous => ({
+  const state = useAdminDraft(studio, keys => setPreferences(previous => ({
     ...previous, recentlyEdited: Array.from(new Set([...keys, ...previous.recentlyEdited])).slice(0, 12),
   })));
   const { dataset, changes, statuses } = state;
@@ -161,18 +164,18 @@ function AdminWorkspace() {
   const locationsVisible = section.id === "locations";
   const regionsVisible = section.id === "regions";
   const routesVisible = section.id === "routes";
-  const previewDataset = preview === "published" ? state.published?.dataset : preview === "saved" && state.writable ? state.confirmed?.dataset : dataset;
+  const { dataset: previewDataset, revision: previewRevision } = adminMapPreview(preview, state);
   const previewAtlas = previewDataset?.collections.settings[0]?.atlasDisplay;
   const routePreview = routesVisible || activeWorkspace === "map" && mapTool === "preview" && previewVisited;
-  const routeBuilder = useRouteBuilder(previewDataset, routePreview, preview === "working",
+  const routeBuilder = useRouteBuilder(previewDataset, routePreview, workingPreview,
     activeEditor?.route, action => editors.update("route", action), capturing);
   const routeForm = routeBuilder.form;
   const journey = useAdminJourney(!routeBuilder.target && routePreview ? routeBuilder.display : undefined,
-    preview === "working" ? routeForm?.route.id : undefined, state.writable);
+    workingPreview ? routeForm?.route.id : undefined, state.writable);
   const locations = previewDataset?.collections.locations ?? noLocations;
   const regions = previewDataset?.collections.regions ?? noRegions;
   const regionStyleRecords = previewDataset?.collections["label-styles"] ?? noRegionStyles;
-  const workingRegion = preview === "working" && regionsVisible ? regionForm : undefined;
+  const workingRegion = workingPreview && regionsVisible ? regionForm : undefined;
   const mapRegions = useMemo(() => workingRegion
     ? [...regions.filter(region => region.id !== workingRegion.record.id), previewRegion(workingRegion)]
     : regions, [regions, workingRegion]);
@@ -186,7 +189,7 @@ function AdminWorkspace() {
     const parsed = locationStyleSettingsSchema.safeParse(previewSettings ?? {});
     return parsed.success ? parsed.data : undefined;
   }, [previewSettings]);
-  const previewForm = preview === "working" && locationsVisible ? locationForm : undefined;
+  const previewForm = workingPreview && locationsVisible ? locationForm : undefined;
   const mapLocations = useMemo(() => {
     if (!previewForm) return locations;
     const geometry = formGeometry(previewForm);
@@ -1005,7 +1008,7 @@ function AdminWorkspace() {
                 onChange={() => setPreview("published")} /> النسخة المنشورة</label>
               <p className="admin-note">
                 {preview === "working" ? "تعرض الخريطة نسخة العمل الحالية." : <>تعرض الخريطة المراجعة <bdi>
-                  {preview === "saved" ? state.confirmed?.revision : state.published?.revision}
+                  {previewRevision}
                 </bdi>.</>}
               </p>
             </fieldset>
@@ -1224,7 +1227,8 @@ function AdminWorkspace() {
               aliases: previewDataset?.collections["location-names"], selectedId: locationForm?.record.id ??
                 (selected?.startsWith("locations:") ? selected.slice("locations:".length) : undefined),
               overlays, vertices: previewForm?.drawn?.vertices ?? noVertices,
-              focus: locationFocus, capture: !!mapTarget, dragPoint: targetPoint && inLocationMap(targetPoint) ? targetPoint : undefined,
+              focus: workingPreview ? locationFocus : undefined, capture: !!mapTarget,
+              dragPoint: targetPoint && inLocationMap(targetPoint) ? targetPoint : undefined,
               onCapture: setLocationPoint, onChoose: id => {
                 const record = dataset?.collections.locations.find(row => row.id === id);
                 if (record || id === locationForm?.record.id) openLocation(record ?? locationForm?.record);
@@ -1259,7 +1263,7 @@ function AdminWorkspace() {
   );
 }
 
-export function AdminShell() {
+export function AdminShell({ studio }: { studio: StudioEditorPort }) {
   const [queryClient] = useState(() => new QueryClient());
-  return <QueryClientProvider client={queryClient}><AdminWorkspace /></QueryClientProvider>;
+  return <QueryClientProvider client={queryClient}><AdminWorkspace studio={studio} /></QueryClientProvider>;
 }

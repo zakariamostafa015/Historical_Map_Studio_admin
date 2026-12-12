@@ -1,0 +1,21 @@
+import { queryOptions } from "@tanstack/react-query";
+import type { ImportReport, SnapshotKind, StudioOperation, StudioSnapshot } from "./protocol";
+
+type PreviewOperation = Extract<StudioOperation, { operation: "preview-import" }>;
+type Mutation = Exclude<StudioOperation, PreviewOperation>;
+
+export type StudioEditorPort = {
+  read(kind: SnapshotKind, signal?: AbortSignal): Promise<StudioSnapshot>;
+  mutate(operation: Mutation): Promise<StudioSnapshot>;
+  previewImport(operation: PreviewOperation): Promise<ImportReport>;
+  exportProposal(input: unknown): { filename: string; file: Blob };
+};
+
+export const studioQueryRoot = ["studio-data"] as const;
+
+export function editorSnapshotQuery(editor: Pick<StudioEditorPort, "read">, kind: SnapshotKind) {
+  return queryOptions({
+    queryKey: [...studioQueryRoot, kind],
+    queryFn: ({ signal }) => editor.read(kind, signal),
+  });
+}

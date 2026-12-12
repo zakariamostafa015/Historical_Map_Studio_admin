@@ -1,10 +1,10 @@
 # Historical Platform Integration Program
 
-**INT-00 · master blueprint for owner review · 2026-12-07**
+**INT-00 · master blueprint · prepared 2026-12-07 · accepted 2026-12-12**
 
 Historical Map Studio is the canonical authoring and publication platform. Islamic History Explorer supplies read-only evidence of existing product behavior, domain rules and historical content for review. The program extends Studio’s public atlas into a connected Arabic-first Explorer and extends its existing Admin alongside every new domain feature.
 
-Only blueprint preparation has been authorized. At this checkpoint the owner can accept the direction or request revisions. Starting INT-01 requires a separate decision.
+The owner accepted preparation and separately authorized INT-01 on 2026-12-12. The [program tracker](PROGRESS.md) records current approvals.
 
 ## What the audit changes
 

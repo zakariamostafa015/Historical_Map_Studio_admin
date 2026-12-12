@@ -19,4 +19,4 @@ Studio owns the canonical dataset, one local Admin and one published Explorer. E
 
 The small genealogy pilot follows the biography and contract work. Shared events, route stories and cross-navigation must have working editors before full historical waves begin. INT-09 releases the remaining eligible catalog in dependency-closed waves. INT-10 measures extraction readiness without creating another application. INT-11 hands the integrated release and any deliberate deferrals to the owner.
 
-**Next proposed engineering phase:** INT-01. Entry requires accepted blueprint, separate owner authorization, frozen dependency baseline and the current public/Admin parity fixtures. Its exit includes independently composable surfaces and a published-only reader. No historical migration is needed to prove this boundary.
+**Current checkpoint:** INT-01 is [ready for the owner's manual PR review](INT-01-REVIEW.md). INT-02 is the next proposed engineering phase after INT-01 acceptance and separate authorization.

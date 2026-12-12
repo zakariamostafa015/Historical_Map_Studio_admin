@@ -1,59 +1,127 @@
-// Read-only evidence probe for the integration blueprint. Run from either directory.
-const fs = require("node:fs")
-const path = require("node:path")
-const root = path.resolve(__dirname, "../../..")
-const ts = require(require.resolve("typescript", { paths: [root] }))
-const absolute = path.posix
-const presentation = new Set(["region-browser", "region-details", "journey-controls", "timeline-controls", "history-browser", "journey-story"].map(name => "src/map/" + name))
-const bySource = {
-  "src/admin/admin-shell.tsx": ["region-browser", "region-details"],
-  "src/admin/use-admin-journey.tsx": ["journey-controls", "timeline-controls", "history-browser", "journey-story"],
-  "src/map/map-workspace.tsx": ["load-public-panels"]
+/* eslint-disable @typescript-eslint/no-require-imports -- This documented CLI also exports its analyzer to CommonJS fixtures. */
+// Read-only Studio import and route reachability check.
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "../../..");
+const ts = require(require.resolve("typescript", { paths: [root] }));
+
+const atlasEntry = "src/app/page";
+const adminEntry = "src/app/admin/page";
+const baseline = new Map(Object.entries({
+  "src/admin/admin-shell": ["src/map/region-browser", "src/map/region-details"],
+  "src/admin/use-admin-journey": ["src/map/journey-controls", "src/map/timeline-controls",
+    "src/map/history-browser", "src/map/journey-story"],
+  "src/map/map-workspace": ["src/map/load-public-panels"],
+  "src/public/public-map-workspace": ["src/services/studio/client-transport"],
+}).flatMap(([source, targets]) => targets.map(target => [source + " -> " + target, "INT-00 coupling baseline"])));
+
+const moduleId = name => name.replace(/\.(?:tsx?|jsx?|mts|cts)$/, "");
+const isAdmin = id => id.startsWith("src/admin/") || id.startsWith("src/app/admin/");
+const isPublic = id => id === atlasEntry || id.startsWith("src/public/") ||
+  /^src\/map\/(public-map-workspace|map-shell|load-public-panels|offline-map-status)$/.test(id);
+const isMap = id => id.startsWith("src/map/") && !isPublic(id);
+const isShared = id => isMap(id) || id.startsWith("src/shared/");
+const isDomain = id => id.startsWith("src/domain/") || id.startsWith("src/lib/geo/");
+const domainDependency = id => /^(src\/(?:map|public|admin|app|services|shared)\/|react(?:\/|$)|next(?:\/|$)|maplibre-gl$)/.test(id);
+const isEditorial = id => /^src\/services\/studio\/(client|client-transport|editing-session|editor-port)$/.test(id);
+const isPersistence = id => id.startsWith("data/") || id.startsWith("src/app/api/") ||
+  /^src\/services\/studio\/(seed|workspace|http)$/.test(id);
+
+function readSources(dir) {
+  return fs.readdirSync(path.join(root, dir), { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name)).flatMap(entry => {
+      const file = dir + "/" + entry.name;
+      if (entry.isDirectory()) return readSources(file);
+      return /\.(?:tsx?|jsx?|mts|cts)$/.test(file) ? [[file, fs.readFileSync(path.join(root, file), "utf8")]] : [];
+    });
 }
-const known = new Set(Object.entries(bySource).flatMap(([source, names]) => names.map(name => source + " -> src/map/" + name)))
-known.add("src/map/public-map-workspace.tsx -> src/services/studio/client-transport")
-function files(dir) {
-  return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap(entry => {
-    const name = dir + "/" + entry.name
-    return entry.isDirectory() ? files(name) : /\.tsx?$/.test(name) ? [name] : []
-  })
+
+function resolveImport(id, raw, modules) {
+  const local = raw.startsWith(".") ? path.posix.join(path.posix.dirname(id), raw) : raw.replace(/^@\//, "src/");
+  const target = moduleId(local);
+  return !modules.has(target) && modules.has(target + "/index") ? target + "/index" : target;
 }
-function reason(from, to) {
-  const admin = from.startsWith("src/admin/")
-  const map = from.startsWith("src/map/")
-  const publicEntry = from === "src/app/page.tsx" || from.startsWith("src/public/")
-  const publicTarget = to === "src/app/page" || to.startsWith("src/public/")
-  if (admin && publicTarget) return "Admin reaches public route or UI"
-  if (publicEntry && (to.startsWith("src/admin/") || to.startsWith("src/app/admin/"))) return "Public reaches Admin"
-  if ((map || publicEntry) && /^src\/services\/studio\/(client|editing-session|workspace)$/.test(to)) return "Public or shared map reaches editorial adapter"
-  const core = from.startsWith("src/domain/") || from.startsWith("src/lib/geo/")
-  if (core && /^(src\/(?:map|admin|app|services|shared)\/|react(?:\/|$)|next(?:\/|$)|maplibre-gl$)/.test(to)) return "Domain dependency"
-  if (map && to.startsWith("src/admin/")) return "Map reaches Admin"
-  if (admin && (presentation.has(to) || /src\/map\/(public-map-workspace|map-shell|load-public-panels)$/.test(to))) return "Admin reaches public or mixed presentation"
-  if (from === "src/map/map-workspace.tsx" && to === "src/map/load-public-panels") return "Shared viewport loads public panels"
-  if (from === "src/map/public-map-workspace.tsx" && to === "src/services/studio/client-transport") return "Public reads through mixed-capability transport"
-  if ((admin || map || from.startsWith("src/shared/")) && (to.startsWith("data/") || to === "src/services/studio/seed" || to === "src/services/studio/workspace")) return "UI reaches persistence"
-}
-const issues = [], computed = []
-let count = 0, adminMap = 0
-for (const name of files("src").sort()) {
-  const source = ts.createSourceFile(name, fs.readFileSync(path.join(root,name),"utf8"), ts.ScriptTarget.Latest, true, name.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
-  function visit(node) {
-    const call = ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword)
-    const spec = node.moduleSpecifier || (ts.isImportTypeNode(node) && node.argument.literal) || (call && node.arguments[0])
-    if (call && (!spec || !ts.isStringLiteralLike(spec))) computed.push(name + ":" + (source.getLineAndCharacterOfPosition(node.getStart()).line + 1))
-    if (spec && ts.isStringLiteralLike(spec)) {
-      const raw = spec.text
-      const to = (raw.startsWith(".") ? absolute.normalize(absolute.join(absolute.dirname(name),raw)) : raw.replace(/^@\//,"src/")).replace(/\.tsx?$/,"")
-      if (name.startsWith("src/admin/") && to.startsWith("src/map/")) adminMap++
-      const rule = reason(name,to)
-      if (rule) issues.push({ rule, edge: name + " -> " + to, line: source.getLineAndCharacterOfPosition(node.getStart()).line + 1 })
-    }
-    ts.forEachChild(node,visit)
+
+function directRule(from, to) {
+  if (isDomain(from) && domainDependency(to)) {
+    return "Domain reaches UI or an adapter";
   }
-  visit(source)
-  count++
+  if (isAdmin(from) && isPublic(to)) return "Admin reaches public UI";
+  if (isPublic(from) && (isAdmin(to) || isEditorial(to))) return "Atlas reaches editorial code";
+  if (isShared(from) && (isPublic(to) || isAdmin(to) || isEditorial(to))) {
+    return "Shared UI reaches surface-owned code";
+  }
+  if ((isAdmin(from) || isPublic(from) || isShared(from)) && isPersistence(to)) return "UI reaches persistence";
+  return baseline.get(from + " -> " + to);
 }
-const newIssues = issues.filter(i => !known.has(i.edge))
-console.log(JSON.stringify({ modules: count, directAdminMapImports: adminMap, issues, newIssues, computed },null,2))
-if (computed.length || newIssues.length || (process.argv.includes("--strict") && issues.length)) process.exitCode = 1
+
+function routeRule(entry, to) {
+  if (isPersistence(to)) return "Route reaches persistence outside its HTTP boundary";
+  if (entry === atlasEntry && (isAdmin(to) || isEditorial(to))) return "Atlas reaches editorial code";
+  if (entry === adminEntry && isPublic(to)) return "Admin reaches public UI";
+}
+
+function forbiddenPaths(entry, graph, allowed, checkTarget) {
+  const seen = new Set([entry]);
+  const queue = [{ id: entry, chain: [] }];
+  const findings = [];
+  for (const { id, chain } of queue) {
+    for (const edge of graph.get(id) ?? []) {
+      const { target } = edge;
+      if (seen.has(target) || allowed.has(id + " -> " + target)) continue;
+      seen.add(target);
+      const next = [...chain, edge];
+      const rule = checkTarget(target);
+      if (rule) findings.push({ rule, chain: next });
+      else queue.push({ id: target, chain: next });
+    }
+  }
+  return findings;
+}
+
+function inspect(sources, strict = false) {
+  const modules = new Set(sources.map(([name]) => moduleId(name)));
+  const graph = new Map();
+  const issues = [];
+  const computed = [];
+  let directAdminMapImports = 0;
+  for (const [name, contents] of sources) {
+    const id = moduleId(name);
+    const source = ts.createSourceFile(name, contents, ts.ScriptTarget.Latest, true);
+    const edges = [];
+    graph.set(id, edges);
+    function visit(node) {
+      const dynamic = ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword;
+      const specifier = node.moduleSpecifier || (ts.isImportTypeNode(node) && node.argument.literal) ||
+        (ts.isExternalModuleReference(node) && node.expression) || (dynamic && node.arguments[0]);
+      const line = source.getLineAndCharacterOfPosition(node.getStart()).line + 1;
+      if (dynamic && (!specifier || !ts.isStringLiteralLike(specifier))) computed.push(name + ":" + line);
+      if (specifier && ts.isStringLiteralLike(specifier)) {
+        const target = resolveImport(id, specifier.text, modules);
+        edges.push({ from: name, target, line });
+        if (id.startsWith("src/admin/") && target.startsWith("src/map/")) directAdminMapImports++;
+        const rule = directRule(id, target);
+        if (rule) issues.push({ rule, edge: name + " -> " + target, line, baseline: baseline.has(id + " -> " + target) });
+      }
+      ts.forEachChild(node, visit);
+    }
+    visit(source);
+  }
+  const allowed = strict ? new Map() : baseline;
+  const newIssues = issues.filter(issue => !issue.baseline);
+  const routes = Object.fromEntries([atlasEntry, adminEntry].map(entry =>
+    [entry, forbiddenPaths(entry, graph, allowed, target => routeRule(entry, target))]));
+  const domainPaths = [...modules].filter(isDomain).flatMap(entry =>
+    forbiddenPaths(entry, graph, allowed, target => domainDependency(target) ? "Domain reaches UI or an adapter" : undefined));
+  const failed = computed.length > 0 || newIssues.length > 0 || Object.values(routes).some(paths => paths.length > 0) ||
+    domainPaths.length > 0 || (strict && issues.length > 0);
+  return { modules: sources.length, directAdminMapImports, issues, newIssues, computed, routes, domainPaths, failed };
+}
+
+if (require.main === module) {
+  const report = inspect(readSources("src"), process.argv.includes("--strict"));
+  console.log(JSON.stringify(report, null, 2));
+  if (report.failed) process.exitCode = 1;
+}
+
+module.exports = { inspect };
