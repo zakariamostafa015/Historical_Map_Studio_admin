@@ -134,6 +134,11 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
       parsed.error.issues.map(({ path, code, message }) => ({
         collection, recordId: id, path: path.map((part) => typeof part === "symbol" ? String(part) : part), code, message,
       })));
+    if (collection === "characters" && candidate.schemaVersion < 3 && "profile" in parsed.data && parsed.data.profile) {
+      throw new StudioDataError(422, "profile_requires_v3", "Upgrade the draft to version 3 before editing structured profiles.", [
+        { collection, recordId: id, path: ["profile"], code: "profile_requires_v3", message: "Upgrade the draft to version 3." },
+      ]);
+    }
     if (parsed.data.id !== id) throw new StudioDataError(422, "id_mismatch", "The record ID must match the change target.", [
       { collection, recordId: id, path: ["id"], code: "id_mismatch", message: "Use the target record ID." },
     ]);

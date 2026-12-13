@@ -1129,6 +1129,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
               : activeEditor && workbench && dataset ? (
                 <WorkbenchEditor key={activeEditor.key} edit={workbench} base={activeEditor.base}
                   dataset={dataset} published={state.published?.dataset} state={state} onEdit={edit => editors.update("workbench", edit)}
+                  onUpgrade={() => openReviewTool("exports")}
                   favorite={!!active && preferences.favorites.includes(active.key)}
                   onFavorite={active ? () => toggleFavorite(active.key) : undefined}
                   onReview={id => finishEditor(id ? entityKey(workbench.target.collection, id) : null)} />

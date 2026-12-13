@@ -65,6 +65,16 @@ An event’s optional `regionIds` reference individual region versions. Particip
 
 Publication checks for citations on new or materially edited claims and relationships. Linked sources and citations use replacement records and explicit relinking when corrected. An optional source `attribution` records required credit. Media display a public link only when `allowPublicLink` records permission. Rights and restrictions remain part of each media record.
 
+### Version 3 character profiles
+
+The [v3 snapshot contract](studio-data-v3.schema.json) adds optional `characters[].profile` fields. Character IDs, record metadata and the identity-binding collection retain their existing contracts. The packaged v1 seed and strict v1 and v2 snapshot formats remain readable. In the loopback editor, an explicit empty v3 import preview upgrades the saved draft from v1 or v2 without record changes. Applying it requires the preview fingerprint and workspace revision. Publication and restore retain the selected snapshot's version. Importing an older snapshot into v3 retains the v3 envelope.
+
+- `profile.biography.ar` holds ordered Arabic blocks. `en` optionally holds a separate English document. Blocks have stable IDs and contain paragraphs, two levels of headings, ordered or unordered lists, or quotations. Ordered inline runs carry escaped text with optional bold, italics and a safe HTTP(S) link, or one inline citation marker with one or more canonical citation IDs.
+- Each marker keeps its position in the text and references a specific citation, which points to the source work and locator. Repeated markers can point at the same citation. Citation replacement lists affected positions individually. Cited prose and life dates use the owning character's revision for review.
+- Optional `profile.birth` and `profile.death` each carry a source-precision historical date and its claim citations. A missing field and an explicitly unknown date remain distinguishable. Existing localized plain biographies are used as the fallback for their language, and existing biography links and evidence stay available.
+
+The read-only Explorer compatibility rehearsal retains original node paths and locators for held biographies. Conversion requires explicit, reviewed citation targets for each marker. Unsupported structures hold the affected biography for editorial review. [INT-03 workflow](phase-guide.md#int-03--edit-and-read-character-profiles)
+
 ## Route authoring and shared geometry
 
 Routes record movement context and claim citations for each character’s participation. `regionIds` links a route to dated region records for the era filter. A selected year uses the source calendar or an approximate cross-calendar overlap. Undated routes appear in a dedicated directory group and have no line on a selected-year map.

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { canonicalJson } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
-import { v1CollectionNames, v1DatasetSchema, v2DatasetSchema } from "../src/domain/studio-data";
+import { v1CollectionNames, v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, type SnapshotVersion } from "../src/domain/studio-data";
 
 export function checkDataFiles(directory: string) {
   const expected = new Set(["schema-version.json", ...v1CollectionNames.map((name) => `${name}.json`)]);
@@ -27,14 +27,16 @@ export function checkDataFiles(directory: string) {
   return check.data;
 }
 
-export function generateDataSchema(version: 1 | 2 = 1): string {
+const schemas = { 1: v1DatasetSchema, 2: v2DatasetSchema, 3: v3DatasetSchema };
+
+export function generateDataSchema(version: SnapshotVersion = 1): string {
   return canonicalJson({
-    ...z.toJSONSchema(version === 1 ? v1DatasetSchema : v2DatasetSchema, { target: "draft-2020-12", reused: "ref", io: "input" }),
+    ...z.toJSONSchema(schemas[version], { target: "draft-2020-12", reused: "ref", io: "input" }),
     title: `Historical Map Studio dataset v${version}`,
   });
 }
 
-export function checkDataSchema(source: string, version: 1 | 2 = 1) {
+export function checkDataSchema(source: string, version: SnapshotVersion = 1) {
   if (source.replaceAll("\r\n", "\n") !== generateDataSchema(version)) {
     throw new Error(`Dataset JSON Schema v${version} is stale. Run npm run schema:generate.`);
   }
@@ -42,9 +44,10 @@ export function checkDataSchema(source: string, version: 1 | 2 = 1) {
 
 if (require.main === module) {
   const data = checkDataFiles("data");
-  for (const [version, schemaFile] of [[1, "docs/studio-data.schema.json"], [2, "docs/studio-data-v2.schema.json"]] as const) {
+  for (const [version, schemaFile] of [[1, "docs/studio-data.schema.json"], [2, "docs/studio-data-v2.schema.json"],
+    [3, "docs/studio-data-v3.schema.json"]] as const) {
     if (process.argv.includes("--write-schema")) writeFileSync(schemaFile, generateDataSchema(version));
     checkDataSchema(readFileSync(schemaFile, "utf8"), version);
   }
-  console.log(`Verified v1 and v2 contracts and the v${data.schemaVersion} seed with ${v1CollectionNames.length} collections.`);
+  console.log(`Verified v1, v2 and v3 contracts and the v${data.schemaVersion} seed with ${v1CollectionNames.length} collections.`);
 }

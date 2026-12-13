@@ -333,3 +333,22 @@ dialog:is(.studio-panel, .admin-panel)::backdrop { background: var(--studio-scri
 .empty-state p { margin-block-start: 0.5rem; line-height: 1.8; color: var(--color-muted); }
 .retry { margin-block-start: var(--studio-space-4); }
 
+/* Shared historical profile and revision previews. */
+.character-profile, .character-profile-section, .biography-document { display: grid; gap: .5rem; min-inline-size: 0; }
+.character-profile-section { padding-block-start: .6rem; border-block-start: 1px solid var(--color-rule); }
+.character-profile-section h3, .biography-block :is(p, h4, h5, blockquote, ul, ol) { margin-block: 0; }
+.character-profile-section dl { display: grid; gap: .4rem; }
+.character-profile-section dt { font-weight: 600; }
+.character-profile-section dd { margin-inline-start: 0; }
+.character-profile-aliases { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.biography-document { overflow-wrap: anywhere; }
+.biography-block :is(p, li, h4, h5) { white-space: pre-wrap; }
+.biography-block h4 { font-size: 1.1em; }
+.biography-block h5 { font-size: 1em; }
+.biography-block :is(ul, ol) { padding-inline-start: 1.5em; }
+.biography-block ul { list-style: disc; }
+.biography-block ol { list-style: decimal; }
+.biography-block blockquote { border-inline-start: .18rem solid var(--color-rule); padding-inline-start: .7rem; }
+.biography-citation { min-block-size: 2.75rem; padding-inline: .4rem; color: var(--color-link, #185f59); text-decoration: underline; }
+.biography-evidence { border: 1px solid var(--color-rule); padding: .5rem; margin-block: .25rem; }
+.biography-evidence:focus { outline: 2px solid var(--color-focus, #876522); outline-offset: 1px; }

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { atlasCameraProblem } from "./atlas-display";
+import { biographyLines, profileCitationFields } from "./biography";
 import { findAreaIssue } from "../lib/geo/validate-area";
 import type { Area, DatePoint, HistoricalDate } from "./data-values";
 import { resolveLocationAppearance } from "./location-appearance";
@@ -111,9 +112,9 @@ const uniqueRelationships: Partial<Record<CollectionName, string[]>> = {
 
 export function validateDatasetShape(input: unknown): DataValidation {
   const version = asObject(input)?.schemaVersion;
-  if (version !== undefined && version !== 1 && version !== 2) {
+  if (version !== undefined && version !== 1 && version !== 2 && version !== 3) {
     return { ok: false, issues: [{ collection: null, recordId: null, path: ["schemaVersion"],
-      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 and 2." }] };
+      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1, 2 and 3." }] };
   }
   const parsed = datasetSchema.safeParse(input);
   return parsed.success ? { ok: true, data: parsed.data } : { ok: false, issues: structuralIssues(input, parsed.error) };
@@ -197,13 +198,36 @@ export function validateDataset(input: unknown): DataValidation {
     const problem = atlasCameraProblem(settings.atlasDisplay.initialCamera);
     if (problem) issueFor("settings", settings.id)(["atlasDisplay", "initialCamera"], "invalid_atlas_camera", problem);
   }
-  for (const person of collections.characters) {
+  for (const person of collectionRecords(parsed.data, "characters")) {
     const report = issueFor("characters", person.id);
     if (person.explorerId) {
       if (explorerIds.has(person.explorerId)) report(["explorerId"], "duplicate_explorer_id", "Explorer IDs must identify one character.");
       explorerIds.add(person.explorerId);
     }
     if (person.biographyUrl && !safeWebLink(person.biographyUrl)) report(["biographyUrl"], "unsafe_link", "Use an HTTP or HTTPS link.");
+    for (const { path, ids } of profileCitationFields(person.profile)) checkReferences("citations", ids, path, report);
+    for (const field of ["birth", "death"] as const) {
+      const life = person.profile?.[field];
+      if (life) validateDate(life.date, ["profile", field, "date"], report);
+    }
+    for (const language of ["ar", "en"] as const) {
+      const ids = new Set<string>();
+      person.profile?.biography?.[language]?.forEach((block, index) => {
+        const blockPath = ["profile", "biography", language, index];
+        if (ids.has(block.id)) report([...blockPath, "id"], "duplicate_id", "Biography block IDs must be unique in each language.");
+        ids.add(block.id);
+        for (const { content, path } of biographyLines(block)) {
+          if (!content.some(run => run.kind === "text" && run.text.trim())) {
+            report([...blockPath, ...path], "empty_biography_text", "Enter text for this heading, paragraph, quotation or list item.");
+          }
+          content.forEach((run, position) => {
+            if (run.kind === "text" && run.href !== undefined && !safeWebLink(run.href)) {
+              report([...blockPath, ...path, position, "href"], "unsafe_link", "Use an HTTP or HTTPS link.");
+            }
+          });
+        }
+      });
+    }
   }
   for (const event of collections.events) {
     const report = issueFor("events", event.id);

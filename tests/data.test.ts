@@ -190,6 +190,6 @@ test("imports merge new IDs, preserve ordered arrays, and report duplicate or co
   other.collections.maps.push(other.collections.maps[0]);
   const duplicate = previewImport(first, other);
   assert.ok(!duplicate.ok && duplicate.issues.some(({ code }) => code === "duplicate_id"));
-  const unsupported = previewImport(studioSeed, { ...other, schemaVersion: 3 });
+  const unsupported = previewImport(studioSeed, { ...other, schemaVersion: 4 });
   assert.ok(!unsupported.ok && unsupported.issues[0].code === "unsupported_schema_version");
 });

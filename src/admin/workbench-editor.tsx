@@ -1,6 +1,9 @@
 import { Star } from "lucide-react";
 import { useMemo, useState } from "react";
 import { safeWebLink } from "../domain/narrative";
+import { projectCharacter } from "../domain/character-profile";
+import { CharacterProfileView } from "../shared/character-profile";
+import { adminMapPreview, type AdminPreviewMode } from "./admin-preview";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { evidenceUses, evidenceUsageKey, relinkCitation, workbenchRecordName, type WorkbenchCollection } from "../domain/workbench";
 import { evidenceUseLabel } from "./evidence-label";
@@ -77,13 +80,22 @@ function removeRecord(dataset: StudioDataset, collection: WorkbenchCollection, i
   return next;
 }
 
-export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit, onReview, favorite, onFavorite }: {
+export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit, onReview, onUpgrade, favorite, onFavorite }: {
   edit: WorkbenchEditState; dataset: StudioDataset; base: StudioDataset; published?: StudioDataset; state: AdminDraft;
   onEdit: (edit: WorkbenchEditState) => void; onReview: (id: string | null) => void;
+  onUpgrade: () => void;
   favorite: boolean; onFavorite?: () => void;
 }) {
   const { target, draft, replacement, relinks, error } = edit;
   const [deleting, setDeleting] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewMode, setPreviewMode] = useState<AdminPreviewMode>("working");
+  const profileId = draft.collection === "characters" && draft.record.id;
+  const profileSnapshot = previewOpen && profileId ? adminMapPreview(previewMode, {
+    dataset: previewMode === "working" ? updateDraft(dataset, draft) : undefined, confirmed: state.confirmed, published: state.published,
+  }) : undefined;
+  const previewDataset = profileSnapshot?.dataset;
+  const previewProfile = previewDataset && profileId ? projectCharacter(previewDataset, profileId) : undefined;
   const setError = (next: string) => onEdit({ ...edit, error: next });
   const { collection, id } = target;
   const evidence = collection === "sources" || collection === "citations" ? collection : undefined;
@@ -153,7 +165,7 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
     <fieldset className="admin-stack" disabled={state.busy || !!state.conflict || copyRequired}>
       <legend>بيانات السجل</legend>
       <EditorSections>
-      {draft.collection === "characters" && <CharacterFields draft={draft} dataset={dataset} onChange={update} />}
+      {draft.collection === "characters" && <CharacterFields draft={draft} dataset={dataset} onChange={update} onUpgrade={onUpgrade} />}
       {draft.collection === "events" && <EventFields draft={draft} dataset={dataset} onChange={update} />}
       {draft.collection === "sources" && <SourceFields record={draft.record} onChange={record => update({ collection: "sources", record })} />}
       {draft.collection === "citations" && <CitationFields record={draft.record} dataset={dataset}
@@ -167,6 +179,23 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
       </EditorSection>
       </EditorSections>
     </fieldset>
+    {draft.collection === "characters" && <details className="admin-change" onToggle={event => setPreviewOpen(event.currentTarget.open)}>
+      <summary>معاينة الملف الشخصي</summary>
+      {previewOpen && <div className="admin-stack">
+        <label className="admin-field">نسخة معاينة الملف<select value={previewMode}
+          onChange={event => setPreviewMode(event.target.value as AdminPreviewMode)}>
+          <option value="working">نسخة العمل الحالية</option>
+          <option value="saved" disabled={!state.confirmed || !state.writable}>المسودة المحفوظة</option>
+          <option value="published" disabled={!state.published}>النسخة المنشورة</option>
+        </select></label>
+        <p className="admin-note" role="status">{previewMode === "working" ? "نسخة العمل الحالية"
+          : <>{previewMode === "saved" ? "المسودة المحفوظة" : "النسخة المنشورة"} · المراجعة <bdi>{profileSnapshot?.revision ?? "غير متاحة"}</bdi></>}</p>
+        {previewProfile && previewDataset ? <section key={previewMode} className="admin-profile-preview">
+          <h3><bdi>{previewProfile.person.name.ar}</bdi></h3>
+          <CharacterProfileView profile={previewProfile} dataset={previewDataset} />
+        </section> : <p>الشخصية غير متاحة في هذه النسخة.</p>}
+      </div>}
+    </details>}
     {id && !replacement && !copyRequired && <details className="admin-change" onToggle={event => setDeleting(event.currentTarget.open)}>
       <summary>حذف السجل</summary>
       <div className="admin-stack">

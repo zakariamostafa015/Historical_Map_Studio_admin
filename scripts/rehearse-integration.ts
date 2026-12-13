@@ -9,6 +9,7 @@ import { legacyCollections, migrationReportSchema, sha256Text, type LegacyCollec
 import { bindingTargetSchema, bindingCollection, collectionRecords, type StudioDataset } from "../src/domain/studio-data";
 import { normalizePlaceName } from "../src/services/places/search";
 import { inspectLegacyBiography, legacyInputSchemas, type LegacyDate } from "./legacy-rehearsal-input";
+import { translateLegacyBiography } from "./legacy-biography";
 
 const evidenceRoot = "docs/platform-integration/evidence";
 const digest = (content: string | Buffer) => createHash("sha256").update(content).digest("hex");
@@ -199,9 +200,29 @@ export function buildRehearsal(explorer: string, draft: FrozenSnapshot, publishe
   const report = migrationReportSchema.parse({ kind: "studio-migration-rehearsal", reportVersion: 1, files: manifest.files,
     sourceFingerprint: digest(canonicalJson(manifest.files)), ledgerFingerprint: digest(ledgerJson),
     target: { workspaceRevision: draft.workspaceRevision, draft: snapshotDigest(draft), published: snapshotDigest(published) },
-    upgrade: { from: draft.dataset.schemaVersion, to: 2, sha256: digest(serializeDataset(proposal)), recordChanges: 0 },
+    upgrade: { from: draft.dataset.schemaVersion, to: proposal.schemaVersion, sha256: digest(serializeDataset(proposal)), recordChanges: 0 },
     counts: { total: rows.length, eligible: 0, withheld: rows.length, unresolved: rows.filter(row => !row.approvedTargets.length).length }, rows });
   return { report, proposal };
+}
+
+export function buildBiographyRehearsal(explorer: string, manifestJson: string, ledgerJson: string) {
+  const manifest = manifestSchema.parse(JSON.parse(manifestJson));
+  const inputs = readFrozenInput(explorer, manifest);
+  const ledger = new Map(ledgerJson.trimEnd().split(/\r?\n/u).map(line => {
+    const row = ledgerRowSchema.parse(JSON.parse(line));
+    return [sourceKey(row.collection, row.legacyId), row] as const;
+  }));
+  const rows = [...inputs].flatMap(([key, { record, sha256 }]) => {
+    if (!("biography" in record) || record.biography === null) return [];
+    if (ledger.get(key)?.rowSha256 !== sha256) throw new Error(`Missing or changed ledger row for ${key}`);
+    const { anchors, findings } = translateLegacyBiography(record.biography, () => undefined);
+    return [{ key, sha256, disposition: "pending-review", anchors: anchors.map(({ sourceId, path }) => {
+      const source = inputs.get(sourceKey("sources", sourceId))?.record;
+      return { sourceId, path, locator: source && "locator" in source ? source.locator : null };
+    }), findings }];
+  });
+  return { kind: "studio-biography-rehearsal", reportVersion: 1, targetVersion: 3, sourceFingerprint: digest(canonicalJson(manifest.files)),
+    ledgerFingerprint: digest(ledgerJson), biographies: rows.length, anchorPositions: rows.reduce((count, row) => count + row.anchors.length, 0), rows };
 }
 
 function readSnapshot(path: string): FrozenSnapshot {
@@ -213,10 +234,15 @@ function readSnapshot(path: string): FrozenSnapshot {
 
 if (require.main === module) {
   const [explorer, draft, published, option] = process.argv.slice(2);
-  if (!explorer || !draft || !published || (option && option !== "--proposal")) {
-    throw new Error("Usage: rehearse-integration <Explorer root> <draft snapshot.json> <published snapshot.json> [--proposal]");
+  const biographies = draft === "--biographies" && !published;
+  if (!explorer || (!biographies && (!draft || !published || (option && option !== "--proposal")))) {
+    throw new Error("Usage: rehearse-integration <Explorer root> [--biographies | <draft.json> <published.json> [--proposal]]");
   }
-  const result = buildRehearsal(explorer, readSnapshot(draft), readSnapshot(published),
-    readFileSync(join(evidenceRoot, "source-manifest.json"), "utf8"), readFileSync(join(evidenceRoot, "legacy-records.jsonl"), "utf8"));
-  process.stdout.write(option === "--proposal" ? serializeDataset(result.proposal) : canonicalJson(result.report));
+  const manifest = readFileSync(join(evidenceRoot, "source-manifest.json"), "utf8");
+  const ledger = readFileSync(join(evidenceRoot, "legacy-records.jsonl"), "utf8");
+  if (biographies) process.stdout.write(canonicalJson(buildBiographyRehearsal(explorer, manifest, ledger)));
+  else {
+    const result = buildRehearsal(explorer, readSnapshot(draft), readSnapshot(published), manifest, ledger);
+    process.stdout.write(option === "--proposal" ? serializeDataset(result.proposal) : canonicalJson(result.report));
+  }
 }

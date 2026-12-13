@@ -112,7 +112,7 @@ export function IdentityBindings({ state, requested, onChanges }: { state: Admin
         {revision !== undefined && <> · {revisionLabel} <bdi>{revision}</bdi></>}</strong>{" "}
         {binding ? <bdi>{binding.source.id} ← {binding.primary.id}</bdi> : "لا يوجد الرابط في هذه النسخة."}</div>;
     })}
-    {working.schemaVersion === 2 && state.writable ? <>
+    {working.schemaVersion >= 2 && state.writable ? <>
       <label className="admin-field">رابط محفوظ أو قيد العمل<select aria-label="رابط محفوظ أو قيد العمل" value={rows.some(row => row.id === selected) ? selected : ""}
         disabled={!!form} onChange={event => setSelected(event.target.value || undefined)}>
         <option value="">اختر رابطًا</option>

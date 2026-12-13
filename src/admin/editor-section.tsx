@@ -114,6 +114,10 @@ export function editorIssueLabel(issue: DataIssue) {
   const path = issue.path.join(".");
   if (issue.code === "invalid_range") return "اختر نهاية تقع في بداية الفترة أو بعدها.";
   if (issue.code === "duplicate_relationship") return "هذا الارتباط مضاف بالفعل. راجع السجل المرتبط والدور.";
+  if (issue.code === "empty_biography_text") return "أدخل نصًا في هذه الكتلة.";
+  if (issue.code === "unsafe_link") return "استخدم رابط HTTP أو HTTPS صالحًا.";
+  if (issue.code === "profile_requires_v3") return "رقِّ المسودة إلى الإصدار 3.";
+  if (issue.code === "missing_workbench_evidence" && issue.path[0] === "profile") return "أرفق استشهادًا يدعم هذا الادعاء.";
   if (path.endsWith(".year")) return "أدخل سنة صحيحة غير صفرية.";
   if (path.endsWith(".day")) return "أدخل يومًا صالحًا في الشهر والتقويم المختارين.";
   if (/citation|evidence|source/i.test(path)) return "راجع الاستشهاد أو المصدر المرتبط.";

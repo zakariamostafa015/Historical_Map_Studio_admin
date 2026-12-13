@@ -253,10 +253,10 @@ export function ExportPanel({ state, bindingRequest, onChanges }: { state: Admin
     catch { setFileError("تعذّرت قراءة الملف."); }
     finally { setReading(false); }
   }
-  async function previewUpgrade() {
+  async function previewUpgrade(version: 2 | 3) {
     setRehearsal(undefined);
     setFileError("");
-    setPreview(await state.previewImport(JSON.stringify({ schemaVersion: 2,
+    setPreview(await state.previewImport(JSON.stringify({ schemaVersion: version,
       collections: Object.fromEntries(collectionNames.map(name => [name, []])) })));
   }
   return (
@@ -278,7 +278,9 @@ export function ExportPanel({ state, bindingRequest, onChanges }: { state: Admin
           <button type="button" className="admin-button" disabled={!file || !state.reviewEnabled || reading}
             onClick={() => void previewFile()}>معاينة الاستيراد</button>
           {confirmed?.dataset.schemaVersion === 1 && <button type="button" className="admin-button" disabled={!state.reviewEnabled || reading}
-            onClick={() => void previewUpgrade()}>معاينة الترقية إلى الإصدار 2</button>}
+            onClick={() => void previewUpgrade(2)}>معاينة الترقية إلى الإصدار 2</button>}
+          {confirmed && confirmed.dataset.schemaVersion < 3 && <button type="button" className="admin-button"
+            disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(3)}>معاينة الترقية إلى الإصدار 3</button>}
           {fileError && <p role="alert">{fileError}</p>}
           {rehearsal && <MigrationReportView report={rehearsal} stale={rehearsal.target.workspaceRevision !== confirmed?.workspaceRevision} />}
           {preview && !currentPreview && <p role="status">تغيّرت مساحة العمل. أعد معاينة الملف.</p>}

@@ -1,6 +1,6 @@
 import type { DataIssue, DataValidation } from "./data-validation";
 import { validateDataset, validateDatasetShape } from "./data-validation";
-import { bindingCollection, collectionNames, collectionRecords, v1CollectionNames, v2DatasetSchema,
+import { bindingCollection, collectionNames, collectionRecords, v1CollectionNames,
   type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 function idOrder(a: StudioRecord, b: StudioRecord): number {
@@ -25,7 +25,7 @@ export function parseDatasetJson(source: string): DataValidation {
 }
 
 export function serializeDataset(dataset: StudioDataset): string {
-  if ((dataset.schemaVersion === 2) !== (dataset.collections[bindingCollection] !== undefined)) {
+  if ((dataset.schemaVersion >= 2) !== (dataset.collections[bindingCollection] !== undefined)) {
     throw new Error("The identity binding collection must match the snapshot version.");
   }
   const names = dataset.schemaVersion === 1 ? v1CollectionNames : collectionNames;
@@ -78,9 +78,10 @@ export type ImportPreview =
   | { ok: true; data: StudioDataset; diff: RecordDiff[] }
   | { ok: false; issues: DataIssue[] };
 
-export function upgradeSnapshot(dataset: StudioDataset) {
-  if (dataset.schemaVersion === 2) return v2DatasetSchema.parse(dataset);
-  return { schemaVersion: 2 as const, collections: { ...structuredClone(dataset.collections), [bindingCollection]: [] } };
+export function upgradeSnapshot(dataset: StudioDataset, target: 2 | 3 = 2) {
+  const collections = structuredClone(dataset.collections);
+  return { schemaVersion: dataset.schemaVersion === 3 ? 3 as const : target,
+    collections: { ...collections, [bindingCollection]: collections[bindingCollection] ?? [] } };
 }
 
 export function previewImport(base: StudioDataset, input: unknown): ImportPreview {
@@ -88,7 +89,8 @@ export function previewImport(base: StudioDataset, input: unknown): ImportPrevie
   // an existing record omitted from the file.
   const incoming = validateDatasetShape(input);
   if (!incoming.ok) return incoming;
-  const merged = incoming.data.schemaVersion === 2 ? upgradeSnapshot(base) : structuredClone(base);
+  const version = incoming.data.schemaVersion;
+  const merged = version === 1 ? structuredClone(base) : upgradeSnapshot(base, version);
   const issues: DataIssue[] = [];
   for (const collection of collectionNames) {
     const existing = new Map(collectionRecords(base, collection).map((record) => [record.id, record]));

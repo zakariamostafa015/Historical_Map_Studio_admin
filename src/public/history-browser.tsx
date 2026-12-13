@@ -1,7 +1,8 @@
 import { useDeferredValue, useState, type Ref } from "react";
+import { projectCharacter } from "../domain/character-profile";
 import { relatedEvents, type HistoryLinks } from "../domain/history-links";
 import { confidenceNames, historicalDateText } from "../domain/history-presentation";
-import { safeWebLink } from "../domain/narrative";
+import { CharacterProfileView } from "../shared/character-profile";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { Claims, EventDetails, MediaDetails } from "../map/event-details";
 import type { TimelineView } from "../domain/timeline";
@@ -25,9 +26,17 @@ function EventList({ events, onChoose }: { events: Event[]; onChoose: HistoryNav
 }
 
 function CharacterList({ people, onChoose }: { people: Character[]; onChoose: HistoryNavigation["onChoose"] }) {
+  const names = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const { name } of people) {
+    if (names.has(name.ar)) duplicates.add(name.ar);
+    names.add(name.ar);
+  }
   return <ul className="map-history-list">{people.map(person => <li key={person.id}>
-    <button type="button" className="map-action" onClick={() => onChoose({ collection: "characters", id: person.id })}>
+    <button type="button" className="map-action" data-character-opener={person.id}
+      onClick={() => onChoose({ collection: "characters", id: person.id })}>
       <bdi>{person.name.ar}</bdi>
+      {duplicates.has(person.name.ar) && <small> · <bdi>{person.aliases[0]?.ar || person.name.en || person.id}</bdi></small>}
     </button>
   </li>)}</ul>;
 }
@@ -68,7 +77,8 @@ function EventConnections({ record, dataset, links, navigation }: {
     {people.length > 0 && <section><h3>المشاركون</h3><ul className="map-history-list">{people.map(row => {
       const person = links.people.get(row.personId);
       return person && <li key={row.id}>
-        <button type="button" className="map-action" onClick={() => navigation.onChoose({ collection: "characters", id: person.id })}>
+        <button type="button" className="map-action" data-character-opener={person.id}
+          onClick={() => navigation.onChoose({ collection: "characters", id: person.id })}>
           <bdi>{person.name.ar}</bdi> · <bdi>{row.role}</bdi>
         </button>
         <Claims label="استشهادات المشاركة" ids={row.citationIds} dataset={dataset} />
@@ -95,46 +105,14 @@ function EventConnections({ record, dataset, links, navigation }: {
   </>;
 }
 
-function CharacterDetails({ record, dataset, links, navigation }: {
-  record: Character; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
-}) {
-  const events = relatedEvents(links, links.participantsByPerson.get(record.id));
-  const places = links.placesByPerson.get(record.id) ?? [];
-  const biography = safeWebLink(record.biographyUrl);
-  const routes = dataset.collections.routes.filter(route => route.visible && route.personId === record.id);
-  return <>
-    {record.aliases.length > 0 && <p>الأسماء البديلة {record.aliases.map(name => name.ar + (name.en ? " (" + name.en + ")" : "")).join("، ")}</p>}
-    <Claims label="استشهادات هوية الشخصية" ids={record.citationIds} dataset={dataset} />
-    {(record.biography || biography) && <section>
-      <h3>السيرة</h3>
-      {record.biography && <p dir="auto">{record.biography.ar}</p>}
-      {record.biography?.en && <p lang="en" dir="ltr">{record.biography.en}</p>}
-      {biography && <a href={biography} rel="noreferrer" target="_blank">فتح السيرة</a>}
-      <Claims label="استشهادات السيرة" ids={record.biographyCitationIds} dataset={dataset} />
-    </section>}
-    {events.length > 0 && <section><h3>الأحداث المرتبطة</h3><EventList events={events} onChoose={navigation.onChoose} /></section>}
-    {routes.length > 0 && <section><h3>المسارات المرتبطة</h3><RouteList routes={routes} onChoose={navigation.onChoose} /></section>}
-    {places.length > 0 && <section><h3>ارتباطات الشخصية بالمواقع</h3><ul className="map-history-list">{places.map(row => {
-      const place = links.places.get(row.locationId);
-      return place && <li key={row.id}>
-        <button type="button" className="map-action" onClick={() => navigation.onPlace(place.id)}>
-          <bdi>{place.name.ar}</bdi> · <bdi>{row.role}</bdi>
-        </button>
-        <p><bdi>{historicalDateText(row.date)}</bdi> · {confidenceNames[row.confidence]}{!place.geometry && " · الموضع غير معروف"}</p>
-        <Claims label="استشهادات الارتباط" ids={row.citationIds} dataset={dataset} />
-      </li>;
-    })}</ul></section>}
-    <MediaDetails ids={record.mediaIds} dataset={dataset} />
-  </>;
-}
-
 export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, timeline, hasYear, onFocusRoute }: {
   selection: HistorySelection; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
   heading: Ref<HTMLHeadingElement>; onBack?: () => void; onClose: () => void;
   timeline: TimelineView; hasYear: boolean; onFocusRoute?: () => void;
 }) {
   const event = selection.collection === "events" && selection.id ? links.events.get(selection.id) : undefined;
-  const character = selection.collection === "characters" && selection.id ? links.people.get(selection.id) : undefined;
+  const profile = selection.collection === "characters" && selection.id ? projectCharacter(dataset, selection.id, links) : undefined;
+  const character = profile?.person;
   const route = selection.collection === "routes" && selection.id ? dataset.collections.routes.find(row => row.visible && row.id === selection.id) : undefined;
   const title = event?.title ?? character?.name ?? route?.title;
   const eventMatch = event && timeline.events.find(entry => entry.record.id === event.id);
@@ -157,7 +135,11 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
         <EventConnections record={event} dataset={dataset} links={links} navigation={navigation} />
       </EventDetails>
     </>
-      : character ? <CharacterDetails record={character} dataset={dataset} links={links} navigation={navigation} />
+      : profile ? <>
+        <CharacterProfileView key={profile.person.id} profile={profile} dataset={dataset} onNavigate={(collection, id) =>
+          collection === "locations" ? navigation.onPlace(id) : navigation.onChoose({ collection, id })} />
+        <MediaDetails ids={profile.person.mediaIds} dataset={dataset} />
+      </>
         : route ? <RouteDetails route={route} dataset={dataset} inView={routeInView} estimated={routeMatch?.estimated}
           navigation={navigation} onFocus={onFocusRoute} />
           : selection.collection === "routes" ? <RouteDirectory dataset={dataset} timeline={timeline} hasYear={hasYear}

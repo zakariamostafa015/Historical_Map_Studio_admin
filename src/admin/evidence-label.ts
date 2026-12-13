@@ -32,7 +32,8 @@ export function evidenceRecordLabel(use: EvidenceUse, dataset: StudioDataset) {
 
 const fields: Record<string, string> = {
   citationIds: "الادعاء الرئيس", sourceId: "المصدر المرتبط", sourceIds: "المصادر المرجعية",
-  biographyCitationIds: "السيرة", participationCitationIds: "مشاركة الشخصية", summaryCitationIds: "ملخص الحدث",
+  biographyCitationIds: "السيرة", profile: "الملف الشخصي", biography: "السيرة المنسّقة", birth: "الميلاد", death: "الوفاة",
+  participationCitationIds: "مشاركة الشخصية", summaryCitationIds: "ملخص الحدث",
   detailCitationIds: "تفاصيل الحدث", narrative: "قسم السرد", alternateNames: "الاسم التاريخي",
   boundaryEvidence: "أدلة الحدود", illustrativeBoundary: "سياق النطاق التوضيحي",
   modernReference: "المرجع الحديث", coordinateProvenance: "الإحداثيات التاريخية",

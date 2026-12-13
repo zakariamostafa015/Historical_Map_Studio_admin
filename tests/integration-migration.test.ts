@@ -48,7 +48,7 @@ test("snapshot contracts round-trip v1 and v2 in exports and the published reade
   const malformed = structuredClone(next);
   assert.equal(validateDataset({ ...malformed, collections: old.collections }).ok, false);
   assert.equal(validateDataset({ ...malformed, schemaVersion: 1 }).ok, false);
-  await assert.rejects(response({ ...next, schemaVersion: 3 }).readPublished(), { code: "invalid_snapshot" });
+  await assert.rejects(response({ ...next, schemaVersion: 4 }).readPublished(), { code: "invalid_snapshot" });
   checkDataSchema(await readFile("docs/studio-data-v2.schema.json", "utf8"), 2);
 });
 

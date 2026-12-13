@@ -3,6 +3,7 @@ import { categoryNames, historicalDateText } from "../domain/history-presentatio
 import { newRecordMetadata, unknownDate } from "./location-draft";
 import { locationOptions, RelatedRecordButton } from "./record-reference";
 import { EditorSection } from "./editor-section";
+import { BiographyEditor } from "./biography-editor";
 import { ClaimChoices, ConfidenceField, LocalizedFields, MediaChoices, OptionsField,
   ReferenceField, RelationFields, SourceDate, TextField } from "./workbench-fields";
 
@@ -12,8 +13,8 @@ export type CharacterDraft = { collection: "characters"; record: Character; asso
 export type EventDraft = { collection: "events"; record: EventRecord;
   participants: StudioRecord<"event-participants">[]; locations: StudioRecord<"event-locations">[] };
 
-export function CharacterFields({ draft, dataset, onChange }: {
-  draft: CharacterDraft; dataset: StudioDataset; onChange: (draft: CharacterDraft) => void;
+export function CharacterFields({ draft, dataset, onChange, onUpgrade }: {
+  draft: CharacterDraft; dataset: StudioDataset; onChange: (draft: CharacterDraft) => void; onUpgrade: () => void;
 }) {
   const { record, associations } = draft;
   const update = (values: Partial<Character>) => onChange({ ...draft, record: { ...record, ...values } });
@@ -33,6 +34,11 @@ export function CharacterFields({ draft, dataset, onChange }: {
       <button type="button" className="admin-button" onClick={() => update({ aliases: [...record.aliases, { ar: "" }] })}>إضافة اسم بديل</button>
     </fieldset>
     <ClaimChoices dataset={dataset} label="استشهادات هوية الشخصية" ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
+    </EditorSection>
+    <EditorSection title="الملف والسيرة المنسّقة" fields="profile" optional="السيرة وتاريخا الميلاد والوفاة">
+      {dataset.schemaVersion === 3 ? <BiographyEditor profile={record.profile} dataset={dataset} onChange={profile => update({ profile })} />
+        : <><p className="admin-note">رقِّ المسودة إلى الإصدار 3 لتحرير السيرة المنسّقة وتاريخي الميلاد والوفاة.</p>
+          <button type="button" className="admin-button" onClick={onUpgrade}>فتح الاستيراد والترقية</button></>}
     </EditorSection>
     <EditorSection title="السيرة والأدلة" fields="biography biographyUrl biographyCitationIds mediaIds"
       optional="السيرة والرابط والوسائط" complete={record.biography?.ar ? "أضيف نص السيرة" : undefined}>

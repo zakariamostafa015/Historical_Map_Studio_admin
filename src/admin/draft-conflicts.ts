@@ -58,6 +58,7 @@ export function reviewDraftChanges(changes: RecordDiff[], dataset: StudioDataset
     return {
       ...change, latest,
       blocked: (collection === bindingCollection && dataset.schemaVersion === 1) ||
+        (collection === "characters" && dataset.schemaVersion < 3 && !!after && "profile" in after && !!after.profile) ||
         (before ? !latest || (!after && !equal(before, latest)) : (!!latest && !newSettings) ||
           (collection === "settings" && !latest && dataset.collections.settings.length > 0)),
       overlapping: !!latest && overlaps(base, after, latest),

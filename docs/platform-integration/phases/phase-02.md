@@ -1,6 +1,6 @@
 # INT-02 · Canonical compatibility and migration foundation
 
-**Ready for Manual PR on 2026-12-13.** Studio supports mixed-version history and the deterministic migration rehearsal is verified. [Review and evidence](../INT-02-REVIEW.md)
+**Accepted on 2026-12-13.** Studio supports mixed-version history and the deterministic migration rehearsal is verified. [Review and evidence](../INT-02-REVIEW.md)
 
 ## Entry, dependencies and scope
 

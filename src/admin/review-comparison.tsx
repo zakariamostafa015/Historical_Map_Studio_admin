@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { canonicalJson, recordContent, type RecordDiff } from "../domain/data-transfer";
+import { characterProfileSchema } from "../domain/biography";
+import { BiographyDocument } from "../shared/character-profile";
 import { recordDependencies } from "../domain/dataset-maintenance";
 import { recordReferences, type DataIssue } from "../domain/data-validation";
 import { historicalDate } from "../domain/data-values";
@@ -16,7 +18,9 @@ const fieldLabels: Record<string, string> = {
   name: "الاسم", label: "التسمية", title: "العنوان", category: "الفئة", featureType: "نوع الموقع",
   date: "التاريخ", validDuring: "الفترة التاريخية", era: "العصر", confidence: "درجة اليقين", accuracy: "دقة الموقع",
   notes: "الملاحظات", aliases: "الأسماء الأخرى", alternateNames: "الأسماء التاريخية", biography: "السيرة",
-  biographyUrl: "رابط السيرة", summary: "الملخص", detail: "التفاصيل", narrative: "السرد",
+  biographyUrl: "رابط السيرة", profile: "الملف الشخصي", birth: "الميلاد", death: "الوفاة",
+  content: "النص", paragraphs: "فقرات الاقتباس", items: "بنود القائمة", ar: "العربية", en: "الإنجليزية",
+  summary: "الملخص", detail: "التفاصيل", narrative: "السرد",
   personId: "الشخصية", eventId: "الحدث", locationId: "الموقع", role: "الدور", routeId: "الرحلة",
   segmentId: "المرحلة", segmentIds: "ترتيب المراحل", startLocationId: "موقع البداية", endLocationId: "موقع النهاية",
   waypointIds: "ترتيب الرؤوس", sequence: "الترتيب", sharedLegId: "المرحلة المشتركة", sharedDirection: "اتجاه المرحلة",
@@ -184,6 +188,17 @@ function GeometryChange({ before, after, pair }: { before: unknown; after: unkno
 }
 
 function comparedValue(value: unknown, field: string, collection: CollectionName, snapshot: ReviewSnapshot) {
+  if (collection === "characters" && field === "profile") {
+    const result = characterProfileSchema.safeParse(value);
+    if (!result.success) return scalar(value, field);
+    const { biography, birth, death } = result.data;
+    return <div className="admin-stack">
+      {birth && <p>الميلاد · <bdi>{historicalDateText(birth.date)}</bdi>{birth.date.originalText && <> · <bdi>{birth.date.originalText}</bdi></>}</p>}
+      {death && <p>الوفاة · <bdi>{historicalDateText(death.date)}</bdi>{death.date.originalText && <> · <bdi>{death.date.originalText}</bdi></>}</p>}
+      {biography && <BiographyDocument blocks={biography.ar} language="ar" dataset={snapshot.dataset} />}
+      {biography?.en && <BiographyDocument blocks={biography.en} language="en" dataset={snapshot.dataset} />}
+    </div>;
+  }
   const reference = recordReferences[collection]?.find(([key]) => key === field)?.[1];
   if (reference && typeof value === "string") return <bdi>{reviewRecordName(snapshot, { collection: reference, id: value })}</bdi>;
   if (reference && Array.isArray(value) && value.length) return <ol>{value.map((id, index) =>

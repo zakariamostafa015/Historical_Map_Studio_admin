@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { atlasDisplaySchema } from "./atlas-display";
+import { characterProfileSchema } from "./biography";
 import { locationAppearanceSchema, locationStyleSettingsSchema } from "./location-appearance";
 import {
   bounds, color, confidence, editorialStatus, historicalDate, ids, language, line, localized,
@@ -148,7 +149,8 @@ export const identityBindingSchema = z.strictObject({
   source: legacyRecordKeySchema, primary: bindingTargetSchema, dependents: z.array(bindingTargetSchema), rationale: text,
 });
 
-export const recordSchemas = { ...v1RecordSchemas, [bindingCollection]: identityBindingSchema };
+const characterV3 = v1RecordSchemas.characters.extend({ profile: characterProfileSchema.optional() });
+export const recordSchemas = { ...v1RecordSchemas, characters: characterV3, [bindingCollection]: identityBindingSchema };
 type RecordSchemas = typeof recordSchemas;
 export type CollectionName = keyof RecordSchemas;
 export type StudioRecord<K extends CollectionName = CollectionName> = z.infer<RecordSchemas[K]>;
@@ -158,7 +160,7 @@ export function isCollectionName(name: string): name is CollectionName {
 }
 
 const v1Arrays = Object.fromEntries(v1CollectionNames.map((name) => [name, z.array(v1RecordSchemas[name])])) as
-  { [K in V1CollectionName]: z.ZodArray<RecordSchemas[K]> };
+  { [K in V1CollectionName]: z.ZodArray<typeof v1RecordSchemas[K]> };
 
 export const versionFileSchema = z.strictObject({ schemaVersion });
 export const v1DatasetSchema = z.strictObject({ ...versionFileSchema.shape,
@@ -167,10 +169,15 @@ export const v1DatasetSchema = z.strictObject({ ...versionFileSchema.shape,
 export const v2DatasetSchema = z.strictObject({ schemaVersion: z.literal(2),
   collections: z.strictObject({ ...v1Arrays, [bindingCollection]: z.array(identityBindingSchema) }),
 });
-export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema]);
+export const v3DatasetSchema = z.strictObject({ schemaVersion: z.literal(3),
+  collections: v2DatasetSchema.shape.collections.extend({ characters: z.array(characterV3) }),
+});
+export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema, v3DatasetSchema]);
+export type SnapshotVersion = z.infer<typeof datasetSchema>["schemaVersion"];
 export type StudioDataset = {
-  schemaVersion: z.infer<typeof datasetSchema>["schemaVersion"];
-  collections: z.infer<typeof v1DatasetSchema>["collections"] & { [bindingCollection]?: StudioRecord<typeof bindingCollection>[] };
+  schemaVersion: SnapshotVersion;
+  collections: Omit<z.infer<typeof v3DatasetSchema>["collections"], typeof bindingCollection> &
+    { [bindingCollection]?: StudioRecord<typeof bindingCollection>[] };
 };
 
 export function collectionRecords<K extends CollectionName>(dataset: StudioDataset, collection: K): StudioRecord<K>[] {

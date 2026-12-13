@@ -1,4 +1,5 @@
 import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
+import { biographyLines, profileCitationFields } from "./biography";
 import type { DataIssue } from "./data-validation";
 import { bindingCollection, collectionNames, collectionRecords, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
@@ -41,7 +42,10 @@ export function citationFields(record: StudioRecord): CitationField[] {
     add(record.illustrativeBoundary?.contextCitationIds, "illustrativeBoundary", "contextCitationIds");
     record.alternateNames.forEach((name, index) => add(name.citationIds, "alternateNames", index, "citationIds"));
   }
-  if ("aliases" in record) add(record.biographyCitationIds, "biographyCitationIds");
+  if ("aliases" in record) {
+    add(record.biographyCitationIds, "biographyCitationIds");
+    result.push(...profileCitationFields(record.profile));
+  }
   if ("summary" in record) {
     add(record.summaryCitationIds, "summaryCitationIds");
     add(record.detailCitationIds, "detailCitationIds");
@@ -116,6 +120,22 @@ export function workbenchEvidenceIssues(changes: RecordDiff[]): DataIssue[] {
       requireEvidence(after.citationIds, ["citationIds"], changed("name", "aliases", "explorerId", "citationIds"));
       requireEvidence(after.biographyCitationIds, ["biographyCitationIds"], !!(after.biography || after.biographyUrl) &&
         changed("biography", "biographyUrl", "biographyCitationIds"));
+      const prior = before && "aliases" in before ? before.profile : undefined;
+      for (const field of ["birth", "death"] as const) {
+        const assertion = after.profile?.[field];
+        if (assertion) requireEvidence(assertion.citationIds, ["profile", field, "citationIds"],
+          assertion.date.kind !== "unknown" && canonicalJson(assertion) !== canonicalJson(prior?.[field]));
+      }
+      for (const language of ["ar", "en"] as const) {
+        const previous = new Map(prior?.biography?.[language]?.map(block => [block.id, block]));
+        after.profile?.biography?.[language]?.forEach((block, index) => {
+          if (block.kind === "heading" || canonicalJson(block) === canonicalJson(previous.get(block.id))) return;
+          for (const { content, path } of biographyLines(block)) {
+            requireEvidence(content.flatMap(run => run.kind === "citation" ? run.citationIds : []),
+              ["profile", "biography", language, index, ...path], true);
+          }
+        });
+      }
     } else if (collection === "events" && "summary" in after) {
       requireEvidence(after.citationIds, ["citationIds"], changed("title", "category", "date", "confidence", "regionIds", "citationIds"));
       requireEvidence(after.summaryCitationIds, ["summaryCitationIds"], changed("summary", "summaryCitationIds"));

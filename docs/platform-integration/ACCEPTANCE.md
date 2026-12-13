@@ -6,6 +6,8 @@ On 2026-12-12 the owner accepted the INT-00 PR and separately authorized INT-01.
 
 The owner accepted INT-01, selected the v2 snapshot envelope and authorized INT-02 on 2026-12-12. The selected contract was recorded before implementation. [INT-02 phase decisions](phases/phase-02.md#approved-compatibility-and-migration-decisions)
 
+The owner accepted INT-02 and authorized INT-03 on 2026-12-13. The approved profile contract uses v3 for structured biographies and inline claim citations while preserving v1 and v2 reads. [INT-03 phase decisions](phases/phase-03.md)
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |
