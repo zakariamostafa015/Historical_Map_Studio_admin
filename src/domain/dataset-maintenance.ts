@@ -3,7 +3,7 @@ import { recordReferences, validateDataset } from "./data-validation";
 import { publicationEvidence } from "./editorial";
 import { datesDisjoint } from "./historical-year";
 import { historyLinks } from "./history-links";
-import { collectionNames, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
+import { bindingCollection, collectionNames, collectionRecords, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 import { evidenceUses } from "./workbench";
 
 export function recordDependencies(dataset: StudioDataset, collection: CollectionName, id: string) {
@@ -12,9 +12,14 @@ export function recordDependencies(dataset: StudioDataset, collection: Collectio
   for (const name of collectionNames) {
     const fields = recordReferences[name]?.filter(([, target]) => target === collection) ?? [];
     if (!fields.length) continue;
-    for (const record of dataset.collections[name]) {
+    for (const record of collectionRecords(dataset, name)) {
       const values = record as Record<string, unknown>;
       if (fields.some(([key]) => values[key] === id || Array.isArray(values[key]) && values[key].includes(id))) add(name, record.id);
+    }
+  }
+  for (const binding of collectionRecords(dataset, bindingCollection)) {
+    if ([binding.primary, ...binding.dependents].some(target => target.collection === collection && target.id === id)) {
+      add(bindingCollection, binding.id);
     }
   }
   if (collection === "sources" || collection === "citations") {
@@ -30,7 +35,7 @@ export function previewLocationMerge(dataset: StudioDataset, keepId: string, rem
   rows.locations = rows.locations.filter(row => row.id !== removeId);
   rows["editorial-reviews"] = rows["editorial-reviews"].filter(row => row.collection !== "locations" || row.recordId !== removeId);
   for (const d of recordDependencies(dataset, "locations", removeId)) {
-    const records: StudioRecord[] = rows[d.collection];
+    const records = collectionRecords(candidate, d.collection);
     const point = records.findIndex(record => record.id === d.id);
     const fields = recordReferences[d.collection]?.filter(([, target]) => target === "locations") ?? [];
     const before = records[point] as StudioRecord & Record<string, unknown>;
@@ -88,7 +93,7 @@ export function datasetCompleteness(dataset: StudioDataset, now: number) {
     const place = links.places.get(link.locationId);
     if (place) conflict("person-locations", link.id, link.date, place.validDuring, place.name.ar);
   }
-  const allClaims: RecordDiff[] = collectionNames.flatMap(collection => rows[collection]
+  const allClaims: RecordDiff[] = collectionNames.flatMap(collection => collectionRecords(dataset, collection)
     .map(after => ({ collection, id: after.id, before: null, after })));
   const evidence = publicationEvidence(allClaims, dataset, dataset);
   const gaps = [...evidence.locations, ...evidence.workbench, ...evidence.regions, ...evidence.routes];

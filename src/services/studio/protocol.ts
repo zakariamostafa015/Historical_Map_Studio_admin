@@ -48,6 +48,7 @@ export const logEntrySchema = z.strictObject({
   routePublication: z.literal(true).optional(),
   atlasPublication: z.literal(true).optional(),
   editorialPublication: z.literal(true).optional(),
+  bindingsPublication: z.literal(true).optional(),
 });
 export type ChangeLogEntry = z.infer<typeof logEntrySchema>;
 
@@ -61,12 +62,13 @@ export function mapFeatureRollback(history: ChangeLogEntry[] | undefined, publis
   const index = history?.findIndex(entry => entry.revision === publishedRevision) ?? -1;
   const entry = index >= 0 ? history?.[index] : undefined;
   if (!entry?.locationPublication && !entry?.regionPublication && !entry?.workbenchPublication && !entry?.routePublication &&
-    !entry?.atlasPublication && !entry?.editorialPublication) return undefined;
+    !entry?.atlasPublication && !entry?.editorialPublication && !entry?.bindingsPublication) return undefined;
   return { revision: history?.[index - 1]?.publishedRevision ?? 0, regions: !!entry.regionPublication,
     ...(entry.workbenchPublication ? { workbench: true as const } : {}),
     ...(entry.routePublication ? { routes: true as const } : {}),
     ...(entry.atlasPublication ? { atlas: true as const } : {}),
-    ...(entry.editorialPublication ? { editorial: true as const } : {}) };
+    ...(entry.editorialPublication ? { editorial: true as const } : {}),
+    ...(entry.bindingsPublication ? { bindings: true as const } : {}) };
 }
 
 export type StudioSnapshot = {
@@ -83,6 +85,8 @@ export type ImportReport = {
   baseRevision: number;
   fingerprint: string;
   diff: RecordDiff[];
+  fromVersion: StudioDataset["schemaVersion"];
+  toVersion: StudioDataset["schemaVersion"];
 };
 
 export type ErrorResponse = { code: string; message: string; issues?: DataIssue[] };

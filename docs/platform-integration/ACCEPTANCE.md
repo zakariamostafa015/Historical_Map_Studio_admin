@@ -4,6 +4,8 @@
 
 On 2026-12-12 the owner accepted the INT-00 PR and separately authorized INT-01. The [tracker](PROGRESS.md) records the approvals and the [INT-01 handoff](INT-01-REVIEW.md) supplies local verification. Mark each phase accepted only on owner confirmation and obtain separate explicit approval before starting the next phase.
 
+The owner accepted INT-01, selected the v2 snapshot envelope and authorized INT-02 on 2026-12-12. The selected contract was recorded before implementation. [INT-02 phase decisions](phases/phase-02.md#approved-compatibility-and-migration-decisions)
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |

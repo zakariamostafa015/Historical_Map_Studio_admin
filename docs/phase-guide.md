@@ -147,3 +147,10 @@ Search opens on **المواقع**. Choose a record type to search its published
 ## INT-01 — Compare Admin previews
 
 In Admin, open **الخريطة → المعاينة** or the preview controls in a region or route editor. **نسخة العمل** can include edits in progress. **المسودة المحفوظة** shows the last draft confirmed by the editor server, including while a save is pending. **النسخة المنشورة** shows the revision visitors can read. Refresh the public atlas after local publication to see that revision.
+
+## INT-02 — Rehearse a snapshot upgrade and review a binding
+
+1. In a disposable editor, open **المراجعة → التصدير والاستيراد**. Select the rehearsal report under **ملف JSON** and choose **معاينة الاستيراد**. Filter by source collection or original ID. Open a row to inspect candidate targets, verbatim citation locators, inline biography anchors and fields awaiting review.
+2. Choose **معاينة الترقية إلى الإصدار 2**. The preview shows the draft's version change and zero record changes. **تطبيق الاستيراد على المسودة** saves the new envelope. The public atlas reads the current published revision until explicit publication. Exports carry the selected snapshot's version.
+3. Open **روابط المعرّفات الخارجية → إنشاء رابط**. Enter the original Explorer identifier, select a primary Studio target and any dependent targets, explain the match, and attach its claim-specific citation. **إضافة الرابط إلى التغييرات** stages the edit. Compare Working, Saved Draft and Published in the bindings panel. Use the Changes workflow to save, reject with a reason or approve the exact revision, and publish. To correct a rejected binding, choose **فتح السجل للتصحيح** in its review. To retire a binding, open it and choose **إضافة إلغاء الرابط إلى التغييرات**, then review the deletion.
+4. Restore an earlier draft in **التصدير والاستيراد** or a prior release in **التغييرات**. The restored content uses the selected version. Refresh the public atlas after publication or publication restore. [Phase limits and rehearsal decisions](platform-integration/phases/phase-02.md)

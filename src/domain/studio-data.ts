@@ -20,7 +20,7 @@ const leg = {
 };
 
 // The keys are also the canonical filenames and the write allowlist.
-export const recordSchemas = {
+const v1RecordSchemas = {
   maps: z.strictObject({
     ...metadata, ...evidence, mode: z.enum(["historical", "reference"]), label: localized,
     tileTemplate: text, bounds, ...visibleFrom, cameraBounds: bounds, nativeDetailZoom: zoom,
@@ -134,6 +134,21 @@ export const recordSchemas = {
   }),
 };
 
+export type V1CollectionName = keyof typeof v1RecordSchemas;
+export const v1CollectionNames = Object.keys(v1RecordSchemas) as V1CollectionName[];
+export const bindingTargetCollections = v1CollectionNames.filter(name => name !== "settings" && name !== "editorial-reviews");
+export const legacyHistoricalCollections = ["persons", "relationships", "sources", "locations", "events", "event-participants",
+  "person-locations", "routes", "media"] as const;
+export const legacyRecordKeySchema = z.strictObject({ catalog: z.literal("islamic-history-explorer"),
+  collection: z.enum(legacyHistoricalCollections), id: stableId });
+export const bindingTargetSchema = z.strictObject({ collection: z.enum(bindingTargetCollections), id: stableId });
+export const bindingCollection = "external-identity-bindings";
+export const identityBindingSchema = z.strictObject({
+  ...metadata, schemaVersion: z.literal(2), ...evidence, citationIds: ids.min(1),
+  source: legacyRecordKeySchema, primary: bindingTargetSchema, dependents: z.array(bindingTargetSchema), rationale: text,
+});
+
+export const recordSchemas = { ...v1RecordSchemas, [bindingCollection]: identityBindingSchema };
 type RecordSchemas = typeof recordSchemas;
 export type CollectionName = keyof RecordSchemas;
 export type StudioRecord<K extends CollectionName = CollectionName> = z.infer<RecordSchemas[K]>;
@@ -142,11 +157,22 @@ export function isCollectionName(name: string): name is CollectionName {
   return Object.hasOwn(recordSchemas, name);
 }
 
-const arrays = Object.fromEntries(collectionNames.map((name) => [name, z.array(recordSchemas[name])])) as
-  { [K in CollectionName]: z.ZodArray<RecordSchemas[K]> };
+const v1Arrays = Object.fromEntries(v1CollectionNames.map((name) => [name, z.array(v1RecordSchemas[name])])) as
+  { [K in V1CollectionName]: z.ZodArray<RecordSchemas[K]> };
 
 export const versionFileSchema = z.strictObject({ schemaVersion });
-export const datasetSchema = z.strictObject({ ...versionFileSchema.shape,
-  collections: z.strictObject({ ...arrays, "shared-route-legs": arrays["shared-route-legs"].default([]) }),
+export const v1DatasetSchema = z.strictObject({ ...versionFileSchema.shape,
+  collections: z.strictObject({ ...v1Arrays, "shared-route-legs": v1Arrays["shared-route-legs"].default([]) }),
 });
-export type StudioDataset = z.infer<typeof datasetSchema>;
+export const v2DatasetSchema = z.strictObject({ schemaVersion: z.literal(2),
+  collections: z.strictObject({ ...v1Arrays, [bindingCollection]: z.array(identityBindingSchema) }),
+});
+export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema]);
+export type StudioDataset = {
+  schemaVersion: z.infer<typeof datasetSchema>["schemaVersion"];
+  collections: z.infer<typeof v1DatasetSchema>["collections"] & { [bindingCollection]?: StudioRecord<typeof bindingCollection>[] };
+};
+
+export function collectionRecords<K extends CollectionName>(dataset: StudioDataset, collection: K): StudioRecord<K>[] {
+  return (dataset.collections[collection] ?? []) as StudioRecord<K>[];
+}

@@ -3,7 +3,7 @@ import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
 import { displayRegionBoundary, type Region } from "./regions";
 import type { DataIssue } from "./data-validation";
 import { isRouteContent } from "./routes";
-import type { StudioDataset, StudioRecord } from "./studio-data";
+import { bindingCollection, type StudioDataset, type StudioRecord } from "./studio-data";
 import { citationFields, workbenchContent } from "./workbench";
 
 function style(record: StudioRecord | null) {
@@ -28,7 +28,7 @@ export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioData
   const directSources = new Set<string>();
   for (const { collection, after } of changes) {
     if (!after || !["locations", "location-names", "regions", "characters", "events", "event-participants",
-      "event-locations", "person-locations"].includes(collection) && !isRouteContent(collection) &&
+      "event-locations", "person-locations", bindingCollection].includes(collection) && !isRouteContent(collection) &&
       !routeReview(after)) continue;
     for (const field of citationFields(after)) for (const id of field.ids) citationIds.add(id);
     if ("mediaIds" in after) for (const id of after.mediaIds ?? []) mediaIds.add(id);

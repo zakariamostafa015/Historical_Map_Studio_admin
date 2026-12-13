@@ -1,22 +1,20 @@
-import type { CollectionName, StudioDataset } from "../../domain/studio-data";
+import { collectionRecords, type CollectionName, type StudioRecord } from "../../domain/studio-data";
 import type { SnapshotKind, StudioSnapshot } from "./protocol";
 
 type SnapshotReader = (kind: SnapshotKind) => Promise<StudioSnapshot>;
-type RecordFor<K extends CollectionName> = StudioDataset["collections"][K][number];
-
 export interface StudioRepository<K extends CollectionName> {
-  list(kind?: SnapshotKind): Promise<StudioDataset["collections"][K]>;
-  getById(id: string, kind?: SnapshotKind): Promise<RecordFor<K> | null>;
+  list(kind?: SnapshotKind): Promise<StudioRecord<K>[]>;
+  getById(id: string, kind?: SnapshotKind): Promise<StudioRecord<K> | null>;
 }
 
 export function createStudioRepositories(read: SnapshotReader) {
   function collection<K extends CollectionName>(name: K): StudioRepository<K> {
     return {
       async list(kind = "published") {
-        return (await read(kind)).dataset.collections[name];
+        return collectionRecords((await read(kind)).dataset, name);
       },
       async getById(id, kind = "published") {
-        const records: RecordFor<K>[] = (await read(kind)).dataset.collections[name];
+        const records = collectionRecords((await read(kind)).dataset, name);
         return records.find((record) => record.id === id) ?? null;
       },
     };

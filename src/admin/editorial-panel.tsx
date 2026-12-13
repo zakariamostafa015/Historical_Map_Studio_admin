@@ -1,5 +1,6 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { datasetCompleteness, previewRouteVisibility } from "../domain/dataset-maintenance";
+import type { RecordDiff } from "../domain/data-transfer";
 import { reviewKey, type ReviewItem } from "../domain/editorial";
 import type { CollectionName, StudioDataset } from "../domain/studio-data";
 import { workbenchRecordName } from "../domain/workbench";
@@ -19,7 +20,7 @@ function RecordReview({ item, state, pair, reviewer, onIssue }: {
   const hintId = useId();
   const summary = useRef<HTMLElement>(null);
   const { target, before, after } = item;
-  const change = { collection: target.collection, id: target.id, before, after };
+  const change: RecordDiff = { collection: target.collection, id: target.id, before, after };
   const kind = changeKind(change);
   const decision = state.decisions.get(reviewKey(target));
   const status = decision?.status ?? "draft";
@@ -122,7 +123,7 @@ export function CompletenessPanel({ dataset, onOpen }: { dataset: StudioDataset;
     {Object.entries(gaps).map(([key, rows]) => <details className="admin-change" key={key}>
       <summary>{gapLabels[key as keyof typeof gapLabels]} ({rows.length})</summary>
       {rows.length ? <ul className="admin-stack">{rows.map(({ collection, id, detail }, index) => {
-        const record = dataset.collections[collection].find(row => row.id === id);
+        const record = dataset.collections[collection]?.find(row => row.id === id);
         return <li key={`${collection}/${id}/${index}`}>
           <button className="admin-button" type="button" onClick={() => onOpen(collection, id)}><bdi>{record ? workbenchRecordName(record) : id}</bdi></button>
           {detail && <small> · <bdi>{detail}</bdi></small>}

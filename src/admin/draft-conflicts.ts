@@ -1,5 +1,5 @@
 import { canonicalJson, type RecordDiff } from "../domain/data-transfer";
-import type { StudioDataset, StudioRecord } from "../domain/studio-data";
+import { bindingCollection, collectionRecords, type StudioDataset, type StudioRecord } from "../domain/studio-data";
 
 type ReviewItem = RecordDiff & { latest: StudioRecord | null; blocked: boolean; overlapping: boolean; fields: string[] };
 
@@ -52,13 +52,14 @@ function changedFields(before: unknown, after: unknown, path: string[] = []): st
 export function reviewDraftChanges(changes: RecordDiff[], dataset: StudioDataset): ReviewItem[] {
   return changes.map(change => {
     const { collection, id, before, after } = change;
-    const latest = dataset.collections[collection].find(record => record.id === id) ?? null;
+    const latest = collectionRecords(dataset, collection).find(record => record.id === id) ?? null;
     const newSettings = collection === "settings" && !before && after && latest?.id === after.id;
     const base = changeBase(change);
     return {
       ...change, latest,
-      blocked: before ? !latest || (!after && !equal(before, latest)) : (!!latest && !newSettings) ||
-        (collection === "settings" && !latest && dataset.collections.settings.length > 0),
+      blocked: (collection === bindingCollection && dataset.schemaVersion === 1) ||
+        (before ? !latest || (!after && !equal(before, latest)) : (!!latest && !newSettings) ||
+          (collection === "settings" && !latest && dataset.collections.settings.length > 0)),
       overlapping: !!latest && overlaps(base, after, latest),
       fields: changedFields(base, after),
     };
@@ -69,7 +70,7 @@ export function reapplyDraftChanges(dataset: StudioDataset, changes: ReviewItem[
   const result = structuredClone(dataset);
   for (const change of changes) {
     const { collection, id, after, latest } = change;
-    const records: StudioRecord[] = result.collections[collection];
+    const records = collectionRecords(result, collection);
     if (!latest && after) records.push(after);
     if (latest && after) {
       const index = records.findIndex(record => record.id === id);

@@ -1,5 +1,5 @@
 import { datasetDiff, type RecordDiff } from "../../domain/data-transfer";
-import type { StudioDataset, StudioRecord } from "../../domain/studio-data";
+import { collectionRecords, type StudioDataset } from "../../domain/studio-data";
 import type { DraftChange, StudioOperation, StudioSnapshot } from "./protocol";
 
 type Save = (command: Extract<StudioOperation, { operation: "edit" }>) => Promise<StudioSnapshot>;
@@ -15,7 +15,7 @@ function toDraftChange(change: RecordDiff): DraftChange {
 function rebase(snapshot: StudioDataset, laterEdits: RecordDiff[]): StudioDataset {
   const draft = structuredClone(snapshot);
   for (const { collection, id, after } of laterEdits) {
-    const records: StudioRecord[] = draft.collections[collection];
+    const records = collectionRecords(draft, collection);
     const index = records.findIndex((record) => record.id === id);
     if (after && index < 0) records.push(after);
     else if (after) records[index] = after;

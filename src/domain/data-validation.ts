@@ -5,7 +5,8 @@ import type { Area, DatePoint, HistoricalDate } from "./data-values";
 import { resolveLocationAppearance } from "./location-appearance";
 import { parseNarrative, safeWebLink } from "./narrative";
 import { routeIssues } from "./route-validation";
-import { collectionNames, datasetSchema, isCollectionName, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
+import { bindingCollection, collectionNames, collectionRecords, datasetSchema, isCollectionName,
+  type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export type DataIssue = {
   collection: CollectionName | null;
@@ -109,6 +110,11 @@ const uniqueRelationships: Partial<Record<CollectionName, string[]>> = {
 };
 
 export function validateDatasetShape(input: unknown): DataValidation {
+  const version = asObject(input)?.schemaVersion;
+  if (version !== undefined && version !== 1 && version !== 2) {
+    return { ok: false, issues: [{ collection: null, recordId: null, path: ["schemaVersion"],
+      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 and 2." }] };
+  }
   const parsed = datasetSchema.safeParse(input);
   return parsed.success ? { ok: true, data: parsed.data } : { ok: false, issues: structuralIssues(input, parsed.error) };
 }
@@ -125,7 +131,7 @@ export function validateDataset(input: unknown): DataValidation {
 
   for (const name of collectionNames) {
     const rows = new Map<string, StudioRecord>();
-    for (const record of collections[name]) {
+    for (const record of collectionRecords(parsed.data, name)) {
       if (rows.has(record.id)) issueFor(name, record.id)(["id"], "duplicate_id", "Record IDs must be unique within a collection.");
       rows.set(record.id, record);
     }
@@ -147,7 +153,7 @@ export function validateDataset(input: unknown): DataValidation {
 
   for (const name of collectionNames) {
     const unique = new Set<string>();
-    for (const record of collections[name]) {
+    for (const record of collectionRecords(parsed.data, name)) {
       const report = issueFor(name, record.id);
       if (Date.parse(record.updatedAt) < Date.parse(record.createdAt)) report(["updatedAt"], "invalid_date", "Update precedes creation.");
       if ("citationIds" in record) checkReferences("citations", record.citationIds, ["citationIds"], report);
@@ -167,6 +173,22 @@ export function validateDataset(input: unknown): DataValidation {
         unique.add(key);
       }
     }
+  }
+
+  const sourceKeys = new Set<string>();
+  for (const record of collectionRecords(parsed.data, bindingCollection)) {
+    const report = issueFor(bindingCollection, record.id);
+    const key = JSON.stringify([record.source.catalog, record.source.collection, record.source.id]);
+    if (sourceKeys.has(key)) report(["source"], "duplicate_external_identity", "This external identity already has a binding.");
+    sourceKeys.add(key);
+    checkReference(record.primary.collection, record.primary.id, ["primary", "id"], report);
+    const targets = new Set([`${record.primary.collection}/${record.primary.id}`]);
+    record.dependents.forEach(({ collection, id }, index) => {
+      const target = `${collection}/${id}`;
+      if (targets.has(target)) report(["dependents", index], "duplicate_reference", "This target already appears in the binding.");
+      else checkReference(collection, id, ["dependents", index, "id"], report);
+      targets.add(target);
+    });
   }
 
   const explorerIds = new Set<string>();

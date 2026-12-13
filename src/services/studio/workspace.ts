@@ -8,7 +8,7 @@ import { validateDataset } from "../../domain/data-validation";
 import { publicationEvidence, reviewKey } from "../../domain/editorial";
 import { mapFeaturePublication } from "../../domain/location-publication";
 import { sharedLegImpacts } from "../../domain/route-publication";
-import { datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
+import { bindingCollection, collectionRecords, datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
 import { evidenceReplacementIssues, workbenchContent } from "../../domain/workbench";
 import { StudioDataError } from "./data-error";
 import { mapFeatureRollback, logEntrySchema, reviewDecisionSchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
@@ -26,7 +26,10 @@ const generationSchema = z.strictObject({
 });
 
 type Generation = z.infer<typeof generationSchema>;
-type State = Omit<Generation, "id"> & { id: string | null };
+type StoredSnapshot = { revision: number; dataset: StudioDataset };
+type State = Omit<Generation, "id" | "draft" | "published"> & {
+  id: string | null; draft: StoredSnapshot; published: StoredSnapshot;
+};
 
 type WorkspaceIO = { beforeActivate?: () => Promise<void>; now?: () => string };
 
@@ -79,7 +82,7 @@ function restoreDataset(current: StudioDataset, backup: StudioDataset, revision:
   const restored = structuredClone(backup);
   for (const change of datasetDiff(current, restored)) {
     if (!change.after) continue;
-    const records: StudioRecord[] = restored.collections[change.collection];
+    const records = collectionRecords(restored, change.collection);
     const index = records.findIndex(({ id }) => id === change.id);
     const record = records[index];
     records[index] = {
@@ -104,13 +107,16 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
   }
   for (const change of changes) {
     const { collection, id, expectedRevision } = change;
+    if (collection === bindingCollection && candidate.schemaVersion === 1) {
+      throw new StudioDataError(422, "binding_requires_v2", "Upgrade the draft to version 2 before editing identity bindings.");
+    }
     const key = `${collection}/${id}`;
     if (seen.has(key)) throw new StudioDataError(422, "duplicate_change", "Submit at most one change per record.", [
       { collection, recordId: id, path: ["id"], code: "duplicate_change", message: "This change repeats the same record." },
     ]);
     seen.add(key);
 
-    const records: StudioRecord[] = candidate.collections[collection];
+    const records = collectionRecords(candidate, collection);
     const index = records.findIndex((record) => record.id === id);
     const previous = records[index];
     if ((previous?.revision ?? null) !== expectedRevision) {
@@ -339,14 +345,16 @@ export class StudioWorkspace {
     let reviews = state.reviews ?? [];
     let featureScope: ReturnType<typeof mapFeaturePublication>;
     let workbenchPublication = false;
+    let bindingsPublication = false;
     let changedRecords: number;
     if (operation === "review") {
       reviews = recordReview(input, state, at);
       changedRecords = input.targets.length;
     } else if (operation === "preview-import" || operation === "apply-import") {
       const imported = getImport(draft, input.dataset);
-      const fingerprint = createHash("sha256").update(canonicalJson({ revision: state.revision, dataset: input.dataset })).digest("hex");
-      if (operation === "preview-import") return { baseRevision: state.revision, fingerprint, diff: imported.diff };
+      const fingerprint = createHash("sha256").update(canonicalJson({ revision: state.revision, base: draft, dataset: input.dataset })).digest("hex");
+      if (operation === "preview-import") return { baseRevision: state.revision, fingerprint, diff: imported.diff,
+        fromVersion: draft.schemaVersion, toVersion: imported.data.schemaVersion };
       if (input.fingerprint !== fingerprint) {
         throw new StudioDataError(409, "stale_preview", "Preview this version of the import before applying it.");
       }
@@ -379,6 +387,7 @@ export class StudioWorkspace {
           code: "unapproved_publication", message: "Approve this saved revision before publishing." })));
       workbenchPublication = changes.some(({ collection }) => workbenchContent(collection) &&
         (!featureScope || collection !== "sources" && collection !== "citations"));
+      bindingsPublication = draft.schemaVersion !== published.dataset.schemaVersion || changes.some(change => change.collection === bindingCollection);
       published = { revision, dataset: draft };
       changedRecords = changes.length;
     } else if (operation === "rollback-publication") {
@@ -389,7 +398,7 @@ export class StudioWorkspace {
       const previous = await this.previousDataset(state, "published", input.publishedRevision);
       const changes = datasetContentDiff(previous, published.dataset);
       const scope = mapFeaturePublication(changes, published.dataset);
-      if (!target.editorial && (scope ? scope.blockers.length > 0 : !target.workbench && !target.routes && !target.atlas)) {
+      if (!target.editorial && !target.bindings && (scope ? scope.blockers.length > 0 : !target.workbench && !target.routes && !target.atlas)) {
         throw new StudioDataError(422, "mixed_publication", "The publication includes unrelated changes.");
       }
       published = { revision, dataset: restoreDataset(published.dataset, previous, revision, at) };
@@ -412,7 +421,8 @@ export class StudioWorkspace {
       }
       changedRecords = datasetDiff(state.draft.dataset, draft).length;
     }
-    if (!changedRecords && operation !== "rollback") return structuredClone(snapshot(state, "draft"));
+    if (!changedRecords && operation !== "rollback" && draft.schemaVersion === state.draft.dataset.schemaVersion &&
+        published.dataset.schemaVersion === state.published.dataset.schemaVersion) return structuredClone(snapshot(state, "draft"));
 
     if (operation === "rollback" || published !== state.published) reviews = [];
     else if (operation !== "review" && reviews.length) {
@@ -438,6 +448,7 @@ export class StudioWorkspace {
         ...(workbenchPublication ? { workbenchPublication: true } : {}),
         ...(featureScope?.routes ? { routePublication: true } : {}),
         ...(featureScope?.atlas ? { atlasPublication: true } : {}),
+        ...(bindingsPublication ? { bindingsPublication: true } : {}),
         ...(operation === "publish" ? { editorialPublication: true } : {}),
       }],
     };

@@ -2,8 +2,12 @@ import { useId, useMemo, useRef, useState } from "react";
 import { Download } from "lucide-react";
 import type { RecordDiff } from "../domain/data-transfer";
 import type { DataIssue } from "../domain/data-validation";
+import { migrationReportSchema, type MigrationReport } from "../domain/migration-report";
 import { sharedLegImpacts } from "../domain/route-publication";
+import { collectionNames } from "../domain/studio-data";
 import { ReviewQueue } from "./editorial-panel";
+import { IdentityBindings } from "./identity-bindings";
+import { migrationSnapshotDigest, MigrationReportView } from "./migration-report";
 import { collectionLabels } from "./record-discovery";
 import {
   changeKind, DeletionImpact, RecordComparison, reviewRecordName, reviewSnapshot, SharedRouteImpact,
@@ -119,7 +123,7 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
         <p>أحدث مسودة محفوظة هي المراجعة <bdi>{latest.draft.revision}</bdi>. راجع ما سيُعاد إلى نسخة العمل قبل المتابعة.</p>
         {latest.pending.map(conflictRecord => {
           const { collection, id, latest, after, overlapping, blocked, fields } = conflictRecord;
-          const change = { collection, id, before: latest, after };
+          const change: RecordDiff = { collection, id, before: latest, after };
           return <div className="admin-stack" key={collection + ":" + id}>
             <h4>{collectionLabels[collection]} · <bdi>{reviewRecordName(after ? conflictPair.after : conflictPair.before, change, after ?? latest ?? undefined)}</bdi></h4>
             <p><bdi dir="ltr">{id}</bdi></p>
@@ -140,6 +144,7 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
         <h3 id="admin-publication-title">النشر المحلي</h3>
         <p id={publishHelp}>ستصبح المسودة المحفوظة <bdi>{confirmed.revision}</bdi> النسخة التي تعرضها الخريطة العامة المحلية،
           بدلًا من المراجعة المنشورة <bdi>{published.revision}</bdi>. تبقى المسودة المحفوظة متاحة.</p>
+        {state.versionChanged && <p>إصدار البيانات المنشورة سيتغير من <bdi>{published.dataset.schemaVersion}</bdi> إلى <bdi>{confirmed.dataset.schemaVersion}</bdi>.</p>}
         {(evidenceIssues.length > 0 || state.publicationBlockers.length > 0) && <section className="admin-stack">
           <h4>عوائق النشر</h4>
           <ReviewIssues issues={evidenceIssues} snapshot={pairs.saved.after} onIssue={onIssue} onReviewRecord={showIssueComparison} />
@@ -204,11 +209,13 @@ export function ProposalDownloadButton({ state }: { state: AdminDraft }) {
   );
 }
 
-export function ExportPanel({ state }: { state: AdminDraft }) {
+export function ExportPanel({ state, bindingRequest, onChanges }: { state: AdminDraft;
+  bindingRequest?: { id: string; sequence: number }; onChanges: () => void }) {
   const [file, setFile] = useState<File>();
   const [fileError, setFileError] = useState("");
   const [reading, setReading] = useState(false);
   const [preview, setPreview] = useState<Awaited<ReturnType<AdminDraft["previewImport"]>>>();
+  const [rehearsal, setRehearsal] = useState<MigrationReport>();
   const [revision, setRevision] = useState("");
   const confirmed = state.writable ? state.confirmed : undefined;
   const currentPreview = preview?.report.baseRevision === confirmed?.workspaceRevision ? preview : undefined;
@@ -224,10 +231,33 @@ export function ExportPanel({ state }: { state: AdminDraft }) {
     if (!file || reading) return;
     setReading(true);
     setPreview(undefined);
+    setRehearsal(undefined);
     setFileError("");
-    try { setPreview(await state.previewImport(await file.text())); }
+    try {
+      const text = await file.text();
+      const json: unknown = JSON.parse(text);
+      if (typeof json === "object" && json && "kind" in json && json.kind === "studio-migration-rehearsal") {
+        const result = migrationReportSchema.safeParse(json);
+        if (!result.success) { setFileError("تقرير الترحيل غير صالح."); return; }
+        if (!confirmed || !state.published) return;
+        const [draft, published] = await Promise.all([migrationSnapshotDigest(confirmed.dataset), migrationSnapshotDigest(state.published.dataset)]);
+        const target = result.data.target;
+        if (target.workspaceRevision !== confirmed.workspaceRevision ||
+            target.draft.revision !== confirmed.revision || target.published.revision !== state.published.revision ||
+            target.draft.sha256 !== draft || target.published.sha256 !== published) {
+          setFileError("التقرير مخصص لنسخ أخرى. أنشئ تقريرًا للمسودة والنسخة المنشورة الحاليتين."); return;
+        }
+        setRehearsal(result.data);
+      } else setPreview(await state.previewImport(text));
+    }
     catch { setFileError("تعذّرت قراءة الملف."); }
     finally { setReading(false); }
+  }
+  async function previewUpgrade() {
+    setRehearsal(undefined);
+    setFileError("");
+    setPreview(await state.previewImport(JSON.stringify({ schemaVersion: 2,
+      collections: Object.fromEntries(collectionNames.map(name => [name, []])) })));
   }
   return (
     <div className="admin-stack">
@@ -244,20 +274,26 @@ export function ExportPanel({ state }: { state: AdminDraft }) {
         <section className="admin-stack" aria-label="استيراد البيانات">
           <h3>استيراد JSON</h3>
           <label className="admin-field">ملف JSON<input type="file" accept=".json,application/json" disabled={reading || state.busy}
-            onChange={event => { setFile(event.target.files?.[0]); setPreview(undefined); setFileError(""); }} /></label>
+            onChange={event => { setFile(event.target.files?.[0]); setPreview(undefined); setRehearsal(undefined); setFileError(""); }} /></label>
           <button type="button" className="admin-button" disabled={!file || !state.reviewEnabled || reading}
             onClick={() => void previewFile()}>معاينة الاستيراد</button>
+          {confirmed?.dataset.schemaVersion === 1 && <button type="button" className="admin-button" disabled={!state.reviewEnabled || reading}
+            onClick={() => void previewUpgrade()}>معاينة الترقية إلى الإصدار 2</button>}
           {fileError && <p role="alert">{fileError}</p>}
+          {rehearsal && <MigrationReportView report={rehearsal} stale={rehearsal.target.workspaceRevision !== confirmed?.workspaceRevision} />}
           {preview && !currentPreview && <p role="status">تغيّرت مساحة العمل. أعد معاينة الملف.</p>}
           {currentPreview && importPair && <>
             <p id={importActionHint}>ستُضاف السجلات الجديدة إلى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> في مراجعة جديدة.
               تبقى السجلات الحالية في المسودة متاحة وتستمر الخريطة العامة في عرض المراجعة <bdi>{state.published?.revision}</bdi>.</p>
-            <ChangeList changes={currentPreview.report.diff} pair={importPair} />
+            {currentPreview.report.fromVersion !== currentPreview.report.toVersion && <p role="status">إصدار المسودة سيتغير من <bdi>{currentPreview.report.fromVersion}</bdi> إلى <bdi>{currentPreview.report.toVersion}</bdi>.</p>}
+            {currentPreview.report.diff.length ? <ChangeList changes={currentPreview.report.diff} pair={importPair} />
+              : <p>تغييرات السجلات: 0.</p>}
             <button type="button" className="admin-button" aria-describedby={importActionHint}
-              disabled={!state.reviewEnabled || !currentPreview.report.diff.length}
+              disabled={!state.reviewEnabled || (!currentPreview.report.diff.length && currentPreview.report.fromVersion === currentPreview.report.toVersion)}
               onClick={async () => { if (await state.applyImport(currentPreview)) setPreview(undefined); }}>تطبيق الاستيراد على المسودة</button>
           </>}
         </section>
+        <IdentityBindings key={bindingRequest?.sequence ?? 0} state={state} requested={bindingRequest?.id} onChanges={onChanges} />
         {revisions.length > 0 && <section className="admin-stack" aria-label="استعادة نسخة محفوظة">
           <h3>استعادة المسودة</h3>
           <label className="admin-field">المراجعة السابقة<select value={revision} onChange={event => setRevision(event.target.value)}>

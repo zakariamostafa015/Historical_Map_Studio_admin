@@ -7,7 +7,7 @@ import { checkDataFiles, checkDataSchema, generateDataSchema } from "../scripts/
 import type { HistoricalDate } from "../src/domain/data-values";
 import { datasetContentDiff, datasetDiff, parseDatasetJson, previewImport, serializeDataset } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
-import { collectionNames, type StudioDataset } from "../src/domain/studio-data";
+import { v1CollectionNames, type StudioDataset } from "../src/domain/studio-data";
 import { basemaps, cameraBounds, terrainDetailZoom } from "../src/map/map-config";
 import { studioSeed } from "../src/services/studio/seed";
 import { mapOnlySeed } from "./fixtures/map-only-seed";
@@ -78,7 +78,7 @@ test("canonical data and generated contracts agree with the verified Phase 02 ma
   checkDataSchema(readFileSync("docs/studio-data.schema.json", "utf8"));
   const generated = JSON.parse(generateDataSchema());
   assert.equal(generated.$schema, "https://json-schema.org/draft/2020-12/schema");
-  assert.deepEqual(generated.properties.collections.required.sort(), collectionNames.filter(name => name !== "shared-route-legs").sort());
+  assert.deepEqual(generated.properties.collections.required.sort(), v1CollectionNames.filter(name => name !== "shared-route-legs").sort());
   assert.throws(() => checkDataSchema("{}"), /stale/);
   for (const map of studioSeed.collections.maps) {
     const existing = basemaps[map.mode];
@@ -99,7 +99,7 @@ test("data files reject unexpected entries, missing files and malformed JSON", (
   const directory = mkdtempSync(join(tmpdir(), "studio-seed-"));
   t.after(() => rmSync(directory, { recursive: true }));
   assert.throws(() => checkDataFiles(directory), /Missing data files/);
-  for (const name of ["schema-version", ...collectionNames]) {
+  for (const name of ["schema-version", ...v1CollectionNames]) {
     writeFileSync(join(directory, `${name}.json`), readFileSync(`data/${name}.json`));
   }
   writeFileSync(join(directory, "untrusted.json"), "[]");
@@ -190,6 +190,6 @@ test("imports merge new IDs, preserve ordered arrays, and report duplicate or co
   other.collections.maps.push(other.collections.maps[0]);
   const duplicate = previewImport(first, other);
   assert.ok(!duplicate.ok && duplicate.issues.some(({ code }) => code === "duplicate_id"));
-  const unsupported = previewImport(studioSeed, { ...other, schemaVersion: 2 });
+  const unsupported = previewImport(studioSeed, { ...other, schemaVersion: 3 });
   assert.ok(!unsupported.ok && unsupported.issues[0].code === "unsupported_schema_version");
 });

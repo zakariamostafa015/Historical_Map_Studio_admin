@@ -6,7 +6,7 @@ import { historicalDate } from "../domain/data-values";
 import { categoryNames, confidenceNames, historicalDateText } from "../domain/history-presentation";
 import { safeWebLink } from "../domain/narrative";
 import type { SharedLegConfirmation } from "../domain/route-publication";
-import { collectionNames, type CollectionName, type StudioDataset, type StudioRecord } from "../domain/studio-data";
+import { collectionNames, collectionRecords, type CollectionName, type StudioDataset, type StudioRecord } from "../domain/studio-data";
 import { citationFields, workbenchRecordName } from "../domain/workbench";
 import { editorialLabels, entityKey } from "./admin-entities";
 import { collectionLabels } from "./record-discovery";
@@ -30,6 +30,8 @@ const fieldLabels: Record<string, string> = {
   citationIds: "استشهادات الادعاء", contextCitationIds: "استشهادات السياق", participationCitationIds: "أدلة المشاركة",
   biographyCitationIds: "استشهادات السيرة", summaryCitationIds: "استشهادات الملخص", detailCitationIds: "استشهادات التفاصيل",
   sourceId: "المصدر", sourceIds: "المصادر", claim: "الادعاء المدعوم", locator: "الموضع في المصدر", quote: "النص المقتبس",
+  source: "المعرّف الخارجي", primary: "السجل الأساسي", dependents: "السجلات التابعة", rationale: "سبب المطابقة",
+  catalog: "الفهرس", collection: "المجموعة", id: "المعرّف",
   kind: "النوع", authors: "المؤلفون", publisher: "الناشر", publicationDate: "تاريخ النشر", edition: "الطبعة",
   url: "الرابط", rights: "الحقوق", attribution: "نسبة العمل", attributionUrl: "رابط نسبة العمل",
   lastCheckedAt: "آخر تحقق", restrictions: "قيود الاستخدام", allowPublicLink: "السماح بالرابط العام",
@@ -68,7 +70,7 @@ type RecordLink = { collection: CollectionName; id: string };
 export function reviewSnapshot(label: string, dataset: StudioDataset, overlay: RecordDiff[] = []) {
   const records = new Map<string, StudioRecord>();
   for (const collection of collectionNames) {
-    for (const record of dataset.collections[collection]) records.set(entityKey(collection, record.id), record);
+    for (const record of collectionRecords(dataset, collection)) records.set(entityKey(collection, record.id), record);
   }
   for (const { collection, id, after } of overlay) {
     const key = entityKey(collection, id);
@@ -97,6 +99,7 @@ export function reviewRecordName(snapshot: ReviewSnapshot, link: RecordLink, rec
   if ("startLocationId" in record && "endLocationId" in record) {
     return [related("locations", record.startLocationId), related("locations", record.endLocationId)].join(" · ");
   }
+  if ("primary" in record) return `${record.source.id} ← ${related(record.primary.collection, record.primary.id)}`;
   const subjects = [
     "eventId" in record && related("events", record.eventId),
     "personId" in record && related("characters", record.personId),
@@ -340,7 +343,7 @@ export function SharedRouteImpact({ impact, pair }: { impact: SharedLegConfirmat
     }
   }
   const name = (collection: CollectionName, id: string) => {
-    const link = { collection, id };
+    const link: RecordLink = { collection, id };
     return reviewRecordName(snapshotRecord(pair.after, link) ? pair.after : pair.before, link);
   };
   return <div className="admin-review-impact">

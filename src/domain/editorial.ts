@@ -2,7 +2,7 @@ import { canonicalJson, type RecordDiff } from "./data-transfer";
 import type { DataIssue } from "./data-validation";
 import { regionEvidenceIssues } from "./location-publication";
 import { routePublicationIssues } from "./route-publication";
-import type { StudioDataset, StudioRecord } from "./studio-data";
+import { collectionRecords, type StudioDataset, type StudioRecord } from "./studio-data";
 import { evidenceReplacementIssues, workbenchEvidenceIssues } from "./workbench";
 
 export type ReviewTarget = Omit<RecordDiff, "before" | "after"> & { revision: number; kind: "upsert" | "delete" };
@@ -21,7 +21,7 @@ export function reviewItems(changes: RecordDiff[], dataset: StudioDataset, route
   const current = new Set(items.map(({ target }) => reviewKey(target)));
   for (const { code, collection, recordId } of routeIssues) {
     if (code !== "missing_route_review" || !collection || !recordId) continue;
-    const record = dataset.collections[collection].find(row => row.id === recordId);
+    const record = collectionRecords(dataset, collection).find(row => row.id === recordId);
     if (!record) continue;
     const target = { collection, id: recordId, revision: record.revision, kind: "upsert" } as const;
     const key = reviewKey(target);

@@ -11,7 +11,7 @@ import type { HistoricalDate } from "../src/domain/data-values";
 import { matchingHistoricalYear, overlappingCalendarYears, validHistoricalYear } from "../src/domain/historical-year";
 import { approximateHistoricalName, resolveHistoricalName } from "../src/domain/historical-names";
 import { displayRegionBoundary, matchingRegions, regionEras, supportedRegionBoundary, type Region } from "../src/domain/regions";
-import { collectionNames } from "../src/domain/studio-data";
+import { v1CollectionNames } from "../src/domain/studio-data";
 import { regionFeatures } from "../src/map/region-features";
 import { createStudioHttp } from "../src/services/studio/http";
 import { mapFeatureRollback, type StudioSnapshot } from "../src/services/studio/protocol";
@@ -211,7 +211,7 @@ test("the Hijaz package can be imported into a version 1 dataset with existing r
   const sources = previous.collections.sources.filter(row => citations.some(citation => citation.sourceId === row.id));
   previous.collections.citations = previous.collections.citations.filter(row => !citations.includes(row));
   previous.collections.sources = previous.collections.sources.filter(row => !sources.includes(row));
-  const blank = Object.fromEntries(collectionNames.map(name => [name, []]));
+  const blank = Object.fromEntries(v1CollectionNames.map(name => [name, []]));
   const result = previewImport(previous, { schemaVersion: 1, collections: { ...blank, regions: [label], sources, citations } });
   assert.ok(result.ok);
   assert.deepEqual(result.diff.map(({ collection }) => collection), ["regions", "sources", "sources", "citations", "citations"]);

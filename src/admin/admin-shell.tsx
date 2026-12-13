@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { defaultLabelStyle, defaultMapStyle, labelDefaults, rasterByMode, type BasemapMode } from "../domain/appearance";
 import { locationAppearanceSchema, locationStyleSettingsSchema } from "../domain/location-appearance";
 import { matchingRegions, type Region, type RegionFilters } from "../domain/regions";
-import type { CollectionName, StudioRecord } from "../domain/studio-data";
+import { bindingCollection, type CollectionName, type StudioRecord } from "../domain/studio-data";
 import type { DataIssue } from "../domain/data-validation";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
 import { RegionControls } from "../map/region-controls";
@@ -98,6 +98,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   const [reviewOpen, setReviewOpen] = useState(false);
   const [changesVisited, setChangesVisited] = useState(false);
   const [transferVisited, setTransferVisited] = useState(false);
+  const [bindingRequest, setBindingRequest] = useState<{ id: string; sequence: number }>();
   const [related, setRelated] = useState<RelatedRecordFocus>();
   const [relatedFallback, setRelatedFallback] = useState<Entity>();
   const [selectedResult, setSelectedResult] = useState<string | null>(null);
@@ -418,8 +419,13 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
 
   function openGap(collection: CollectionName, id: string) {
     if (!dataset) return;
+    if (collection === bindingCollection) {
+      setBindingRequest(previous => ({ id, sequence: (previous?.sequence ?? 0) + 1 }));
+      openReviewTool("exports");
+      return;
+    }
     const rows = dataset.collections;
-    const row = rows[collection].find(record => record.id === id);
+    const row = rows[collection]?.find(record => record.id === id);
     if (!row) return;
     let entity = entities.find(candidate => candidate.key === entityKey(collection, id));
     if (!entity) {
@@ -885,7 +891,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   const editorCollection = locationForm ? "locations" : regionForm ? "regions" : routeForm ? "routes"
     : workbenchTarget?.collection ?? active?.collection;
   const editorId = locationForm?.record.id ?? regionForm?.record.id ?? routeForm?.route.id ?? workbenchTarget?.id ?? active?.record.id;
-  const savedRecord = editorCollection && state.confirmed?.dataset.collections[editorCollection].find(record => record.id === editorId);
+  const savedRecord = editorCollection && state.confirmed?.dataset.collections[editorCollection]?.find(record => record.id === editorId);
   const editorDirty = !!(locationDirty || regionForm?.dirty || routeBuilder.dirty || workbench?.dirty ||
     (editorCollection && editorId && state.recordStatus(editorCollection, editorId) === "draft" &&
       state.savedRecordStatus(editorCollection, editorId) !== "draft"));
@@ -1018,7 +1024,9 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
               onChange={value => { state.setAtlasDisplay(value); setPreview("working"); openInspector("changes"); }} /></div>}
           </div>}
           {changesVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "changes"}><DraftPanel state={state} hasPendingEditors={hasPendingEditors} onIssue={openReviewIssue} /></div>}
-          {transferVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "exports"}><ExportPanel state={state} /></div>}
+          {transferVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "exports"}>
+            <ExportPanel state={state} bindingRequest={bindingRequest} onChanges={() => openReviewTool("changes")} />
+          </div>}
           {activeWorkspace === "review" && reviewTool === "maintenance" && dataset && <CompletenessPanel dataset={dataset} onOpen={(collection, recordId) => openReviewIssue({ collection, recordId, path: [], code: "open_record", message: "" })} />}
           {activeWorkspace === "review" && reviewTool === "record" && reviewEntity && <RecordInspector entity={reviewEntity}
             state={state} favorite={preferences.favorites.includes(reviewEntity.key)} onFavorite={() => toggleFavorite(reviewEntity.key)}

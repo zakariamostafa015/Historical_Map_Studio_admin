@@ -3,10 +3,10 @@ import { join } from "node:path";
 import { z } from "zod";
 import { canonicalJson } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
-import { collectionNames, datasetSchema } from "../src/domain/studio-data";
+import { v1CollectionNames, v1DatasetSchema, v2DatasetSchema } from "../src/domain/studio-data";
 
 export function checkDataFiles(directory: string) {
-  const expected = new Set(["schema-version.json", ...collectionNames.map((name) => `${name}.json`)]);
+  const expected = new Set(["schema-version.json", ...v1CollectionNames.map((name) => `${name}.json`)]);
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if (!entry.isFile() || !expected.delete(entry.name)) throw new Error(`Unexpected data entry: ${entry.name}`);
   }
@@ -21,29 +21,30 @@ export function checkDataFiles(directory: string) {
   const version = load("schema-version");
   const check = validateDataset({
     ...(typeof version === "object" && version !== null && !Array.isArray(version) ? version : {}),
-    collections: Object.fromEntries(collectionNames.map((name) => [name, load(name)])),
+    collections: Object.fromEntries(v1CollectionNames.map((name) => [name, load(name)])),
   });
   if (!check.ok) throw new Error(canonicalJson(check.issues));
   return check.data;
 }
 
-export function generateDataSchema(): string {
+export function generateDataSchema(version: 1 | 2 = 1): string {
   return canonicalJson({
-    ...z.toJSONSchema(datasetSchema, { target: "draft-2020-12", reused: "ref", io: "input" }),
-    title: "Historical Map Studio dataset v1",
+    ...z.toJSONSchema(version === 1 ? v1DatasetSchema : v2DatasetSchema, { target: "draft-2020-12", reused: "ref", io: "input" }),
+    title: `Historical Map Studio dataset v${version}`,
   });
 }
 
-export function checkDataSchema(source: string) {
-  if (source.replaceAll("\r\n", "\n") !== generateDataSchema()) {
-    throw new Error("Dataset JSON Schema is stale. Run npm run schema:generate.");
+export function checkDataSchema(source: string, version: 1 | 2 = 1) {
+  if (source.replaceAll("\r\n", "\n") !== generateDataSchema(version)) {
+    throw new Error(`Dataset JSON Schema v${version} is stale. Run npm run schema:generate.`);
   }
 }
 
 if (require.main === module) {
   const data = checkDataFiles("data");
-  const schemaFile = "docs/studio-data.schema.json";
-  if (process.argv.includes("--write-schema")) writeFileSync(schemaFile, generateDataSchema());
-  checkDataSchema(readFileSync(schemaFile, "utf8"));
-  console.log(`Verified schema v${data.schemaVersion} and ${collectionNames.length} canonical collections.`);
+  for (const [version, schemaFile] of [[1, "docs/studio-data.schema.json"], [2, "docs/studio-data-v2.schema.json"]] as const) {
+    if (process.argv.includes("--write-schema")) writeFileSync(schemaFile, generateDataSchema(version));
+    checkDataSchema(readFileSync(schemaFile, "utf8"), version);
+  }
+  console.log(`Verified v1 and v2 contracts and the v${data.schemaVersion} seed with ${v1CollectionNames.length} collections.`);
 }

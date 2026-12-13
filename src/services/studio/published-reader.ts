@@ -1,6 +1,6 @@
 import type { StudioDataset } from "../../domain/studio-data";
-import { StudioDataError } from "./data-error";
 import { readStudioResponse } from "./studio-response";
+import { decodeSnapshot } from "./snapshot-response";
 
 type PublishedSnapshot = { revision: number; dataset: StudioDataset };
 
@@ -14,11 +14,8 @@ export function createPublishedReader(fetchRequest: typeof fetch = fetch): Publi
       const response = await fetchRequest("/api/studio-data?snapshot=published", {
         cache: "no-store", credentials: "same-origin", signal,
       });
-      const snapshot = await readStudioResponse<(PublishedSnapshot & { kind?: unknown }) | null>(response);
-      if (snapshot?.kind !== "published") {
-        throw new StudioDataError(502, "invalid_snapshot", "Expected a published snapshot.");
-      }
-      return { revision: snapshot.revision, dataset: snapshot.dataset };
+      const { revision, dataset } = decodeSnapshot(await readStudioResponse<PublishedSnapshot | null>(response), "published");
+      return { revision, dataset };
     },
   };
 }

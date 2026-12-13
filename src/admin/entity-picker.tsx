@@ -57,7 +57,8 @@ export function EntityPicker({ entities, selected, activeParent, preferences, on
   const createLocation = (!scope || scope === "locations") && onAddLocation;
   const createRegion = (!scope || scope === "regions") && onAddRegion;
   const createRoute = (!scope || scope === "routes") && onAddRoute;
-  const workbench = (scope ? [scope] : collectionGroups.flatMap(group => [...group.collections])).filter(workbenchCollection);
+  const availableCollections: CollectionName[] = scope ? [scope] : collectionGroups.flatMap(group => [...group.collections]);
+  const workbench = availableCollections.filter(workbenchCollection);
   const hasCreateActions = createLocation || createRegion || createRoute || onAddWorkbench && workbench.length > 0;
   const hasRouteTools = !scope || scope === "routes" || scope === "shared-route-legs";
 

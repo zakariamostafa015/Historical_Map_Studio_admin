@@ -1,6 +1,6 @@
 import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
 import type { DataIssue } from "./data-validation";
-import { collectionNames, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
+import { bindingCollection, collectionNames, collectionRecords, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export const workbenchCollections = ["characters", "events", "sources", "citations", "media"] as const;
 export type WorkbenchCollection = typeof workbenchCollections[number];
@@ -14,7 +14,7 @@ export function workbenchCollection(value: CollectionName): value is WorkbenchCo
 
 export function workbenchContent(collection: CollectionName) {
   return workbenchCollection(collection) || collection === "event-participants" ||
-    collection === "event-locations" || collection === "person-locations";
+    collection === "event-locations" || collection === "person-locations" || collection === bindingCollection;
 }
 
 export function workbenchRecordName(record: StudioRecord): string {
@@ -53,7 +53,7 @@ export function citationFields(record: StudioRecord): CitationField[] {
 export function evidenceUses(dataset: StudioDataset, target: EvidenceCollection, ids: ReadonlySet<string>) {
   const uses = new Map<string, EvidenceUse[]>();
   for (const collection of collectionNames) {
-    for (const record of dataset.collections[collection]) {
+    for (const record of collectionRecords(dataset, collection)) {
       const fields = target === "citations" ? citationFields(record) : [
         ...("sourceId" in record ? [{ path: ["sourceId"], ids: [record.sourceId] }] : []),
         ...("sourceIds" in record ? [{ path: ["sourceIds"], ids: record.sourceIds }] : []),
@@ -61,7 +61,7 @@ export function evidenceUses(dataset: StudioDataset, target: EvidenceCollection,
       for (const field of fields) {
         for (const id of field.ids) {
           if (!ids.has(id)) continue;
-          const use = { collection, id: record.id, name: workbenchRecordName(record), path: field.path };
+          const use: EvidenceUse = { collection, id: record.id, name: workbenchRecordName(record), path: field.path };
           const list = uses.get(id);
           if (list) list.push(use);
           else uses.set(id, [use]);
@@ -78,7 +78,7 @@ export function evidenceUsageKey({ collection, id, path }: EvidenceUse) {
 
 export function relinkCitation(dataset: StudioDataset, prior: string, replacement: string, selected: EvidenceUse[]) {
   for (const use of selected) {
-    const record = dataset.collections[use.collection].find(record => record.id === use.id);
+    const record = collectionRecords(dataset, use.collection).find(record => record.id === use.id);
     const field = record && citationFields(record).find(field => field.path.join("/") === use.path.join("/"));
     const index = field?.ids.indexOf(prior) ?? -1;
     if (field && index !== -1) {

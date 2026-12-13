@@ -17,6 +17,7 @@ export const collectionLabels = {
   routes: "المسارات", "route-segments": "مراحل المسارات", "shared-route-legs": "المراحل المشتركة",
   "route-waypoints": "رؤوس المسارات", "route-event-links": "الأحداث المرتبطة بالمسارات",
   sources: "المصادر", citations: "الاستشهادات", media: "الوسائط", "editorial-reviews": "المراجعات",
+  "external-identity-bindings": "روابط المعرّفات الخارجية",
 } satisfies Record<CollectionName, string>;
 
 export const recordCollator = new Intl.Collator("ar", { numeric: true });

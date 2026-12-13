@@ -53,6 +53,7 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
   const historicalMapId = publishedDataset?.collections.maps.find(map => map.mode === "historical")?.id;
   const featureScope = useMemo(() => draft.data && mapFeaturePublication(savedChanges, draft.data.dataset), [draft.data, savedChanges]);
   const publishingAppearance = !featureScope && includesAppearanceChanges(savedChanges);
+  const versionChanged = !!draft.data && !!publishedDataset && draft.data.dataset.schemaVersion !== publishedDataset.schemaVersion;
   const publicationBlockers = featureScope?.blockers ?? (publishingAppearance ? outsideAppearanceChanges(savedChanges, historicalMapId) : []);
   const evidence = useMemo(() => draft.data && publishedDataset && publicationEvidence(savedChanges, publishedDataset, draft.data.dataset),
     [savedChanges, draft.data, publishedDataset]);
@@ -107,7 +108,7 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
     if (active) stage(active, upsertStudioRecord(dataset, collection, record));
   }
 
-  function stageDataset(next: StudioDataset, kind: "location" | "region" | "workbench" | "route", base?: StudioDataset): boolean {
+  function stageDataset(next: StudioDataset, kind: "location" | "region" | "workbench" | "route" | "binding", base?: StudioDataset): boolean {
     if (!confirmed || !dataset || locked.current || conflict) return false;
     if (base && base !== dataset) {
       const pending = reviewDraftChanges(datasetContentDiff(base, next), dataset);
@@ -120,7 +121,8 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
     const validation = validateDataset(next);
     if (!validation.ok) {
       const messages = { location: "راجع الحقول المرتبطة بالموقع.", region: "راجع الحقول المرتبطة بالإقليم.",
-        workbench: "راجع حقول السجل وعلاقاته.", route: "راجع المسار ومحطاته قبل إضافته إلى التغييرات." };
+        workbench: "راجع حقول السجل وعلاقاته.", route: "راجع المسار ومحطاته قبل إضافته إلى التغييرات.",
+        binding: "راجع المعرّف الخارجي والسجلات المرتبطة والاستشهادات." };
       setNotice({ kind: "error", message: messages[kind], issues: validation.issues });
       return false;
     }
@@ -213,7 +215,7 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
   }
 
   async function publish() {
-    if (!draft.data || !writable || working || conflict || !savedChanges.length || publicationBlockers.length ||
+    if (!draft.data || !writable || working || conflict || (!savedChanges.length && !versionChanged) || publicationBlockers.length ||
       !evidence || evidence.regions.length || evidence.workbench.length || evidence.locations.length || evidence.routes.length ||
       pendingReviews || locked.current) return;
     if (!window.confirm("نشر المسودة " + draft.data.revision + " على الخريطة العامة المحلية بدل المراجعة " +
@@ -266,7 +268,7 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
       const saved = await studio.mutate({ operation: "apply-import", baseRevision, fingerprint, dataset: preview.dataset });
       queryClient.setQueryData(draftQuery.queryKey, saved);
       applied = true;
-      setNotice({ kind: "info", message: "أُضيفت السجلات إلى المسودة المحفوظة للمراجعة." });
+      setNotice({ kind: "info", message: "طُبّقت المعاينة على المسودة المحفوظة للمراجعة." });
     });
     return applied;
   }
@@ -371,18 +373,19 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
     dataset, confirmed, published: published.data, changes, writable, loadError, reportError: report,
     isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
     evidence, reviewItems, decisions, pendingReviews, reviewEnabled, recordStatus, savedRecordStatus, statuses, sharedImpactLabels,
-    review, previewImport, applyImport, restoreDraft,
+    review, previewImport, applyImport, restoreDraft, versionChanged,
     canSave: writable && !!working && !issues.length && !busy && !conflict,
-    canPublish: writable && !working && savedChanges.length > 0 && !publicationBlockers.length &&
+    canPublish: writable && !working && (savedChanges.length > 0 || versionChanged) && !publicationBlockers.length &&
       !!evidence && !evidence.regions.length && !evidence.workbench.length && !evidence.routes.length &&
       !evidence.locations.length && !pendingReviews && !busy && !conflict,
     changeLabel, changeRecord, stageLocation: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "location", base),
     stageRegion: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "region", base),
     stageWorkbench: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "workbench", base),
     stageRoute: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "route", base),
+    stageBinding: (next: StudioDataset, base?: StudioDataset) => stageDataset(next, "binding", base),
     setAppearanceDefault, setLocationAppearance, setAtlasDisplay, save, publish, discard, download, loadLatest, reapply,
     rollbackTarget, rollbackIncludesRegions: rollback?.regions || rollback?.atlas,
-    rollbackIncludesWorkbench: rollback?.workbench || rollback?.routes || (rollback?.editorial &&
+    rollbackIncludesWorkbench: rollback?.workbench || rollback?.routes || rollback?.bindings || (rollback?.editorial &&
       !draft.data?.history?.find(entry => entry.revision === published.data?.revision)?.locationPublication), rollbackPublication,
     dismissNotice: () => setNotice(undefined),
     retry: () => { void (published.isError ? published.refetch() : draft.refetch()); },

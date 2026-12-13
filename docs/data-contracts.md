@@ -2,6 +2,12 @@
 
 Schema version 1 uses `data/schema-version.json` and one JSON array per collection. The exported envelope contains `schemaVersion` and a `collections` object with 21 named arrays. Older envelopes that omit `shared-route-legs` load with an empty array. The [generated Draft 2020-12 schema](studio-data.schema.json) describes their structural constraints. `npm run validate:data` also checks references, ordering, date semantics and geometry. Run `npm run schema:generate` after editing the source contracts.
 
+## Version 2 snapshot envelope
+
+Studio reads both snapshot versions in the public reader, Admin and workspace history. The bundled data remains v1. V2 requires all v1 collections plus `external-identity-bindings`, even when there are no bindings. Existing records keep their record schema version and stable IDs. Each binding uses record schema version 2, a unique Explorer catalog/collection/original ID, a typed primary target, typed dependent targets, a rationale and at least one claim citation. Shared canonical targets can link several legacy keys. Existing character `explorerId` values can nominate an identity for review. The recorded binding is authoritative for its source key. [V2 JSON Schema](studio-data-v2.schema.json)
+
+Export preserves the snapshot version. Older v1 readers require v1 exports. An explicit import preview and apply upgrades v1 to v2 even when the record diff is empty. A v1 import into a v2 draft keeps it at v2. Publication changes the public snapshot version only after the explicit publish action. Restoring a draft or publication uses the selected snapshot's version and the existing revision rules for restored records. Earlier generations remain available. [INT-02 migration decisions](platform-integration/phases/phase-02.md#approved-compatibility-and-migration-decisions)
+
 ## Records and relationships
 
 IDs are lowercase kebab-case and unique within their collection. References identify the target collection and ID. Every record carries schema version, creation and update timestamps, and a positive revision. Authorship is optional. Editorial records carry a status and claim-specific citations where applicable. Citations link to bibliographic sources and name a specific page, section, narration, dataset version, archive ID or URL.

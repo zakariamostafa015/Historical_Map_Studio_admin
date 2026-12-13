@@ -2,15 +2,15 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-01 · Ready for Manual PR. INT-00 accepted by the owner. |
-| Authorization | On 2026-12-12 the owner confirmed acceptance of the INT-00 PR and explicitly authorized the INT-01 boundary, preview and verification plan. |
+| Phase and status | INT-02 · Ready for Manual PR. INT-00 and INT-01 accepted by the owner. |
+| Authorization | On 2026-12-12 the owner confirmed acceptance of INT-01, selected the explicit v2 envelope with v1 compatibility, and authorized the INT-02 implementation plan. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | INT-01 authorized. INT-02 through INT-11 are Proposed and require separate owner approval. |
-| Completed | INT-00 accepted. INT-01-T01 through T03 and V01/V02 verified. [INT-01 review and evidence](INT-01-REVIEW.md). |
-| Pending approval | INT-01 manual PR review and phase acceptance after local verification. |
+| Implementation | INT-02 authorized. INT-03 through INT-11 are Proposed and require separate owner approval. |
+| Completed | INT-00 and INT-01 accepted. INT-02-T01 through T03 and V01/V02 verified. [INT-02 review and evidence](INT-02-REVIEW.md). |
+| Pending approval | INT-02 manual PR and phase acceptance after local verification. |
 | Blockers and risks | Preparation complete. Historical eligibility, pilot evidence, claim semantics, UI-08 device/terrain results and future deployment prerequisites remain open for their respective owners. |
-| Next authorized action | Owner reviews and handles the INT-01 PR. INT-02 requires separate explicit authorization. |
-| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-01.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
+| Next authorized action | Owner handles the INT-02 PR and phase acceptance. INT-03 requires separate explicit authorization. |
+| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-02.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
 
@@ -33,3 +33,11 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-12 | INT-01-V01 | Strict probe found zero violations across 134 modules. Eight boundary fixtures passed. The production atlas manifest and 20 loaded JS assets passed the editorial isolation checks. The built editor provided a positive command-signature control. The production published GET returned 200 and draft/history/write attempts returned 403. |
 | 2026-12-12 | INT-01-V02 | Chromium verified the parked region form, stale save/review rejections, exact revision approval and local publication visibility. Four-width atlas and Admin checks, all three Admin journey previews, basemap switches, RTL, keyboard and reduced motion, coincident chooser and offline reopening passed. |
 | 2026-12-12 | INT-01-H01 | Prepared [PR notes, reproducible commands and evidence paths](INT-01-REVIEW.md). Matched 226 protected file digests. Owner acceptance pending. |
+| 2026-12-12 | INT-01 acceptance | Owner confirmed PR acceptance. The PR number was not supplied. |
+| 2026-12-12 | INT-02 approval | Owner chose v2 with full v1 reads and authorized implementation, including the disposable-only rehearsal. |
+| 2026-12-13 | INT-02-T01 | Froze the v1 seed target and matched all 11 file fingerprints, 787 source keys and row hashes against the intake ledger. Preserved 201 inline citation positions. |
+| 2026-12-13 | INT-02-T02 | Added v2 canonical bindings, mixed-version reads, the Admin report and binding workflow. Both generated contracts validate against the packaged v1 seed. Editorial and recovery verification follows. |
+| 2026-12-13 | INT-02-T03 | The disposable rehearsal produced identical report and proposal bytes on repeat. Format-only apply created one generation, repeat created none, and stale inputs and interrupted activation preserved the active state. Draft and publication restored independently across versions. |
+| 2026-12-13 | INT-02-V01 | All 76 application tests passed, including strict contracts, the source-key join, ambiguous identities, citation splits and mixed history. Data validation, lint, typecheck, pinned production build and the strict boundary probe passed. |
+| 2026-12-13 | INT-02-V02 | Chromium passed four RTL widths and the synthetic reject, correct, approve, publish and restore journey. Record revision 6 became visible at publication 8. Restore 10 returned to v1 while keeping saved draft 9 on v2. Production access and atlas asset checks passed. |
+| 2026-12-13 | INT-02-H01 | Matched all 96 protected file paths and hashes. [Handoff notes](INT-02-REVIEW.md) include commands, screenshots, evidence and the remaining owner checkpoints. |

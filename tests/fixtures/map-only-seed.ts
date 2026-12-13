@@ -1,5 +1,5 @@
 import { validateDataset } from "../../src/domain/data-validation";
-import { collectionNames } from "../../src/domain/studio-data";
+import { v1CollectionNames } from "../../src/domain/studio-data";
 import { studioSeed } from "../../src/services/studio/seed";
 
 const { maps, regions, citations, sources } = studioSeed.collections;
@@ -9,7 +9,7 @@ const sourceIds = new Set([...maps.map(map => map.sourceId), ...mapCitations.map
 const dataset = validateDataset({
   schemaVersion: 1,
   collections: {
-    ...Object.fromEntries(collectionNames.map(name => [name, []])),
+    ...Object.fromEntries(v1CollectionNames.map(name => [name, []])),
     maps, regions, citations: mapCitations, sources: sources.filter(source => sourceIds.has(source.id)),
   },
 });
