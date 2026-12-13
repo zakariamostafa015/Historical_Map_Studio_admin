@@ -3,7 +3,7 @@ import type { RecordDiff } from "../domain/data-transfer";
 import { adminSections, entityKey, listEntities, type Entity } from "./admin-entities";
 
 export const collectionGroups = [
-  { label: "السجلات التاريخية", collections: ["locations", "location-names", "regions", "characters", "person-locations",
+  { label: "السجلات التاريخية", collections: ["locations", "location-names", "regions", "characters", "relationship-claims", "person-locations",
     "events", "event-participants", "event-locations", "routes", "route-segments", "shared-route-legs", "route-waypoints", "route-event-links"] },
   { label: "المصادر والوسائط", collections: ["sources", "citations", "media"] },
   { label: "الخريطة والمراجعة", collections: ["maps", "map-styles", "label-styles", "settings", "editorial-reviews"] },
@@ -13,6 +13,7 @@ export const collectionLabels = {
   maps: "خرائط الأساس", "map-styles": "أنماط الخريطة", "label-styles": "أنماط التسميات", settings: "إعدادات الأطلس",
   locations: "المواقع", "location-names": "أسماء المواقع البديلة", regions: "الأقاليم",
   characters: "الشخصيات", "person-locations": "ارتباطات الشخصيات بالمواقع",
+  "relationship-claims": "ادعاءات القرابة",
   events: "الأحداث", "event-participants": "مشاركو الأحداث", "event-locations": "مواقع الأحداث",
   routes: "المسارات", "route-segments": "مراحل المسارات", "shared-route-legs": "المراحل المشتركة",
   "route-waypoints": "رؤوس المسارات", "route-event-links": "الأحداث المرتبطة بالمسارات",
@@ -71,6 +72,9 @@ export function discoveryEntities(dataset: StudioDataset, changes: RecordDiff[],
       nameOf("locations", row.locationId) ?? { ar: "موقع الحدث" }, { parentKey: entityKey("events", row.eventId) })),
     ...rows["person-locations"].map(row => related("person-locations", row,
       nameOf("locations", row.locationId) ?? { ar: "موقع مرتبط بالشخصية" }, { parentKey: entityKey("characters", row.personId) })),
+    ...(rows["relationship-claims"] ?? []).map(row => related("relationship-claims", row, {
+      ar: [nameOf("characters", row.fromPersonId)?.ar, nameOf("characters", row.toPersonId)?.ar].filter(Boolean).join(" · "),
+    }, { parentKey: entityKey("characters", row.toPersonId) })),
     ...rows["route-segments"].map(leg => related("route-segments", leg, { ar: legName(leg) }, {
       parentKey: entityKey("routes", leg.routeId), legId: leg.id,
     })),

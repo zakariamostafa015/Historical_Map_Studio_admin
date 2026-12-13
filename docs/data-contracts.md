@@ -75,6 +75,14 @@ The [v3 snapshot contract](studio-data-v3.schema.json) adds optional `characters
 
 The read-only Explorer compatibility rehearsal retains original node paths and locators for held biographies. Conversion requires explicit, reviewed citation targets for each marker. Unsupported structures hold the affected biography for editorial review. [INT-03 workflow](phase-guide.md#int-03--edit-and-read-character-profiles)
 
+### Version 4 relationship claims
+
+The [v4 snapshot contract](studio-data-v4.schema.json) adds the required `relationship-claims` array and retains the v3 character and v2 binding fields. The version belongs to the snapshot envelope. Claims use the existing record metadata and revision workflow. Start editing through a revision-bound import preview and explicit v4 upgrade. The initial upgrade adds an empty collection. Existing v1–v3 snapshots and their exports retain their respective formats. Older imports into v4 keep the current envelope.
+
+Each claim has two stable Studio character references, a kind, confidence, and claim-specific citation IDs. Parentage uses `fromPersonId` for the parent and `toPersonId` for the child, with an optional father or mother role. Spouse claims use unordered endpoints. An optional `validDuring` uses the existing historical-date representation. `originalText` holds wording preserved from the source. `disputeId` groups disputed parentage for the same child and role. Overlapping claims about different people in the same named parent role need one shared dispute group. Treat uncertain and cross-calendar intervals conservatively when checking overlap.
+
+Only documented and cited parentage enters the ancestry index. Reviewed alternatives and other uncertain claims appear with separate evidence. An alternative group needs at least two distinct proposed parents with claim-specific citations before approval or publication. Saved claims may retain evidence gaps during review. Endpoint and evidence references participate in deletion protection. Replacing a locator uses the existing citation replacement and explicit relink workflow.
+
 ## Route authoring and shared geometry
 
 Routes record movement context and claim citations for each character’s participation. `regionIds` links a route to dated region records for the era filter. A selected year uses the source calendar or an approximate cross-calendar overlap. Undated routes appear in a dedicated directory group and have no line on a selected-year map.

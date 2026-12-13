@@ -150,7 +150,18 @@ export const identityBindingSchema = z.strictObject({
 });
 
 const characterV3 = v1RecordSchemas.characters.extend({ profile: characterProfileSchema.optional() });
-export const recordSchemas = { ...v1RecordSchemas, characters: characterV3, [bindingCollection]: identityBindingSchema };
+export const relationshipCollection = "relationship-claims";
+const familyClaim = {
+  ...metadata, ...evidence, confidence: z.enum(["documented", "approximate", "disputed", "unknown"]),
+  fromPersonId: stableId, toPersonId: stableId, validDuring: historicalDate.optional(),
+  originalText: text.optional(), disputeId: stableId.optional(),
+};
+const relationshipClaimSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ ...familyClaim, kind: z.literal("parentage"), parentRole: z.enum(["father", "mother"]).optional() }),
+  z.strictObject({ ...familyClaim, kind: z.literal("spouse") }),
+]);
+export const recordSchemas = { ...v1RecordSchemas, characters: characterV3, [bindingCollection]: identityBindingSchema,
+  [relationshipCollection]: relationshipClaimSchema };
 type RecordSchemas = typeof recordSchemas;
 export type CollectionName = keyof RecordSchemas;
 export type StudioRecord<K extends CollectionName = CollectionName> = z.infer<RecordSchemas[K]>;
@@ -172,13 +183,22 @@ export const v2DatasetSchema = z.strictObject({ schemaVersion: z.literal(2),
 export const v3DatasetSchema = z.strictObject({ schemaVersion: z.literal(3),
   collections: v2DatasetSchema.shape.collections.extend({ characters: z.array(characterV3) }),
 });
-export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema, v3DatasetSchema]);
+export const v4DatasetSchema = z.strictObject({ schemaVersion: z.literal(4),
+  collections: v3DatasetSchema.shape.collections.extend({ [relationshipCollection]: z.array(relationshipClaimSchema) }),
+});
+export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, v4DatasetSchema]);
 export type SnapshotVersion = z.infer<typeof datasetSchema>["schemaVersion"];
 export type StudioDataset = {
   schemaVersion: SnapshotVersion;
   collections: Omit<z.infer<typeof v3DatasetSchema>["collections"], typeof bindingCollection> &
-    { [bindingCollection]?: StudioRecord<typeof bindingCollection>[] };
+    { [bindingCollection]?: StudioRecord<typeof bindingCollection>[];
+      [relationshipCollection]?: StudioRecord<typeof relationshipCollection>[] };
 };
+
+export function snapshotCollections(version: SnapshotVersion): CollectionName[] {
+  if (version === 1) return v1CollectionNames;
+  return version === 4 ? collectionNames : [...v1CollectionNames, bindingCollection];
+}
 
 export function collectionRecords<K extends CollectionName>(dataset: StudioDataset, collection: K): StudioRecord<K>[] {
   return (dataset.collections[collection] ?? []) as StudioRecord<K>[];

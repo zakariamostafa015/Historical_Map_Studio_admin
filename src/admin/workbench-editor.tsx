@@ -1,7 +1,8 @@
 import { Star } from "lucide-react";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { safeWebLink } from "../domain/narrative";
 import { projectCharacter } from "../domain/character-profile";
+import { personClaims, relatedPerson } from "../domain/genealogy";
 import { CharacterProfileView } from "../shared/character-profile";
 import { adminMapPreview, type AdminPreviewMode } from "./admin-preview";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
@@ -17,6 +18,8 @@ import { EditorSection, EditorSections, revealInvalidField } from "./editor-sect
 
 import { newMetadata, type CatalogDraft, type WorkbenchDraft, type WorkbenchEditState, type WorkbenchTarget } from "./workbench-draft";
 
+const FamilyExplorer = lazy(() => import("../shared/family-explorer.tsx").then(module => ({ default: module.FamilyExplorer })));
+
 function upsert<T extends StudioRecord>(rows: T[], record: T) {
   return rows.some(row => row.id === record.id) ? rows.map(row => row.id === record.id ? record : row) : [...rows, record];
 }
@@ -30,6 +33,9 @@ function updateDraft(dataset: StudioDataset, draft: WorkbenchDraft) {
       rows.characters = upsert(rows.characters, draft.record);
       rows["person-locations"] = [...rows["person-locations"].filter(row => row.personId !== id),
         ...draft.associations.map(row => ({ ...row, personId: id }))];
+      if (rows["relationship-claims"]) rows["relationship-claims"] = [
+        ...rows["relationship-claims"].filter(row => row.fromPersonId !== id && row.toPersonId !== id), ...draft.familyClaims,
+      ];
       break;
     case "events":
       rows.events = upsert(rows.events, draft.record);
@@ -52,6 +58,7 @@ function dependencies({ collections: rows }: StudioDataset, target: WorkbenchTar
   if (collection === "characters") return [
     ...rows["event-participants"].filter(row => row.personId === id),
     ...rows["person-locations"].filter(row => row.personId === id),
+    ...(rows["relationship-claims"] ?? []).filter(row => row.fromPersonId === id || row.toPersonId === id),
     ...rows.routes.filter(row => row.personId === id), ...reviews,
   ].map(row => row.id);
   if (collection === "events") {
@@ -90,12 +97,18 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
   const [deleting, setDeleting] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewMode, setPreviewMode] = useState<AdminPreviewMode>("working");
+  const [familyPreviewOpen, setFamilyPreviewOpen] = useState(false);
+  const [familyEndpoint, setFamilyEndpoint] = useState("");
   const profileId = draft.collection === "characters" && draft.record.id;
   const profileSnapshot = previewOpen && profileId ? adminMapPreview(previewMode, {
     dataset: previewMode === "working" ? updateDraft(dataset, draft) : undefined, confirmed: state.confirmed, published: state.published,
   }) : undefined;
   const previewDataset = profileSnapshot?.dataset;
   const previewProfile = previewDataset && profileId ? projectCharacter(previewDataset, profileId) : undefined;
+  const familyEndpointIds = draft.collection === "characters" ? [...new Set([draft.record.id,
+    ...[...draft.familyClaims, ...personClaims(dataset, draft.record.id), ...(published ? personClaims(published, draft.record.id) : [])]
+      .map(row => relatedPerson(row, draft.record.id)).filter(Boolean)])] : [];
+  const previewEndpoint = familyEndpointIds.includes(familyEndpoint) ? familyEndpoint : profileId;
   const setError = (next: string) => onEdit({ ...edit, error: next });
   const { collection, id } = target;
   const evidence = collection === "sources" || collection === "citations" ? collection : undefined;
@@ -174,7 +187,10 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
       {draft.collection === "media" && <MediaFields record={draft.record} dataset={dataset} onChange={record => update({ collection: "media", record })} />}
       <EditorSection title="الإعدادات المتقدمة" fields="id" missing={[draft.record.id.trim() ? "" : "المعرّف الثابت"]}>
         {!id || replacement ? <TextField label="المعرّف الثابت" ltr required value={draft.record.id}
-          onChange={value => update({ ...draft, record: { ...draft.record, id: value } } as WorkbenchDraft)} />
+          onChange={value => update(draft.collection === "characters" ? { ...draft, record: { ...draft.record, id: value },
+            familyClaims: draft.familyClaims.map(row => ({ ...row, fromPersonId: row.fromPersonId === draft.record.id ? value : row.fromPersonId,
+              toPersonId: row.toPersonId === draft.record.id ? value : row.toPersonId })) }
+            : { ...draft, record: { ...draft.record, id: value } } as WorkbenchDraft)} />
           : <p>المعرّف الثابت <bdi dir="ltr">{id}</bdi></p>}
       </EditorSection>
       </EditorSections>
@@ -192,7 +208,21 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
           : <>{previewMode === "saved" ? "المسودة المحفوظة" : "النسخة المنشورة"} · المراجعة <bdi>{profileSnapshot?.revision ?? "غير متاحة"}</bdi></>}</p>
         {previewProfile && previewDataset ? <section key={previewMode} className="admin-profile-preview">
           <h3><bdi>{previewProfile.person.name.ar}</bdi></h3>
-          <CharacterProfileView profile={previewProfile} dataset={previewDataset} />
+          <CharacterProfileView profile={previewProfile} dataset={previewDataset}
+            onFamily={familyEndpointIds.length > 1 ? () => setFamilyPreviewOpen(true) : undefined} />
+          <details className="admin-change" open={familyPreviewOpen} onToggle={event => setFamilyPreviewOpen(event.currentTarget.open)}>
+            <summary>معاينة شجرة القرابة</summary>
+            {familyPreviewOpen && previewEndpoint && <div className="admin-stack">
+              {familyEndpointIds.length > 1 && <label className="admin-field">طرف معاينة القرابة
+                <select value={previewEndpoint} onChange={event => setFamilyEndpoint(event.target.value)}>
+                  {familyEndpointIds.map(id => <option key={id} value={id}>
+                    {dataset.collections.characters.find(row => row.id === id)?.name.ar ?? id}</option>)}
+                </select></label>}
+              <Suspense fallback={<p role="status">جارٍ تحميل شجرة القرابة…</p>}>
+                <FamilyExplorer key={previewEndpoint} dataset={previewDataset} personId={previewEndpoint} />
+              </Suspense>
+            </div>}
+          </details>
         </section> : <p>الشخصية غير متاحة في هذه النسخة.</p>}
       </div>}
     </details>}

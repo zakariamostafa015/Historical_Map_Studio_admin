@@ -8,7 +8,7 @@ import { validateDataset } from "../../domain/data-validation";
 import { publicationEvidence, reviewKey } from "../../domain/editorial";
 import { mapFeaturePublication } from "../../domain/location-publication";
 import { sharedLegImpacts } from "../../domain/route-publication";
-import { bindingCollection, collectionRecords, datasetSchema, recordSchemas, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
+import { bindingCollection, collectionRecords, datasetSchema, recordSchemas, relationshipCollection, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
 import { evidenceReplacementIssues, workbenchContent } from "../../domain/workbench";
 import { StudioDataError } from "./data-error";
 import { mapFeatureRollback, logEntrySchema, reviewDecisionSchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
@@ -109,6 +109,11 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
     const { collection, id, expectedRevision } = change;
     if (collection === bindingCollection && candidate.schemaVersion === 1) {
       throw new StudioDataError(422, "binding_requires_v2", "Upgrade the draft to version 2 before editing identity bindings.");
+    }
+    if (collection === relationshipCollection && candidate.schemaVersion < 4) {
+      throw new StudioDataError(422, "genealogy_requires_v4", "Upgrade the draft to version 4 before editing family claims.", [
+        { collection, recordId: id, path: [], code: "genealogy_requires_v4", message: "Upgrade the draft to version 4." },
+      ]);
     }
     const key = `${collection}/${id}`;
     if (seen.has(key)) throw new StudioDataError(422, "duplicate_change", "Submit at most one change per record.", [

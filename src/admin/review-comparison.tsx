@@ -22,6 +22,8 @@ const fieldLabels: Record<string, string> = {
   content: "النص", paragraphs: "فقرات الاقتباس", items: "بنود القائمة", ar: "العربية", en: "الإنجليزية",
   summary: "الملخص", detail: "التفاصيل", narrative: "السرد",
   personId: "الشخصية", eventId: "الحدث", locationId: "الموقع", role: "الدور", routeId: "الرحلة",
+  fromPersonId: "الطرف الأول", toPersonId: "الطرف الآخر", parentRole: "صفة الوالد",
+  disputeId: "مجموعة الأقوال المتعارضة", originalText: "لفظ المصدر",
   segmentId: "المرحلة", segmentIds: "ترتيب المراحل", startLocationId: "موقع البداية", endLocationId: "موقع النهاية",
   waypointIds: "ترتيب الرؤوس", sequence: "الترتيب", sharedLegId: "المرحلة المشتركة", sharedDirection: "اتجاه المرحلة",
   variantOfRouteId: "الرحلة الأصلية", regionIds: "الأقاليم", mediaIds: "الوسائط", regionGroupId: "مجموعة الإقليم",
@@ -62,6 +64,7 @@ const terms: Record<string, string> = {
   ...roleLabels, participant: "مشارك", witness: "شاهد", leader: "قائد",
   nearby: "بالقرب من الحدث", origin: "نقطة البداية",
   residence: "إقامة", visit: "زيارة", stop: "محطة",
+  parentage: "نسب", spouse: "زواج", father: "الأب", mother: "الأم",
 };
 
 const locatorNames = {
@@ -104,6 +107,7 @@ export function reviewRecordName(snapshot: ReviewSnapshot, link: RecordLink, rec
     return [related("locations", record.startLocationId), related("locations", record.endLocationId)].join(" · ");
   }
   if ("primary" in record) return `${record.source.id} ← ${related(record.primary.collection, record.primary.id)}`;
+  if ("fromPersonId" in record) return [related("characters", record.fromPersonId), related("characters", record.toPersonId)].join(" · ");
   const subjects = [
     "eventId" in record && related("events", record.eventId),
     "personId" in record && related("characters", record.personId),
@@ -295,6 +299,10 @@ function relatedImpact(snapshot: ReviewSnapshot, links: RecordLink[]) {
     const record = snapshotRecord(snapshot, link);
     if (!record) continue;
     if ("personId" in record) add("characters", record.personId);
+    if ("fromPersonId" in record) {
+      add("characters", record.fromPersonId);
+      add("characters", record.toPersonId);
+    }
     if ("eventId" in record) add("events", record.eventId);
     if ("routeId" in record) add("routes", record.routeId);
     const sharedId = link.collection === "shared-route-legs" ? link.id : "sharedLegId" in record ? record.sharedLegId : undefined;

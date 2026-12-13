@@ -4,6 +4,11 @@ import { collectionLabels } from "./record-discovery";
 
 export function evidenceRecordLabel(use: EvidenceUse, dataset: StudioDataset) {
   const rows = dataset.collections;
+  if (use.collection === "relationship-claims") {
+    const claim = rows["relationship-claims"]?.find(row => row.id === use.id);
+    if (claim) return [claim.fromPersonId, claim.toPersonId]
+      .map(id => rows.characters.find(row => row.id === id)?.name.ar ?? id).join(" · ");
+  }
   if (use.collection === "event-participants" || use.collection === "event-locations") {
     const link = rows[use.collection].find(item => item.id === use.id);
     if (link) {

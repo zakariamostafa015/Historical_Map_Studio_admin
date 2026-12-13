@@ -83,8 +83,8 @@ export function ProfileBiography({ person, dataset }: { person: ProfileRecord; d
   </section>;
 }
 
-export function CharacterProfileView({ profile, dataset, onNavigate }: {
-  profile: CharacterProjection; dataset: StudioDataset; onNavigate?: ProfileNavigation;
+export function CharacterProfileView({ profile, dataset, onNavigate, onFamily }: {
+  profile: CharacterProjection; dataset: StudioDataset; onNavigate?: ProfileNavigation; onFamily?: () => void;
 }) {
   const { person, events, stays, journeys } = profile;
   function recordLink(collection: Parameters<ProfileNavigation>[0], id: string, label: ReactNode) {
@@ -127,6 +127,9 @@ export function CharacterProfileView({ profile, dataset, onNavigate }: {
         <ProfileEvidence label="استشهادات المسار" ids={route.citationIds} dataset={dataset} />
       </li>)}
     </ul></section>}
-    <section className="character-profile-section"><h3>القرابة</h3><p>لا توجد روابط قرابة موثّقة في سجل الشخصية.</p></section>
+    <section className="character-profile-section"><h3>القرابة</h3>
+      {onFamily ? <button type="button" className="map-action" data-family-opener="" onClick={onFamily}>فتح شجرة القرابة</button>
+        : <p>لا توجد روابط قرابة موثّقة في سجل الشخصية.</p>}
+    </section>
   </div>;
 }

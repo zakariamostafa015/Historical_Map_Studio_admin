@@ -1,6 +1,6 @@
 # INT-03 · Canonical character profiles and biographies
 
-**Ready for Manual PR on 2026-12-13.** The published profile, v3 contract and Admin workbench passed local verification. [Review and evidence](../INT-03-REVIEW.md)
+**Accepted on 2026-12-13.** The published profile, v3 contract and Admin workbench passed local verification. [Review and evidence](../INT-03-REVIEW.md)
 
 ## Entry, dependencies and scope
 

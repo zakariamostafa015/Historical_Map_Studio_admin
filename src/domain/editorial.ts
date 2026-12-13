@@ -1,5 +1,6 @@
 import { canonicalJson, type RecordDiff } from "./data-transfer";
 import type { DataIssue } from "./data-validation";
+import { genealogyEvidenceIssues } from "./genealogy";
 import { regionEvidenceIssues } from "./location-publication";
 import { routePublicationIssues } from "./route-publication";
 import { collectionRecords, type StudioDataset, type StudioRecord } from "./studio-data";
@@ -67,7 +68,7 @@ export function publicationEvidence(changes: RecordDiff[], published: StudioData
   const regions = changes.flatMap(({ collection, before, after }) => collection === "regions" && after && "alternateNames" in after
     ? regionEvidenceIssues(after, before && "alternateNames" in before ? before : undefined) : []);
   return {
-    workbench: [...workbenchEvidenceIssues(changes), ...evidenceReplacementIssues(changes, published)],
+    workbench: [...workbenchEvidenceIssues(changes), ...evidenceReplacementIssues(changes, published), ...genealogyEvidenceIssues(changes, draft)],
     locations: locationIssues(changes), regions,
     routes: route.filter(issue => issue.code !== "missing_route_review"),
     items: reviewItems(changes, draft, route),

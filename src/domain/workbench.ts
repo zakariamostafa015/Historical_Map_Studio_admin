@@ -1,7 +1,7 @@
 import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
 import { biographyLines, profileCitationFields } from "./biography";
 import type { DataIssue } from "./data-validation";
-import { bindingCollection, collectionNames, collectionRecords, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
+import { bindingCollection, collectionNames, collectionRecords, relationshipCollection, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export const workbenchCollections = ["characters", "events", "sources", "citations", "media"] as const;
 export type WorkbenchCollection = typeof workbenchCollections[number];
@@ -15,7 +15,7 @@ export function workbenchCollection(value: CollectionName): value is WorkbenchCo
 
 export function workbenchContent(collection: CollectionName) {
   return workbenchCollection(collection) || collection === "event-participants" ||
-    collection === "event-locations" || collection === "person-locations" || collection === bindingCollection;
+    collection === "event-locations" || collection === "person-locations" || collection === bindingCollection || collection === relationshipCollection;
 }
 
 export function workbenchRecordName(record: StudioRecord): string {

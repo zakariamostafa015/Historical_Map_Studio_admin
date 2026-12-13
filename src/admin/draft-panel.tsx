@@ -4,7 +4,7 @@ import type { RecordDiff } from "../domain/data-transfer";
 import type { DataIssue } from "../domain/data-validation";
 import { migrationReportSchema, type MigrationReport } from "../domain/migration-report";
 import { sharedLegImpacts } from "../domain/route-publication";
-import { collectionNames } from "../domain/studio-data";
+import { snapshotCollections, type SnapshotVersion } from "../domain/studio-data";
 import { ReviewQueue } from "./editorial-panel";
 import { IdentityBindings } from "./identity-bindings";
 import { migrationSnapshotDigest, MigrationReportView } from "./migration-report";
@@ -253,11 +253,11 @@ export function ExportPanel({ state, bindingRequest, onChanges }: { state: Admin
     catch { setFileError("تعذّرت قراءة الملف."); }
     finally { setReading(false); }
   }
-  async function previewUpgrade(version: 2 | 3) {
+  async function previewUpgrade(version: Exclude<SnapshotVersion, 1>) {
     setRehearsal(undefined);
     setFileError("");
     setPreview(await state.previewImport(JSON.stringify({ schemaVersion: version,
-      collections: Object.fromEntries(collectionNames.map(name => [name, []])) })));
+      collections: Object.fromEntries(snapshotCollections(version).map(name => [name, []])) })));
   }
   return (
     <div className="admin-stack">
@@ -281,6 +281,8 @@ export function ExportPanel({ state, bindingRequest, onChanges }: { state: Admin
             onClick={() => void previewUpgrade(2)}>معاينة الترقية إلى الإصدار 2</button>}
           {confirmed && confirmed.dataset.schemaVersion < 3 && <button type="button" className="admin-button"
             disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(3)}>معاينة الترقية إلى الإصدار 3</button>}
+          {confirmed && confirmed.dataset.schemaVersion < 4 && <button type="button" className="admin-button"
+            disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(4)}>معاينة الترقية إلى الإصدار 4</button>}
           {fileError && <p role="alert">{fileError}</p>}
           {rehearsal && <MigrationReportView report={rehearsal} stale={rehearsal.target.workspaceRevision !== confirmed?.workspaceRevision} />}
           {preview && !currentPreview && <p role="status">تغيّرت مساحة العمل. أعد معاينة الملف.</p>}

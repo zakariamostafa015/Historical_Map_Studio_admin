@@ -8,6 +8,8 @@ The owner accepted INT-01, selected the v2 snapshot envelope and authorized INT-
 
 The owner accepted INT-02 and authorized INT-03 on 2026-12-13. The approved profile contract uses v3 for structured biographies and inline claim citations while preserving v1 and v2 reads. [INT-03 phase decisions](phases/phase-03.md)
 
+The owner accepted INT-03 and authorized INT-04 on 2026-12-13. The phase uses v4, keeps reviewed disputed alternatives in a public evidence disclosure, and uses the existing React and CSS stack. Historical pilot apply retains its separate gate. [INT-04 phase decisions](phases/phase-04.md)
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |

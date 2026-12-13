@@ -1,0 +1,3284 @@
+{
+  "$defs": {
+    "__schema0": {
+      "maxLength": 100,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "__schema1": {
+      "const": 1,
+      "type": "number"
+    },
+    "__schema10": {
+      "maximum": 180,
+      "minimum": -180,
+      "type": "number"
+    },
+    "__schema11": {
+      "maximum": 90,
+      "minimum": -90,
+      "type": "number"
+    },
+    "__schema12": {
+      "maximum": 24,
+      "minimum": 0,
+      "type": "number"
+    },
+    "__schema13": {
+      "format": "uri",
+      "type": "string"
+    },
+    "__schema14": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "__schema15": {
+      "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+      "type": "string"
+    },
+    "__schema16": {
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "__schema17": {
+      "enum": [
+        "ar",
+        "en"
+      ],
+      "type": "string"
+    },
+    "__schema18": {
+      "enum": [
+        "documented",
+        "approximate",
+        "disputed",
+        "illustrative",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "__schema19": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "calendar": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema20"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "certainty": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "originalText": {
+              "$ref": "#/$defs/__schema21"
+            }
+          },
+          "required": [
+            "kind",
+            "calendar",
+            "originalText",
+            "certainty"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "calendar": {
+              "$ref": "#/$defs/__schema20"
+            },
+            "certainty": {
+              "$ref": "#/$defs/__schema22"
+            },
+            "date": {
+              "$ref": "#/$defs/__schema23"
+            },
+            "estimatedOverlap": {
+              "$ref": "#/$defs/__schema26"
+            },
+            "kind": {
+              "const": "point",
+              "type": "string"
+            },
+            "originalText": {
+              "$ref": "#/$defs/__schema21"
+            }
+          },
+          "required": [
+            "kind",
+            "calendar",
+            "originalText",
+            "certainty",
+            "date"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "calendar": {
+              "$ref": "#/$defs/__schema20"
+            },
+            "certainty": {
+              "$ref": "#/$defs/__schema22"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema23"
+            },
+            "estimatedOverlap": {
+              "$ref": "#/$defs/__schema26"
+            },
+            "kind": {
+              "const": "range",
+              "type": "string"
+            },
+            "originalText": {
+              "$ref": "#/$defs/__schema21"
+            },
+            "start": {
+              "$ref": "#/$defs/__schema23"
+            }
+          },
+          "required": [
+            "kind",
+            "calendar",
+            "originalText",
+            "certainty",
+            "start",
+            "end"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "__schema2": {
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+      "type": "string"
+    },
+    "__schema20": {
+      "enum": [
+        "hijri",
+        "gregorian"
+      ],
+      "type": "string"
+    },
+    "__schema21": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema5"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema22": {
+      "enum": [
+        "stated",
+        "approximate",
+        "disputed",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "__schema23": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "const": "year",
+              "type": "string"
+            },
+            "year": {
+              "$ref": "#/$defs/__schema24"
+            }
+          },
+          "required": [
+            "precision",
+            "year"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "month": {
+              "$ref": "#/$defs/__schema25"
+            },
+            "precision": {
+              "const": "month",
+              "type": "string"
+            },
+            "year": {
+              "$ref": "#/$defs/__schema24"
+            }
+          },
+          "required": [
+            "precision",
+            "year",
+            "month"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "day": {
+              "maximum": 31,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "month": {
+              "$ref": "#/$defs/__schema25"
+            },
+            "precision": {
+              "const": "day",
+              "type": "string"
+            },
+            "year": {
+              "$ref": "#/$defs/__schema24"
+            }
+          },
+          "required": [
+            "precision",
+            "year",
+            "month",
+            "day"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "__schema24": {
+      "anyOf": [
+        {
+          "maximum": -1,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        }
+      ]
+    },
+    "__schema25": {
+      "maximum": 12,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "__schema26": {
+      "additionalProperties": false,
+      "properties": {
+        "calendar": {
+          "$ref": "#/$defs/__schema20"
+        },
+        "end": {
+          "$ref": "#/$defs/__schema23"
+        },
+        "method": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "start": {
+          "$ref": "#/$defs/__schema23"
+        }
+      },
+      "required": [
+        "calendar",
+        "start",
+        "end",
+        "method"
+      ],
+      "type": "object"
+    },
+    "__schema27": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates": {
+          "$ref": "#/$defs/__schema28"
+        },
+        "type": {
+          "const": "Polygon",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "type": "object"
+    },
+    "__schema28": {
+      "items": {
+        "$ref": "#/$defs/__schema29"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "__schema29": {
+      "items": {
+        "$ref": "#/$defs/__schema30"
+      },
+      "minItems": 4,
+      "type": "array"
+    },
+    "__schema3": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "__schema30": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/__schema10"
+        },
+        {
+          "$ref": "#/$defs/__schema11"
+        }
+      ],
+      "type": "array"
+    },
+    "__schema31": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates": {
+          "$ref": "#/$defs/__schema30"
+        },
+        "type": {
+          "const": "Point",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "type": "object"
+    },
+    "__schema32": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "additionalProperties": false,
+          "properties": {
+            "alignment": {
+              "enum": [
+                "start",
+                "center",
+                "end"
+              ],
+              "type": "string"
+            },
+            "anchor": {
+              "enum": [
+                "above",
+                "below",
+                "center"
+              ],
+              "type": "string"
+            },
+            "collision": {
+              "enum": [
+                "avoid",
+                "allow"
+              ],
+              "type": "string"
+            },
+            "color": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "fontWeight": {
+              "maximum": 900,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "haloColor": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "haloWidth": {
+              "maximum": 8,
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxZoom": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "minZoom": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "offsetX": {
+              "maximum": 48,
+              "minimum": -48,
+              "type": "number"
+            },
+            "offsetY": {
+              "maximum": 48,
+              "minimum": -48,
+              "type": "number"
+            },
+            "opacity": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "priority": {
+              "maximum": 100,
+              "minimum": -100,
+              "type": "integer"
+            },
+            "size": {
+              "maximum": 72,
+              "minimum": 8,
+              "type": "number"
+            },
+            "visible": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "marker": {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "$ref": "#/$defs/__schema33"
+            },
+            "hovered": {
+              "$ref": "#/$defs/__schema38"
+            },
+            "opacity": {
+              "$ref": "#/$defs/__schema35"
+            },
+            "outlineColor": {
+              "$ref": "#/$defs/__schema36"
+            },
+            "outlineWidth": {
+              "$ref": "#/$defs/__schema37"
+            },
+            "selected": {
+              "$ref": "#/$defs/__schema38"
+            },
+            "shape": {
+              "enum": [
+                "circle",
+                "square",
+                "diamond"
+              ],
+              "type": "string"
+            },
+            "size": {
+              "$ref": "#/$defs/__schema34"
+            },
+            "visible": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "__schema33": {
+      "$ref": "#/$defs/__schema15"
+    },
+    "__schema34": {
+      "maximum": 48,
+      "minimum": 4,
+      "type": "number"
+    },
+    "__schema35": {
+      "$ref": "#/$defs/__schema14"
+    },
+    "__schema36": {
+      "$ref": "#/$defs/__schema15"
+    },
+    "__schema37": {
+      "maximum": 8,
+      "minimum": 0,
+      "type": "number"
+    },
+    "__schema38": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/__schema33"
+        },
+        "opacity": {
+          "$ref": "#/$defs/__schema35"
+        },
+        "outlineColor": {
+          "$ref": "#/$defs/__schema36"
+        },
+        "outlineWidth": {
+          "$ref": "#/$defs/__schema37"
+        },
+        "size": {
+          "$ref": "#/$defs/__schema34"
+        }
+      },
+      "type": "object"
+    },
+    "__schema39": {
+      "items": {
+        "$ref": "#/$defs/__schema40"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+    },
+    "__schema4": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "__schema40": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "content": {
+              "$ref": "#/$defs/__schema41"
+            },
+            "id": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "kind": {
+              "const": "paragraph",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "content"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "content": {
+              "$ref": "#/$defs/__schema41"
+            },
+            "id": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "kind": {
+              "const": "heading",
+              "type": "string"
+            },
+            "level": {
+              "anyOf": [
+                {
+                  "const": 1,
+                  "type": "number"
+                },
+                {
+                  "const": 2,
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "level",
+            "content"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "kind": {
+              "const": "quote",
+              "type": "string"
+            },
+            "paragraphs": {
+              "items": {
+                "$ref": "#/$defs/__schema41"
+              },
+              "maxItems": 40,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "paragraphs"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/__schema41"
+              },
+              "maxItems": 40,
+              "minItems": 1,
+              "type": "array"
+            },
+            "kind": {
+              "const": "list",
+              "type": "string"
+            },
+            "ordered": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "ordered",
+            "items"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "__schema41": {
+      "items": {
+        "$ref": "#/$defs/__schema42"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+    },
+    "__schema42": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bold": {
+              "const": true,
+              "type": "boolean"
+            },
+            "href": {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            "italic": {
+              "const": true,
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "text",
+              "type": "string"
+            },
+            "text": {
+              "maxLength": 12000,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "citationIds": {
+              "$ref": "#/$defs/__schema7",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "maxItems": 24,
+              "minItems": 1,
+              "type": "array"
+            },
+            "kind": {
+              "const": "citation",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "citationIds"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "__schema43": {
+      "additionalProperties": false,
+      "properties": {
+        "citationIds": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "date": {
+          "$ref": "#/$defs/__schema19"
+        }
+      },
+      "required": [
+        "date",
+        "citationIds"
+      ],
+      "type": "object"
+    },
+    "__schema44": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "coordinates": {
+              "items": {
+                "$ref": "#/$defs/__schema30"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "type": {
+              "const": "LineString",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema45": {
+      "$ref": "#/$defs/__schema8"
+    },
+    "__schema46": {
+      "enum": [
+        "land",
+        "sea",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "__schema47": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "__schema48": {
+      "additionalProperties": false,
+      "properties": {
+        "collection": {
+          "enum": [
+            "maps",
+            "map-styles",
+            "label-styles",
+            "regions",
+            "locations",
+            "location-names",
+            "characters",
+            "events",
+            "event-participants",
+            "event-locations",
+            "routes",
+            "route-segments",
+            "shared-route-legs",
+            "route-waypoints",
+            "person-locations",
+            "route-event-links",
+            "sources",
+            "citations",
+            "media"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "collection",
+        "id"
+      ],
+      "type": "object"
+    },
+    "__schema49": {
+      "enum": [
+        "documented",
+        "approximate",
+        "disputed",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "__schema5": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "__schema50": {
+      "$ref": "#/$defs/__schema19"
+    },
+    "__schema51": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "__schema52": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "__schema6": {
+      "enum": [
+        "draft",
+        "in-review",
+        "approved",
+        "published",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "__schema7": {
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      },
+      "type": "array"
+    },
+    "__schema8": {
+      "additionalProperties": false,
+      "properties": {
+        "ar": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "en": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "ar"
+      ],
+      "type": "object"
+    },
+    "__schema9": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/__schema10"
+        },
+        {
+          "$ref": "#/$defs/__schema11"
+        },
+        {
+          "$ref": "#/$defs/__schema10"
+        },
+        {
+          "$ref": "#/$defs/__schema11"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "collections": {
+      "additionalProperties": false,
+      "properties": {
+        "characters": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "aliases": {
+                "items": {
+                  "$ref": "#/$defs/__schema8"
+                },
+                "type": "array"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "biography": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "biographyCitationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "biographyUrl": {
+                "$ref": "#/$defs/__schema13"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "color": {
+                "$ref": "#/$defs/__schema15"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "explorerId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "mediaIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "name": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "profile": {
+                "additionalProperties": false,
+                "properties": {
+                  "biography": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ar": {
+                        "$ref": "#/$defs/__schema39"
+                      },
+                      "en": {
+                        "$ref": "#/$defs/__schema39"
+                      }
+                    },
+                    "required": [
+                      "ar"
+                    ],
+                    "type": "object"
+                  },
+                  "birth": {
+                    "$ref": "#/$defs/__schema43"
+                  },
+                  "death": {
+                    "$ref": "#/$defs/__schema43"
+                  }
+                },
+                "type": "object"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "name",
+              "color",
+              "aliases"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "claim": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "locator": {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "page",
+                      "section",
+                      "narration",
+                      "archive-id",
+                      "dataset-version",
+                      "url"
+                    ],
+                    "type": "string"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/__schema5"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "notes": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "quote": {
+                "maxLength": 500,
+                "type": "string"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "sourceId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "url": {
+                "$ref": "#/$defs/__schema13"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "sourceId",
+              "claim",
+              "locator"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "editorial-reviews": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "collection": {
+                "enum": [
+                  "maps",
+                  "map-styles",
+                  "label-styles",
+                  "regions",
+                  "locations",
+                  "location-names",
+                  "characters",
+                  "events",
+                  "event-participants",
+                  "event-locations",
+                  "routes",
+                  "route-segments",
+                  "shared-route-legs",
+                  "route-waypoints",
+                  "person-locations",
+                  "route-event-links",
+                  "sources",
+                  "citations",
+                  "media",
+                  "settings"
+                ],
+                "type": "string"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "notes": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "recordId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "recordRevision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "reviewer": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "collection",
+              "recordId",
+              "recordRevision",
+              "reviewer",
+              "notes"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "event-locations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "eventId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "locationId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "role": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "eventId",
+              "locationId",
+              "role"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "event-participants": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "eventId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "personId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "role": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "eventId",
+              "personId",
+              "role"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "events": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "category": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "date": {
+                "$ref": "#/$defs/__schema19"
+              },
+              "detail": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "detailCitationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "mediaIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "narrative": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "body": {
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    "citationIds": {
+                      "$ref": "#/$defs/__schema7"
+                    },
+                    "heading": {
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    "id": {
+                      "$ref": "#/$defs/__schema0"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "body",
+                    "citationIds"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "regionIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "summary": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "summaryCitationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "title": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "title",
+              "summary",
+              "category",
+              "date"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "external-identity-bindings": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7",
+                "minItems": 1
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "dependents": {
+                "items": {
+                  "$ref": "#/$defs/__schema48"
+                },
+                "type": "array"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "primary": {
+                "$ref": "#/$defs/__schema48"
+              },
+              "rationale": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "const": 2,
+                "type": "number"
+              },
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "catalog": {
+                    "const": "islamic-history-explorer",
+                    "type": "string"
+                  },
+                  "collection": {
+                    "enum": [
+                      "persons",
+                      "relationships",
+                      "sources",
+                      "locations",
+                      "events",
+                      "event-participants",
+                      "person-locations",
+                      "routes",
+                      "media"
+                    ],
+                    "type": "string"
+                  },
+                  "id": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "required": [
+                  "catalog",
+                  "collection",
+                  "id"
+                ],
+                "type": "object"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "source",
+              "primary",
+              "dependents",
+              "rationale"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "label-styles": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "alignment": {
+                "enum": [
+                  "start",
+                  "center",
+                  "end"
+                ],
+                "type": "string"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "collision": {
+                "enum": [
+                  "avoid",
+                  "allow"
+                ],
+                "type": "string"
+              },
+              "color": {
+                "$ref": "#/$defs/__schema15"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "fontFamily": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "fontWeight": {
+                "maximum": 900,
+                "minimum": 100,
+                "type": "integer"
+              },
+              "haloColor": {
+                "$ref": "#/$defs/__schema15"
+              },
+              "haloWidth": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "language": {
+                "$ref": "#/$defs/__schema17"
+              },
+              "maxZoom": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "minZoom": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "name": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "opacity": {
+                "$ref": "#/$defs/__schema14"
+              },
+              "priority": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "size": {
+                "$ref": "#/$defs/__schema16"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "name",
+              "fontFamily",
+              "fontWeight",
+              "size",
+              "color",
+              "opacity",
+              "haloColor",
+              "haloWidth",
+              "minZoom",
+              "maxZoom",
+              "priority",
+              "language",
+              "alignment",
+              "collision"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "location-names": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "language": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "locationId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "name": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "script": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "validDuring": {
+                "$ref": "#/$defs/__schema19"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "locationId",
+              "name",
+              "language",
+              "script",
+              "validDuring"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "locations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "accuracy": {
+                "enum": [
+                  "precise",
+                  "approximate",
+                  "disputed",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "appearance": {
+                "$ref": "#/$defs/__schema32"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "coordinateProvenance": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "citationIds": {
+                        "$ref": "#/$defs/__schema7"
+                      },
+                      "description": {
+                        "$ref": "#/$defs/__schema5"
+                      }
+                    },
+                    "required": [
+                      "description",
+                      "citationIds"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "featureType": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "geometry": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/__schema31"
+                      },
+                      {
+                        "$ref": "#/$defs/__schema27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "mediaIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "modernReference": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "centroid": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/__schema31"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "citationIds": {
+                        "$ref": "#/$defs/__schema7"
+                      },
+                      "name": {
+                        "$ref": "#/$defs/__schema8"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "centroid",
+                      "citationIds"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "notes": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "uncertaintyArea": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema27"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "uncertaintyRadiusMeters": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema16"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "validDuring": {
+                "$ref": "#/$defs/__schema19"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "name",
+              "featureType",
+              "geometry",
+              "modernReference",
+              "coordinateProvenance",
+              "accuracy",
+              "uncertaintyRadiusMeters",
+              "uncertaintyArea"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "map-styles": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "layers": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "visible": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "visible"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "mapId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "name": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "overlayTint": {
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "opacity": {
+                    "$ref": "#/$defs/__schema14"
+                  }
+                },
+                "required": [
+                  "color",
+                  "opacity"
+                ],
+                "type": "object"
+              },
+              "raster": {
+                "additionalProperties": false,
+                "properties": {
+                  "brightnessMax": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "brightnessMin": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "contrast": {
+                    "maximum": 1,
+                    "minimum": -1,
+                    "type": "number"
+                  },
+                  "hueRotate": {
+                    "maximum": 360,
+                    "minimum": -360,
+                    "type": "number"
+                  },
+                  "opacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "saturation": {
+                    "maximum": 1,
+                    "minimum": -1,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "brightnessMin",
+                  "brightnessMax",
+                  "contrast",
+                  "saturation",
+                  "hueRotate",
+                  "opacity"
+                ],
+                "type": "object"
+              },
+              "region": {
+                "additionalProperties": false,
+                "properties": {
+                  "border": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "borderOpacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "fill": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "fillOpacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "softBorder": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fill",
+                  "border",
+                  "fillOpacity",
+                  "borderOpacity",
+                  "softBorder"
+                ],
+                "type": "object"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "seaTint": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "color": {
+                        "$ref": "#/$defs/__schema15"
+                      },
+                      "opacity": {
+                        "$ref": "#/$defs/__schema14"
+                      }
+                    },
+                    "required": [
+                      "color",
+                      "opacity"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "name",
+              "mapId",
+              "raster",
+              "seaTint",
+              "region",
+              "layers"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "maps": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "attribution": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "attributionUrl": {
+                "$ref": "#/$defs/__schema13"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "bounds": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "cameraBounds": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "label": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "license": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "maxZoom": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "minZoom": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "mode": {
+                "enum": [
+                  "historical",
+                  "reference"
+                ],
+                "type": "string"
+              },
+              "nativeDetailZoom": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "sourceId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "tileTemplate": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "mode",
+              "label",
+              "tileTemplate",
+              "bounds",
+              "minZoom",
+              "maxZoom",
+              "cameraBounds",
+              "nativeDetailZoom",
+              "attribution",
+              "attributionUrl",
+              "license",
+              "sourceId"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "media": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "allowPublicLink": {
+                "type": "boolean"
+              },
+              "attribution": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "kind": {
+                "enum": [
+                  "image",
+                  "audio",
+                  "video",
+                  "document"
+                ],
+                "type": "string"
+              },
+              "restrictions": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "rights": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "sourceId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "title": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "url": {
+                "$ref": "#/$defs/__schema13"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "kind",
+              "title",
+              "url",
+              "sourceId",
+              "rights",
+              "attribution",
+              "restrictions"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "person-locations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "date": {
+                "$ref": "#/$defs/__schema19"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "locationId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "personId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "role": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "personId",
+              "locationId",
+              "role",
+              "date"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "alternateNames": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "citationIds": {
+                      "$ref": "#/$defs/__schema7"
+                    },
+                    "explanation": {
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    "name": {
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    "preferredForDisplay": {
+                      "type": "boolean"
+                    },
+                    "validDuring": {
+                      "$ref": "#/$defs/__schema19"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "validDuring",
+                    "citationIds"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "appearance": {
+                "additionalProperties": false,
+                "properties": {
+                  "border": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "borderOpacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "collision": {
+                    "enum": [
+                      "avoid",
+                      "allow"
+                    ],
+                    "type": "string"
+                  },
+                  "dash": {
+                    "enum": [
+                      "soft",
+                      "dashed",
+                      "dotted"
+                    ],
+                    "type": "string"
+                  },
+                  "fill": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "fillOpacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "labelColor": {
+                    "$ref": "#/$defs/__schema15"
+                  },
+                  "labelOpacity": {
+                    "$ref": "#/$defs/__schema14"
+                  },
+                  "labelSize": {
+                    "maximum": 72,
+                    "minimum": 12,
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "boundaryEvidence": {
+                "additionalProperties": false,
+                "properties": {
+                  "citationIds": {
+                    "$ref": "#/$defs/__schema7",
+                    "minItems": 1
+                  },
+                  "explanation": {
+                    "$ref": "#/$defs/__schema8"
+                  }
+                },
+                "required": [
+                  "citationIds",
+                  "explanation"
+                ],
+                "type": "object"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "era": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "geometry": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/__schema27"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "coordinates": {
+                            "items": {
+                              "$ref": "#/$defs/__schema28"
+                            },
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "type": {
+                            "const": "MultiPolygon",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "illustrativeBoundary": {
+                "additionalProperties": false,
+                "properties": {
+                  "contextCitationIds": {
+                    "$ref": "#/$defs/__schema7",
+                    "minItems": 1
+                  },
+                  "explanation": {
+                    "$ref": "#/$defs/__schema8"
+                  }
+                },
+                "required": [
+                  "contextCitationIds",
+                  "explanation"
+                ],
+                "type": "object"
+              },
+              "labelAnchor": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema31"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "labelStyleId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "maxZoom": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "minZoom": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "name": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "notes": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "regionGroupId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "softBorder": {
+                "type": "boolean"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "validDuring": {
+                "$ref": "#/$defs/__schema19"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "name",
+              "validDuring",
+              "alternateNames",
+              "geometry",
+              "labelAnchor",
+              "minZoom",
+              "maxZoom",
+              "softBorder"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "relationship-claims": {
+          "items": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "author": {
+                    "$ref": "#/$defs/__schema4"
+                  },
+                  "citationIds": {
+                    "$ref": "#/$defs/__schema7"
+                  },
+                  "confidence": {
+                    "$ref": "#/$defs/__schema49"
+                  },
+                  "createdAt": {
+                    "$ref": "#/$defs/__schema2"
+                  },
+                  "disputeId": {
+                    "$ref": "#/$defs/__schema52"
+                  },
+                  "editorialStatus": {
+                    "$ref": "#/$defs/__schema6"
+                  },
+                  "fromPersonId": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "id": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "kind": {
+                    "const": "parentage",
+                    "type": "string"
+                  },
+                  "originalText": {
+                    "$ref": "#/$defs/__schema51"
+                  },
+                  "parentRole": {
+                    "enum": [
+                      "father",
+                      "mother"
+                    ],
+                    "type": "string"
+                  },
+                  "revision": {
+                    "$ref": "#/$defs/__schema3"
+                  },
+                  "schemaVersion": {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "toPersonId": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "updatedAt": {
+                    "$ref": "#/$defs/__schema2"
+                  },
+                  "validDuring": {
+                    "$ref": "#/$defs/__schema50"
+                  }
+                },
+                "required": [
+                  "id",
+                  "schemaVersion",
+                  "createdAt",
+                  "updatedAt",
+                  "revision",
+                  "editorialStatus",
+                  "citationIds",
+                  "confidence",
+                  "fromPersonId",
+                  "toPersonId",
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "author": {
+                    "$ref": "#/$defs/__schema4"
+                  },
+                  "citationIds": {
+                    "$ref": "#/$defs/__schema7"
+                  },
+                  "confidence": {
+                    "$ref": "#/$defs/__schema49"
+                  },
+                  "createdAt": {
+                    "$ref": "#/$defs/__schema2"
+                  },
+                  "disputeId": {
+                    "$ref": "#/$defs/__schema52"
+                  },
+                  "editorialStatus": {
+                    "$ref": "#/$defs/__schema6"
+                  },
+                  "fromPersonId": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "id": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "kind": {
+                    "const": "spouse",
+                    "type": "string"
+                  },
+                  "originalText": {
+                    "$ref": "#/$defs/__schema51"
+                  },
+                  "revision": {
+                    "$ref": "#/$defs/__schema3"
+                  },
+                  "schemaVersion": {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "toPersonId": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "updatedAt": {
+                    "$ref": "#/$defs/__schema2"
+                  },
+                  "validDuring": {
+                    "$ref": "#/$defs/__schema50"
+                  }
+                },
+                "required": [
+                  "id",
+                  "schemaVersion",
+                  "createdAt",
+                  "updatedAt",
+                  "revision",
+                  "editorialStatus",
+                  "citationIds",
+                  "confidence",
+                  "fromPersonId",
+                  "toPersonId",
+                  "kind"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "route-event-links": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "eventId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "routeId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "routeId",
+              "eventId"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "route-segments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "endLocationId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "explanation": {
+                "$ref": "#/$defs/__schema45"
+              },
+              "forkedFrom": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "revision": {
+                    "$ref": "#/$defs/__schema3"
+                  }
+                },
+                "required": [
+                  "id",
+                  "revision"
+                ],
+                "type": "object"
+              },
+              "geometry": {
+                "$ref": "#/$defs/__schema44"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "routeId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "sequence": {
+                "$ref": "#/$defs/__schema47"
+              },
+              "sharedDirection": {
+                "enum": [
+                  "forward",
+                  "reverse"
+                ],
+                "type": "string"
+              },
+              "sharedLegId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "startLocationId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "status": {
+                "enum": [
+                  "drawn",
+                  "undrawn",
+                  "shared"
+                ],
+                "type": "string"
+              },
+              "travelMode": {
+                "$ref": "#/$defs/__schema46"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "waypointIds": {
+                "$ref": "#/$defs/__schema7"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "startLocationId",
+              "endLocationId",
+              "geometry",
+              "waypointIds",
+              "routeId",
+              "sequence",
+              "status"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "route-waypoints": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "locationId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "position": {
+                "$ref": "#/$defs/__schema30"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "segmentId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "sequence": {
+                "$ref": "#/$defs/__schema47"
+              },
+              "sharedLegId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "sequence",
+              "position"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "routes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "allowAnimation": {
+                "type": "boolean"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "date": {
+                "$ref": "#/$defs/__schema19"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "explanation": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "interpretation": {
+                "enum": [
+                  "documented",
+                  "approximate",
+                  "disputed",
+                  "illustrative",
+                  "stops-only"
+                ],
+                "type": "string"
+              },
+              "movementContext": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "participationCitationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "personId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "regionIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "segmentIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "sourceIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "title": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "variantOfRouteId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "personId",
+              "title",
+              "date",
+              "sourceIds",
+              "interpretation",
+              "visible",
+              "allowAnimation",
+              "segmentIds"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "settings": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "atlasDisplay": {
+                "additionalProperties": false,
+                "properties": {
+                  "initialCamera": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "bounds": {
+                        "$ref": "#/$defs/__schema9"
+                      },
+                      "center": {
+                        "$ref": "#/$defs/__schema30"
+                      },
+                      "zoom": {
+                        "maximum": 17,
+                        "minimum": 2,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "center",
+                      "zoom"
+                    ],
+                    "type": "object"
+                  },
+                  "title": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ar": {
+                        "$ref": "#/$defs/__schema5"
+                      },
+                      "en": {
+                        "$ref": "#/$defs/__schema5"
+                      }
+                    },
+                    "required": [
+                      "ar",
+                      "en"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "title",
+                  "initialCamera"
+                ],
+                "type": "object"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "calendar": {
+                "enum": [
+                  "hijri",
+                  "gregorian"
+                ],
+                "type": "string"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "defaultLabelStyleId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "defaultMapId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "defaultMapStyleId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "language": {
+                "$ref": "#/$defs/__schema17"
+              },
+              "locationAppearance": {
+                "additionalProperties": false,
+                "properties": {
+                  "byCategory": {
+                    "additionalProperties": {
+                      "$ref": "#/$defs/__schema32"
+                    },
+                    "propertyNames": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "type": "object"
+                  },
+                  "defaults": {
+                    "$ref": "#/$defs/__schema32"
+                  }
+                },
+                "type": "object"
+              },
+              "mapStyleIdsByMode": {
+                "additionalProperties": false,
+                "properties": {
+                  "historical": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "reference": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "type": "object"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "timelineMode": {
+                "enum": [
+                  "historical-progress",
+                  "year-snapshot"
+                ],
+                "type": "string"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "defaultMapId",
+              "language",
+              "calendar",
+              "timelineMode"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "shared-route-legs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "citationIds": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "confidence": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "endLocationId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "explanation": {
+                "$ref": "#/$defs/__schema45"
+              },
+              "geometry": {
+                "$ref": "#/$defs/__schema44"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "startLocationId": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "status": {
+                "enum": [
+                  "drawn",
+                  "undrawn"
+                ],
+                "type": "string"
+              },
+              "title": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "travelMode": {
+                "$ref": "#/$defs/__schema46"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "waypointIds": {
+                "$ref": "#/$defs/__schema7"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "citationIds",
+              "confidence",
+              "startLocationId",
+              "endLocationId",
+              "geometry",
+              "waypointIds",
+              "title",
+              "status"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "attribution": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "author": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "authors": {
+                "items": {
+                  "$ref": "#/$defs/__schema5"
+                },
+                "type": "array"
+              },
+              "createdAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "edition": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "editorialStatus": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "kind": {
+                "enum": [
+                  "book",
+                  "article",
+                  "primary-text",
+                  "archive",
+                  "dataset",
+                  "website",
+                  "map"
+                ],
+                "type": "string"
+              },
+              "lastCheckedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "notes": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "publicationDate": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "publisher": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "revision": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "rights": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "schemaVersion": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "title": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "updatedAt": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "url": {
+                "$ref": "#/$defs/__schema13"
+              }
+            },
+            "required": [
+              "id",
+              "schemaVersion",
+              "createdAt",
+              "updatedAt",
+              "revision",
+              "editorialStatus",
+              "kind",
+              "title",
+              "authors",
+              "rights"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "maps",
+        "map-styles",
+        "label-styles",
+        "regions",
+        "locations",
+        "location-names",
+        "characters",
+        "events",
+        "event-participants",
+        "event-locations",
+        "routes",
+        "route-segments",
+        "shared-route-legs",
+        "route-waypoints",
+        "person-locations",
+        "route-event-links",
+        "sources",
+        "citations",
+        "media",
+        "editorial-reviews",
+        "settings",
+        "external-identity-bindings",
+        "relationship-claims"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 4,
+      "type": "number"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "collections"
+  ],
+  "title": "Historical Map Studio dataset v4",
+  "type": "object"
+}

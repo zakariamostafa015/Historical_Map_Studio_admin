@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { canonicalJson } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
-import { v1CollectionNames, v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, type SnapshotVersion } from "../src/domain/studio-data";
+import { v1CollectionNames, v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, v4DatasetSchema, type SnapshotVersion } from "../src/domain/studio-data";
 
 export function checkDataFiles(directory: string) {
   const expected = new Set(["schema-version.json", ...v1CollectionNames.map((name) => `${name}.json`)]);
@@ -27,7 +27,7 @@ export function checkDataFiles(directory: string) {
   return check.data;
 }
 
-const schemas = { 1: v1DatasetSchema, 2: v2DatasetSchema, 3: v3DatasetSchema };
+const schemas = { 1: v1DatasetSchema, 2: v2DatasetSchema, 3: v3DatasetSchema, 4: v4DatasetSchema };
 
 export function generateDataSchema(version: SnapshotVersion = 1): string {
   return canonicalJson({
@@ -45,9 +45,9 @@ export function checkDataSchema(source: string, version: SnapshotVersion = 1) {
 if (require.main === module) {
   const data = checkDataFiles("data");
   for (const [version, schemaFile] of [[1, "docs/studio-data.schema.json"], [2, "docs/studio-data-v2.schema.json"],
-    [3, "docs/studio-data-v3.schema.json"]] as const) {
+    [3, "docs/studio-data-v3.schema.json"], [4, "docs/studio-data-v4.schema.json"]] as const) {
     if (process.argv.includes("--write-schema")) writeFileSync(schemaFile, generateDataSchema(version));
     checkDataSchema(readFileSync(schemaFile, "utf8"), version);
   }
-  console.log(`Verified v1, v2 and v3 contracts and the v${data.schemaVersion} seed with ${v1CollectionNames.length} collections.`);
+  console.log(`Verified v1–v4 contracts and the v${data.schemaVersion} seed with ${v1CollectionNames.length} collections.`);
 }

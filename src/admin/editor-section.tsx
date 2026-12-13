@@ -117,6 +117,13 @@ export function editorIssueLabel(issue: DataIssue) {
   if (issue.code === "empty_biography_text") return "أدخل نصًا في هذه الكتلة.";
   if (issue.code === "unsafe_link") return "استخدم رابط HTTP أو HTTPS صالحًا.";
   if (issue.code === "profile_requires_v3") return "رقِّ المسودة إلى الإصدار 3.";
+  if (issue.code === "genealogy_requires_v4") return "رقِّ المسودة إلى الإصدار 4.";
+  if (issue.code === "self_relationship") return "اختر شخصيتين مختلفتين.";
+  if (issue.code === "lineage_cycle") return "تؤدي هذه العلاقة إلى حلقة في النسب.";
+  if (issue.code === "competing_parentage") return "اجمع الأقوال المتعارضة في مجموعة واحدة قبل الحفظ.";
+  if (issue.code === "invalid_dispute") return "تتعلق المجموعة بطفل واحد وصفة والد واحدة، وتضم أقوالًا متعارضة فقط.";
+  if (issue.code === "incomplete_genealogy_dispute") return "أضف قولين متعارضين على الأقل، مع دليل مستقل لكل قول.";
+  if (issue.code === "missing_genealogy_evidence") return "أرفق استشهادًا يبيّن الادعاء وموضعه الدقيق في المصدر.";
   if (issue.code === "missing_workbench_evidence" && issue.path[0] === "profile") return "أرفق استشهادًا يدعم هذا الادعاء.";
   if (path.endsWith(".year")) return "أدخل سنة صحيحة غير صفرية.";
   if (path.endsWith(".day")) return "أدخل يومًا صالحًا في الشهر والتقويم المختارين.";

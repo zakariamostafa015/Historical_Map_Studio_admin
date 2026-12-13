@@ -7,6 +7,7 @@ import { rasterByMode } from "../domain/appearance";
 import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, validHistoricalYear, type HistoricalAnchor,
   type HistoricalCalendar, type HistoricalYear } from "../domain/historical-year";
 import type { StudioDataset } from "../domain/studio-data";
+import type { HistoryLinks } from "../domain/history-links";
 import { deriveTimeline, timelineBounds, timelineIndex, type TimelineFilters, type TimelineMode } from "../domain/timeline";
 import type { PublishedReader } from "../services/studio/published-reader";
 import { mapLabels } from "../services/studio/map-labels";
@@ -52,20 +53,36 @@ const noRegions: StudioDataset["collections"]["regions"] = [];
 const noLabelStyles: StudioDataset["collections"]["label-styles"] = [];
 const noRegionMatches: RegionMatch[] = [];
 const characterFragment = "#character=";
+const familyFragment = "#family=";
 
 function replaceProfileLink(selection?: HistorySelection) {
   const { hash, pathname, search } = window.location;
-  const next = selection?.collection === "characters" && selection.id ? characterFragment + selection.id : "";
-  if (next !== hash && (next || hash.startsWith(characterFragment))) {
+  const next = selection?.collection === "characters" && selection.id ? (selection.family ? familyFragment : characterFragment) + selection.id : "";
+  if (next !== hash && (next || hash.startsWith(characterFragment) || hash.startsWith(familyFragment))) {
     window.history.replaceState(window.history.state, "", pathname + search + next);
   }
 }
 
 function profileFromLink() {
   const hash = window.location.hash;
-  if (!hash.startsWith(characterFragment)) return undefined;
-  const id = stableId.safeParse(hash.slice(characterFragment.length));
-  return id.success ? id.data : "";
+  const family = hash.startsWith(familyFragment);
+  if (!family && !hash.startsWith(characterFragment)) return undefined;
+  const id = stableId.safeParse(hash.slice((family ? familyFragment : characterFragment).length));
+  return { collection: "characters", id: id.success ? id.data : "", ...(family && { family: true }) } satisfies HistorySelection;
+}
+
+function useMapHistoryHighlights(dataset: StudioDataset | null | undefined, mapRoutes: Parameters<typeof routeFeatures>[1],
+  links: HistoryLinks | undefined, offsetRoutes: Parameters<typeof routeFeatures>[3], showRoutes: boolean,
+  routeId: string | undefined, eventId: string | undefined) {
+  const placeHighlights = useMemo(() => eventId ? links?.placesByEvent.get(eventId)?.map(row => row.locationId)
+    : undefined, [eventId, links]);
+  const routeHighlights = useMemo(() => {
+    if (routeId) return new Set([routeId]);
+    return eventId ? new Set(links?.routesByEvent.get(eventId)?.map(row => row.routeId)) : undefined;
+  }, [routeId, eventId, links]);
+  const routeData = useMemo(() => dataset && (showRoutes || routeId) ? routeFeatures(dataset, mapRoutes, routeHighlights, offsetRoutes)
+    : emptyRouteLines, [dataset, mapRoutes, routeId, showRoutes, routeHighlights, offsetRoutes]);
+  return { placeHighlights, routeData };
 }
 
 function JourneyStorySlot({ playback, hidden, onEvent }: {
@@ -166,20 +183,17 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const listed = regionChoices === "all" ? matches : matches.filter(({ record }) => regionChoices?.includes(record.id));
   const links = index?.links;
   const historySelection = history.at(-1);
+  let familyId: string | undefined;
+  for (const entry of history) if (entry.family) familyId = entry.id;
   const missingProfile = !!links && historySelection?.collection === "characters" &&
     historySelection.id !== undefined && !links.people.has(historySelection.id);
-  const routeSelected = historySelection?.collection === "routes" ? historySelection.id : undefined;
-  const eventSelected = historySelection?.collection === "events" ? historySelection.id : undefined;
+  const { id: historyId, collection: historyCollection } = historySelection ?? {};
+  const routeSelected = historyCollection === "routes" ? historyId : undefined;
+  const eventSelected = historyCollection === "events" ? historyId : undefined;
   const highlightedEventId = eventSelected && !selected && !selectedRegion && timeline?.events.some(entry => entry.record.id === eventSelected)
     ? eventSelected : undefined;
-  const placeHighlights = useMemo(() => highlightedEventId ? links?.placesByEvent.get(highlightedEventId)?.map(row => row.locationId)
-    : undefined, [highlightedEventId, links]);
-  const routeHighlights = useMemo(() => {
-    if (routeSelected) return new Set([routeSelected]);
-    return highlightedEventId ? new Set(links?.routesByEvent.get(highlightedEventId)?.map(row => row.routeId)) : undefined;
-  }, [routeSelected, highlightedEventId, links]);
-  const routeData = useMemo(() => dataset && (showRoutes || routeSelected) ? routeFeatures(dataset, mapRoutes, routeHighlights, index?.routes)
-    : emptyRouteLines, [dataset, mapRoutes, routeSelected, showRoutes, routeHighlights, index]);
+  const { placeHighlights, routeData } = useMapHistoryHighlights(dataset, mapRoutes, links, index?.routes, showRoutes,
+    routeSelected, highlightedEventId);
   const selectedRoutePoints = routeSelected ? routeData.features.filter(line => line.properties.routeId === routeSelected)
     .flatMap(line => line.geometry.coordinates as Position[]).filter(inLocationMap) : [];
 
@@ -203,8 +217,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
 
   useEffect(() => {
     function openProfileLink() {
-      const id = profileFromLink();
-      if (id === undefined) return;
+      const selection = profileFromLink();
+      if (!selection) return;
       historyOrigin.current = null;
       historyOriginPanel.current = undefined;
       historyReturn.current = null;
@@ -213,7 +227,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       setSelectedId(undefined);
       setRegionId(undefined);
       setRegionChoices(undefined);
-      setHistory([{ collection: "characters", id }]);
+      setHistory([selection]);
       setDiscoveryUsed(true);
       setPanel("discovery");
     }
@@ -416,6 +430,10 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const relatedTimeline = year || era || facets.personIds || facets.category || facets.routeConfidence ? timeline || undefined : undefined;
 
   function closeHistory() {
+    if (historySelection?.family && history.length > 1) {
+      backInHistory();
+      return;
+    }
     setHistory([]);
     replaceProfileLink();
     const previous = historyReturn.current;
@@ -440,7 +458,13 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     const next = history.slice(0, -1);
     setHistory(next);
     replaceProfileLink(next.at(-1));
-    if (historySelection?.collection === "characters" && profileReturn.current) {
+    if (historySelection?.family || next.at(-1)?.family) {
+      const selector = historySelection?.family ? "[data-family-opener]"
+        : `[data-family-profile="${CSS.escape(historySelection?.id ?? "")}"]`;
+      requestAnimationFrame(() => {
+        (stage.current?.querySelector<HTMLElement>(selector) ?? historyHeading.current)?.focus({ preventScroll: true });
+      });
+    } else if (historySelection?.collection === "characters" && profileReturn.current) {
       const id = profileReturn.current;
       requestAnimationFrame(() => {
         const opener = stage.current?.querySelector<HTMLElement>(`.map-location-details [data-character-opener="${CSS.escape(id)}"]`);
@@ -585,7 +609,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                   showOnMap();
                 } : undefined}
                 onBack={history.length > 1 ? backInHistory : undefined}
-                navigation={navigation} /></Suspense>}
+                familyId={familyId} navigation={navigation} /></Suspense>}
             </div>
           </div>}
           <div className="atlas-panel-scroll" hidden={panel !== "period"}>

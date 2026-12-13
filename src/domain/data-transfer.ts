@@ -1,7 +1,7 @@
 import type { DataIssue, DataValidation } from "./data-validation";
 import { validateDataset, validateDatasetShape } from "./data-validation";
-import { bindingCollection, collectionNames, collectionRecords, v1CollectionNames,
-  type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
+import { bindingCollection, collectionNames, collectionRecords, relationshipCollection, snapshotCollections,
+  type CollectionName, type SnapshotVersion, type StudioDataset, type StudioRecord } from "./studio-data";
 
 function idOrder(a: StudioRecord, b: StudioRecord): number {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
@@ -28,7 +28,10 @@ export function serializeDataset(dataset: StudioDataset): string {
   if ((dataset.schemaVersion >= 2) !== (dataset.collections[bindingCollection] !== undefined)) {
     throw new Error("The identity binding collection must match the snapshot version.");
   }
-  const names = dataset.schemaVersion === 1 ? v1CollectionNames : collectionNames;
+  if ((dataset.schemaVersion === 4) !== (dataset.collections[relationshipCollection] !== undefined)) {
+    throw new Error("The relationship claims collection must match the snapshot version.");
+  }
+  const names = snapshotCollections(dataset.schemaVersion);
   const collections = Object.fromEntries(names.map((name) => [
     name, [...collectionRecords(dataset, name)].sort(idOrder),
   ]));
@@ -78,10 +81,12 @@ export type ImportPreview =
   | { ok: true; data: StudioDataset; diff: RecordDiff[] }
   | { ok: false; issues: DataIssue[] };
 
-export function upgradeSnapshot(dataset: StudioDataset, target: 2 | 3 = 2) {
-  const collections = structuredClone(dataset.collections);
-  return { schemaVersion: dataset.schemaVersion === 3 ? 3 as const : target,
-    collections: { ...collections, [bindingCollection]: collections[bindingCollection] ?? [] } };
+export function upgradeSnapshot(dataset: StudioDataset, target: Exclude<SnapshotVersion, 1> = 2) {
+  const current = structuredClone(dataset.collections);
+  const collections = { ...current, [bindingCollection]: current[bindingCollection] ?? [] };
+  const schemaVersion = dataset.schemaVersion > target ? dataset.schemaVersion : target;
+  if (schemaVersion === 4) collections[relationshipCollection] ??= [];
+  return { schemaVersion, collections };
 }
 
 export function previewImport(base: StudioDataset, input: unknown): ImportPreview {

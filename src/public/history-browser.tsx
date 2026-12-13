@@ -1,5 +1,6 @@
-import { useDeferredValue, useState, type Ref } from "react";
+import { lazy, Suspense, useDeferredValue, useState, type Ref } from "react";
 import { projectCharacter } from "../domain/character-profile";
+import { personClaims } from "../domain/genealogy";
 import { relatedEvents, type HistoryLinks } from "../domain/history-links";
 import { confidenceNames, historicalDateText } from "../domain/history-presentation";
 import { CharacterProfileView } from "../shared/character-profile";
@@ -8,14 +9,16 @@ import { Claims, EventDetails, MediaDetails } from "../map/event-details";
 import type { TimelineView } from "../domain/timeline";
 import { RouteDetails, RouteDirectory, RouteList } from "./route-browser";
 import { normalizePlaceName } from "../services/places/search";
+import { loadFamilyPanel } from "./load-public-panels";
 
 type Event = StudioRecord<"events">;
 type Character = StudioRecord<"characters">;
 export type HistoryType = "characters" | "events" | "routes";
-export type HistorySelection = { collection: HistoryType; id?: string; routeIds?: string[] };
+export type HistorySelection = { collection: HistoryType; id?: string; routeIds?: string[]; family?: true };
 export type HistoryNavigation = { onChoose: (selection: HistorySelection) => void; onPlace: (id: string) => void; onRegion: (id: string) => void };
 
 const names = { characters: "الشخصيات", events: "الأحداث", routes: "المسارات" };
+const FamilyExplorer = lazy(() => loadFamilyPanel().then(module => ({ default: module.FamilyExplorer })));
 
 function EventList({ events, onChoose }: { events: Event[]; onChoose: HistoryNavigation["onChoose"] }) {
   return <ul className="map-history-list">{events.map(event => <li key={event.id}>
@@ -105,10 +108,10 @@ function EventConnections({ record, dataset, links, navigation }: {
   </>;
 }
 
-export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, timeline, hasYear, onFocusRoute }: {
+export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, timeline, hasYear, onFocusRoute, familyId }: {
   selection: HistorySelection; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
   heading: Ref<HTMLHeadingElement>; onBack?: () => void; onClose: () => void;
-  timeline: TimelineView; hasYear: boolean; onFocusRoute?: () => void;
+  timeline: TimelineView; hasYear: boolean; onFocusRoute?: () => void; familyId?: string;
 }) {
   const event = selection.collection === "events" && selection.id ? links.events.get(selection.id) : undefined;
   const profile = selection.collection === "characters" && selection.id ? projectCharacter(dataset, selection.id, links) : undefined;
@@ -118,17 +121,22 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
   const eventMatch = event && timeline.events.find(entry => entry.record.id === event.id);
   const routeMatch = route && timeline.routes.find(entry => entry.record.id === route.id);
   const routeInView = !!routeMatch || (!hasYear && timeline.undatedRoutes.some(entry => entry.record.id === route?.id));
-  return <section className="map-location-details" aria-label={names[selection.collection]}>
+  const viewName = selection.family ? "شجرة القرابة" : names[selection.collection];
+  return <section className="map-location-details" aria-label={viewName}>
     <div className="map-location-actions">
       <h2 tabIndex={-1} ref={heading} dir="auto">
         {character && <span className="map-character-color" style={{ backgroundColor: character.color }} aria-hidden="true" />}
-        {title?.ar ?? names[selection.collection]}
+        {selection.family ? "شجرة القرابة" + (title ? " · " + title.ar : "") : title?.ar ?? viewName}
       </h2>
-      <button type="button" className="map-action" onClick={onClose}>إغلاق {names[selection.collection]}</button>
+      <button type="button" className="map-action" onClick={onClose}>إغلاق {viewName}</button>
     </div>
     {title?.en && <p lang="en" dir="ltr" className="map-location-alt">{title.en}</p>}
     {onBack && <button type="button" className="map-action" onClick={onBack}>رجوع إلى السجل السابق</button>}
-    {event ? <>
+    {familyId && <div hidden={!selection.family}><Suspense fallback={<p role="status">جارٍ تحميل شجرة القرابة…</p>}>
+      <FamilyExplorer key={familyId} personId={familyId} dataset={dataset}
+        onProfile={id => navigation.onChoose({ collection: "characters", id })} />
+    </Suspense></div>}
+    {selection.family ? null : event ? <>
       {!eventMatch && <p>هذا الحدث خارج النتائج المؤرخة للعرض الحالي.</p>}
       {eventMatch?.estimated && <p>مطابقة السنة تقريبية في التقويم الآخر.</p>}
       <EventDetails record={event} dataset={dataset}>
@@ -136,7 +144,9 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
       </EventDetails>
     </>
       : profile ? <>
-        <CharacterProfileView key={profile.person.id} profile={profile} dataset={dataset} onNavigate={(collection, id) =>
+        <CharacterProfileView key={profile.person.id} profile={profile} dataset={dataset}
+          onFamily={personClaims(dataset, profile.person.id).length ? () => navigation.onChoose({ collection: "characters", id: profile.person.id, family: true }) : undefined}
+          onNavigate={(collection, id) =>
           collection === "locations" ? navigation.onPlace(id) : navigation.onChoose({ collection, id })} />
         <MediaDetails ids={profile.person.mediaIds} dataset={dataset} />
       </>

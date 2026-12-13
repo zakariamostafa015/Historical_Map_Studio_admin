@@ -2,11 +2,12 @@ import { z } from "zod";
 import { atlasCameraProblem } from "./atlas-display";
 import { biographyLines, profileCitationFields } from "./biography";
 import { findAreaIssue } from "../lib/geo/validate-area";
+import { relationshipIssues } from "./genealogy";
 import type { Area, DatePoint, HistoricalDate } from "./data-values";
 import { resolveLocationAppearance } from "./location-appearance";
 import { parseNarrative, safeWebLink } from "./narrative";
 import { routeIssues } from "./route-validation";
-import { bindingCollection, collectionNames, collectionRecords, datasetSchema, isCollectionName,
+import { bindingCollection, collectionNames, collectionRecords, datasetSchema, isCollectionName, relationshipCollection,
   type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export type DataIssue = {
@@ -88,6 +89,7 @@ export const recordReferences: Partial<Record<CollectionName, Reference[]>> = {
   locations: [["mediaIds", "media"]],
   "location-names": [["locationId", "locations"]],
   characters: [["mediaIds", "media"], ["biographyCitationIds", "citations"]],
+  [relationshipCollection]: [["fromPersonId", "characters"], ["toPersonId", "characters"]],
   events: [["mediaIds", "media"], ["regionIds", "regions"], ["summaryCitationIds", "citations"], ["detailCitationIds", "citations"]],
   "event-participants": [["eventId", "events"], ["personId", "characters"]],
   "event-locations": [["eventId", "events"], ["locationId", "locations"]],
@@ -112,9 +114,9 @@ const uniqueRelationships: Partial<Record<CollectionName, string[]>> = {
 
 export function validateDatasetShape(input: unknown): DataValidation {
   const version = asObject(input)?.schemaVersion;
-  if (version !== undefined && version !== 1 && version !== 2 && version !== 3) {
+  if (version !== undefined && version !== 1 && version !== 2 && version !== 3 && version !== 4) {
     return { ok: false, issues: [{ collection: null, recordId: null, path: ["schemaVersion"],
-      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1, 2 and 3." }] };
+      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 through 4." }] };
   }
   const parsed = datasetSchema.safeParse(input);
   return parsed.success ? { ok: true, data: parsed.data } : { ok: false, issues: structuralIssues(input, parsed.error) };
@@ -175,6 +177,8 @@ export function validateDataset(input: unknown): DataValidation {
       }
     }
   }
+
+  issues.push(...relationshipIssues(collectionRecords(parsed.data, relationshipCollection)));
 
   const sourceKeys = new Set<string>();
   for (const record of collectionRecords(parsed.data, bindingCollection)) {

@@ -2,15 +2,15 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-03 · Ready for Manual PR. INT-00 through INT-02 accepted by the owner. |
-| Authorization | On 2026-12-13 the owner confirmed INT-02 acceptance, selected structured rich biographies and a v3 snapshot contract, and authorized INT-03 implementation. |
+| Phase and status | INT-04 · Ready for Manual PR. INT-00 through INT-03 accepted by the owner. |
+| Authorization | On 2026-12-13 the owner confirmed INT-03 PR acceptance and authorized the INT-04 plan. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | INT-03 authorized. INT-04 through INT-11 are Proposed and require separate owner approval. |
-| Completed | INT-00 through INT-02 accepted. INT-03 tasks and acceptance checks verified. [INT-03 review and evidence](INT-03-REVIEW.md). |
-| Pending approval | Owner-managed INT-03 PR and phase acceptance. |
-| Blockers and risks | Preparation complete. Historical eligibility, pilot evidence, claim semantics, UI-08 device/terrain results and future deployment prerequisites remain open for their respective owners. |
-| Next authorized action | Owner handles the INT-03 PR and acceptance. INT-04 requires separate explicit authorization. |
-| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-03.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
+| Implementation | INT-04 authorized for the local engineering work, read-only historical rehearsal and synthetic disposable publication workflow. INT-05 through INT-11 require separate approval. |
+| Completed | INT-00 through INT-03 accepted. INT-04 engineering verified. [INT-04 review and evidence](INT-04-REVIEW.md). |
+| Pending approval | Owner-managed INT-04 PR and phase acceptance. The historical pilot has separate identity, evidence and apply decisions. |
+| Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured 8.26 s and 7.51 s against the open 7 s target. Physical device, spoken Arabic assistive technology and future deployment prerequisites remain open. |
+| Next authorized action | Owner handles the INT-04 PR and reviews the pilot disposition. INT-05 requires separate authorization. |
+| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-04.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
 
@@ -49,3 +49,11 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-13 | INT-03-V01 | All 80 application tests passed. Pinned lint, typecheck, data validation, build, package audit and strict dependency checks passed. Two private rehearsals matched byte for byte and reconciled 95 biographies and 201 source positions against INT-02. |
 | 2026-12-13 | INT-03-V02 | Chromium passed all four RTL widths, the 320 px enlarged-text check, the WebGL-disabled profile and the production offline reopen. Corrected record 6 reached publication 8. Restore 9 returned the public view to v1 and retained saved draft 5 on v3. |
 | 2026-12-13 | INT-03-H01 | Matched 98 protected paths and hashes. [Handoff notes](INT-03-REVIEW.md) record the six Admin receipts, commands, screenshots and coverage limits. Owner PR and acceptance are pending. |
+| 2026-12-13 | INT-03 acceptance | Owner confirmed PR acceptance. The PR number was not supplied. |
+| 2026-12-13 | INT-04 approval | Owner authorized the phase plan with v4, cited relationship claims, reviewed public dispute disclosures and a native renderer. Historical apply remains a separate decision. |
+| 2026-12-13 | INT-04-T01 | Added strict v4 reads and explicit upgrade alongside v1–v3. Focused tests passed for claim validation, ties, scale and disposable publication recovery. Updated the former unsupported-version case for the new contract. |
+| 2026-12-13 | INT-04-T02 | Wired claim editing, evidence, linked endpoints, review and three previews into Characters. Four-width and editorial browser checks follow. |
+| 2026-12-13 | INT-04-T03 | Added atlas family navigation, a shared native tree and keyboard list, and separate evidence disclosures for alternatives. The historical dry run against draft 55 and publication 58 produced matching report and proposal pairs. Six pilot rows remain pending owner review. [Pilot evidence](INT-04-PILOT.md). |
+| 2026-12-13 | INT-04-V01 | All 85 application tests passed. Pinned lint, typecheck, v1–v4 validation, production build and strict boundary checks passed. Verified iterative traversal of 4,000 people and no differences across 97 protected paths. |
+| 2026-12-13 | INT-04-V02 | Chromium passed four RTL widths, 200% text at 320 px and the dispute view with WebGL disabled. Corrected claim revision 6 reached synthetic publication 13. Restore 14 returned the public view to v1 while keeping saved draft 6 on v4. Production public reads and offline family reopening passed. |
+| 2026-12-13 | INT-04-H01 | Prepared local PR notes, six Admin receipts, screenshots, performance measurements and reproducible commands. Historical apply is held for owner decisions. [INT-04 handoff](INT-04-REVIEW.md). |

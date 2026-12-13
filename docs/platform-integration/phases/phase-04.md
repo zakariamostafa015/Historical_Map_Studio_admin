@@ -1,6 +1,6 @@
 # INT-04 · Genealogy editor, public family tree and pilot
 
-**Proposed.** Deliver canonical family assertions, accessible exploration and the first reviewed genealogy migration rehearsal/release under explicit authorization.
+**Ready for Manual PR on 2026-12-13.** The v4 contract, relationship editor, public family view, read-only historical dry run and disposable synthetic publication passed local verification. Historical apply requires separate authorization. [Review and evidence](../INT-04-REVIEW.md)
 
 ## Entry, dependencies and scope
 
@@ -12,9 +12,9 @@ INT-03 accepted and INT-04 approved. Owner approves claim semantics, renderer/pi
 
 ## Implementation tasks
 
-- [ ] **INT-04-T01** Implement structural validation, duplicate detection, inverse browsing, reachable roots and evidence-aware traversals for contested lineages.
-- [ ] **INT-04-T02** Extend Characters with family claim creation, correction and retirement, affected-person comparison, exact-locator selection and scoped publication checks.
-- [ ] **INT-04-T03** Render tree and equivalent keyboard list, branches, ancestors/descendants and common paths. Rehearse the Asmāʾ family batch and reconcile before any separately authorized release.
+- [x] **INT-04-T01** Implement structural validation, duplicate detection, inverse browsing, reachable roots and evidence-aware traversals for contested lineages.
+- [x] **INT-04-T02** Extend Characters with family claim creation, correction and retirement, affected-person comparison, exact-locator selection and scoped publication checks.
+- [x] **INT-04-T03** Render tree and equivalent keyboard list, branches, ancestors/descendants and common paths. Rehearse the Asmāʾ family batch and reconcile before any separately authorized release.
 
 ## Admin, public and evidence requirements
 
@@ -26,11 +26,11 @@ Apply the [six required Admin capabilities](../EDITORIAL_INTEGRATION.md) to ever
 
 ## Verification, acceptance and manual PR
 
-- [ ] **INT-04-V01** Test self-parent, reversed direction, spouse symmetry, disconnected cycle, duplicate, missing source, tie for closest ancestor and branches with incomplete evidence.
-- [ ] **INT-04-V02** Review both legacy parentage claims against the cited edition and record separate decisions. Show before/after trees, evidence, reversible publication and per-input pilot outcomes. If proof fails, hold and seek owner disposition.
-- [ ] **INT-04-A01** Demonstrate the phase goal and both surface outcomes above. Attach test commands, results, revision IDs and manual evidence, including any unavailable environment.
-- [ ] **INT-04-A02** Trace each domain addition to management, validation, evidence, review, preview and publication in this phase. For a derived view or architecture-only change, demonstrate its owning editor and regression outcome. Record outstanding historical decisions.
-- [ ] **INT-04-H01** Update the tracker after each task. Prepare local PR notes and evidence for owner review. Record acceptance only upon the owner’s confirmation; obtain separate authorization before the next phase.
+- [x] **INT-04-V01** Test self-parent, reversed direction, spouse symmetry, disconnected cycle, duplicate, missing source, tie for closest ancestor and branches with incomplete evidence.
+- [x] **INT-04-V02** Read-only research located separate pages for the two historical claims. All six pilot rows remain pending owner review. A disposable fixture supplied before/after previews and a reversible publication. [Pilot findings](../INT-04-PILOT.md)
+- [x] **INT-04-A01** Verify the two surfaces and record test commands, results, revision IDs and browser evidence. [Local handoff](../INT-04-REVIEW.md)
+- [x] **INT-04-A02** Record Admin management, validation, evidence, review, preview and publication, with the outstanding historical decisions. [Admin receipts](../INT-04-REVIEW.md#admin-capability-receipts)
+- [x] **INT-04-H01** Updated the tracker and prepared local PR notes and evidence. Owner acceptance and next-phase authorization remain separate.
 
 ## Rollback, risks and non-goals
 

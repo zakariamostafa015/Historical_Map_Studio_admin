@@ -4,12 +4,15 @@ import { newRecordMetadata, unknownDate } from "./location-draft";
 import { locationOptions, RelatedRecordButton } from "./record-reference";
 import { EditorSection } from "./editor-section";
 import { BiographyEditor } from "./biography-editor";
+import { FamilyClaimFields } from "./family-claim-fields";
+import type { RelationshipClaim } from "../domain/genealogy";
 import { ClaimChoices, ConfidenceField, LocalizedFields, MediaChoices, OptionsField,
   ReferenceField, RelationFields, SourceDate, TextField } from "./workbench-fields";
 
 type Character = StudioRecord<"characters">;
 type EventRecord = StudioRecord<"events">;
-export type CharacterDraft = { collection: "characters"; record: Character; associations: StudioRecord<"person-locations">[] };
+export type CharacterDraft = { collection: "characters"; record: Character; associations: StudioRecord<"person-locations">[];
+  familyClaims: RelationshipClaim[] };
 export type EventDraft = { collection: "events"; record: EventRecord;
   participants: StudioRecord<"event-participants">[]; locations: StudioRecord<"event-locations">[] };
 
@@ -36,7 +39,7 @@ export function CharacterFields({ draft, dataset, onChange, onUpgrade }: {
     <ClaimChoices dataset={dataset} label="استشهادات هوية الشخصية" ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
     </EditorSection>
     <EditorSection title="الملف والسيرة المنسّقة" fields="profile" optional="السيرة وتاريخا الميلاد والوفاة">
-      {dataset.schemaVersion === 3 ? <BiographyEditor profile={record.profile} dataset={dataset} onChange={profile => update({ profile })} />
+      {dataset.schemaVersion >= 3 ? <BiographyEditor profile={record.profile} dataset={dataset} onChange={profile => update({ profile })} />
         : <><p className="admin-note">رقِّ المسودة إلى الإصدار 3 لتحرير السيرة المنسّقة وتاريخي الميلاد والوفاة.</p>
           <button type="button" className="admin-button" onClick={onUpgrade}>فتح الاستيراد والترقية</button></>}
     </EditorSection>
@@ -62,6 +65,8 @@ export function CharacterFields({ draft, dataset, onChange, onUpgrade }: {
       </>}
     </RelationFields>
     </EditorSection>
+    <FamilyClaimFields personId={record.id} claims={draft.familyClaims} dataset={dataset}
+      onChange={familyClaims => onChange({ ...draft, familyClaims })} onUpgrade={onUpgrade} />
     <EditorSection title="الأحداث والرحلات المرتبطة" fields="eventId routeId" optional="تعرض الروابط من سجلات الأحداث والرحلات">
       {dataset.collections.events.filter(event => dataset.collections["event-participants"].some(row => row.eventId === event.id && row.personId === record.id))
         .map(event => <RelatedRecordButton key={event.id} collection="events" id={event.id}><bdi>{event.title.ar}</bdi></RelatedRecordButton>)}

@@ -225,6 +225,61 @@ export function buildBiographyRehearsal(explorer: string, manifestJson: string, 
     ledgerFingerprint: digest(ledgerJson), biographies: rows.length, anchorPositions: rows.reduce((count, row) => count + row.anchors.length, 0), rows };
 }
 
+const siyar287 = { locator: "ج 2، ص 287، أول ترجمة أسماء بنت أبي بكر", url: "https://ablibrary.net/book_content/b/4838/287?lang=en" };
+const siyar288 = { locator: "ج 2، ص 288، أول فقرة من ترجمة أسماء بنت أبي بكر", url: "https://ablibrary.net/book_content/b/4838/288?lang=en" };
+const bukhari3905 = { locator: "صحيح البخاري، حديث 3905، خبر تجهيز الهجرة", url: "https://sunnah.com/bukhari/63/130" };
+const edition = "مؤسسة الرسالة، الطبعة الثالثة، 1405 هـ / 1985 م، تحقيق بإشراف شعيب الأرناؤوط";
+const editionEvidence = { locator: edition, url: "https://babelmadina.com/livre/s_siyar/473" };
+const pilotReview = {
+  "persons/asma-bint-abi-bakr": { evidence: [bukhari3905, siyar287],
+    finding: "The migration-provisions episode and Dhat al-Nitaqayn epithet support the same-ID candidate independently of the parentage rows." },
+  "persons/abu-bakr": { evidence: [bukhari3905, siyar287],
+    finding: "The migration companion in al-Bukhari and the names given in the Siyar heading support checking the different-ID Studio candidate." },
+  "persons/qutayla-bint-abd-al-uzza": { evidence: [siyar288],
+    finding: "The passage identifies Qutayla al-Amiriyya by name and descent. An editor must decide whether to reuse a candidate or create a new Studio character." },
+  "relationships/rel-asma-bint-abi-bakr-father-abu-bakr": { evidence: [siyar287, bukhari3905],
+    finding: "The heading gives Asma's patronymic and Abu Bakr's names. Al-Bukhari independently identifies her in the migration account." },
+  "relationships/rel-asma-bint-abi-bakr-mother-qutayla-bint-abd-al-uzza": { evidence: [siyar288],
+    finding: "The continuation explicitly names Qutayla as Asma's mother. This claim needs its own citation at p. 288." },
+  "sources/siyar-asma-abi-bakr": { evidence: [editionEvidence, siyar287, siyar288],
+    finding: "The numbered transcription and digital volume agree on the split locators. Confirm bibliographic equivalence and rights before approving a source and its separate claim citations." },
+};
+
+export function buildGenealogyRehearsal(explorer: string, draft: FrozenSnapshot, published: FrozenSnapshot, manifestJson: string, ledgerJson: string) {
+  const { report } = buildRehearsal(explorer, draft, published, manifestJson, ledgerJson);
+  const rows = new Map(report.rows.map(row => [sourceKey(row.collection, row.id), row]));
+  const pilot = Object.entries(pilotReview).map(([key, research]) => {
+    const input = rows.get(key);
+    if (!input) throw new Error(`Missing genealogy pilot input ${key}.`);
+    const candidates = [...input.candidates];
+    if (key === "persons/qutayla-bint-abd-al-uzza") {
+      const term = normalizePlaceName("قتيلة");
+      for (const person of draft.dataset.collections.characters) {
+        if (![person.name, ...person.aliases].some(name => normalizePlaceName(name.ar).split(" ").includes(term))) continue;
+        if (!candidates.some(row => row.target.collection === "characters" && row.target.id === person.id)) {
+          candidates.push({ target: { collection: "characters", id: person.id }, basis: "Given name matches. Check identity context.", exists: true });
+        }
+      }
+    }
+    candidates.sort((a, b) => sourceKey(a.target.collection, a.target.id).localeCompare(sourceKey(b.target.collection, b.target.id), "en"));
+    return { key, input: input.input, sha256: input.sha256, legacyCitations: input.citations,
+      candidates, priorPublishedBindings: input.approvedTargets, reviewedTargets: [], ...research,
+      disposition: "pending-review", releaseRevision: null };
+  });
+  const proposal = {
+    kind: "studio-genealogy-pilot-review-proposal", targetVersion: 4, target: report.target,
+    sourceFingerprint: report.sourceFingerprint, ledgerFingerprint: report.ledgerFingerprint,
+    records: pilot, changes: [], stage: "held-for-editorial-decisions",
+  };
+  const proposalSha256 = digest(canonicalJson(proposal));
+  return { proposal, report: {
+    kind: "studio-genealogy-pilot-rehearsal", reportVersion: 1, target: report.target,
+    sourceFingerprint: report.sourceFingerprint, ledgerFingerprint: report.ledgerFingerprint, proposalSha256,
+    files: report.files, counts: { intake: report.counts.total, pilot: pilot.length, pendingPilot: pilot.length,
+      outOfPilot: report.counts.total - pilot.length, materialChanges: 0 }, rows: pilot,
+  } };
+}
+
 function readSnapshot(path: string): FrozenSnapshot {
   const snapshot = snapshotHeader.parse(JSON.parse(readFileSync(path, "utf8")));
   const checked = validateDataset(snapshot.dataset);
@@ -235,12 +290,17 @@ function readSnapshot(path: string): FrozenSnapshot {
 if (require.main === module) {
   const [explorer, draft, published, option] = process.argv.slice(2);
   const biographies = draft === "--biographies" && !published;
-  if (!explorer || (!biographies && (!draft || !published || (option && option !== "--proposal")))) {
-    throw new Error("Usage: rehearse-integration <Explorer root> [--biographies | <draft.json> <published.json> [--proposal]]");
+  const genealogy = option === "--genealogy" || option === "--genealogy-proposal";
+  if (!explorer || (!biographies && (!draft || !published || (option && option !== "--proposal" && !genealogy)))) {
+    throw new Error("Usage: rehearse-integration <Explorer root> [--biographies | <draft.json> <published.json> [--proposal | --genealogy | --genealogy-proposal]]");
   }
   const manifest = readFileSync(join(evidenceRoot, "source-manifest.json"), "utf8");
   const ledger = readFileSync(join(evidenceRoot, "legacy-records.jsonl"), "utf8");
   if (biographies) process.stdout.write(canonicalJson(buildBiographyRehearsal(explorer, manifest, ledger)));
+  else if (genealogy) {
+    const result = buildGenealogyRehearsal(explorer, readSnapshot(draft), readSnapshot(published), manifest, ledger);
+    process.stdout.write(canonicalJson(option === "--genealogy" ? result.report : result.proposal));
+  }
   else {
     const result = buildRehearsal(explorer, readSnapshot(draft), readSnapshot(published), manifest, ledger);
     process.stdout.write(option === "--proposal" ? serializeDataset(result.proposal) : canonicalJson(result.report));
