@@ -9,6 +9,7 @@ import { locationAppearanceSchema, locationStyleSettingsSchema } from "../domain
 import { matchingRegions, type Region, type RegionFilters } from "../domain/regions";
 import { bindingCollection, type CollectionName, type StudioRecord } from "../domain/studio-data";
 import type { DataIssue } from "../domain/data-validation";
+import type { DiscoveryOwner } from "../domain/discovery";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
 import { RegionControls } from "../map/region-controls";
 import { regionFeatures } from "../map/region-features";
@@ -22,7 +23,7 @@ import {
 import { discoveryEntities, relationshipTarget } from "./record-discovery";
 import { DraftFeedback } from "./draft-feedback";
 import { EditorLinksContext, readEditorView, restoreEditorView, type EditorView } from "./editor-view";
-import { EditorialState, focusEditorIssue } from "./editor-section";
+import { EditorialState, findEditorField, focusEditorIssue } from "./editor-section";
 import type { LocationPreview } from "./location-editor";
 import { DrawnVertices } from "./location-geometry";
 import { createLocationForm, formGeometry, setMapCoordinate, type LocationForm, type MapTarget } from "./location-form";
@@ -54,6 +55,7 @@ const ExportPanel = dynamic(() => import("./draft-panel.tsx").then(module => mod
 const StyleEditor = dynamic(() => import("./style-editor.tsx").then(module => module.StyleEditor), { loading: editorLoading });
 const RecordInspector = dynamic(() => import("./record-inspector.tsx").then(module => module.RecordInspector), { loading: editorLoading });
 const EntityPicker = dynamic(() => import("./entity-picker.tsx").then(module => module.EntityPicker), { loading: editorLoading });
+const AdminDiscoveryPreview = dynamic(() => import("./discovery-preview.tsx").then(module => module.AdminDiscoveryPreview));
 const BulkRouteVisibility = dynamic(() => import("./editorial-panel.tsx").then(module => module.BulkRouteVisibility));
 const CompletenessPanel = dynamic(() => import("./editorial-panel.tsx").then(module => module.CompletenessPanel), { loading: editorLoading });
 const RegionList = dynamic(() => import("../map/region-list.tsx").then(module => module.RegionList), { loading: editorLoading });
@@ -397,17 +399,22 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
     function reveal() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const target = panel?.querySelector<HTMLElement>('[data-studio-related="' + CSS.escape(related!.key) + '"]');
+        const relation = panel?.querySelector<HTMLElement>('[data-studio-related="' + CSS.escape(related!.key) + '"]');
+        const record = related?.recordId && panel?.querySelector<HTMLElement>(`[data-studio-record="${CSS.escape(related.recordId)}"]`);
+        const scope = relation || record;
+        const target = scope && related?.fieldPath ? findEditorField(scope, related.fieldPath) : scope;
         if (!target || target === highlighted || target.closest("[hidden]")) return;
         if (target instanceof HTMLDetailsElement) target.open = true;
         for (let wrapper = target.parentElement; wrapper && wrapper !== panel; wrapper = wrapper.parentElement) {
           if (wrapper instanceof HTMLDetailsElement) wrapper.open = true;
         }
         target.classList.add("admin-related-target");
-        target.tabIndex = -1;
-        const scroll = target.closest<HTMLElement>(".admin-panel-body");
-        if (scroll) scroll.scrollBy(0, target.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 8);
-        target.focus({ preventScroll: true });
+        const control = 'input:not([disabled]), select:not([disabled]), textarea:not([disabled])';
+        const field = related?.fieldPath ? target.matches(control) ? target : target.querySelector<HTMLElement>(control) ?? target : target;
+        if (!field.matches(control)) field.tabIndex = -1;
+        const scroll = field.closest<HTMLElement>(".admin-panel-body");
+        if (scroll) scroll.scrollBy(0, field.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 8);
+        field.focus({ preventScroll: true });
         highlighted = target;
       });
     }
@@ -521,7 +528,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
     setRelatedFallback(undefined);
     const destination = relationshipTarget(entity, selected);
     if (destination) {
-      const target = { key: entity.key, legId: destination.legId, sharedId: destination.sharedId };
+      const target = { ...focus, key: entity.key, legId: destination.legId, sharedId: destination.sharedId };
       const parent = destination.parentKey ? byKey.get(destination.parentKey) : undefined;
       if (parent) chooseEntity(parent, undefined, target);
       else if (entity.collection === "settings") openMapTool("preview");
@@ -553,6 +560,20 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
       setStyleTab("labels");
     }
     openMapTool(entity.collection === "maps" ? "basemaps" : "styles");
+  }
+
+  function openDiscoveryOwner(owner: DiscoveryOwner, origin: HTMLButtonElement) {
+    const key = entityKey(owner.collection, owner.id);
+    const fieldPath = owner.field ? [owner.field, ...(owner.index === undefined ? [] : [owner.index])] : undefined;
+    const focus: RelatedRecordFocus = { key, fieldPath, recordId: owner.id };
+    const entity = byKey.get(key);
+    if (entity) chooseEntity(entity, origin, focus);
+    else if (activeEditor) {
+      resultOrigin.current = origin;
+      setSelectedResult(key);
+      setRelated(focus);
+      openInspector("selection");
+    }
   }
 
   function rememberEditorView(from?: HTMLElement) {
@@ -996,6 +1017,8 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
       <div className="admin-layout" ref={layoutRef} data-compact={compact} style={compact ? undefined : { gridTemplateColumns: columns }}>
         <WorkspacePanel id="admin-browser" title="السجلات" visible={browserVisible} onClose={closeBrowser}
           size={compact ? undefined : paneSize.browser}>
+          {dataset && <AdminDiscoveryPreview dataset={dataset} confirmed={state.confirmed} published={state.published}
+            locationForm={locationForm} regionForm={regionForm} routeForm={routeForm} workbench={workbench} onOwner={openDiscoveryOwner} />}
           <EntityPicker entities={entities} selected={selectedResult ?? selected} activeParent={selected} preferences={preferences}
             onAddLocation={dataset ? () => openLocation() : undefined} onAddRegion={dataset ? () => openRegion() : undefined}
             onAddRoute={dataset ? () => openRoute() : undefined} onSelect={chooseEntity} onRouteTools={() => openRouteTools()}

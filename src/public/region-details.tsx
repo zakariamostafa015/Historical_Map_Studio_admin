@@ -8,10 +8,11 @@ import type { StudioDataset } from "../domain/studio-data";
 import { regionName } from "../map/region-list";
 import { HistoricalEvidence } from "../shared/historical-evidence";
 
-export function RegionDetails({ match, dataset, filters, language, heading, onClose, onFocusBoundary, children }: {
+export function RegionDetails({ match, dataset, filters, language, heading, onClose, onFocusBoundary, children, period }: {
   match: RegionMatch; dataset: StudioDataset; filters: RegionFilters; language: "ar" | "en";
   heading: Ref<HTMLHeadingElement>; onClose: () => void; onFocusBoundary?: () => void;
   children?: ReactNode;
+  period?: boolean;
 }) {
   const { record, time, naming } = match;
   const titleId = useId();
@@ -42,11 +43,11 @@ export function RegionDetails({ match, dataset, filters, language, heading, onCl
   }
   return <section className="map-location-details" aria-labelledby={titleId}>
     <div className="map-location-actions">
-      <h2 id={titleId} ref={heading} tabIndex={-1}><bdi>{regionName(naming.name, language)}</bdi></h2>
+      <h2 id={titleId} ref={heading} tabIndex={-1}><bdi>{period && record.era ? regionName(record.era, language) : regionName(naming.name, language)}</bdi></h2>
       <button type="button" className="map-action" onClick={onClose}>إغلاق تفاصيل الإقليم</button>
     </div>
     <dl>
-      {naming.selected && <><dt>الاسم الأساسي</dt><dd><bdi>{regionName(record.name, language)}</bdi></dd></>}
+      {(naming.selected || period) && <><dt>الاسم الأساسي</dt><dd><bdi>{regionName(record.name, language)}</bdi></dd></>}
       {record.era && <><dt>العصر</dt><dd>{record.era.ar}</dd></>}
       <dt>الفترة المسجّلة</dt><dd>{historicalDateLabel(date)} · {dateCertainty[date.certainty]}</dd>
       {date.kind !== "unknown" && date.originalText && <><dt>نص المصدر</dt><dd dir="auto">{date.originalText}</dd></>}

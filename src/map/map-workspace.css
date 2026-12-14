@@ -556,14 +556,20 @@ body:has(> #workspace > .map-sheet) > #workspace,
 }
 
 @media (max-width: 639px) {
-  .atlas-panel[data-story-open="true"] { max-block-size: min(70dvh, calc(100% - .5rem)); }
-  .atlas-panel[data-story-open="true"] :is(.atlas-panel-scroll, .map-journey-summary) { padding-inline: min(var(--studio-space-3), 3vw); }
-  .atlas-panel[data-story-open="true"] .map-journey-summary dl { grid-template-columns: minmax(0, 1fr); }
-
-  .atlas-panel[data-history-open="true"] {
+  .atlas-panel[data-discovery-open="true"] {
     inset: .25rem;
     max-block-size: none;
   }
+  .atlas-panel[data-discovery-open="true"] .atlas-panel-header h2 { font-size: var(--studio-type-control); }
+  .atlas-panel[data-discovery-open="true"] :is(.atlas-panel-header, .atlas-panel-scroll, .atlas-discovery-panes) {
+    padding-inline: min(var(--studio-space-3), 3vw);
+  }
+  .atlas-discovery .atlas-discovery-panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-discovery-panes .map-action { white-space: normal; overflow-wrap: anywhere; }
+
+  .atlas-panel[data-story-open="true"] { max-block-size: min(70dvh, calc(100% - .5rem)); }
+  .atlas-panel[data-story-open="true"] :is(.atlas-panel-scroll, .map-journey-summary) { padding-inline: min(var(--studio-space-3), 3vw); }
+  .atlas-panel[data-story-open="true"] .map-journey-summary dl { grid-template-columns: minmax(0, 1fr); }
 
   .atlas-panel[data-history-open="true"] .map-location-details,
   .atlas-panel[data-history-open="true"] .map-location-details dl {

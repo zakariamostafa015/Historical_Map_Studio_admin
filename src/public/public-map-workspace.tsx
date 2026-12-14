@@ -4,8 +4,8 @@ import { Calendar, Layers, Search, X } from "lucide-react";
 
 import { Activity, lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { rasterByMode } from "../domain/appearance";
-import { comparisonFragment, comparisonHash, comparisonIdsFromHash, comparisonLimit, comparisonRoster } from "../domain/character-comparison";
-import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, validHistoricalYear, type HistoricalAnchor,
+import { comparisonLimit, comparisonRoster } from "../domain/character-comparison";
+import { historicalDateYears, historicalYearAnchor, historicalYearAtAnchor, matchingHistoricalYear, playbackYearAnchor, validHistoricalYear, type HistoricalAnchor,
   type HistoricalCalendar, type HistoricalYear } from "../domain/historical-year";
 import type { StudioDataset } from "../domain/studio-data";
 import type { HistoryLinks } from "../domain/history-links";
@@ -25,9 +25,13 @@ import { emptyRouteLines, routeFeatures } from "../map/route-features";
 import { TimelineControls, TimelineEventCards, timelineYearText } from "../map/timeline-view";
 import { JourneyControls, JourneyTimelineCards, useJourneyEnvironment } from "../map/journey-transport";
 import { createJourneyPlayback, type JourneyPlayback } from "../map/journey-playback";
-import { stableId, type Position } from "../domain/data-values";
+import type { Position } from "../domain/data-values";
+import { buildDiscoveryIndex, discoveryEntry, initialDiscoverySearch, type DiscoveryKind, type DiscoveryResult, type DiscoveryTarget } from "../domain/discovery";
 import { loadMapLibre } from "../map/studio-map";
-import { loadHistoryPanels, loadJourneyStory, loadLocationList, loadLocationPanels, loadRegionPanels } from "./load-public-panels";
+import { HistoricalEvidence, HistoricalEvidenceScope } from "../shared/historical-evidence";
+import { loadDiscoverySearch, loadHistoryPanels, loadJourneyStory, loadLocationList, loadLocationPanels, loadRegionPanels } from "./load-public-panels";
+import { atlasHash, parseAtlasHash, type AtlasLink } from "./atlas-links";
+import { useAtlasHistory } from "./use-atlas-history";
 
 const HistoryDirectory = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryDirectory })));
 const RouteDirectory = lazy(() => import("./route-browser.tsx").then(module => ({ default: module.RouteDirectory })));
@@ -40,6 +44,7 @@ const RegionDetails = lazy(() => loadRegionPanels().then(module => ({ default: m
 const RegionList = lazy(() => import("../map/region-list.tsx").then(module => ({ default: module.RegionList })));
 const JourneyStory = lazy(() => loadJourneyStory().then(module => ({ default: module.JourneyStory })));
 const OfflineMapStatus = lazy(() => import("./offline-map-status.tsx").then(module => ({ default: module.OfflineMapStatus })));
+const DiscoverySearch = lazy(() => loadDiscoverySearch().then(module => ({ default: module.DiscoverySearch })));
 const detailsLoading = <p role="status">جارٍ تحميل التفاصيل…</p>;
 
 const scopes = { locations: "المواقع", regions: "الأقاليم", events: "الأحداث", characters: "الشخصيات", routes: "المسارات" };
@@ -56,25 +61,21 @@ const noLocations: StudioDataset["collections"]["locations"] = [];
 const noRegions: StudioDataset["collections"]["regions"] = [];
 const noLabelStyles: StudioDataset["collections"]["label-styles"] = [];
 const noRegionMatches: RegionMatch[] = [];
-const characterFragment = "#character=";
-const familyFragment = "#family=";
 const comparisonSelection = { collection: "characters", comparison: true } satisfies HistorySelection;
+const scopeForTarget = {
+  place: "locations", region: "regions", period: "regions", family: "characters", character: "characters", event: "events", journey: "routes",
+} as const satisfies Record<DiscoveryKind, DiscoveryScope>;
+const focusAttributes = ["data-discovery-focus", "data-atlas-record-link", "data-comparison-target", "data-comparison-opener",
+  "data-family-profile", "data-family-opener", "data-character-opener"];
 
-function replaceProfileLink(selection?: HistorySelection, roster?: readonly string[]) {
-  const { hash, pathname, search } = window.location;
-  const next = roster ? comparisonHash(roster) : selection?.collection === "characters" && selection.id
-    ? (selection.family ? familyFragment : characterFragment) + selection.id : "";
-  if (next !== hash && (next || [characterFragment, familyFragment, comparisonFragment].some(prefix => hash.startsWith(prefix)))) {
-    window.history.replaceState(window.history.state, "", pathname + search + next);
-  }
+function historyTarget(selection?: HistorySelection): DiscoveryTarget | undefined {
+  if (!selection?.id) return;
+  const kind = selection.collection === "events" ? "event" : selection.collection === "routes" ? "journey" : selection.family ? "family" : "character";
+  return { kind, id: selection.id, claim: selection.claim };
 }
 
-function profileFromLink() {
-  const hash = window.location.hash;
-  const family = hash.startsWith(familyFragment);
-  if (!family && !hash.startsWith(characterFragment)) return undefined;
-  const id = stableId.safeParse(hash.slice((family ? familyFragment : characterFragment).length));
-  return { collection: "characters", id: id.success ? id.data : "", ...(family && { family: true }) } satisfies HistorySelection;
+function evidenceTarget(target: DiscoveryTarget): DiscoveryTarget {
+  return target.kind === "family" && !target.claim ? { kind: "character", id: target.id } : target;
 }
 
 function useMapHistoryHighlights(dataset: StudioDataset | null | undefined, mapRoutes: Parameters<typeof routeFeatures>[1],
@@ -118,12 +119,27 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const [regionLanguage, setRegionLanguage] = useState<"ar" | "en">("ar");
   const [panel, setPanel] = useState<AtlasPanel>();
   const [scope, setScope] = useState<DiscoveryScope>("locations");
+  const [discoverySearch, setDiscoverySearch] = useState(initialDiscoverySearch);
+  const [resultsOnly, setResultsOnly] = useState(false);
+  const [periodDetail, setPeriodDetail] = useState(false);
+  const [citation, setCitation] = useState<string>();
+  const [unavailable, setUnavailable] = useState<DiscoveryKind>();
   const [discoveryUsed, setDiscoveryUsed] = useState(false);
   const [storyUsed, setStoryUsed] = useState(false);
+  const detailsIndex = useMemo(() => publication && discoveryUsed && buildDiscoveryIndex({ dataset: publication.dataset,
+    revision: publication.revision, scope: "published" }), [publication, discoveryUsed]);
   const stage = useRef<HTMLDivElement>(null);
   const panelHeading = useRef<HTMLHeadingElement>(null);
   const panelOrigin = useRef<HTMLElement | null>(null);
   const directory = useRef<HTMLDivElement>(null);
+  const searchNeedsFocus = useRef(false);
+  const mountDiscoveryInput = useCallback((input: HTMLInputElement | null) => {
+    if (!input || !searchNeedsFocus.current || !input.getClientRects().length) return;
+    searchNeedsFocus.current = false;
+    input.focus({ preventScroll: true });
+  }, []);
+  const detailScroll = useRef<HTMLDivElement>(null);
+  const evidenceHeading = useRef<HTMLHeadingElement>(null);
   const panelId = useId();
   const [regionId, setRegionId] = useState<string>();
   const [linkedRegion, setLinkedRegion] = useState(false);
@@ -236,28 +252,102 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     return () => request.abort();
   }, [reader, snapshotAttempt, localDemoOrigin]);
 
-  useEffect(() => {
-    function openHistoryLink() {
-      const linkedIds = comparisonIdsFromHash(window.location.hash);
-      const selection = linkedIds ? comparisonSelection : profileFromLink();
-      if (!selection) return;
-      if (linkedIds) setRosterIds(linkedIds);
-      historyOrigin.current = null;
-      historyOriginPanel.current = undefined;
-      profileReturn.current = undefined;
-      comparisonReturn.current = null;
-      setScope("characters");
-      setSelectedId(undefined);
-      setRegionId(undefined);
-      setRegionChoices(undefined);
-      setHistory([selection]);
-      setDiscoveryUsed(true);
-      setPanel("discovery");
+  const address = useAtlasHistory(!!publication, captureNavigation, restoreNavigation, resolveAtlasLink);
+
+  function captureNavigation() {
+    const opener = document.activeElement instanceof HTMLElement && stage.current?.contains(document.activeElement) ? document.activeElement : null;
+    const attribute = focusAttributes.find(name => opener?.hasAttribute(name));
+    const selector = attribute && opener ? `[${attribute}="${CSS.escape(opener.getAttribute(attribute) ?? "")}"]` : undefined;
+    return { history, scope, panel, selectedId, regionId, regionChoices, linkedRegion, periodDetail, unavailable, citation, resultsOnly,
+      rosterIds, anchor, calendarChoice, modeChoice, era, facets, discoverySearch, opener, selector, revision: publication?.revision,
+      resultsScroll: directory.current?.scrollTop, detailsScroll: detailScroll.current?.scrollTop };
+  }
+
+  function restoreNavigation(previous: ReturnType<typeof captureNavigation>) {
+    playback?.pause();
+    setHistory(previous.history);
+    setPanel(previous.panel);
+    setScope(previous.scope);
+    setSelectedId(previous.selectedId);
+    setRegionId(previous.regionId);
+    setRegionChoices(previous.regionChoices);
+    setLinkedRegion(previous.linkedRegion);
+    setPeriodDetail(previous.periodDetail);
+    setUnavailable(previous.unavailable);
+    setCitation(previous.citation);
+    if (previous.history.some(record => record.comparison)) setRosterIds(previous.rosterIds);
+    setAnchor(previous.anchor);
+    setCalendarChoice(previous.calendarChoice);
+    setModeChoice(previous.modeChoice);
+    setEra(previous.era);
+    setFacets(previous.facets);
+    setDiscoverySearch(previous.discoverySearch);
+    setResultsOnly(previous.resultsOnly);
+    if (previous.panel === "discovery") setDiscoveryUsed(true);
+    if (previous.revision !== publication?.revision) resolveAtlasLink(window.location.hash);
+    requestAnimationFrame(() => {
+      if (directory.current) directory.current.scrollTop = previous.resultsScroll ?? 0;
+      if (detailScroll.current) detailScroll.current.scrollTop = previous.detailsScroll ?? 0;
+      const visible = (element: HTMLElement | null) => element?.isConnected && element.getClientRects().length;
+      const matches = previous.selector && stage.current?.querySelectorAll<HTMLElement>(previous.selector);
+      const opener = visible(previous.opener) ? previous.opener : matches ? Array.from(matches).find(visible) : undefined;
+      const heading = previous.citation ? evidenceHeading.current : previous.selectedId ? detailsHeading.current
+        : previous.regionId ? regionHeading.current : previous.history.length ? historyHeading.current : undefined;
+      const target = opener ?? (previous.panel === "discovery" ? heading ?? directory.current?.querySelector<HTMLElement>("input[type=search]")
+        : previous.panel ? panelHeading.current : mapCanvas() ?? document.querySelector<HTMLElement>(".atlas-search"));
+      target?.focus({ preventScroll: true });
+    });
+  }
+
+  function clearRecord() {
+    setSelectedId(undefined);
+    setRegionId(undefined);
+    setRegionChoices(undefined);
+    setLinkedRegion(false);
+    setPeriodDetail(false);
+    setHistory([]);
+    setCitation(undefined);
+    setUnavailable(undefined);
+    setResultsOnly(false);
+  }
+
+  function resolveAtlasLink(hash: string) {
+    const parsed = parseAtlasHash(hash);
+    if (!parsed || !publication) {
+      if (!hash) clearRecord();
+      return;
     }
-    const frame = requestAnimationFrame(openHistoryLink);
-    window.addEventListener("hashchange", openHistoryLink);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", openHistoryLink); };
-  }, []);
+    clearRecord();
+    playback?.pause();
+    if ("roster" in parsed) {
+      openDiscovery("characters", false);
+      setRosterIds(parsed.roster);
+      setHistory([comparisonSelection]);
+      return;
+    }
+    const kind = "unavailable" in parsed ? parsed.unavailable : parsed.target.kind;
+    openDiscovery(scopeForTarget[kind], false);
+    if ("unavailable" in parsed) { setUnavailable(kind); return; }
+    const { target } = parsed;
+    const index = detailsIndex || buildDiscoveryIndex({ dataset: publication.dataset, revision: publication.revision, scope: "published" });
+    const entry = discoveryEntry(index, evidenceTarget(target));
+    if (!entry || (target.citation && (!entry.citations.has(target.citation) ||
+      !publication.dataset.collections.citations.some(row => row.id === target.citation)))) {
+      setUnavailable(kind);
+      return;
+    }
+    selectLinkedTarget(target);
+  }
+
+  function selectLinkedTarget(target: AtlasLink) {
+    if (target.kind === "place") setSelectedId(target.id);
+    else if (target.kind === "region" || target.kind === "period") {
+      setRegionId(target.id);
+      setPeriodDetail(target.kind === "period");
+    } else setHistory([{ collection: scopeForTarget[target.kind], id: target.id,
+      ...(target.kind === "family" && { family: true, claim: target.claim }) }]);
+    setCitation(target.citation);
+  }
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !dataset || !terrainSettled) return;
@@ -289,6 +379,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   }
 
   function closePanel() {
+    searchNeedsFocus.current = false;
     setPanel(undefined);
     returnTo(panelOrigin.current);
   }
@@ -299,12 +390,16 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       return;
     }
     panelOrigin.current = event.currentTarget;
-    if (next === "discovery") setDiscoveryUsed(true);
+    if (next === "discovery") {
+      searchNeedsFocus.current = !browsingDetails || resultsOnly;
+      setDiscoveryUsed(true);
+    } else searchNeedsFocus.current = false;
     if (next === "story") setStoryUsed(true);
     setPanel(next);
     requestAnimationFrame(() => {
-      const search = next === "discovery" ? directory.current?.querySelector<HTMLInputElement>('input[type="search"]') : null;
-      (search?.getClientRects().length ? search : panelHeading.current)?.focus({ preventScroll: true });
+      const search = next === "discovery" ? directory.current?.querySelector<HTMLInputElement>("[data-discovery-focus=search]") : null;
+      if (search?.getClientRects().length) mountDiscoveryInput(search);
+      else panelHeading.current?.focus({ preventScroll: true });
     });
   }
 
@@ -317,14 +412,12 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
 
   function chooseLocationChoices() {
     openDiscovery("locations");
-    setSelectedId(undefined);
-    setRegionId(undefined);
-    setRegionChoices(undefined);
-    setHistory([]);
-    replaceProfileLink();
+    clearRecord();
+    address.replace("");
   }
 
   function choose(id: string, fromHistory = false) {
+    address.visit(atlasHash({ kind: "place", id }));
     playback?.pause();
     const fromAnotherPanel = panel !== "discovery";
     if (!selectedId || fromAnotherPanel) focusOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -334,19 +427,26 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setRegionId(undefined);
     setLinkedRegion(false);
     setRegionChoices(undefined);
-    if (!fromHistory || fromAnotherPanel) { setHistory([]); replaceProfileLink(); }
+    if (!fromHistory || fromAnotherPanel) setHistory([]);
+    setCitation(undefined);
+    setUnavailable(undefined);
+    setResultsOnly(false);
     setFocus(undefined);
     setSelectedId(id);
     requestAnimationFrame(() => detailsHeading.current?.focus());
   }
 
   function chooseRegion(ids: string[] | "all", fromList = false) {
+    if (ids !== "all" && ids.length === 1) address.visit(atlasHash({ kind: "region", id: ids[0] }));
     playback?.pause();
     if (!fromList) openDiscovery("regions");
     detailOriginPanel.current = undefined;
     setSelectedId(undefined);
     setHistory([]);
-    replaceProfileLink();
+    setCitation(undefined);
+    setUnavailable(undefined);
+    setPeriodDetail(false);
+    setResultsOnly(false);
     setLinkedRegion(false);
     if (!regionId) regionOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (ids !== "all" && ids.length === 1) {
@@ -361,7 +461,11 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   }
 
   function closeRegion() {
+    if (regionId && address.back()) return;
     setRegionId(undefined);
+    setPeriodDetail(false);
+    setCitation(undefined);
+    address.replace("");
     setLinkedRegion(false);
     if (linkedRegion && (selected || historySelection)) {
       focusRecordOpener(regionReturn.current, selected ? detailsHeading : historyHeading);
@@ -374,7 +478,9 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   }
 
   function close() {
+    if (address.back()) return;
     setSelectedId(undefined);
+    setCitation(undefined);
     if (historySelection) {
       if (historySelection.comparison) focusComparisonReturn();
       else focusRecordOpener(placeReturn.current, historyHeading);
@@ -382,6 +488,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     }
     if (detailOriginPanel.current) setPanel(detailOriginPanel.current);
     detailOriginPanel.current = undefined;
+    address.replace("");
     returnTo(focusOrigin.current);
   }
 
@@ -400,7 +507,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
 
   function updateRoster(ids: string[]) {
     setRosterIds(ids);
-    replaceProfileLink(comparisonSelection, ids);
+    address.replace(atlasHash({ roster: ids }));
   }
 
   function openComparison(id?: string) {
@@ -408,12 +515,14 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     const ids = comparisonRoster(dataset.collections.characters, rosterIds).people.map(person => person.id);
     if (id && !ids.includes(id) && ids.length < comparisonLimit) ids.push(id);
     if (comparisonIndex >= 0) {
+      address.visit(atlasHash({ roster: ids }));
       setHistory(history.slice(0, comparisonIndex + 1));
       setSelectedId(undefined);
       setRegionId(undefined);
+      setCitation(undefined);
       focusHistory();
     } else {
-      chooseHistory(comparisonSelection);
+      chooseHistory(comparisonSelection, atlasHash({ roster: ids }));
     }
     updateRoster(ids);
   }
@@ -425,6 +534,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   }
 
   function browseRoutes(routeIds: string[]) {
+    address.visit(routeIds.length === 1 ? atlasHash({ kind: "journey", id: routeIds[0] }) : "", routeIds.length !== 1);
     playback?.pause();
     openDiscovery("routes");
     historyOrigin.current = mapCanvas() ?? null;
@@ -433,11 +543,15 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setRegionId(undefined);
     setRegionChoices(undefined);
     setHistory([{ collection: "routes", routeIds }, ...(routeIds.length === 1 ? [{ collection: "routes" as const, id: routeIds[0] }] : [])]);
-    replaceProfileLink();
+    setCitation(undefined);
+    setUnavailable(undefined);
     focusHistory();
   }
 
-  function chooseHistory(next: HistorySelection) {
+  function chooseHistory(next: HistorySelection, hash?: string) {
+    const target = historyTarget(next);
+    if (hash) address.visit(hash);
+    else if (target) address.visit(atlasHash(target));
     playback?.pause();
     const fromAnotherPanel = panel !== "discovery";
     if (!history.length || fromAnotherPanel || missingProfile) {
@@ -457,9 +571,10 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setLinkedRegion(false);
     setRegionChoices(undefined);
     setRouteFocus(undefined);
+    setCitation(undefined);
+    setUnavailable(undefined);
+    setResultsOnly(false);
     setHistory(previous => fromAnotherPanel || missingProfile ? [next] : [...previous.slice(-19), next]);
-    replaceProfileLink(next, !fromAnotherPanel && !missingProfile && comparisonIndex >= 0
-      ? comparisonRoster(dataset?.collections.characters ?? [], rosterIds).people.map(person => person.id) : undefined);
     focusHistory();
   }
 
@@ -486,7 +601,11 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     onChoose: chooseHistory,
     onPlace: id => choose(id, true),
     onRegion: id => {
+      address.visit(atlasHash({ kind: "region", id }));
       playback?.pause();
+      setPeriodDetail(false);
+      setCitation(undefined);
+      setUnavailable(undefined);
       regionReturn.current = activeOpener();
       regionOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       const fromAnotherPanel = panel !== "discovery";
@@ -519,8 +638,9 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       backInHistory();
       return;
     }
+    if (address.back()) return;
     setHistory([]);
-    replaceProfileLink();
+    address.replace("");
     if (restoreHistoryDetail(historySelection && historyReturns.current.get(historySelection))) return;
     if (historyOriginPanel.current) setPanel(historyOriginPanel.current);
     historyOriginPanel.current = undefined;
@@ -528,10 +648,12 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   }
 
   function backInHistory() {
+    if (address.back()) return;
     const next = history.slice(0, -1);
     setHistory(next);
-    replaceProfileLink(next.at(-1), next.some(entry => entry.comparison)
-      ? comparisonRoster(dataset?.collections.characters ?? [], rosterIds).people.map(person => person.id) : undefined);
+    const priorSelection = next.at(-1);
+    const target = historyTarget(priorSelection);
+    address.replace(priorSelection?.comparison ? atlasHash({ roster: rosterIds }) : target ? atlasHash(target) : "");
     const previous = historySelection && historyReturns.current.get(historySelection);
     if (restoreHistoryDetail(previous)) return;
     if (next.at(-1)?.comparison) focusComparisonReturn();
@@ -556,10 +678,11 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     } else focusHistory();
   }
 
-  const showOnMap = useCallback(() => {
+  function showOnMap() {
+    address.visit(window.location.hash, true);
     setPanel(undefined);
-    requestAnimationFrame(() => document.querySelector<HTMLElement>(".atlas-stage canvas.maplibregl-canvas")?.focus({ preventScroll: true }));
-  }, []);
+    returnTo(mapCanvas() ?? document.querySelector<HTMLElement>(".atlas-search"));
+  }
 
   const geometry = selected?.geometry;
   const locatable = geometry?.type === "Point" ? inLocationMap(geometry.coordinates)
@@ -574,14 +697,61 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       onChange: (enabled: boolean) => { playback?.reset(); setLocalDemo(enabled); } } : undefined,
   };
   const selectScope = (next: DiscoveryScope) => {
-    if (next === scope && !browsingDetails && !regionChoices) return;
+    if (next === scope && !browsingDetails && !regionChoices && !discoverySearch.query && !unavailable) return;
     setScope(next);
-    setSelectedId(undefined);
-    setRegionId(undefined);
-    setRegionChoices(undefined);
-    setHistory([]);
-    replaceProfileLink();
+    setDiscoverySearch({ ...discoverySearch, query: "", limit: initialDiscoverySearch.limit });
+    clearRecord();
+    address.replace("");
   };
+
+  function chooseDiscovery({ target }: DiscoveryResult) {
+    address.visit(atlasHash(target));
+    playback?.pause();
+    clearRecord();
+    openDiscovery(scopeForTarget[target.kind], false);
+    selectLinkedTarget(target);
+  }
+
+  const currentTarget: DiscoveryTarget | undefined = selectedRegion ? { kind: periodDetail ? "period" : "region", id: selectedRegion.record.id }
+    : selected ? { kind: "place", id: selected.id } : historyTarget(historySelection);
+  const evidenceIds = currentTarget && detailsIndex ? discoveryEntry(detailsIndex, evidenceTarget(currentTarget))?.citations : undefined;
+  function openCitation(id: string) {
+    if (!currentTarget) return;
+    address.visit(atlasHash({ ...currentTarget, citation: id }));
+    setCitation(id);
+    requestAnimationFrame(() => evidenceHeading.current?.focus());
+  }
+
+  function closeCitation() {
+    if (address.back()) return;
+    setCitation(undefined);
+    if (currentTarget) address.replace(atlasHash(currentTarget));
+    requestAnimationFrame(() => {
+      (selectedRegion ? regionHeading.current : selected ? detailsHeading.current : historyHeading.current)?.focus();
+    });
+  }
+
+  function goToEventYear() {
+    if (!eventYear) return;
+    address.visit(window.location.hash, true);
+    playback?.reset();
+    setAnchor({ day: historicalYearAnchor(eventYear), calendar: eventYear.calendar });
+    focusHistory();
+  }
+
+  const selectedEventDate = eventSelected ? links?.events.get(eventSelected)?.date : undefined;
+  const firstEventYear = selectedEventDate && year && matchingHistoricalYear(selectedEventDate, year) === "outside"
+    ? historicalDateYears(selectedEventDate, calendar)?.first : undefined;
+  const eventYear = firstEventYear && validHistoricalYear(firstEventYear) ? { year: firstEventYear, calendar } : undefined;
+
+  function switchDiscoveryPane(showResults: boolean) {
+    setResultsOnly(showResults);
+    requestAnimationFrame(() => {
+      const target = showResults ? directory.current?.querySelector<HTMLElement>("[data-discovery-focus=search]")
+        : citation ? evidenceHeading.current : selectedRegion ? regionHeading.current : selected ? detailsHeading.current : historyHeading.current;
+      (target ?? panelHeading.current)?.focus({ preventScroll: true });
+    });
+  }
 
   const toolbar = <div className="atlas-toolbar">
     <div className="atlas-title"><h1 id="map-title">{atlas?.title.ar ?? "معاينة الخريطة"}</h1>
@@ -627,6 +797,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
         {viewport}
         <div className="atlas-map-status">{snapshotError}{status}</div>
         <section className="atlas-panel studio-panel" id={panelId} aria-labelledby={panelId + "-title"} hidden={!panel}
+          data-discovery-open={panel === "discovery" || undefined}
           data-comparison-open={panel === "discovery" && historySelection?.comparison && !selected && !selectedRegion || undefined}
           data-story-open={panel === "story" || undefined}
           data-history-open={panel === "discovery" && !!(selected || selectedRegion || eventSelected) || undefined}>
@@ -637,15 +808,31 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
             </button>
           </header>
           {discoveryUsed && <div className="atlas-discovery" hidden={panel !== "discovery"}>
-            <div className="atlas-scopes" role="group" aria-label="نوع السجل" hidden={details}>
+            {details && <div className="atlas-discovery-panes" role="group" aria-label="عرض السجلات والخريطة">
+              <button type="button" className="map-action" aria-label={resultsOnly ? "عرض التفاصيل" : "نتائج البحث"}
+                onClick={() => switchDiscoveryPane(!resultsOnly)}>
+                {resultsOnly ? "التفاصيل" : "النتائج"}
+              </button>
+              <button type="button" className="map-action" aria-label="عرض الخريطة" onClick={showOnMap}>الخريطة</button>
+            </div>}
+            <div className="atlas-panel-scroll" ref={directory} hidden={details && !resultsOnly}>
+              {publication && <Suspense fallback={detailsLoading}>
+                <DiscoverySearch source={{ dataset: publication.dataset, revision: publication.revision, scope: "published" }}
+                  preparedIndex={detailsIndex || undefined}
+                  search={discoverySearch} onSearch={setDiscoverySearch} input={mountDiscoveryInput} year={year} onChoose={chooseDiscovery} />
+              </Suspense>}
+              <div className="atlas-scopes" role="group" aria-label="نوع السجل">
               {(Object.keys(scopes) as DiscoveryScope[]).map(name => <button key={name} type="button" className="map-action"
                 aria-pressed={scope === name} onClick={() => {
                   clearLocationChoices?.();
                   selectScope(name);
                 }}>{scopes[name]}</button>)}
               {dataset && <button type="button" className="map-action" onClick={() => openComparison()}>مقارنة الشخصيات</button>}
-            </div>
-            <div className="atlas-panel-scroll" ref={directory} hidden={details}>
+              </div>
+              {unavailable && <p role="status" className="studio-status">
+                {unavailable === "character" || unavailable === "family" ? "الشخصية المطلوبة غير متاحة في النسخة المنشورة." : "السجل أو الاستشهاد المطلوب غير متاح في النسخة المنشورة."}
+              </p>}
+              <div hidden={!!discoverySearch.query.trim() && !unavailable}>
               {scope === "locations" && locationDirectory}
               {dataset && timeline && scope === "regions" && <Suspense fallback={detailsLoading}>
                 <RegionList matches={matches} filters={filters} language={regionLanguage} onChoose={id => chooseRegion([id], true)} />
@@ -662,8 +849,18 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               {dataset && timeline && scope === "routes" && <Suspense fallback={detailsLoading}>
                 <RouteDirectory dataset={dataset} timeline={timeline} hasYear={!!year} onChoose={chooseHistory} />
               </Suspense>}
+              </div>
             </div>
-            <div className="atlas-panel-scroll" hidden={!details}>
+            <div className="atlas-panel-scroll" ref={detailScroll} hidden={!details || resultsOnly}>
+              {dataset && citation && <section className="map-location-details" aria-labelledby={panelId + "-citation"}>
+                <div className="map-location-actions">
+                  <h2 id={panelId + "-citation"} tabIndex={-1} ref={evidenceHeading}>الاستشهاد التاريخي</h2>
+                  <button type="button" className="map-action" onClick={closeCitation}>العودة من الاستشهاد</button>
+                </div>
+                <HistoricalEvidence ids={[citation]} dataset={dataset} exact />
+              </section>}
+              <HistoricalEvidenceScope ids={evidenceIds} onOpen={openCitation}>
+              <div hidden={!!citation}>
               {inChoices && <div hidden={browsingDetails}>{locationChoices}</div>}
               {regionChoices && <section hidden={browsingDetails} className="map-location-details" aria-label="اختيار إقليم تاريخي">
                 <div className="map-location-actions">
@@ -675,7 +872,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               </section>}
               {dataset && selectedRegion && <Suspense fallback={detailsLoading}>
                 <RegionDetails match={selectedRegion} dataset={dataset} filters={filteredRegion ? filters : {}}
-                language={regionLanguage} heading={mountRegionHeading} onClose={closeRegion} onFocusBoundary={regionGeometry ? () => {
+                language={regionLanguage} heading={mountRegionHeading} onClose={closeRegion} period={periodDetail} onFocusBoundary={regionGeometry ? () => {
                   const polygons = regionGeometry.type === "Polygon" ? [regionGeometry.coordinates] : regionGeometry.coordinates;
                   setRegionFocus({ points: polygons.flatMap(polygon => polygon[0]) });
                   showOnMap();
@@ -693,7 +890,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                 {links && <Suspense><LocationHistory id={selected.id} eventId={eventSelected} dataset={dataset} links={links} navigation={navigation} period={comparisonPeriod}
                   routes={mapRoutes.filter(route => index?.stopsByRoute.get(route.id)?.includes(selected.id))} /></Suspense>}
               </LocationDetails></Suspense>}
-              {dataset && links && timeline && historySelection && !missingProfile && !selected && !selectedRegion &&
+              {dataset && links && timeline && historySelection && !missingProfile && <div hidden={!!(selected || selectedRegion)}>
                 <Suspense fallback={detailsLoading}><HistoryPanel selection={historySelection}
                 dataset={dataset} links={links} heading={mountHistoryHeading} onClose={closeHistory}
                 timeline={timeline} period={comparisonPeriod} onFocusRoute={selectedRoutePoints.length ? () => {
@@ -702,10 +899,13 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                   showOnMap();
                 } : undefined}
                 onBack={history.length > 1 ? backInHistory : undefined}
-                onCompare={openComparison}
+                onCompare={openComparison} eventYearLabel={eventYear && timelineYearText(eventYear)}
+                onEventYear={goToEventYear}
                 comparison={comparisonIndex >= 0 && publication ? { ids: rosterIds, period: comparisonPeriod,
                   revision: publication.revision, onChange: updateRoster, onNavigate: openComparisonRecord } : undefined}
-                familyId={familyId} navigation={navigation} /></Suspense>}
+                familyId={familyId} navigation={navigation} /></Suspense></div>}
+              </div>
+              </HistoricalEvidenceScope>
             </div>
           </div>}
           <div className="atlas-panel-scroll" hidden={panel !== "period"}>

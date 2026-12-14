@@ -5,9 +5,11 @@ import { confidenceNames, historicalDateText } from "../domain/history-presentat
 import type { StudioDataset } from "../domain/studio-data";
 import { HistoricalEvidence } from "./historical-evidence";
 
-function ClaimEvidence({ claim, index, dataset }: { claim: RelationshipClaim; index: GenealogyIndex; dataset: StudioDataset }) {
+function ClaimEvidence({ claim, index, dataset, highlight }: {
+  claim: RelationshipClaim; index: GenealogyIndex; dataset: StudioDataset; highlight?: boolean;
+}) {
   const name = claim.kind === "spouse" ? "زواج" : claim.parentRole === "father" ? "أب" : claim.parentRole === "mother" ? "أم" : "والد";
-  return <details className="map-history-claims family-evidence">
+  return <details className="map-history-claims family-evidence" open={highlight}>
     <summary><bdi>{index.people.get(claim.fromPersonId)?.name.ar}</bdi> · {name} · <bdi>{index.people.get(claim.toPersonId)?.name.ar}</bdi></summary>
     <p>{confidenceNames[claim.confidence]}{claim.validDuring && <> · <bdi>{historicalDateText(claim.validDuring)}</bdi></>}</p>
     {claim.originalText && <blockquote dir="auto">{claim.originalText}</blockquote>}
@@ -15,8 +17,8 @@ function ClaimEvidence({ claim, index, dataset }: { claim: RelationshipClaim; in
   </details>;
 }
 
-export function FamilyExplorer({ dataset, personId, onProfile }: {
-  dataset: StudioDataset; personId: string; onProfile?: (id: string) => void;
+export function FamilyExplorer({ dataset, personId, onProfile, claimId }: {
+  dataset: StudioDataset; personId: string; onProfile?: (id: string) => void; claimId?: string;
 }) {
   const index = useMemo(() => genealogyIndex(dataset), [dataset]);
   const [direction, setDirection] = useState<"ancestors" | "descendants">("ancestors");
@@ -31,6 +33,7 @@ export function FamilyExplorer({ dataset, personId, onProfile }: {
   const expanded = expansion?.key === viewKey ? expansion.ids : new Set([root]);
   const rows = visibleFamily(index, root, direction, expanded);
   const subjectClaims = index.claims.get(personId) ?? [];
+  const selectedClaim = subjectClaims.find(claim => claim.id === claimId);
   const spouses = subjectClaims.filter(claim => claim.kind === "spouse" && claim.confidence === "documented");
   const uncertain = new Map<string, RelationshipClaim>();
   for (const claim of subjectClaims) {
@@ -55,6 +58,7 @@ export function FamilyExplorer({ dataset, personId, onProfile }: {
   if (!index.people.has(personId)) return <p role="status">الشخصية غير متاحة في هذه النسخة.</p>;
 
   return <section className="family-explorer" aria-label="شجرة القرابة">
+    {selectedClaim && <ClaimEvidence claim={selectedClaim} index={index} dataset={dataset} highlight />}
     {subjectClaims.length === 0 ? <p role="status">لا توجد روابط قرابة موثقة في سجل الشخصية.</p> : <>
       <div className="family-controls">
         <label>اتجاه الشجرة<select aria-label="اتجاه الشجرة" value={direction}

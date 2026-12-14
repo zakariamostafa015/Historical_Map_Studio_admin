@@ -3,7 +3,7 @@ import type { DataIssue } from "../domain/data-validation";
 import type { StudioRecord } from "../domain/studio-data";
 import { editorialLabels } from "./admin-entities";
 
-export type RelatedRecordFocus = { key: string; legId?: string; sharedId?: string };
+export type RelatedRecordFocus = { key: string; legId?: string; sharedId?: string; fieldPath?: DataIssue["path"]; recordId?: string };
 
 const SectionGroup = createContext<string | undefined>(undefined);
 
@@ -139,15 +139,20 @@ export function editorIssueLabel(issue: DataIssue) {
   return "راجع قيمة الحقل المحدّد.";
 }
 
-export function focusEditorIssue(panel: HTMLElement, issue: DataIssue) {
-  const record = issue.recordId && panel.querySelector<HTMLElement>(`[data-studio-record="${CSS.escape(issue.recordId)}"]`);
-  const scope = record || panel;
+export function findEditorField(scope: HTMLElement, path: DataIssue["path"]) {
   let field: HTMLElement = scope;
-  const selectors = issue.path.map(key => typeof key === "number" ? `[data-studio-index="${key}"]`
+  const selectors = path.map(key => typeof key === "number" ? `[data-studio-index="${key}"]`
     : `[data-studio-field~="${CSS.escape(key)}"]`);
   for (const selector of selectors) {
     field = field.querySelector<HTMLElement>(selector) ?? field;
   }
+  return field;
+}
+
+export function focusEditorIssue(panel: HTMLElement, issue: DataIssue) {
+  const record = issue.recordId && panel.querySelector<HTMLElement>(`[data-studio-record="${CSS.escape(issue.recordId)}"]`);
+  const scope = record || panel;
+  let field = findEditorField(scope, issue.path);
   if (field === scope) {
     if (!record) return false;
     field = scope.querySelector<HTMLElement>("h3, legend, summary") ?? scope;

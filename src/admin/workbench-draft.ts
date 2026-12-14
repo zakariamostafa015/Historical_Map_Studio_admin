@@ -50,3 +50,36 @@ export function createWorkbenchEdit(target: WorkbenchTarget, dataset: StudioData
   const draft = createDraft(target, dataset);
   return { target, draft, title: workbenchRecordName(draft.record), replacement: false, relinks: [], dirty: false, error: "" };
 }
+
+function upsert<T extends StudioRecord>(rows: T[], record: T) {
+  return rows.some(row => row.id === record.id) ? rows.map(row => row.id === record.id ? record : row) : [...rows, record];
+}
+
+export function projectWorkbenchDraft(dataset: StudioDataset, draft: WorkbenchDraft) {
+  const next = structuredClone(dataset);
+  const rows = next.collections;
+  const id = draft.record.id;
+  switch (draft.collection) {
+    case "characters":
+      rows.characters = upsert(rows.characters, draft.record);
+      rows["person-locations"] = [...rows["person-locations"].filter(row => row.personId !== id),
+        ...draft.associations.map(row => ({ ...row, personId: id }))];
+      if (rows["relationship-claims"]) rows["relationship-claims"] = [
+        ...rows["relationship-claims"].filter(row => row.fromPersonId !== id && row.toPersonId !== id), ...draft.familyClaims,
+      ];
+      break;
+    case "events":
+      rows.events = upsert(rows.events, draft.record);
+      rows["event-participants"] = [...rows["event-participants"].filter(row => row.eventId !== id),
+        ...draft.participants.map(row => ({ ...row, eventId: id }))];
+      rows["event-locations"] = [...rows["event-locations"].filter(row => row.eventId !== id),
+        ...draft.locations.map(row => ({ ...row, eventId: id }))];
+      if (rows["event-relations"]) rows["event-relations"] = [...rows["event-relations"].filter(row => row.fromEventId !== id),
+        ...draft.related.map(row => ({ ...row, fromEventId: id }))];
+      break;
+    case "sources": rows.sources = upsert(rows.sources, draft.record); break;
+    case "citations": rows.citations = upsert(rows.citations, draft.record); break;
+    case "media": rows.media = upsert(rows.media, draft.record); break;
+  }
+  return next;
+}

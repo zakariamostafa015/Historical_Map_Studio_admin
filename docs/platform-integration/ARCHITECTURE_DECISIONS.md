@@ -27,4 +27,6 @@ The owner approved preparation, Studio as destination, Explorer read-only, full 
 
 **D16 · Approved 2026-12-14 for INT-07.** Use an independently cited v6 record for an event at a documented stop occurrence. The stable association points to the existing event and resolves within a specific ordered route segment. Use the existing editorial workflow, year clock and playback steps. [INT-07 phase contract](phases/phase-07.md)
 
+**D17 · Approved 2026-12-14 for INT-08.** Derive bilingual discovery from the published or explicitly selected Admin revision in memory. Atlas search defaults to all periods, offers a current-year filter and changes the year only on an explicit action. Stable record addresses identify the destination, and Atlas navigation retains the visit context in the current session. [INT-08 phase contract](phases/phase-08.md)
+
 Open decisions for the owner include pilot identity and evidence disposition and any future graph dependency. Decide content eligibility on evidence per wave. Physical extraction, changed basemaps/pins and production writes need separate proposals. [Acceptance checkpoint](ACCEPTANCE.md)

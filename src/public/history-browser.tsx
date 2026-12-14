@@ -17,7 +17,7 @@ import { loadComparisonPanel, loadFamilyPanel } from "./load-public-panels";
 type Event = StudioRecord<"events">;
 type Character = StudioRecord<"characters">;
 export type HistoryType = "characters" | "events" | "routes";
-export type HistorySelection = { collection: HistoryType; id?: string; routeIds?: string[]; family?: true; comparison?: true };
+export type HistorySelection = { collection: HistoryType; id?: string; routeIds?: string[]; family?: true; claim?: string; comparison?: true };
 export type HistoryNavigation = { onChoose: (selection: HistorySelection) => void; onPlace: (id: string) => void; onRegion: (id: string) => void };
 
 const names = { characters: "الشخصيات", events: "الأحداث", routes: "المسارات" };
@@ -85,11 +85,12 @@ function historyRecordLink(navigation: HistoryNavigation): HistoryRecordLink {
   };
 }
 
-export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, timeline, period, onFocusRoute, familyId,
+export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, timeline, period, onFocusRoute, familyId, eventYearLabel, onEventYear,
   onCompare, comparison }: {
   selection: HistorySelection; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
   heading: Ref<HTMLHeadingElement>; onBack?: () => void; onClose: () => void;
   timeline: TimelineView; period: HistoryPeriod; onFocusRoute?: () => void; familyId?: string;
+  eventYearLabel?: string; onEventYear?: () => void;
   onCompare: (id: string) => void;
   comparison?: { ids: readonly string[]; period: ComparisonPeriod; revision: number; onChange: (ids: string[]) => void;
     onNavigate: (collection: ComparisonLink, id: string) => void };
@@ -125,11 +126,14 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
       </Suspense>
     </div>}
     {familyId && <div hidden={!selection.family}><Suspense fallback={<p role="status">جارٍ تحميل شجرة القرابة…</p>}>
-      <FamilyExplorer key={familyId} personId={familyId} dataset={dataset}
+      <FamilyExplorer key={familyId} personId={familyId} dataset={dataset} claimId={selection.claim}
         onProfile={id => navigation.onChoose({ collection: "characters", id })} />
     </Suspense></div>}
     {selection.family || selection.comparison ? null : event ? <>
       {!eventMatch && !eventUndated && <p>هذا الحدث خارج نتائج العرض الحالي.</p>}
+      {eventYearLabel && <button type="button" className="map-action" data-discovery-focus="event-year" onClick={onEventYear}>
+        الانتقال إلى سنة الحدث <bdi>{eventYearLabel}</bdi>
+      </button>}
       {eventMatch?.estimated && <p>مطابقة السنة تقريبية في التقويم الآخر.</p>}
       <EventDetails record={event} dataset={dataset}>
         {!!eventRoutes.length && <section><h3>المسارات المرتبطة</h3><RouteList routes={eventRoutes} onChoose={navigation.onChoose} /></section>}

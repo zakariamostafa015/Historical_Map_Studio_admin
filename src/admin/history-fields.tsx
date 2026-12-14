@@ -30,7 +30,7 @@ export function CharacterFields({ draft, dataset, onChange, onUpgrade }: {
     <LocalizedFields label="الاسم" value={record.name} onChange={name => update({ name })} />
     <fieldset className="admin-stack">
       <legend>الأسماء البديلة</legend>
-      {record.aliases.map((alias, index) => <div className="admin-stack" key={index}>
+      {record.aliases.map((alias, index) => <div className="admin-stack" key={index} data-studio-index={index}>
         <LocalizedFields label={"الاسم البديل " + (index + 1)} value={alias}
           onChange={name => update({ aliases: record.aliases.map((row, i) => i === index ? name : row) })} />
         <button type="button" className="admin-button" onClick={() =>

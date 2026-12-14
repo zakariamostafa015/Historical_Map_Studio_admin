@@ -402,3 +402,30 @@ dialog:is(.studio-panel, .admin-panel)::backdrop { background: var(--studio-scri
 .biography-citation { min-block-size: 2.75rem; padding-inline: .4rem; color: var(--color-link, #185f59); text-decoration: underline; }
 .biography-evidence { border: 1px solid var(--color-rule); padding: .5rem; margin-block: .25rem; }
 .biography-evidence:focus { outline: 2px solid var(--color-focus, #876522); outline-offset: 1px; }
+.studio-discovery {
+  display: grid;
+  gap: .5rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.studio-discovery label:first-child { display: grid; gap: .25rem; }
+.studio-discovery input[type="search"] {
+  inline-size: 100%; min-inline-size: 0; min-block-size: var(--studio-target);
+  padding-inline: var(--studio-space-2); border: 1px solid var(--studio-boundary);
+  border-radius: var(--studio-radius-control); background: var(--studio-surface);
+}
+.studio-discovery-year { display: flex; align-items: center; gap: .5rem; min-block-size: 44px; }
+.studio-discovery-results { display: grid; gap: .4rem; padding: 0; margin-block: .5rem; list-style: none; }
+.studio-discovery .studio-discovery-entry {
+  display: grid;
+  gap: .15rem;
+  justify-content: stretch;
+  inline-size: 100%;
+  min-inline-size: 0;
+  text-align: start;
+  white-space: normal;
+}
+.studio-discovery-entry > span, .studio-discovery-entry > small { color: var(--color-muted); }
+.atlas-discovery-panes { display: flex; flex-wrap: wrap; gap: .4rem; padding: .4rem var(--studio-space-3); }
+.atlas-discovery-panes .map-action { padding-inline: var(--studio-space-2); }

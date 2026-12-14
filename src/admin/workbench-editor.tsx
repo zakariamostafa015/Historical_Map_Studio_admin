@@ -19,42 +19,9 @@ import { TextField } from "./workbench-fields";
 import { workbenchLabels } from "./admin-entities";
 import { EditorSection, EditorSections, revealInvalidField } from "./editor-section";
 
-import { newMetadata, type CatalogDraft, type WorkbenchDraft, type WorkbenchEditState, type WorkbenchTarget } from "./workbench-draft";
+import { newMetadata, projectWorkbenchDraft, type CatalogDraft, type WorkbenchDraft, type WorkbenchEditState, type WorkbenchTarget } from "./workbench-draft";
 
 const FamilyExplorer = lazy(() => import("../shared/family-explorer.tsx").then(module => ({ default: module.FamilyExplorer })));
-
-function upsert<T extends StudioRecord>(rows: T[], record: T) {
-  return rows.some(row => row.id === record.id) ? rows.map(row => row.id === record.id ? record : row) : [...rows, record];
-}
-
-function updateDraft(dataset: StudioDataset, draft: WorkbenchDraft) {
-  const next = structuredClone(dataset);
-  const rows = next.collections;
-  const id = draft.record.id;
-  switch (draft.collection) {
-    case "characters":
-      rows.characters = upsert(rows.characters, draft.record);
-      rows["person-locations"] = [...rows["person-locations"].filter(row => row.personId !== id),
-        ...draft.associations.map(row => ({ ...row, personId: id }))];
-      if (rows["relationship-claims"]) rows["relationship-claims"] = [
-        ...rows["relationship-claims"].filter(row => row.fromPersonId !== id && row.toPersonId !== id), ...draft.familyClaims,
-      ];
-      break;
-    case "events":
-      rows.events = upsert(rows.events, draft.record);
-      rows["event-participants"] = [...rows["event-participants"].filter(row => row.eventId !== id),
-        ...draft.participants.map(row => ({ ...row, eventId: id }))];
-      rows["event-locations"] = [...rows["event-locations"].filter(row => row.eventId !== id),
-        ...draft.locations.map(row => ({ ...row, eventId: id }))];
-      if (rows["event-relations"]) rows["event-relations"] = [...rows["event-relations"].filter(row => row.fromEventId !== id),
-        ...draft.related.map(row => ({ ...row, fromEventId: id }))];
-      break;
-    case "sources": rows.sources = upsert(rows.sources, draft.record); break;
-    case "citations": rows.citations = upsert(rows.citations, draft.record); break;
-    case "media": rows.media = upsert(rows.media, draft.record); break;
-  }
-  return next;
-}
 
 function dependencies({ collections: rows }: StudioDataset, target: WorkbenchTarget) {
   const { collection, id } = target;
@@ -108,7 +75,7 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
   const [familyEndpoint, setFamilyEndpoint] = useState("");
   const profileId = draft.collection === "characters" && draft.record.id;
   const profileSnapshot = previewOpen && profileId ? adminMapPreview(previewMode, {
-    dataset: previewMode === "working" ? updateDraft(dataset, draft) : undefined, confirmed: state.confirmed, published: state.published,
+    dataset: previewMode === "working" ? projectWorkbenchDraft(dataset, draft) : undefined, confirmed: state.confirmed, published: state.published,
   }) : undefined;
   const previewDataset = profileSnapshot?.dataset;
   const previewProfile = previewDataset && profileId ? projectCharacter(previewDataset, profileId) : undefined;
@@ -151,7 +118,7 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
       setError("استخدم رابط HTTP أو HTTPS صالحًا.");
       return;
     }
-    const next = updateDraft(base, draft);
+    const next = projectWorkbenchDraft(base, draft);
     if (replacement && id && collection === "citations") {
       relinkCitation(next, id, record.id, useReview.uses.filter(use => relinks.includes(evidenceUsageKey(use))));
     }
@@ -237,9 +204,9 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
     {draft.collection === "events" && <AdminHistoryPreview subject="events" id={draft.record.id}
       relatedIds={[...draft.related.map(row => row.toEventId), ...(dataset.collections["event-relations"] ?? []).flatMap(row =>
         row.toEventId === draft.record.id ? [row.fromEventId] : row.fromEventId === draft.record.id ? [row.toEventId] : [])]}
-      working={() => updateDraft(dataset, draft)} confirmed={state.confirmed} published={state.published} />}
+      working={() => projectWorkbenchDraft(dataset, draft)} confirmed={state.confirmed} published={state.published} />}
     {(draft.collection === "characters" || draft.collection === "events") &&
-      <AdminComparisonPreview working={() => updateDraft(dataset, draft)} confirmed={state.confirmed} published={state.published}
+      <AdminComparisonPreview working={() => projectWorkbenchDraft(dataset, draft)} confirmed={state.confirmed} published={state.published}
         initialIds={draft.collection === "characters" ? [draft.record.id] : draft.participants.map(role => role.personId)} />}
     {id && !replacement && !copyRequired && <details className="admin-change" onToggle={event => setDeleting(event.currentTarget.open)}>
       <summary>حذف السجل</summary>

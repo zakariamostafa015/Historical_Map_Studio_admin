@@ -2,15 +2,15 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-07 · Ready for Manual PR. INT-00 through INT-06 accepted by the owner. |
-| Authorization | On 2026-12-14 the owner confirmed INT-06 PR acceptance and authorized INT-07 with independently cited stop associations. |
+| Phase and status | INT-08 · Ready for Manual PR. INT-00 through INT-07 accepted by the owner. |
+| Authorization | On 2026-12-14 the owner confirmed INT-07 PR acceptance and authorized implementation of the INT-08 plan. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | INT-07 adds reviewed event associations for documented journey stops. INT-08 through INT-11 require separate approval. |
-| Completed | INT-00 through INT-06 accepted. INT-07 engineering, production and disposable editorial verification passed. [Route parity audit](INT-07-JOURNEY-PARITY.md) · [INT-07 handoff](INT-07-REVIEW.md). |
-| Pending approval | Owner-managed INT-07 PR and phase acceptance. The historical pilot has separate identity, evidence and apply decisions. |
-| Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured 8.26 s and 7.51 s against the open 7 s target. Physical device, spoken Arabic assistive technology and future deployment prerequisites remain open. |
-| Next authorized action | Owner handles the INT-07 PR and phase acceptance. INT-08 requires separate authorization. |
-| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-07.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
+| Implementation | INT-08 adds shared snapshot discovery, Atlas links and return navigation, and revision-scoped Admin search previews. INT-09 through INT-11 require separate approval. |
+| Completed | INT-00 through INT-07 accepted. INT-08 engineering, production, browser and disposable editorial verification completed. [INT-08 handoff](INT-08-REVIEW.md). |
+| Pending approval | Owner-managed INT-08 PR and phase acceptance. The historical pilot has separate identity, evidence and apply decisions. |
+| Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured an 8.76 s median against the open 7 s target. Physical devices, spoken Arabic assistive technology and future deployment prerequisites remain open. |
+| Next authorized action | Owner handles the INT-08 PR and phase acceptance. INT-09 requires separate authorization. |
+| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-08.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
 
@@ -81,3 +81,11 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-14 | INT-07-V01 | All 98 tests, lint, typecheck, six data contracts and the production build passed. The strict boundary probe reported zero violations across 153 modules, all eight fixtures passed, and the integration audit reconciled 787 intake rows. |
 | 2026-12-14 | INT-07-V02 | Chromium verified the Atlas story and Admin owner links at all four RTL widths. The corrected stop relation at record revision 6 reached publication 8. Restore 9 returned the Atlas to the v1 baseline and kept the saved v6 draft at revision 5. |
 | 2026-12-14 | INT-07-H01 | Recorded production access, offline and packaged playback checks, 99 matching protected digests, and the six Admin receipts. Prepared the [manual PR handoff](INT-07-REVIEW.md). |
+| 2026-12-14 | INT-07 acceptance | Owner confirmed PR acceptance. |
+| 2026-12-14 | INT-08 approval | Owner authorized the proposed implementation. Atlas search defaults to all published periods, with an optional current-year filter and an explicit event-year action. |
+| 2026-12-14 | INT-08-T01 | Implemented the snapshot-scoped projection, bilingual ranking, term ownership and recorded date classifications. Focused regression checks follow. |
+| 2026-12-14 | INT-08-T02 | Wired shared search, explicit event-year navigation, addressable records and evidence, and browser and in-app return context into the Atlas. Keyboard and production checks follow. |
+| 2026-12-14 | INT-08-T03 | Added Admin search with Working, Saved Draft and Published revisions, citation previews and links to owning fields. Disposable editorial verification follows. |
+| 2026-12-14 | INT-08-V01 | All 102 tests passed, including normalization, overlapping calendars, unlocated records, stable fragments and snapshot isolation. The v1 seed and v1–v6 contracts validated. The strict boundary probe found zero findings in 159 modules and passed all eight fixtures. |
+| 2026-12-14 | INT-08-V02 | Chromium verified the visitor circuit and Admin owner focus at all four RTL widths, including 200% text at 320 px and a WebGL-disabled visit. The corrected alias at record revision 9 reached publication 11. Restore 12 recovered public revision 4 content and retained saved draft 8. |
+| 2026-12-14 | INT-08-H01 | Production passed public access, editor bundle isolation and offline search. Measured cold Atlas and first-result timing, matched 94 protected hashes, and recorded the six Admin receipts, screenshots and [manual PR notes](INT-08-REVIEW.md). |

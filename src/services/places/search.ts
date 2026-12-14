@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { localized, position, stableId, text, webUrl } from "../../domain/data-values";
+import { normalizeSearchText as normalizePlaceName } from "../../domain/search-text";
+
+export { normalizePlaceName };
 
 export const placeCategories = {
   city: "مدينة", cave: "غار", mountain: "جبل", well: "بئر", battlefield: "موقع معركة",
@@ -22,11 +25,6 @@ export type PlaceCandidate = z.infer<typeof candidateSchema>;
 export type PlaceQuery = { name: string; language?: "ar" | "en"; category?: string; limit?: number };
 export interface PlaceSearchProvider {
   search(query: PlaceQuery, signal?: AbortSignal): Promise<PlaceCandidate[]>;
-}
-
-export function normalizePlaceName(value: string): string {
-  return value.normalize("NFKD").toLowerCase().replace(/\p{M}|ـ/gu, "")
-    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
 export function createOfflinePlaceProvider(catalog: readonly PlaceCandidate[]): PlaceSearchProvider {

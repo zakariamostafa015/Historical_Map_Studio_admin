@@ -1,7 +1,17 @@
+import { createContext, useContext, type ReactNode } from "react";
 import { safeWebLink } from "../domain/narrative";
 import type { StudioDataset } from "../domain/studio-data";
 
+const HistoricalEvidenceNavigation = createContext<{ open: (id: string) => void; ids: ReadonlySet<string> } | undefined>(undefined);
+
+export function HistoricalEvidenceScope({ ids, onOpen, children }: {
+  ids?: ReadonlySet<string>; onOpen: (id: string) => void; children: ReactNode;
+}) {
+  return <HistoricalEvidenceNavigation.Provider value={ids ? { open: onOpen, ids } : undefined}>{children}</HistoricalEvidenceNavigation.Provider>;
+}
+
 export function HistoricalEvidence({ ids, dataset, exact = false }: { ids: string[]; dataset: StudioDataset; exact?: boolean }) {
+  const navigation = useContext(HistoricalEvidenceNavigation);
   const index = new Map(dataset.collections.citations.map(row => [row.id, row]));
   const citations = [...new Set(ids)].flatMap(id => index.get(id) ?? []);
   if (!citations.length) return <p>لا توجد استشهادات مسجّلة.</p>;
@@ -18,6 +28,8 @@ export function HistoricalEvidence({ ids, dataset, exact = false }: { ids: strin
       {exact && citation.claim.en && <p lang="en" dir="ltr">{citation.claim.en}</p>}
       {exact && citation.quote && <blockquote dir="auto">{citation.quote}</blockquote>}
       {source?.attribution && <small dir="auto">{source.attribution}</small>}
+      {navigation?.ids.has(citation.id) && <button type="button" className="map-action" data-discovery-focus={`citation:${citation.id}`}
+        onClick={() => navigation.open(citation.id)}>عرض نص الاستشهاد</button>}
     </li>;
   })}</ul>;
 }
