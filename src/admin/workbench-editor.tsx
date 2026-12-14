@@ -5,6 +5,7 @@ import { projectCharacter } from "../domain/character-profile";
 import { personClaims, relatedPerson } from "../domain/genealogy";
 import { CharacterProfileView } from "../shared/character-profile";
 import { adminMapPreview, type AdminPreviewMode } from "./admin-preview";
+import { AdminComparisonPreview } from "./comparison-preview";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { evidenceUses, evidenceUsageKey, relinkCitation, workbenchRecordName, type WorkbenchCollection } from "../domain/workbench";
 import { evidenceUseLabel } from "./evidence-label";
@@ -226,6 +227,9 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
         </section> : <p>الشخصية غير متاحة في هذه النسخة.</p>}
       </div>}
     </details>}
+    {(draft.collection === "characters" || draft.collection === "events") &&
+      <AdminComparisonPreview working={() => updateDraft(dataset, draft)} confirmed={state.confirmed} published={state.published}
+        initialIds={draft.collection === "characters" ? [draft.record.id] : draft.participants.map(role => role.personId)} />}
     {id && !replacement && !copyRequired && <details className="admin-change" onToggle={event => setDeleting(event.currentTarget.open)}>
       <summary>حذف السجل</summary>
       <div className="admin-stack">

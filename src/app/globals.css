@@ -25,6 +25,34 @@
 .family-evidence > summary { min-block-size: 2.75rem; align-content: center; cursor: pointer; }
 .family-evidence blockquote { border-inline-start: 2px solid var(--studio-line); padding-inline-start: .5rem; }
 
+.character-comparison { container-type: inline-size; display: grid; gap: 1rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.comparison-roster, .comparison-picker, .comparison-section, .comparison-records, .comparison-contributors { display: grid; gap: .5rem; min-inline-size: 0; }
+.comparison-roster-list { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.comparison-roster-list > li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding-inline: .4rem; }
+.comparison-picker label { display: grid; gap: .25rem; min-inline-size: 0; }
+.comparison-picker :is(input, select) {
+  inline-size: 100%; min-inline-size: 0; min-block-size: 2.75rem; padding-inline: .5rem;
+  border: 1px solid var(--studio-boundary); border-radius: .375rem; background: var(--studio-surface);
+}
+.comparison-picker button { justify-self: start; }
+.comparison-meta { color: var(--studio-muted); }
+.comparison-name { display: inline; }
+.comparison-name > span { display: inline-block; inline-size: .65em; block-size: .65em; border-radius: 50%; margin-inline-end: .3em; }
+.comparison-records, .comparison-contributors { list-style: none; margin: 0; padding: 0; }
+.comparison-records > li, .comparison-contributors > li {
+  min-inline-size: 0; padding: .5rem; border: 1px solid var(--studio-line); border-radius: .5rem;
+}
+.comparison-records > li { background: var(--studio-surface); }
+.comparison-contributors > li { background: var(--studio-canvas); }
+.comparison-records > li > :is(div, ul) { margin-block-start: .45rem; }
+.comparison-lineage { margin-block-start: .25rem; padding-inline-start: 1.25rem; }
+.comparison-evidence > summary { min-block-size: 2.75rem; align-content: center; cursor: pointer; }
+.comparison-evidence a { text-decoration: underline; }
+.comparison-section :is(h3, h4, h5) { font-weight: 600; }
+@container (min-width: 24rem) {
+  .comparison-contributors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @theme {
   --color-ink: #15392f;
   --color-muted: #52645a;

@@ -10,6 +10,8 @@ The owner accepted INT-02 and authorized INT-03 on 2026-12-13. The approved prof
 
 The owner accepted INT-03 and authorized INT-04 on 2026-12-13. The phase uses v4, keeps reviewed disputed alternatives in a public evidence disclosure, and uses the existing React and CSS stack. Historical pilot apply retains its separate gate. [INT-04 phase decisions](phases/phase-04.md)
 
+The owner accepted the INT-04 PR and authorized INT-05 on 2026-12-13. Public comparison and Admin preview use the same four-person limit and derive results from the canonical records in their selected snapshot. [INT-05 phase decisions](phases/phase-05.md)
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |

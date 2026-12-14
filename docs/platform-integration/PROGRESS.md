@@ -2,15 +2,15 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-04 · Ready for Manual PR. INT-00 through INT-03 accepted by the owner. |
-| Authorization | On 2026-12-13 the owner confirmed INT-03 PR acceptance and authorized the INT-04 plan. |
+| Phase and status | INT-05 · Ready for Manual PR. INT-00 through INT-04 accepted by the owner. |
+| Authorization | On 2026-12-13 the owner confirmed INT-04 PR acceptance and authorized the INT-05 plan. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | INT-04 authorized for the local engineering work, read-only historical rehearsal and synthetic disposable publication workflow. INT-05 through INT-11 require separate approval. |
-| Completed | INT-00 through INT-03 accepted. INT-04 engineering verified. [INT-04 review and evidence](INT-04-REVIEW.md). |
-| Pending approval | Owner-managed INT-04 PR and phase acceptance. The historical pilot has separate identity, evidence and apply decisions. |
+| Implementation | INT-05 authorized for derived comparison with a four-person roster and disposable editorial verification. INT-06 through INT-11 require separate approval. |
+| Completed | INT-00 through INT-04 accepted. INT-05 engineering and disposable editorial workflow verified. [INT-05 review and evidence](INT-05-REVIEW.md). |
+| Pending approval | Owner-managed INT-05 PR and phase acceptance. The historical pilot has separate identity, evidence and apply decisions. |
 | Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured 8.26 s and 7.51 s against the open 7 s target. Physical device, spoken Arabic assistive technology and future deployment prerequisites remain open. |
-| Next authorized action | Owner handles the INT-04 PR and reviews the pilot disposition. INT-05 requires separate authorization. |
-| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-04.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
+| Next authorized action | Owner handles the INT-05 PR and phase acceptance. INT-06 requires separate authorization. |
+| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-05.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
 
@@ -57,3 +57,11 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-13 | INT-04-V01 | All 85 application tests passed. Pinned lint, typecheck, v1–v4 validation, production build and strict boundary checks passed. Verified iterative traversal of 4,000 people and no differences across 97 protected paths. |
 | 2026-12-13 | INT-04-V02 | Chromium passed four RTL widths, 200% text at 320 px and the dispute view with WebGL disabled. Corrected claim revision 6 reached synthetic publication 13. Restore 14 returned the public view to v1 while keeping saved draft 6 on v4. Production public reads and offline family reopening passed. |
 | 2026-12-13 | INT-04-H01 | Prepared local PR notes, six Admin receipts, screenshots, performance measurements and reproducible commands. Historical apply is held for owner decisions. [INT-04 handoff](INT-04-REVIEW.md). |
+| 2026-12-13 | INT-04 acceptance | Owner confirmed PR acceptance. |
+| 2026-12-13 | INT-05 approval | Owner authorized the proposed four-person comparison, private previews and disposable editorial verification. |
+| 2026-12-13 | INT-05-T01 | Added the snapshot comparison projection and roster link parsing. Reused Studio timeline eligibility and documented lineage traversal. Focused regression checks follow. |
+| 2026-12-13 | INT-05-T02 | Wired the comparison into atlas discovery, profiles, family and contributor navigation. The same panel uses the active atlas year and supports shareable links. Browser checks follow. |
+| 2026-12-13 | INT-05-T03 | Added working, saved and published comparison previews in Characters, Events and Routes, with links to the owning records and exact contributor locators. Editorial verification follows. |
+| 2026-12-13 | INT-05-V01 | All 88 application tests passed. Pinned lint, typecheck, v1–v4 data validation, production build, strict dependency checks and the planning-package audit passed. |
+| 2026-12-13 | INT-05-V02 | Chromium passed all four RTL widths on both surfaces, phone reflow at 200% text, keyboard focus return, WebGL-disabled comparison, active year modes and production offline reopening. Corrected role revision 5 reached publication 7. Restore 8 returned the original public content and retained corrected draft 4. |
+| 2026-12-13 | INT-05-H01 | Matched 100 protected paths and SHA-256 hashes. Prepared manual PR notes, six Admin receipts and screenshots. [INT-05 handoff](INT-05-REVIEW.md). |

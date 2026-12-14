@@ -1,15 +1,10 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { parseHistoricalYear, stepHistoricalYear, validHistoricalYear, type HistoricalCalendar, type HistoricalYear,
   type HistoricalYearSpan } from "../domain/historical-year";
-import { categoryNames, confidenceNames, historicalDateText } from "../domain/history-presentation";
+import { categoryNames, confidenceNames, historicalDateText, timelineYearText } from "../domain/history-presentation";
 import type { TimelineFilters, TimelineMode, TimelineView } from "../domain/timeline";
 
-const yearNumber = new Intl.NumberFormat("ar", { numberingSystem: "arab", useGrouping: false });
-
-export function timelineYearText({ year, calendar }: HistoricalYear) {
-  const era = calendar === "hijri" ? (year < 0 ? "ق.هـ" : "هـ") : (year < 0 ? "ق.م" : "م");
-  return `${yearNumber.format(Math.abs(year))} ${era}`;
-}
+export { timelineYearText } from "../domain/history-presentation";
 
 type Facets = Pick<TimelineFilters, "personIds" | "category" | "routeConfidence">;
 

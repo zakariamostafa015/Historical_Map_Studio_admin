@@ -4,6 +4,7 @@ import { Calendar, Layers, Search, X } from "lucide-react";
 
 import { Activity, lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { rasterByMode } from "../domain/appearance";
+import { comparisonFragment, comparisonHash, comparisonIdsFromHash, comparisonLimit, comparisonRoster } from "../domain/character-comparison";
 import { historicalYearAnchor, historicalYearAtAnchor, playbackYearAnchor, validHistoricalYear, type HistoricalAnchor,
   type HistoricalCalendar, type HistoricalYear } from "../domain/historical-year";
 import type { StudioDataset } from "../domain/studio-data";
@@ -18,6 +19,7 @@ import { displayRegionBoundary, matchingRegions, regionEras, type RegionMatch } 
 import { RegionPeriodNotes } from "../map/region-controls";
 import { regionFeatures } from "../map/region-features";
 import type { HistoryNavigation, HistorySelection } from "./history-browser";
+import type { ComparisonLink } from "../shared/character-comparison";
 import { UndatedTimeline } from "./undated-timeline";
 import { emptyRouteLines, routeFeatures } from "../map/route-features";
 import { TimelineControls, TimelineEventCards, timelineYearText } from "../map/timeline-view";
@@ -54,11 +56,13 @@ const noLabelStyles: StudioDataset["collections"]["label-styles"] = [];
 const noRegionMatches: RegionMatch[] = [];
 const characterFragment = "#character=";
 const familyFragment = "#family=";
+const comparisonSelection = { collection: "characters", comparison: true } satisfies HistorySelection;
 
-function replaceProfileLink(selection?: HistorySelection) {
+function replaceProfileLink(selection?: HistorySelection, roster?: readonly string[]) {
   const { hash, pathname, search } = window.location;
-  const next = selection?.collection === "characters" && selection.id ? (selection.family ? familyFragment : characterFragment) + selection.id : "";
-  if (next !== hash && (next || hash.startsWith(characterFragment) || hash.startsWith(familyFragment))) {
+  const next = roster ? comparisonHash(roster) : selection?.collection === "characters" && selection.id
+    ? (selection.family ? familyFragment : characterFragment) + selection.id : "";
+  if (next !== hash && (next || [characterFragment, familyFragment, comparisonFragment].some(prefix => hash.startsWith(prefix)))) {
     window.history.replaceState(window.history.state, "", pathname + search + next);
   }
 }
@@ -93,7 +97,8 @@ function JourneyStorySlot({ playback, hidden, onEvent }: {
 }
 
 export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: PublishedReader; localDemoOrigin?: string }) {
-  const [dataset, setDataset] = useState<StudioDataset | null>();
+  const [publication, setPublication] = useState<Awaited<ReturnType<PublishedReader["readPublished"]>> | null>();
+  const dataset = publication === null ? null : publication?.dataset;
   const [snapshotAttempt, setSnapshotAttempt] = useState(0);
   const [snapshotFailed, setSnapshotFailed] = useState(false);
   const [terrainSettled, setTerrainSettled] = useState(false);
@@ -123,6 +128,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const [regionChoices, setRegionChoices] = useState<string[] | "all">();
   const [regionFocus, setRegionFocus] = useState<{ points: Position[] }>();
   const [history, setHistory] = useState<HistorySelection[]>([]);
+  const [rosterIds, setRosterIds] = useState<string[]>([]);
+  const comparisonReturn = useRef<string>(null);
   const detailsHeading = useRef<HTMLHeadingElement>(null);
   const regionHeading = useRef<HTMLHeadingElement>(null);
   const mountRegionHeading = useCallback((heading: HTMLHeadingElement | null) => {
@@ -158,6 +165,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     return projected && validHistoricalYear(projected.year) ? projected : undefined;
   }, [anchor, calendar]);
   const filters = useMemo(() => ({ ...facets, era, year }), [facets, era, year]);
+  const comparisonPeriod = useMemo(() => ({ year, mode, calendar }), [year, mode, calendar]);
   const index = useMemo(() => dataset && timelineIndex(dataset.collections), [dataset]);
   const timeline = useMemo(() => index && deriveTimeline(index, filters, mode, calendar), [index, filters, mode, calendar]);
   const mapRoutes = useMemo(() => timeline ? (year ? timeline.routes : [...timeline.routes, ...timeline.undatedRoutes])
@@ -183,6 +191,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const listed = regionChoices === "all" ? matches : matches.filter(({ record }) => regionChoices?.includes(record.id));
   const links = index?.links;
   const historySelection = history.at(-1);
+  const comparisonIndex = history.findIndex(entry => entry.comparison);
   let familyId: string | undefined;
   for (const entry of history) if (entry.family) familyId = entry.id;
   const missingProfile = !!links && historySelection?.collection === "characters" &&
@@ -202,13 +211,13 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     void loadMapLibre().catch(() => {});
     void reader.readPublished(request.signal).then(snapshot => {
       if (!request.signal.aborted) {
-        setDataset(snapshot.dataset);
+        setPublication(snapshot);
         setSnapshotFailed(false);
         setLocalEditor(process.env.NODE_ENV === "development" && window.location.origin === localDemoOrigin);
       }
     }, () => {
       if (!request.signal.aborted) {
-        setDataset(previous => previous ?? null);
+        setPublication(previous => previous ?? null);
         setSnapshotFailed(true);
       }
     });
@@ -216,13 +225,16 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   }, [reader, snapshotAttempt, localDemoOrigin]);
 
   useEffect(() => {
-    function openProfileLink() {
-      const selection = profileFromLink();
+    function openHistoryLink() {
+      const linkedIds = comparisonIdsFromHash(window.location.hash);
+      const selection = linkedIds ? comparisonSelection : profileFromLink();
       if (!selection) return;
+      if (linkedIds) setRosterIds(linkedIds);
       historyOrigin.current = null;
       historyOriginPanel.current = undefined;
       historyReturn.current = null;
       profileReturn.current = undefined;
+      comparisonReturn.current = null;
       setScope("characters");
       setSelectedId(undefined);
       setRegionId(undefined);
@@ -231,9 +243,9 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       setDiscoveryUsed(true);
       setPanel("discovery");
     }
-    const frame = requestAnimationFrame(openProfileLink);
-    window.addEventListener("hashchange", openProfileLink);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", openProfileLink); };
+    const frame = requestAnimationFrame(openHistoryLink);
+    window.addEventListener("hashchange", openHistoryLink);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", openHistoryLink); };
   }, []);
 
   useEffect(() => {
@@ -340,7 +352,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   function close() {
     setSelectedId(undefined);
     if (historySelection) {
-      requestAnimationFrame(() => historyHeading.current?.focus());
+      if (historySelection.comparison) focusComparisonReturn();
+      else focusHistory();
       return;
     }
     if (detailOriginPanel.current) setPanel(detailOriginPanel.current);
@@ -350,6 +363,41 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
 
   function focusHistory() {
     requestAnimationFrame(() => historyHeading.current?.focus());
+  }
+
+  function focusComparisonReturn() {
+    const key = comparisonReturn.current;
+    comparisonReturn.current = null;
+    requestAnimationFrame(() => {
+      const opener = key && stage.current?.querySelector<HTMLElement>(`[data-comparison-target="${CSS.escape(key)}"]`);
+      (opener || historyHeading.current)?.focus();
+    });
+  }
+
+  function updateRoster(ids: string[]) {
+    setRosterIds(ids);
+    replaceProfileLink(comparisonSelection, ids);
+  }
+
+  function openComparison(id?: string) {
+    if (!dataset) return;
+    const ids = comparisonRoster(dataset.collections.characters, rosterIds).people.map(person => person.id);
+    if (id && !ids.includes(id) && ids.length < comparisonLimit) ids.push(id);
+    if (comparisonIndex >= 0) {
+      setHistory(history.slice(0, comparisonIndex + 1));
+      setSelectedId(undefined);
+      setRegionId(undefined);
+      focusHistory();
+    } else {
+      chooseHistory(comparisonSelection);
+    }
+    updateRoster(ids);
+  }
+
+  function openComparisonRecord(collection: ComparisonLink, id: string) {
+    comparisonReturn.current = collection + "/" + id;
+    if (collection === "locations") choose(id, true);
+    else chooseHistory({ collection, id });
   }
 
   function browseRoutes(routeIds: string[]) {
@@ -375,7 +423,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       historyReturn.current = fromAnotherPanel ? null : { placeId: selected?.id, regionId: selectedRegion?.record.id };
     }
     if (fromAnotherPanel) openDiscovery(next.collection, false);
-    if (next.collection === "characters") {
+    if (next.collection === "characters" && !next.comparison) {
       profileReturn.current = next.id;
       if (!historySelection && !selected && !selectedRegion) setScope("characters");
     }
@@ -384,7 +432,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setRegionChoices(undefined);
     setRouteFocus(undefined);
     setHistory(previous => fromAnotherPanel || missingProfile ? [next] : [...previous.slice(-19), next]);
-    replaceProfileLink(next);
+    replaceProfileLink(next, !fromAnotherPanel && !missingProfile && comparisonIndex >= 0
+      ? comparisonRoster(dataset?.collections.characters ?? [], rosterIds).people.map(person => person.id) : undefined);
     focusHistory();
   }
 
@@ -430,7 +479,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const relatedTimeline = year || era || facets.personIds || facets.category || facets.routeConfidence ? timeline || undefined : undefined;
 
   function closeHistory() {
-    if (historySelection?.family && history.length > 1) {
+    if ((historySelection?.family || historySelection?.comparison || comparisonIndex >= 0) && history.length > 1) {
       backInHistory();
       return;
     }
@@ -457,8 +506,15 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   function backInHistory() {
     const next = history.slice(0, -1);
     setHistory(next);
-    replaceProfileLink(next.at(-1));
-    if (historySelection?.family || next.at(-1)?.family) {
+    replaceProfileLink(next.at(-1), next.some(entry => entry.comparison)
+      ? comparisonRoster(dataset?.collections.characters ?? [], rosterIds).people.map(person => person.id) : undefined);
+    if (next.at(-1)?.comparison) focusComparisonReturn();
+    else if (historySelection?.comparison && next.at(-1)?.id) {
+      const origin = next.at(-1)?.family ? "family" : "profile";
+      requestAnimationFrame(() => {
+        (stage.current?.querySelector<HTMLElement>(`[data-comparison-opener="${origin}"]`) ?? historyHeading.current)?.focus({ preventScroll: true });
+      });
+    } else if (historySelection?.family || next.at(-1)?.family) {
       const selector = historySelection?.family ? "[data-family-opener]"
         : `[data-family-profile="${CSS.escape(historySelection?.id ?? "")}"]`;
       requestAnimationFrame(() => {
@@ -542,7 +598,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       <div className="atlas-stage" ref={stage}>
         {viewport}
         <div className="atlas-map-status">{snapshotError}{status}</div>
-        <section className="atlas-panel studio-panel" id={panelId} aria-labelledby={panelId + "-title"} hidden={!panel}>
+        <section className="atlas-panel studio-panel" id={panelId} aria-labelledby={panelId + "-title"} hidden={!panel}
+          data-comparison-open={panel === "discovery" && historySelection?.comparison && !selected && !selectedRegion || undefined}>
           <header className="atlas-panel-header">
             <h2 id={panelId + "-title"} ref={panelHeading} tabIndex={-1}>{panel && panelTitles[panel]}</h2>
             <button className="map-action studio-button-icon" type="button" onClick={closePanel} aria-label="إغلاق اللوحة" title="إغلاق اللوحة">
@@ -556,6 +613,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                   clearLocationChoices?.();
                   selectScope(name);
                 }}>{scopes[name]}</button>)}
+              {dataset && <button type="button" className="map-action" onClick={() => openComparison()}>مقارنة الشخصيات</button>}
             </div>
             <div className="atlas-panel-scroll" ref={directory} hidden={details}>
               {scope === "locations" && locationDirectory}
@@ -609,6 +667,9 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                   showOnMap();
                 } : undefined}
                 onBack={history.length > 1 ? backInHistory : undefined}
+                onCompare={openComparison}
+                comparison={comparisonIndex >= 0 && publication ? { ids: rosterIds, period: comparisonPeriod,
+                  revision: publication.revision, onChange: updateRoster, onNavigate: openComparisonRecord } : undefined}
                 familyId={familyId} navigation={navigation} /></Suspense>}
             </div>
           </div>}

@@ -21,4 +21,6 @@ The owner approved preparation, Studio as destination, Explorer read-only, full 
 
 **D13 · Approved 2026-12-13 for INT-04.** Author versioned genealogy claims in a v4 snapshot and keep v1–v3 readable. Only cited documented parentage contributes to lineage and inferred relatives. Reviewed alternatives appear in a separate public evidence disclosure. Keep legacy pilot mappings private until the owner resolves them. [INT-04 phase contract](phases/phase-04.md)
 
-Open decisions for the owner include pilot identity and evidence disposition, four-person default and any future graph dependency. Decide content eligibility on evidence per wave. Physical extraction, changed basemaps/pins and production writes need separate proposals. [Acceptance checkpoint](ACCEPTANCE.md)
+**D14 · Approved 2026-12-13 for INT-05.** Derive the four-person comparison from canonical event roles, place associations, journeys and documented genealogy in the selected snapshot. Use the existing timeline, published reader, owning editors and v1–v4 contracts. Keep roster selection in atlas navigation and the private preview session. [INT-05 phase contract](phases/phase-05.md)
+
+Open decisions for the owner include pilot identity and evidence disposition and any future graph dependency. Decide content eligibility on evidence per wave. Physical extraction, changed basemaps/pins and production writes need separate proposals. [Acceptance checkpoint](ACCEPTANCE.md)

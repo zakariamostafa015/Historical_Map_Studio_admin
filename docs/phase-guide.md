@@ -169,3 +169,9 @@ In the loopback editor, open **التصدير والاستيراد** and preview
 Use **معاينة الملف الشخصي** and **معاينة شجرة القرابة** to compare the working copy, saved draft and publication from either endpoint. Stage and save the edits, then submit their saved revisions in **المراجعة التحريرية**. Review removals separately. Publish the approved edits and use **استعادة النشر السابق** to restore the previous public revision when needed.
 
 In the atlas, open a published person and choose **فتح شجرة القرابة**. Switch between ancestors and descendants, expand branches or switch to the equivalent list. Open evidence on a relationship to see its exact locator. Reviewed alternatives appear under **الأقوال المتعارضة والعلاقات غير المؤكدة**. A direct family address uses `/#family=<character-id>`.
+
+## INT-05 — Compare historical characters
+
+1. Open **البحث في الأطلس → مقارنة الشخصيات**, or choose **قارن هذه الشخصية** from a profile or family view. Find someone by name or alias and choose **إضافة إلى المقارنة**. Select two to four people. The atlas address carries the selected IDs in order.
+2. Use **الخط الزمني والأقاليم** to change the comparison year or return to all recorded periods. Open a role, place association, journey or ancestry citation to see its claim and locator. Follow a record title to read its details, then return to the same roster. Undated associations remain available alongside dated records.
+3. In Admin, open a character, event or route and choose **معاينة مقارنة الشخصيات**. Keep the same roster while switching between Working, Saved Draft and Published. **فتح السجل المساهم** takes you to a contributor’s editor. To correct a claim, update its own field and evidence, save, and review the exact revision. Refresh the atlas after publishing or restoring a publication. [Comparison scope and verification](platform-integration/phases/phase-05.md)

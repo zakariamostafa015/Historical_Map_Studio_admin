@@ -1,6 +1,6 @@
 # INT-04 · Genealogy editor, public family tree and pilot
 
-**Ready for Manual PR on 2026-12-13.** The v4 contract, relationship editor, public family view, read-only historical dry run and disposable synthetic publication passed local verification. Historical apply requires separate authorization. [Review and evidence](../INT-04-REVIEW.md)
+**Accepted on 2026-12-13.** The owner accepted the engineering PR. Historical apply requires separate authorization. [Review and evidence](../INT-04-REVIEW.md)
 
 ## Entry, dependencies and scope
 

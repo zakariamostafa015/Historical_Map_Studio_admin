@@ -19,8 +19,9 @@ function knownDate(date?: HistoricalDate) {
   return date && date.certainty !== "unknown" ? date : undefined;
 }
 
-function timing(date: HistoricalDate | undefined, year: HistoricalYear | undefined, mode: TimelineMode, calendar: HistoricalCalendar) {
-  const years = date && historicalDateYears(date, calendar);
+export function timelineTiming(date: HistoricalDate | undefined, year: HistoricalYear | undefined, mode: TimelineMode, calendar: HistoricalCalendar) {
+  const known = knownDate(date);
+  const years = known && historicalDateYears(known, calendar);
   if (!years) return { time: "undated", estimated: false } as const;
   if (!year) return { time: "overview", estimated: false, years } as const;
   if (year.year < years.first || (year.year > years.last && mode === "year-snapshot")) return;
@@ -65,7 +66,7 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
   const matchesPerson = (id: string) => !selectedPeople || selectedPeople.has(id);
   const eraRegions = era ? new Set(collections.regions.filter(region => regionEraKey(region.era) === era).map(region => region.id)) : undefined;
   const matchesEra = (ids?: string[]) => !eraRegions || !!ids?.some(id => eraRegions.has(id));
-  const timeOf = (date?: HistoricalDate) => timing(knownDate(date), year, mode, calendar);
+  const timeOf = (date?: HistoricalDate) => timelineTiming(date, year, mode, calendar);
 
   function entries<T extends { id: string; date: HistoricalDate }>(records: T[], matches: (record: T) => boolean): TimelineEntry<T>[] {
     const seen = new Set<string>();

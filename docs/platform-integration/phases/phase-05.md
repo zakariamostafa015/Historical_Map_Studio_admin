@@ -1,10 +1,10 @@
 # INT-05 · Derived character comparison
 
-**Proposed.** Expose source-backed differences and shared events, places, journeys and ancestors for a selected roster.
+**Ready for Manual PR on 2026-12-13.** The comparison and disposable editorial workflow passed local verification. [Review and evidence](../INT-05-REVIEW.md)
 
 ## Entry, dependencies and scope
 
-INT-04 accepted, INT-05 approved and roster maximum confirmed. Four is the verified Explorer default.
+The approved public and Admin roster holds up to four canonical characters. Results require two available people.
 
 **Existing capability to reuse.** Explorer roster and grouping behavior, Studio event joins, genealogy paths, dates and citations.
 
@@ -12,9 +12,9 @@ INT-04 accepted, INT-05 approved and roster maximum confirmed. Four is the verif
 
 ## Implementation tasks
 
-- [ ] **INT-05-T01** Resolve and deduplicate selected IDs; compute shared event roles, dated/undated place groups, journeys and common ancestor paths.
-- [ ] **INT-05-T02** Integrate compare from profiles, family and map. Preserve roster on deep links and give a keyboard-accessible compact layout.
-- [ ] **INT-05-T03** Add a compare preview to the relevant owning editors. Show which cited source/relationship contributes to each displayed row.
+- [x] **INT-05-T01** Resolve and deduplicate selected IDs. Compute shared event roles, dated and undated place groups, journeys and common ancestor paths.
+- [x] **INT-05-T02** Integrate comparison from profiles, family and map. Preserve the roster on deep links and give it a keyboard-accessible compact layout.
+- [x] **INT-05-T03** Preview comparison in Characters, Events and Routes. Show the cited source or relationship behind each displayed claim.
 
 ## Admin, public and evidence requirements
 
@@ -26,11 +26,11 @@ Apply the [six required Admin capabilities](../EDITORIAL_INTEGRATION.md) to ever
 
 ## Verification, acceptance and manual PR
 
-- [ ] **INT-05-V01** Test cap/deduplication, missing subjects, tied ancestry, unknown dates and stable results under reordered view inputs.
-- [ ] **INT-05-V02** Follow a shared event from a comparison, edit its role in the disposable Admin and observe working, saved and published comparison versions. Capture phone and desktop evidence.
-- [ ] **INT-05-A01** Demonstrate the phase goal and both surface outcomes above. Attach test commands, results, revision IDs and manual evidence, including any unavailable environment.
-- [ ] **INT-05-A02** Trace each domain addition to management, validation, evidence, review, preview and publication in this phase. For a derived view or architecture-only change, demonstrate its owning editor and regression outcome. Record outstanding historical decisions.
-- [ ] **INT-05-H01** Update the tracker after each task. Prepare local PR notes and evidence for owner review. Record acceptance only upon the owner’s confirmation; obtain separate authorization before the next phase.
+- [x] **INT-05-V01** Test cap and deduplication, missing subjects, tied ancestry, unknown dates and stable results under reordered view inputs.
+- [x] **INT-05-V02** Follow a shared event from a comparison, edit its role in disposable Admin and observe all three preview versions. Capture phone and desktop evidence.
+- [x] **INT-05-A01** Provide commands, results, revisions, screenshots and coverage limits. [Local handoff](../INT-05-REVIEW.md)
+- [x] **INT-05-A02** Verify the existing owning editors and record management, validation, evidence, review, preview and publication. [Admin receipts](../INT-05-REVIEW.md#admin-capability-receipts)
+- [x] **INT-05-H01** Update the tracker and prepare the local PR handoff. Phase acceptance remains with the owner.
 
 ## Rollback, risks and non-goals
 

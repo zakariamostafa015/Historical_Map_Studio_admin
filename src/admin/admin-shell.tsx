@@ -1105,6 +1105,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
                 </div>)
               : routesVisible && dataset ? (routeForm ? <RouteEditor key={routeForm.route.id}
                 form={routeForm} dataset={dataset} related={related} choice={activeEditor?.routeChoice}
+                confirmed={state.confirmed} published={state.published}
                 onChooseLeg={choice => editors.update("routeChoice", choice)} saved={state.writable && !state.dirty ? state.confirmed?.dataset : undefined}
                 dirty={routeBuilder.dirty} disabled={state.busy || !!state.conflict}
                 onChange={next => { routeBuilder.edit(next); setPreview("working"); }} onMap={captureRoute} onStage={stageRoute} onReview={() => openInspector("changes")}

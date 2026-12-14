@@ -5,7 +5,9 @@ import { validateDataset } from "../domain/data-validation";
 import { illustrativeRouteWarning, routeIndex, routeInterpretationNames, type Route, type SharedLeg } from "../domain/routes";
 import { oceanAreas } from "../domain/route-water";
 import type { StudioDataset } from "../domain/studio-data";
+import type { StudioSnapshot } from "../services/studio/protocol";
 import { HistoricalEvidence } from "../shared/historical-evidence";
+import { AdminComparisonPreview } from "./comparison-preview";
 import { EditorSections, EditorSection, type RelatedRecordFocus } from "./editor-section";
 import { RouteImport } from "./route-import";
 import { LegFields, moveItem, optionalRouteText } from "./route-leg-fields";
@@ -13,11 +15,12 @@ import { assembleRoute, editSharedLeg, forkSegment, linkSharedLeg, mergeSegments
   reverseSegment, splitSegment, type RouteForm, type RouteMapTarget, type SharedLegForm } from "./route-form";
 import { ClaimChoices, ConfidenceField, LocalizedFields, OptionsField, ReferenceField, SourceDate } from "./workbench-fields";
 
-export function RouteEditor({ form, dataset, related, saved, onChange, onMap, onStage, onReview, onVariant, onDelete, onFit,
+export function RouteEditor({ form, dataset, related, saved, confirmed, published, onChange, onMap, onStage, onReview, onVariant, onDelete, onFit,
   onUndo, onRedo, disabled, dirty, choice, onChooseLeg }: {
   related?: RelatedRecordFocus;
   choice?: { id: string; related?: string }; onChooseLeg: (choice: { id: string; related?: string }) => void;
   form: RouteForm; dataset: StudioDataset; saved?: StudioDataset; disabled: boolean; dirty: boolean;
+  confirmed?: StudioSnapshot; published?: StudioSnapshot;
   onChange: (form: RouteForm) => void; onMap: (target: RouteMapTarget) => void; onStage: () => void;
   onReview: () => void;
   onVariant?: () => void; onDelete?: () => void; onFit?: () => void; onUndo?: () => void; onRedo?: () => void;
@@ -253,6 +256,8 @@ export function RouteEditor({ form, dataset, related, saved, onChange, onMap, on
     {exportError && <p role="alert" className="admin-field-error">{exportError}</p>}
     </EditorSection>
     </EditorSections>
+    <AdminComparisonPreview working={() => assembleRoute(dataset, form)} confirmed={confirmed} published={published}
+      initialIds={[route.personId]} />
     <div className="admin-actions admin-primary-actions">
       <button type="button" className="admin-button admin-primary" disabled={disabled} onClick={onStage}>إضافة المسار إلى مراجعة التغييرات</button>
     </div>

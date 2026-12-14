@@ -401,6 +401,9 @@ body:has(> #workspace > .map-sheet) > #workspace,
   background: var(--studio-surface);
   box-shadow: var(--studio-shadow-dialog);
 }
+@media (min-width: 960px) {
+  .atlas-panel[data-comparison-open="true"] { inline-size: min(34rem, 43%); }
+}
 
 .atlas-panel:not([hidden]), .atlas-discovery:not([hidden]) {
   display: flex;
@@ -542,6 +545,10 @@ body:has(> #workspace > .map-sheet) > #workspace,
     inset: auto .25rem .25rem;
     inline-size: auto;
     max-block-size: min(45dvh, calc(100% - 25dvh - 2.5rem));
+  }
+  .atlas-panel[data-comparison-open="true"] {
+    inset: .25rem;
+    max-block-size: none;
   }
 
   .atlas-stage .map-credit { inset: .5rem .5rem auto auto; }

@@ -202,11 +202,16 @@ export function reachableAncestors(index: GenealogyIndex, personId: string) {
 }
 
 export function closestCommonAncestors(index: GenealogyIndex, first: string, second: string) {
-  const left = lineageSearch(index, first);
-  const right = lineageSearch(index, second);
-  const candidates = [...left].flatMap(([id, entry]) => {
-    const other = right.get(id);
-    return other ? [{ id, max: Math.max(entry.distance, other.distance), sum: entry.distance + other.distance }] : [];
+  return closestRosterAncestors(index, [first, second]);
+}
+
+export function closestRosterAncestors(index: GenealogyIndex, subjects: readonly string[]) {
+  if (subjects.length < 2) return [];
+  const searches = subjects.map(id => lineageSearch(index, id));
+  const candidates = [...searches[0].keys()].flatMap(id => {
+    const distances = searches.flatMap(search => search.get(id)?.distance ?? []);
+    return distances.length === searches.length
+      ? [{ id, max: Math.max(...distances), sum: distances.reduce((total, distance) => total + distance, 0) }] : [];
   }).sort((a, b) => a.max - b.max || a.sum - b.sum || a.id.localeCompare(b.id, "en"));
   const nearest = candidates[0];
   if (!nearest) return [];
@@ -216,7 +221,7 @@ export function closestCommonAncestors(index: GenealogyIndex, first: string, sec
     return edges;
   }
   return candidates.filter(candidate => candidate.max === nearest.max && candidate.sum === nearest.sum)
-    .map(({ id }) => ({ id, paths: [path(id, left), path(id, right)] }));
+    .map(({ id }) => ({ id, paths: searches.map(search => path(id, search)) }));
 }
 
 export function recordedSiblings(index: GenealogyIndex, personId: string) {
