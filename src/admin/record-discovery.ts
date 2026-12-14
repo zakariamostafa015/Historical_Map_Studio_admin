@@ -4,7 +4,7 @@ import { adminSections, entityKey, listEntities, type Entity } from "./admin-ent
 
 export const collectionGroups = [
   { label: "السجلات التاريخية", collections: ["locations", "location-names", "regions", "characters", "relationship-claims", "person-locations",
-    "events", "event-participants", "event-locations", "routes", "route-segments", "shared-route-legs", "route-waypoints", "route-event-links"] },
+    "events", "event-participants", "event-locations", "event-relations", "routes", "route-segments", "shared-route-legs", "route-waypoints", "route-event-links"] },
   { label: "المصادر والوسائط", collections: ["sources", "citations", "media"] },
   { label: "الخريطة والمراجعة", collections: ["maps", "map-styles", "label-styles", "settings", "editorial-reviews"] },
 ] as const satisfies readonly { label: string; collections: readonly CollectionName[] }[];
@@ -15,6 +15,7 @@ export const collectionLabels = {
   characters: "الشخصيات", "person-locations": "ارتباطات الشخصيات بالمواقع",
   "relationship-claims": "ادعاءات القرابة",
   events: "الأحداث", "event-participants": "مشاركو الأحداث", "event-locations": "مواقع الأحداث",
+  "event-relations": "روابط الأحداث",
   routes: "المسارات", "route-segments": "مراحل المسارات", "shared-route-legs": "المراحل المشتركة",
   "route-waypoints": "رؤوس المسارات", "route-event-links": "الأحداث المرتبطة بالمسارات",
   sources: "المصادر", citations: "الاستشهادات", media: "الوسائط", "editorial-reviews": "المراجعات",
@@ -70,6 +71,9 @@ export function discoveryEntities(dataset: StudioDataset, changes: RecordDiff[],
       nameOf("characters", row.personId) ?? { ar: "مشارك في الحدث" }, { parentKey: entityKey("events", row.eventId) })),
     ...rows["event-locations"].map(row => related("event-locations", row,
       nameOf("locations", row.locationId) ?? { ar: "موقع الحدث" }, { parentKey: entityKey("events", row.eventId) })),
+    ...(rows["event-relations"] ?? []).map(row => related("event-relations", row, {
+      ar: [nameOf("events", row.fromEventId)?.ar, nameOf("events", row.toEventId)?.ar].filter(Boolean).join(" ← "),
+    }, { parentKey: entityKey("events", row.fromEventId) })),
     ...rows["person-locations"].map(row => related("person-locations", row,
       nameOf("locations", row.locationId) ?? { ar: "موقع مرتبط بالشخصية" }, { parentKey: entityKey("characters", row.personId) })),
     ...(rows["relationship-claims"] ?? []).map(row => related("relationship-claims", row, {

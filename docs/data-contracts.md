@@ -83,6 +83,12 @@ Each claim has two stable Studio character references, a kind, confidence, and c
 
 Only documented and cited parentage enters the ancestry index. Reviewed alternatives and other uncertain claims appear with separate evidence. An alternative group needs at least two distinct proposed parents with claim-specific citations before approval or publication. Saved claims may retain evidence gaps during review. Endpoint and evidence references participate in deletion protection. Replacing a locator uses the existing citation replacement and explicit relink workflow.
 
+### Version 5 event relations
+
+The [v5 snapshot contract](studio-data-v5.schema.json) adds a required `event-relations` array. Each row uses the standard record metadata and revision, `fromEventId`, `toEventId`, claim-specific `citationIds`, and optional `originalText`. Both endpoints must exist and differ. A directed pair occurs once. A reverse link is a separate claim and has its own evidence and review. Approval and publication require a citation with a specific locator. The editor reports dependencies at both endpoints and uses the existing citation replacement and deletion workflows.
+
+An explicit import preview upgrades a draft to v5 and initializes an empty collection. The packaged seed and v1–v4 snapshot formats stay readable. Older imports into v5 retain v5. Exports and restores follow the selected snapshot version. The Atlas and Admin share the same link and place history projections. A place's region period links come from its linked events' explicit `regionIds`.
+
 ## Route authoring and shared geometry
 
 Routes record movement context and claim citations for each character’s participation. `regionIds` links a route to dated region records for the era filter. A selected year uses the source calendar or an approximate cross-calendar overlap. Undated routes appear in a dedicated directory group and have no line on a selected-year map.

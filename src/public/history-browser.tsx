@@ -3,12 +3,13 @@ import type { ComparisonPeriod } from "../domain/character-comparison";
 import { projectCharacter } from "../domain/character-profile";
 import { personClaims } from "../domain/genealogy";
 import { relatedEvents, type HistoryLinks } from "../domain/history-links";
-import { confidenceNames, historicalDateText } from "../domain/history-presentation";
+import { historicalDateText } from "../domain/history-presentation";
 import { CharacterProfileView } from "../shared/character-profile";
 import type { ComparisonLink } from "../shared/character-comparison";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
-import { Claims, EventDetails, MediaDetails } from "../map/event-details";
+import { EventDetails, MediaDetails } from "../map/event-details";
 import type { TimelineView } from "../domain/timeline";
+import { EventHistoryConnections, PlaceHistoryList, type HistoryPeriod, type HistoryRecordLink } from "../shared/event-place-history";
 import { RouteDetails, RouteDirectory, RouteList } from "./route-browser";
 import { normalizePlaceName } from "../services/places/search";
 import { loadComparisonPanel, loadFamilyPanel } from "./load-public-panels";
@@ -25,7 +26,7 @@ const CharacterComparison = lazy(() => loadComparisonPanel().then(module => ({ d
 
 function EventList({ events, onChoose }: { events: Event[]; onChoose: HistoryNavigation["onChoose"] }) {
   return <ul className="map-history-list">{events.map(event => <li key={event.id}>
-    <button type="button" className="map-action" onClick={() => onChoose({ collection: "events", id: event.id })}>
+    <button type="button" className="map-action" data-atlas-record-link={`events:${event.id}`} onClick={() => onChoose({ collection: "events", id: event.id })}>
       <bdi>{event.title.ar}</bdi> <small><bdi>{historicalDateText(event.date)}</bdi></small>
     </button>
   </li>)}</ul>;
@@ -47,8 +48,9 @@ function CharacterList({ people, onChoose }: { people: Character[]; onChoose: Hi
   </li>)}</ul>;
 }
 
-export function HistoryDirectory({ collection, dataset, timeline, onChoose }: {
+export function HistoryDirectory({ collection, dataset, timeline, onChoose, sharedEvents }: {
   collection: Exclude<HistoryType, "routes">; dataset: StudioDataset; timeline: TimelineView; onChoose: HistoryNavigation["onChoose"];
+  sharedEvents?: { enabled: boolean; onChange: (enabled: boolean) => void };
 }) {
   const [query, setQuery] = useState("");
   const search = useDeferredValue(normalizePlaceName(query));
@@ -63,59 +65,31 @@ export function HistoryDirectory({ collection, dataset, timeline, onChoose }: {
     {!!results.length && <label>البحث في {names[collection]}
       <input type="search" dir="auto" value={query} onChange={event => setQuery(event.target.value)} />
     </label>}
-    {!events.length && !undatedEvents.length && !characters.length && <p>{results.length ? "لا توجد نتائج مطابقة." : "لا توجد سجلات منشورة في هذا القسم."}</p>}
+    {collection === "events" && sharedEvents && <label className="map-action">
+      <input type="checkbox" checked={sharedEvents.enabled} onChange={event => sharedEvents.onChange(event.target.checked)} />
+      الأحداث المشتركة فقط
+    </label>}
+    {!events.length && !undatedEvents.length && !characters.length && <p role="status">{results.length ? "لا توجد نتائج مطابقة." : "لا توجد سجلات منشورة في هذا القسم."}</p>}
     {events.length > 0 && <EventList events={events} onChoose={onChoose} />}
     {undatedEvents.length > 0 && <section><h3>أحداث غير مؤرخة</h3><EventList events={undatedEvents} onChoose={onChoose} /></section>}
     {characters.length > 0 && <CharacterList people={characters} onChoose={onChoose} />}
   </div>;
 }
 
-function EventConnections({ record, dataset, links, navigation }: {
-  record: Event; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
-}) {
-  const people = links.participantsByEvent.get(record.id) ?? [];
-  const places = links.placesByEvent.get(record.id) ?? [];
-  const regions = record.regionIds ?? [];
-  const routeIds = new Set(links.routesByEvent.get(record.id)?.map(link => link.routeId));
-  const routes = dataset.collections.routes.filter(route => route.visible && routeIds.has(route.id));
-  return <>
-    {routes.length > 0 && <section><h3>المسارات المرتبطة</h3><RouteList routes={routes} onChoose={navigation.onChoose} /></section>}
-    {people.length > 0 && <section><h3>المشاركون</h3><ul className="map-history-list">{people.map(row => {
-      const person = links.people.get(row.personId);
-      return person && <li key={row.id}>
-        <button type="button" className="map-action" data-character-opener={person.id}
-          onClick={() => navigation.onChoose({ collection: "characters", id: person.id })}>
-          <bdi>{person.name.ar}</bdi> · <bdi>{row.role}</bdi>
-        </button>
-        <Claims label="استشهادات المشاركة" ids={row.citationIds} dataset={dataset} />
-      </li>;
-    })}</ul></section>}
-    {places.length > 0 && <section><h3>المواقع المرتبطة</h3><ul className="map-history-list">{places.map(row => {
-      const place = links.places.get(row.locationId);
-      return place && <li key={row.id}>
-        <button type="button" className="map-action" onClick={() => navigation.onPlace(place.id)}>
-          <bdi>{place.name.ar}</bdi> · <bdi>{row.role}</bdi>
-        </button>
-        <p>{confidenceNames[row.confidence]}{!place.geometry && " · الموضع غير معروف"}</p>
-        <Claims label="استشهادات العلاقة" ids={row.citationIds} dataset={dataset} />
-      </li>;
-    })}</ul></section>}
-    {regions.length > 0 && <section><h3>فترات الأقاليم</h3><ul className="map-history-list">{regions.map(id => {
-      const region = links.regions.get(id);
-      return region && <li key={id}>
-        <button type="button" className="map-action" onClick={() => navigation.onRegion(id)}>
-          <bdi>{region.name.ar}</bdi>{region.era && <> · <bdi>{region.era.ar}</bdi></>} · <bdi>{historicalDateText(region.validDuring)}</bdi>
-        </button>
-      </li>;
-    })}</ul></section>}
-  </>;
+function historyRecordLink(navigation: HistoryNavigation): HistoryRecordLink {
+  return function RecordLink(collection, id, label, contextId) {
+    return <button type="button" className="map-action"
+      data-atlas-record-link={[collection, id, contextId].filter(Boolean).join(":")} data-character-opener={collection === "characters" ? id : undefined}
+      onClick={() => collection === "locations" ? navigation.onPlace(id) : collection === "regions" ? navigation.onRegion(id)
+        : navigation.onChoose({ collection, id })}><bdi>{label}</bdi></button>;
+  };
 }
 
-export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, timeline, hasYear, onFocusRoute, familyId,
+export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, timeline, period, onFocusRoute, familyId,
   onCompare, comparison }: {
   selection: HistorySelection; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
   heading: Ref<HTMLHeadingElement>; onBack?: () => void; onClose: () => void;
-  timeline: TimelineView; hasYear: boolean; onFocusRoute?: () => void; familyId?: string;
+  timeline: TimelineView; period: HistoryPeriod; onFocusRoute?: () => void; familyId?: string;
   onCompare: (id: string) => void;
   comparison?: { ids: readonly string[]; period: ComparisonPeriod; revision: number; onChange: (ids: string[]) => void;
     onNavigate: (collection: ComparisonLink, id: string) => void };
@@ -126,8 +100,11 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
   const route = selection.collection === "routes" && selection.id ? dataset.collections.routes.find(row => row.visible && row.id === selection.id) : undefined;
   const title = event?.title ?? character?.name ?? route?.title;
   const eventMatch = event && timeline.events.find(entry => entry.record.id === event.id);
+  const eventUndated = event && timeline.undatedEvents.some(entry => entry.record.id === event.id);
+  const routeIds = event && new Set(links.routesByEvent.get(event.id)?.map(link => link.routeId));
+  const eventRoutes = routeIds?.size ? dataset.collections.routes.filter(route => route.visible && routeIds.has(route.id)) : [];
   const routeMatch = route && timeline.routes.find(entry => entry.record.id === route.id);
-  const routeInView = !!routeMatch || (!hasYear && timeline.undatedRoutes.some(entry => entry.record.id === route?.id));
+  const routeInView = !!routeMatch || (!period.year && timeline.undatedRoutes.some(entry => entry.record.id === route?.id));
   const viewName = selection.comparison ? "مقارنة الشخصيات" : selection.family ? "شجرة القرابة" : names[selection.collection];
   return <section className="map-location-details" aria-label={viewName}>
     <div className="map-location-actions">
@@ -152,10 +129,11 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
         onProfile={id => navigation.onChoose({ collection: "characters", id })} />
     </Suspense></div>}
     {selection.family || selection.comparison ? null : event ? <>
-      {!eventMatch && <p>هذا الحدث خارج النتائج المؤرخة للعرض الحالي.</p>}
+      {!eventMatch && !eventUndated && <p>هذا الحدث خارج نتائج العرض الحالي.</p>}
       {eventMatch?.estimated && <p>مطابقة السنة تقريبية في التقويم الآخر.</p>}
       <EventDetails record={event} dataset={dataset}>
-        <EventConnections record={event} dataset={dataset} links={links} navigation={navigation} />
+        {!!eventRoutes.length && <section><h3>المسارات المرتبطة</h3><RouteList routes={eventRoutes} onChoose={navigation.onChoose} /></section>}
+        <EventHistoryConnections event={event} dataset={dataset} links={links} period={period} link={historyRecordLink(navigation)} />
       </EventDetails>
     </>
       : profile ? <>
@@ -167,27 +145,35 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
       </>
         : route ? <RouteDetails route={route} dataset={dataset} inView={routeInView} estimated={routeMatch?.estimated}
           navigation={navigation} onFocus={onFocusRoute} />
-          : selection.collection === "routes" ? <RouteDirectory dataset={dataset} timeline={timeline} hasYear={hasYear}
+          : selection.collection === "routes" ? <RouteDirectory dataset={dataset} timeline={timeline} hasYear={!!period.year}
             ids={selection.routeIds} onChoose={navigation.onChoose} />
             : <HistoryDirectory key={selection.collection} collection={selection.collection} dataset={dataset} timeline={timeline} onChoose={navigation.onChoose} />}
   </section>;
 }
 
-export function RelatedHistory({ collection, id, links, onChoose, timeline, routes }: {
-  collection: "locations" | "regions"; id: string; links: HistoryLinks; onChoose: HistoryNavigation["onChoose"]; timeline?: TimelineView;
-  routes?: StudioRecord<"routes">[];
+export function RelatedHistory({ id, links, onChoose, timeline }: {
+  id: string; links: HistoryLinks; onChoose: HistoryNavigation["onChoose"]; timeline?: TimelineView;
 }) {
-  const events = relatedEvents(links, collection === "locations" ? links.eventsByPlace.get(id) : links.eventsByRegion.get(id));
-  const people = collection === "locations" ? [...new Set(links.peopleByPlace.get(id)?.map(row => row.personId))]
-    .flatMap(id => links.people.get(id) ?? []) : [];
+  const events = relatedEvents(links, links.eventsByRegion.get(id));
+  const undatedIds = new Set(timeline?.undatedEvents.map(entry => entry.record.id));
   const eventIds = new Set(timeline?.events.map(entry => entry.record.id));
   const visibleEvents = timeline ? events.filter(event => eventIds.has(event.id)) : events;
-  const otherEvents = timeline ? events.filter(event => !eventIds.has(event.id)) : [];
+  const undatedEvents = timeline ? events.filter(event => undatedIds.has(event.id)) : [];
+  const otherEvents = timeline ? events.filter(event => !eventIds.has(event.id) && !undatedIds.has(event.id)) : [];
   return <>
     {visibleEvents.length > 0 && <section><h3>الأحداث المرتبطة</h3><EventList events={visibleEvents} onChoose={onChoose} /></section>}
+    {undatedEvents.length > 0 && <section><h3>أحداث غير مؤرخة</h3><EventList events={undatedEvents} onChoose={onChoose} /></section>}
     {otherEvents.length > 0 && <details className="map-history-claims"><summary>أحداث مرتبطة خارج النتائج المؤرخة</summary>
       <EventList events={otherEvents} onChoose={onChoose} /></details>}
-    {!!routes?.length && <section><h3>المسارات المرتبطة في العرض الحالي</h3><RouteList routes={routes} onChoose={onChoose} /></section>}
-    {people.length > 0 && <section><h3>الشخصيات المرتبطة</h3><CharacterList people={people} onChoose={onChoose} /></section>}
+  </>;
+}
+
+export function LocationHistory({ id, eventId, dataset, links, navigation, period, routes }: {
+  id: string; eventId?: string; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation; period: HistoryPeriod;
+  routes?: StudioRecord<"routes">[];
+}) {
+  return <>
+    <PlaceHistoryList placeId={id} contextEventId={eventId} dataset={dataset} links={links} period={period} link={historyRecordLink(navigation)} />
+    {!!routes?.length && <section><h3>المسارات المرتبطة في العرض الحالي</h3><RouteList routes={routes} onChoose={navigation.onChoose} /></section>}
   </>;
 }

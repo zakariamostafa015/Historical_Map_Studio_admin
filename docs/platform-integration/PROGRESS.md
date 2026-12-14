@@ -2,15 +2,15 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-05 · Ready for Manual PR. INT-00 through INT-04 accepted by the owner. |
-| Authorization | On 2026-12-13 the owner confirmed INT-04 PR acceptance and authorized the INT-05 plan. |
+| Phase and status | INT-06 · Ready for Manual PR. INT-00 through INT-05 accepted by the owner. |
+| Authorization | On 2026-12-14 the owner confirmed INT-05 PR acceptance and authorized the INT-06 plan. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | INT-05 authorized for derived comparison with a four-person roster and disposable editorial verification. INT-06 through INT-11 require separate approval. |
-| Completed | INT-00 through INT-04 accepted. INT-05 engineering and disposable editorial workflow verified. [INT-05 review and evidence](INT-05-REVIEW.md). |
-| Pending approval | Owner-managed INT-05 PR and phase acceptance. The historical pilot has separate identity, evidence and apply decisions. |
+| Implementation | INT-06 covers cited event links, Admin previews, and Atlas event, place, and period navigation with disposable editorial verification. INT-07 through INT-11 require separate approval. |
+| Completed | INT-00 through INT-05 accepted. INT-06 engineering, production checks, and disposable editorial workflow verified. [INT-06 review and evidence](INT-06-REVIEW.md). |
+| Pending approval | Owner-managed INT-06 PR and phase acceptance. The historical pilot has separate identity, evidence and apply decisions. |
 | Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured 8.26 s and 7.51 s against the open 7 s target. Physical device, spoken Arabic assistive technology and future deployment prerequisites remain open. |
-| Next authorized action | Owner handles the INT-05 PR and phase acceptance. INT-06 requires separate authorization. |
-| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-05.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
+| Next authorized action | Owner handles the INT-06 PR and phase acceptance. INT-07 requires separate authorization. |
+| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-06.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
 
@@ -65,3 +65,11 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-13 | INT-05-V01 | All 88 application tests passed. Pinned lint, typecheck, v1–v4 data validation, production build, strict dependency checks and the planning-package audit passed. |
 | 2026-12-13 | INT-05-V02 | Chromium passed all four RTL widths on both surfaces, phone reflow at 200% text, keyboard focus return, WebGL-disabled comparison, active year modes and production offline reopening. Corrected role revision 5 reached publication 7. Restore 8 returned the original public content and retained corrected draft 4. |
 | 2026-12-13 | INT-05-H01 | Matched 100 protected paths and SHA-256 hashes. Prepared manual PR notes, six Admin receipts and screenshots. [INT-05 handoff](INT-05-REVIEW.md). |
+| 2026-12-14 | INT-05 acceptance | Owner confirmed PR acceptance. |
+| 2026-12-14 | INT-06 approval | Owner chose independent link review and authorized the implementation plan, including v5 and disposable editorial verification. |
+| 2026-12-14 | INT-06-T01 | Added strict v5 event links, explicit upgrade, endpoint and citation dependencies, and shared event and place queries. Three focused tests and validation of all five contracts passed against the packaged v1 seed. |
+| 2026-12-14 | INT-06-T02 | Added event link editing, related record discovery, revision reviews and event and place previews. Pinned typecheck passed. The disposable editorial rehearsal is pending. |
+| 2026-12-14 | INT-06-T03 | Connected shared event filters, cited event links, unlocated place search, and region-period navigation with return focus. Chronology and browser checks follow. |
+| 2026-12-14 | INT-06-V01 | All 93 tests passed, including shared event membership, both timeline modes, cross-calendar labels, v5 version handling, and independently reviewed link retirement. The production build passed. The strict boundary probe found zero violations across 151 modules, and all eight fixtures and the integration package audit passed. |
+| 2026-12-14 | INT-06-V02 | Chromium verified the Atlas circuit and Places previews at all four RTL widths, including 200% text and a WebGL-disabled run. Corrected link revision 6 reached publication 8. Restore 9 returned public v1 content and retained saved v5 draft 5. The disposable browser run reported zero page errors. |
+| 2026-12-14 | INT-06-H01 | Final production allowed published reads and denied draft, history, and write requests. Offline comparison reopened against the cached v1 seed. Matched 98 protected SHA-256 digests. Prepared six Admin receipts, screenshots, reproduction commands, and [manual PR notes](INT-06-REVIEW.md). |

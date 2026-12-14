@@ -6,6 +6,7 @@ import { personClaims, relatedPerson } from "../domain/genealogy";
 import { CharacterProfileView } from "../shared/character-profile";
 import { adminMapPreview, type AdminPreviewMode } from "./admin-preview";
 import { AdminComparisonPreview } from "./comparison-preview";
+import { AdminHistoryPreview } from "./history-preview";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { evidenceUses, evidenceUsageKey, relinkCitation, workbenchRecordName, type WorkbenchCollection } from "../domain/workbench";
 import { evidenceUseLabel } from "./evidence-label";
@@ -44,6 +45,8 @@ function updateDraft(dataset: StudioDataset, draft: WorkbenchDraft) {
         ...draft.participants.map(row => ({ ...row, eventId: id }))];
       rows["event-locations"] = [...rows["event-locations"].filter(row => row.eventId !== id),
         ...draft.locations.map(row => ({ ...row, eventId: id }))];
+      if (rows["event-relations"]) rows["event-relations"] = [...rows["event-relations"].filter(row => row.fromEventId !== id),
+        ...draft.related.map(row => ({ ...row, fromEventId: id }))];
       break;
     case "sources": rows.sources = upsert(rows.sources, draft.record); break;
     case "citations": rows.citations = upsert(rows.citations, draft.record); break;
@@ -68,7 +71,8 @@ function dependencies({ collections: rows }: StudioDataset, target: WorkbenchTar
     const relationshipReviews = rows["editorial-reviews"].filter(row =>
       row.collection === "event-participants" && participants.has(row.recordId) ||
       row.collection === "event-locations" && locations.has(row.recordId));
-    return [...rows["route-event-links"].filter(row => row.eventId === id), ...reviews, ...relationshipReviews].map(row => row.id);
+    const eventLinks = (rows["event-relations"] ?? []).filter(row => row.fromEventId === id || row.toEventId === id);
+    return [...rows["route-event-links"].filter(row => row.eventId === id), ...eventLinks, ...reviews, ...relationshipReviews].map(row => row.id);
   }
   if (collection === "media") return [...rows.characters, ...rows.events, ...rows.locations]
     .filter(row => row.mediaIds?.includes(id)).map(row => row.id).concat(reviews.map(row => row.id));
@@ -180,7 +184,7 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
       <legend>بيانات السجل</legend>
       <EditorSections>
       {draft.collection === "characters" && <CharacterFields draft={draft} dataset={dataset} onChange={update} onUpgrade={onUpgrade} />}
-      {draft.collection === "events" && <EventFields draft={draft} dataset={dataset} onChange={update} />}
+      {draft.collection === "events" && <EventFields draft={draft} dataset={dataset} onChange={update} onUpgrade={onUpgrade} />}
       {draft.collection === "sources" && <SourceFields record={draft.record} onChange={record => update({ collection: "sources", record })} />}
       {draft.collection === "citations" && <CitationFields record={draft.record} dataset={dataset}
         onChange={record => update({ collection: "citations", record })} correction={replacement ? useReview.uses : undefined}
@@ -227,6 +231,10 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
         </section> : <p>الشخصية غير متاحة في هذه النسخة.</p>}
       </div>}
     </details>}
+    {draft.collection === "events" && <AdminHistoryPreview subject="events" id={draft.record.id}
+      relatedIds={[...draft.related.map(row => row.toEventId), ...(dataset.collections["event-relations"] ?? []).flatMap(row =>
+        row.toEventId === draft.record.id ? [row.fromEventId] : row.fromEventId === draft.record.id ? [row.toEventId] : [])]}
+      working={() => updateDraft(dataset, draft)} confirmed={state.confirmed} published={state.published} />}
     {(draft.collection === "characters" || draft.collection === "events") &&
       <AdminComparisonPreview working={() => updateDraft(dataset, draft)} confirmed={state.confirmed} published={state.published}
         initialIds={draft.collection === "characters" ? [draft.record.id] : draft.participants.map(role => role.personId)} />}

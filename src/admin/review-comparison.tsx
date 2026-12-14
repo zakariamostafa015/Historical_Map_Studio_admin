@@ -23,6 +23,7 @@ const fieldLabels: Record<string, string> = {
   summary: "الملخص", detail: "التفاصيل", narrative: "السرد",
   personId: "الشخصية", eventId: "الحدث", locationId: "الموقع", role: "الدور", routeId: "الرحلة",
   fromPersonId: "الطرف الأول", toPersonId: "الطرف الآخر", parentRole: "صفة الوالد",
+  fromEventId: "الحدث الذي يبدأ منه الرابط", toEventId: "الحدث المشار إليه",
   disputeId: "مجموعة الأقوال المتعارضة", originalText: "لفظ المصدر",
   segmentId: "المرحلة", segmentIds: "ترتيب المراحل", startLocationId: "موقع البداية", endLocationId: "موقع النهاية",
   waypointIds: "ترتيب الرؤوس", sequence: "الترتيب", sharedLegId: "المرحلة المشتركة", sharedDirection: "اتجاه المرحلة",
@@ -108,6 +109,7 @@ export function reviewRecordName(snapshot: ReviewSnapshot, link: RecordLink, rec
   }
   if ("primary" in record) return `${record.source.id} ← ${related(record.primary.collection, record.primary.id)}`;
   if ("fromPersonId" in record) return [related("characters", record.fromPersonId), related("characters", record.toPersonId)].join(" · ");
+  if ("fromEventId" in record) return [related("events", record.fromEventId), related("events", record.toEventId)].join(" ← ");
   const subjects = [
     "eventId" in record && related("events", record.eventId),
     "personId" in record && related("characters", record.personId),

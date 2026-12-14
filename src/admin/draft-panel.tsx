@@ -283,6 +283,8 @@ export function ExportPanel({ state, bindingRequest, onChanges }: { state: Admin
             disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(3)}>معاينة الترقية إلى الإصدار 3</button>}
           {confirmed && confirmed.dataset.schemaVersion < 4 && <button type="button" className="admin-button"
             disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(4)}>معاينة الترقية إلى الإصدار 4</button>}
+          {confirmed && confirmed.dataset.schemaVersion < 5 && <button type="button" className="admin-button"
+            disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(5)}>معاينة الترقية إلى الإصدار 5</button>}
           {fileError && <p role="alert">{fileError}</p>}
           {rehearsal && <MigrationReportView report={rehearsal} stale={rehearsal.target.workspaceRevision !== confirmed?.workspaceRevision} />}
           {preview && !currentPreview && <p role="status">تغيّرت مساحة العمل. أعد معاينة الملف.</p>}

@@ -23,4 +23,6 @@ The owner approved preparation, Studio as destination, Explorer read-only, full 
 
 **D14 · Approved 2026-12-13 for INT-05.** Derive the four-person comparison from canonical event roles, place associations, journeys and documented genealogy in the selected snapshot. Use the existing timeline, published reader, owning editors and v1–v4 contracts. Keep roster selection in atlas navigation and the private preview session. [INT-05 phase contract](phases/phase-05.md)
 
+**D15 · Approved 2026-12-14 for INT-06.** Author cited directed event links in a v5 snapshot with independent link revisions and review. Preserve strict v1–v4 reads and exports, and use Studio's existing historical calendar and period projection on both surfaces. [INT-06 phase contract](phases/phase-06.md)
+
 Open decisions for the owner include pilot identity and evidence disposition and any future graph dependency. Decide content eligibility on evidence per wave. Physical extraction, changed basemaps/pins and production writes need separate proposals. [Acceptance checkpoint](ACCEPTANCE.md)

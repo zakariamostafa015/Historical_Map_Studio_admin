@@ -9,6 +9,11 @@ export function evidenceRecordLabel(use: EvidenceUse, dataset: StudioDataset) {
     if (claim) return [claim.fromPersonId, claim.toPersonId]
       .map(id => rows.characters.find(row => row.id === id)?.name.ar ?? id).join(" · ");
   }
+  if (use.collection === "event-relations") {
+    const link = rows["event-relations"]?.find(row => row.id === use.id);
+    if (link) return [link.fromEventId, link.toEventId]
+      .map(id => rows.events.find(row => row.id === id)?.title.ar ?? id).join(" ← ");
+  }
   if (use.collection === "event-participants" || use.collection === "event-locations") {
     const link = rows[use.collection].find(item => item.id === use.id);
     if (link) {

@@ -7,7 +7,7 @@ import type { Area, DatePoint, HistoricalDate } from "./data-values";
 import { resolveLocationAppearance } from "./location-appearance";
 import { parseNarrative, safeWebLink } from "./narrative";
 import { routeIssues } from "./route-validation";
-import { bindingCollection, collectionNames, collectionRecords, datasetSchema, isCollectionName, relationshipCollection,
+import { bindingCollection, collectionNames, collectionRecords, datasetSchema, eventRelationCollection, isCollectionName, relationshipCollection,
   type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export type DataIssue = {
@@ -93,6 +93,7 @@ export const recordReferences: Partial<Record<CollectionName, Reference[]>> = {
   events: [["mediaIds", "media"], ["regionIds", "regions"], ["summaryCitationIds", "citations"], ["detailCitationIds", "citations"]],
   "event-participants": [["eventId", "events"], ["personId", "characters"]],
   "event-locations": [["eventId", "events"], ["locationId", "locations"]],
+  [eventRelationCollection]: [["fromEventId", "events"], ["toEventId", "events"]],
   routes: [["personId", "characters"], ["sourceIds", "sources"], ["segmentIds", "route-segments"],
     ["variantOfRouteId", "routes"], ["participationCitationIds", "citations"], ["regionIds", "regions"]],
   "route-segments": [["routeId", "routes"], ["startLocationId", "locations"], ["endLocationId", "locations"],
@@ -109,14 +110,15 @@ export const recordReferences: Partial<Record<CollectionName, Reference[]>> = {
 const uniqueRelationships: Partial<Record<CollectionName, string[]>> = {
   "event-participants": ["eventId", "personId", "role"],
   "event-locations": ["eventId", "locationId", "role"],
+  [eventRelationCollection]: ["fromEventId", "toEventId"],
   "route-event-links": ["routeId", "eventId"],
 };
 
 export function validateDatasetShape(input: unknown): DataValidation {
   const version = asObject(input)?.schemaVersion;
-  if (version !== undefined && version !== 1 && version !== 2 && version !== 3 && version !== 4) {
+  if (version !== undefined && !datasetSchema.options.some(schema => schema.shape.schemaVersion.value === version)) {
     return { ok: false, issues: [{ collection: null, recordId: null, path: ["schemaVersion"],
-      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 through 4." }] };
+      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 through 5." }] };
   }
   const parsed = datasetSchema.safeParse(input);
   return parsed.success ? { ok: true, data: parsed.data } : { ok: false, issues: structuralIssues(input, parsed.error) };
@@ -163,6 +165,9 @@ export function validateDataset(input: unknown): DataValidation {
       if ("date" in record) validateDate(record.date, ["date"], report);
       if ("validDuring" in record && record.validDuring) validateDate(record.validDuring, ["validDuring"], report);
       if ("minZoom" in record && record.minZoom > record.maxZoom) report(["maxZoom"], "invalid_range", "Maximum zoom is below minimum zoom.");
+      if ("fromEventId" in record && record.fromEventId === record.toEventId) {
+        report(["toEventId"], "self_event_relation", "Choose a different event for this link.");
+      }
       const fields = record as Record<string, unknown>;
       for (const [field, target] of recordReferences[name] ?? []) {
         const value = fields[field];

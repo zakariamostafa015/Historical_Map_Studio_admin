@@ -160,8 +160,12 @@ const relationshipClaimSchema = z.discriminatedUnion("kind", [
   z.strictObject({ ...familyClaim, kind: z.literal("parentage"), parentRole: z.enum(["father", "mother"]).optional() }),
   z.strictObject({ ...familyClaim, kind: z.literal("spouse") }),
 ]);
+export const eventRelationCollection = "event-relations";
+const eventRelationSchema = z.strictObject({
+  ...metadata, ...evidence, fromEventId: stableId, toEventId: stableId, originalText: text.optional(),
+});
 export const recordSchemas = { ...v1RecordSchemas, characters: characterV3, [bindingCollection]: identityBindingSchema,
-  [relationshipCollection]: relationshipClaimSchema };
+  [relationshipCollection]: relationshipClaimSchema, [eventRelationCollection]: eventRelationSchema };
 type RecordSchemas = typeof recordSchemas;
 export type CollectionName = keyof RecordSchemas;
 export type StudioRecord<K extends CollectionName = CollectionName> = z.infer<RecordSchemas[K]>;
@@ -186,18 +190,25 @@ export const v3DatasetSchema = z.strictObject({ schemaVersion: z.literal(3),
 export const v4DatasetSchema = z.strictObject({ schemaVersion: z.literal(4),
   collections: v3DatasetSchema.shape.collections.extend({ [relationshipCollection]: z.array(relationshipClaimSchema) }),
 });
-export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, v4DatasetSchema]);
+export const v5DatasetSchema = z.strictObject({ schemaVersion: z.literal(5),
+  collections: v4DatasetSchema.shape.collections.extend({ [eventRelationCollection]: z.array(eventRelationSchema) }),
+});
+export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, v4DatasetSchema, v5DatasetSchema]);
 export type SnapshotVersion = z.infer<typeof datasetSchema>["schemaVersion"];
 export type StudioDataset = {
   schemaVersion: SnapshotVersion;
   collections: Omit<z.infer<typeof v3DatasetSchema>["collections"], typeof bindingCollection> &
     { [bindingCollection]?: StudioRecord<typeof bindingCollection>[];
-      [relationshipCollection]?: StudioRecord<typeof relationshipCollection>[] };
+      [relationshipCollection]?: StudioRecord<typeof relationshipCollection>[];
+      [eventRelationCollection]?: StudioRecord<typeof eventRelationCollection>[] };
 };
 
 export function snapshotCollections(version: SnapshotVersion): CollectionName[] {
-  if (version === 1) return v1CollectionNames;
-  return version === 4 ? collectionNames : [...v1CollectionNames, bindingCollection];
+  const names: CollectionName[] = [...v1CollectionNames];
+  if (version >= 2) names.push(bindingCollection);
+  if (version >= 4) names.push(relationshipCollection);
+  if (version >= 5) names.push(eventRelationCollection);
+  return names;
 }
 
 export function collectionRecords<K extends CollectionName>(dataset: StudioDataset, collection: K): StudioRecord<K>[] {

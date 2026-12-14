@@ -6,7 +6,7 @@ import type { TimelineFilters, TimelineMode, TimelineView } from "../domain/time
 
 export { timelineYearText } from "../domain/history-presentation";
 
-type Facets = Pick<TimelineFilters, "personIds" | "category" | "routeConfidence">;
+type Facets = Pick<TimelineFilters, "personIds" | "category" | "routeConfidence" | "sharedEventsOnly">;
 
 export function TimelineControls({ calendar, year, bounds, projected, mode, facets, categories, onCalendar, onYear,
   onMode, onFacets, eraControl, onOverview }: {

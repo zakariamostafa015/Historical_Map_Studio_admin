@@ -8,7 +8,8 @@ import { validateDataset } from "../../domain/data-validation";
 import { publicationEvidence, reviewKey } from "../../domain/editorial";
 import { mapFeaturePublication } from "../../domain/location-publication";
 import { sharedLegImpacts } from "../../domain/route-publication";
-import { bindingCollection, collectionRecords, datasetSchema, recordSchemas, relationshipCollection, type StudioDataset, type StudioRecord } from "../../domain/studio-data";
+import { bindingCollection, collectionRecords, datasetSchema, eventRelationCollection, recordSchemas, relationshipCollection,
+  type StudioDataset, type StudioRecord } from "../../domain/studio-data";
 import { evidenceReplacementIssues, workbenchContent } from "../../domain/workbench";
 import { StudioDataError } from "./data-error";
 import { mapFeatureRollback, logEntrySchema, reviewDecisionSchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
@@ -113,6 +114,12 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
     if (collection === relationshipCollection && candidate.schemaVersion < 4) {
       throw new StudioDataError(422, "genealogy_requires_v4", "Upgrade the draft to version 4 before editing family claims.", [
         { collection, recordId: id, path: [], code: "genealogy_requires_v4", message: "Upgrade the draft to version 4." },
+      ]);
+    }
+    if (collection === eventRelationCollection && candidate.schemaVersion < 5) {
+      const message = "Upgrade the draft to version 5 before editing event relations.";
+      throw new StudioDataError(422, "event_relations_require_v5", message, [
+        { collection, recordId: id, path: [], code: "event_relations_require_v5", message },
       ]);
     }
     const key = `${collection}/${id}`;

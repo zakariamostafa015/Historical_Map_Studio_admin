@@ -16,6 +16,7 @@ import { acceptModernReference, emptyModernReference, formGeometry, materializeL
 import { LocationAreaFields, LocationPointFields } from "./location-geometry";
 import { LocationReferenceSearch } from "./location-reference";
 import { LocationStyleFields } from "./location-style-editor";
+import { AdminHistoryPreview } from "./history-preview";
 import type { AdminDraft } from "./use-admin-draft";
 
 export type LocationPreview = { geometry: NonNullable<Location["geometry"]>; kind: "historical" | "modern" | "uncertainty" };
@@ -295,6 +296,11 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
         </EditorSections>
         <LocationDuplicates dataset={dataset} form={form} state={state} onReview={onReview} />
       </fieldset>
+      <AdminHistoryPreview subject="locations" id={record.id} confirmed={state.confirmed} published={state.published}
+        working={() => {
+          try { return materializeLocation(dataset, form); }
+          catch { return undefined; }
+        }} />
       {error && <p className="admin-field-error" role="alert">{error}</p>}
       <div className="admin-actions admin-primary-actions">
         <button type="submit" className="admin-button admin-primary" disabled={!form.dirty || state.busy || !!state.conflict}>مراجعة وحفظ الموقع</button>

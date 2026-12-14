@@ -556,6 +556,22 @@ body:has(> #workspace > .map-sheet) > #workspace,
 }
 
 @media (max-width: 639px) {
+  .atlas-panel[data-history-open="true"] {
+    inset: .25rem;
+    max-block-size: none;
+  }
+
+  .atlas-panel[data-history-open="true"] .map-location-details,
+  .atlas-panel[data-history-open="true"] .map-location-details dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atlas-panel[data-history-open="true"] .map-location-details .map-action {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .atlas-title {
     position: absolute;
     inline-size: 1px;

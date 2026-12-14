@@ -96,3 +96,33 @@ test("region periods remain a year snapshot and the packaged seed supplies its u
   assert.deepEqual([snapshot.events.length, snapshot.routes.length, snapshot.locations.length], [1, 2, 4]);
   assert.equal(timelineBounds(timelineIndex(mapOnlySeed.collections).dates, "hijri"), undefined);
 });
+
+test("shared event filtering requires every selected participant and preserves distinct roles and undated entries", () => {
+  const { collections } = makeValleyRoutes();
+  const shared = collections.events.find(event => event.id === "qa-valley-founding-record")!;
+  const solo = collections.events.find(event => event.id === "qa-valley-expansion-record")!;
+  shared.date = { kind: "range", calendar: "hijri", certainty: "approximate", originalText: "مدى تجريبي",
+    start: { year: -1, month: 12, precision: "month" }, end: { year: 1, month: 1, precision: "month" } };
+  solo.date = dated(1);
+  const undated = { ...shared, id: "qa-shared-undated", date: { kind: "unknown", calendar: null, certainty: "unknown", originalText: null } } as const;
+  collections.events.push(undated);
+  const originalRoles = collections["event-participants"].filter(row => row.eventId === shared.id);
+  assert.equal(originalRoles.length, 2);
+  collections["event-participants"].push({ ...originalRoles[0], id: "qa-extra-role", role: "witness" },
+    ...originalRoles.map((row, index) => ({ ...row, eventId: undated.id, id: `qa-undated-role-${index}` })));
+  const index = timelineIndex(collections);
+  const personIds = originalRoles.map(row => row.personId);
+  const any = deriveTimeline(index, { year: hijri(1), personIds }, "year-snapshot", "hijri");
+  assert.deepEqual(ids(any.events), [shared.id, solo.id]);
+  const sharedEventsOnly = true;
+  const filters = { personIds, sharedEventsOnly };
+  const snapshot = deriveTimeline(index, { ...filters, year: hijri(1) }, "year-snapshot", "hijri");
+  assert.deepEqual(ids(snapshot.events), [shared.id]);
+  assert.deepEqual(ids(snapshot.undatedEvents), [undated.id]);
+  assert.equal(index.links.participantsByEvent.get(shared.id)?.length, 3);
+  assert.equal(deriveTimeline(index, { ...filters, year: hijri(2) }, "year-snapshot", "hijri").events.length, 0);
+  assert.equal(deriveTimeline(index, { ...filters, year: hijri(2) }, "historical-progress", "hijri").events[0].time, "earlier");
+  const converted = deriveTimeline(index, { ...filters, year: { calendar: "gregorian", year: 622 } }, "year-snapshot", "gregorian");
+  assert.equal(converted.events[0].estimated, true);
+  assert.deepEqual(converted.events[0].record.date, shared.date);
+});

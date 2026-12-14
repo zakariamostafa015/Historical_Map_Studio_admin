@@ -24,7 +24,8 @@ function createDraft({ collection, id }: WorkbenchTarget, dataset: StudioDataset
     case "events": return { collection, record: rows.events.find(row => row.id === id) ??
       { ...newMetadata(collection), title: { ar: "" }, summary: { ar: "" }, category: "other", confidence: "unknown",
         date: unknownDate, citationIds: [] }, participants: rows["event-participants"].filter(row => row.eventId === id),
-    locations: rows["event-locations"].filter(row => row.eventId === id) };
+    locations: rows["event-locations"].filter(row => row.eventId === id),
+    related: (rows["event-relations"] ?? []).filter(row => row.fromEventId === id) };
     case "sources": return { collection, record: rows.sources.find(row => row.id === id) ??
       { ...newMetadata(collection), kind: "book", title: { ar: "" }, authors: [], rights: "" } };
     case "citations": return { collection, record: rows.citations.find(row => row.id === id) ??

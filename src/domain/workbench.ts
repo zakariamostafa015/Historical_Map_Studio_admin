@@ -1,7 +1,8 @@
 import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
 import { biographyLines, profileCitationFields } from "./biography";
 import type { DataIssue } from "./data-validation";
-import { bindingCollection, collectionNames, collectionRecords, relationshipCollection, type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
+import { bindingCollection, collectionNames, collectionRecords, eventRelationCollection, relationshipCollection,
+  type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export const workbenchCollections = ["characters", "events", "sources", "citations", "media"] as const;
 export type WorkbenchCollection = typeof workbenchCollections[number];
@@ -15,7 +16,8 @@ export function workbenchCollection(value: CollectionName): value is WorkbenchCo
 
 export function workbenchContent(collection: CollectionName) {
   return workbenchCollection(collection) || collection === "event-participants" ||
-    collection === "event-locations" || collection === "person-locations" || collection === bindingCollection || collection === relationshipCollection;
+    collection === "event-locations" || collection === "person-locations" || collection === eventRelationCollection ||
+    collection === bindingCollection || collection === relationshipCollection;
 }
 
 export function workbenchRecordName(record: StudioRecord): string {
@@ -145,6 +147,8 @@ export function workbenchEvidenceIssues(changes: RecordDiff[]): DataIssue[] {
         requireEvidence(section.citationIds, ["narrative", index, "citationIds"],
           canonicalJson(section) !== canonicalJson(previous?.get(section.id)));
       });
+    } else if (collection === eventRelationCollection && "fromEventId" in after) {
+      requireEvidence(after.citationIds, ["citationIds"], true);
     } else if ((collection === "event-participants" || collection === "event-locations" || collection === "person-locations") &&
       "role" in after) {
       requireEvidence(after.citationIds, ["citationIds"], changed("eventId", "personId", "locationId", "role", "date", "confidence", "citationIds"));

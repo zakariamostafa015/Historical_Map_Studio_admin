@@ -39,6 +39,7 @@ export type MapSelection = { coordinates: Coordinates; name?: string };
 type LocationMapControl = {
   active: boolean;
   records: HistoricalLocation[];
+  directoryRecords?: HistoricalLocation[];
   categoryRecords?: HistoricalLocation[];
   styles?: LocationStyleSettings;
   aliases?: StudioRecord<"location-names">[];
@@ -583,7 +584,8 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
         </button>}
       </div>
     ),
-    locationDirectory: layout.renderLocationDirectory({ records: filtered, aliases, language, selected: selectedId,
+    locationDirectory: layout.renderLocationDirectory({ records: locationControl?.directoryRecords?.filter(record =>
+      !currentCategory || record.featureType === currentCategory) ?? filtered, aliases, language, selected: selectedId,
       onChoose: id => {
         setChoiceIds([]);
         locationControl?.onChoose(id);

@@ -5,6 +5,7 @@ import { locationOptions, RelatedRecordButton } from "./record-reference";
 import { EditorSection } from "./editor-section";
 import { BiographyEditor } from "./biography-editor";
 import { FamilyClaimFields } from "./family-claim-fields";
+import { EventRelationFields } from "./event-relation-fields";
 import type { RelationshipClaim } from "../domain/genealogy";
 import { ClaimChoices, ConfidenceField, LocalizedFields, MediaChoices, OptionsField,
   ReferenceField, RelationFields, SourceDate, TextField } from "./workbench-fields";
@@ -14,7 +15,8 @@ type EventRecord = StudioRecord<"events">;
 export type CharacterDraft = { collection: "characters"; record: Character; associations: StudioRecord<"person-locations">[];
   familyClaims: RelationshipClaim[] };
 export type EventDraft = { collection: "events"; record: EventRecord;
-  participants: StudioRecord<"event-participants">[]; locations: StudioRecord<"event-locations">[] };
+  participants: StudioRecord<"event-participants">[]; locations: StudioRecord<"event-locations">[];
+  related: StudioRecord<"event-relations">[] };
 
 export function CharacterFields({ draft, dataset, onChange, onUpgrade }: {
   draft: CharacterDraft; dataset: StudioDataset; onChange: (draft: CharacterDraft) => void; onUpgrade: () => void;
@@ -82,8 +84,8 @@ export function CharacterFields({ draft, dataset, onChange, onUpgrade }: {
   </>;
 }
 
-export function EventFields({ draft, dataset, onChange }: {
-  draft: EventDraft; dataset: StudioDataset; onChange: (draft: EventDraft) => void;
+export function EventFields({ draft, dataset, onChange, onUpgrade }: {
+  draft: EventDraft; dataset: StudioDataset; onChange: (draft: EventDraft) => void; onUpgrade: () => void;
 }) {
   const { record, participants, locations } = draft;
   const update = (values: Partial<EventRecord>) => onChange({ ...draft, record: { ...record, ...values } });
@@ -173,5 +175,7 @@ export function EventFields({ draft, dataset, onChange }: {
       </>}
     </RelationFields>
     </EditorSection>
+    <EventRelationFields eventId={record.id} rows={draft.related} dataset={dataset}
+      onChange={related => onChange({ ...draft, related })} onUpgrade={onUpgrade} />
   </>;
 }

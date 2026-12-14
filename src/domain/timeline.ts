@@ -9,6 +9,7 @@ export type TimelineMode = StudioRecord<"settings">["timelineMode"];
 export type TimelineFilters = RegionFilters & {
   personId?: string;
   personIds?: readonly string[];
+  sharedEventsOnly?: boolean;
   category?: string;
   routeConfidence?: Route["confidence"];
 };
@@ -61,9 +62,18 @@ export function timelineBounds(dates: HistoricalDate[], calendar: HistoricalCale
 
 export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters: TimelineFilters, mode: TimelineMode, calendar: HistoricalCalendar) {
   const { collections, links, routes, stopsByRoute, relatedDatedPlaceIds } = index;
-  const { era, year, personId, personIds, category, routeConfidence } = filters;
+  const { era, year, personId, personIds, sharedEventsOnly, category, routeConfidence } = filters;
   const selectedPeople = personIds ? new Set(personIds) : personId ? new Set([personId]) : undefined;
   const matchesPerson = (id: string) => !selectedPeople || selectedPeople.has(id);
+  const sharedPeople = sharedEventsOnly ? selectedPeople ?? new Set(links.people.keys()) : undefined;
+  function matchesParticipants(eventId: string) {
+    const roles = links.participantsByEvent.get(eventId) ?? [];
+    if (sharedPeople && sharedPeople.size >= 2) {
+      const participants = new Set(roles.map(row => row.personId));
+      return [...sharedPeople].every(id => participants.has(id));
+    }
+    return !selectedPeople || roles.some(row => selectedPeople.has(row.personId));
+  }
   const eraRegions = era ? new Set(collections.regions.filter(region => regionEraKey(region.era) === era).map(region => region.id)) : undefined;
   const matchesEra = (ids?: string[]) => !eraRegions || !!ids?.some(id => eraRegions.has(id));
   const timeOf = (date?: HistoricalDate) => timelineTiming(date, year, mode, calendar);
@@ -79,7 +89,7 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
   }
 
   const events = entries(collections.events, event => (!category || event.category === category) && matchesEra(event.regionIds) &&
-    (!selectedPeople || !!links.participantsByEvent.get(event.id)?.some(row => matchesPerson(row.personId))))
+    matchesParticipants(event.id))
     .sort((a, b) => (a.years?.first ?? Infinity) - (b.years?.first ?? Infinity) || a.record.id.localeCompare(b.record.id, "en"));
   const journeys = entries(routes, route => matchesPerson(route.personId) && matchesEra(route.regionIds) &&
     (!routeConfidence || route.confidence === routeConfidence));

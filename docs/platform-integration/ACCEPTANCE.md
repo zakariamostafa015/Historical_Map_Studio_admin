@@ -12,6 +12,8 @@ The owner accepted INT-03 and authorized INT-04 on 2026-12-13. The phase uses v4
 
 The owner accepted the INT-04 PR and authorized INT-05 on 2026-12-13. Public comparison and Admin preview use the same four-person limit and derive results from the canonical records in their selected snapshot. [INT-05 phase decisions](phases/phase-05.md)
 
+The owner accepted the INT-05 PR and authorized INT-06 on 2026-12-14. Each directed event link has independent evidence and revision review. [INT-06 phase decisions](phases/phase-06.md)
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |
