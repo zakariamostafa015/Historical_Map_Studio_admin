@@ -20,7 +20,7 @@ export const travelModeNames = { land: "بري", sea: "بحري", unknown: "غي
 
 export function isRouteContent(collection: CollectionName) {
   return collection === "routes" || collection === "route-segments" || collection === "shared-route-legs"
-    || collection === "route-waypoints" || collection === "route-event-links";
+    || collection === "route-waypoints" || collection === "route-event-links" || collection === "route-stop-event-links";
 }
 
 export function routeIndex(rows: StudioDataset["collections"]) {

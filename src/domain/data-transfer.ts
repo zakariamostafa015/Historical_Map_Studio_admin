@@ -1,6 +1,6 @@
 import type { DataIssue, DataValidation } from "./data-validation";
 import { validateDataset, validateDatasetShape } from "./data-validation";
-import { bindingCollection, collectionNames, collectionRecords, eventRelationCollection, relationshipCollection, snapshotCollections,
+import { bindingCollection, collectionNames, collectionRecords, eventRelationCollection, relationshipCollection, routeStopEventCollection, snapshotCollections,
   type CollectionName, type SnapshotVersion, type StudioDataset, type StudioRecord } from "./studio-data";
 
 function idOrder(a: StudioRecord, b: StudioRecord): number {
@@ -33,6 +33,9 @@ export function serializeDataset(dataset: StudioDataset): string {
   }
   if ((dataset.schemaVersion >= 5) !== (dataset.collections[eventRelationCollection] !== undefined)) {
     throw new Error("The event relations collection must match the snapshot version.");
+  }
+  if ((dataset.schemaVersion >= 6) !== (dataset.collections[routeStopEventCollection] !== undefined)) {
+    throw new Error("The route stop event links collection must match the snapshot version.");
   }
   const names = snapshotCollections(dataset.schemaVersion);
   const collections = Object.fromEntries(names.map((name) => [
@@ -90,6 +93,7 @@ export function upgradeSnapshot(dataset: StudioDataset, target: Exclude<Snapshot
   const schemaVersion = dataset.schemaVersion > target ? dataset.schemaVersion : target;
   if (schemaVersion >= 4) collections[relationshipCollection] ??= [];
   if (schemaVersion >= 5) collections[eventRelationCollection] ??= [];
+  if (schemaVersion >= 6) collections[routeStopEventCollection] ??= [];
   return { schemaVersion, collections };
 }
 

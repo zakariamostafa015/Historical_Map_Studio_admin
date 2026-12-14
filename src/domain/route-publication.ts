@@ -48,6 +48,7 @@ export function routePublicationIssues(changes: RecordDiff[], dataset: StudioDat
   const changedLegs = new Set(changes.filter(change => change.collection === "route-segments" ||
     change.collection === "shared-route-legs").map(change => `${change.collection}/${change.id}`));
   const changedRoutes = new Set(changes.filter(change => change.collection === "routes").map(change => change.id));
+  const changedStopEvents = new Set(changes.filter(change => change.collection === "route-stop-event-links").map(change => change.id));
 
   for (const { collection, id, before, after } of changes) {
     if (!after) continue;
@@ -57,6 +58,10 @@ export function routePublicationIssues(changes: RecordDiff[], dataset: StudioDat
       if (!value) issues.push({ collection, recordId: id, path: [field], code: "missing_route_evidence", message });
     }
     if (collection === "routes" && "interpretation" in after) {
+      if (before && changed("personId")) {
+        const retained = (collections["route-stop-event-links"] ?? []).filter(link => link.routeId === id && !changedStopEvents.has(link.id));
+        require(!retained.length, "personId", "Correct or retire the stop event associations before changing this journey’s traveler.");
+      }
       if (after.interpretation === "illustrative" || after.confidence === "illustrative") {
         require(after.explanation, "explanation", "Explain the illustrative reconstruction.");
         if (!reviews.has(`${collection}/${id}/${after.revision}`)) {
@@ -67,6 +72,8 @@ export function routePublicationIssues(changes: RecordDiff[], dataset: StudioDat
       if (after.variantOfRouteId && after.interpretation === "disputed" && changed("interpretation", "variantOfRouteId", "explanation")) {
         require(after.explanation, "explanation", "Describe the evidence for this alternative interpretation.");
       }
+    } else if (collection === "route-stop-event-links" && "eventId" in after) {
+      require(after.citationIds.length, "citationIds", "Cite the evidence that places this event at this specific stop.");
     } else if ((collection === "route-segments" || collection === "shared-route-legs" || collection === "route-event-links") &&
       "citationIds" in after) {
       require(after.citationIds.length, "citationIds", "Cite the leg, known stops, use of a shared leg, or event association.");

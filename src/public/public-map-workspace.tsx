@@ -628,6 +628,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
         <div className="atlas-map-status">{snapshotError}{status}</div>
         <section className="atlas-panel studio-panel" id={panelId} aria-labelledby={panelId + "-title"} hidden={!panel}
           data-comparison-open={panel === "discovery" && historySelection?.comparison && !selected && !selectedRegion || undefined}
+          data-story-open={panel === "story" || undefined}
           data-history-open={panel === "discovery" && !!(selected || selectedRegion || eventSelected) || undefined}>
           <header className="atlas-panel-header">
             <h2 id={panelId + "-title"} ref={panelHeading} tabIndex={-1}>{panel && panelTitles[panel]}</h2>

@@ -1,5 +1,6 @@
 import { samePosition } from "../lib/geo/validate-area";
 import type { DataIssue } from "./data-validation";
+import { stopEventIssues } from "./route-stop-events";
 import { endpointMatches, lineProblem, resolveLeg, routeIndex, sameRoutePosition, type Leg } from "./routes";
 import type { StudioDataset } from "./studio-data";
 
@@ -116,5 +117,5 @@ export function routeIssues(rows: StudioDataset["collections"]) {
     const leg = point.segmentId ? index.segments.get(point.segmentId) : point.sharedLegId ? index.shared.get(point.sharedLegId) : undefined;
     if (leg && leg.waypointIds[point.sequence] !== point.id) issue(["sequence"], "unlisted_waypoint", "The leg must list this waypoint in order.");
   }
-  return issues;
+  return [...issues, ...stopEventIssues(rows)];
 }

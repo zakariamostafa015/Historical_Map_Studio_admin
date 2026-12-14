@@ -28,13 +28,14 @@ export function evidenceRecordLabel(use: EvidenceUse, dataset: StudioDataset) {
     if (link) return [rows.characters.find(item => item.id === link.personId)?.name.ar,
       rows.locations.find(item => item.id === link.locationId)?.name.ar].filter(Boolean).join(" · ") || collectionLabels[use.collection];
   }
-  if (use.collection === "route-segments" || use.collection === "route-event-links") {
-    const link = rows[use.collection].find(item => item.id === use.id);
+  if (use.collection === "route-segments" || use.collection === "route-event-links" || use.collection === "route-stop-event-links") {
+    const link = rows[use.collection]?.find(item => item.id === use.id);
     if (link) {
       const route = rows.routes.find(item => item.id === link.routeId)?.title.ar;
       const subject = "eventId" in link ? rows.events.find(item => item.id === link.eventId)?.title.ar
         : [link.startLocationId, link.endLocationId].map(id => rows.locations.find(item => item.id === id)?.name.ar).filter(Boolean).join(" ← ");
-      return [route, subject].filter(Boolean).join(" · ") || collectionLabels[use.collection];
+      const stop = "stopKind" in link ? rows.locations.find(item => item.id === link.locationId)?.name.ar : undefined;
+      return [route, subject, stop].filter(Boolean).join(" · ") || collectionLabels[use.collection];
     }
   }
   return use.name === use.id ? collectionLabels[use.collection] : use.name;

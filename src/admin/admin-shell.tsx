@@ -705,8 +705,11 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
     const id = routeForm.route.id;
     const segmentIds = new Set(dataset.collections["route-segments"].filter(row => row.routeId === id).map(row => row.id));
     const childLinks = new Set(dataset.collections["route-event-links"].filter(row => row.routeId === id).map(row => row.id));
+    const stopLinks = dataset.collections["route-stop-event-links"];
     const affected = [...dataset.collections["route-event-links"].filter(row => childLinks.has(row.id))
       .map(row => dataset.collections.events.find(event => event.id === row.eventId)?.title.ar ?? row.eventId),
+    ...(stopLinks ?? []).filter(row => row.routeId === id).map(row =>
+      `${dataset.collections.events.find(event => event.id === row.eventId)?.title.ar ?? row.eventId} · ${dataset.collections.locations.find(place => place.id === row.locationId)?.name.ar ?? row.locationId}`),
     ...dataset.collections.routes.filter(row => row.variantOfRouteId === id).map(row => row.title.ar)];
     if (!window.confirm([`هل تريد إزالة «${routeForm.route.title.ar}» ومراحله وارتباطاته ومراجعاته من المسودة؟`, ...affected].join("\n"))) return;
     const rows = dataset.collections;
@@ -715,6 +718,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
       "route-segments": rows["route-segments"].filter(row => !segmentIds.has(row.id)),
       "route-waypoints": rows["route-waypoints"].filter(row => !points.has(row.id)),
       "route-event-links": rows["route-event-links"].filter(row => !childLinks.has(row.id)),
+      ...(stopLinks && { "route-stop-event-links": stopLinks.filter(row => row.routeId !== id) }),
       "editorial-reviews": rows["editorial-reviews"].filter(row => !(row.collection === "routes" && row.recordId === id ||
         row.collection === "route-segments" && segmentIds.has(row.recordId) || row.collection === "route-event-links" && childLinks.has(row.recordId) ||
         row.collection === "route-waypoints" && points.has(row.recordId))),
@@ -1109,6 +1113,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
                 onChooseLeg={choice => editors.update("routeChoice", choice)} saved={state.writable && !state.dirty ? state.confirmed?.dataset : undefined}
                 dirty={routeBuilder.dirty} disabled={state.busy || !!state.conflict}
                 onChange={next => { routeBuilder.edit(next); setPreview("working"); }} onMap={captureRoute} onStage={stageRoute} onReview={() => openInspector("changes")}
+                onUpgrade={() => openReviewTool("exports")}
                 onFit={routeBuilder.fit && (() => {
                   routeBuilder.fit?.();
                   if (compact) showMap();

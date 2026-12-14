@@ -1,6 +1,6 @@
 # INT-06 · Events, historical time and place cross-navigation
 
-**Approved 2026-12-14 · Ready for Manual PR.** Discovery and chronology for events, roles, locations and region periods are verified. [Review and reproduction notes](../INT-06-REVIEW.md)
+**Accepted 2026-12-14.** Discovery and chronology for events, roles, locations and region periods are verified. [Review and reproduction notes](../INT-06-REVIEW.md)
 
 ## Entry, dependencies and scope
 

@@ -28,7 +28,8 @@ export function historyLinks(rows: Collections) {
     eventRelationsFrom: group(eventRelations, row => row.fromEventId),
     eventRelationsTo: group(eventRelations, row => row.toEventId),
     placesByPerson: group(rows["person-locations"], row => row.personId),
-    routesByEvent: group(rows["route-event-links"], row => row.eventId),
+    routesByEvent: group([...rows["route-event-links"], ...(rows["route-stop-event-links"] ?? [])
+      .filter(link => link.citationIds.length)], row => row.eventId),
     eventsByRegion: group(rows.events.flatMap(event => (event.regionIds ?? []).map(regionId => ({ regionId, eventId: event.id }))),
       row => row.regionId),
   };

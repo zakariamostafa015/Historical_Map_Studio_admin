@@ -41,12 +41,19 @@ export function JourneyStory({ playback, hidden, onEvent }: {
   }
   const { track, route } = journeyFor(person?.id);
   const sample = track && samples.get(track.route.id);
+  const stop = sample?.stage?.kind === "stop" ? sample.stage : undefined;
+  const stopCards = (stop?.events ?? []).flatMap(link => {
+    const entry = plan?.stopEvents.get(link.eventId);
+    return entry ? [{ link, entry }] : [];
+  });
+  const showYearCard = activeCard && !stopCards.some(card => card.link.eventId === eventId);
   const legs = route && legsByRoute.get(route.id);
   const hasDrawableTrace = !!(mapFocus?.showRoutes && route &&
     playback.hasRouteFocusPoints(route.id, mapFocus.showIllustrative, reducedMotion));
   if (!cursor || !plan) return null;
   const focusedEvents = route ? plan.events.filter(({ record }) => record.id !== eventId &&
-    playback.index.links.routesByEvent.get(record.id)?.some(link => link.routeId === route.id)) : [];
+    !stopCards.some(card => card.link.eventId === record.id) &&
+    playback.index.links.routesByEvent.get(record.id)?.some(link => link.routeId === route.id && !("stopKind" in link))) : [];
   const linked = new Set(playback.index.links.routesByEvent.get(eventId ?? "")?.map(link => link.routeId));
   const eventRoutes = plan.routes.filter(route => linked.has(route.id) && routeVisible(route));
   const hasIllustration = plan.routes.some(route => routeVisible(route) && (
@@ -78,14 +85,26 @@ export function JourneyStory({ playback, hidden, onEvent }: {
           <dt>المحطة الحالية أو الأخيرة</dt><dd>{sample.currentStop?.name ?? "—"}</dd>
           <dt>المحطة الموثّقة التالية</dt><dd>{sample.nextStop?.name ?? "—"}</dd>
         </dl>}
-        {sample?.stage?.kind === "stop" && <article className="map-journey-stop" data-journey-stop={sample.stage.id}>
-          <h4>محطة موثّقة · <bdi>{sample.stage.name}</bdi></h4>
+        {stop && <article className="map-journey-stop" data-journey-stop={stop.id}>
+          <h4>محطة موثّقة · <bdi>{stop.name}</bdi></h4>
           <details>
             <summary onClick={event => {
               if (!event.currentTarget.parentElement?.hasAttribute("open")) playback.pause();
             }}>مصادر المحطة</summary>
-            <HistoricalEvidence ids={sample.stage.citationIds} dataset={playback.dataset} />
+            <HistoricalEvidence ids={stop.citationIds} dataset={playback.dataset} />
           </details>
+          {stopCards.map(({ link, entry }) => <div key={link.id} className="map-timeline-card" data-journey-stop-event={entry.record.id}>
+            <h5><bdi>{entry.record.title.ar}</bdi></h5>
+            <p className="map-location-alt"><bdi>{historicalDateText(entry.record.date)}</bdi>
+              {entry.estimated && " · تداخل تقريبي"}</p>
+            <p dir="auto">{entry.record.summary.ar}</p>
+            <details><summary onFocus={playback.pause}>استشهادات ارتباط الحدث بالمحطة</summary>
+              <HistoricalEvidence ids={link.citationIds} dataset={playback.dataset} />
+            </details>
+            <button type="button" className="map-action" onFocus={playback.pause} onClick={() => {
+              playback.pause(); onEvent(entry.record);
+            }}>تفاصيل حدث المحطة</button>
+          </div>)}
         </article>}
         {focusedEvents.map(({ record }) => <button type="button" className="map-action" key={record.id}
           onClick={() => { playback.pause(); onEvent(record); }}>حدث مرتبط · <bdi>{record.title.ar}</bdi></button>)}
@@ -97,8 +116,8 @@ export function JourneyStory({ playback, hidden, onEvent }: {
             const end = sample?.ends.get(segment.id);
             const draw = track?.stages.find(stage => stage.segmentId === segment.id && stage.kind === "draw");
             const gap = track?.stages.find(stage => stage.segmentId === segment.id && stage.kind === "gap");
-            const state = !coordinates || track && !draw ? "gap"
-              : sample?.activeSegment === segment.id && sample.stage?.kind !== "gap" ? "drawing"
+            const state = !coordinates || gap && !draw ? "gap"
+              : sample?.activeSegment === segment.id && draw && sample.stage?.kind !== "gap" ? "drawing"
               : end && end.vertex === coordinates.length - 1 || plan.staticRouteIds.has(route.id) ? "completed"
               : track ? "upcoming" : "static";
             const label = { gap: "غير مرسومة", drawing: "قيد العرض", completed: "مكتملة", upcoming: "قادمة", static: "مرحلة مسجّلة" }[state];
@@ -113,7 +132,7 @@ export function JourneyStory({ playback, hidden, onEvent }: {
         </details>
       </> : <p className="map-location-alt">لا توجد رحلة لهذه الشخصية في هذه السنة.</p>}
     </div>}
-    {activeCard ? <article className="map-timeline-card" data-journey-event={eventId}>
+    {showYearCard ? <article className="map-timeline-card" data-journey-event={eventId}>
       <h3><bdi key={eventId} className="journey-change">{activeCard.record.title.ar}</bdi></h3>
       <p className="map-location-alt"><bdi>{historicalDateText(activeCard.record.date)}</bdi>
         {activeCard.estimated && " · تداخل تقريبي"}</p>
@@ -122,12 +141,13 @@ export function JourneyStory({ playback, hidden, onEvent }: {
       <button type="button" className="map-action" onFocus={playback.pause} onClick={() => { playback.pause(); onEvent(activeCard.record); }}>
         تفاصيل الحدث ومصادره
       </button>
-    </article> : <p>لا توجد أحداث مؤرخة تطابق هذه السنة.</p>}
+    </article> : !activeCard && !stopCards.length && <p>لا توجد أحداث مؤرخة تطابق هذه السنة.</p>}
     <p className="map-location-alt">{reducedMotion && "عرض ثابت للمسارات مع خطوات نصية. "}
       المؤشر رمزي وسرعة العرض تعليمية. لا يحددان زمن السفر أو موضع الشخصية في تاريخ بعينه.</p>
     <div role="status" className="map-journey-notices">
       {reducedMotion && <span className="sr-only">{timelineYearText({ calendar: playback.calendar, year: cursor.year })}
-        {activeCard && ` · ${activeCard.record.title.ar}`}</span>}
+        {showYearCard && ` · ${activeCard.record.title.ar}`}
+        {stopCards.map(({ entry }) => ` · ${entry.record.title.ar}`).join("")}</span>}
       {notices.map(({ routeId, label }) => <p key={routeId}>
         <bdi>{plan.routes.find(route => route.id === routeId)?.title.ar}</bdi> · {label}
       </p>)}

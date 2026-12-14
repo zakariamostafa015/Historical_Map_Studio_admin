@@ -7,7 +7,7 @@ import type { Area, DatePoint, HistoricalDate } from "./data-values";
 import { resolveLocationAppearance } from "./location-appearance";
 import { parseNarrative, safeWebLink } from "./narrative";
 import { routeIssues } from "./route-validation";
-import { bindingCollection, collectionNames, collectionRecords, datasetSchema, eventRelationCollection, isCollectionName, relationshipCollection,
+import { bindingCollection, collectionNames, collectionRecords, datasetSchema, eventRelationCollection, isCollectionName, relationshipCollection, routeStopEventCollection,
   type CollectionName, type StudioDataset, type StudioRecord } from "./studio-data";
 
 export type DataIssue = {
@@ -102,6 +102,8 @@ export const recordReferences: Partial<Record<CollectionName, Reference[]>> = {
   "route-waypoints": [["segmentId", "route-segments"], ["locationId", "locations"], ["sharedLegId", "shared-route-legs"]],
   "person-locations": [["personId", "characters"], ["locationId", "locations"]],
   "route-event-links": [["routeId", "routes"], ["eventId", "events"]],
+  [routeStopEventCollection]: [["routeId", "routes"], ["eventId", "events"], ["segmentId", "route-segments"],
+    ["locationId", "locations"], ["waypointId", "route-waypoints"]],
   citations: [["sourceId", "sources"]],
   media: [["sourceId", "sources"]],
   settings: [["defaultMapId", "maps"], ["defaultMapStyleId", "map-styles"], ["defaultLabelStyleId", "label-styles"]],
@@ -112,13 +114,14 @@ const uniqueRelationships: Partial<Record<CollectionName, string[]>> = {
   "event-locations": ["eventId", "locationId", "role"],
   [eventRelationCollection]: ["fromEventId", "toEventId"],
   "route-event-links": ["routeId", "eventId"],
+  [routeStopEventCollection]: ["routeId", "eventId"],
 };
 
 export function validateDatasetShape(input: unknown): DataValidation {
   const version = asObject(input)?.schemaVersion;
   if (version !== undefined && !datasetSchema.options.some(schema => schema.shape.schemaVersion.value === version)) {
     return { ok: false, issues: [{ collection: null, recordId: null, path: ["schemaVersion"],
-      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 through 5." }] };
+      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 through 6." }] };
   }
   const parsed = datasetSchema.safeParse(input);
   return parsed.success ? { ok: true, data: parsed.data } : { ok: false, issues: structuralIssues(input, parsed.error) };

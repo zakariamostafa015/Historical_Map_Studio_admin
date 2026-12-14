@@ -8,7 +8,7 @@ import { validateDataset } from "../../domain/data-validation";
 import { publicationEvidence, reviewKey } from "../../domain/editorial";
 import { mapFeaturePublication } from "../../domain/location-publication";
 import { sharedLegImpacts } from "../../domain/route-publication";
-import { bindingCollection, collectionRecords, datasetSchema, eventRelationCollection, recordSchemas, relationshipCollection,
+import { bindingCollection, collectionRecords, datasetSchema, eventRelationCollection, recordSchemas, relationshipCollection, routeStopEventCollection,
   type StudioDataset, type StudioRecord } from "../../domain/studio-data";
 import { evidenceReplacementIssues, workbenchContent } from "../../domain/workbench";
 import { StudioDataError } from "./data-error";
@@ -120,6 +120,12 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
       const message = "Upgrade the draft to version 5 before editing event relations.";
       throw new StudioDataError(422, "event_relations_require_v5", message, [
         { collection, recordId: id, path: [], code: "event_relations_require_v5", message },
+      ]);
+    }
+    if (collection === routeStopEventCollection && candidate.schemaVersion < 6) {
+      const message = "Upgrade the draft to version 6 before editing journey stop event links.";
+      throw new StudioDataError(422, "stop_events_require_v6", message, [
+        { collection, recordId: id, path: [], code: "stop_events_require_v6", message },
       ]);
     }
     const key = `${collection}/${id}`;

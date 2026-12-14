@@ -51,6 +51,8 @@ function RichText({ value }: { value: string }) {
 export function EventDetails({ record, dataset, children }: {
   record: Event; dataset: StudioDataset; children?: ReactNode;
 }) {
+  const rows = dataset.collections;
+  const stopLinks = rows["route-stop-event-links"]?.filter(link => link.eventId === record.id && link.citationIds.length) ?? [];
   return <>
     <dl>
       <dt>الفئة</dt><dd>{Object.hasOwn(categoryNames, record.category) ? categoryNames[record.category] : record.category}</dd>
@@ -76,6 +78,13 @@ export function EventDetails({ record, dataset, children }: {
       </div></details>}
       <Claims label="استشهادات القسم" ids={section.citationIds} dataset={dataset} />
     </section>)}
+    {stopLinks.length > 0 && <section>
+      <h3>محطات الرحلات الموثّقة</h3>
+      <ul className="map-history-list">{stopLinks.map(link => <li key={link.id}>
+        <bdi>{rows.locations.find(place => place.id === link.locationId)?.name.ar}</bdi> · <bdi>{rows.routes.find(route => route.id === link.routeId)?.title.ar}</bdi>
+        <Claims label="استشهادات ارتباط الحدث بالمحطة" ids={link.citationIds} dataset={dataset} />
+      </li>)}</ul>
+    </section>}
     {children}
     <MediaDetails ids={record.mediaIds} dataset={dataset} />
   </>;

@@ -1,5 +1,6 @@
 import type { Position } from "./data-values";
 import { historicalDateStart, stepHistoricalYear, type HistoricalYearSpan } from "./historical-year";
+import { documentedRouteStops, stopAnchorKey, type StopAnchor, type StopEvent } from "./route-stop-events";
 import { distanceMeters, endpointMatches, routeIndex, routeLegs, sameRoutePosition, type Route } from "./routes";
 import type { StudioDataset } from "./studio-data";
 import type { TimelineView } from "./timeline";
@@ -8,7 +9,7 @@ type Path = { points: Position[]; distances: number[] };
 export type JourneyStop = { id: string; name: string; citationIds: string[] };
 type StageContent = { segmentId: string } & (
   | { kind: "draw"; path: Path; firstVertex: number; lastVertex: number }
-  | ({ kind: "stop"; point: Position; direction: [Position, Position] } & JourneyStop)
+  | ({ kind: "stop"; position?: { point: Position; direction: [Position, Position] }; events?: StopEvent[] } & JourneyStop)
   | { kind: "gap"; from?: string; to?: string }
 );
 type Stage = { start: number; end: number } & StageContent;
@@ -28,6 +29,7 @@ export type JourneyYear = {
   tracks: ScheduledTrack[];
   staticRouteIds: ReadonlySet<string>;
   events: TimelineView["events"];
+  stopEvents: Map<string, TimelineView["events"][number]>;
   steps: number[];
   duration: number;
 };
@@ -53,8 +55,18 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
     placesByEvent.set(row.eventId, places);
   }
   const tracks = new Map<string, Track>();
+  const stopLinks = new Map<string, StopEvent[]>();
+  for (const link of collections["route-stop-event-links"] ?? []) {
+    if (!cited(link.citationIds)) continue;
+    const links = stopLinks.get(link.routeId) ?? [];
+    links.push(link);
+    stopLinks.set(link.routeId, links);
+  }
   for (const route of collections.routes) {
-    if ((!route.allowAnimation && !preview) || route.date.certainty === "unknown" || !cited(route.citationIds)) continue;
+    if (route.date.certainty === "unknown" || !cited(route.citationIds)) continue;
+    const animate = route.allowAnimation || preview;
+    const associations = stopLinks.get(route.id);
+    if (!animate && !associations?.length) continue;
     const legs = routeLegs(route, index);
     const stages: Stage[] = [];
     let elapsed = 0;
@@ -73,12 +85,53 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
       const evidence = [...eventPlaces.get(place.id) ?? [], ...references].filter(id => knownCitations.has(id));
       if (evidence.length) return { id: place.id, name: place.name.ar, citationIds: [...new Set([...evidence, ...place.citationIds])] };
     }
+    const anchors = new Map<string, { stop: JourneyStop; events: StopEvent[] }>();
+    if (associations) {
+      const candidates = new Map(documentedRouteStops(route, index).map(stop => [stopAnchorKey(stop.anchor), stop]));
+      for (const link of associations) {
+        const key = stopAnchorKey(link);
+        const candidate = candidates.get(key);
+        if (!candidate) continue;
+        const place = index.places.get(link.locationId)!;
+        const entry = anchors.get(key) ?? { stop: { id: place.id, name: place.name.ar, citationIds: candidate.citationIds }, events: [] };
+        entry.events.push(link);
+        anchors.set(key, entry);
+      }
+    }
+    function showStop(segmentId: string, stop: JourneyStop, events?: StopEvent[], position?: { point: Position; direction: [Position, Position] }) {
+      const previous = stages.at(-1);
+      if (previous?.kind === "stop" && previous.id === stop.id && previous.segmentId !== segmentId) {
+        previous.citationIds = [...new Set([...previous.citationIds, ...stop.citationIds])];
+        if (events?.length) {
+          previous.events = [...previous.events ?? [], ...events];
+          previous.end = Math.max(previous.end, previous.start + storyInterval);
+          elapsed = previous.end;
+        }
+        return;
+      }
+      append({ kind: "stop", segmentId, ...stop, events, position }, events?.length ? storyInterval : 1_500);
+    }
+    const anchored = (anchor: StopAnchor) => anchors.get(stopAnchorKey(anchor));
     for (const { segment, record, coordinates, waypoints } of legs) {
       const segmentId = segment.id;
       const from = index.places.get(segment.startLocationId);
       const to = index.places.get(segment.endLocationId);
-      if (!coordinates || coordinates.length < 2 || !cited(record.citationIds)) {
+      const startStop = anchored({ segmentId, stopKind: "start", locationId: segment.startLocationId });
+      const endStop = anchored({ segmentId, stopKind: "end", locationId: segment.endLocationId });
+      const drawable = coordinates && coordinates.length >= 2 && cited(record.citationIds);
+      if (!animate || !drawable) {
+        if (startStop) showStop(segmentId, startStop.stop, startStop.events);
+        if (coordinates) for (const point of waypoints.slice(1, -1)) {
+          if (!point.locationId) continue;
+          const stop = anchored({ segmentId, stopKind: "waypoint", waypointId: point.id, locationId: point.locationId });
+          if (stop) showStop(segmentId, stop.stop, stop.events);
+        }
+        if (drawable) {
+          if (endStop) showStop(segmentId, endStop.stop, endStop.events);
+          continue;
+        }
         append({ kind: "gap", segmentId, from: from?.name.ar, to: to?.name.ar }, 1_350);
+        if (endStop) showStop(segmentId, endStop.stop, endStop.events);
         previousEnd = undefined;
         continue;
       }
@@ -88,12 +141,17 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
       previousEnd = coordinates.at(-1);
       const endpointCitations = segment.confidence === "documented" ? segment.citationIds : [];
       if (!stages.length) origin = documentedStop(from, coordinates[0], endpointCitations);
+      if (startStop) showStop(segmentId, startStop.stop, startStop.events,
+        { point: coordinates[0], direction: [coordinates[0], coordinates[1]] });
       const last = coordinates.length - 1;
       let start = 0;
       for (let vertex = 1; vertex <= last; vertex++) {
         const waypoint = waypoints[vertex];
         const place = vertex === last ? to : waypoint?.locationId ? index.places.get(waypoint.locationId) : undefined;
-        const stop = documentedStop(place, coordinates[vertex], vertex === last ? endpointCitations : waypoint?.citationIds ?? []);
+        const explicit = vertex === last ? endStop : waypoint?.locationId ? anchored({ segmentId, stopKind: "waypoint",
+          waypointId: waypoint.id, locationId: waypoint.locationId }) : undefined;
+        const stop = explicit?.stop ??
+          documentedStop(place, coordinates[vertex], vertex === last ? endpointCitations : waypoint?.citationIds ?? []);
         if (!stop && vertex !== last) continue;
         const points = coordinates.slice(start, vertex + 1);
         const distances = [0];
@@ -102,13 +160,15 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
         if (length > 0) {
           append({ kind: "draw", segmentId, path: { points, distances }, firstVertex: start, lastVertex: vertex },
             Math.min(7_000, Math.max(1_200, length * 0.035)));
-          if (stop) append({ kind: "stop", segmentId, ...stop, point: coordinates[vertex],
-            direction: [coordinates[vertex - 1], coordinates[vertex]] }, 1_500);
+          if (stop) showStop(segmentId, stop, explicit?.events,
+            { point: coordinates[vertex], direction: [coordinates[vertex - 1], coordinates[vertex]] });
         }
         start = vertex;
       }
     }
-    if (stages.some(stage => stage.kind === "draw")) tracks.set(route.id, { route, stages, duration: elapsed, origin });
+    if (stages.some(stage => stage.kind === "draw" || stage.kind === "stop" && stage.events?.length)) {
+      tracks.set(route.id, { route, stages, duration: elapsed, origin });
+    }
   }
   return tracks;
 }
@@ -127,6 +187,7 @@ export function planJourneyYear(view: TimelineView, tracks: ReturnType<typeof jo
   const staticRouteIds = new Set(view.routes.filter(({ record, time }) => time === "earlier" || completed.has(record.id))
     .map(({ record }) => record.id));
   const events = view.events.filter(entry => entry.time === "current");
+  const stopEvents = new Map(view.stopEvents.map(entry => [entry.record.id, entry]));
   const duration = active.reduce((end, track) => Math.max(end, track.start + track.duration),
     Math.max(storyInterval, events.length * storyInterval));
   const steps = new Set([0, duration]);
@@ -135,7 +196,8 @@ export function planJourneyYear(view: TimelineView, tracks: ReturnType<typeof jo
     steps.add(track.start);
     for (const stage of track.stages) if (stage.kind !== "draw") steps.add(track.start + stage.start);
   }
-  return { tracks: active, routes: view.routes.map(entry => entry.record), staticRouteIds, events, steps: [...steps].sort((a, b) => a - b), duration };
+  return { tracks: active, routes: view.routes.map(entry => entry.record), staticRouteIds, events, stopEvents,
+    steps: [...steps].sort((a, b) => a - b), duration };
 }
 
 export function sampleJourney(plan: JourneyYear, elapsed: number) {
@@ -169,7 +231,7 @@ export function sampleJourney(plan: JourneyYear, elapsed: number) {
         sample.stage = stage;
         if (stage.kind === "stop") {
           sample.currentStop = stage;
-          sample.marker = { segmentId: stage.segmentId, point: stage.point, direction: stage.direction, stopped: true };
+          if (stage.position) sample.marker = { segmentId: stage.segmentId, ...stage.position, stopped: true };
         }
       } else {
         if (stage.kind === "stop") sample.currentStop = stage;

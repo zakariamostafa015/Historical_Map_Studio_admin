@@ -164,8 +164,18 @@ export const eventRelationCollection = "event-relations";
 const eventRelationSchema = z.strictObject({
   ...metadata, ...evidence, fromEventId: stableId, toEventId: stableId, originalText: text.optional(),
 });
+export const routeStopEventCollection = "route-stop-event-links";
+const stopEvent = {
+  ...metadata, ...evidence, routeId: stableId, eventId: stableId, segmentId: stableId, locationId: stableId,
+  confidence: z.literal("documented"),
+};
+const routeStopEventSchema = z.discriminatedUnion("stopKind", [
+  z.strictObject({ ...stopEvent, stopKind: z.enum(["start", "end"]) }),
+  z.strictObject({ ...stopEvent, stopKind: z.literal("waypoint"), waypointId: stableId }),
+]);
 export const recordSchemas = { ...v1RecordSchemas, characters: characterV3, [bindingCollection]: identityBindingSchema,
-  [relationshipCollection]: relationshipClaimSchema, [eventRelationCollection]: eventRelationSchema };
+  [relationshipCollection]: relationshipClaimSchema, [eventRelationCollection]: eventRelationSchema,
+  [routeStopEventCollection]: routeStopEventSchema };
 type RecordSchemas = typeof recordSchemas;
 export type CollectionName = keyof RecordSchemas;
 export type StudioRecord<K extends CollectionName = CollectionName> = z.infer<RecordSchemas[K]>;
@@ -193,14 +203,19 @@ export const v4DatasetSchema = z.strictObject({ schemaVersion: z.literal(4),
 export const v5DatasetSchema = z.strictObject({ schemaVersion: z.literal(5),
   collections: v4DatasetSchema.shape.collections.extend({ [eventRelationCollection]: z.array(eventRelationSchema) }),
 });
-export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, v4DatasetSchema, v5DatasetSchema]);
+export const v6DatasetSchema = z.strictObject({ schemaVersion: z.literal(6),
+  collections: v5DatasetSchema.shape.collections.extend({ [routeStopEventCollection]: z.array(routeStopEventSchema) }),
+});
+export const datasetSchema = z.discriminatedUnion("schemaVersion", [v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, v4DatasetSchema,
+  v5DatasetSchema, v6DatasetSchema]);
 export type SnapshotVersion = z.infer<typeof datasetSchema>["schemaVersion"];
 export type StudioDataset = {
   schemaVersion: SnapshotVersion;
   collections: Omit<z.infer<typeof v3DatasetSchema>["collections"], typeof bindingCollection> &
     { [bindingCollection]?: StudioRecord<typeof bindingCollection>[];
       [relationshipCollection]?: StudioRecord<typeof relationshipCollection>[];
-      [eventRelationCollection]?: StudioRecord<typeof eventRelationCollection>[] };
+      [eventRelationCollection]?: StudioRecord<typeof eventRelationCollection>[];
+      [routeStopEventCollection]?: StudioRecord<typeof routeStopEventCollection>[] };
 };
 
 export function snapshotCollections(version: SnapshotVersion): CollectionName[] {
@@ -208,6 +223,7 @@ export function snapshotCollections(version: SnapshotVersion): CollectionName[] 
   if (version >= 2) names.push(bindingCollection);
   if (version >= 4) names.push(relationshipCollection);
   if (version >= 5) names.push(eventRelationCollection);
+  if (version >= 6) names.push(routeStopEventCollection);
   return names;
 }
 

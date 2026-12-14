@@ -33,6 +33,7 @@ export function timelineIndex(collections: StudioDataset["collections"], preview
   const links = historyLinks(collections);
   const index = routeIndex(collections);
   const routes = collections.routes.filter(route => route.visible || route.id === previewRouteId);
+  const stopEventIds = new Set((collections["route-stop-event-links"] ?? []).filter(link => link.citationIds.length).map(link => link.eventId));
   const stopsByRoute = new Map(routes.map(route => [route.id, [...new Set(routeLegs(route, index).flatMap(leg => [
     leg.segment.startLocationId, leg.segment.endLocationId, ...leg.waypoints.flatMap(point => point.locationId ?? []),
   ]))]]));
@@ -47,7 +48,7 @@ export function timelineIndex(collections: StudioDataset["collections"], preview
   const dates = [collections.events.map(row => row.date), routes.map(row => row.date),
     collections["person-locations"].map(row => row.date), collections.locations.map(row => row.validDuring),
     collections.regions.map(row => row.validDuring)].flat().flatMap(date => knownDate(date) ?? []);
-  return { collections, links, routes, stopsByRoute, relatedDatedPlaceIds, dates };
+  return { collections, links, routes, stopsByRoute, stopEventIds, relatedDatedPlaceIds, dates };
 }
 
 export function timelineBounds(dates: HistoricalDate[], calendar: HistoricalCalendar) {
@@ -61,7 +62,7 @@ export function timelineBounds(dates: HistoricalDate[], calendar: HistoricalCale
 }
 
 export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters: TimelineFilters, mode: TimelineMode, calendar: HistoricalCalendar) {
-  const { collections, links, routes, stopsByRoute, relatedDatedPlaceIds } = index;
+  const { collections, links, routes, stopsByRoute, stopEventIds, relatedDatedPlaceIds } = index;
   const { era, year, personId, personIds, sharedEventsOnly, category, routeConfidence } = filters;
   const selectedPeople = personIds ? new Set(personIds) : personId ? new Set([personId]) : undefined;
   const matchesPerson = (id: string) => !selectedPeople || selectedPeople.has(id);
@@ -88,9 +89,11 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
     });
   }
 
-  const events = entries(collections.events, event => (!category || event.category === category) && matchesEra(event.regionIds) &&
-    matchesParticipants(event.id))
+  const eventInScope = (event: StudioRecord<"events">) => (!category || event.category === category) && matchesEra(event.regionIds);
+  const events = entries(collections.events, event => eventInScope(event) && matchesParticipants(event.id))
     .sort((a, b) => (a.years?.first ?? Infinity) - (b.years?.first ?? Infinity) || a.record.id.localeCompare(b.record.id, "en"));
+  const stopEvents = entries(collections.events, event => stopEventIds.has(event.id) && eventInScope(event) &&
+    (!sharedEventsOnly || matchesParticipants(event.id)));
   const journeys = entries(routes, route => matchesPerson(route.personId) && matchesEra(route.regionIds) &&
     (!routeConfidence || route.confidence === routeConfidence));
   const associations = entries(collections["person-locations"], row => !era && matchesPerson(row.personId));
@@ -124,6 +127,7 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
   return {
     events: events.filter(entry => entry.time !== "undated"),
     undatedEvents: events.filter(entry => entry.time === "undated"),
+    stopEvents: stopEvents.filter(entry => entry.time === "current" || entry.time === "undated"),
     routes: journeys.filter(entry => entry.time !== "undated"),
     undatedRoutes: journeys.filter(entry => entry.time === "undated"),
     locations, undatedLocations, regions, undatedRegions,

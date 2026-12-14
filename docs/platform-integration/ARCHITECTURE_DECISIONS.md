@@ -25,4 +25,6 @@ The owner approved preparation, Studio as destination, Explorer read-only, full 
 
 **D15 · Approved 2026-12-14 for INT-06.** Author cited directed event links in a v5 snapshot with independent link revisions and review. Preserve strict v1–v4 reads and exports, and use Studio's existing historical calendar and period projection on both surfaces. [INT-06 phase contract](phases/phase-06.md)
 
+**D16 · Approved 2026-12-14 for INT-07.** Use an independently cited v6 record for an event at a documented stop occurrence. The stable association points to the existing event and resolves within a specific ordered route segment. Use the existing editorial workflow, year clock and playback steps. [INT-07 phase contract](phases/phase-07.md)
+
 Open decisions for the owner include pilot identity and evidence disposition and any future graph dependency. Decide content eligibility on evidence per wave. Physical extraction, changed basemaps/pins and production writes need separate proposals. [Acceptance checkpoint](ACCEPTANCE.md)

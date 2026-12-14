@@ -2,6 +2,7 @@ import { position, type Position } from "../domain/data-values";
 import { endpointMatches, routeIndex, routeLegs, sameRoutePosition, type Location, type Route,
   type RouteSegment, type RouteWaypoint, type SharedLeg } from "../domain/routes";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
+import type { StopAnchor, StopEvent } from "../domain/route-stop-events";
 import { newRecordMetadata, readDecimal, unknownDate } from "./location-draft";
 
 export type VertexForm = { record: RouteWaypoint; fields: [string, string] };
@@ -13,6 +14,7 @@ export type RouteForm = {
   legs: SegmentForm[];
   shared: SharedLegForm[];
   links: StudioRecord<"route-event-links">[];
+  stopLinks: StopEvent[];
 };
 export type RouteMapTarget = { legId: string; vertexId?: string };
 
@@ -23,12 +25,13 @@ export function makeRouteForm(dataset: StudioDataset, route?: Route): RouteForm 
     const index = routeIndex(dataset.collections);
     return { route, legs: routeLegs(route, index).map(leg => ({
       record: leg.segment, vertices: leg.shared ? [] : leg.waypoints.map(vertexForm),
-    })), shared: [], links: dataset.collections["route-event-links"].filter(link => link.routeId === route.id) };
+    })), shared: [], links: dataset.collections["route-event-links"].filter(link => link.routeId === route.id),
+      stopLinks: (dataset.collections["route-stop-event-links"] ?? []).filter(link => link.routeId === route.id) };
   }
   return { route: { ...newRecordMetadata(id("route")), title: { ar: "" }, personId: "", date: unknownDate, sourceIds: [],
     citationIds: [], participationCitationIds: [], movementContext: { ar: "" }, confidence: "unknown",
     interpretation: "stops-only", visible: true, allowAnimation: false, segmentIds: [] },
-  legs: [], shared: [], links: [] };
+  legs: [], shared: [], links: [], stopLinks: [] };
 }
 
 function vertexForm(record: RouteWaypoint): VertexForm {
@@ -56,6 +59,11 @@ export function newSegment(form: RouteForm, startLocationId = form.legs.at(-1)?.
 
 export function newRouteEvent(form: RouteForm): StudioRecord<"route-event-links"> {
   return { ...newRecordMetadata(id("route-event")), routeId: form.route.id, eventId: "", citationIds: [] };
+}
+
+export function newStopEvent(form: RouteForm, anchor: StopAnchor): StopEvent {
+  return { ...newRecordMetadata(id("stop-event")), routeId: form.route.id, eventId: "", citationIds: [],
+    confidence: "documented", ...anchor };
 }
 
 export function editSharedLeg(dataset: StudioDataset, leg: SharedLeg): SharedLegForm {
@@ -151,7 +159,7 @@ export function newRouteVariant(form: RouteForm): RouteForm {
     interpretation: "disputed", confidence: "disputed", citationIds: [], explanation: undefined,
     title: { ar: `${form.route.title.ar} — رواية بديلة` } },
   legs: form.legs.map(leg => ({ record: { ...leg.record, ...newRecordMetadata(id("leg")), routeId }, vertices: leg.vertices.map(copyVertex) })),
-  shared: [], links: form.links.map(link => ({ ...link, ...newRecordMetadata(id("route-event")), routeId })) };
+  shared: [], links: form.links.map(link => ({ ...link, ...newRecordMetadata(id("route-event")), routeId })), stopLinks: [] };
 }
 
 export function setRouteMapPoint(form: RouteForm, target: RouteMapTarget, point: Position): RouteForm {
@@ -181,6 +189,7 @@ export function assembleRoute(dataset: StudioDataset, form: RouteForm): StudioDa
   }
   const nextLegs = legs.map((leg, sequence) => ({ ...assemble(leg, "segmentId"), sequence }));
   const nextShared = shared.map(leg => assemble(leg, "sharedLegId"));
+  const stopLinks = rows["route-stop-event-links"]?.filter(link => link.routeId !== route.id).concat(form.stopLinks);
   return { ...dataset, collections: { ...rows,
     routes: [...rows.routes.filter(item => item.id !== route.id),
       { ...route, segmentIds: nextLegs.map(leg => leg.id) }],
@@ -189,5 +198,6 @@ export function assembleRoute(dataset: StudioDataset, form: RouteForm): StudioDa
     "route-waypoints": [...rows["route-waypoints"].filter(point =>
       !(point.segmentId && oldLegs.has(point.segmentId) || point.sharedLegId && changedShared.has(point.sharedLegId))), ...points],
     "route-event-links": [...rows["route-event-links"].filter(link => link.routeId !== route.id), ...links],
+    ...(stopLinks && { "route-stop-event-links": stopLinks }),
   } };
 }

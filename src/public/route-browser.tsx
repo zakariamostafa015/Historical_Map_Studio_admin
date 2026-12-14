@@ -47,6 +47,8 @@ export function RouteDetails({ route, dataset, inView, estimated, navigation, on
   const person = dataset.collections.characters.find(row => row.id === route.personId);
   const events = new Map(dataset.collections.events.map(event => [event.id, event]));
   const eventLinks = dataset.collections["route-event-links"].filter(link => link.routeId === route.id);
+  const stopLinks = (dataset.collections["route-stop-event-links"] ?? []).filter(link => link.routeId === route.id);
+  const eventIds = new Set([...eventLinks, ...stopLinks].map(link => link.eventId));
   const regions = dataset.collections.regions.filter(region => route.regionIds?.includes(region.id));
   const alternatives = dataset.collections.routes.filter(row => row.visible &&
     (row.id === route.variantOfRouteId || row.variantOfRouteId === route.id));
@@ -92,11 +94,17 @@ export function RouteDetails({ route, dataset, inView, estimated, navigation, on
         </details>}
       </li>);
     })}</ol></section>}
-    {eventLinks.length > 0 && <section><h3>الأحداث المرتبطة</h3><ul className="map-history-list">{eventLinks.map(link => {
-      const event = events.get(link.eventId);
-      return event && <li key={link.id}><button type="button" className="map-action" onClick={() => navigation.onChoose({ collection: "events", id: event.id })}>
+    {eventIds.size > 0 && <section><h3>الأحداث المرتبطة</h3><ul className="map-history-list">{[...eventIds].map(id => {
+      const event = events.get(id);
+      const journey = eventLinks.find(link => link.eventId === id);
+      const stop = stopLinks.find(link => link.eventId === id);
+      return event && <li key={id}><button type="button" className="map-action" onClick={() => navigation.onChoose({ collection: "events", id: event.id })}>
         <bdi>{event.title.ar}</bdi>
-      </button><details className="map-history-claims"><summary>استشهادات العلاقة</summary><HistoricalEvidence ids={link.citationIds} dataset={dataset} /></details></li>;
+      </button>{journey && <details className="map-history-claims"><summary>استشهادات العلاقة</summary><HistoricalEvidence ids={journey.citationIds} dataset={dataset} /></details>}
+        {stop && <><p>محطة موثّقة · {place(stop.locationId)}</p>
+          <details className="map-history-claims"><summary>استشهادات ارتباط الحدث بالمحطة</summary>
+            <HistoricalEvidence ids={stop.citationIds} dataset={dataset} /></details></>}
+      </li>;
     })}</ul></section>}
     {regions.length > 0 && <section><h3>فترات الأقاليم المرتبطة</h3><ul className="map-history-list">{regions.map(region => <li key={region.id}>
       <button type="button" className="map-action" onClick={() => navigation.onRegion(region.id)}><bdi>{region.name.ar}</bdi>

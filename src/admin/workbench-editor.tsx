@@ -11,6 +11,7 @@ import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { evidenceUses, evidenceUsageKey, relinkCitation, workbenchRecordName, type WorkbenchCollection } from "../domain/workbench";
 import { evidenceUseLabel } from "./evidence-label";
 import { RelatedRecordButton } from "./record-reference";
+import { EventStopLinks } from "./route-stop-event-fields";
 import { CitationFields, MediaFields, SourceFields } from "./catalog-fields";
 import { CharacterFields, EventFields } from "./history-fields";
 import type { AdminDraft } from "./use-admin-draft";
@@ -72,7 +73,8 @@ function dependencies({ collections: rows }: StudioDataset, target: WorkbenchTar
       row.collection === "event-participants" && participants.has(row.recordId) ||
       row.collection === "event-locations" && locations.has(row.recordId));
     const eventLinks = (rows["event-relations"] ?? []).filter(row => row.fromEventId === id || row.toEventId === id);
-    return [...rows["route-event-links"].filter(row => row.eventId === id), ...eventLinks, ...reviews, ...relationshipReviews].map(row => row.id);
+    return [...rows["route-event-links"].filter(row => row.eventId === id),
+      ...(rows["route-stop-event-links"] ?? []).filter(row => row.eventId === id), ...eventLinks, ...reviews, ...relationshipReviews].map(row => row.id);
   }
   if (collection === "media") return [...rows.characters, ...rows.events, ...rows.locations]
     .filter(row => row.mediaIds?.includes(id)).map(row => row.id).concat(reviews.map(row => row.id));
@@ -185,6 +187,7 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
       <EditorSections>
       {draft.collection === "characters" && <CharacterFields draft={draft} dataset={dataset} onChange={update} onUpgrade={onUpgrade} />}
       {draft.collection === "events" && <EventFields draft={draft} dataset={dataset} onChange={update} onUpgrade={onUpgrade} />}
+      {draft.collection === "events" && <EventStopLinks dataset={dataset} eventId={draft.record.id} />}
       {draft.collection === "sources" && <SourceFields record={draft.record} onChange={record => update({ collection: "sources", record })} />}
       {draft.collection === "citations" && <CitationFields record={draft.record} dataset={dataset}
         onChange={record => update({ collection: "citations", record })} correction={replacement ? useReview.uses : undefined}

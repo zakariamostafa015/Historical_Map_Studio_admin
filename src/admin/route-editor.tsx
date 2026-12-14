@@ -10,19 +10,20 @@ import { HistoricalEvidence } from "../shared/historical-evidence";
 import { AdminComparisonPreview } from "./comparison-preview";
 import { EditorSections, EditorSection, type RelatedRecordFocus } from "./editor-section";
 import { RouteImport } from "./route-import";
+import { RouteStopEventFields } from "./route-stop-event-fields";
 import { LegFields, moveItem, optionalRouteText } from "./route-leg-fields";
 import { assembleRoute, editSharedLeg, forkSegment, linkSharedLeg, mergeSegments, newRouteEvent, newSegment, promoteSegment, reverseRoute,
   reverseSegment, splitSegment, type RouteForm, type RouteMapTarget, type SharedLegForm } from "./route-form";
 import { ClaimChoices, ConfidenceField, LocalizedFields, OptionsField, ReferenceField, SourceDate } from "./workbench-fields";
 
-export function RouteEditor({ form, dataset, related, saved, confirmed, published, onChange, onMap, onStage, onReview, onVariant, onDelete, onFit,
+export function RouteEditor({ form, dataset, related, saved, confirmed, published, onChange, onMap, onStage, onReview, onUpgrade, onVariant, onDelete, onFit,
   onUndo, onRedo, disabled, dirty, choice, onChooseLeg }: {
   related?: RelatedRecordFocus;
   choice?: { id: string; related?: string }; onChooseLeg: (choice: { id: string; related?: string }) => void;
   form: RouteForm; dataset: StudioDataset; saved?: StudioDataset; disabled: boolean; dirty: boolean;
   confirmed?: StudioSnapshot; published?: StudioSnapshot;
   onChange: (form: RouteForm) => void; onMap: (target: RouteMapTarget) => void; onStage: () => void;
-  onReview: () => void;
+  onReview: () => void; onUpgrade: () => void;
   onVariant?: () => void; onDelete?: () => void; onFit?: () => void; onUndo?: () => void; onRedo?: () => void;
 }) {
   const activeId = choice && choice.related === related?.key ? choice.id : related?.legId;
@@ -240,6 +241,7 @@ export function RouteEditor({ form, dataset, related, saved, confirmed, publishe
         onClick={() => onChange({ ...form, links: [...form.links, newRouteEvent(form)] })}>ربط حدث</button>
     </fieldset>
     </EditorSection>
+    <RouteStopEventFields dataset={dataset} form={form} onChange={onChange} onUpgrade={onUpgrade} related={related?.key} disabled={disabled} />
 <EditorSection title="الروايات البديلة والأدوات المتقدمة" fields="id variantOfRouteId" optional="المعرّف واستيراد الهندسة وتنزيلها">
       <p>المعرّف الثابت <bdi dir="ltr">{route.id}</bdi></p>
       <RouteImport places={rows.locations} onApply={parts => {

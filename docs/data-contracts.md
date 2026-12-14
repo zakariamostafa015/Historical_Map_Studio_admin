@@ -99,6 +99,14 @@ The local edit operation accepts `sharedLegConfirmations` with the shared leg ID
 
 For routes with movement context, adjoining legs must meet at the same stop, and drawn lines must meet at a common position. A drawn endpoint must match the historical area or fall within the point’s uncertainty radius with a minimum tolerance of 100 m. Unlocated stops can appear on undrawn legs. Full JSON exports preserve the ordered legs, gaps, references, and citations. Geometry-only GeoJSON exports contain each drawn leg as a separate line in journey order.
 
+## Version 6 journey stop event associations
+
+The [v6 snapshot schema](studio-data-v6.schema.json) adds `route-stop-event-links`. Older snapshots read and export in their original format. Admin uses the existing upgrade preview and fingerprinted apply to enable the new collection in a draft.
+
+A stop event link references an existing event, route, route segment and named location. Use `stopKind` `start` or `end` for a segment endpoint and `waypoint` with a stable `waypointId` for an interior stop. The anchor resolves in the route’s direction, including reversed shared legs. It requires cited documentation on the route segment use or interior waypoint. Each event may be attached to one stop occurrence per route and may have independent attachments to different travelers’ routes. Same-calendar dates that are demonstrably disjoint fail validation. The stop association has documented placement and its own `citationIds`, which are required for approval and publication. A citation supplies the source and exact locator. An event with unresolved placement can use the existing journey-level `route-event-links` contract.
+
+Atlas and Admin derive step cards from the snapshot and existing timeline filters. An unlocated but documented stop can expose event evidence in the text story. The card uses the existing event’s source calendar, precision and uncertainty. The year view continues to derive participation from event role records. Event association revisions and retirements use the existing editorial queue and snapshot restore.
+
 ## Editorial decisions and research gaps
 
 Version 1 datasets and legacy editorial rows load with their original metadata. The local editor records workflow decisions in its private workspace generation. Approval binds to the saved record revision or pending deletion. The editor derives publication status from snapshot membership. A restored draft starts a fresh review for changes against the current publication. Canonical JSON downloads carry the data records. The full directory backup preserves decision history.

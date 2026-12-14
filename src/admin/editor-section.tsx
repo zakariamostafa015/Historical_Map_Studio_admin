@@ -119,6 +119,9 @@ export function editorIssueLabel(issue: DataIssue) {
   if (issue.code === "profile_requires_v3") return "رقِّ المسودة إلى الإصدار 3.";
   if (issue.code === "genealogy_requires_v4") return "رقِّ المسودة إلى الإصدار 4.";
   if (issue.code === "event_relations_require_v5") return "رقِّ المسودة إلى الإصدار 5.";
+  if (issue.code === "stop_events_require_v6") return "رقِّ المسودة إلى الإصدار 6.";
+  if (issue.code === "invalid_journey_stop") return "اختر محطة قائمة وموثّقة في هذه الرحلة أو أزل الارتباط.";
+  if (issue.code === "disjoint_stop_event_dates") return "لا يتداخل تاريخ الحدث مع تاريخ الرحلة في التقويم المسجّل.";
   if (issue.code === "self_event_relation") return "اختر حدثًا آخر لهذا الرابط.";
   if (issue.code === "self_relationship") return "اختر شخصيتين مختلفتين.";
   if (issue.code === "lineage_cycle") return "تؤدي هذه العلاقة إلى حلقة في النسب.";

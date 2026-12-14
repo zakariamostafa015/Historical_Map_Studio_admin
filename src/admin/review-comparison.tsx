@@ -360,11 +360,18 @@ export function SharedRouteImpact({ impact, pair }: { impact: SharedLegConfirmat
   const leg = { collection: "shared-route-legs", id: impact.legId } as const;
   const snapshot = snapshotRecord(pair.after, leg) ? pair.after : pair.before;
   const events = new Map<string, { label: string; id: string }>();
+  const stops = new Map<string, string>();
   for (const { dataset, records, label } of [pair.before, pair.after]) {
     for (const link of dataset.collections["route-event-links"]) {
       if (!impact.usages.some(use => use.routeId === link.routeId)) continue;
       const event = records.get(entityKey("events", link.eventId));
       if (event) events.set(link.eventId, { label: workbenchRecordName(event) || label, id: link.eventId });
+    }
+    for (const link of dataset.collections["route-stop-event-links"] ?? []) {
+      if (!impact.usages.some(use => use.segmentId === link.segmentId)) continue;
+      const event = dataset.collections.events.find(event => event.id === link.eventId);
+      const place = dataset.collections.locations.find(place => place.id === link.locationId);
+      stops.set(link.id, `${event?.title.ar ?? link.eventId} · ${place?.name.ar ?? link.locationId}`);
     }
   }
   const name = (collection: CollectionName, id: string) => {
@@ -381,6 +388,10 @@ export function SharedRouteImpact({ impact, pair }: { impact: SharedLegConfirmat
     {events.size > 0 && <>
       <strong>الأحداث المرتبطة بهذه الرحلات</strong>
       <ul>{[...events.values()].map(event => <li key={event.id}><bdi>{event.label}</bdi></li>)}</ul>
+    </>}
+    {stops.size > 0 && <>
+      <strong>ارتباطات الأحداث بمحطات المرحلة المشتركة</strong>
+      <ul>{[...stops].map(([id, label]) => <li key={id}><bdi>{label}</bdi></li>)}</ul>
     </>}
   </div>;
 }

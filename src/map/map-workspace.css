@@ -556,6 +556,10 @@ body:has(> #workspace > .map-sheet) > #workspace,
 }
 
 @media (max-width: 639px) {
+  .atlas-panel[data-story-open="true"] { max-block-size: min(70dvh, calc(100% - .5rem)); }
+  .atlas-panel[data-story-open="true"] :is(.atlas-panel-scroll, .map-journey-summary) { padding-inline: min(var(--studio-space-3), 3vw); }
+  .atlas-panel[data-story-open="true"] .map-journey-summary dl { grid-template-columns: minmax(0, 1fr); }
+
   .atlas-panel[data-history-open="true"] {
     inset: .25rem;
     max-block-size: none;

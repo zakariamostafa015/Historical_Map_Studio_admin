@@ -14,6 +14,8 @@ The owner accepted the INT-04 PR and authorized INT-05 on 2026-12-13. Public com
 
 The owner accepted the INT-05 PR and authorized INT-06 on 2026-12-14. Each directed event link has independent evidence and revision review. [INT-06 phase decisions](phases/phase-06.md)
 
+The owner accepted the INT-06 PR and authorized INT-07 on 2026-12-14. A stop association requires its own exact citation and review, and the story surfaces it at the documented stop. [INT-07 phase decisions](phases/phase-07.md)
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |

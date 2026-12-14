@@ -1,5 +1,5 @@
 import { canonicalJson, type RecordDiff } from "../domain/data-transfer";
-import { bindingCollection, collectionRecords, eventRelationCollection, type StudioDataset, type StudioRecord } from "../domain/studio-data";
+import { bindingCollection, collectionRecords, eventRelationCollection, routeStopEventCollection, type StudioDataset, type StudioRecord } from "../domain/studio-data";
 
 type ReviewItem = RecordDiff & { latest: StudioRecord | null; blocked: boolean; overlapping: boolean; fields: string[] };
 
@@ -59,6 +59,7 @@ export function reviewDraftChanges(changes: RecordDiff[], dataset: StudioDataset
       ...change, latest,
       blocked: (collection === bindingCollection && dataset.schemaVersion === 1) ||
         (collection === eventRelationCollection && dataset.schemaVersion < 5) ||
+        (collection === routeStopEventCollection && dataset.schemaVersion < 6) ||
         (collection === "characters" && dataset.schemaVersion < 3 && !!after && "profile" in after && !!after.profile) ||
         (before ? !latest || (!after && !equal(before, latest)) : (!!latest && !newSettings) ||
           (collection === "settings" && !latest && dataset.collections.settings.length > 0)),

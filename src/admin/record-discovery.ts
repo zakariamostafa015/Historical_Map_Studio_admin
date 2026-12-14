@@ -4,7 +4,8 @@ import { adminSections, entityKey, listEntities, type Entity } from "./admin-ent
 
 export const collectionGroups = [
   { label: "السجلات التاريخية", collections: ["locations", "location-names", "regions", "characters", "relationship-claims", "person-locations",
-    "events", "event-participants", "event-locations", "event-relations", "routes", "route-segments", "shared-route-legs", "route-waypoints", "route-event-links"] },
+    "events", "event-participants", "event-locations", "event-relations", "routes", "route-segments", "shared-route-legs", "route-waypoints",
+    "route-event-links", "route-stop-event-links"] },
   { label: "المصادر والوسائط", collections: ["sources", "citations", "media"] },
   { label: "الخريطة والمراجعة", collections: ["maps", "map-styles", "label-styles", "settings", "editorial-reviews"] },
 ] as const satisfies readonly { label: string; collections: readonly CollectionName[] }[];
@@ -18,6 +19,7 @@ export const collectionLabels = {
   "event-relations": "روابط الأحداث",
   routes: "المسارات", "route-segments": "مراحل المسارات", "shared-route-legs": "المراحل المشتركة",
   "route-waypoints": "رؤوس المسارات", "route-event-links": "الأحداث المرتبطة بالمسارات",
+  "route-stop-event-links": "أحداث محطات الرحلات",
   sources: "المصادر", citations: "الاستشهادات", media: "الوسائط", "editorial-reviews": "المراجعات",
   "external-identity-bindings": "روابط المعرّفات الخارجية",
 } satisfies Record<CollectionName, string>;
@@ -97,6 +99,9 @@ export function discoveryEntities(dataset: StudioDataset, changes: RecordDiff[],
     }),
     ...rows["route-event-links"].map(row => related("route-event-links", row,
       nameOf("events", row.eventId) ?? { ar: "حدث مرتبط بالمسار" }, { parentKey: entityKey("routes", row.routeId) })),
+    ...(rows["route-stop-event-links"] ?? []).map(row => related("route-stop-event-links", row, {
+      ar: [nameOf("events", row.eventId)?.ar, nameOf("locations", row.locationId)?.ar].filter(Boolean).join(" · "),
+    }, { parentKey: entityKey("routes", row.routeId), legId: row.segmentId })),
     ...rows.settings.map(row => related("settings", row, row.atlasDisplay?.title ?? { ar: "إعدادات الأطلس" }, {})),
   ];
 }
