@@ -5,16 +5,16 @@ import { z } from "zod";
 import { canonicalJson, datasetDiff, serializeDataset, upgradeSnapshot } from "../src/domain/data-transfer";
 import { stableId, type DatePoint, type HistoricalDate } from "../src/domain/data-values";
 import { validateDataset } from "../src/domain/data-validation";
-import { legacyCollections, migrationReportSchema, sha256Text, type LegacyCollection, type MigrationReport } from "../src/domain/migration-report";
+import { legacyCollections, migrationFileSchema, migrationReportSchema, sha256Text, type LegacyCollection, type MigrationReport } from "../src/domain/migration-report";
 import { bindingTargetSchema, bindingCollection, collectionRecords, type StudioDataset } from "../src/domain/studio-data";
 import { normalizePlaceName } from "../src/services/places/search";
 import { inspectLegacyBiography, legacyInputSchemas, type LegacyDate } from "./legacy-rehearsal-input";
 import { translateLegacyBiography } from "./legacy-biography";
 
-const evidenceRoot = "docs/platform-integration/evidence";
+export const evidenceRoot = "docs/platform-integration/evidence";
 const digest = (content: string | Buffer) => createHash("sha256").update(content).digest("hex");
 const compactDigest = (value: unknown) => digest(canonicalJson(value, 0).trimEnd());
-const manifestSchema = z.object({ files: z.array(z.strictObject({ path: z.string(), sha256: sha256Text, rows: z.int().nonnegative() })) });
+const manifestSchema = z.object({ files: z.array(migrationFileSchema) });
 const ledgerRowSchema = migrationReportSchema.shape.rows.element.pick({ collection: true, disposition: true, reason: true }).extend({
   legacyId: migrationReportSchema.shape.rows.element.shape.id, input: z.string(), rowSha256: sha256Text,
   candidates: z.array(z.string()), candidateBasis: z.string().nullable(), eligibility: z.literal("unassessed"),
@@ -24,7 +24,7 @@ const ledgerRowSchema = migrationReportSchema.shape.rows.element.pick({ collecti
 });
 const snapshotHeader = z.object({ kind: z.enum(["draft", "published"]), revision: z.int().nonnegative(),
   workspaceRevision: z.int().nonnegative(), dataset: z.unknown() });
-type FrozenSnapshot = Omit<z.infer<typeof snapshotHeader>, "dataset"> & { dataset: StudioDataset };
+export type FrozenSnapshot = Omit<z.infer<typeof snapshotHeader>, "dataset"> & { dataset: StudioDataset };
 type ReportRow = MigrationReport["rows"][number];
 type LegacyRow = z.infer<(typeof legacyInputSchemas)[LegacyCollection]>;
 type InputRow = { id: string; collection: LegacyCollection; path: string; sha256: string; record: LegacyRow };
@@ -112,7 +112,6 @@ function inspectInput(input: InputRow, inputs: Map<string, InputRow>) {
       throw new Error(`${key}: unrepresentable biography`, { cause });
     }
   }
-  if (collection === "relationships") findings.push({ path: "/type", detail: "Canonical parentage claims require the genealogy phase." });
   if (collection === "genealogy-configurations" || collection === "settings") {
     findings.push({ path: "/", detail: "Presentation configuration requires a product decision." });
   }
@@ -126,7 +125,7 @@ function inspectInput(input: InputRow, inputs: Map<string, InputRow>) {
   return { citations, anchors, findings, sourceIds: [...citationIds].sort() };
 }
 
-export function buildRehearsal(explorer: string, draft: FrozenSnapshot, published: FrozenSnapshot, manifestJson: string, ledgerJson: string) {
+export function reconcileLegacyIntake(explorer: string, draft: FrozenSnapshot, published: FrozenSnapshot, manifestJson: string, ledgerJson: string) {
   if (draft.kind !== "draft" || published.kind !== "published" || draft.workspaceRevision !== published.workspaceRevision ||
       draft.revision > draft.workspaceRevision || published.revision > draft.workspaceRevision) {
     throw new Error("Freeze a matching draft and publication from the same workspace revision.");
@@ -140,7 +139,7 @@ export function buildRehearsal(explorer: string, draft: FrozenSnapshot, publishe
   }));
   if (ledger.size !== lines.length) throw new Error("Duplicate keys in the intake ledger.");
   for (const key of ledger.keys()) if (!inputs.has(key)) throw new Error(`Ledger row has no source input: ${key}`);
-  const rows: ReportRow[] = [];
+  const rows: Omit<ReportRow, "disposition">[] = [];
   for (const [key, input] of [...inputs].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
     const joined = ledger.get(key);
     if (!joined || joined.rowSha256 !== input.sha256 || joined.input !== input.path) throw new Error(`Missing or changed ledger row for ${key}`);
@@ -190,18 +189,24 @@ export function buildRehearsal(explorer: string, draft: FrozenSnapshot, publishe
     const publishedBinding = collectionRecords(published.dataset, bindingCollection).find(binding =>
       binding.source.collection === collection && binding.source.id === id);
     rows.push({ collection, id, input: path, sha256, label: "name" in record ? record.name : "title" in record ? record.title : id,
-      disposition: joined.disposition, reason: joined.reason, candidates, approvedTargets: publishedBinding ?
+      reason: joined.reason, candidates, approvedTargets: publishedBinding ?
         [publishedBinding.primary, ...publishedBinding.dependents] : [], ...inspected });
   }
-  const proposal = upgradeSnapshot(draft.dataset);
-  if (datasetDiff(draft.dataset, proposal).length) throw new Error("A format upgrade may change only the envelope.");
   const snapshotDigest = ({ revision, dataset }: FrozenSnapshot) => ({ revision, schemaVersion: dataset.schemaVersion,
     sha256: digest(serializeDataset(dataset)) });
-  const report = migrationReportSchema.parse({ kind: "studio-migration-rehearsal", reportVersion: 1, files: manifest.files,
-    sourceFingerprint: digest(canonicalJson(manifest.files)), ledgerFingerprint: digest(ledgerJson),
+  return { files: manifest.files, sourceFingerprint: digest(canonicalJson(manifest.files)), ledgerFingerprint: digest(ledgerJson),
     target: { workspaceRevision: draft.workspaceRevision, draft: snapshotDigest(draft), published: snapshotDigest(published) },
-    upgrade: { from: draft.dataset.schemaVersion, to: proposal.schemaVersion, sha256: digest(serializeDataset(proposal)), recordChanges: 0 },
-    counts: { total: rows.length, eligible: 0, withheld: rows.length, unresolved: rows.filter(row => !row.approvedTargets.length).length }, rows });
+    counts: { total: rows.length, eligible: 0, withheld: rows.length, unresolved: rows.filter(row => !row.approvedTargets.length).length }, rows };
+}
+
+export function buildRehearsal(explorer: string, draft: FrozenSnapshot, published: FrozenSnapshot, manifestJson: string, ledgerJson: string) {
+  const intake = reconcileLegacyIntake(explorer, draft, published, manifestJson, ledgerJson);
+  const proposal = upgradeSnapshot(draft.dataset);
+  if (datasetDiff(draft.dataset, proposal).length) throw new Error("A format upgrade may change only the envelope.");
+  const report = migrationReportSchema.parse({ kind: "studio-migration-rehearsal", reportVersion: 1, ...intake,
+    rows: intake.rows.map(row => ({ ...row, disposition: "pending-review", findings: row.collection === "relationships"
+      ? [...row.findings, { path: "/type", detail: "Canonical parentage claims require the genealogy phase." }] : row.findings })),
+    upgrade: { from: draft.dataset.schemaVersion, to: proposal.schemaVersion, sha256: digest(serializeDataset(proposal)), recordChanges: 0 } });
   return { report, proposal };
 }
 
@@ -245,10 +250,9 @@ const pilotReview = {
     finding: "The numbered transcription and digital volume agree on the split locators. Confirm bibliographic equivalence and rights before approving a source and its separate claim citations." },
 };
 
-export function buildGenealogyRehearsal(explorer: string, draft: FrozenSnapshot, published: FrozenSnapshot, manifestJson: string, ledgerJson: string) {
-  const { report } = buildRehearsal(explorer, draft, published, manifestJson, ledgerJson);
-  const rows = new Map(report.rows.map(row => [sourceKey(row.collection, row.id), row]));
-  const pilot = Object.entries(pilotReview).map(([key, research]) => {
+export function genealogyPilotRows(intakeRows: ReturnType<typeof reconcileLegacyIntake>["rows"], draft: FrozenSnapshot) {
+  const rows = new Map(intakeRows.map(row => [sourceKey(row.collection, row.id), row]));
+  return Object.entries(pilotReview).map(([key, research]) => {
     const input = rows.get(key);
     if (!input) throw new Error(`Missing genealogy pilot input ${key}.`);
     const candidates = [...input.candidates];
@@ -266,6 +270,11 @@ export function buildGenealogyRehearsal(explorer: string, draft: FrozenSnapshot,
       candidates, priorPublishedBindings: input.approvedTargets, reviewedTargets: [], ...research,
       disposition: "pending-review", releaseRevision: null };
   });
+}
+
+export function buildGenealogyRehearsal(explorer: string, draft: FrozenSnapshot, published: FrozenSnapshot, manifestJson: string, ledgerJson: string) {
+  const report = reconcileLegacyIntake(explorer, draft, published, manifestJson, ledgerJson);
+  const pilot = genealogyPilotRows(report.rows, draft);
   const proposal = {
     kind: "studio-genealogy-pilot-review-proposal", targetVersion: 4, target: report.target,
     sourceFingerprint: report.sourceFingerprint, ledgerFingerprint: report.ledgerFingerprint,
@@ -280,7 +289,7 @@ export function buildGenealogyRehearsal(explorer: string, draft: FrozenSnapshot,
   } };
 }
 
-function readSnapshot(path: string): FrozenSnapshot {
+export function readSnapshot(path: string): FrozenSnapshot {
   const snapshot = snapshotHeader.parse(JSON.parse(readFileSync(path, "utf8")));
   const checked = validateDataset(snapshot.dataset);
   if (!checked.ok) throw new Error(`${path}: invalid Studio snapshot ${canonicalJson(checked.issues)}`);

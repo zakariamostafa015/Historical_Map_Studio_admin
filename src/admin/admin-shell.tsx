@@ -1052,7 +1052,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
           </div>}
           {changesVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "changes"}><DraftPanel state={state} hasPendingEditors={hasPendingEditors} onIssue={openReviewIssue} /></div>}
           {transferVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "exports"}>
-            <ExportPanel state={state} bindingRequest={bindingRequest} onChanges={() => openReviewTool("changes")} />
+            <ExportPanel state={state} bindingRequest={bindingRequest} onChanges={() => openReviewTool("changes")} onIssue={openReviewIssue} />
           </div>}
           {activeWorkspace === "review" && reviewTool === "maintenance" && dataset && <CompletenessPanel dataset={dataset} onOpen={(collection, recordId) => openReviewIssue({ collection, recordId, path: [], code: "open_record", message: "" })} />}
           {activeWorkspace === "review" && reviewTool === "record" && reviewEntity && <RecordInspector entity={reviewEntity}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { serializeDataset } from "../domain/data-transfer";
 import { legacyCollections, type LegacyCollection, type MigrationReport } from "../domain/migration-report";
-import type { StudioDataset } from "../domain/studio-data";
+import type { CollectionName, StudioDataset } from "../domain/studio-data";
 import { explorerCollectionLabels } from "./identity-bindings";
 import { collectionLabels } from "./record-discovery";
 
@@ -50,19 +50,34 @@ export function MigrationReportView({ report, stale }: { report: MigrationReport
       <div className="admin-stack">
         <p><bdi dir="ltr">{row.collection}/{row.id}</bdi></p>
         <p>بانتظار المراجعة · <bdi>{row.reason}</bdi></p>
-        <div><strong>السجلات المرشحة</strong>{row.candidates.length ? <ul>{row.candidates.map(({ target, basis, exists }) =>
-          <li key={`${target.collection}/${target.id}`}>{collectionLabels[target.collection]} · <bdi>{target.id}</bdi> ·
-            {exists ? " موجود في المسودة" : " غير موجود في المسودة"} · <bdi>{basis}</bdi></li>)}</ul> : <p>لا توجد مطابقة مرشحة.</p>}</div>
         {row.approvedTargets.length > 0 && <div><strong>السجلات المرتبطة في النسخة المنشورة</strong><ul>
           {row.approvedTargets.map(target => <li key={`${target.collection}/${target.id}`}><bdi>{target.collection}/{target.id}</bdi></li>)}</ul></div>}
-        {row.citations.length > 0 && <div><strong>مواضع الأدلة</strong><ul>{row.citations.map(({ id, locator }) =>
-          <li key={id}><bdi>{id}</bdi> · <bdi>{locator}</bdi></li>)}</ul></div>}
-        {row.anchors.length > 0 && <div><strong>مواضع الإحالات في السيرة</strong><ul>{row.anchors.map(({ path, sourceId, locator }) =>
-          <li key={path}><bdi dir="ltr">{path}</bdi> · <bdi>{sourceId}</bdi> · <bdi>{locator}</bdi></li>)}</ul></div>}
-        {row.findings.length > 0 && <div><strong>حقول تتطلب مراجعة</strong><ul>{row.findings.map(({ path, detail }) =>
-          <li key={`${path}/${detail}`}><bdi dir="ltr">{path}</bdi> · <bdi>{detail}</bdi></li>)}</ul></div>}
+        <MigrationEvidence row={row} />
       </div>
     </details>)}
     {matches.length > limit && <button type="button" className="admin-button" onClick={() => setLimit(limit + 20)}>عرض نتائج أخرى</button>}
   </section>;
+}
+
+export type MigrationTarget = { collection: CollectionName; id: string };
+export type OpenMigrationTarget = (target: MigrationTarget) => void;
+
+export function MigrationTargetLabel({ target, open }: { target: MigrationTarget; open?: OpenMigrationTarget }) {
+  const label = <>{collectionLabels[target.collection]} · <bdi>{target.id}</bdi></>;
+  return open ? <button type="button" className="admin-button" onClick={() => open(target)}>{label}</button> : label;
+}
+
+type Evidence = Pick<MigrationReport["rows"][number], "candidates" | "citations" | "anchors" | "findings">;
+export function MigrationEvidence({ row, open }: { row: Evidence; open?: OpenMigrationTarget }) {
+  return <>
+    <div><strong>السجلات المرشحة</strong>{row.candidates.length ? <ul>{row.candidates.map(({ target, basis, exists }, index) =>
+      <li key={target.collection + "/" + target.id + "/" + index}><MigrationTargetLabel target={target} open={exists ? open : undefined} /> ·
+        {exists ? " موجود في المسودة" : " غير موجود في المسودة"} · <bdi>{basis}</bdi></li>)}</ul> : <p>لا توجد مطابقة مرشحة.</p>}</div>
+    {row.citations.length > 0 && <div><strong>مواضع الأدلة</strong><ul>{row.citations.map(({ id, locator }) =>
+      <li key={id}><bdi>{id}</bdi> · <bdi>{locator}</bdi></li>)}</ul></div>}
+    {row.anchors.length > 0 && <div><strong>مواضع الإحالات في السيرة</strong><ul>{row.anchors.map(({ path, sourceId, locator }) =>
+      <li key={path}><bdi dir="ltr">{path}</bdi> · <bdi>{sourceId}</bdi> · <bdi>{locator}</bdi></li>)}</ul></div>}
+    {row.findings.length > 0 && <div><strong>حقول تتطلب مراجعة</strong><ul>{row.findings.map(({ path, detail }, index) =>
+      <li key={path + "/" + index}><bdi dir="ltr">{path}</bdi> · <bdi>{detail}</bdi></li>)}</ul></div>}
+  </>;
 }

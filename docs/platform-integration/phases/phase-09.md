@@ -1,6 +1,10 @@
 # INT-09 · Full eligible catalog waves and editorial completeness
 
-**Proposed.** Account for and review the remaining source catalog, publishing only separately authorized, evidence-complete batches.
+Account for and review the remaining source catalog, publishing only separately authorized, evidence-complete batches.
+
+The owner accepted INT-08 and approved the first INT-09 checkpoint on 2026-12-14. Its deliverables are the refreshed catalog, the [six-row pilot decision packet](../INT-09-PILOT.md), a private Admin coverage queue, and a synthetic release and restore in a disposable workspace. Stop at the owner's review of those results. Historical apply and publication require separate explicit approval.
+
+The checkpoint is verified. [Local handoff and evidence](../INT-09-REVIEW.md)
 
 ## Entry, dependencies and scope
 

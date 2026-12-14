@@ -1,11 +1,13 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { Download } from "lucide-react";
+import { catalogCoverageSchema, unresolvedCoverageTargets, type CatalogCoverage } from "../domain/catalog-coverage";
 import type { RecordDiff } from "../domain/data-transfer";
 import type { DataIssue } from "../domain/data-validation";
 import { migrationReportSchema, type MigrationReport } from "../domain/migration-report";
 import { sharedLegImpacts } from "../domain/route-publication";
 import { snapshotCollections, type SnapshotVersion } from "../domain/studio-data";
 import { ReviewQueue } from "./editorial-panel";
+import { CatalogCoverageView } from "./catalog-coverage";
 import { IdentityBindings } from "./identity-bindings";
 import { migrationSnapshotDigest, MigrationReportView } from "./migration-report";
 import { collectionLabels } from "./record-discovery";
@@ -209,15 +211,17 @@ export function ProposalDownloadButton({ state }: { state: AdminDraft }) {
   );
 }
 
-export function ExportPanel({ state, bindingRequest, onChanges }: { state: AdminDraft;
-  bindingRequest?: { id: string; sequence: number }; onChanges: () => void }) {
+export function ExportPanel({ state, bindingRequest, onChanges, onIssue }: { state: AdminDraft;
+  bindingRequest?: { id: string; sequence: number }; onChanges: () => void; onIssue: ReviewIssueHandler }) {
   const [file, setFile] = useState<File>();
   const [fileError, setFileError] = useState("");
   const [reading, setReading] = useState(false);
   const [preview, setPreview] = useState<Awaited<ReturnType<AdminDraft["previewImport"]>>>();
-  const [rehearsal, setRehearsal] = useState<MigrationReport>();
+  const [rehearsal, setRehearsal] = useState<MigrationReport | CatalogCoverage>();
   const [revision, setRevision] = useState("");
   const confirmed = state.writable ? state.confirmed : undefined;
+  const reportIsStale = rehearsal?.target.workspaceRevision !== confirmed?.workspaceRevision ||
+    rehearsal?.target.draft.revision !== confirmed?.revision || rehearsal?.target.published.revision !== state.published?.revision;
   const currentPreview = preview?.report.baseRevision === confirmed?.workspaceRevision ? preview : undefined;
   const importPair = useMemo(() => currentPreview && confirmed ? {
     before: reviewSnapshot(labelAt(snapshotNames.saved, confirmed.revision), confirmed.dataset),
@@ -236,16 +240,22 @@ export function ExportPanel({ state, bindingRequest, onChanges }: { state: Admin
     try {
       const text = await file.text();
       const json: unknown = JSON.parse(text);
-      if (typeof json === "object" && json && "kind" in json && json.kind === "studio-migration-rehearsal") {
-        const result = migrationReportSchema.safeParse(json);
+      if (typeof json === "object" && json && "kind" in json &&
+          (json.kind === "studio-migration-rehearsal" || json.kind === "studio-catalog-coverage")) {
+        const schema = json.kind === "studio-catalog-coverage" ? catalogCoverageSchema : migrationReportSchema;
+        const result = schema.safeParse(json);
         if (!result.success) { setFileError("تقرير الترحيل غير صالح."); return; }
         if (!confirmed || !state.published) return;
         const [draft, published] = await Promise.all([migrationSnapshotDigest(confirmed.dataset), migrationSnapshotDigest(state.published.dataset)]);
         const target = result.data.target;
         if (target.workspaceRevision !== confirmed.workspaceRevision ||
             target.draft.revision !== confirmed.revision || target.published.revision !== state.published.revision ||
+            target.draft.schemaVersion !== confirmed.dataset.schemaVersion || target.published.schemaVersion !== state.published.dataset.schemaVersion ||
             target.draft.sha256 !== draft || target.published.sha256 !== published) {
           setFileError("التقرير مخصص لنسخ أخرى. أنشئ تقريرًا للمسودة والنسخة المنشورة الحاليتين."); return;
+        }
+        if (result.data.kind === "studio-catalog-coverage" && unresolvedCoverageTargets(result.data, state.published.dataset).length) {
+          setFileError("توجد سجلات أو مواضع أدلة لا تطابق النسخة المنشورة."); return;
         }
         setRehearsal(result.data);
       } else setPreview(await state.previewImport(text));
@@ -288,7 +298,9 @@ export function ExportPanel({ state, bindingRequest, onChanges }: { state: Admin
           {confirmed && confirmed.dataset.schemaVersion < 6 && <button type="button" className="admin-button"
             disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(6)}>معاينة الترقية إلى الإصدار 6</button>}
           {fileError && <p role="alert">{fileError}</p>}
-          {rehearsal && <MigrationReportView report={rehearsal} stale={rehearsal.target.workspaceRevision !== confirmed?.workspaceRevision} />}
+          {rehearsal?.kind === "studio-migration-rehearsal" && <MigrationReportView report={rehearsal} stale={reportIsStale} />}
+          {confirmed && rehearsal?.kind === "studio-catalog-coverage" && <CatalogCoverageView report={rehearsal} stale={reportIsStale}
+            draft={confirmed.dataset} onOpen={({ collection, id }) => onIssue({ collection, recordId: id, path: [], code: "open_record", message: "" })} />}
           {preview && !currentPreview && <p role="status">تغيّرت مساحة العمل. أعد معاينة الملف.</p>}
           {currentPreview && importPair && <>
             <p id={importActionHint}>ستُضاف السجلات الجديدة إلى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> في مراجعة جديدة.

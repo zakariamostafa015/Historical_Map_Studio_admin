@@ -2,15 +2,15 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-08 · Ready for Manual PR. INT-00 through INT-07 accepted by the owner. |
-| Authorization | On 2026-12-14 the owner confirmed INT-07 PR acceptance and authorized implementation of the INT-08 plan. |
+| Phase and status | INT-09 · Catalog checkpoint verified and awaiting owner review. INT-00 through INT-08 accepted by the owner. |
+| Authorization | On 2026-12-14 the owner confirmed INT-08 PR acceptance and authorized the refreshed catalog, pilot packet, Admin coverage queue and disposable release rehearsal. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | INT-08 adds shared snapshot discovery, Atlas links and return navigation, and revision-scoped Admin search previews. INT-09 through INT-11 require separate approval. |
-| Completed | INT-00 through INT-07 accepted. INT-08 engineering, production, browser and disposable editorial verification completed. [INT-08 handoff](INT-08-REVIEW.md). |
-| Pending approval | Owner-managed INT-08 PR and phase acceptance. The historical pilot has separate identity, evidence and apply decisions. |
+| Implementation | Private coverage queue and catalog reconciliation are implemented. The synthetic release and restore ran in a disposable loopback editor. |
+| Completed | INT-00 through INT-08 accepted. INT-09 catalog checkpoint verified. [INT-09 handoff](INT-09-REVIEW.md). |
+| Pending approval | Six historical pilot decisions and separate authorization for any live apply or publication. |
 | Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured an 8.76 s median against the open 7 s target. Physical devices, spoken Arabic assistive technology and future deployment prerequisites remain open. |
-| Next authorized action | Owner handles the INT-08 PR and phase acceptance. INT-09 requires separate authorization. |
-| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-08.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
+| Next authorized action | Owner reviews the INT-09 handoff and the six pilot decisions. Each live historical apply and release has a separate gate. |
+| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-09.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
 
@@ -89,3 +89,11 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-14 | INT-08-V01 | All 102 tests passed, including normalization, overlapping calendars, unlocated records, stable fragments and snapshot isolation. The v1 seed and v1–v6 contracts validated. The strict boundary probe found zero findings in 159 modules and passed all eight fixtures. |
 | 2026-12-14 | INT-08-V02 | Chromium verified the visitor circuit and Admin owner focus at all four RTL widths, including 200% text at 320 px and a WebGL-disabled visit. The corrected alias at record revision 9 reached publication 11. Restore 12 recovered public revision 4 content and retained saved draft 8. |
 | 2026-12-14 | INT-08-H01 | Production passed public access, editor bundle isolation and offline search. Measured cold Atlas and first-result timing, matched 94 protected hashes, and recorded the six Admin receipts, screenshots and [manual PR notes](INT-08-REVIEW.md). |
+| 2026-12-14 | INT-08 acceptance | Owner confirmed PR acceptance. |
+| 2026-12-14 | INT-09 checkpoint approval | Owner authorized the catalog, six-row decision packet, Admin queue and disposable workflow. The checkpoint ends at owner review. |
+| 2026-12-14 | INT-09-T01 | Reconciled 11 source files and 787 source keys and row fingerprints against workspace 58, draft 55 and publication 58. Two runs produced matching catalog and pilot packets. [Six pending pilot decisions](INT-09-PILOT.md). |
+| 2026-12-14 | INT-09-T02 | Added a private Admin coverage queue with filters, owning record links, decision history and stale-report detection. The disposable browser run passed the four RTL widths and exercised exact-revision review and publication. |
+| 2026-12-14 | INT-09-T03 | Exported coverage before and after synthetic publication and after restoration. Earlier public content fingerprint and draft independence matched. Synthetic release history remained visible and active dispositions returned to their pre-release counts. |
+| 2026-12-14 | INT-09-V01 | All 105 tests, lint, typecheck, v1–v6 data validation and production build passed. Strict dependency checks found zero violations in 161 modules and all eight fixtures passed. The 97 protected file paths and hashes matched. |
+| 2026-12-14 | INT-09-V02 | Two Chromium runs matched the same release and restoration results. The four RTL widths passed, including 200% text at 320 px. Synthetic publication 19, public restore 20 and independent draft restore 21 passed. Production published reads returned 200 and protected operations returned 403. |
+| 2026-12-14 | INT-09-H01 | Prepared the [local checkpoint handoff](INT-09-REVIEW.md) with commands, review notes, screenshots and evidence. Six pilot decisions and live historical batches remain at the owner gate. |

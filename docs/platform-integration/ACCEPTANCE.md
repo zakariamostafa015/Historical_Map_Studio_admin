@@ -18,6 +18,8 @@ The owner accepted the INT-06 PR and authorized INT-07 on 2026-12-14. A stop ass
 
 The owner accepted the INT-07 PR and authorized INT-08 on 2026-12-14. Search defaults to all published periods and preserves Atlas context until the visitor requests a change. [INT-08 phase decisions](phases/phase-08.md)
 
+The owner accepted the INT-08 PR and authorized the INT-09 catalog review checkpoint on 2026-12-14. It includes the refreshed catalog, pilot decision packet, Admin queue and a disposable release and restore. Each live historical apply and publication requires separate explicit approval. [INT-09 checkpoint](phases/phase-09.md)
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |

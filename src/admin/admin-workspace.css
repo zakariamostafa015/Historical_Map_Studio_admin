@@ -406,3 +406,7 @@
 .admin-biography-block, .admin-profile-preview { padding: .6rem; border: 1px solid var(--color-rule); border-radius: .5rem; }
 .admin-biography-entry { display: grid; gap: .4rem; border-block-end: 1px solid var(--color-rule); padding-block-end: .4rem; }
 .admin-biography-run { display: grid; gap: .35rem; min-inline-size: 0; }
+.admin-coverage {
+  overflow-wrap: anywhere;
+}
+
