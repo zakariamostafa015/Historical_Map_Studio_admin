@@ -3,9 +3,7 @@ import { EditorSection, EditorSections } from "./editor-section";
 import { canonicalJson, recordContent } from "../domain/data-transfer";
 import { historicalDateLabel, illustrativeBoundaryLabel, regionConfidence, type Region } from "../domain/regions";
 import type { StudioDataset } from "../domain/studio-data";
-import { requestStudio } from "../services/studio/client-transport";
 import { StudioDataError } from "../services/studio/data-error";
-import type { StudioSnapshot } from "../services/studio/protocol";
 import { LocationDateFields } from "./location-date";
 import { CitationChoices, LocationSourceFields } from "./location-evidence";
 import { unknownDate } from "./location-draft";
@@ -105,7 +103,7 @@ export function RegionEditor({ form, dataset, base, state, onChange, onMap, onRe
     setVersion(undefined);
     setError("");
     try {
-      const snapshot = await requestStudio<StudioSnapshot>(fetch, `?snapshot=draft&revision=${revision}`, { signal: request.signal });
+      const snapshot = await state.readDraftRevision(Number(revision), request.signal);
       const value = snapshot.dataset.collections.regions.find(item => item.id === record.id);
       if (request.signal.aborted) return;
       if (!value) setError("هذا الإقليم غير موجود في المراجعة المختارة.");

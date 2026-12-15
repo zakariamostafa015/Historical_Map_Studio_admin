@@ -17,8 +17,9 @@ const button = (scope, name) => scope.getByRole("button", { name, exact: true })
 const regionId = "hijaz";
 const region = snapshot => snapshot.dataset.collections.regions.find(row => row.id === regionId);
 
-async function newPage() {
-  return browser.newPage({ viewport: { width: 1440, height: 900 }, locale: "ar", reducedMotion: "reduce", serviceWorkers: "block" });
+async function newPage(width = 1440, height = 900) {
+  return browser.newPage({ viewport: { width, height }, locale: "ar", reducedMotion: "reduce",
+    serviceWorkers: "block", hasTouch: width <= 390 });
 }
 
 async function open(page, path) {
@@ -50,30 +51,64 @@ async function inspectProduction() {
   assert.equal((await fetch(endpoint, { method: "POST", headers: { origin } })).status, 403);
 
   const signatures = ["sharedLegConfirmations", "apply-import", "rollback-publication"];
+  const adminStyle = ".admin-pending-editors";
+  const assetKind = path => {
+    if (path.startsWith("/_next/static/")) {
+      if (path.endsWith(".js")) return "javascript";
+      if (path.endsWith(".css")) return "css";
+      if (/\.woff2?$/u.test(path)) return "font";
+    }
+    if (path.startsWith("/maps/vendor/")) return "worker";
+    if (path.startsWith("/maps/tiles/natural-earth-ii/")) return "terrain";
+  };
   async function assets(page, path, exercise) {
     const jobs = new Map();
     const requests = [];
     const problems = [];
+    const workers = new Set();
     page.on("pageerror", error => problems.push(error.message));
+    page.on("worker", worker => workers.add(new URL(worker.url()).pathname));
     page.on("request", request => {
       const url = new URL(request.url());
       if (url.pathname === "/api/studio-data") requests.push(request.method() + " " + url.search);
     });
     page.on("response", response => {
       const { pathname } = new URL(response.url());
-      if (pathname.startsWith("/_next/static/") && pathname.endsWith(".js")) jobs.set(pathname, response.body());
+      if (response.ok() && assetKind(pathname)) jobs.set(pathname, response.body().catch(() => undefined));
     });
     await open(page, path);
     await exercise(page);
     assert.deepEqual([...new Set(requests)], ["GET ?snapshot=published"]);
     assert.deepEqual(problems, []);
-    return Promise.all([...jobs].map(async ([pathname, body]) => {
-      const chunk = (await body).toString();
-      return { pathname, bytes: Buffer.byteLength(chunk), commandSignatures: signatures.filter(term => chunk.includes(term)) };
+    for (const path of workers) if (assetKind(path) === "worker" && !jobs.has(path)) jobs.set(path, Promise.resolve());
+    const resources = await Promise.all([...jobs].map(async ([pathname, body]) => {
+      const kind = assetKind(pathname);
+      const contents = await body ?? Buffer.from(await (await fetch(origin + pathname)).arrayBuffer());
+      const terms = kind === "javascript" || kind === "css" ? contents.toString() : "";
+      return { pathname, bytes: contents.length, kind, commandSignatures: signatures.filter(term => terms.includes(term)),
+        adminStyle: kind === "css" && terms.includes(adminStyle) };
     }));
+    await page.close();
+    return resources.sort((a, b) => a.pathname.localeCompare(b.pathname));
   }
 
-  const atlas = await assets(await newPage(), "/", async page => {
+  const person = seed.dataset.collections.characters.find(row => row.id === "asma-bint-abi-bakr");
+  assert.ok(person);
+  const profile = page => page.getByRole("region", { name: "الشخصيات", exact: true })
+    .getByRole("heading", { name: person.name.ar, exact: true });
+  async function credit(page) {
+    const link = page.getByRole("link", { name: "Made with Natural Earth", exact: true });
+    await link.waitFor();
+    return link.getAttribute("href");
+  }
+
+  let atlasCredit;
+  let adminCredit;
+  const atlas = await assets(await newPage(), `/#character=${person.id}`, async page => {
+    await profile(page).waitFor();
+    await page.screenshot({ path: join(output, "atlas-profile.png") });
+    atlasCredit = await credit(page);
+    await open(page, "/");
     const { choice, details } = await regionDetails(page);
     await details.getByText(region(seed).notes.ar, { exact: true }).waitFor();
     await page.screenshot({ path: join(output, "atlas-region.png") });
@@ -94,6 +129,7 @@ async function inspectProduction() {
   });
 
   const admin = await assets(await newPage(), "/admin", async page => {
+    adminCredit = await credit(page);
     await openAdminScope(page, "regions");
     await page.locator('[data-result-key="regions:hijaz"]').click();
     await page.getByLabel("ملاحظات الإقليم").waitFor();
@@ -101,11 +137,60 @@ async function inspectProduction() {
   });
   assert.ok(atlas.length > 0 && admin.length > 0);
   assert.deepEqual(atlas.flatMap(chunk => chunk.commandSignatures), []);
+  assert.equal(atlas.some(asset => asset.adminStyle), false);
+  assert.equal(admin.some(asset => asset.adminStyle), true);
   for (const signature of signatures) assert.ok(admin.some(chunk => chunk.commandSignatures.includes(signature)));
+  assert.match(atlasCredit, /^https:\/\/www\.naturalearthdata\.com\//u);
+  assert.equal(atlasCredit, adminCredit);
 
-  const manifest = await readFile(".next/server/app/page_client-reference-manifest.js", "utf8");
-  assert.doesNotMatch(manifest, /\/src\/(admin\/|services\/studio\/(?:client|client-transport|editor-port|editing-session)\.ts)/);
-  console.log(JSON.stringify({ atlas, admin, productionAccess: "published 200, draft/history/write 403", focusReturn: true }, null, 2));
+  const atlasManifest = await readFile(".next/server/app/page_client-reference-manifest.js", "utf8");
+  const adminManifest = await readFile(".next/server/app/admin/page_client-reference-manifest.js", "utf8");
+  const editorModules = /\/src\/(admin\/|services\/studio\/(?:client|client-transport|editor-port|editing-session)\.ts)/u;
+  assert.doesNotMatch(atlasManifest, editorModules);
+  assert.match(adminManifest, editorModules);
+  assert.doesNotMatch(adminManifest, /\/src\/public\//u);
+  const atlasPaths = new Set(atlas.map(item => item.pathname));
+  const adminPaths = new Set(admin.map(item => item.pathname));
+  const shared = atlas.filter(item => adminPaths.has(item.pathname));
+  assert.ok(shared.some(item => item.kind === "worker"), "Both routes should use the staged MapLibre worker.");
+  assert.ok(shared.some(item => item.kind === "font"), "Both routes should load the same Arabic fonts.");
+  const offlineWorker = await fetch(origin + "/maps/vendor/studio-offline-worker.js");
+  assert.equal(offlineWorker.status, 200);
+  assert.equal(offlineWorker.headers.get("service-worker-allowed"), "/");
+  const offlineWorkerBytes = (await offlineWorker.arrayBuffer()).byteLength;
+
+  const responsive = [];
+  for (const [width, height] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
+    for (const [surface, path] of [["atlas", `/#character=${person.id}`], ["admin", "/admin"]]) {
+      const page = await newPage(width, height);
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await open(page, path);
+      if (surface === "atlas") await profile(page).waitFor();
+      const skip = page.getByRole("link", { name: "انتقل إلى المحتوى", exact: true });
+      await skip.press("Enter");
+      assert.equal(await page.evaluate(() => document.activeElement?.id), "workspace");
+      assert.ok(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches && document.fonts.check("16px " +
+        getComputedStyle(document.documentElement).getPropertyValue("--font-plex-arabic").trim().split(",")[0], "الحجاز")));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.equal(await credit(page), atlasCredit);
+      assert.deepEqual(errors, []);
+      await page.screenshot({ path: join(output, `${surface}-${width}.png`), animations: "disabled" });
+      await page.close();
+      responsive.push({ surface, width, height, rtl: true, keyboard: true, reducedMotion: true });
+    }
+  }
+  const totals = items => Object.fromEntries(["javascript", "css", "font", "worker", "terrain"].map(kind => {
+    const assets = items.filter(item => item.kind === kind);
+    return [kind, { files: assets.length, bytes: assets.reduce((sum, asset) => sum + asset.bytes, 0) }];
+  }));
+  const sizes = { atlas: totals(atlas), admin: totals(admin), shared: totals(shared),
+    atlasOnly: totals(atlas.filter(item => !adminPaths.has(item.pathname))),
+    adminOnly: totals(admin.filter(item => !atlasPaths.has(item.pathname))) };
+  const report = { atlas, admin, sizes, responsive, offlineWorkerBytes, credit: atlasCredit,
+    chromium: browser.version(), productionAccess: "published 200, draft/history/write 403", focusReturn: true };
+  await writeFile(join(output, "production-assets.json"), JSON.stringify(report, null, 2) + "\n");
+  console.log(JSON.stringify({ sizes, responsive, offlineWorkerBytes, chromium: browser.version(), productionAccess: report.productionAccess }, null, 2));
 }
 
 async function readSnapshot(kind) {

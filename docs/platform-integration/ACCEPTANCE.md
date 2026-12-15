@@ -24,6 +24,8 @@ On 2026-12-15 the owner accepted the INT-09 catalog checkpoint PR and authorized
 
 On 2026-12-15 the owner accepted the pilot handoff PR and retained full INT-09 acceptance as the entry gate for INT-10 planning. Each live draft apply and live publication requires separate explicit authorization.
 
+On 2026-12-15 the owner confirmed full INT-09 acceptance and authorized the INT-10 Admin extraction readiness plan. The local pilot review still records six pending decisions, with separate authorization for historical writes. [INT-10 phase brief](phases/phase-10.md) · [INT-09 pilot review](INT-09-PILOT-RELEASE.md)
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |

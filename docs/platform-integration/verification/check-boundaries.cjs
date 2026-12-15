@@ -7,6 +7,7 @@ const ts = require(require.resolve("typescript", { paths: [root] }));
 
 const atlasEntry = "src/app/page";
 const adminEntry = "src/app/admin/page";
+const appWrappers = ["layout", "template", "loading", "error", "global-error", "not-found"];
 const baseline = new Map(Object.entries({
   "src/admin/admin-shell": ["src/map/region-browser", "src/map/region-details"],
   "src/admin/use-admin-journey": ["src/map/journey-controls", "src/map/timeline-controls",
@@ -24,6 +25,7 @@ const isShared = id => isMap(id) || id.startsWith("src/shared/");
 const isDomain = id => id.startsWith("src/domain/") || id.startsWith("src/lib/geo/");
 const domainDependency = id => /^(src\/(?:map|public|admin|app|services|shared)\/|react(?:\/|$)|next(?:\/|$)|maplibre-gl$)/.test(id);
 const isEditorial = id => /^src\/services\/studio\/(client|client-transport|editing-session|editor-port)$/.test(id);
+const isEditorTransport = id => /^src\/services\/studio\/(client|client-transport)$/.test(id);
 const isPersistence = id => id.startsWith("data/") || id.startsWith("src/app/api/") ||
   /^src\/services\/studio\/(seed|workspace|http)$/.test(id);
 
@@ -47,6 +49,9 @@ function directRule(from, to) {
     return "Domain reaches UI or an adapter";
   }
   if (isAdmin(from) && isPublic(to)) return "Admin reaches public UI";
+  if (isAdmin(from) && from !== "src/admin/admin-entry" && !from.startsWith("src/app/admin/") && isEditorTransport(to)) {
+    return "Admin UI bypasses the editor port";
+  }
   if (isPublic(from) && (isAdmin(to) || isEditorial(to))) return "Atlas reaches editorial code";
   if (isShared(from) && (isPublic(to) || isAdmin(to) || isEditorial(to))) {
     return "Shared UI reaches surface-owned code";
@@ -61,9 +66,9 @@ function routeRule(entry, to) {
   if (entry === adminEntry && isPublic(to)) return "Admin reaches public UI";
 }
 
-function forbiddenPaths(entry, graph, allowed, checkTarget) {
-  const seen = new Set([entry]);
-  const queue = [{ id: entry, chain: [] }];
+function forbiddenPaths(entries, graph, allowed, checkTarget) {
+  const seen = new Set(entries);
+  const queue = entries.map(id => ({ id, chain: [] }));
   const findings = [];
   for (const { id, chain } of queue) {
     for (const edge of graph.get(id) ?? []) {
@@ -109,10 +114,12 @@ function inspect(sources, strict = false) {
   }
   const allowed = strict ? new Map() : baseline;
   const newIssues = issues.filter(issue => !issue.baseline);
-  const routes = Object.fromEntries([atlasEntry, adminEntry].map(entry =>
-    [entry, forbiddenPaths(entry, graph, allowed, target => routeRule(entry, target))]));
+  const routes = Object.fromEntries([atlasEntry, adminEntry].map(entry => {
+    const wrappers = appWrappers.flatMap(name => entry === adminEntry ? [`src/app/${name}`, `src/app/admin/${name}`] : [`src/app/${name}`]);
+    return [entry, forbiddenPaths([entry, ...wrappers], graph, allowed, target => routeRule(entry, target))];
+  }));
   const domainPaths = [...modules].filter(isDomain).flatMap(entry =>
-    forbiddenPaths(entry, graph, allowed, target => domainDependency(target) ? "Domain reaches UI or an adapter" : undefined));
+    forbiddenPaths([entry], graph, allowed, target => domainDependency(target) ? "Domain reaches UI or an adapter" : undefined));
   const failed = computed.length > 0 || newIssues.length > 0 || Object.values(routes).some(paths => paths.length > 0) ||
     domainPaths.length > 0 || (strict && issues.length > 0);
   return { modules: sources.length, directAdminMapImports, issues, newIssues, computed, routes, domainPaths, failed };

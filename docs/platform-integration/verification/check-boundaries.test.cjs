@@ -49,6 +49,26 @@ test("domain code cannot reach UI through an otherwise uncategorized intermediar
   assert.deepEqual(report.domainPaths[0].chain.map(edge => edge.target), ["src/bridge", "src/map/view/index"]);
 });
 
+test("shared wrappers are reachable from both routes, including their lazy dependencies", () => {
+  const report = inspect([...shared,
+    ["src/app/layout.tsx", 'const load = () => import("./layout-content")'],
+    ["src/app/layout-content.tsx", 'export { render } from "@/admin/editor"'],
+    ["src/app/error.tsx", 'const atlas = () => import("@/public/atlas")'],
+  ], true);
+  assert.equal(report.failed, true);
+  assert.deepEqual(report.routes["src/app/page"][0].chain.map(edge => edge.from),
+    ["src/app/layout.tsx", "src/app/layout-content.tsx"]);
+  assert.equal(report.routes["src/app/admin/page"][0].chain[0].from, "src/app/error.tsx");
+});
+
+test("Admin editors use the injected port rather than constructing the HTTP adapter", () => {
+  const sources = [...shared, ["src/admin/admin-entry.tsx", 'import "@/services/studio/client"']];
+  assert.equal(inspect(sources, true).failed, false);
+  const report = inspect([...sources, ["src/admin/record-history.tsx", 'import "@/services/studio/client-transport"']], true);
+  assert.equal(report.failed, true);
+  assert.equal(report.issues[0].rule, "Admin UI bypasses the editor port");
+});
+
 test("the baseline only permits its recorded direct edges in non-strict mode", () => {
   const sources = [
     ["src/app/admin/page.tsx", 'import "@/admin/admin-shell"'],

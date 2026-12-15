@@ -374,6 +374,7 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
     isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
     evidence, reviewItems, decisions, pendingReviews, reviewEnabled, recordStatus, savedRecordStatus, statuses, sharedImpactLabels,
     review, previewImport, applyImport, restoreDraft, versionChanged,
+    readDraftRevision: (revision: number, signal?: AbortSignal) => studio.readDraftRevision(revision, signal),
     canSave: writable && !!working && !issues.length && !busy && !conflict,
     canPublish: writable && !working && (savedChanges.length > 0 || versionChanged) && !publicationBlockers.length &&
       !!evidence && !evidence.regions.length && !evidence.workbench.length && !evidence.routes.length &&

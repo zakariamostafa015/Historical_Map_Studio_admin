@@ -200,3 +200,8 @@ In the atlas, open a published person and choose **فتح شجرة القراب�
 1. In the loopback editor, open **المراجعة → التصدير والاستيراد**, select the private catalog report under **ملف JSON**, and choose **معاينة الاستيراد**. **مراجعة تغطية الفهرس** shows the saved draft and published revisions used to prepare the report.
 2. Search by name or source key such as `persons/abu-bakr`. Filter by collection, wave, eligibility or active disposition. Expand a row for its candidates, source locators, documented decisions and all dependent targets. Open an available target in its existing editor, then choose **العودة إلى المراجعة** to return to your filtered queue.
 3. Generate a fresh report after the target revisions change. Use **التغييرات** for record review and publication. After a restore, the refreshed report shows the current disposition and retains the former release in decision history. [Pilot decisions](platform-integration/INT-09-PILOT.md)
+
+## INT-10 — Preview earlier region drafts
+
+1. In the loopback editor, open **السجلات → الأقاليم** and choose a region with saved history. In **إعدادات الإقليم المتقدمة**, open **استعادة نسخة سابقة من الإقليم**, select a saved draft revision and choose **معاينة المراجعة السابقة**.
+2. Expand **مقارنة بيانات هذه المراجعة بالحالية** to compare the records. **استعادة هذا الإقليم إلى العمل** places the earlier record in the working editor. Review and save it to create a new draft revision before approval and publication. [Admin extraction contract](platform-integration/ADMIN_EXTRACTION.md)

@@ -2,15 +2,15 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-09 · Catalog checkpoint, pilot handoff and catalog-wave preparation accepted. Six historical pilot decisions await editorial sign-off. INT-00 through INT-08 accepted by the owner. |
-| Authorization | On 2026-12-15 the owner accepted the catalog-wave preparation PR and authorized the Asmāʾ pilot plan. The historical rehearsal requires separate approval of the exact batch. |
+| Phase and status | INT-10 · Admin extraction readiness ready for manual PR. The owner confirmed full INT-09 acceptance. |
+| Authorization | On 2026-12-15 the owner confirmed INT-09 acceptance and authorized the INT-10 implementation plan. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | The historical review manifest lists six recommendations and zero approved changes. The provisional all-six batch passed deterministic preflight with a verified disposable backup. [Pilot preflight](INT-09-PILOT-RELEASE.md#provisional-batch-preflight). |
-| Completed | INT-00 through INT-08 and three INT-09 checkpoint PRs accepted. The private catalog packets account for 787 rows and 2,031 source references. [Catalog wave handoff](INT-09-CATALOG-WAVES.md). |
-| Pending approval | Six historical pilot decisions, including permitted use of the source edition, and separate authorization for any live apply or publication. |
-| Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured an 8.76 s median against the open 7 s target. Physical devices, spoken Arabic assistive technology and future deployment prerequisites remain open. |
-| Next authorized action | Owner confirms or defers the six pilot recommendations and names the reviewer. Regenerate the exact batch for approval before rehearsing it in a disposable copy. |
-| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-09.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
+| Implementation | The Regions editor uses the injected port for historical draft reads. Normal HTTP and isolated browser adapters passed matching publication and recovery rehearsals. [Verification](INT-10-REVIEW.md). |
+| Completed | INT-00 through INT-09 accepted by the owner. The private catalog packets account for 787 rows and 2,031 source references. [Catalog wave handoff](INT-09-CATALOG-WAVES.md). |
+| Pending approval | Owner-managed INT-10 PR and phase acceptance. Separate authorization applies to historical live apply or publication. The local pilot manifest still records six pending decisions. [Pilot preflight](INT-09-PILOT-RELEASE.md#provisional-batch-preflight). |
+| Blockers and risks | Throttled Atlas terrain measured an 8.46 s median against the open 7 s target. Physical devices, spoken Arabic assistive technology and future deployment prerequisites remain open. |
+| Next authorized action | Owner review of the [INT-10 handoff](INT-10-REVIEW.md). INT-11 requires separate authorization after acceptance. |
+| Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-10.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
 
@@ -110,3 +110,10 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-15 | INT-09 catalog-wave preparation acceptance | Owner accepted the catalog-wave preparation PR and authorized implementation of the Asmāʾ pilot plan. The PR number was not supplied. The six editorial decisions and approval of the exact disposable batch remain separate gates. |
 | 2026-12-15 | INT-09-T01 · Historical pilot batch preparation | Re-froze workspace 58, draft 55 and publication 58. Verified the disposable copy of 58 committed generations and both revision-zero reads. Coverage and pilot reports replayed against the same 11 inputs and 787 row hashes. |
 | 2026-12-15 | INT-09-V01 · Historical pilot provisional preflight | Two runs matched a ten-addition v4 candidate and exact draft and publication diffs. Read-only import preview validated and produced zero changes on repeat against the simulated candidate. All 108 tests, eight boundary fixtures and 97 protected digests passed. Editorial decisions, named reviewer and exact batch authorization remain pending. [Private evidence index](INT-09-PILOT-RELEASE.md#provisional-batch-preflight). |
+| 2026-12-15 | INT-09 acceptance and INT-10 approval | Owner confirmed full INT-09 acceptance and separately authorized the INT-10 plan. The PR number and any additional historical release receipts were not supplied. |
+| 2026-12-15 | INT-10-T01 | Found and removed the region history transport bypass. Extended the import probe through route wrappers and added a fixture for the Admin adapter boundary. Audited shared CSS, fonts, workers, terrain, attribution and coordinate ownership. |
+| 2026-12-15 | INT-10-T02 | Mounted Admin with a workspace-backed test port and Atlas with a published-only reader in a disposable build. Both pages made zero Studio data HTTP requests. Captured decoded JS, CSS, fonts and worker bytes for ordinary production. |
+| 2026-12-15 | INT-10-T03 | Documented the composition cutover steps, asset owners, deployment prerequisites and route rollback in the [Admin extraction contract](ADMIN_EXTRACTION.md#composition-cutover-rehearsal). |
+| 2026-12-15 | INT-10-V01 | All 108 application tests and ten boundary fixtures passed. Strict analysis found no violations in 161 modules. Lint, typecheck, v1–v6 validation, both builds and the package audit passed. |
+| 2026-12-15 | INT-10-V02 | Both Chromium rehearsals matched historical draft read 1, correction 5, publication 7, public restore 8 and draft restore 9. Production passed published-only access, bundle isolation, offline reopening and four-width RTL and keyboard checks. |
+| 2026-12-15 | INT-10-H01 | Matched 100 protected SHA-256 digests. Prepared the [manual PR notes](INT-10-REVIEW.md), commands, browser screenshots and open verification limits. |
