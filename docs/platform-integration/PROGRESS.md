@@ -2,14 +2,14 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-09 · Catalog checkpoint verified and awaiting owner review. INT-00 through INT-08 accepted by the owner. |
-| Authorization | On 2026-12-14 the owner confirmed INT-08 PR acceptance and authorized the refreshed catalog, pilot packet, Admin coverage queue and disposable release rehearsal. |
+| Phase and status | INT-09 · Catalog checkpoint accepted. Historical pilot evidence reviewed and awaiting editorial sign-off. INT-00 through INT-08 accepted by the owner. |
+| Authorization | On 2026-12-15 the owner confirmed acceptance of the catalog checkpoint PR and authorized preparation of the Asmāʾ pilot release candidate and rehearsal in a disposable workspace. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | Private coverage queue and catalog reconciliation are implemented. The synthetic release and restore ran in a disposable loopback editor. |
-| Completed | INT-00 through INT-08 accepted. INT-09 catalog checkpoint verified. [INT-09 handoff](INT-09-REVIEW.md). |
-| Pending approval | Six historical pilot decisions and separate authorization for any live apply or publication. |
+| Implementation | The historical review manifest lists six recommendations and zero approved changes. A fresh synthetic release and restore passed in a disposable loopback editor. |
+| Completed | INT-00 through INT-08 and the INT-09 catalog checkpoint accepted. The pilot baseline and all 787 source rows re-frozen. [Pilot release handoff](INT-09-PILOT-RELEASE.md). |
+| Pending approval | Six historical pilot decisions, including permitted use of the source edition, and separate authorization for any live apply or publication. |
 | Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured an 8.76 s median against the open 7 s target. Physical devices, spoken Arabic assistive technology and future deployment prerequisites remain open. |
-| Next authorized action | Owner reviews the INT-09 handoff and the six pilot decisions. Each live historical apply and release has a separate gate. |
+| Next authorized action | Owner reviews the six pilot recommendations. Rehearse an exact batch in a disposable copy once its editorial decisions and dependency set are approved. |
 | Current dependencies | See [decisions](ARCHITECTURE_DECISIONS.md), [risks](RISK_REGISTER.md), [phase brief](phases/phase-09.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). |
 
 Use Proposed → Awaiting Approval → Approved → In Progress → Verification → Ready for Manual PR → Accepted. Blocked records the missing evidence, responsible party and recovery condition. Track approval date, approved scope, results or blockers, remaining work and next authorized action after each task. Only the owner supplies PR and acceptance information.
@@ -97,3 +97,8 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-14 | INT-09-V01 | All 105 tests, lint, typecheck, v1–v6 data validation and production build passed. Strict dependency checks found zero violations in 161 modules and all eight fixtures passed. The 97 protected file paths and hashes matched. |
 | 2026-12-14 | INT-09-V02 | Two Chromium runs matched the same release and restoration results. The four RTL widths passed, including 200% text at 320 px. Synthetic publication 19, public restore 20 and independent draft restore 21 passed. Production published reads returned 200 and protected operations returned 403. |
 | 2026-12-14 | INT-09-H01 | Prepared the [local checkpoint handoff](INT-09-REVIEW.md) with commands, review notes, screenshots and evidence. Six pilot decisions and live historical batches remain at the owner gate. |
+| 2026-12-15 | INT-09 catalog checkpoint acceptance | Owner confirmed PR acceptance and authorized the next pilot preparation task and disposable rehearsal. The PR number was not supplied. |
+| 2026-12-15 | INT-09-T01 · Pilot baseline and evidence | Re-froze workspace 58, draft 55 and publication 58. Two runs matched the 11 source file fingerprints and all 787 source keys and row hashes. Checked the two existing identities, Qutayla, both parentage locators and the edition. The six recommendations await owner sign-off. |
+| 2026-12-15 | INT-09-V01 · Pilot verification | Verified the review manifest against the frozen coverage report and the six source hashes. All 105 tests, eight boundary fixtures, strict import analysis, lint, typecheck, v1–v6 validation, production build and package audit passed. Disposable production allowed published reads and blocked draft, history and write requests. |
+| 2026-12-15 | INT-09-V02 · Pilot workflow rehearsal | Repeated the synthetic browser rehearsal at four RTL widths. Invalid and stale operations were rejected. Publication 19 and independent public and draft restores 20 and 21 passed. Matched all 97 protected file digests. |
+| 2026-12-15 | INT-09-H01 · Pilot review handoff | Prepared the [six-decision review and manifest summary](INT-09-PILOT-RELEASE.md), full frozen coverage export, and disposable test evidence. The approved historical batch is empty. Owner sign-off on the decisions and exact batch is the next gate. |
