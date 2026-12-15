@@ -19,4 +19,4 @@ Studio owns the canonical dataset, one local Admin and one published Explorer. E
 
 The small genealogy pilot follows the biography and contract work. Shared events, route stories and cross-navigation must have working editors before full historical waves begin. INT-09 releases the remaining eligible catalog in dependency-closed waves. INT-10 measures extraction readiness without creating another application. INT-11 hands the integrated release and any deliberate deferrals to the owner.
 
-**Current checkpoint.** The owner accepted the [INT-09 catalog PR](INT-09-REVIEW.md) and authorized [pilot release preparation](INT-09-PILOT-RELEASE.md). The [tracker](PROGRESS.md) records the editorial gate and verification status.
+**Current checkpoint.** The owner accepted the [INT-09 catalog PR](INT-09-REVIEW.md) and the [pilot handoff PR](INT-09-PILOT-RELEASE.md). The [catalog wave handoff](INT-09-CATALOG-WAVES.md) tracks the remaining editorial and release work.

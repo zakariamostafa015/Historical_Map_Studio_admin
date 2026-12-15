@@ -81,13 +81,20 @@ function inspectInput(input: InputRow, inputs: Map<string, InputRow>) {
   const key = sourceKey(collection, id);
   const values = record as Record<string, unknown>;
   const findings: ReportRow["findings"] = [];
+  const references: { path: string; key: string; exists: boolean }[] = [];
   const refs: Record<string, LegacyCollection> = { personId: "persons", rootPersonIds: "persons", parentId: "persons", childId: "persons",
     eventId: "events", eventIds: "events", relatedEventIds: "events", startLocationId: "locations", endLocationId: "locations",
     locationId: "locations", locationIds: "locations", mediaIds: "media", sourceIds: "sources", coordinateSourceIds: "sources" };
+  function inspectReference(path: string, key: string) {
+    const exists = inputs.has(key);
+    references.push({ path, key, exists });
+    return exists;
+  }
   for (const [field, stream] of Object.entries(refs)) {
     const value = values[field];
     for (const reference of Array.isArray(value) ? value : typeof value === "string" ? [value] : []) {
-      if (!inputs.has(sourceKey(stream, reference))) findings.push({ path: `/${field}`, detail: `Missing source key ${sourceKey(stream, reference)}.` });
+      const key = sourceKey(stream, reference);
+      if (!inspectReference(`/${field}`, key)) findings.push({ path: `/${field}`, detail: `Missing source key ${key}.` });
     }
   }
   function locator(sourceId: string) {
@@ -103,6 +110,7 @@ function inspectInput(input: InputRow, inputs: Map<string, InputRow>) {
       const inspected = inspectLegacyBiography(record.biography);
       findings.push(...inspected.findings);
       for (const { path, sourceId } of inspected.anchors) {
+        inspectReference(path, sourceKey("sources", sourceId));
         const value = locator(sourceId);
         if (value === undefined) findings.push({ path, detail: `Missing biography source ${sourceId}.` });
         else anchors.push({ path, sourceId, locator: value });
@@ -122,7 +130,7 @@ function inspectInput(input: InputRow, inputs: Map<string, InputRow>) {
     const value = locator(sourceId);
     return value === undefined ? [] : [{ id: sourceId, locator: value }];
   });
-  return { citations, anchors, findings, sourceIds: [...citationIds].sort() };
+  return { citations, anchors, findings, sourceIds: [...citationIds].sort(), references };
 }
 
 export function reconcileLegacyIntake(explorer: string, draft: FrozenSnapshot, published: FrozenSnapshot, manifestJson: string, ledgerJson: string) {
@@ -140,11 +148,13 @@ export function reconcileLegacyIntake(explorer: string, draft: FrozenSnapshot, p
   if (ledger.size !== lines.length) throw new Error("Duplicate keys in the intake ledger.");
   for (const key of ledger.keys()) if (!inputs.has(key)) throw new Error(`Ledger row has no source input: ${key}`);
   const rows: Omit<ReportRow, "disposition">[] = [];
+  const reviewInputs = new Map<string, { sourceRecord: LegacyRow; references: ReturnType<typeof inspectInput>["references"] }>();
   for (const [key, input] of [...inputs].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
     const joined = ledger.get(key);
     if (!joined || joined.rowSha256 !== input.sha256 || joined.input !== input.path) throw new Error(`Missing or changed ledger row for ${key}`);
     const { record, collection, id, path, sha256 } = input;
-    const { sourceIds, ...inspected } = inspectInput(input, inputs);
+    const { sourceIds, references: inputReferences, ...inspected } = inspectInput(input, inputs);
+    reviewInputs.set(key, { sourceRecord: record, references: inputReferences });
     if (canonicalJson(sourceIds) !== canonicalJson(joined.sourceIds) ||
         joined.sourceLocator !== ("locator" in record ? record.locator : null)) throw new Error(`Ledger evidence differs for ${key}`);
     const candidates = joined.candidates.map(reference => {
@@ -196,15 +206,17 @@ export function reconcileLegacyIntake(explorer: string, draft: FrozenSnapshot, p
     sha256: digest(serializeDataset(dataset)) });
   return { files: manifest.files, sourceFingerprint: digest(canonicalJson(manifest.files)), ledgerFingerprint: digest(ledgerJson),
     target: { workspaceRevision: draft.workspaceRevision, draft: snapshotDigest(draft), published: snapshotDigest(published) },
-    counts: { total: rows.length, eligible: 0, withheld: rows.length, unresolved: rows.filter(row => !row.approvedTargets.length).length }, rows };
+    counts: { total: rows.length, eligible: 0, withheld: rows.length, unresolved: rows.filter(row => !row.approvedTargets.length).length }, rows, reviewInputs };
 }
 
 export function buildRehearsal(explorer: string, draft: FrozenSnapshot, published: FrozenSnapshot, manifestJson: string, ledgerJson: string) {
-  const intake = reconcileLegacyIntake(explorer, draft, published, manifestJson, ledgerJson);
+  const { files, sourceFingerprint, ledgerFingerprint, target, counts, rows } =
+    reconcileLegacyIntake(explorer, draft, published, manifestJson, ledgerJson);
   const proposal = upgradeSnapshot(draft.dataset);
   if (datasetDiff(draft.dataset, proposal).length) throw new Error("A format upgrade may change only the envelope.");
-  const report = migrationReportSchema.parse({ kind: "studio-migration-rehearsal", reportVersion: 1, ...intake,
-    rows: intake.rows.map(row => ({ ...row, disposition: "pending-review", findings: row.collection === "relationships"
+  const report = migrationReportSchema.parse({ kind: "studio-migration-rehearsal", reportVersion: 1,
+    files, sourceFingerprint, ledgerFingerprint, target, counts,
+    rows: rows.map(row => ({ ...row, disposition: "pending-review", findings: row.collection === "relationships"
       ? [...row.findings, { path: "/type", detail: "Canonical parentage claims require the genealogy phase." }] : row.findings })),
     upgrade: { from: draft.dataset.schemaVersion, to: proposal.schemaVersion, sha256: digest(serializeDataset(proposal)), recordChanges: 0 } });
   return { report, proposal };

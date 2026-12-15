@@ -22,6 +22,8 @@ The owner accepted the INT-08 PR and authorized the INT-09 catalog review checkp
 
 On 2026-12-15 the owner accepted the INT-09 catalog checkpoint PR and authorized pilot release preparation and disposable rehearsal. The pilot's six editorial decisions and exact batch remain at the owner gate. [Pilot release handoff](INT-09-PILOT-RELEASE.md)
 
+On 2026-12-15 the owner accepted the pilot handoff PR and retained full INT-09 acceptance as the entry gate for INT-10 planning. Each live draft apply and live publication requires separate explicit authorization.
+
 | Owner decision | At what point | Consequence |
 | --- | --- | --- |
 | Accept or request revisions to this blueprint, module ownership and roadmap | Master checkpoint | Closes preparation on acceptance. Implementation phase authorization is separate. |

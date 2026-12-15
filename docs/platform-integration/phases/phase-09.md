@@ -6,6 +6,8 @@ The owner accepted INT-08 and approved the first INT-09 checkpoint on 2026-12-14
 
 The owner accepted the catalog checkpoint PR on 2026-12-15 and authorized preparation of the Asmāʾ pilot release candidate and disposable rehearsal. [Catalog handoff](../INT-09-REVIEW.md) · [Pilot release handoff](../INT-09-PILOT-RELEASE.md)
 
+The owner accepted the pilot handoff PR on 2026-12-15 and retained full phase acceptance as the next-phase gate. Continue through the [catalog wave handoff](../INT-09-CATALOG-WAVES.md).
+
 ## Entry, dependencies and scope
 
 INT-08 accepted, INT-09 approved, reviewed pilot evaluated and wave scope, target revision, backup and editorial owners explicitly confirmed before each historical apply.

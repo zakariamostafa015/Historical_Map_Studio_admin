@@ -2,11 +2,11 @@
 
 | Field | Current state |
 | --- | --- |
-| Phase and status | INT-09 · Catalog checkpoint accepted. Historical pilot evidence reviewed and awaiting editorial sign-off. INT-00 through INT-08 accepted by the owner. |
-| Authorization | On 2026-12-15 the owner confirmed acceptance of the catalog checkpoint PR and authorized preparation of the Asmāʾ pilot release candidate and rehearsal in a disposable workspace. |
+| Phase and status | INT-09 · Catalog checkpoint and pilot handoff accepted. Six historical pilot decisions await editorial sign-off. INT-00 through INT-08 accepted by the owner. |
+| Authorization | On 2026-12-15 the owner accepted the pilot handoff PR, retained the INT-09 closeout gate, and authorized work on the remaining INT-09 plan. Historical rehearsals require approval of their exact batch. |
 | Decision authority | Studio owns canonical content. The owner handles all Git and GitHub actions and explicitly accepts phases. |
-| Implementation | The historical review manifest lists six recommendations and zero approved changes. A fresh synthetic release and restore passed in a disposable loopback editor. |
-| Completed | INT-00 through INT-08 and the INT-09 catalog checkpoint accepted. The pilot baseline and all 787 source rows re-frozen. [Pilot release handoff](INT-09-PILOT-RELEASE.md). |
+| Implementation | The historical review manifest lists six recommendations and zero approved changes. Private review packets and batch preflight are available. |
+| Completed | INT-00 through INT-08 and the two INT-09 checkpoint PRs accepted. The private catalog packets account for 787 rows and 2,031 source references. [Catalog wave handoff](INT-09-CATALOG-WAVES.md). |
 | Pending approval | Six historical pilot decisions, including permitted use of the source edition, and separate authorization for any live apply or publication. |
 | Blockers and risks | Six historical pilot decisions are pending. Throttled atlas terrain measured an 8.76 s median against the open 7 s target. Physical devices, spoken Arabic assistive technology and future deployment prerequisites remain open. |
 | Next authorized action | Owner reviews the six pilot recommendations. Rehearse an exact batch in a disposable copy once its editorial decisions and dependency set are approved. |
@@ -102,3 +102,8 @@ Use Proposed → Awaiting Approval → Approved → In Progress → Verification
 | 2026-12-15 | INT-09-V01 · Pilot verification | Verified the review manifest against the frozen coverage report and the six source hashes. All 105 tests, eight boundary fixtures, strict import analysis, lint, typecheck, v1–v6 validation, production build and package audit passed. Disposable production allowed published reads and blocked draft, history and write requests. |
 | 2026-12-15 | INT-09-V02 · Pilot workflow rehearsal | Repeated the synthetic browser rehearsal at four RTL widths. Invalid and stale operations were rejected. Publication 19 and independent public and draft restores 20 and 21 passed. Matched all 97 protected file digests. |
 | 2026-12-15 | INT-09-H01 · Pilot review handoff | Prepared the [six-decision review and manifest summary](INT-09-PILOT-RELEASE.md), full frozen coverage export, and disposable test evidence. The approved historical batch is empty. Owner sign-off on the decisions and exact batch is the next gate. |
+| 2026-12-15 | INT-09 pilot handoff acceptance | Owner accepted the pilot handoff PR and retained full INT-09 acceptance as the gate for INT-10 planning. The PR number was not supplied. |
+| 2026-12-15 | INT-09-T01 · Wave preparation | Re-froze workspace 58, draft 55 and publication 58. Added private review packet generation and batch preflight against exact source fingerprints, citations and publication scope. The [catalog wave handoff](INT-09-CATALOG-WAVES.md) describes the workflow and owner gates. |
+| 2026-12-15 | INT-09-V01 · Wave packet reconciliation | Two runs produced matching artifacts. Verified 787 distinct source keys across 38 packets, all row fingerprints, and 2,031 source references. Existing coverage and pilot reports match the prior handoff. |
+| 2026-12-15 | INT-09-V02 · Wave tooling verification | All 108 tests, lint, typecheck, data validation, build, strict dependency analysis, eight boundary fixtures and package audit passed. The synthetic browser rehearsal restored both snapshots and reconciled coverage. The disposable production check verified published-only access. Matched 97 protected paths and hashes. |
+| 2026-12-15 | INT-09-H01 · Wave preparation handoff | The 38 private packets and preflight are ready for owner review. Historical editorial sign-off and approval of the exact pilot batch remain the entry gate for a historical rehearsal. [Manual handoff](INT-09-CATALOG-WAVES.md) |
