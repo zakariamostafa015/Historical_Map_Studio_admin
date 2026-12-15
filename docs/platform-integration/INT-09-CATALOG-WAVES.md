@@ -1,6 +1,6 @@
 # INT-09 · Catalog wave preparation
 
-The owner accepted the pilot handoff PR on 2026-12-15. The historical pilot and catalog releases remain open. The [six-row pilot handoff](INT-09-PILOT-RELEASE.md) holds the identity, citation and source-use recommendations awaiting sign-off. INT-10 planning follows full INT-09 acceptance.
+The owner accepted the catalog-wave preparation PR on 2026-12-15 and authorized preparation of the Asmāʾ pilot batch. The [six-row pilot handoff](INT-09-PILOT-RELEASE.md) holds the identity, citation and source-use recommendations awaiting sign-off. The exact disposable rehearsal batch requires separate approval. INT-10 planning follows full INT-09 acceptance.
 
 ## Review packets
 

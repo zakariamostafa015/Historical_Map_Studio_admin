@@ -41,8 +41,38 @@ Babelmadina labels its numbered OpenITI transcription CC BY-NC-SA 4.0. Permissio
 
 The synthetic rehearsal verifies the workflow. The historical before, after and restore receipts require the approved Asmāʾ batch. The current historical coverage report reflects the frozen baseline.
 
+## Provisional batch preflight
+
+The owner accepted the catalog-wave preparation PR on 2026-12-15 and authorized the Asmāʾ pilot plan. All six editorial decisions still await sign-off. The private all-six candidate stages Qutayla, the source work and two page citations, four external bindings, and two parentage claims. The proposed merges preserve the existing Asmāʾ and Abū Bakr records. The candidate uses the v4 snapshot contract and preserves the six source keys and their full target sets.
+
+| Check | Result |
+| --- | --- |
+| Refreshed freeze | Workspace `58`, saved draft `55`, publication `58`. Independent coverage and pilot runs matched the previously reviewed reports for all 11 source files and 787 rows. |
+| Disposable backup | All 58 committed generations and the active pointer matched the source file digests. Studio read both current snapshots and reopened both revision-zero snapshots from the copy. Backup fingerprint `2de4c788161118278d6ff685bef084066ee3e7ff77b92cb45ec0964cb1cba845`. |
+| Candidate diff | Ten additions across both the draft and publication diffs. Import preview validated the candidate, reported zero changes when repeated against the simulated candidate, and measured an apply request of 137,630 bytes. Read-only publication validation found no evidence blockers and identified ten revision review targets. |
+| Provisional preflight | Both runs produced fingerprint `67e42cfd19983e467d757818e5c58fb054dc5973c572154a6ccd18000cac7a74`. The manifest uses an unassigned reviewer placeholder. Regenerate it with the owner-confirmed decisions and named reviewer before requesting exact batch authorization. |
+| Isolation and tests | All 108 tests and eight boundary fixtures passed on Node 26.13.1 and npm 11.20.0. Lint, v1–v6 data validation and the package audit passed. Strict dependency analysis found zero violations. All 97 protected file digests matched the prior handoff. Historical Admin and Atlas verification, publication and rollback receipts await exact batch authorization. |
+
+Private evidence is in `.tools/int-09-asma-pilot`. Open `pending-editorial-decisions.json`, `provisional-preflight.json`, `proposal-verification.json` and `backup-verification.json` from that directory. The commands use the pinned toolchain and preserve existing backups. Save the coverage and pilot output as UTF-8 `coverage.json` and `pilot.json` beside the preparation script before running it.
+
+```text
+npm test
+npm run lint
+npm run validate:data
+node .tools/int-09-asma-pilot/freeze-baseline.cjs
+node .tools/tests/scripts/catalog-coverage.js <Explorer-root> <frozen-draft.json> <frozen-published.json> coverage
+node .tools/tests/scripts/catalog-coverage.js <Explorer-root> <frozen-draft.json> <frozen-published.json> pilot
+node .tools/int-09-asma-pilot/prepare-proposal.cjs
+node .tools/tests/scripts/catalog-batch.js <coverage.json> <frozen-draft.json> <frozen-published.json> <provisional-review.json> <proposed-dataset.json>
+node docs/platform-integration/verification/check-boundaries.cjs --strict
+node --test docs/platform-integration/verification/check-boundaries.test.cjs
+node docs/platform-integration/verification/check-package.cjs
+```
+
 ## Manual checkpoint
 
 Suggested PR title **INT-09 · Review the Asmāʾ pilot evidence and release dependencies**.
 
 Confirm or defer each of the six recommendations and record a reviewer. Authorize only the exact dependency-complete batch for the historical rehearsal. Refresh the baselines and verify a disposable backup prior to applying that batch. Reconcile and review its v4 draft through Admin before publication in the disposable workspace, then confirm the Atlas output and restore both snapshots independently. Live apply and live publication each require separate explicit owner authorization. [Phase brief](phases/phase-09.md) · [Migration strategy](MIGRATION_STRATEGY.md)
+
+Suggested PR title for the preparation checkpoint **INT-09 · Verify the provisional Asmāʾ pilot batch and backup**. Include the refreshed tracker, catalog-wave acceptance and this handoff. Keep the candidate, private snapshot history, decision records and generated verification in the ignored evidence directory.
