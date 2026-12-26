@@ -29,4 +29,6 @@ The owner approved preparation, Studio as destination, Explorer read-only, full 
 
 **D17 · Approved 2026-12-14 for INT-08.** Derive bilingual discovery from the published or explicitly selected Admin revision in memory. Atlas search defaults to all periods, offers a current-year filter and changes the year only on an explicit action. Stable record addresses identify the destination, and Atlas navigation retains the visit context in the current session. [INT-08 phase contract](phases/phase-08.md)
 
+**D18 · Approved 2026-12-15 for INT-10.** Keep one Next application with independently injectable Atlas and Admin compositions. Region history goes through the editor port. Exercise the alternate ports in a disposable browser build backed by the real workspace rules. Preserve the existing HTTP contract, local write scope and snapshot formats. [Admin extraction contract](ADMIN_EXTRACTION.md)
+
 Open decisions for the owner include pilot identity and evidence disposition and any future graph dependency. Decide content eligibility on evidence per wave. Physical extraction, changed basemaps/pins and production writes need separate proposals. [Acceptance checkpoint](ACCEPTANCE.md)

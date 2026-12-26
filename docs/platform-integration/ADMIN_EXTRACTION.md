@@ -48,6 +48,22 @@ The first command rejects newly detected forbidden edges. The second rejects out
 
 Atlas composition and visitor panels live in `src/public`. Shared map views live in `src/map` and take inputs and callbacks from their callers. Admin composes its editor client at its own entry point. Run the [import fixtures](verification/check-boundaries.test.cjs) when extending the rules. At INT-10, demand zero forbidden edges and zero unexplained exceptions. Exercise shared GIS, editor actions, access denial and recovery through injected adapters.
 
+## INT-10 ownership audit
+
+| Dependency | Owner and extraction requirement |
+| --- | --- |
+| App shell, CSS and fonts | The Next layout supplies Arabic RTL, the global stylesheet and locally bundled IBM Plex Sans Arabic. Both routes load the MapLibre and workspace styles. `/admin` loads the Admin stylesheet. Preserve load order, Tailwind source paths and the font's SIL Open Font License when moving a composition root. [Asset inventory](../asset-inventory.md) |
+| GIS, workers and attribution | Both surfaces use `MapWorkspace`, the pinned MapLibre renderer and the staged BSD-3-Clause MapLibre worker. Keep WGS 84 longitude/latitude, terrain bounds and the versioned XYZ path together with the shared renderer. Preserve Natural Earth credit and the OpenStreetMap link and interactive usage limits. The Atlas owns registration of the release-specific offline worker and requires the existing scope and cache headers. [GIS staging and usage](../geospatial-pipeline.md) |
+| Admin commands and history | `AdminEntry` owns the editor adapter. Regions now requests a historical draft through `StudioEditorPort.readDraftRevision`, alongside the existing current snapshots, commands and exports. The adapter delegates to the existing revision GET. Admin owns query cache, unsaved forms, review decisions and recovery controls. |
+| Published content | `MapShell` supplies `PublishedReader`. Its result is the published revision and validated dataset. Atlas owns search, navigation, timeline state and the optional loopback journey demonstration. |
+| Source and runtime checks | The strict import probe traces the route pages, their shared App Router wrappers, static imports, re-exports, type references and lazy imports. It rejects computed lazy imports and direct Admin editor transport imports. Build manifests, request traces and browser-mounted fixtures exercise the runtime boundary. |
+
+## Composition cutover rehearsal
+
+1. The application integrator would inventory and move the Admin composition root with its existing shell, CSS order and injected `StudioEditorPort`. Ship the same dependency pins and shared map and evidence components. Verify the versioned font, worker and tile paths on the destination origin before changing navigation.
+2. The editorial workspace maintainer would verify access to the same revision-aware authority from the destination, including draft history, conflict handling, review, publication and both restore operations. Rehearse against a disposable workspace and match the starting publication and restored content digests. The deployment owner would need a separately approved authenticated service and durable storage before enabling remote writes.
+3. For a future authorized cutover, retain the old entry wiring until the isolated and ordinary browser receipts agree. If a route, asset or adapter check fails, revert the composition wiring and route selection. Recovering data remains an explicit draft or publication restore under the existing review rules.
+
 ## Eventual extraction · proposed sequence
 
 ```mermaid

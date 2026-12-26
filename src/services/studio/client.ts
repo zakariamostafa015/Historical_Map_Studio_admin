@@ -1,9 +1,6 @@
 import { mutationOptions, type QueryClient } from "@tanstack/react-query";
-import { serializeDataset } from "../../domain/data-transfer";
-import { validateDataset } from "../../domain/data-validation";
 import { readStudioSnapshot, requestStudio } from "./client-transport";
-import { StudioDataError } from "./data-error";
-import { editorSnapshotQuery, studioQueryRoot, type StudioEditorPort } from "./editor-port";
+import { editorSnapshotQuery, exportStudioProposal, studioQueryRoot, type StudioEditorPort } from "./editor-port";
 import type { ImportReport, SnapshotKind, StudioOperation, StudioSnapshot } from "./protocol";
 import { createStudioRepositories } from "./repositories";
 import { decodeSnapshot } from "./snapshot-response";
@@ -27,6 +24,10 @@ export function createStudioClient(fetchRequest: typeof fetch = fetch) {
 
   return {
     read,
+    async readDraftRevision(revision: number, signal?: AbortSignal) {
+      const snapshot = await requestStudio<StudioSnapshot>(fetchRequest, `?snapshot=draft&revision=${revision}`, { signal });
+      return decodeSnapshot(snapshot, "draft");
+    },
     repositories: createStudioRepositories(read),
     previewImport: (operation: PreviewOperation) => post<ImportReport>(operation),
     mutate,
@@ -37,13 +38,6 @@ export function createStudioClient(fetchRequest: typeof fetch = fetch) {
         await queryClient.invalidateQueries({ queryKey: studioQueryRoot });
       },
     }),
-    exportProposal(input: unknown) {
-      const checked = validateDataset(input);
-      if (!checked.ok) throw new StudioDataError(422, "invalid_dataset", "Resolve data errors before exporting.", checked.issues);
-      return {
-        filename: `historical-map-studio-v${checked.data.schemaVersion}.json`,
-        file: new Blob([serializeDataset(checked.data)], { type: "application/json" }),
-      };
-    },
+    exportProposal: exportStudioProposal,
   };
 }

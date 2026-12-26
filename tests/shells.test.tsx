@@ -11,7 +11,7 @@ test("both shells expose the selected route and a skip target without error anno
   for (const current of ["map", "admin"] as const) {
     const content = current === "map"
       ? <PublicMapWorkspace reader={{ readPublished: unused }} />
-      : <AdminShell studio={{ read: unused, mutate: unused, previewImport: unused, exportProposal: () => ({
+      : <AdminShell studio={{ read: unused, readDraftRevision: unused, mutate: unused, previewImport: unused, exportProposal: () => ({
         filename: "test.json", file: new Blob(),
       }) }} />;
     const html = renderToStaticMarkup(<StudioShell current={current}>{content}</StudioShell>);
