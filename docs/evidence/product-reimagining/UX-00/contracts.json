@@ -1,0 +1,75 @@
+{
+  "packaged": "a7551808fad7f73175d6654e1c674d11beb9eadfbc2f73178ff066db3e8a62e2",
+  "counts": {
+    "maps": 2,
+    "map-styles": 0,
+    "label-styles": 0,
+    "regions": 1,
+    "locations": 6,
+    "location-names": 0,
+    "characters": 4,
+    "events": 3,
+    "event-participants": 6,
+    "event-locations": 6,
+    "routes": 2,
+    "route-segments": 5,
+    "shared-route-legs": 2,
+    "route-waypoints": 19,
+    "person-locations": 2,
+    "route-event-links": 2,
+    "sources": 12,
+    "citations": 33,
+    "media": 0,
+    "editorial-reviews": 0,
+    "settings": 0
+  },
+  "aliases": 0,
+  "decode": [
+    [
+      502,
+      "invalid_snapshot"
+    ],
+    [
+      502,
+      "invalid_snapshot"
+    ],
+    [
+      502,
+      "invalid_snapshot"
+    ],
+    [
+      502,
+      "invalid_snapshot"
+    ]
+  ],
+  "missing": [
+    422,
+    "invalid_record",
+    [
+      [
+        "locator"
+      ]
+    ]
+  ],
+  "denied": [
+    [
+      "publish",
+      403
+    ],
+    [
+      "rollback-publication",
+      403
+    ]
+  ],
+  "after": 0,
+  "http://127.0.0.1:35672": [
+    "published",
+    0,
+    "a7551808fad7f73175d6654e1c674d11beb9eadfbc2f73178ff066db3e8a62e2"
+  ],
+  "http://127.0.0.1:35671": [
+    "published",
+    0,
+    "a7551808fad7f73175d6654e1c674d11beb9eadfbc2f73178ff066db3e8a62e2"
+  ]
+}

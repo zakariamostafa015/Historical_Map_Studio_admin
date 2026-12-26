@@ -1,0 +1,217 @@
+{
+  "atlas": [
+    {
+      "pathname": "/_next/static/chunks/16r2z6s0gjmwt.js",
+      "bytes": 15442,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/1bnyoufcymz9p.js",
+      "bytes": 465,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "bytes": 9974,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/2vazc51c0z-8f.js",
+      "bytes": 25068,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3qfy96eoyh-ek.js",
+      "bytes": 13994,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/2f7jmt_-ehkpl.js",
+      "bytes": 41541,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/00m6emkg98ci8.js",
+      "bytes": 33245,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3igz2panwnwza.js",
+      "bytes": 674,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/0p5tbyj2ahb4z.js",
+      "bytes": 183114,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/0si7c2jo-dshr.js",
+      "bytes": 45722,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/0b1_2ir2rveiu.js",
+      "bytes": 49093,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/34rjkinfk6d4p.js",
+      "bytes": 234538,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/2cddhvb_m-3ns.js",
+      "bytes": 115100,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3y9egmtzvcizi.js",
+      "bytes": 562,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/35i7e4g1c2vls.js",
+      "bytes": 1095417,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/38yucnf0500gr.js",
+      "bytes": 3048,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/2depi8mo28a3w.js",
+      "bytes": 2080,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3fobct43lvt24.js",
+      "bytes": 1685,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3yzgxd0vezyst.js",
+      "bytes": 3342,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/057b7y2wnisw9.js",
+      "bytes": 6815,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3vf9zd0qoywfc.js",
+      "bytes": 24623,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/033us--s7p999.js",
+      "bytes": 10841,
+      "commandSignatures": []
+    }
+  ],
+  "admin": [
+    {
+      "pathname": "/_next/static/chunks/1bnyoufcymz9p.js",
+      "bytes": 465,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/16r2z6s0gjmwt.js",
+      "bytes": 15442,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "bytes": 9974,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3qfy96eoyh-ek.js",
+      "bytes": 13994,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/11yj0v8c_h239.js",
+      "bytes": 35231,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/0can38y3rf518.js",
+      "bytes": 34714,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/2f7jmt_-ehkpl.js",
+      "bytes": 41541,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/0p5tbyj2ahb4z.js",
+      "bytes": 183114,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3igz2panwnwza.js",
+      "bytes": 674,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/0si7c2jo-dshr.js",
+      "bytes": 45722,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/35ne4l1nm-myk.js",
+      "bytes": 6831,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3llv1ksxblaa7.js",
+      "bytes": 43371,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/2cddhvb_m-3ns.js",
+      "bytes": 115100,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/34rjkinfk6d4p.js",
+      "bytes": 234538,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/1cshr7ble09gd.js",
+      "bytes": 117977,
+      "commandSignatures": [
+        "sharedLegConfirmations",
+        "apply-import",
+        "rollback-publication"
+      ]
+    },
+    {
+      "pathname": "/_next/static/chunks/0upxei5s2chrr.js",
+      "bytes": 12868,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/3y9egmtzvcizi.js",
+      "bytes": 562,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/35i7e4g1c2vls.js",
+      "bytes": 1095417,
+      "commandSignatures": []
+    },
+    {
+      "pathname": "/_next/static/chunks/075luzebgptvg.js",
+      "bytes": 38112,
+      "commandSignatures": []
+    }
+  ],
+  "productionAccess": "published 200, draft/history/write 403",
+  "focusReturn": true
+}

@@ -1,0 +1,70 @@
+{
+  "src": [
+    168,
+    "cb03e1fe39501b46272878c800751240076ec39049284471493bf9d02ad00331",
+    []
+  ],
+  "data": [
+    22,
+    "519a2381e611e4d1c7bf75afbc4a83395566072932a91305b217f9855123e3ff",
+    []
+  ],
+  "tests": [
+    27,
+    "800d95d4632558a532c63a51a46ee24780e36c9e4a56f1b37f39f46c900498eb",
+    []
+  ],
+  "scripts": [
+    48,
+    "4e768a5ae9e29af54412fd5bba553a9b05c4405cd8b20ed3722f20caf5da0058",
+    []
+  ],
+  "public": [
+    82,
+    "f16c5f7d195bfa9c7fee8e4378cbb9a59dda09e92af88ba6f1b44a78a5fe1b34",
+    [
+      "public/maps/vendor/studio-offline-worker.js"
+    ]
+  ],
+  "arrival": {
+    "visitor320": {
+      "equalBytes": true
+    },
+    "admin320": {
+      "equalBytes": true
+    },
+    "visitor375": {
+      "equalBytes": false
+    },
+    "admin375": {
+      "equalBytes": true
+    },
+    "visitor390": {
+      "equalBytes": true
+    },
+    "admin390": {
+      "equalBytes": true
+    },
+    "visitor430": {
+      "equalBytes": true
+    },
+    "admin430": {
+      "equalBytes": true
+    },
+    "visitor768": {
+      "equalBytes": true
+    },
+    "admin768": {
+      "equalBytes": true
+    },
+    "visitor1440": {
+      "equalBytes": true
+    },
+    "admin1440": {
+      "equalBytes": true
+    }
+  },
+  "recordsEqual": true,
+  "visitorEqual": true,
+  "isolationEqual": true
+}

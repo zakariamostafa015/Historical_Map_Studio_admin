@@ -1,0 +1,34 @@
+
+> historical-map-studio@0.1.0 validate:data
+> tsc -p tsconfig.test.json && node .tools/tests/scripts/validate-data.js
+
+Verified v1–v6 contracts and the v1 seed with 21 collections.
+✔ discovery ranks bilingual aliases, keeps namesakes distinct and resolves role ownership (8.9772ms)
+✔ the active year is optional and source overlap, estimated overlap and unknown dates stay distinct (2.7911ms)
+✔ only the supplied revision contributes terms and public journey visibility is respected (3.9663ms)
+✔ Atlas fragment parsing preserves legacy links and validates stable IDs and contextual keys (0.6604ms)
+✔ GIS evidence, location merges and route visibility preserve cited historical facts (13.2801ms)
+✔ completeness derives sourced gaps while the bundled sample retains its original Hijrah scope (1.498ms)
+✔ the atlas reader only requests and exposes the published revision (15.9783ms)
+✔ the atlas reader refuses an unexpected snapshot and preserves HTTP errors (1.0555ms)
+✔ Admin preview resolves working edits and each persisted revision independently (0.2878ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346.0503
+
+> historical-map-studio@0.1.0 lint
+> eslint . --max-warnings=0
+
+lint exit 0
+
+> historical-map-studio@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+typecheck exit 0

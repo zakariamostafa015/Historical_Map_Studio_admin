@@ -5,6 +5,12 @@ description: Design or review motion in Historical Map Studio. Use for panel tra
 
 # Historical Map Studio motion design
 
+## Product redesign · UX-00 through UX-14
+
+Check [owner authorization and the phase brief](../../../docs/product-reimagining/PROGRESS.md) first. Use the [journey and interruption cases](../../../docs/product-reimagining/JOURNEY_MOTION.md). Check the same sampled position for marker and edge, independent travelers, an undrawn gap and manual pan. Pair a motion trace with static steps and an editor preview of the affected geometry. Evaluate Magic UI only for purposeful interface transitions within approved dependencies.
+
+## Earlier UI program and shared safeguards
+
 Read the [redesign instructions](../../../AGENTS.md), [current progress](../../../docs/ui-redesign/PROGRESS.md), and [state and motion patterns](../../../docs/ui-redesign/DESIGN_SYSTEM.md#state-and-motion). Confirm the approved phase and the transition's user purpose. Trace `studio-map.ts`, `journey-controls.tsx`, `journey-playback.ts`, and `journey-story.tsx` for geographic or journey changes.
 
 - Treat panel motion, MapLibre camera changes, and journey progression as distinct. Use short compositor-friendly transitions where they help explain a state change. Keep the control and final state available without animation. Keep navigation and focus in DOM order during interruptions and resize.

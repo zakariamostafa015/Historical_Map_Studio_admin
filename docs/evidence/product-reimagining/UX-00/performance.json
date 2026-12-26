@@ -1,0 +1,290 @@
+[
+  {
+    "origin": "http://127.0.0.1:35671",
+    "chromium": "158.0.8127.109",
+    "path": "/",
+    "width": 390,
+    "height": 844,
+    "throttled": true,
+    "median": {
+      "readyMs": 2459,
+      "firstMapMs": 1548,
+      "tiles": 8,
+      "tileBytes": 464870,
+      "jsTransfer": 686910
+    },
+    "runs": [
+      {
+        "readyMs": 2450,
+        "firstMapMs": 1556,
+        "tiles": 8,
+        "tileBytes": 464870,
+        "jsTransfer": 686910
+      },
+      {
+        "readyMs": 2465,
+        "firstMapMs": 1548,
+        "tiles": 8,
+        "tileBytes": 464870,
+        "jsTransfer": 686910
+      },
+      {
+        "readyMs": 2459,
+        "firstMapMs": 1525,
+        "tiles": 8,
+        "tileBytes": 464870,
+        "jsTransfer": 686910
+      }
+    ]
+  },
+  {
+    "origin": "http://127.0.0.1:35671",
+    "chromium": "158.0.8127.109",
+    "path": "/",
+    "width": 1440,
+    "height": 900,
+    "throttled": false,
+    "median": {
+      "readyMs": 488,
+      "firstMapMs": 309,
+      "tiles": 40,
+      "tileBytes": 2349532,
+      "jsTransfer": 686910,
+      "panP95": 7.1,
+      "journeyP95": 7.1,
+      "followP95": 7.2,
+      "heapMiB": 21.1,
+      "retainedHeapMiB": 13.7
+    },
+    "runs": [
+      {
+        "readyMs": 620,
+        "firstMapMs": 506,
+        "tiles": 40,
+        "tileBytes": 2349532,
+        "jsTransfer": 686910,
+        "panP95": 7.1,
+        "journeyP95": 7.1,
+        "followP95": 7.3,
+        "heapMiB": 40.1,
+        "retainedHeapMiB": 13.7
+      },
+      {
+        "readyMs": 447,
+        "firstMapMs": 264,
+        "tiles": 40,
+        "tileBytes": 2349532,
+        "jsTransfer": 686910,
+        "panP95": 7.1,
+        "journeyP95": 7.1,
+        "followP95": 7.2,
+        "heapMiB": 19.7,
+        "retainedHeapMiB": 13.7
+      },
+      {
+        "readyMs": 488,
+        "firstMapMs": 309,
+        "tiles": 40,
+        "tileBytes": 2349532,
+        "jsTransfer": 686910,
+        "panP95": 7.1,
+        "journeyP95": 7.1,
+        "followP95": 7.1,
+        "heapMiB": 21.1,
+        "retainedHeapMiB": 14
+      }
+    ]
+  },
+  {
+    "origin": "http://127.0.0.1:35671",
+    "chromium": "158.0.8127.109",
+    "path": "/",
+    "width": 390,
+    "height": 844,
+    "throttled": false,
+    "median": {
+      "readyMs": 337,
+      "firstMapMs": 248,
+      "tiles": 8,
+      "tileBytes": 464870,
+      "jsTransfer": 686910,
+      "panP95": 7.1,
+      "journeyP95": 7.1,
+      "followP95": 7.1,
+      "heapMiB": 22,
+      "retainedHeapMiB": 13.2
+    },
+    "runs": [
+      {
+        "readyMs": 728,
+        "firstMapMs": 573,
+        "tiles": 8,
+        "tileBytes": 464870,
+        "jsTransfer": 686910,
+        "panP95": 7.1,
+        "journeyP95": 7.2,
+        "followP95": 7.2,
+        "heapMiB": 19.4,
+        "retainedHeapMiB": 13.2
+      },
+      {
+        "readyMs": 337,
+        "firstMapMs": 248,
+        "tiles": 8,
+        "tileBytes": 464870,
+        "jsTransfer": 686910,
+        "panP95": 7.1,
+        "journeyP95": 7.1,
+        "followP95": 7.1,
+        "heapMiB": 24.3,
+        "retainedHeapMiB": 13.1
+      },
+      {
+        "readyMs": 327,
+        "firstMapMs": 243,
+        "tiles": 8,
+        "tileBytes": 464870,
+        "jsTransfer": 686910,
+        "panP95": 7.2,
+        "journeyP95": 7.1,
+        "followP95": 7.1,
+        "heapMiB": 22,
+        "retainedHeapMiB": 13.7
+      }
+    ]
+  },
+  {
+    "origin": "http://127.0.0.1:35671",
+    "chromium": "158.0.8127.109",
+    "path": "/",
+    "width": 320,
+    "height": 640,
+    "throttled": false,
+    "median": {
+      "readyMs": 312,
+      "firstMapMs": 238,
+      "tiles": 4,
+      "tileBytes": 209074,
+      "jsTransfer": 686910,
+      "panP95": 7.1,
+      "journeyP95": 7.1,
+      "followP95": 7.1,
+      "heapMiB": 19.8,
+      "retainedHeapMiB": 13.1
+    },
+    "runs": [
+      {
+        "readyMs": 659,
+        "firstMapMs": 577,
+        "tiles": 4,
+        "tileBytes": 209074,
+        "jsTransfer": 686910,
+        "panP95": 7.1,
+        "journeyP95": 7.3,
+        "followP95": 7.2,
+        "heapMiB": 20.3,
+        "retainedHeapMiB": 13.2
+      },
+      {
+        "readyMs": 308,
+        "firstMapMs": 238,
+        "tiles": 4,
+        "tileBytes": 209074,
+        "jsTransfer": 686910,
+        "panP95": 7.1,
+        "journeyP95": 7.1,
+        "followP95": 7.1,
+        "heapMiB": 19.8,
+        "retainedHeapMiB": 13.1
+      },
+      {
+        "readyMs": 312,
+        "firstMapMs": 234,
+        "tiles": 4,
+        "tileBytes": 209074,
+        "jsTransfer": 686910,
+        "panP95": 7.1,
+        "journeyP95": 7.1,
+        "followP95": 7.1,
+        "heapMiB": 18.7,
+        "retainedHeapMiB": 13
+      }
+    ]
+  },
+  {
+    "origin": "http://127.0.0.1:35671",
+    "chromium": "158.0.8127.109",
+    "path": "/admin",
+    "width": 1440,
+    "height": 900,
+    "throttled": false,
+    "median": {
+      "readyMs": 401,
+      "firstMapMs": 291,
+      "tiles": 16,
+      "tileBytes": 779470,
+      "jsTransfer": 732285
+    },
+    "runs": [
+      {
+        "readyMs": 1403,
+        "firstMapMs": 832,
+        "tiles": 16,
+        "tileBytes": 779470,
+        "jsTransfer": 732285
+      },
+      {
+        "readyMs": 401,
+        "firstMapMs": 269,
+        "tiles": 16,
+        "tileBytes": 779470,
+        "jsTransfer": 732285
+      },
+      {
+        "readyMs": 401,
+        "firstMapMs": 291,
+        "tiles": 16,
+        "tileBytes": 779470,
+        "jsTransfer": 732285
+      }
+    ]
+  },
+  {
+    "origin": "http://127.0.0.1:35671",
+    "chromium": "158.0.8127.109",
+    "path": "/admin",
+    "width": 390,
+    "height": 844,
+    "throttled": false,
+    "median": {
+      "readyMs": 406,
+      "firstMapMs": 290,
+      "tiles": 4,
+      "tileBytes": 209074,
+      "jsTransfer": 732285
+    },
+    "runs": [
+      {
+        "readyMs": 697,
+        "firstMapMs": 607,
+        "tiles": 4,
+        "tileBytes": 209074,
+        "jsTransfer": 732285
+      },
+      {
+        "readyMs": 400,
+        "firstMapMs": 280,
+        "tiles": 4,
+        "tileBytes": 209074,
+        "jsTransfer": 732285
+      },
+      {
+        "readyMs": 406,
+        "firstMapMs": 290,
+        "tiles": 4,
+        "tileBytes": 209074,
+        "jsTransfer": 732285
+      }
+    ]
+  }
+]

@@ -5,6 +5,12 @@ description: Improve Historical Map Studio's Admin dashboard, record discovery, 
 
 # Historical Map Studio Admin UX
 
+## Product redesign · UX-00 through UX-14
+
+Check [owner authorization and the phase brief](../../../docs/product-reimagining/PROGRESS.md) first. Use the [feature ownership table](../../../docs/product-reimagining/ADMIN_EDITOR_UX.md). Every public phase includes the matching data edits, validation, media rights, claim evidence, three preview scopes, revision review and publication integration. UX-10/11 refine workflows. Demonstrate a failed edit and recovery with the phone keyboard open. Never publish demonstration data without separate permission.
+
+## Earlier UI program and shared safeguards
+
 Read the [redesign instructions](../../../AGENTS.md), [current progress](../../../docs/ui-redesign/PROGRESS.md), and [Admin workflows](../../../docs/phase-guide.md#phase-12--review-changes-and-maintain-the-dataset). Work within the approved phase. Trace the surface through `admin-shell.tsx`, `entity-picker.tsx`, `workspace-layout.tsx`, `use-admin-draft.ts`, and the relevant editor or Changes panel before altering a workflow.
 
 - Build on the existing section registry, stable record keys, aliases and ID search, favorites and recents, filters, and list-to-detail flow. Preserve discoverability of all destinations, relevant list context on return, and dirty-navigation guards. On compact screens preserve Escape, focus return, and the form-to-map handoff.

@@ -1,0 +1,40 @@
+[
+  {
+    "w": 390,
+    "h": 844,
+    "offline": false,
+    "url": "http://127.0.0.1:35671/#region=hijaz&citation=hijaz-pcgn-name-anchor",
+    "target": [
+      "citation:hijaz-pcgn-name-anchor",
+      687,
+      44
+    ],
+    "index": 1,
+    "result": [
+      "region:hijaz",
+      296,
+      93
+    ],
+    "query": "Hejaz",
+    "center": "[43.000000, 25.820687]"
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "offline": false,
+    "url": "http://127.0.0.1:35671/#region=hijaz&citation=hijaz-pcgn-name-anchor",
+    "target": [
+      "citation:hijaz-pcgn-name-anchor",
+      765,
+      44
+    ],
+    "index": 1,
+    "result": [
+      "region:hijaz",
+      300,
+      93
+    ],
+    "query": "Hejaz",
+    "center": "[43.000000, 25.820687]"
+  }
+]

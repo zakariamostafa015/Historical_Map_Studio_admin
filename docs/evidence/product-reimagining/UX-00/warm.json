@@ -1,0 +1,40 @@
+[
+  {
+    "url": "http://127.0.0.1:35671/#region=hijaz&citation=hijaz-pcgn-name-anchor",
+    "errors": [
+      [
+        "http://127.0.0.1:35671/_next/static/chunks/3fobct43lvt24.js",
+        "net::ERR_FAILED"
+      ],
+      "Failed to load resource: net::ERR_FAILED",
+      [
+        "http://127.0.0.1:35671/_next/static/chunks/3fobct43lvt24.js",
+        "net::ERR_FAILED"
+      ],
+      "Failed to load resource: net::ERR_FAILED",
+      "ChunkLoadError: Failed to load chunk /_next/static/chunks/3fobct43lvt24.js from module 10876\n    at http://127.0.0.1:35671/_next/static/chunks/turbopack-2u1d16houkiyo.js:1:5286\n    at async Promise.all (index 0)"
+    ],
+    "view": "تعذّر عرض الصفحة\nإعادة المحاولة",
+    "retry": "انتقل إلى المحتوى\nاستوديو الخرائط التاريخية\nالخريطة\nالإدارة\nمعاينة الخريطة\nالبحث في الأطلس\nعرض بلا تاريخ\nاستخدم إصبعين لتحريك الخريطة\nالحجاز\nMade with",
+    "reconnect": "انتقل إلى المحتوى\nاستوديو الخرائط التاريخية\nالخريطة\nالإدارة\nمعاينة الخريطة\nالبحث في الأطلس\nعرض بلا تاريخ\nاستخدم إصبعين لتحريك الخريطة\nالحجاز\nMade with Natural Earth\nتشغيل الرحلات\n\nقد تمثّل الحدود المعروضة فترات مختلفة."
+  },
+  {
+    "url": "http://127.0.0.1:35671/#region=hijaz&citation=hijaz-pcgn-name-anchor",
+    "errors": [
+      [
+        "http://127.0.0.1:35671/_next/static/chunks/3fobct43lvt24.js",
+        "net::ERR_FAILED"
+      ],
+      "Failed to load resource: net::ERR_FAILED",
+      [
+        "http://127.0.0.1:35671/_next/static/chunks/3fobct43lvt24.js",
+        "net::ERR_FAILED"
+      ],
+      "Failed to load resource: net::ERR_FAILED",
+      "ChunkLoadError: Failed to load chunk /_next/static/chunks/3fobct43lvt24.js from module 10876\n    at http://127.0.0.1:35671/_next/static/chunks/turbopack-2u1d16houkiyo.js:1:5286\n    at async Promise.all (index 0)"
+    ],
+    "view": "تعذّر عرض الصفحة\nإعادة المحاولة",
+    "retry": "انتقل إلى المحتوى\nاستوديو الخرائط التاريخية\nالخريطة\nالإدارة\nمعاينة الخريطة\nالبحث في الأطلس\nعرض بلا تاريخ\nاستخدم إصبعين لتحريك الخريطة\nالحجاز\nMade with",
+    "reconnect": "انتقل إلى المحتوى\nاستوديو الخرائط التاريخية\nالخريطة\nالإدارة\nمعاينة الخريطة\nالبحث في الأطلس\nعرض بلا تاريخ\nاستخدم إصبعين لتحريك الخريطة\nالحجاز\nMade with Natural Earth\nتشغيل الرحلات\n\nقد تمثّل الحدود المعروضة فترات مختلفة."
+  }
+]

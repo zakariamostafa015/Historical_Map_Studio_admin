@@ -1,0 +1,61 @@
+# Owner decisions before implementation and release
+
+Use the [phase tracker](PROGRESS.md) to record the actual decision, date, scope and evidence. An unchecked template, elapsed time, passing tests or acceptance in principle grants no permission. The owner handles all Git and GitHub work. No approval in this document is assumed.
+
+| Decision | What it allows | What remains separate |
+| --- | --- | --- |
+| Blueprint acceptance | Approves the written approach | Starting UX-00 or any later phase |
+| Phase authorization | Work explicitly in that phase, including baseline and proposals | Visual implementation gate, changed contracts, restricted operations and PR acceptance |
+| Visual approval | Substantial screen implementation within an already authorized phase and approved design version | Implementation proof and final PR |
+| Contract approval | The exact versioned change and compatibility work within authorized scope | Applying a migration to historical records, changing pins or introducing infrastructure |
+| Sandbox grant | Listed operations on the named disposable fixture only | Any live access, deployment, transfer or live publication |
+| PR acceptance | Closes the named phase when confirmed by the owner | Next phase and any live operation |
+
+## Visual approval before substantial UI work
+
+At T01 identify every new or materially changed screen on **both** surfaces. Include navigation changes, major layout, interaction, media or state changes, and any such work discovered mid-phase. Before building production screens, changing their behavior or rolling out reusable controls, submit the following for explicit owner approval.
+
+1. A versioned desktop proposal at 1440×900 and phone proposal at 390×844 for each affected screen. Use realistic Arabic content, believable density, approved or clearly illustrative media, a long label and actual task controls. Include 320 px constraints and the tablet transition. A component list alone is insufficient.
+2. Show the main task, selection and disclosure, loading, empty, error and recovery. Include keyboard focus, touch, restricted or missing imagery, offline, disputed evidence, validation, conflict and reduced motion where relevant. Annotate what tap, Back, Escape and cancellation do. Demonstrate the key transition with linked frames or a labelled prototype.
+3. Pair each design with the current task and the applicable [reference board](DESIGN_REFERENCE_INDEX.md). Explain intentional differences, accessibility, pending data needs, performance risks and the corresponding editor preview.
+4. Record phase, screen list, artifact version and links, owner decision, date and conditions. **Wait for explicit visual approval.** Revisions requested or material changes reopen the affected design. Keep unrelated approved work within its scope. A baseline-only or nonvisual phase records the reason for no design change. New UI discovered later reopens this gate.
+
+Before PR handoff capture the implemented app again. Compare actual before/after frames to the approved designs and references on desktop and phone. Keep the six widths, functional demonstrations and corrective retests in the [test protocol](TEST_STRATEGY.md). Proposal approval never replaces final evidence.
+
+## Versioned JSON and API decisions
+
+First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.
+
+| Required proposal field | Decision evidence |
+| --- | --- |
+| Need and scope | Phase, example task, data owner, exact loss in the current model, alternatives, affected readers, writers, previews, exports, caches and endpoints |
+| Versions and shape | Current and proposed version per affected surface, field path, type, allowed values, optionality, absent versus null, constraints, permissions, error mapping and example old/new payloads |
+| Compatibility | Supported readers and writers, deterministic defaults, version negotiation, safe unsupported-version failure, downgrade limits and impact on historical IDs, locators and precision |
+| Migration and recovery | Dry-run diff, immutable input fingerprint, reversible mapping or verified backup, idempotent repeat, preservation checks, interruption and restore plan |
+| Acceptance | [Contract cases](FRONTEND_ARCHITECTURE.md), skills, scenario evidence, documented known losses, rollout sequence, owner decision, approved version and date |
+
+**Illustrative proposal only.** A media crop may need localized alt text per usage. If a derived fallback cannot express it, a candidate dataset v7 could add an optional localized `alt` on an approved usage record keyed by asset and owner. Define that usage record explicitly before proposing its adoption. An absent value uses the approved text fallback. Reject blank required Arabic alt for informative images. Preserve existing v1–v6 reads. Strict older readers must receive a supported representation or a clear refusal. Do not silently remove the new fields on edit. No API version bump is assumed unless the wire contract changes.
+
+Apply the same analysis to editorial display order, curated discovery lists, date qualification and historical evidence. For a changed API define operation version, request and response examples, capability discovery, error cases, old-client routing and retirement criteria. Test migration and adapter behavior before adoption. Record approval separately from phase or design approval. Actual data conversion, bulk writes, backend work and database commands are outside this proposal. Owner approval and backup remain mandatory for bulk or destructive work.
+
+## Disposable editorial rehearsal
+
+**Default.** Within authorized test scope use private edits, three preview scopes, validation and eligibility checks. Keep publish and publication rollback denied. An eligible draft is not a completed publication test. No live workspace access is needed, including for comparison, checksums or fixture setup.
+
+**Explicit grant template, currently unapproved.** The owner can authorize one bounded workflow covering publication and both restores together. Record the following in the phase evidence before running it.
+
+| Scope | Required value |
+| --- | --- |
+| Identity | Owner approval reference and date, phase and verification ID, named operator, run ID, expiry or maximum runs |
+| Destination | Fresh disposable root and isolated build path, exact loopback origin and port, browser profile, cache namespace and test-only store identity |
+| Inputs | Approved seed or synthetic fixture and digest, intended draft changes, review targets, permitted revisions or deterministic revision sequence, prior snapshot and backup identifiers |
+| Operations | Explicit allowlist for edit, review, sandbox publish, sandbox reader check, draft restore, publication restore and cleanup. Name scripts including any fixture preparation that writes |
+| Recovery | Recovery points, expected fingerprints, retention and redaction rules, allowed cleanup, stop conditions and who reviews failures |
+
+**Isolation preflight.** Provision a fresh test-only environment with the live root unmounted or inaccessible. Start from an approved packaged or synthetic baseline, never from live data. Use a dedicated working directory or a verified test adapter with an explicit root. Reject implicit defaults, junctions, symlinks, shared writable paths, shared caches, inherited credentials, external traffic or ambiguous target identity. Verify resolved destinations against the approved sandbox allowlist and test an attempted out-of-scope operation with a fake target. Abort before launching any writer if isolation cannot be proved. Never probe the live workspace to establish separation.
+
+**Run inside the grant.** Record initial sandbox draft and publication revisions and content fingerprints. Edit, submit, reject, correct and approve the exact sandbox revision. Verify the sandbox reader still shows the previous publication until publish. Publish only the reviewed fixture inside the sandbox and read it back via that sandbox’s published reader. Roll back publication to the recorded baseline and verify draft content stayed intact. Independently restore the draft and verify the publication stayed intact. Compare content hashes and log revision history separately, since a restore may create a new revision. No review bypass for illustrative records.
+
+**Close or stop.** Retain sanitized operation log, destinations, before/after hashes, expected and observed revision transitions, restored state, no-live-access evidence and authorized cleanup result. Disable write authority on completion, expiry, mismatch or failure. Stop on unexpected writes or uncertain recovery. Seek a new grant for a different destination, scope or rerun outside the approved count. Without a grant, mark required rehearsal evidence blocked. A successful rehearsal counts only as sandbox integration evidence.
+
+**Live publication always requires separate explicit owner approval** naming the live target, exact reviewed revision, backup and recovery scope. Never promote the demo fixture, reuse sandbox authority or infer live permission from a phase, visual decision, contract or PR. The current redesign planning work grants none of these operations.

@@ -1,0 +1,89 @@
+[
+  {
+    "firstTab": [
+      "A",
+      4,
+      40
+    ]
+  },
+  {
+    "name": "atlas search",
+    "c": "rgb(31, 45, 42)",
+    "b": "rgb(255, 252, 245)",
+    "ratio": "13.97",
+    "font": "15px",
+    "outline": "rgb(31, 45, 42) none 3px",
+    "box": [
+      161,
+      62,
+      219,
+      44
+    ],
+    "focus": false,
+    "centerHit": true
+  },
+  {
+    "name": "Arabic mixed query",
+    "c": "rgb(31, 45, 42)",
+    "b": "rgb(255, 252, 245)",
+    "ratio": "13.97",
+    "font": "16px",
+    "outline": "rgb(135, 101, 34) solid 3px",
+    "box": [
+      26,
+      212,
+      337,
+      44
+    ],
+    "focus": true,
+    "centerHit": true
+  },
+  {
+    "name": "records",
+    "c": "rgb(255, 252, 245)",
+    "b": "rgb(22, 93, 81)",
+    "ratio": "7.54",
+    "font": "14px",
+    "outline": "rgb(255, 252, 245) none 3px",
+    "box": [
+      136,
+      103,
+      121,
+      44
+    ],
+    "focus": false,
+    "centerHit": true
+  },
+  {
+    "name": "short editor before scroll",
+    "c": "rgb(31, 45, 42)",
+    "b": "rgb(255, 252, 245)",
+    "ratio": "13.97",
+    "font": "16px",
+    "outline": "rgb(135, 101, 34) solid 3px",
+    "box": [
+      21,
+      360,
+      348,
+      44
+    ],
+    "focus": true,
+    "centerHit": true
+  },
+  {
+    "name": "short editor after scroll",
+    "c": "rgb(31, 45, 42)",
+    "b": "rgb(255, 252, 245)",
+    "ratio": "13.97",
+    "font": "16px",
+    "outline": "rgb(135, 101, 34) solid 3px",
+    "box": [
+      21,
+      360,
+      348,
+      44
+    ],
+    "focus": true,
+    "centerHit": true
+  }
+]
