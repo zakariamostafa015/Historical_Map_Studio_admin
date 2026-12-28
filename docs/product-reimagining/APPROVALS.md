@@ -22,6 +22,16 @@ At T01 identify every new or materially changed screen on **both** surfaces. Inc
 
 Before PR handoff capture the implemented app again. Compare actual before/after frames to the approved designs and references on desktop and phone. Keep the six widths, functional demonstrations and corrective retests in the [test protocol](TEST_STRATEGY.md). Proposal approval never replaces final evidence.
 
+### UX-01 review record
+
+| Date | Scope and visual version | Owner decision | Evidence |
+| --- | --- | --- | --- |
+| 26 December 2026 | UX-00 acceptance and UX-01 design work through Checkpoint A, including seven isolated prototype journeys | Owner confirmed UX-00 acceptance and approved the UX-01 plan through Checkpoint A | [Approved plan](https://chatgpt.com/space/page_a9a70d5192348191acb64b79585054ae) |
+| 27 December 2026 | UX-01 v1 · Public and Studio identity, navigation, seven journeys and supporting screens | Owner rejected v1 at Checkpoint A for lost functional depth. | [Rejected v1 package](ux-01/CHECKPOINT_A.md) |
+| 27 December 2026 | UX-01 functional recovery · audit and technical feasibility first | Owner authorized audit-only work at this step. Review parity and feasibility before proceeding with both directions. Prototype-only graph dependencies are proposed and await a separate decision. | [Recovery plan](https://chatgpt.com/space/page_f7abe880fa5081919c0b717852eb64a0) · [Audit review](ux-01/recovery/AUDIT_REVIEW.md) |
+| 27 December 2026 | UX-01 v2 · Register and Field interactive recovery proposals | Owner authorized both prototypes and requested top-to-bottom genealogy in both. Explicit visual approval is pending. | [Checkpoint A](ux-01/recovery/CHECKPOINT_A.md) |
+| 28 December 2026 | UX-01 v2.1 · Green with Atlas as Home | Owner approved Green’s story-led experience and requested the Atlas as the initial screen. The story page is available under **القصص**. | [Checkpoint A](ux-01/recovery/CHECKPOINT_A.md) |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

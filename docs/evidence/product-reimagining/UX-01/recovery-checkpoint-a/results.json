@@ -1,0 +1,913 @@
+{
+  "browser": "Chrome 158.0.8127.109",
+  "runs": [
+    {
+      "direction": "register",
+      "width": 320,
+      "height": 640,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "atlas",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "touch",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 529,
+          "viewportHeight": 640,
+          "usableHeight": 529,
+          "tileResponses": 25,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2368,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        }
+      },
+      "screenshots": [
+        "register-320-home.png",
+        "register-320-genealogy.png",
+        "register-320-genealogy-source.png",
+        "register-320-comparison.png",
+        "register-320-atlas.png",
+        "register-320-journey-paused.png",
+        "register-320-journey-gap.png",
+        "register-320-directory.png",
+        "register-320-editor-public.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "field",
+      "width": 320,
+      "height": 640,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "home",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "touch",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 529,
+          "viewportHeight": 640,
+          "usableHeight": 529,
+          "tileResponses": 25,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2354,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        }
+      },
+      "screenshots": [
+        "field-320-home.png",
+        "field-320-genealogy.png",
+        "field-320-genealogy-source.png",
+        "field-320-comparison.png",
+        "field-320-atlas.png",
+        "field-320-journey-paused.png",
+        "field-320-journey-gap.png",
+        "field-320-directory.png",
+        "field-320-editor-public.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "register",
+      "width": 375,
+      "height": 812,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "atlas",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "touch",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 701,
+          "viewportHeight": 812,
+          "usableHeight": 701,
+          "tileResponses": 32,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2361,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        }
+      },
+      "screenshots": [
+        "register-375-home.png",
+        "register-375-atlas.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "field",
+      "width": 375,
+      "height": 812,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "home",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "touch",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 701,
+          "viewportHeight": 812,
+          "usableHeight": 701,
+          "tileResponses": 27,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2375,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        }
+      },
+      "screenshots": [
+        "field-375-home.png",
+        "field-375-atlas.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "register",
+      "width": 390,
+      "height": 844,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "atlas",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "touch",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 733,
+          "viewportHeight": 844,
+          "usableHeight": 733,
+          "tileResponses": 34,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2347,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        },
+        "recovery": {
+          "status": "pass",
+          "noWriteEndpoint": true,
+          "missingRecordRecovery": true,
+          "terrainRetry": true
+        }
+      },
+      "screenshots": [
+        "register-390-home.png",
+        "register-390-genealogy.png",
+        "register-390-genealogy-source.png",
+        "register-390-comparison.png",
+        "register-390-atlas.png",
+        "register-390-journey-paused.png",
+        "register-390-journey-gap.png",
+        "register-390-directory.png",
+        "register-390-editor-public.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "field",
+      "width": 390,
+      "height": 844,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "home",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "touch",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 733,
+          "viewportHeight": 844,
+          "usableHeight": 733,
+          "tileResponses": 28,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2354,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        },
+        "recovery": {
+          "status": "pass",
+          "noWriteEndpoint": true,
+          "missingRecordRecovery": true,
+          "terrainRetry": true
+        }
+      },
+      "screenshots": [
+        "field-390-home.png",
+        "field-390-genealogy.png",
+        "field-390-genealogy-source.png",
+        "field-390-comparison.png",
+        "field-390-atlas.png",
+        "field-390-journey-paused.png",
+        "field-390-journey-gap.png",
+        "field-390-directory.png",
+        "field-390-editor-public.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "register",
+      "width": 430,
+      "height": 932,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "atlas",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "touch",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 821,
+          "viewportHeight": 932,
+          "usableHeight": 821,
+          "tileResponses": 37,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2375,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        }
+      },
+      "screenshots": [
+        "register-430-home.png",
+        "register-430-atlas.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "field",
+      "width": 430,
+      "height": 932,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "home",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "touch",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 821,
+          "viewportHeight": 932,
+          "usableHeight": 821,
+          "tileResponses": 32,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2361,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        }
+      },
+      "screenshots": [
+        "field-430-home.png",
+        "field-430-atlas.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "register",
+      "width": 768,
+      "height": 1024,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "atlas",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "pointer",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 954,
+          "viewportHeight": 1024,
+          "usableHeight": 954,
+          "tileResponses": 46,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2361,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        }
+      },
+      "screenshots": [
+        "register-768-home.png",
+        "register-768-atlas.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "field",
+      "width": 768,
+      "height": 1024,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "home",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "pointer",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 954,
+          "viewportHeight": 1024,
+          "usableHeight": 954,
+          "tileResponses": 37,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2347,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        }
+      },
+      "screenshots": [
+        "field-768-home.png",
+        "field-768-atlas.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "register",
+      "width": 1440,
+      "height": 900,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "atlas",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "pointer",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 830,
+          "viewportHeight": 900,
+          "usableHeight": 830,
+          "tileResponses": 61,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2347,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        },
+        "recovery": {
+          "status": "pass",
+          "noWriteEndpoint": true,
+          "missingRecordRecovery": true,
+          "terrainRetry": true
+        }
+      },
+      "screenshots": [
+        "register-1440-home.png",
+        "register-1440-genealogy.png",
+        "register-1440-genealogy-overview.png",
+        "register-1440-genealogy-source.png",
+        "register-1440-comparison.png",
+        "register-1440-atlas.png",
+        "register-1440-journey-paused.png",
+        "register-1440-journey-gap.png",
+        "register-1440-directory.png",
+        "register-1440-editor-public.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    },
+    {
+      "direction": "field",
+      "width": 1440,
+      "height": 900,
+      "scenarios": {
+        "home": {
+          "status": "pass",
+          "landing": "home",
+          "storySearch": true
+        },
+        "genealogy": {
+          "status": "pass",
+          "nodes": 35,
+          "edges": 40,
+          "depth": 8,
+          "orientation": "top-to-bottom",
+          "pan": "pointer",
+          "keyboardPan": true
+        },
+        "comparison": {
+          "status": "pass",
+          "roster": [
+            2,
+            3,
+            4
+          ],
+          "rejectedFifth": true,
+          "ties": true,
+          "noCommonAncestor": true
+        },
+        "atlas": {
+          "status": "pass",
+          "canvasHeight": 830,
+          "viewportHeight": 900,
+          "usableHeight": 830,
+          "tileResponses": 49,
+          "tracksWorker": true
+        },
+        "journey": {
+          "status": "pass",
+          "pausedAtMs": 2347,
+          "pausedCursorRestored": true,
+          "mapDriftPx": 0,
+          "independentTravelers": true,
+          "gapHasNoMarker": true,
+          "reducedMotionSteps": true
+        },
+        "continuity": {
+          "status": "pass",
+          "queryRestored": true,
+          "categoryRestored": true,
+          "yearRestored": true,
+          "focusRestored": true,
+          "calendarSwitch": true,
+          "missingGeometry": true
+        },
+        "editor": {
+          "status": "pass",
+          "review": "simulated",
+          "publishedRevision": 1,
+          "writeBoundary": "memory only"
+        },
+        "recovery": {
+          "status": "pass",
+          "noWriteEndpoint": true,
+          "missingRecordRecovery": true,
+          "terrainRetry": true
+        }
+      },
+      "screenshots": [
+        "field-1440-home.png",
+        "field-1440-genealogy.png",
+        "field-1440-genealogy-overview.png",
+        "field-1440-genealogy-source.png",
+        "field-1440-comparison.png",
+        "field-1440-atlas.png",
+        "field-1440-journey-paused.png",
+        "field-1440-journey-gap.png",
+        "field-1440-directory.png",
+        "field-1440-editor-public.png"
+      ],
+      "errors": [],
+      "blockedRequests": []
+    }
+  ]
+}

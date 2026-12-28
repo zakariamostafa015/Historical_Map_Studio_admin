@@ -1,6 +1,6 @@
 # Redesign progress
 
-**26 December 2026 · UX-00 only.** The owner accepted the revised blueprint and explicitly authorized baseline and isolation. No visual implementation, UX-01, contract changes, sandbox publication, public rollback or live access authorized.
+**28 December 2026 · UX-01 functional recovery.** The owner selected Green at Checkpoint A and requested the Atlas as Home. The prototype puts the story-led page under **القصص**. Phase PR acceptance is pending.
 
 [UI-08](../ui-redesign/PROGRESS.md) still awaits final UX acceptance. [INT-09](../platform-integration/PROGRESS.md) remains at catalog review. Original Phase 13 is accepted and original Phase 14 was superseded. None of those decisions changes here.
 
@@ -10,8 +10,8 @@ Sizing is relative planning effort. M covers an existing workflow, L spans multi
 
 | Phase and scope | Requires | Size | Status | Owner authorization / PR acceptance |
 | --- | --- | --- | --- | --- |
-| [UX-00 · Baseline and isolation](phases/phase-00.md) | Blueprint accepted | L | [Manual PR review · open findings](UX-00-REVIEW.md) | UX-00 authorized 26 Dec 2026 · PR pending |
-| [UX-01 · Identity and navigation](phases/phase-01.md) | UX-00 accepted | L | Planned | Neither recorded |
+| [UX-00 · Baseline and isolation](phases/phase-00.md) | Blueprint accepted | L | [Owner accepted · findings carried forward](UX-00-REVIEW.md) | Acceptance confirmed in the UX-01 owner brief · PR URL unavailable |
+| [UX-01 · Identity and navigation](phases/phase-01.md) | UX-00 accepted | L | [Green with Atlas as Home](ux-01/recovery/CHECKPOINT_A.md) | Green selected on 28 Dec 2026 with the Atlas landing requirement · phase acceptance pending |
 | [UX-02 · Components and service boundaries](phases/phase-02.md) | UX-01 accepted | XL | Planned | Neither recorded |
 | [UX-03 · Adaptive Home and search](phases/phase-03.md) | UX-02 accepted | L | Planned | Neither recorded |
 | [UX-04 · Atlas and places](phases/phase-04.md) | UX-03 accepted | XL | Planned | Neither recorded |
@@ -69,3 +69,25 @@ At each task log the project skills actually applied, resulting decisions, front
 | UX-00-T02 | Production visitor and offline baseline | Six-width return and Hejaz alias worked online. Warm region citation failed with a missing chunk in the first run and two repeats. Retry and cold-start limits recorded. | UX-00-T03 |
 | UX-00-T03 | Studio validation and preview | Restricted dev save failed at fsync. Path-checked JSON test adapter ran the real editor and review logic. Approval invalidated on edit. Publication remained r0. No release or restore. | UX-00-T04 |
 | UX-00-T04 | V01–V04 and H01 · [owner packet](UX-00-REVIEW.md) | Build, targeted checks and evidence indexing passed. 106 images, 23 measurement files. A02 open on offline citation failure. Direct sync, physical device and cleanup limits documented. | Owner manual PR decision. No UX-01 authorization. |
+
+## UX-01 · 26 December 2026
+
+| Task | Scope and outcome | Evidence | Next step |
+| --- | --- | --- | --- |
+| Entry | Owner confirmed UX-00 acceptance, selected seven browser journeys, and approved the plan through Checkpoint A. The fixtures and prototype are isolated design material. | [Approved plan](https://chatgpt.com/space/page_a9a70d5192348191acb64b79585054ae) | UX-01-T01 |
+| UX-01-T01 | Reviewed the owner PDF and nine boards, both product blueprints, phase requirements, source evidence, CSS, app entry points and typed contracts. Paired prototype tasks with UX-00 baselines and started a protected-input digest. | [Design decisions](ux-01/DESIGN_DECISIONS.md) · [Research register](ux-01/RESEARCH.md) | UX-01-T02 and T03 |
+| UX-01-T02 | Prepared public Home, atlas, profile, genealogy, comparison, events and timeline, playback and sources proposals. Compared identity marks and placed the gallery in the prototype. | [Public experience](ux-01/PUBLIC_EXPERIENCE.md) · [Public prototype](ux-01/prototype/public.mjs) | UX-01-T04 |
+| UX-01-T03 | Prepared Studio workspace, records, guided edit, media, evidence and preview, spatial handoff, exact saved review and blocked release proposals. Studio writes are in-memory simulations. | [Admin experience](ux-01/ADMIN_EXPERIENCE.md) · [Studio prototype](ux-01/prototype/studio.mjs) | UX-01-T04 |
+| UX-01-T04 | Ran all seven journeys at six widths. Corrected short-viewport focus, playback marker overlap and Arabic search placeholder direction. Captured v1 proposals, inventoried limitations and checked protected inputs. | [Evidence index](../evidence/product-reimagining/UX-01/INDEX.md) · [Checkpoint A](ux-01/CHECKPOINT_A.md) | Stop for explicit owner visual approval. Phase acceptance remains pending. |
+
+## UX-01 functional recovery · 27 December 2026
+
+| Task | Scope and outcome | Evidence | Next step |
+| --- | --- | --- | --- |
+| Recovery entry | Owner rejected v1 because it lost important legacy functionality. Approved planning and read-only audit with an owner checkpoint before building two interactive directions. | [Recovery plan](https://chatgpt.com/space/page_f7abe880fa5081919c0b717852eb64a0) | Recover live workflow and source baseline. |
+| UX-01-T01 · Recovery audit | Compared legacy Chrome workflows, Studio’s packaged read-only build and v1. Captured graph, two-through-four roster, connected navigation, real map and playback evidence. Documented the legacy event-directory Back defect and the repository/data boundary. | [Functional Parity Matrix](ux-01/recovery/FUNCTIONAL_PARITY_MATRIX.md) · [Audit evidence](../evidence/product-reimagining/UX-01/recovery-audit/INDEX.md) | Present reuse and dependency feasibility. |
+| UX-01-T01 · Recovery feasibility | Recommended shared Studio MapLibre and data/playback projections with one connected graph core. Compared graph options and measured the already installed legacy layout candidate using synthetic DAGs. No new dependencies were installed. | [Feasibility and dependency proposal](ux-01/recovery/FEASIBILITY.md) · [Owner review](ux-01/recovery/AUDIT_REVIEW.md) | Stop for owner review and an explicit graph dependency decision before both directions. |
+| UX-01-R02 · Entry | Owner accepted the audit direction and legacy baseline in principle and authorized two isolated interactive directions through Checkpoint A. The native graph option uses the existing dependency pins and Studio renderer. React Flow and ELK remain proposals. | [Feasibility](ux-01/recovery/FEASIBILITY.md) | Build and verify one shared fixture and functional core. |
+| UX-01-R03 · Shared core | Validated frozen v6 demo records, used the existing Studio renderer and playback, and projected one native interactive ancestry graph with 35 connected people, 40 claims and eight generations. Both directions use the top-to-bottom orientation requested by the owner. | [Prototype](ux-01/recovery/directions/) · [Review](ux-01/recovery/CHECKPOINT_A.md) | Verify both browser compositions. |
+| UX-01-R04 · Matched verification | Completed 88 Chromium scenario runs across both directions and six widths. Verified the graph, 2–4-person comparison, Atlas, route and gap continuity, filters and editor simulation. Captured 68 screenshots. Prototype types and lint, Studio typecheck, build, validations and 108 tests passed. Two earlier unused variables remain in the repository-wide lint run. | [Evidence](../evidence/product-reimagining/UX-01/recovery-checkpoint-a/INDEX.md) | Stop for explicit visual approval at Checkpoint A. |
+| UX-01-R05 · Green landing decision | Owner approved Green and requested the Atlas as Home. The bare Green URL and wordmark open the Atlas. The story-led page is available in **القصص** on desktop and mobile. Prototype typecheck and lint passed. All 88 browser scenarios passed again, including the Green landing, Stories tab, wordmark return and browser Back across six viewport sizes. | [Checkpoint A](ux-01/recovery/CHECKPOINT_A.md) · [Verification](../evidence/product-reimagining/UX-01/recovery-checkpoint-a/INDEX.md) | Owner PR acceptance remains pending. |

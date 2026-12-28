@@ -1,0 +1,2894 @@
+{
+  "browser": "158.0.8127.109",
+  "playwright": "1.63.0",
+  "origin": "http://127.0.0.1:4179",
+  "widths": [
+    [
+      320,
+      640
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "tests": [
+    {
+      "width": 320,
+      "journey": "Home",
+      "result": "pass",
+      "outcome": "Alias, empty recovery, Back focus and query, opt-in resume, clear"
+    },
+    {
+      "width": 320,
+      "journey": "Atlas",
+      "result": "pass",
+      "outcome": "Attribution, zoom, exact locator, collapse preserves source and camera, choose place"
+    },
+    {
+      "width": 320,
+      "journey": "Genealogy",
+      "result": "pass",
+      "outcome": "Both directions, nested branch, claim locator, close focus, change focal person"
+    },
+    {
+      "width": 320,
+      "journey": "Comparison",
+      "result": "pass",
+      "outcome": "Two selections, common ancestor, shared event, connections, selection retained and clear"
+    },
+    {
+      "width": 320,
+      "journey": "Playback",
+      "result": "pass",
+      "outcome": "Motion and pause, stop and evidence, undrawn gap, live reduced-motion step controls"
+    },
+    {
+      "width": 320,
+      "journey": "Admin guided editing",
+      "result": "pass",
+      "outcome": "Missing field focus, preserve typed name on cancel, select restricted/allowed media, three preview scopes, in-memory save"
+    },
+    {
+      "width": 320,
+      "journey": "Studio evidence and release",
+      "result": "pass",
+      "outcome": "Missing evidence, exact locator, in-memory submit and approve, release disabled, public snapshot unchanged"
+    },
+    {
+      "width": 375,
+      "journey": "Home",
+      "result": "pass",
+      "outcome": "Alias, empty recovery, Back focus and query, opt-in resume, clear"
+    },
+    {
+      "width": 375,
+      "journey": "Atlas",
+      "result": "pass",
+      "outcome": "Attribution, zoom, exact locator, collapse preserves source and camera, choose place"
+    },
+    {
+      "width": 375,
+      "journey": "Genealogy",
+      "result": "pass",
+      "outcome": "Both directions, nested branch, claim locator, close focus, change focal person"
+    },
+    {
+      "width": 375,
+      "journey": "Comparison",
+      "result": "pass",
+      "outcome": "Two selections, common ancestor, shared event, connections, selection retained and clear"
+    },
+    {
+      "width": 375,
+      "journey": "Playback",
+      "result": "pass",
+      "outcome": "Motion and pause, stop and evidence, undrawn gap, live reduced-motion step controls"
+    },
+    {
+      "width": 375,
+      "journey": "Admin guided editing",
+      "result": "pass",
+      "outcome": "Missing field focus, preserve typed name on cancel, select restricted/allowed media, three preview scopes, in-memory save"
+    },
+    {
+      "width": 375,
+      "journey": "Studio evidence and release",
+      "result": "pass",
+      "outcome": "Missing evidence, exact locator, in-memory submit and approve, release disabled, public snapshot unchanged"
+    },
+    {
+      "width": 390,
+      "journey": "Home",
+      "result": "pass",
+      "outcome": "Alias, empty recovery, Back focus and query, opt-in resume, clear"
+    },
+    {
+      "width": 390,
+      "journey": "Atlas",
+      "result": "pass",
+      "outcome": "Attribution, zoom, exact locator, collapse preserves source and camera, choose place"
+    },
+    {
+      "width": 390,
+      "journey": "Genealogy",
+      "result": "pass",
+      "outcome": "Both directions, nested branch, claim locator, close focus, change focal person"
+    },
+    {
+      "width": 390,
+      "journey": "Comparison",
+      "result": "pass",
+      "outcome": "Two selections, common ancestor, shared event, connections, selection retained and clear"
+    },
+    {
+      "width": 390,
+      "journey": "Playback",
+      "result": "pass",
+      "outcome": "Motion and pause, stop and evidence, undrawn gap, live reduced-motion step controls"
+    },
+    {
+      "width": 390,
+      "journey": "Admin guided editing",
+      "result": "pass",
+      "outcome": "Missing field focus, preserve typed name on cancel, select restricted/allowed media, three preview scopes, in-memory save"
+    },
+    {
+      "width": 390,
+      "journey": "Studio evidence and release",
+      "result": "pass",
+      "outcome": "Missing evidence, exact locator, in-memory submit and approve, release disabled, public snapshot unchanged"
+    },
+    {
+      "width": 430,
+      "journey": "Home",
+      "result": "pass",
+      "outcome": "Alias, empty recovery, Back focus and query, opt-in resume, clear"
+    },
+    {
+      "width": 430,
+      "journey": "Atlas",
+      "result": "pass",
+      "outcome": "Attribution, zoom, exact locator, collapse preserves source and camera, choose place"
+    },
+    {
+      "width": 430,
+      "journey": "Genealogy",
+      "result": "pass",
+      "outcome": "Both directions, nested branch, claim locator, close focus, change focal person"
+    },
+    {
+      "width": 430,
+      "journey": "Comparison",
+      "result": "pass",
+      "outcome": "Two selections, common ancestor, shared event, connections, selection retained and clear"
+    },
+    {
+      "width": 430,
+      "journey": "Playback",
+      "result": "pass",
+      "outcome": "Motion and pause, stop and evidence, undrawn gap, live reduced-motion step controls"
+    },
+    {
+      "width": 430,
+      "journey": "Admin guided editing",
+      "result": "pass",
+      "outcome": "Missing field focus, preserve typed name on cancel, select restricted/allowed media, three preview scopes, in-memory save"
+    },
+    {
+      "width": 430,
+      "journey": "Studio evidence and release",
+      "result": "pass",
+      "outcome": "Missing evidence, exact locator, in-memory submit and approve, release disabled, public snapshot unchanged"
+    },
+    {
+      "width": 768,
+      "journey": "Home",
+      "result": "pass",
+      "outcome": "Alias, empty recovery, Back focus and query, opt-in resume, clear"
+    },
+    {
+      "width": 768,
+      "journey": "Atlas",
+      "result": "pass",
+      "outcome": "Attribution, zoom, exact locator, collapse preserves source and camera, choose place"
+    },
+    {
+      "width": 768,
+      "journey": "Genealogy",
+      "result": "pass",
+      "outcome": "Both directions, nested branch, claim locator, close focus, change focal person"
+    },
+    {
+      "width": 768,
+      "journey": "Comparison",
+      "result": "pass",
+      "outcome": "Two selections, common ancestor, shared event, connections, selection retained and clear"
+    },
+    {
+      "width": 768,
+      "journey": "Playback",
+      "result": "pass",
+      "outcome": "Motion and pause, stop and evidence, undrawn gap, live reduced-motion step controls"
+    },
+    {
+      "width": 768,
+      "journey": "Admin guided editing",
+      "result": "pass",
+      "outcome": "Missing field focus, preserve typed name on cancel, select restricted/allowed media, three preview scopes, in-memory save"
+    },
+    {
+      "width": 768,
+      "journey": "Studio evidence and release",
+      "result": "pass",
+      "outcome": "Missing evidence, exact locator, in-memory submit and approve, release disabled, public snapshot unchanged"
+    },
+    {
+      "width": 1440,
+      "journey": "Home",
+      "result": "pass",
+      "outcome": "Alias, empty recovery, Back focus and query, opt-in resume, clear"
+    },
+    {
+      "width": 1440,
+      "journey": "Atlas",
+      "result": "pass",
+      "outcome": "Attribution, zoom, exact locator, collapse preserves source and camera, choose place"
+    },
+    {
+      "width": 1440,
+      "journey": "Genealogy",
+      "result": "pass",
+      "outcome": "Both directions, nested branch, claim locator, close focus, change focal person"
+    },
+    {
+      "width": 1440,
+      "journey": "Comparison",
+      "result": "pass",
+      "outcome": "Two selections, common ancestor, shared event, connections, selection retained and clear"
+    },
+    {
+      "width": 1440,
+      "journey": "Playback",
+      "result": "pass",
+      "outcome": "Motion and pause, stop and evidence, undrawn gap, live reduced-motion step controls"
+    },
+    {
+      "width": 1440,
+      "journey": "Admin guided editing",
+      "result": "pass",
+      "outcome": "Missing field focus, preserve typed name on cancel, select restricted/allowed media, three preview scopes, in-memory save"
+    },
+    {
+      "width": 1440,
+      "journey": "Studio evidence and release",
+      "result": "pass",
+      "outcome": "Missing evidence, exact locator, in-memory submit and approve, release disabled, public snapshot unchanged"
+    }
+  ],
+  "measurements": [
+    {
+      "screen": "home",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": false,
+      "focusedTag": "BODY",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": 1200
+    },
+    {
+      "screen": "atlas",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "genealogy",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "comparison",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "journey",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "records",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "editor",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "home",
+      "width": 375,
+      "height": 812,
+      "documentWidth": 375,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": false,
+      "focusedTag": "BODY",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": 1200
+    },
+    {
+      "screen": "atlas",
+      "width": 375,
+      "height": 812,
+      "documentWidth": 375,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "genealogy",
+      "width": 375,
+      "height": 812,
+      "documentWidth": 375,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "comparison",
+      "width": 375,
+      "height": 812,
+      "documentWidth": 375,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "journey",
+      "width": 375,
+      "height": 812,
+      "documentWidth": 375,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "records",
+      "width": 375,
+      "height": 812,
+      "documentWidth": 375,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "editor",
+      "width": 375,
+      "height": 812,
+      "documentWidth": 375,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "home",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": false,
+      "focusedTag": "BODY",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": 1200
+    },
+    {
+      "screen": "atlas",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "genealogy",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "comparison",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "journey",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "records",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "editor",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "identity",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "home",
+      "width": 430,
+      "height": 932,
+      "documentWidth": 430,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": false,
+      "focusedTag": "BODY",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": 1200
+    },
+    {
+      "screen": "atlas",
+      "width": 430,
+      "height": 932,
+      "documentWidth": 430,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "genealogy",
+      "width": 430,
+      "height": 932,
+      "documentWidth": 430,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "comparison",
+      "width": 430,
+      "height": 932,
+      "documentWidth": 430,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "journey",
+      "width": 430,
+      "height": 932,
+      "documentWidth": 430,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "records",
+      "width": 430,
+      "height": 932,
+      "documentWidth": 430,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "editor",
+      "width": 430,
+      "height": 932,
+      "documentWidth": 430,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "home",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "BODY",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": 1200
+    },
+    {
+      "screen": "atlas",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "genealogy",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "comparison",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "journey",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "records",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "editor",
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "home",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "BODY",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": 1200
+    },
+    {
+      "screen": "atlas",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "genealogy",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "comparison",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "journey",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": true,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "records",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "editor",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "identity",
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "200% #home",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": false,
+      "focusedTag": "BODY",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": 1200
+    },
+    {
+      "screen": "200% #family",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "200% #journey",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": false,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "200% #edit",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "200% #review",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    },
+    {
+      "screen": "200% #identity",
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "direction": "rtl",
+      "language": "ar",
+      "buttonMinimum": 44,
+      "attributionVisible": null,
+      "focusedTag": "page-title",
+      "colors": [
+        [
+          "--paper",
+          "#faf8f3"
+        ],
+        [
+          "--ink",
+          "#24333a"
+        ],
+        [
+          "--brand",
+          "#1f5b52"
+        ],
+        [
+          "--muted",
+          "#52645a"
+        ],
+        [
+          "--boundary",
+          "#738176"
+        ],
+        [
+          "--focus",
+          "#76551d"
+        ],
+        [
+          "--error",
+          "#8a3328"
+        ]
+      ],
+      "heroLoaded": null
+    }
+  ],
+  "captures": [
+    {
+      "file": "A-visitor-home-320x640-proposal.png",
+      "route": "#home",
+      "surface": "visitor",
+      "state": "home",
+      "width": 320,
+      "height": 640
+    },
+    {
+      "file": "A-visitor-atlas-evidence-320x640-proposal.png",
+      "route": "#atlas/gate",
+      "surface": "visitor",
+      "state": "atlas-evidence",
+      "width": 320,
+      "height": 640
+    },
+    {
+      "file": "A-studio-review-320x640-proposal.png",
+      "route": "#review",
+      "surface": "studio",
+      "state": "review",
+      "width": 320,
+      "height": 640
+    },
+    {
+      "file": "A-visitor-home-375x812-proposal.png",
+      "route": "#home",
+      "surface": "visitor",
+      "state": "home",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "file": "A-visitor-atlas-evidence-375x812-proposal.png",
+      "route": "#atlas/gate",
+      "surface": "visitor",
+      "state": "atlas-evidence",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "file": "A-studio-review-375x812-proposal.png",
+      "route": "#review",
+      "surface": "studio",
+      "state": "review",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "file": "A-visitor-home-390x844-proposal.png",
+      "route": "#home",
+      "surface": "visitor",
+      "state": "home",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-home-resume-390x844-proposal.png",
+      "route": "#home",
+      "surface": "visitor",
+      "state": "home-resume",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-atlas-evidence-390x844-proposal.png",
+      "route": "#atlas/gate",
+      "surface": "visitor",
+      "state": "atlas-evidence",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-atlas-locator-390x844-proposal.png",
+      "route": "#atlas/gate",
+      "surface": "visitor",
+      "state": "atlas-locator",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-family-branches-390x844-proposal.png",
+      "route": "#family",
+      "surface": "visitor",
+      "state": "family-branches",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-family-evidence-390x844-proposal.png",
+      "route": "#family",
+      "surface": "visitor",
+      "state": "family-evidence",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-compare-ancestry-390x844-proposal.png",
+      "route": "#compare",
+      "surface": "visitor",
+      "state": "compare-ancestry",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-journey-stop-390x844-proposal.png",
+      "route": "#journey",
+      "surface": "visitor",
+      "state": "journey-stop",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-journey-evidence-390x844-proposal.png",
+      "route": "#journey",
+      "surface": "visitor",
+      "state": "journey-evidence",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-journey-reduced-390x844-proposal.png",
+      "route": "#journey",
+      "surface": "visitor",
+      "state": "journey-reduced",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-records-390x844-proposal.png",
+      "route": "#records",
+      "surface": "studio",
+      "state": "records",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-editor-390x844-proposal.png",
+      "route": "#edit/council",
+      "surface": "studio",
+      "state": "editor",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-media-picker-390x844-proposal.png",
+      "route": "#edit/council",
+      "surface": "studio",
+      "state": "media-picker",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-working-preview-390x844-proposal.png",
+      "route": "#edit/council",
+      "surface": "studio",
+      "state": "working-preview",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-review-390x844-proposal.png",
+      "route": "#review",
+      "surface": "studio",
+      "state": "review",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-release-blocked-390x844-proposal.png",
+      "route": "#release",
+      "surface": "studio",
+      "state": "release-blocked",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-brand-mark-and-tokens-390x844-proposal.png",
+      "route": "#identity",
+      "surface": "brand",
+      "state": "mark-and-tokens",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-event-timeline-390x844-proposal.png",
+      "route": "#events",
+      "surface": "visitor",
+      "state": "event-timeline",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-profile-390x844-proposal.png",
+      "route": "#person/salim",
+      "surface": "visitor",
+      "state": "profile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-sources-390x844-proposal.png",
+      "route": "#sources",
+      "surface": "visitor",
+      "state": "sources",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-dashboard-390x844-proposal.png",
+      "route": "#studio",
+      "surface": "studio",
+      "state": "dashboard",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-spatial-390x844-proposal.png",
+      "route": "#studio-map/route",
+      "surface": "studio",
+      "state": "spatial",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-relationship-390x844-proposal.png",
+      "route": "#relationships",
+      "surface": "studio",
+      "state": "relationship",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-studio-sources-390x844-proposal.png",
+      "route": "#studio-sources",
+      "surface": "studio",
+      "state": "sources",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-brand-offline-recovery-390x844-proposal.png",
+      "route": "#states",
+      "surface": "brand",
+      "state": "offline-recovery",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-brand-editor-conflict-390x844-proposal.png",
+      "route": "#states",
+      "surface": "brand",
+      "state": "editor-conflict",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "A-visitor-home-430x932-proposal.png",
+      "route": "#home",
+      "surface": "visitor",
+      "state": "home",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "file": "A-visitor-atlas-evidence-430x932-proposal.png",
+      "route": "#atlas/gate",
+      "surface": "visitor",
+      "state": "atlas-evidence",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "file": "A-studio-review-430x932-proposal.png",
+      "route": "#review",
+      "surface": "studio",
+      "state": "review",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "file": "A-visitor-home-768x1024-proposal.png",
+      "route": "#home",
+      "surface": "visitor",
+      "state": "home",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "A-visitor-atlas-evidence-768x1024-proposal.png",
+      "route": "#atlas/gate",
+      "surface": "visitor",
+      "state": "atlas-evidence",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "A-studio-review-768x1024-proposal.png",
+      "route": "#review",
+      "surface": "studio",
+      "state": "review",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "A-visitor-home-1440x900-proposal.png",
+      "route": "#home",
+      "surface": "visitor",
+      "state": "home",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-home-resume-1440x900-proposal.png",
+      "route": "#home",
+      "surface": "visitor",
+      "state": "home-resume",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-atlas-evidence-1440x900-proposal.png",
+      "route": "#atlas/gate",
+      "surface": "visitor",
+      "state": "atlas-evidence",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-family-branches-1440x900-proposal.png",
+      "route": "#family",
+      "surface": "visitor",
+      "state": "family-branches",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-family-evidence-1440x900-proposal.png",
+      "route": "#family",
+      "surface": "visitor",
+      "state": "family-evidence",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-compare-ancestry-1440x900-proposal.png",
+      "route": "#compare",
+      "surface": "visitor",
+      "state": "compare-ancestry",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-journey-stop-1440x900-proposal.png",
+      "route": "#journey",
+      "surface": "visitor",
+      "state": "journey-stop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-journey-reduced-1440x900-proposal.png",
+      "route": "#journey",
+      "surface": "visitor",
+      "state": "journey-reduced",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-records-1440x900-proposal.png",
+      "route": "#records",
+      "surface": "studio",
+      "state": "records",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-editor-1440x900-proposal.png",
+      "route": "#edit/council",
+      "surface": "studio",
+      "state": "editor",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-media-picker-1440x900-proposal.png",
+      "route": "#edit/council",
+      "surface": "studio",
+      "state": "media-picker",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-working-preview-1440x900-proposal.png",
+      "route": "#edit/council",
+      "surface": "studio",
+      "state": "working-preview",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-review-1440x900-proposal.png",
+      "route": "#review",
+      "surface": "studio",
+      "state": "review",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-release-blocked-1440x900-proposal.png",
+      "route": "#release",
+      "surface": "studio",
+      "state": "release-blocked",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-brand-mark-and-tokens-1440x900-proposal.png",
+      "route": "#identity",
+      "surface": "brand",
+      "state": "mark-and-tokens",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-event-timeline-1440x900-proposal.png",
+      "route": "#events",
+      "surface": "visitor",
+      "state": "event-timeline",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-profile-1440x900-proposal.png",
+      "route": "#person/salim",
+      "surface": "visitor",
+      "state": "profile",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-visitor-sources-1440x900-proposal.png",
+      "route": "#sources",
+      "surface": "visitor",
+      "state": "sources",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-dashboard-1440x900-proposal.png",
+      "route": "#studio",
+      "surface": "studio",
+      "state": "dashboard",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-spatial-1440x900-proposal.png",
+      "route": "#studio-map/route",
+      "surface": "studio",
+      "state": "spatial",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-relationship-1440x900-proposal.png",
+      "route": "#relationships",
+      "surface": "studio",
+      "state": "relationship",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-sources-1440x900-proposal.png",
+      "route": "#studio-sources",
+      "surface": "studio",
+      "state": "sources",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-brand-offline-recovery-1440x900-proposal.png",
+      "route": "#states",
+      "surface": "brand",
+      "state": "offline-recovery",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-brand-editor-conflict-1440x900-proposal.png",
+      "route": "#states",
+      "surface": "brand",
+      "state": "editor-conflict",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "A-studio-short-viewport-input-390x489-proposal.png",
+      "route": "#edit",
+      "surface": "studio",
+      "state": "short-viewport-input",
+      "width": 390,
+      "height": 489
+    }
+  ],
+  "failures": []
+}

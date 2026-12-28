@@ -8,11 +8,13 @@ Approve how the brand behaves on a phone before committing to shared components.
 
 ## Controls for this phase
 
-**Skills.** Read and apply `ui-design-system`, `admin-ux`, `map-ux`, `ux-testing`, `public-explorer-ux`, `historical-research-and-citations`, `historical-media-iconography` using the [project skill index](../SKILLS.md). Log the task, decision or evidence each informed. Record frontend design and testing tools actually used, versions, commands or artifact links and limitations. If none, state why. No tools have run for this phase.
+**Skills.** Read and apply `ui-design-system`, `admin-ux`, `map-ux`, `ux-testing`, `public-explorer-ux`, `historical-research-and-citations`, `historical-media-iconography` using the [project skill index](../SKILLS.md). Log the task, decision or evidence each informed. Record frontend design and testing tools actually used, versions, commands or artifact links and limitations. The [Checkpoint A evidence](../../evidence/product-reimagining/UX-01/INDEX.md#tool-and-skill-record) records the proposal run.
 
 **Visual approval.** Home with Arabic search and resume states, map summary and editor correction with missing evidence. Approve the proposed identity on these screens. At T01 flag every new or materially changed visitor and Admin screen. Submit realistic desktop and mobile proposals with key interaction states and obtain explicit owner approval of the version [before substantial implementation](../APPROVALS.md). Keep the design decision separate from final V03 comparisons. Record the reason for any nonvisual scope.
 
 **Contract review.** Distinguish presentation tokens from authored metadata. Specify the expected outcomes of [adapter cases](../FRONTEND_ARCHITECTURE.md) AC02, AC06 without changing the app. Repeat affected cases on both adapters when implemented.
+
+**Checkpoint A · Recovery.** The owner rejected the seven-journey v1 proposal and required a functional-parity audit against the actual legacy Explorer. Review the [audit and feasibility checkpoint](../ux-01/recovery/AUDIT_REVIEW.md) before starting the two interactive design directions. Visual approval and phase acceptance remain separate owner decisions.
 
 ## Reviewable tasks
 

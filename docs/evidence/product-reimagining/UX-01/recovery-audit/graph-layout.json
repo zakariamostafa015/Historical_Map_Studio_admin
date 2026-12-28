@@ -1,0 +1,135 @@
+{
+  "node": "v26.13.1",
+  "method": "Existing sibling packages read in an audit-only process, in-memory artificial layered DAG, synchronous bundled ELK path",
+  "packages": [
+    {
+      "name": "@xyflow/react",
+      "version": "12.12.1",
+      "license": "MIT",
+      "dependencies": {
+        "classcat": "^5.0.3",
+        "zustand": "^4.4.0",
+        "@xyflow/system": "0.0.84"
+      },
+      "peerDependencies": {
+        "@types/react": ">=17",
+        "@types/react-dom": ">=17",
+        "react": ">=17",
+        "react-dom": ">=17"
+      }
+    },
+    {
+      "name": "@xyflow/system",
+      "version": "0.0.84",
+      "license": "MIT",
+      "dependencies": {
+        "@types/d3-drag": "^3.0.7",
+        "@types/d3-interpolate": "^3.0.4",
+        "@types/d3-selection": "^3.0.10",
+        "@types/d3-transition": "^3.0.8",
+        "@types/d3-zoom": "^3.0.8",
+        "d3-drag": "^3.0.0",
+        "d3-interpolate": "^3.0.1",
+        "d3-selection": "^3.0.0",
+        "d3-zoom": "^3.0.0"
+      },
+      "peerDependencies": {}
+    },
+    {
+      "name": "elkjs",
+      "version": "0.12.1",
+      "license": "EPL-2.0 OR GPL-3.0-or-later",
+      "dependencies": {},
+      "peerDependencies": {}
+    }
+  ],
+  "artifactBytes": {
+    "node_modules/@xyflow/react/dist/esm/index.js": 233052,
+    "node_modules/@xyflow/system/dist/esm/index.js": 155754,
+    "node_modules/elkjs/lib/elk.bundled.js": 1646241,
+    "node_modules/elkjs/lib/elk-worker.min.js": 1631868
+  },
+  "samples": [
+    {
+      "nodes": 35,
+      "edges": 38,
+      "depth": 7,
+      "run": 0,
+      "layoutMs": 89,
+      "width": 1067,
+      "height": 619
+    },
+    {
+      "nodes": 35,
+      "edges": 38,
+      "depth": 7,
+      "run": 1,
+      "layoutMs": 28,
+      "width": 1067,
+      "height": 619
+    },
+    {
+      "nodes": 35,
+      "edges": 38,
+      "depth": 7,
+      "run": 2,
+      "layoutMs": 31,
+      "width": 1067,
+      "height": 619
+    },
+    {
+      "nodes": 120,
+      "edges": 135,
+      "depth": 10,
+      "run": 0,
+      "layoutMs": 41,
+      "width": 2301,
+      "height": 1724
+    },
+    {
+      "nodes": 120,
+      "edges": 135,
+      "depth": 10,
+      "run": 1,
+      "layoutMs": 46,
+      "width": 2301,
+      "height": 1724
+    },
+    {
+      "nodes": 120,
+      "edges": 135,
+      "depth": 10,
+      "run": 2,
+      "layoutMs": 56,
+      "width": 2301,
+      "height": 1724
+    },
+    {
+      "nodes": 240,
+      "edges": 294,
+      "depth": 15,
+      "run": 0,
+      "layoutMs": 147,
+      "width": 5191,
+      "height": 1449
+    },
+    {
+      "nodes": 240,
+      "edges": 294,
+      "depth": 15,
+      "run": 1,
+      "layoutMs": 124,
+      "width": 5191,
+      "height": 1449
+    },
+    {
+      "nodes": 240,
+      "edges": 294,
+      "depth": 15,
+      "run": 2,
+      "layoutMs": 123,
+      "width": 5191,
+      "height": 1449
+    }
+  ]
+}

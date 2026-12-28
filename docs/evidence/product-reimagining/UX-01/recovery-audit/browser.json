@@ -1,0 +1,799 @@
+{
+  "chrome": "158.0.8127.109",
+  "playwright": "1.63.0",
+  "origins": {
+    "legacy": "http://localhost:3000",
+    "studio": "http://127.0.0.1:35691",
+    "v1": "http://127.0.0.1:4179"
+  },
+  "widths": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      640
+    ]
+  ],
+  "results": [
+    {
+      "target": "legacy",
+      "width": 390,
+      "height": 844,
+      "id": "directory-profile",
+      "path": "/persons",
+      "observed": {
+        "total": 122,
+        "titleMatches": 8,
+        "href": "/persons/muhammad",
+        "controls": [
+          "استكشف هذه الشخصية",
+          "السيرة",
+          "الأحداث",
+          "الأماكن",
+          "المصادر",
+          "الوسائط",
+          "ذوو صلة"
+        ],
+        "citationLinks": 15
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 1440,
+      "height": 900,
+      "id": "directory-profile",
+      "path": "/persons",
+      "observed": {
+        "total": 122,
+        "titleMatches": 8,
+        "href": "/persons/muhammad",
+        "controls": [
+          "استكشف هذه الشخصية",
+          "السيرة",
+          "الأحداث",
+          "الأماكن",
+          "المصادر",
+          "الوسائط",
+          "ذوو صلة"
+        ],
+        "citationLinks": 15
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 320,
+      "height": 640,
+      "id": "events-map-return",
+      "path": "/events",
+      "observed": {
+        "total": 67,
+        "filtered": 1,
+        "mapLink": "/map?event=badr",
+        "target": "?event=badr",
+        "returned": [
+          "",
+          "all"
+        ],
+        "retained": false
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 390,
+      "height": 844,
+      "id": "events-map-return",
+      "path": "/events",
+      "observed": {
+        "total": 67,
+        "filtered": 1,
+        "mapLink": "/map?event=badr",
+        "target": "?event=badr",
+        "returned": [
+          "",
+          "all"
+        ],
+        "retained": false
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 1440,
+      "height": 900,
+      "id": "events-map-return",
+      "path": "/events",
+      "observed": {
+        "total": 67,
+        "filtered": 1,
+        "mapLink": "/map?event=badr",
+        "target": "?event=badr",
+        "returned": [
+          "",
+          "all"
+        ],
+        "retained": false
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 320,
+      "height": 640,
+      "id": "map-and-playback",
+      "path": "/map",
+      "observed": {
+        "canvas": {
+          "viewport": [
+            320,
+            640
+          ],
+          "canvas": [
+            294,
+            260
+          ],
+          "visibleHeight": 59
+        },
+        "eventLayerToggles": true,
+        "year": [
+          "1",
+          "2"
+        ],
+        "mode": "year-snapshot",
+        "route": "muhammad-hijrah",
+        "speed": "2",
+        "pause": true,
+        "resumeControl": true,
+        "replayStory": "عرض سنة ١ هـ\nبدء الأذان للصلاة في المدينة، المؤاخاة بين عبد الرحمن بن عوف وسعد بن الربيع، بناء المسجد النبوي، الهجرة إلى المدينة\nالنبي محمد ﷺ\nالهجرة من غار ثور إلى قباء\nتقريبي\nأبو بكر الصديق\nالهجرة من غار ثور إلى قباء\nتقريبي\nبدء الأذان للصلاة في المدينة\nنحو ١ هـ – ٢ هـ · دقة التاريخ السنة\nالترتيب داخل السنة غ"
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 390,
+      "height": 844,
+      "id": "map-and-playback",
+      "path": "/map",
+      "observed": {
+        "canvas": {
+          "viewport": [
+            390,
+            844
+          ],
+          "canvas": [
+            364,
+            260
+          ],
+          "visibleHeight": 260
+        },
+        "eventLayerToggles": true,
+        "year": [
+          "1",
+          "2"
+        ],
+        "mode": "year-snapshot",
+        "route": "muhammad-hijrah",
+        "speed": "2",
+        "pause": true,
+        "resumeControl": true,
+        "replayStory": "عرض سنة ١ هـ\nبدء الأذان للصلاة في المدينة، المؤاخاة بين عبد الرحمن بن عوف وسعد بن الربيع، بناء المسجد النبوي، الهجرة إلى المدينة\nالنبي محمد ﷺ\nالهجرة من غار ثور إلى قباء\nتقريبي\nأبو بكر الصديق\nالهجرة من غار ثور إلى قباء\nتقريبي\nبدء الأذان للصلاة في المدينة\nنحو ١ هـ – ٢ هـ · دقة التاريخ السنة\nالترتيب داخل السنة غ"
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 1440,
+      "height": 900,
+      "id": "map-and-playback",
+      "path": "/map",
+      "observed": {
+        "canvas": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "canvas": [
+            1404,
+            260
+          ],
+          "visibleHeight": 260
+        },
+        "eventLayerToggles": true,
+        "year": [
+          "1",
+          "2"
+        ],
+        "mode": "year-snapshot",
+        "route": "muhammad-hijrah",
+        "speed": "2",
+        "pause": true,
+        "resumeControl": true,
+        "replayStory": "عرض سنة ١ هـ\nبدء الأذان للصلاة في المدينة، المؤاخاة بين عبد الرحمن بن عوف وسعد بن الربيع، بناء المسجد النبوي، الهجرة إلى المدينة\nالنبي محمد ﷺ\nالهجرة من غار ثور إلى قباء\nتقريبي\nأبو بكر الصديق\nالهجرة من غار ثور إلى قباء\nتقريبي\nبدء الأذان للصلاة في المدينة\nنحو ١ هـ – ٢ هـ · دقة التاريخ السنة\nالترتيب داخل السنة غ"
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 320,
+      "height": 640,
+      "id": "tree-and-roster",
+      "path": "/genealogy",
+      "observed": {
+        "initial": [
+          33,
+          32
+        ],
+        "zoomChanged": true,
+        "keyboardPan": true,
+        "pointerPan": true,
+        "root": "abd-allah-ibn-abd-al-muttalib",
+        "collapse": {
+          "branch": "abd-al-muttalib",
+          "nodes": 29
+        },
+        "expanded": 33,
+        "comparison": [
+          {
+            "roster": 2,
+            "paths": 2,
+            "nodes": 5,
+            "edges": 4,
+            "visibleCitationLinks": 1
+          },
+          {
+            "roster": 3,
+            "paths": 3,
+            "nodes": 17,
+            "edges": 16
+          },
+          {
+            "roster": 4,
+            "paths": 4,
+            "nodes": 18,
+            "edges": 17
+          }
+        ],
+        "fullTree": {
+          "active": "true",
+          "nodes": 33,
+          "edges": 32
+        }
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 390,
+      "height": 844,
+      "id": "tree-and-roster",
+      "path": "/genealogy",
+      "observed": {
+        "initial": [
+          33,
+          32
+        ],
+        "zoomChanged": true,
+        "keyboardPan": true,
+        "pointerPan": true,
+        "root": "abd-allah-ibn-abd-al-muttalib",
+        "collapse": {
+          "branch": "abd-al-muttalib",
+          "nodes": 29
+        },
+        "expanded": 33,
+        "comparison": [
+          {
+            "roster": 2,
+            "paths": 2,
+            "nodes": 5,
+            "edges": 4,
+            "visibleCitationLinks": 1
+          },
+          {
+            "roster": 3,
+            "paths": 3,
+            "nodes": 17,
+            "edges": 16
+          },
+          {
+            "roster": 4,
+            "paths": 4,
+            "nodes": 18,
+            "edges": 17
+          }
+        ],
+        "fullTree": {
+          "active": "true",
+          "nodes": 33,
+          "edges": 32
+        }
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "legacy",
+      "width": 1440,
+      "height": 900,
+      "id": "tree-and-roster",
+      "path": "/genealogy",
+      "observed": {
+        "initial": [
+          33,
+          32
+        ],
+        "zoomChanged": true,
+        "keyboardPan": true,
+        "pointerPan": true,
+        "root": "abd-allah-ibn-abd-al-muttalib",
+        "collapse": {
+          "branch": "abd-al-muttalib",
+          "nodes": 29
+        },
+        "expanded": 33,
+        "comparison": [
+          {
+            "roster": 2,
+            "paths": 2,
+            "nodes": 5,
+            "edges": 4,
+            "visibleCitationLinks": 1
+          },
+          {
+            "roster": 3,
+            "paths": 3,
+            "nodes": 17,
+            "edges": 16
+          },
+          {
+            "roster": 4,
+            "paths": 4,
+            "nodes": 18,
+            "edges": 17
+          }
+        ],
+        "fullTree": {
+          "active": "true",
+          "nodes": 33,
+          "edges": 32
+        }
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 390,
+      "height": 844,
+      "id": "admin-read-only",
+      "path": "/admin",
+      "observed": {
+        "names": "مساحة الإدارة\nالخريطة\nالسجلات\nالمراجعة\n\nمعاينة مع إمكانية تنزيل المقترحات\n\nالسجلات\nمعاينة البحث في الأطلس\nالبحث في السجلات\nالمجموعة\nكل السجلات\nالمواقع\nأسماء المواقع البديلة\nالأقاليم\nالشخصيات\nادعاءات القرابة\nارتباطات الشخصيات بالمواقع\nالأحداث\nمشاركو الأحداث\nمواقع الأحداث\nروابط الأحداث\nالمسارات\nمراحل المسارات\nالمراحل المشتركة\nرؤوس المسارات\nالأحداث المرتبطة بالمسارات\nأحداث محطات الرحلات\nالمصادر\nالاستشهادات\nالوسائط\nخرائط الأساس\nأنماط الخريطة\nأنماط التسميات\nإعدادات الأطلس\nالمراجعات\nعوامل التصفية\nإضافة وأدوات\n\nنطاق البحث كل السجلات · 105 نتيجة\n\nأبو بكر الصديق\nالشخصيات · منشور\nأبو بكر الصديق\nيفتح في الهجرة إلى المدينة\nمشاركو الأحداث · منشور\nإحداثيات المعالم الحديثة في ويكي بيانات\nالمصادر · منشور\nاستُؤجر دليل وأخذ بهما طريق الساحل بعد الخروج من ثور.\nالاستشهادات · منشور\nأسماء بنت أبي بكر\nالشخصيات · منشور\nأسماء بنت أبي بكر\nيفتح في الهجرة إلى المدينة\nمشاركو الأحداث · منشور\nأعدّت أسماء متاع السفر وربطت وعاء الزاد بقطعة من نطاقها.\nالاستشهادات · منشور\nالتسلسل الزمني في تاريخ كامبريدج الجديد للإسلام\nالمصادر · منشور\nالحجاز\nالأقاليم · منشور · فترة غير معروفة\nالخريطة التاريخية\nخرائط الأساس · منشور\nالخريطة المرجعية\nخرائط الأساس · منشور\nالرأس 1\nيفتح في هجرة النبي ﷺ\nرؤوس المسارات · منشور\nالرأس 1\nيفتح في هجرة أبي بكر\nرؤوس المسارات · منشور\nالرأس 1\nيفتح في هجرة أبي بكر\nرؤوس المسارات · منشور\nالرأس 2\nيفتح في هجرة النبي ﷺ\nرؤوس المسارات · منشور\nالرأس 2\nيفتح في هجرة أبي بكر\nرؤوس المسارات · منشور\nالرأس 2\nيفتح في هجرة أبي بكر\nرؤوس المسارات · منشور\nالرأس 3\nيفتح في هجرة النبي ﷺ\nرؤوس المسارات · منشور\nالرأس 3\n",
+        "inputs": 2
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 1440,
+      "height": 900,
+      "id": "admin-read-only",
+      "path": "/admin",
+      "observed": {
+        "names": "مساحة الإدارة\nالخريطة\nالسجلات\nالمراجعة\n\nمعاينة مع إمكانية تنزيل المقترحات\n\nالسجلات\nمعاينة البحث في الأطلس\nالبحث في السجلات\nالمجموعة\nكل السجلات\nالمواقع\nأسماء المواقع البديلة\nالأقاليم\nالشخصيات\nادعاءات القرابة\nارتباطات الشخصيات بالمواقع\nالأحداث\nمشاركو الأحداث\nمواقع الأحداث\nروابط الأحداث\nالمسارات\nمراحل المسارات\nالمراحل المشتركة\nرؤوس المسارات\nالأحداث المرتبطة بالمسارات\nأحداث محطات الرحلات\nالمصادر\nالاستشهادات\nالوسائط\nخرائط الأساس\nأنماط الخريطة\nأنماط التسميات\nإعدادات الأطلس\nالمراجعات\nعوامل التصفية\nإضافة وأدوات\n\nنطاق البحث كل السجلات · 105 نتيجة\n\nأبو بكر الصديق\nالشخصيات · منشور\nأبو بكر الصديق\nيفتح في الهجرة إلى المدينة\nمشاركو الأحداث · منشور\nإحداثيات المعالم الحديثة في ويكي بيانات\nالمصادر · منشور\nاستُؤجر دليل وأخذ بهما طريق الساحل بعد الخروج من ثور.\nالاستشهادات · منشور\nأسماء بنت أبي بكر\nالشخصيات · منشور\nأسماء بنت أبي بكر\nيفتح في الهجرة إلى المدينة\nمشاركو الأحداث · منشور\nأعدّت أسماء متاع السفر وربطت وعاء الزاد بقطعة من نطاقها.\nالاستشهادات · منشور\nالتسلسل الزمني في تاريخ كامبريدج الجديد للإسلام\nالمصادر · منشور\nالحجاز\nالأقاليم · منشور · فترة غير معروفة\nالخريطة التاريخية\nخرائط الأساس · منشور\nالخريطة المرجعية\nخرائط الأساس · منشور\nالرأس 1\nيفتح في هجرة النبي ﷺ\nرؤوس المسارات · منشور\nالرأس 1\nيفتح في هجرة أبي بكر\nرؤوس المسارات · منشور\nالرأس 1\nيفتح في هجرة أبي بكر\nرؤوس المسارات · منشور\nالرأس 2\nيفتح في هجرة النبي ﷺ\nرؤوس المسارات · منشور\nالرأس 2\nيفتح في هجرة أبي بكر\nرؤوس المسارات · منشور\nالرأس 2\nيفتح في هجرة أبي بكر\nرؤوس المسارات · منشور\nالرأس 3\nيفتح في هجرة النبي ﷺ\nرؤوس المسارات · منشور\nالرأس 3\n",
+        "inputs": 2
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 390,
+      "height": 844,
+      "id": "comparison-seed",
+      "path": "/#compare=abu-bakr-al-siddiq,asma-bint-abi-bakr",
+      "observed": {
+        "summary": "البحث في الأطلس\nالنتائج\nالخريطة\nمقارنة الشخصيات\nإغلاق مقارنة الشخصيات\n\n2 من 4 شخصيات\n\nأبو بكر الصديق\nإزالة\nأسماء بنت أبي بكر\nإزالة\nالبحث عن شخصية\nشخصية للإضافة\nاختر شخصية\nمحمد ﷺ\nعثمان بن عفان\nإضافة إلى المقارنة\n\nجميع الفترات المسجّلة\n\nالأحداث\nالهجرة إلى المدينة\nمشترك · موثّق\n\n1 هـ · 1 AH / 622 CE\n\nاستشهادات الحدث\nأبو بكر الصديق · رفيق الرحلة\nاستشهادات الدور\nأسماء بنت أبي بكر · تجهيز المؤن\nاستشهادات الدور\nالأماكن\n\nلا توجد أماكن مشتركة في هذه الفترة.\n\nالمدينة المنورة\nشخصية واحدة\nارتباطات غير مؤرخة\nأبو بكر الصديق · وجود موثق بالموقع\n\nالتاريخ غير معروف · Al-Bukhari 3926 describes illness after arrival in Medina.\n\nموثّق\nاستشهادات السجل\nالرحلات\nهجرة أبي بكر\nأبو بكر الصديق · مسار تصوري · تصوّري\n\n1 هـ · 1 AH / 622 CE\n\nمسار تصوري للتوضيح، وليس طريقًا تاريخيًا موثقًا\n\nاستشهادات الرحلة\nاستشهادات مشاركة المسافر\nمراحل طريق مشتركة\n\nلا توجد مراحل طريق مشتركة مسجّلة في هذه الفترة.\n\nأقرب الأسلاف المشتركين\n\nلا يظهر سلف مشترك للجميع في روابط النسب الموثّقة المتاحة.",
+        "connectedGraph": 0
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 1440,
+      "height": 900,
+      "id": "comparison-seed",
+      "path": "/#compare=abu-bakr-al-siddiq,asma-bint-abi-bakr",
+      "observed": {
+        "summary": "البحث في الأطلس\nالنتائج\nالخريطة\nمقارنة الشخصيات\nإغلاق مقارنة الشخصيات\n\n2 من 4 شخصيات\n\nأبو بكر الصديق\nإزالة\nأسماء بنت أبي بكر\nإزالة\nالبحث عن شخصية\nشخصية للإضافة\nاختر شخصية\nمحمد ﷺ\nعثمان بن عفان\nإضافة إلى المقارنة\n\nجميع الفترات المسجّلة\n\nالأحداث\nالهجرة إلى المدينة\nمشترك · موثّق\n\n1 هـ · 1 AH / 622 CE\n\nاستشهادات الحدث\nأبو بكر الصديق · رفيق الرحلة\nاستشهادات الدور\nأسماء بنت أبي بكر · تجهيز المؤن\nاستشهادات الدور\nالأماكن\n\nلا توجد أماكن مشتركة في هذه الفترة.\n\nالمدينة المنورة\nشخصية واحدة\nارتباطات غير مؤرخة\nأبو بكر الصديق · وجود موثق بالموقع\n\nالتاريخ غير معروف · Al-Bukhari 3926 describes illness after arrival in Medina.\n\nموثّق\nاستشهادات السجل\nالرحلات\nهجرة أبي بكر\nأبو بكر الصديق · مسار تصوري · تصوّري\n\n1 هـ · 1 AH / 622 CE\n\nمسار تصوري للتوضيح، وليس طريقًا تاريخيًا موثقًا\n\nاستشهادات الرحلة\nاستشهادات مشاركة المسافر\nمراحل طريق مشتركة\n\nلا توجد مراحل طريق مشتركة مسجّلة في هذه الفترة.\n\nأقرب الأسلاف المشتركين\n\nلا يظهر سلف مشترك للجميع في روابط النسب الموثّقة المتاحة.",
+        "connectedGraph": 0
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 320,
+      "height": 640,
+      "id": "family-seed",
+      "path": "/#family=abu-bakr-al-siddiq",
+      "observed": {
+        "text": "البحث في الأطلس\nالنتائج\nالخريطة\nشجرة القرابة · أبو بكر الصديق\nإغلاق شجرة القرابة\n\nAbu Bakr al-Siddiq\n\nقارن هذه الشخصية\n\nلا توجد روابط قرابة موثقة في سجل الشخصية.",
+        "graph": 0
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 390,
+      "height": 844,
+      "id": "family-seed",
+      "path": "/#family=abu-bakr-al-siddiq",
+      "observed": {
+        "text": "البحث في الأطلس\nالنتائج\nالخريطة\nشجرة القرابة · أبو بكر الصديق\nإغلاق شجرة القرابة\n\nAbu Bakr al-Siddiq\n\nقارن هذه الشخصية\n\nلا توجد روابط قرابة موثقة في سجل الشخصية.",
+        "graph": 0
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 1440,
+      "height": 900,
+      "id": "family-seed",
+      "path": "/#family=abu-bakr-al-siddiq",
+      "observed": {
+        "text": "البحث في الأطلس\nالنتائج\nالخريطة\nشجرة القرابة · أبو بكر الصديق\nإغلاق شجرة القرابة\n\nAbu Bakr al-Siddiq\n\nقارن هذه الشخصية\n\nلا توجد روابط قرابة موثقة في سجل الشخصية.",
+        "graph": 0
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 320,
+      "height": 640,
+      "id": "real-terrain-and-discovery",
+      "path": "/",
+      "observed": {
+        "canvas": {
+          "viewport": [
+            320,
+            640
+          ],
+          "canvas": [
+            302,
+            438
+          ],
+          "visibleHeight": 438
+        },
+        "terrain": "ready",
+        "zoom": [
+          "3.296371165281743",
+          "4.296371165281743"
+        ],
+        "details": "البحث في الأطلس\nالنتائج\nالخريطة\nالحجاز\nإغلاق تفاصيل الإقليم\nالفترة المسجّلة\nفترة غير معروفة · غير معروف\nالثقة\nتقريبي\n\nاسم إقليمي عام. موضع الكتابة تقريبي، وتختلف حدود الحجاز باختلاف الفترة واستعمال الاسم.\n\nالحدود\n\nلا تتوفر حدود مدعومة بأدلة وفترة مسجّلة لهذا العرض. موضع التسمية إرشادي عند توفره.\n\nمصادر الإقليم\nدليل أسماء الأماكن في السعودية · 9 (Al Ḥijāz)\n\nيوثّق اسم الحجاز وموضعًا مرجعيًا لتسمية إ",
+        "center": "[43.000000, 25.820687]"
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 390,
+      "height": 844,
+      "id": "real-terrain-and-discovery",
+      "path": "/",
+      "observed": {
+        "canvas": {
+          "viewport": [
+            390,
+            844
+          ],
+          "canvas": [
+            369,
+            633
+          ],
+          "visibleHeight": 633
+        },
+        "terrain": "ready",
+        "zoom": [
+          "3.827645795108911",
+          "4.827645795108911"
+        ],
+        "details": "البحث في الأطلس\nالنتائج\nالخريطة\nالحجاز\nإغلاق تفاصيل الإقليم\nالفترة المسجّلة\nفترة غير معروفة · غير معروف\nالثقة\nتقريبي\n\nاسم إقليمي عام. موضع الكتابة تقريبي، وتختلف حدود الحجاز باختلاف الفترة واستعمال الاسم.\n\nالحدود\n\nلا تتوفر حدود مدعومة بأدلة وفترة مسجّلة لهذا العرض. موضع التسمية إرشادي عند توفره.\n\nمصادر الإقليم\nدليل أسماء الأماكن في السعودية · 9 (Al Ḥijāz)\n\nيوثّق اسم الحجاز وموضعًا مرجعيًا لتسمية إ",
+        "center": "[43.000000, 25.820687]"
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 1440,
+      "height": 900,
+      "id": "real-terrain-and-discovery",
+      "path": "/",
+      "observed": {
+        "canvas": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "canvas": [
+            1374,
+            714
+          ],
+          "visibleHeight": 714
+        },
+        "terrain": "ready",
+        "zoom": [
+          "4.668091871704188",
+          "5.668091871704188"
+        ],
+        "details": "البحث في الأطلس\nالنتائج\nالخريطة\nالحجاز\nإغلاق تفاصيل الإقليم\nالفترة المسجّلة\nفترة غير معروفة · غير معروف\nالثقة\nتقريبي\n\nاسم إقليمي عام. موضع الكتابة تقريبي، وتختلف حدود الحجاز باختلاف الفترة واستعمال الاسم.\n\nالحدود\n\nلا تتوفر حدود مدعومة بأدلة وفترة مسجّلة لهذا العرض. موضع التسمية إرشادي عند توفره.\n\nمصادر الإقليم\nدليل أسماء الأماكن في السعودية · 9 (Al Ḥijāz)\n\nيوثّق اسم الحجاز وموضعًا مرجعيًا لتسمية إ",
+        "center": "[43.000000, 25.820687]"
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 320,
+      "height": 640,
+      "id": "transport",
+      "path": "/",
+      "observed": {
+        "paused": "paused",
+        "progress": "1.1",
+        "progressStayedAtPause": true,
+        "resumedProgress": "1.9",
+        "story": "قصة الرحلات\n١ هـ\nالشخصية في القصة\nأبو بكر الصديق\nأسماء بنت أبي بكر\nمحمد ﷺ\nعثمان بن عفان\n أبو بكر الصديق\n\nهجرة أبي بكر · قيد العرض\n\n1 هـ\n\nالمحطة الحالية أو الأخيرة\nمكة\nالمحطة الموثّقة التالية\nغار ثور\n\nمسار تصوري للتوضيح، وليس طريقًا تاريخيًا موثقًا\n\nمراحل الرحلة\nالهجرة إلى المدينة\n\n1 هـ\n\nيروي البخاري خروج النبي ﷺ وأبي بكر، وإعداد أسماء للزاد، ووصولهما إلى قباء. وتتابع الرواية انتقال النبي ﷺ إلى المدينة.\n\nالمسارات المرتبطة · هجرة أبي بكر، هجرة النب",
+        "activeRoutes": 1,
+        "stopContext": 0
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 390,
+      "height": 844,
+      "id": "transport",
+      "path": "/",
+      "observed": {
+        "paused": "paused",
+        "progress": "1.5",
+        "progressStayedAtPause": true,
+        "resumedProgress": "2.3",
+        "story": "قصة الرحلات\n١ هـ\nالشخصية في القصة\nأبو بكر الصديق\nأسماء بنت أبي بكر\nمحمد ﷺ\nعثمان بن عفان\n أبو بكر الصديق\n\nهجرة أبي بكر · قيد العرض\n\n1 هـ\n\nالمحطة الحالية أو الأخيرة\nمكة\nالمحطة الموثّقة التالية\nغار ثور\n\nمسار تصوري للتوضيح، وليس طريقًا تاريخيًا موثقًا\n\nمراحل الرحلة\nالهجرة إلى المدينة\n\n1 هـ\n\nيروي البخاري خروج النبي ﷺ وأبي بكر، وإعداد أسماء للزاد، ووصولهما إلى قباء. وتتابع الرواية انتقال النبي ﷺ إلى المدينة.\n\nالمسارات المرتبطة · هجرة أبي بكر، هجرة النب",
+        "activeRoutes": 1,
+        "stopContext": 0
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "studio",
+      "width": 1440,
+      "height": 900,
+      "id": "transport",
+      "path": "/",
+      "observed": {
+        "paused": "paused",
+        "progress": "3.7",
+        "progressStayedAtPause": true,
+        "resumedProgress": "4.4",
+        "story": "قصة الرحلات\n١ هـ\nالشخصية في القصة\nأبو بكر الصديق\nأسماء بنت أبي بكر\nمحمد ﷺ\nعثمان بن عفان\n أبو بكر الصديق\n\nهجرة أبي بكر · قيد العرض\n\n1 هـ\n\nالمحطة الحالية أو الأخيرة\nمكة\nالمحطة الموثّقة التالية\nغار ثور\n\nمسار تصوري للتوضيح، وليس طريقًا تاريخيًا موثقًا\n\nمراحل الرحلة\nالهجرة إلى المدينة\n\n1 هـ\n\nيروي البخاري خروج النبي ﷺ وأبي بكر، وإعداد أسماء للزاد، ووصولهما إلى قباء. وتتابع الرواية انتقال النبي ﷺ إلى المدينة.\n\nالمسارات المرتبطة · هجرة أبي بكر، هجرة النب",
+        "activeRoutes": 1,
+        "stopContext": 0
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "v1",
+      "width": 390,
+      "height": 844,
+      "id": "rejected-proposal",
+      "path": "/#atlas",
+      "observed": {
+        "atlas": {
+          "title": "أطلس الأماكن",
+          "map": 0,
+          "schematic": 1,
+          "graph": 0,
+          "lists": 0,
+          "slots": 0,
+          "events": 0
+        },
+        "journey": {
+          "title": "من الوادي إلى الواحة",
+          "map": 0,
+          "schematic": 1,
+          "graph": 0,
+          "lists": 0,
+          "slots": 0,
+          "events": 0
+        },
+        "family": {
+          "title": "الأنساب",
+          "map": 0,
+          "schematic": 0,
+          "graph": 0,
+          "lists": 2,
+          "slots": 0,
+          "events": 0
+        },
+        "compare": {
+          "title": "مقارنة الشخصيات",
+          "map": 0,
+          "schematic": 0,
+          "graph": 0,
+          "lists": 0,
+          "slots": 2,
+          "events": 0
+        },
+        "events": {
+          "title": "الأحداث والخط الزمني",
+          "map": 0,
+          "schematic": 0,
+          "graph": 0,
+          "lists": 0,
+          "slots": 0,
+          "events": 2
+        },
+        "edit": {
+          "title": "مجلس الواحة",
+          "map": 0,
+          "schematic": 0,
+          "graph": 0,
+          "lists": 0,
+          "slots": 0,
+          "events": 0
+        }
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    },
+    {
+      "target": "v1",
+      "width": 1440,
+      "height": 900,
+      "id": "rejected-proposal",
+      "path": "/#atlas",
+      "observed": {
+        "atlas": {
+          "title": "أطلس الأماكن",
+          "map": 0,
+          "schematic": 1,
+          "graph": 0,
+          "lists": 0,
+          "slots": 0,
+          "events": 0
+        },
+        "journey": {
+          "title": "من الوادي إلى الواحة",
+          "map": 0,
+          "schematic": 1,
+          "graph": 0,
+          "lists": 0,
+          "slots": 0,
+          "events": 0
+        },
+        "family": {
+          "title": "الأنساب",
+          "map": 0,
+          "schematic": 0,
+          "graph": 0,
+          "lists": 2,
+          "slots": 0,
+          "events": 0
+        },
+        "compare": {
+          "title": "مقارنة الشخصيات",
+          "map": 0,
+          "schematic": 0,
+          "graph": 0,
+          "lists": 0,
+          "slots": 2,
+          "events": 0
+        },
+        "events": {
+          "title": "الأحداث والخط الزمني",
+          "map": 0,
+          "schematic": 0,
+          "graph": 0,
+          "lists": 0,
+          "slots": 0,
+          "events": 2
+        },
+        "edit": {
+          "title": "مجلس الواحة",
+          "map": 0,
+          "schematic": 0,
+          "graph": 0,
+          "lists": 0,
+          "slots": 0,
+          "events": 0
+        }
+      },
+      "blocked": [],
+      "errors": [],
+      "result": "observed"
+    }
+  ],
+  "images": [
+    "legacy-atlas-journey-1440x900.png",
+    "legacy-atlas-journey-320x640.png",
+    "legacy-atlas-journey-390x844.png",
+    "legacy-events-return-1440x900.png",
+    "legacy-events-return-320x640.png",
+    "legacy-events-return-390x844.png",
+    "legacy-family-full-1440x900.png",
+    "legacy-family-full-320x640.png",
+    "legacy-family-full-390x844.png",
+    "legacy-family-shared-1440x900.png",
+    "legacy-family-shared-320x640.png",
+    "legacy-family-shared-390x844.png",
+    "legacy-profile-1440x900.png",
+    "legacy-profile-390x844.png",
+    "studio-admin-1440x900.png",
+    "studio-admin-390x844.png",
+    "studio-atlas-evidence-1440x900.png",
+    "studio-atlas-evidence-320x640.png",
+    "studio-atlas-evidence-390x844.png",
+    "studio-comparison-seed-1440x900.png",
+    "studio-comparison-seed-390x844.png",
+    "studio-family-1440x900.png",
+    "studio-family-320x640.png",
+    "studio-family-390x844.png",
+    "studio-journey-1440x900.png",
+    "studio-journey-320x640.png",
+    "studio-journey-390x844.png"
+  ]
+}
