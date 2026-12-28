@@ -1,0 +1,949 @@
+{
+  "atlas": [
+    {
+      "pathname": "/_next/static/chunks/00m6emkg98ci8.js",
+      "bytes": 33245,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/033us--s7p999.js",
+      "bytes": 10841,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/057b7y2wnisw9.js",
+      "bytes": 6815,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/0p5tbyj2ahb4z.js",
+      "bytes": 183114,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/0si7c2jo-dshr.js",
+      "bytes": 45722,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/16r2z6s0gjmwt.js",
+      "bytes": 15442,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/1bnyoufcymz9p.js",
+      "bytes": 465,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/1cw4mj60io13o.css",
+      "bytes": 91209,
+      "kind": "css",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/2cddhvb_m-3ns.js",
+      "bytes": 115100,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/2depi8mo28a3w.js",
+      "bytes": 2080,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/2h7wpqsur2xy5.js",
+      "bytes": 42182,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/2vazc51c0z-8f.js",
+      "bytes": 25068,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3-0y__ai5aj-4.js",
+      "bytes": 48452,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/34rjkinfk6d4p.js",
+      "bytes": 234538,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/35i7e4g1c2vls.js",
+      "bytes": 1095417,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/38yucnf0500gr.js",
+      "bytes": 3048,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3fobct43lvt24.js",
+      "bytes": 1685,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3igz2panwnwza.js",
+      "bytes": 674,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3ivu3n4jqf_6s.css",
+      "bytes": 25341,
+      "kind": "css",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3qfy96eoyh-ek.js",
+      "bytes": 13994,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3vf9zd0qoywfc.js",
+      "bytes": 24623,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3y9egmtzvcizi.js",
+      "bytes": 562,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3yzgxd0vezyst.js",
+      "bytes": 3342,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "bytes": 9974,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/media/IBMPlexSansArabic_Regular-s.p.13a4ko4px-4kw.woff2",
+      "bytes": 71904,
+      "kind": "font",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/media/IBMPlexSansArabic_SemiBold-s.p.0yz5t-lbupzwe.woff2",
+      "bytes": 76408,
+      "kind": "font",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/36/25.webp",
+      "bytes": 47350,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/36/26.webp",
+      "bytes": 47392,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/36/27.webp",
+      "bytes": 50904,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/36/28.webp",
+      "bytes": 46746,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/36/29.webp",
+      "bytes": 53590,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/37/25.webp",
+      "bytes": 52316,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/37/26.webp",
+      "bytes": 69862,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/37/27.webp",
+      "bytes": 70462,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/37/28.webp",
+      "bytes": 66906,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/37/29.webp",
+      "bytes": 68674,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/38/25.webp",
+      "bytes": 68494,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/38/26.webp",
+      "bytes": 76036,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/38/27.webp",
+      "bytes": 74106,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/38/28.webp",
+      "bytes": 73654,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/38/29.webp",
+      "bytes": 86218,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/39/25.webp",
+      "bytes": 70486,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/39/26.webp",
+      "bytes": 60766,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/39/27.webp",
+      "bytes": 68350,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/39/28.webp",
+      "bytes": 73952,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/39/29.webp",
+      "bytes": 81090,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/40/25.webp",
+      "bytes": 91128,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/40/26.webp",
+      "bytes": 62516,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/40/27.webp",
+      "bytes": 62398,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/40/28.webp",
+      "bytes": 57176,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/40/29.webp",
+      "bytes": 71404,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/41/25.webp",
+      "bytes": 82160,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/41/26.webp",
+      "bytes": 86914,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/41/27.webp",
+      "bytes": 57074,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/41/28.webp",
+      "bytes": 63164,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/41/29.webp",
+      "bytes": 63132,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/42/25.webp",
+      "bytes": 79572,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/42/26.webp",
+      "bytes": 78872,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/42/27.webp",
+      "bytes": 68518,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/42/28.webp",
+      "bytes": 54408,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/42/29.webp",
+      "bytes": 52702,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/43/25.webp",
+      "bytes": 3040,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/43/26.webp",
+      "bytes": 2986,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/43/27.webp",
+      "bytes": 2420,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/43/28.webp",
+      "bytes": 1498,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/6/43/29.webp",
+      "bytes": 1096,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/vendor/maplibre-gl-worker.mjs",
+      "bytes": 519547,
+      "kind": "worker",
+      "commandSignatures": [],
+      "adminStyle": false
+    }
+  ],
+  "admin": [
+    {
+      "pathname": "/_next/static/chunks/0can38y3rf518.js",
+      "bytes": 34714,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/0p5tbyj2ahb4z.js",
+      "bytes": 183114,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/0si7c2jo-dshr.js",
+      "bytes": 45722,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/0upxei5s2chrr.js",
+      "bytes": 12868,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/1-gq8pezya2y7.css",
+      "bytes": 15384,
+      "kind": "css",
+      "commandSignatures": [],
+      "adminStyle": true
+    },
+    {
+      "pathname": "/_next/static/chunks/10kqjq7wiaarj.js",
+      "bytes": 118373,
+      "kind": "javascript",
+      "commandSignatures": [
+        "sharedLegConfirmations",
+        "apply-import",
+        "rollback-publication"
+      ],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/16r2z6s0gjmwt.js",
+      "bytes": 15442,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/1bnyoufcymz9p.js",
+      "bytes": 465,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/1cw4mj60io13o.css",
+      "bytes": 91209,
+      "kind": "css",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/26ryt1h0s7if1.js",
+      "bytes": 38074,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/2cddhvb_m-3ns.js",
+      "bytes": 115100,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/2h7wpqsur2xy5.js",
+      "bytes": 42182,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/2rkdmvzsqv3kz.js",
+      "bytes": 34298,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/34rjkinfk6d4p.js",
+      "bytes": 234538,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/35i7e4g1c2vls.js",
+      "bytes": 1095417,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/35ne4l1nm-myk.js",
+      "bytes": 6831,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3igz2panwnwza.js",
+      "bytes": 674,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3ivu3n4jqf_6s.css",
+      "bytes": 25341,
+      "kind": "css",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3llv1ksxblaa7.js",
+      "bytes": 43371,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3qfy96eoyh-ek.js",
+      "bytes": 13994,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/3y9egmtzvcizi.js",
+      "bytes": 562,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "bytes": 9974,
+      "kind": "javascript",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/media/IBMPlexSansArabic_Regular-s.p.13a4ko4px-4kw.woff2",
+      "bytes": 71904,
+      "kind": "font",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/_next/static/media/IBMPlexSansArabic_SemiBold-s.p.0yz5t-lbupzwe.woff2",
+      "bytes": 76408,
+      "kind": "font",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/18/12.webp",
+      "bytes": 57140,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/18/13.webp",
+      "bytes": 70378,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/18/14.webp",
+      "bytes": 68048,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/18/15.webp",
+      "bytes": 1372,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/19/12.webp",
+      "bytes": 73928,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/19/13.webp",
+      "bytes": 78190,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/19/14.webp",
+      "bytes": 88362,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/19/15.webp",
+      "bytes": 2148,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/20/12.webp",
+      "bytes": 73138,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/20/13.webp",
+      "bytes": 77278,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/20/14.webp",
+      "bytes": 69872,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/20/15.webp",
+      "bytes": 1954,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/21/12.webp",
+      "bytes": 35914,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/21/13.webp",
+      "bytes": 46478,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/21/14.webp",
+      "bytes": 34454,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/tiles/natural-earth-ii/5/21/15.webp",
+      "bytes": 816,
+      "kind": "terrain",
+      "commandSignatures": [],
+      "adminStyle": false
+    },
+    {
+      "pathname": "/maps/vendor/maplibre-gl-worker.mjs",
+      "bytes": 519547,
+      "kind": "worker",
+      "commandSignatures": [],
+      "adminStyle": false
+    }
+  ],
+  "sizes": {
+    "atlas": {
+      "javascript": {
+        "files": 22,
+        "bytes": 1916383
+      },
+      "css": {
+        "files": 2,
+        "bytes": 116550
+      },
+      "font": {
+        "files": 2,
+        "bytes": 148312
+      },
+      "worker": {
+        "files": 1,
+        "bytes": 519547
+      },
+      "terrain": {
+        "files": 40,
+        "bytes": 2349532
+      }
+    },
+    "admin": {
+      "javascript": {
+        "files": 19,
+        "bytes": 2045713
+      },
+      "css": {
+        "files": 3,
+        "bytes": 131934
+      },
+      "font": {
+        "files": 2,
+        "bytes": 148312
+      },
+      "worker": {
+        "files": 1,
+        "bytes": 519547
+      },
+      "terrain": {
+        "files": 16,
+        "bytes": 779470
+      }
+    },
+    "shared": {
+      "javascript": {
+        "files": 12,
+        "bytes": 1757184
+      },
+      "css": {
+        "files": 2,
+        "bytes": 116550
+      },
+      "font": {
+        "files": 2,
+        "bytes": 148312
+      },
+      "worker": {
+        "files": 1,
+        "bytes": 519547
+      },
+      "terrain": {
+        "files": 0,
+        "bytes": 0
+      }
+    },
+    "atlasOnly": {
+      "javascript": {
+        "files": 10,
+        "bytes": 159199
+      },
+      "css": {
+        "files": 0,
+        "bytes": 0
+      },
+      "font": {
+        "files": 0,
+        "bytes": 0
+      },
+      "worker": {
+        "files": 0,
+        "bytes": 0
+      },
+      "terrain": {
+        "files": 40,
+        "bytes": 2349532
+      }
+    },
+    "adminOnly": {
+      "javascript": {
+        "files": 7,
+        "bytes": 288529
+      },
+      "css": {
+        "files": 1,
+        "bytes": 15384
+      },
+      "font": {
+        "files": 0,
+        "bytes": 0
+      },
+      "worker": {
+        "files": 0,
+        "bytes": 0
+      },
+      "terrain": {
+        "files": 16,
+        "bytes": 779470
+      }
+    }
+  },
+  "responsive": [
+    {
+      "surface": "atlas",
+      "width": 1440,
+      "height": 900,
+      "rtl": true,
+      "keyboard": true,
+      "reducedMotion": true
+    },
+    {
+      "surface": "admin",
+      "width": 1440,
+      "height": 900,
+      "rtl": true,
+      "keyboard": true,
+      "reducedMotion": true
+    },
+    {
+      "surface": "atlas",
+      "width": 768,
+      "height": 1024,
+      "rtl": true,
+      "keyboard": true,
+      "reducedMotion": true
+    },
+    {
+      "surface": "admin",
+      "width": 768,
+      "height": 1024,
+      "rtl": true,
+      "keyboard": true,
+      "reducedMotion": true
+    },
+    {
+      "surface": "atlas",
+      "width": 390,
+      "height": 844,
+      "rtl": true,
+      "keyboard": true,
+      "reducedMotion": true
+    },
+    {
+      "surface": "admin",
+      "width": 390,
+      "height": 844,
+      "rtl": true,
+      "keyboard": true,
+      "reducedMotion": true
+    },
+    {
+      "surface": "atlas",
+      "width": 320,
+      "height": 640,
+      "rtl": true,
+      "keyboard": true,
+      "reducedMotion": true
+    },
+    {
+      "surface": "admin",
+      "width": 320,
+      "height": 640,
+      "rtl": true,
+      "keyboard": true,
+      "reducedMotion": true
+    }
+  ],
+  "offlineWorkerBytes": 10868,
+  "credit": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "chromium": "158.0.8127.109",
+  "productionAccess": "published 200, draft/history/write 403",
+  "focusReturn": true
+}

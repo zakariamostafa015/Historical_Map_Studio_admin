@@ -32,6 +32,14 @@ Before PR handoff capture the implemented app again. Compare actual before/after
 | 27 December 2026 | UX-01 v2 · Register and Field interactive recovery proposals | Owner authorized both prototypes and requested top-to-bottom genealogy in both. Explicit visual approval is pending. | [Checkpoint A](ux-01/recovery/CHECKPOINT_A.md) |
 | 28 December 2026 | UX-01 v2.1 · Green with Atlas as Home | Owner approved Green’s story-led experience and requested the Atlas as the initial screen. The story page is available under **القصص**. | [Checkpoint A](ux-01/recovery/CHECKPOINT_A.md) |
 
+### UX-02 scope record
+
+| Date | Scope | Owner decision | Evidence |
+| --- | --- | --- | --- |
+| 28 December 2026 | UX-01 PR and UX-02 phase entry | Owner confirmed UX-01 PR acceptance and authorized UX-02 only. The Atlas stays first, with clear contextual discovery. Media includes distinct person, event, landmark and marker roles. Automated checks compare behavior on both adapters. | [Approved brief](https://chatgpt.com/space/page_2acfbcf287c881919b2b3384862b03c8) |
+| 28 December 2026 | One sourced UX-02 historical example | Authorized only in a disposable private draft, alongside synthetic test cases. Working, saved, reviewed and unchanged published views must be distinguishable. A publication or restore rehearsal requires its own grant. | [Private example and controls](https://chatgpt.com/space/page_2acfbcf287c881919b2b3384862b03c8) |
+| 28 December 2026 | UX-02 v0.1 · Atlas and contextual discovery, search/evidence, Admin Records/editor/preview, media roles | Visual decision pending. The phase authorization covers T01 preparation. | [Desktop, phone and interaction proposals](ux-02/VISUAL_REVIEW.md) |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

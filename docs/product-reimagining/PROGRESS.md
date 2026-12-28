@@ -1,6 +1,6 @@
 # Redesign progress
 
-**28 December 2026 · UX-01 functional recovery.** The owner selected Green at Checkpoint A and requested the Atlas as Home. The prototype puts the story-led page under **القصص**. Phase PR acceptance is pending.
+**28 December 2026 · UX-02 authorized.** The owner confirmed UX-01 PR acceptance and approved the UX-02 implementation brief. Green and Atlas as Home govern the proposals. UX-02 begins at T01. Substantial screen implementation requires separate visual approval.
 
 [UI-08](../ui-redesign/PROGRESS.md) still awaits final UX acceptance. [INT-09](../platform-integration/PROGRESS.md) remains at catalog review. Original Phase 13 is accepted and original Phase 14 was superseded. None of those decisions changes here.
 
@@ -11,8 +11,8 @@ Sizing is relative planning effort. M covers an existing workflow, L spans multi
 | Phase and scope | Requires | Size | Status | Owner authorization / PR acceptance |
 | --- | --- | --- | --- | --- |
 | [UX-00 · Baseline and isolation](phases/phase-00.md) | Blueprint accepted | L | [Owner accepted · findings carried forward](UX-00-REVIEW.md) | Acceptance confirmed in the UX-01 owner brief · PR URL unavailable |
-| [UX-01 · Identity and navigation](phases/phase-01.md) | UX-00 accepted | L | [Green with Atlas as Home](ux-01/recovery/CHECKPOINT_A.md) | Green selected on 28 Dec 2026 with the Atlas landing requirement · phase acceptance pending |
-| [UX-02 · Components and service boundaries](phases/phase-02.md) | UX-01 accepted | XL | Planned | Neither recorded |
+| [UX-01 · Identity and navigation](phases/phase-01.md) | UX-00 accepted | L | [Owner accepted · Green with Atlas as Home](ux-01/recovery/CHECKPOINT_A.md) | Owner confirmed manual PR acceptance on 28 Dec 2026 · PR URL unavailable |
+| [UX-02 · Components and service boundaries](phases/phase-02.md) | UX-01 accepted | XL | T01 visual review · T02 and T03 waiting | [Owner approved UX-02 only](https://chatgpt.com/space/page_2acfbcf287c881919b2b3384862b03c8) · UX-02 visual and PR approval pending |
 | [UX-03 · Adaptive Home and search](phases/phase-03.md) | UX-02 accepted | L | Planned | Neither recorded |
 | [UX-04 · Atlas and places](phases/phase-04.md) | UX-03 accepted | XL | Planned | Neither recorded |
 | [UX-05 · Directory and biographies](phases/phase-05.md) | UX-04 accepted | L | Planned | Neither recorded |
@@ -91,3 +91,20 @@ At each task log the project skills actually applied, resulting decisions, front
 | UX-01-R03 · Shared core | Validated frozen v6 demo records, used the existing Studio renderer and playback, and projected one native interactive ancestry graph with 35 connected people, 40 claims and eight generations. Both directions use the top-to-bottom orientation requested by the owner. | [Prototype](ux-01/recovery/directions/) · [Review](ux-01/recovery/CHECKPOINT_A.md) | Verify both browser compositions. |
 | UX-01-R04 · Matched verification | Completed 88 Chromium scenario runs across both directions and six widths. Verified the graph, 2–4-person comparison, Atlas, route and gap continuity, filters and editor simulation. Captured 68 screenshots. Prototype types and lint, Studio typecheck, build, validations and 108 tests passed. Two earlier unused variables remain in the repository-wide lint run. | [Evidence](../evidence/product-reimagining/UX-01/recovery-checkpoint-a/INDEX.md) | Stop for explicit visual approval at Checkpoint A. |
 | UX-01-R05 · Green landing decision | Owner approved Green and requested the Atlas as Home. The bare Green URL and wordmark open the Atlas. The story-led page is available in **القصص** on desktop and mobile. Prototype typecheck and lint passed. All 88 browser scenarios passed again, including the Green landing, Stories tab, wordmark return and browser Back across six viewport sizes. | [Checkpoint A](ux-01/recovery/CHECKPOINT_A.md) · [Verification](../evidence/product-reimagining/UX-01/recovery-checkpoint-a/INDEX.md) | Owner PR acceptance remains pending. |
+
+## UX-02 · 28 December 2026
+
+| Task | Scope and outcome | Evidence | Next step |
+| --- | --- | --- | --- |
+| Entry | Owner confirmed UX-01 PR acceptance and approved T01–T04 for UX-02 only. Atlas-first onboarding, distinct media roles and automated adapter equivalence are explicit. One sourced historical example is authorized only as a disposable private draft. Publication and restore rehearsal have no grant. | [Approved brief](https://chatgpt.com/space/page_2acfbcf287c881919b2b3384862b03c8) · [Approval record](APPROVALS.md) | T01 baseline and visual proposal. |
+| UX-02-T01 | Read the Studio and original Explorer blueprints, local agent instructions, approved product roadmap and recovery evidence. Captured both current routes at six widths, reproduced the offline Hejaz citation defect and checked the packaged boundary. Prepared Green v0.1 and updated coverage planning and contract inventory. Verified one isolated historical working preview. A restricted-runtime file sync prevented a saved draft. | [Visual proposal](ux-02/VISUAL_REVIEW.md) · [V01–V04 baseline evidence](../evidence/product-reimagining/UX-02/INDEX.md) · [Coverage plan](ux-02/CONTENT_DELIVERY.md) · [Contract inventory](ux-02/FOUNDATION_CONTRACTS.md) | Obtain explicit approval of v0.1 before substantial UI work. Rehearse saved/reviewed states in T03 with a verified confined adapter. T04 and H01 remain pending. |
+
+### T01 skill and tool record
+
+| Skill or tool | Decision and evidence |
+| --- | --- |
+| `ui-design-system`, `map-ux`, `public-explorer-ux`, `motion-design` | Kept the Green palette and separate runtime map, one compact discovery strip, user-triggered help, a modeless sheet and visible attribution. Existing map and travel behavior remain in scope for regression checks. [Visual review](ux-02/VISUAL_REVIEW.md) |
+| `admin-ux`, `editorial-integrity`, `historical-media-iconography` | Used a search-first Records proposal, field-local recovery and snapshot-specific previews. Rights and meaning determine the media slot and fallback. The isolated historical case has no image and no release capability. [Visual review](ux-02/VISUAL_REVIEW.md) · [Receipt](../evidence/product-reimagining/UX-02/private-isolation.json) |
+| `historical-research-and-citations`, `historical-domain-modeling` | Checked a precise narration locator independently from the approximate year. Preserved Gregorian year precision, missing imagery and unsupported geometry. Added no coverage credit for the private example. [Source checks](ux-02/CONTENT_DELIVERY.md) |
+| `integration-architecture`, `integration-testing`, `ux-testing` | Used existing composition boundaries and checked actual published-only access, two read-only entry points and fixture isolation. Kept final adapter equivalence and positive review scenarios open. [Contract checks](ux-02/FOUNDATION_CONTRACTS.md) · [Evidence](../evidence/product-reimagining/UX-02/INDEX.md) |
+| UI UX Pro Max, shadcn guidance, Lucide, Playwright | Searched the installed UX guidance for touch spacing and single status announcements. Used the shadcn field and titled-dialog patterns as guidance for native semantics because the project has no shadcn installation. Reused the Green assets and Lucide-style icon vocabulary. Playwright 1.63.0 with Chromium 158.0.8127.109 captured and checked the app baseline and the HTML proposal. No new package was installed. [Run record](../evidence/product-reimagining/UX-02/INDEX.md) |

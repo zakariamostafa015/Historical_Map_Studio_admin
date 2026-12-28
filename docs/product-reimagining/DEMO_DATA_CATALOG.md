@@ -38,6 +38,8 @@ Each cell is **pending leads / missing slots**. The column goals above determine
 | P6 | 0 | 0 | 33 | 0 | 11 | 44 |
 | All period slots | 0 | 0 | 166 | 0 | 98 | 264 |
 
+**UX-02 planning update · 28 December 2026.** The [delivery plan](ux-02/CONTENT_DELIVERY.md) assigns representative leads and entry checks to UX-03–12. Opening and closing balances remain 98 pending and 166 missing across all 264 slots. No slots were added or moved. Two locators were checked for one early Meccan private example. The test is separate from the catalogue and earns no coverage or publication credit. Each later feature checks and records its own historical claims, map or media evidence and Admin proof before moving a slot.
+
 ### Candidate keys for reuse review
 
 The six lists below contain 98 period assignments to 74 distinct collection-scoped Explorer keys. Match the bullets in order to `persons.json`, `events.json`, `relationships.json`, `locations.json`, `routes.json` and `sources.json`. Repeated people and places are contextual anchors. A person in a family branch is not necessarily alive or participating in that period. No pair in these lists establishes a meeting, journey or event role. Earlier records cannot stand in for later-period events.

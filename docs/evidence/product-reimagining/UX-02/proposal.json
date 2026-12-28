@@ -1,0 +1,142 @@
+{
+  "browser": "158.0.8127.109",
+  "proposal": "v0.1",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 768.1875,
+      "view": "atlas"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 0,
+      "view": "studio"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 855.671875,
+      "view": "atlas"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 0,
+      "view": "studio"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 763.671875,
+      "view": "atlas"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 0,
+      "view": "studio"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 675.671875,
+      "view": "atlas"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 0,
+      "view": "studio"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 643.671875,
+      "view": "atlas"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 0,
+      "view": "studio"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 471.671875,
+      "view": "atlas"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "rtl": true,
+      "overflow": 0,
+      "mapHeight": 0,
+      "view": "studio"
+    }
+  ],
+  "functional": [
+    {
+      "width": 1440,
+      "search": [
+        "pending",
+        "offline",
+        "empty",
+        "result",
+        "return"
+      ],
+      "editor": [
+        "invalid",
+        "conflict",
+        "retained input",
+        "restricted fallback",
+        "three previews",
+        "release disabled"
+      ],
+      "helpFocusReturn": true
+    },
+    {
+      "width": 390,
+      "search": [
+        "pending",
+        "offline",
+        "empty",
+        "result",
+        "return"
+      ],
+      "editor": [
+        "invalid",
+        "conflict",
+        "retained input",
+        "restricted fallback",
+        "three previews",
+        "release disabled"
+      ],
+      "helpFocusReturn": true
+    }
+  ]
+}

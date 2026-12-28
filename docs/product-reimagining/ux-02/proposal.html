@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مراجعة تصميم الأطلس والاستوديو · UX-02 v0.1</title>
+  <style>
+    @font-face{font-family:Plex;src:url('../ux-01/prototype/assets/IBMPlexSansArabic-Regular.woff2');font-display:swap}
+    @font-face{font-family:Plex;src:url('../ux-01/prototype/assets/IBMPlexSansArabic-SemiBold.woff2');font-weight:600;font-display:swap}
+    :root{--forest:#112c25;--green:#22664f;--ivory:#f5f1e7;--paper:#fffdf6;--ink:#18332a;--muted:#526359;--line:#d9d8c8;--gold:#edc787;--focus:#8c591b;--red:#8a3328;font:16px/1.55 Plex,Arial,sans-serif;background:var(--ivory);color:var(--ink)}
+    *{box-sizing:border-box}body{margin:0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(1.3rem,3vw,2.15rem);line-height:1.25}h2{font-size:1.25rem;line-height:1.4}h3{font-size:1.03rem}small,.muted{color:var(--muted)}bdi{overflow-wrap:anywhere}
+    button,input,select,a{font:inherit}button,a.button,summary{min-block-size:44px}button,a.button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.43rem .72rem;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;line-height:1.35}button:hover:not(:disabled),a.button:hover{border-color:var(--green)}button:disabled{cursor:default;opacity:.7}.primary{background:var(--green);color:#fff;border-color:var(--green)}button svg{flex:none;width:19px;height:19px}svg.icon{inline-size:1.25em;block-size:1.25em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:2px}.mast :focus-visible{outline-color:#fff2d5}a{color:var(--green);text-underline-offset:.22em}[hidden]{display:none!important}.skip{position:fixed;inset-block-start:8px;inset-inline-start:8px;z-index:15;background:var(--paper);padding:12px}.skip:not(:focus){clip-path:inset(100%)}
+    .mast{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) clamp(12px,3vw,44px) 10px;background:var(--forest);color:#fbf3df;min-block-size:64px}.wordmark{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:600}.wordmark img{width:36px;height:36px;background:#294238;border-radius:8px;padding:5px}.mast nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.mast nav a{color:inherit;min-block-size:44px;padding:9px;text-decoration:none;border-block-end:2px solid transparent}.mast [aria-current=page]{border-color:var(--gold)}.mast [data-help]{background:#294238;border-color:#a9b7a581;color:inherit;min-inline-size:44px}
+    .atlas{min-block-size:calc(100svh - 64px);display:grid;grid-template-rows:auto 1fr}.atlas-bar{display:flex;align-items:center;gap:14px 48px;justify-content:space-between;padding:11px clamp(12px,3vw,44px);background:var(--paper);border-block-end:1px solid var(--line)}.atlas-bar h1{font-size:1.15rem}.atlas-bar p{font-size:.88rem;color:var(--muted)}.atlas-actions{flex:none}
+    .map{isolation:isolate;position:relative;display:grid;grid-template-rows:auto 1fr auto;min-block-size:464px;background:#77978d url('../../evidence/product-reimagining/UX-02/terrain-reference.png') center center/cover no-repeat;padding:clamp(11px,2vw,30px);gap:10px}.map::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#14382e38,transparent 30%,transparent 80%,#14382e60);pointer-events:none}
+    .period,.credit,.tools,.sheet,.media-card,.editor-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px #142d271b}.period,.credit{justify-self:start;align-self:start;padding:.44rem .7rem;font-size:.82rem}.credit{align-self:end;justify-self:end;font-size:.76rem;box-shadow:none}.tools{position:absolute;inset-inline-end:clamp(11px,2vw,30px);inset-block-start:16px;display:grid;gap:6px;padding:5px}.tools button{min-inline-size:44px;padding:6px}.map-label{position:absolute;inset-block-start:49%;inset-inline-start:37%;display:flex;align-items:center;gap:6px;background:#fffdf2;border-color:#506d60;box-shadow:0 2px 9px #1114;font-weight:600;min-block-size:44px}.map-label svg{color:var(--green)}
+    .sheet{position:absolute;z-index:2;inset-inline-start:clamp(11px,2vw,30px);inset-block-start:70px;inline-size:min(392px,calc(100% - 100px));max-block-size:calc(100% - 138px);overflow:auto;padding:16px;overscroll-behavior:contain}.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.top button{min-inline-size:44px;padding:7px}.stack{display:grid;gap:12px}.field{display:grid;gap:5px;min-inline-size:0}input, select{min-inline-size:0;inline-size:100%;min-block-size:44px;border:1px solid #778a7c;border-radius:8px;padding:7px 10px;background:white;color:var(--ink)}input[aria-invalid=true]{border:2px solid var(--red)}.feedback{padding:10px 12px;border-radius:8px;background:#eee8d9;color:var(--ink)}.error{background:#f7e7df;color:#782d22}.result{display:flex;gap:10px;align-items:center;inline-size:100%;justify-content:flex-start;text-align:start}.result strong{display:block}.symbol{display:grid;place-items:center;flex:none;width:44px;height:44px;background:#e8eee4;border:1px solid #c7d8ca;color:var(--green);border-radius:50%}
+    .workspace{display:grid;grid-template-columns:minmax(225px,290px) minmax(0,830px);justify-content:center;gap:20px;padding:22px clamp(12px,3vw,42px);align-items:start}.editor-card{padding:18px;min-inline-size:0}.forms{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}.preview{padding:14px;background:#f1eee3;border:1px solid var(--line);border-radius:10px;min-inline-size:0}.form-actions{padding-block-start:12px;border-block-start:1px solid var(--line)}.scopes{gap:7px}.scopes [aria-pressed=true]{background:#e2ede1;border-color:#51765f;font-weight:600}.status{color:#704e1b;font-weight:600}.studio-tools{justify-content:space-between}.editor-title h1{margin-block-end:4px}.editing{max-inline-size:calc(100% - 50px)}
+    .gallery{max-inline-size:1200px;margin-inline:auto;padding:22px clamp(12px,3vw,34px);display:grid;gap:18px}.media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.media-card{min-inline-size:0;overflow:hidden}.media-card figcaption{padding:12px;display:grid;gap:6px}.media-stage{aspect-ratio:2/1;display:grid;place-items:center;background:#e8eddf;color:var(--green);overflow:hidden}.media-stage img{inline-size:100%;block-size:100%;object-fit:cover}.media-stage svg{inline-size:42px;block-size:42px}.media-stage .symbol{inline-size:64px;block-size:64px}.media-stage.loading{background:repeating-linear-gradient(125deg,#eceadf,#eceadf 12px,#e7e4d7 12px,#e7e4d7 24px)}.pin-list{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}.pin-list span{display:grid;justify-items:center;gap:6px;font-size:.84rem}.pin-list svg{inline-size:25px;block-size:25px}.pin-list .approx{stroke-dasharray:3 2}
+    dialog{max-inline-size:min(440px,calc(100% - 24px));padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#112c257d}
+    @media(max-width:780px){.mast{min-block-size:58px}.mast nav{gap:4px}.mast nav a{padding-inline:5px}.wordmark{font-size:.85rem}.wordmark img{width:31px;height:31px}.atlas{min-block-size:calc(100svh - 58px)}.atlas-bar{gap:8px;align-items:flex-start;flex-direction:column;padding-block:8px}.atlas-bar h1{font-size:1.05rem}.atlas-bar p{font-size:.82rem}.map{min-block-size:440px;background-position:52% center;padding-block-end:calc(10px + env(safe-area-inset-bottom))}.workspace{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:12px}.editor-card{padding:12px}.forms{grid-template-columns:minmax(0,1fr)}.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-label{inset-inline-start:25%}}
+    @media(max-width:520px){.mast nav a{display:none}.wordmark{font-size:.91rem}.sheet{inset-inline:10px;inset-block-start:auto;inset-block-end:calc(48px + env(safe-area-inset-bottom));inline-size:auto;max-block-size:min(62svh,calc(100% - 131px));padding:12px}.gallery{padding:12px}.media-grid{grid-template-columns:minmax(0,1fr)}.atlas-actions{justify-content:flex-start}.atlas-actions button{font-size:.87rem}.period{max-inline-size:calc(100% - 70px)}.studio-tools{align-items:flex-start}.editor-title h1{font-size:1.2rem}.map{background-position:51% center}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 7v14m0-14C9 4 5 4 2 5v14c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2Z"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm-9 9 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="landmark" viewBox="0 0 24 24"><path d="M3 22h18M4 10v8m5-8v8m6-8v8m5-8v8M2 10h20L12 3Z"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#main">انتقل إلى المحتوى</a>
+  <header class="mast">
+    <a class="wordmark" href="?view=atlas"><img alt="" src="../ux-01/prototype/assets/mark-primary.svg"><span id="brand">مستكشف التاريخ الإسلامي</span></a>
+    <nav aria-label="شاشات مقترح التصميم"><a href="?view=atlas">الأطلس</a><a href="?view=studio">الاستوديو</a><a href="?view=media">الوسائط</a></nav>
+    <button data-help aria-label="كيف أستخدم الأطلس؟"><svg class="icon" aria-hidden="true"><use href="#book"/></svg></button>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="atlas" data-view="atlas">
+      <div class="atlas-bar"><div><h1>الأطلس التاريخي</h1><p>تتبّع الأحداث والرحلات، واقرأ شواهدها على الخريطة.</p></div>
+        <div class="row atlas-actions"><button class="primary" data-open="search-sheet" aria-expanded="false" aria-controls="search-sheet"><svg class="icon" aria-hidden="true"><use href="#search"/></svg>البحث في الأطلس</button><button data-open="records-sheet" aria-controls="records-sheet" aria-expanded="false">تصفّح السجلات</button></div></div>
+      <div class="map" aria-label="معاينة تصميم خريطة الأطلس">
+        <span class="period">نظرة عامة · جميع الفترات</span>
+        <div class="tools" aria-label="أدوات الخريطة"><button data-open="layers-sheet" aria-label="طبقات الخريطة" aria-expanded="false" aria-controls="layers-sheet"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></button><button type="button" aria-label="تكبير" data-map-action>+</button><button type="button" aria-label="تصغير" data-map-action>−</button></div>
+        <section id="search-sheet" class="sheet stack" aria-labelledby="search-title" hidden><div class="top"><h2 id="search-title">البحث في الأطلس</h2><button data-close aria-label="إغلاق البحث"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><label class="field">شخصية أو مكان أو حدث أو رحلة<input id="query" type="search" dir="auto" placeholder="مثال: أبو بكر" autocomplete="off"></label><div class="feedback" id="search-status" role="status" aria-atomic="true">اكتب اسمًا أو لقبًا للبحث.</div><button class="result" data-open="evidence-sheet" aria-controls="evidence-sheet" aria-expanded="false" id="result" hidden><span class="symbol" aria-hidden="true"><svg class="icon"><use href="#book"/></svg></span><span><strong>أبو بكر الصدّيق</strong>الشخصيات · الاسم والشواهد</span></button><button id="retry-search" hidden>إعادة المحاولة</button></section>
+        <section id="records-sheet" class="sheet stack" aria-labelledby="records-title" hidden><div class="top"><h2 id="records-title">السجلات التاريخية</h2><button data-close>إغلاق</button></div><button data-open="search-sheet" aria-controls="search-sheet" aria-expanded="false">البحث عن شخصية أو مكان</button><p class="muted">تظهر السجلات التي لا تتوفر لها إحداثيات في نتائج البحث.</p></section>
+        <section id="evidence-sheet" class="sheet stack" aria-labelledby="evidence-title" hidden><div class="top"><h2 id="evidence-title">الشواهد والمصادر</h2><button data-close>العودة</button></div><div class="row"><span class="symbol" aria-hidden="true"><svg class="icon"><use href="#book"/></svg></span><strong id="evidence-record">مكة المكرمة</strong></div><p id="evidence-description">تُعرض بيانات الموقع في سجلّه. مواضع العلامات هنا تبيّن شكل عناصر التصميم.</p><p id="evidence-locator" hidden><bdi lang="en" dir="ltr">pp. 28–56</bdi></p><small>رمز تعريفي</small></section>
+        <section id="layers-sheet" class="sheet stack" aria-labelledby="layers-title" hidden><div class="top"><h2 id="layers-title">طبقات الخريطة</h2><button data-close>إغلاق</button></div><label><input type="checkbox" checked style="inline-size:18px;min-block-size:18px"> المواقع</label><label><input type="checkbox" checked style="inline-size:18px;min-block-size:18px"> الأحداث</label><label><input type="checkbox" checked style="inline-size:18px;min-block-size:18px"> الرحلات</label></section>
+        <a class="credit" style="grid-row:3" dir="ltr" lang="en" href="https://www.naturalearthdata.com/about/terms-of-use/">Made with Natural Earth</a>
+      </div>
+    </section>
+    <section class="workspace" data-view="studio" hidden>
+      <aside class="editor-card stack" aria-label="السجلات"><h2>السجلات</h2><label class="field">البحث في السجلات<input type="search" value="بدر" dir="auto"></label><button class="result"><span class="symbol" aria-hidden="true"><svg class="icon"><use href="#pin"/></svg></span><span><strong>خبر مجلس الوادي بعد وصول القافلة</strong>الأحداث · معاينة تصميمية</span></button><details><summary>مجموعات السجلات</summary><p>الشخصيات والأماكن والأحداث والمصادر والوسائط.</p></details></aside>
+      <article class="editor-card stack"><div class="top studio-tools"><div class="editor-title"><h1>تحرير الحدث</h1><p class="muted">خبر مجلس الوادي بعد وصول القافلة</p></div><span class="status">مسودة · ر٧</span></div>
+        <form id="editor" class="forms"><div class="stack"><label class="field">عنوان الحدث<input value="خبر مجلس الوادي بعد وصول القافلة" required></label><label class="field">موضع الاستشهاد<input id="locator" value="ص. ٤٢" required aria-describedby="field-error"></label><p class="feedback error" id="field-error" hidden>أدخل موضعًا محددًا في المصدر. بقي عنوانك كما كتبته.</p><label class="field">الوسائط<select id="asset"><option value="missing">رمز الحدث</option><option value="restricted">صورة مقيّدة · لا تُعرض</option></select></label><p class="muted">حقوق الاستخدام وبيانات المصدر محفوظة مع الوسيط.</p><div id="conflict" class="feedback error stack" hidden><strong>تغيّرت المسودة قبل حفظ تعديلاتك.</strong><span>النص الذي أدخلته محفوظ. راجع ر٨ قبل إعادة المحاولة.</span><button type="button" id="compare">قارن مع ر٨</button></div><p id="save-status" role="status" aria-atomic="true"></p><div class="row form-actions"><button type="submit" class="primary">حفظ المسودة</button><button type="button" id="cancel-edit">إلغاء</button></div></div>
+        <section class="preview stack" aria-labelledby="preview-title"><h2 id="preview-title">معاينة السجل</h2><div class="row scopes" aria-label="نطاق المعاينة"><button type="button" aria-pressed="true" data-scope="working">قيد التحرير</button><button type="button" aria-pressed="false" data-scope="saved">المسودة</button><button type="button" aria-pressed="false" data-scope="published">المنشور</button></div><p id="preview-state" role="status">قيد التحرير · تعديلات محفوظة محليًا في النموذج فقط</p><div class="row"><span class="symbol" aria-hidden="true"><svg class="icon"><use href="#book"/></svg></span><span id="preview-asset">رمز الحدث · لا توجد صورة</span></div><p>التاريخ · السنة التقريبية</p><small>تُراجع المسودة المحفوظة للمراجعة المحددة.</small><button type="button" disabled aria-describedby="release-why">نشر</button><small id="release-why">النشر غير متاح في هذه المعاينة.</small></section></form></article>
+    </section>
+    <section class="gallery" data-view="media" hidden><div><h1>الوسائط والرموز</h1><p class="muted">تنسب الصورة إلى مصدرها. يبقى الشاهد التاريخي في السجل.</p></div>
+      <div class="media-grid">
+        <figure class="media-card"><div class="media-stage"><span class="symbol" aria-hidden="true"><svg class="icon"><use href="#book"/></svg></span></div><figcaption><h2>شخصية · أبو بكر الصدّيق</h2><p>معرّف رمزي للشخصية</p><small>إن غابت الصورة، يبقى الاسم والنص متاحين.</small></figcaption></figure>
+        <figure class="media-card"><div class="media-stage"><img src="../ux-01/prototype/assets/architectural-study.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="دراسة توضيحية لقوس معماري من الحجر"></div><figcaption><h2>رسم توضيحي لحدث</h2><p>دراسة معمارية تخيّلية من نموذج UX-01.</p><small>الاستخدام في مقترح التصميم · لا تثبت تفاصيل الحدث.</small></figcaption></figure>
+        <figure class="media-card"><div class="media-stage"><svg class="icon" aria-hidden="true"><use href="#landmark"/></svg></div><figcaption><h2>رمز معلم</h2><p>يظهر اسم المعلم بجوار الرمز وفي القائمة.</p><small>يمكن قراءة السجل من دون وجود علامة على الخريطة.</small></figcaption></figure>
+        <figure class="media-card"><div class="media-stage"><div class="pin-list"><span><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>موقع</span><span><svg class="icon approx" aria-hidden="true"><use href="#pin"/></svg>تقريبي</span><span><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>عدة نتائج</span></div></div><figcaption><h2>علامات الخريطة</h2><p>رمز وشكل واسم يبيّنون الاختلاف.</p></figcaption></figure>
+        <figure class="media-card"><div class="media-stage"><svg class="icon" aria-hidden="true"><use href="#book"/></svg></div><figcaption><h2>صورة مقيّدة</h2><p>رمز الحدث متاح.</p><small>الإذن يتيح رابط المصدر فقط.</small></figcaption></figure>
+        <figure class="media-card"><div class="media-stage loading"><span role="status">جارٍ تحميل الرسم…</span></div><figcaption><h2>التحميل البطيء</h2><p>يبقى النص ظاهرًا ومساحة الوسيط ثابتة.</p></figcaption></figure>
+      </div></section>
+  </main>
+  <dialog id="help" aria-labelledby="help-title"><form method="dialog" class="stack"><h2 id="help-title">ابدأ الاستكشاف</h2><p>اختر علامة على الخريطة أو ابحث عن اسم. افتح الشواهد من السجل، ثم عُد إلى الخريطة من حيث توقفت.</p><button class="primary" autofocus>متابعة</button></form></dialog>
+  <dialog id="comparison" aria-labelledby="comparison-title"><form method="dialog" class="stack"><h2 id="comparison-title">مقارنة مراجعة المسودة</h2><p>المسودة الحالية ر٨. يبقى موضع الاستشهاد الذي أدخلته في النموذج.</p><button class="primary">العودة إلى التعديل</button></form></dialog>
+  <script>
+    const find = id => document.getElementById(id);
+    const state = new URLSearchParams(location.search);
+    const view = ['studio','media'].includes(state.get('view')) ? state.get('view') : 'atlas';
+    document.querySelectorAll('[data-view]').forEach(panel => { panel.hidden = panel.dataset.view !== view; });
+    document.querySelector(`nav a[href="?view=${view}"]`).ariaCurrent = 'page';
+    if (view === 'studio') find('brand').textContent = 'استوديو الخرائط التاريخية';
+    let sheet, opener, parentSheet, parentOpener;
+    function closeSheet() {
+      if (!sheet) return;
+      sheet.hidden = true;
+      opener.ariaExpanded = 'false';
+      if (parentSheet) {
+        sheet = parentSheet;
+        parentSheet = undefined;
+        sheet.hidden = false;
+        opener.focus();
+        opener = parentOpener;
+      } else {
+        opener.focus();
+        sheet = undefined;
+      }
+    }
+    function openSheet(trigger) {
+      const next = find(trigger.dataset.open);
+      if (sheet === next) return closeSheet();
+      if (sheet) {
+        if (sheet.contains(trigger)) { parentSheet = sheet; parentOpener = opener; }
+        else { opener.ariaExpanded = 'false'; parentSheet = undefined; }
+        sheet.hidden = true;
+      }
+      sheet = next;
+      opener = trigger;
+      opener.ariaExpanded = 'true';
+      sheet.hidden = false;
+      if (next.id === 'evidence-sheet') {
+        const fromResult = trigger.id === 'result';
+        find('evidence-record').textContent = fromResult ? 'أبو بكر الصدّيق' : 'مكة المكرمة';
+        find('evidence-description').textContent = fromResult ? 'الاسم والشواهد · مصدر الخلافة المبكرة' : 'تُعرض بيانات الموقع في سجلّه. مواضع العلامات هنا تبيّن شكل عناصر التصميم.';
+        find('evidence-locator').hidden = !fromResult;
+      }
+      (sheet.querySelector('input, [data-close]')).focus();
+      if (next.id === 'search-sheet') find('query').focus();
+    }
+    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openSheet(button)));
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', closeSheet));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !document.querySelector('dialog[open]')) closeSheet(); });
+    document.querySelector('[data-help]').addEventListener('click', () => find('help').showModal());
+    let timer;
+    function search() {
+      clearTimeout(timer);
+      const query = find('query').value.trim();
+      find('result').hidden = true;
+      find('retry-search').hidden = true;
+      find('search-status').textContent = query ? 'جارٍ البحث في السجلات…' : 'اكتب اسمًا أو لقبًا للبحث.';
+      if (!query) return;
+      timer = setTimeout(() => {
+        const match = query === 'أبو بكر';
+        const error = query === 'غير متصل';
+        find('result').hidden = !match;
+        find('retry-search').hidden = !error;
+        find('search-status').textContent = error ? 'السجلات غير متاحة دون اتصال.' : match ? 'نتيجة واحدة' : 'لم نجد سجلات مطابقة.';
+      }, 850);
+    }
+    find('query').addEventListener('input', search);
+    find('retry-search').addEventListener('click', search);
+    if (state.get('state') === 'pending') { openSheet(document.querySelector('[data-open="search-sheet"]')); find('query').value = 'أبو بكر'; find('search-status').textContent = 'جارٍ البحث في السجلات…'; }
+    if (state.get('state') === 'conflict') find('conflict').hidden = false;
+    find('editor').noValidate = true;
+    find('editor').addEventListener('submit', event => {
+      event.preventDefault();
+      const missing = !find('locator').value.trim();
+      find('locator').ariaInvalid = String(missing);
+      find('field-error').hidden = !missing;
+      find('conflict').hidden = missing;
+      if (missing) find('locator').focus();
+    });
+    find('compare').addEventListener('click', () => find('comparison').showModal());
+    find('cancel-edit').addEventListener('click', () => { find('locator').value = 'ص. ٤٢'; find('conflict').hidden = true; find('field-error').hidden = true; find('locator').ariaInvalid = 'false'; find('save-status').textContent = 'أُلغيت التعديلات التجريبية.'; });
+    find('asset').addEventListener('change', () => { find('preview-asset').textContent = find('asset').value === 'missing' ? 'رمز الحدث · لا توجد صورة' : 'رمز الحدث · الصورة مقيّدة'; });
+    const scopeText = { working: 'قيد التحرير · تعديلات محفوظة محليًا في النموذج فقط', saved: 'المسودة المحفوظة · ر٧ بانتظار المراجعة', published: 'المنشور · ر٤ لم يتغير' };
+    document.querySelectorAll('[data-scope]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-scope]').forEach(scope => { scope.ariaPressed = String(scope === button); });
+      find('preview-state').textContent = scopeText[button.dataset.scope];
+    }));
+  </script>
+</body>
+</html>
