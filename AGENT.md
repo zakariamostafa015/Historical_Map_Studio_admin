@@ -49,3 +49,34 @@ The owner accepted original Phase 13. The reverse-integration program supersedes
 For the Historical Platform Integration Program, start with the [master blueprint](docs/platform-integration/MASTER_BLUEPRINT.md), [progress and current phase](docs/platform-integration/PROGRESS.md) and [phase specifications](docs/platform-integration/ROADMAP.md). Read the current owner-approved phase before changing code. Consult the [decision log](docs/platform-integration/ARCHITECTURE_DECISIONS.md), [current data contracts](docs/data-contracts.md), [proposed contracts](docs/platform-integration/DATA_MODEL.md), [migration plan](docs/platform-integration/MIGRATION_STRATEGY.md), [Admin dependency matrix](docs/platform-integration/ADMIN_EXTRACTION.md) and [UI and integration skills](docs/platform-integration/SKILLS.md).
 
 Studio is canonical. The sibling Islamic History Explorer repository is read-only. Preparation ends at master blueprint review. Every INT phase, including INT-01, needs separate explicit owner authorization. Every new domain feature completes Admin management, validation, evidence, review, preview and publication before phase acceptance. Account for every legacy input and retain the reason, evidence and identity mapping for its disposition.
+
+
+You have access to the following frontend tools:
+
+1. UI UX Pro Max:
+   Use it for design systems, UI/UX decisions,
+   typography, colors and layout.
+
+2. shadcn/ui:
+   Use it for reusable, accessible UI components.
+
+3. Lucide React:
+   Use it for consistent professional icons.
+
+4. Playwright:
+   Use it to run the application, inspect pages,
+   test interactions and validate responsive layouts.
+
+Workflow:
+- Analyze the existing project first.
+- Follow UI UX Pro Max design guidelines.
+- Implement using shadcn/ui where appropriate.
+- Use Lucide React for icons.
+- Run the application.
+- Use Playwright to test the actual UI.
+- Test desktop and mobile viewports.
+- Capture screenshots and inspect visual issues.
+- Fix issues and repeat until the UI is polished.
+
+Do not break existing functionality or API integrations.
+Do not claim visual tests passed unless you actually ran them.
