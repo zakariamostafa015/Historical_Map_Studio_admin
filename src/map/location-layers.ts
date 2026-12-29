@@ -2,6 +2,7 @@ import type { GeoJSONSource, Map as MapLibre, SymbolLayerSpecification, Expressi
 import type { Position } from "../domain/data-values";
 import { cameraBounds } from "./map-config";
 import { collection, feature, type locationFeatures, type LocationOverlay } from "./location-features";
+import { clusterCountImage, locationGlyphImages } from "./location-glyph";
 
 export { locationRadius, type LocationOverlay } from "./location-features";
 
@@ -55,8 +56,18 @@ function markerLayer(id: string, source: string, interactive: boolean): SymbolLa
   };
 }
 
+function glyphLayer(id: string, source: string, interactive: boolean): SymbolLayerSpecification {
+  const marker = markerLayer(id, source, interactive);
+  return { ...marker, layout: { ...marker.layout, "icon-image": ["concat", "studio-glyph-", ["get", "glyph"]],
+    "icon-size": ["/", ["max", 12, ["get", "size"]], 16] },
+  paint: { "icon-opacity": marker.paint?.["icon-opacity"] } };
+}
+
 export function createLocationLayers(map: MapLibre) {
   for (const shape of shapes) map.addImage(`studio-marker-${shape}`, markerImage(shape), { sdf: true, pixelRatio: 2 });
+  for (const { id, ...image } of locationGlyphImages()) map.addImage(`studio-glyph-${id}`, image, { pixelRatio: 2 });
+  for (let count = 2; count < 100; count++) map.addImage(`studio-cluster-count-${count}`, clusterCountImage(String(count)));
+  map.addImage("studio-cluster-count-many", clusterCountImage("99+"));
   for (const id of [areaSource, uncertaintySource, activeSource, previewSource]) {
     map.addSource(id, { type: "geojson", data: collection([]) });
   }
@@ -73,18 +84,23 @@ export function createLocationLayers(map: MapLibre) {
   map.addLayer({ id: clusters, type: "circle", source: pointSource, filter: isCluster,
     paint: { "circle-color": "#315d49", "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 50, 22],
       "circle-stroke-width": 2, "circle-stroke-color": "#ffffff" } });
+  map.addLayer({ id: "studio-location-cluster-count", type: "symbol", source: pointSource, filter: isCluster,
+    layout: { "icon-image": ["case", [">", ["get", "point_count"], 99], "studio-cluster-count-many",
+      ["concat", "studio-cluster-count-", ["to-string", ["get", "point_count"]]]], "icon-allow-overlap": true } });
   map.addLayer({ id: "studio-location-confidence", type: "circle", source: pointSource,
     filter: ["all", ["!", isCluster], ["==", ["get", "selectable"], true], ["!=", ["get", "meaning"], "documented"]],
     paint: { "circle-color": "transparent", "circle-stroke-color": meaningColor, "circle-stroke-width": 1.5,
       "circle-radius": ["+", ["/", ["get", "size"], 2], ["get", "outlineWidth"], 3] } });
   map.addLayer(markerLayer(points, pointSource, true));
+  map.addLayer(glyphLayer("studio-location-glyphs", pointSource, true));
   map.addLayer(markerLayer(active, activeSource, false));
+  map.addLayer(glyphLayer("studio-location-active-glyphs", activeSource, false));
   map.addLayer({ id: "studio-location-preview-fill", type: "fill", source: previewSource, filter: ["==", ["geometry-type"], "Polygon"],
     paint: { "fill-color": "#ae7223", "fill-opacity": 0.15 } });
   map.addLayer({ id: "studio-location-preview-line", type: "line", source: previewSource,
     paint: { "line-color": "#92591a", "line-width": 2, "line-dasharray": [2, 2] } });
   map.addLayer({ id: "studio-location-preview-point", type: "circle", source: previewSource, filter: ["==", ["geometry-type"], "Point"],
-    paint: { "circle-color": ["match", ["get", "kind"], "modern", "#2a627f", "historical", "#164735", "#92591a"],
+    paint: { "circle-color": ["match", ["get", "kind"], "modern", "#2a627f", "historical", "#164735", "previous", "#59636b", "#92591a"],
       "circle-radius": 9, "circle-stroke-width": 2, "circle-stroke-color": "#ffffff" } });
 
   let current: ReturnType<typeof locationFeatures> | undefined;
@@ -115,7 +131,7 @@ export function createLocationLayers(map: MapLibre) {
   }
 
   function hits([x, y]: [number, number]) {
-    return map.queryRenderedFeatures([[x - 10, y - 10], [x + 10, y + 10]], { layers: [active, clusters, points, areas] });
+    return map.queryRenderedFeatures([[x - 18, y - 18], [x + 18, y + 18]], { layers: [active, clusters, points, areas] });
   }
 
   return {
@@ -160,7 +176,8 @@ export function createLocationLayers(map: MapLibre) {
       const zoom = await source.getClusterExpansionZoom(clusterId);
       if (zoom <= 13 && zoom > map.getZoom()) {
         const [lng, lat] = cluster.geometry.coordinates;
-        return { ids, expand: () => map.easeTo({ center: [lng, lat], zoom, duration: 250 }) };
+        return { ids, expand: () => map.easeTo({ center: [lng, lat], zoom,
+          duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250 }) };
       }
       const leaves = await source.getClusterLeaves(clusterId, Number(cluster.properties.point_count), 0);
       return { ids: [...new Set(leaves.flatMap(item => typeof item.properties?.id === "string" ? [item.properties.id] : []))] };

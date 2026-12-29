@@ -27,7 +27,7 @@ import { EditorLinksContext, readEditorView, restoreEditorView, type EditorView 
 import { EditorialState, findEditorField, focusEditorIssue } from "./editor-section";
 import type { LocationPreview } from "./location-editor";
 import { DrawnVertices } from "./location-geometry";
-import { createLocationForm, formGeometry, setMapCoordinate, type LocationForm, type MapTarget } from "./location-form";
+import { createLocationForm, formGeometry, setManualModernPoint, setMapCoordinate, type LocationForm, type MapTarget } from "./location-form";
 import { readDecimal, readLocationPoint, readLocationPolygon, type Location } from "./location-draft";
 import { inLocationMap, locationRadius, type LocationOverlay } from "../map/location-layers";
 import type { Position } from "../domain/data-values";
@@ -83,7 +83,7 @@ const noVertices: Position[] = [];
 type CaptureCheckpoint = { view?: EditorView; location?: LocationForm; region?: RegionForm; route?: RouteEditState; locationFocus?: LocationPreview };
 type RelatedReturn = { parent: string; child: string; view?: EditorView; select?: (id: string) => void };
 
-function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
+function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; isolatedDemo?: boolean }) {
   const compactViewport = useCompactAdmin();
   const layoutRef = useRef<HTMLDivElement>(null);
   const panels = useAdminPanelSize(layoutRef);
@@ -197,6 +197,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
     return parsed.success ? parsed.data : undefined;
   }, [previewSettings]);
   const previewForm = workingPreview && locationsVisible ? locationForm : undefined;
+  const previousPoint = activeEditor?.locationCaptureStart;
   const mapLocations = useMemo(() => {
     if (!previewForm) return locations;
     const geometry = formGeometry(previewForm);
@@ -215,15 +216,20 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
     const modern = previewForm.candidate?.position ?? (previewForm.modernEnabled
       ? readLocationPoint(previewForm.modernPoint.longitude, previewForm.modernPoint.latitude) : undefined);
     if (modern) items.push({ kind: "modern", geometry: { type: "Point", coordinates: modern } });
+    if (mapTarget && previousPoint) {
+      const coordinates = readLocationPoint(previousPoint.longitude, previousPoint.latitude);
+      if (coordinates && inLocationMap(coordinates)) items.push({ kind: "previous", geometry: { type: "Point", coordinates } });
+    }
     const uncertainty = readLocationPolygon(previewForm.uncertainty);
     if (uncertainty) items.push({ kind: "uncertainty", geometry: uncertainty });
     const radius = readDecimal(previewForm.radius);
     const circle = geometry?.type === "Point" && radius && radius > 0 ? locationRadius(geometry.coordinates, radius) : undefined;
     if (circle) items.push(circle);
     return items;
-  }, [previewForm]);
+  }, [previewForm, mapTarget, previousPoint]);
   const movingPoint = mapTarget === "point" ? locationForm?.point : mapTarget === "modern" ? locationForm?.modernPoint : undefined;
   const targetPoint = movingPoint && readLocationPoint(movingPoint.longitude, movingPoint.latitude);
+  const captureScope = mapTarget === "point" ? "الموضع التاريخي" : mapTarget === "modern" ? "المرجع الحديث" : "حدود المساحة";
   const locationDirty = isLocationDirty(locationForm);
   const locationKey = locationForm && entityKey("locations", locationForm.record.id);
   const hasPendingEditors = editors.pending.length > 0 || atlasDirty || curationDirty;
@@ -890,6 +896,12 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
       if (!previous) return previous;
       return { ...previous, candidate: undefined, drawn: target === "area" || target === "uncertainty" ? { target, vertices: [] } : undefined };
     });
+    const fields = target === "point" ? locationForm?.point : target === "modern" ? locationForm?.modernPoint : undefined;
+    editors.update("locationCaptureStart", fields);
+    const coordinates = fields && readLocationPoint(fields.longitude, fields.latitude);
+    if (coordinates && inLocationMap(coordinates)) setLocationFocus({
+      kind: target === "modern" ? "modern" : "historical", geometry: { type: "Point", coordinates },
+    });
     if (compact) showMap();
     setCapturing(true);
     requestAnimationFrame(() => backToLocation.current?.focus());
@@ -898,6 +910,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   function returnFromLocationMap(cancel = false) {
     endCapture(cancel);
     setMapTarget(undefined);
+    editors.update("locationCaptureStart", undefined);
     setDrawingError("");
     if (!cancel) setLocationForm(previous => previous ? { ...previous, drawn: undefined } : previous);
     if (!mapTarget) restoreEditorView(activeEditor && editorViews.current.get(activeEditor.key));
@@ -953,12 +966,19 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
       state.savedRecordStatus(editorCollection, editorId) !== "draft"));
 
   return (
-    <section className="admin-workspace" aria-labelledby="admin-title" onFocus={event => {
+    <section className="admin-workspace" aria-labelledby="admin-title"
+      data-atlas-capture={mapTarget && mapVisible ? true : undefined} onFocus={event => {
       if (event.target instanceof HTMLElement) lastFocused.current = event.target;
     }} onKeyDown={event => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
       const target = event.target;
-      if (!(target instanceof HTMLElement) || target.closest("dialog, .admin-map")) return;
+      if (!(target instanceof HTMLElement) || target.closest("dialog")) return;
+      if (mapTarget && target.closest(".admin-map")) {
+        event.preventDefault();
+        returnFromLocationMap(true);
+        return;
+      }
+      if (target.closest(".admin-map")) return;
       if (target.closest("#admin-inspector")) { event.preventDefault(); closeInspector(); }
       else if (target.closest("#admin-browser")) {
         if (target instanceof HTMLInputElement && target.type === "search" && target.value) return;
@@ -968,6 +988,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
     }}>
       <header className="admin-toolbar">
         <h1 id="admin-title">مساحة الإدارة</h1>
+        {isolatedDemo && <p className="admin-note">كتالوج تجريبي · التعديلات والمراجعات خاصة بهذه المساحة المحلية.</p>}
         <nav className="admin-workspace-tabs" aria-label="مساحات الإدارة">
           <button type="button" className="admin-button" ref={mapButton} aria-pressed={activeWorkspace === "map"}
             onClick={showMap}><MapIcon aria-hidden="true" /> الخريطة</button>
@@ -1088,7 +1109,8 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
               value={dataset.collections.settings[0]?.atlasDisplay} disabled={state.busy || !!state.conflict}
               onChange={value => { state.setAtlasDisplay(value); setPreview("working"); openInspector("changes"); }} /></div>}
           </div>}
-          {changesVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "changes"}><DraftPanel state={state} hasPendingEditors={hasPendingEditors} onIssue={openReviewIssue} /></div>}
+          {changesVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "changes"}><DraftPanel state={state}
+            hasPendingEditors={hasPendingEditors} isolatedDemo={isolatedDemo} onIssue={openReviewIssue} /></div>}
           {transferVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "exports"}>
             <ExportPanel state={state} bindingRequest={bindingRequest} onChanges={() => openReviewTool("changes")} onIssue={openReviewIssue} />
           </div>}
@@ -1256,14 +1278,42 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
             </div>
           )}
           {locationsVisible && locationForm && (mapTarget || activeWorkspace === "map") && <div className="admin-stack admin-location-map-actions"
+            data-atlas-location-capture={!!mapTarget || undefined}
             tabIndex={-1} ref={backToLocation} aria-label="أدوات تحديد الموقع على الخريطة">
-            {mapTarget && <p>{mapTarget === "point" ? "تحديد النقطة التاريخية" : mapTarget === "modern" ? "تحديد النقطة المرجعية الحديثة" : "حدّد رؤوس المضلع على الخريطة"}</p>}
+            {mapTarget && <div className="admin-atlas-capture-title">
+              <h3>تصحيح الموضع</h3><p>{captureScope} · نسخة العمل</p>
+            </div>}
+            {movingPoint && <div className="admin-stack">
+              <div className="admin-atlas-capture-delta" aria-label="الإحداثيات السابقة والمقترحة">
+                <span>السابق <bdi dir="ltr">{previousPoint?.longitude && previousPoint.latitude ?
+                  `${previousPoint.longitude}, ${previousPoint.latitude}` : "—"}</bdi></span>
+                <span>المقترح <bdi dir="ltr">{targetPoint?.join(", ") ?? "—"}</bdi></span>
+              </div>
+              <div className="admin-style-fields">
+                {(["longitude", "latitude"] as const).map(axis => <label className="admin-field" key={axis}>
+                  {axis === "longitude" ? "خط الطول المقترح" : "خط العرض المقترح"}
+                  <input dir="ltr" inputMode="decimal" value={movingPoint[axis]} aria-invalid={!targetPoint || undefined}
+                    onChange={event => {
+                      const value = { ...movingPoint, [axis]: event.target.value };
+                      setDrawingError("");
+                      setLocationForm(previous => previous && (mapTarget === "modern" ?
+                        setManualModernPoint(previous, value) : { ...previous, point: value, dirty: true }));
+                    }} />
+                </label>)}
+              </div>
+              {!targetPoint && (movingPoint.longitude || movingPoint.latitude) &&
+                <p className="admin-field-error" role="status">أدخل خط طول بين −١٨٠ و١٨٠ وخط عرض بين −٩٠ و٩٠.</p>}
+              {targetPoint && !inLocationMap(targetPoint) && <p className="admin-note">الإحداثيات خارج نطاق معاينة الخريطة الإقليمية.</p>}
+              <p className="admin-note">يحدّث التطبيق نموذج التحرير. راجع الاستشهادات ثم احفظ المسودة من محرر الموقع.</p>
+            </div>}
             {mapTarget && locationForm.drawn ? <DrawnVertices vertices={locationForm.drawn.vertices}
               onCancel={() => returnFromLocationMap(true)} onFinish={finishLocationDrawing}
               onUndo={() => setLocationForm(previous => previous?.drawn
                 ? { ...previous, drawn: { ...previous.drawn, vertices: previous.drawn.vertices.slice(0, -1) } } : previous)} />
               : <div className="admin-actions">
-                <button type="button" className="admin-button" onClick={() => returnFromLocationMap()}>{mapTarget ? "اعتماد والعودة إلى محرر الموقع" : "العودة إلى محرر الموقع"}</button>
+                <button type="button" className={mapTarget ? "admin-button admin-primary" : "admin-button"}
+                  disabled={!!movingPoint && !targetPoint}
+                  onClick={() => returnFromLocationMap()}>{mapTarget ? "تطبيق على النموذج" : "العودة إلى محرر الموقع"}</button>
                 {mapTarget && <button type="button" className="admin-button" onClick={() => returnFromLocationMap(true)}>إلغاء تحديد الموضع</button>}
               </div>}
             {drawingError && <p className="admin-field-error" role="alert">{drawingError}</p>}
@@ -1339,7 +1389,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   );
 }
 
-export function AdminShell({ studio }: { studio: StudioEditorPort }) {
+export function AdminShell({ studio, isolatedDemo }: { studio: StudioEditorPort; isolatedDemo?: boolean }) {
   const [queryClient] = useState(() => new QueryClient());
-  return <QueryClientProvider client={queryClient}><AdminWorkspace studio={studio} /></QueryClientProvider>;
+  return <QueryClientProvider client={queryClient}><AdminWorkspace studio={studio} isolatedDemo={isolatedDemo} /></QueryClientProvider>;
 }

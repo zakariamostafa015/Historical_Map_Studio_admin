@@ -1,5 +1,6 @@
 import type { HistoricalDate } from "./data-values";
-import { historicalDateYears, matchingHistoricalYear, type HistoricalYear, type YearMatch } from "./historical-year";
+import { matchingHistoricalYear, type HistoricalYear, type YearMatch } from "./historical-year";
+import { dateInPeriod, discoveryPeriods, type DiscoveryPeriod } from "./historical-period";
 import { roleLabels } from "./history-presentation";
 import { normalizeSearchText } from "./search-text";
 import type { CollectionName, StudioDataset, StudioRecord } from "./studio-data";
@@ -20,16 +21,7 @@ export type DiscoveryResult = { key: string; target: DiscoveryTarget; label: Nam
   owner: DiscoveryOwner; matched?: string; citations: readonly string[]; dates: readonly HistoricalDate[];
   timing?: YearMatch; unlocated?: boolean };
 export const discoveryQueryLimit = 160;
-// The discovery windows include shared transition years. They do not narrow recorded dates.
-export const discoveryPeriods = [
-  { id: "meccan", label: "العهد المكي", first: 610, last: 622 },
-  { id: "medinan", label: "العهد المدني", first: 622, last: 632 },
-  { id: "abu-bakr", label: "خلافة أبي بكر", first: 632, last: 634 },
-  { id: "umar", label: "خلافة عمر", first: 634, last: 644 },
-  { id: "uthman", label: "خلافة عثمان", first: 644, last: 656 },
-  { id: "ali", label: "خلافة علي", first: 656, last: 661 },
-] as const;
-export type DiscoveryPeriod = typeof discoveryPeriods[number]["id"];
+export { discoveryPeriods, type DiscoveryPeriod } from "./historical-period";
 export type DiscoverySearchState = { query: string; currentOnly: boolean; limit: number; kind?: DiscoveryKind; period?: DiscoveryPeriod };
 export const initialDiscoverySearch: DiscoverySearchState = { query: "", currentOnly: false, limit: 24 };
 
@@ -178,10 +170,7 @@ export function searchDiscovery(index: DiscoveryIndex, rawQuery: string,
     }
     if (query && !match) continue;
     const dates = match?.date && match.date.kind !== "unknown" ? [match.date] : entry.dates;
-    if (period && !dates.some(date => {
-      const years = historicalDateYears(date, "gregorian");
-      return years && years.first <= period.last && years.last >= period.first;
-    })) continue;
+    if (period && !dates.some(date => dateInPeriod(date, period))) continue;
     const timing = timingFor(dates, options.year);
     if (options.year && options.currentOnly && timing !== "source" && timing !== "estimated") continue;
     const nameKey = `${entry.target.kind}:${normalizeSearchText(entry.label.ar)}`;

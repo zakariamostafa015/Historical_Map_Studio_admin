@@ -6,7 +6,7 @@ export { normalizePlaceName };
 
 export const placeCategories = {
   city: "مدينة", cave: "غار", mountain: "جبل", well: "بئر", battlefield: "موقع معركة",
-  mosque: "مسجد", landmark: "معلم", other: "أخرى",
+  mosque: "مسجد", landmark: "معلم", settlement: "تجمّع عمراني", region: "منطقة", other: "أخرى",
 };
 
 const candidateSchema = z.strictObject({

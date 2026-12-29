@@ -5,6 +5,6 @@ import { AdminShell } from "./admin-shell";
 
 const studio = createStudioClient();
 
-export function AdminEntry() {
-  return <AdminShell studio={studio} />;
+export function AdminEntry({ isolatedDemo }: { isolatedDemo?: boolean }) {
+  return <AdminShell studio={studio} isolatedDemo={isolatedDemo} />;
 }

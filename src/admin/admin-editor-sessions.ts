@@ -2,7 +2,7 @@ import { useState, type SetStateAction } from "react";
 import type { StudioDataset } from "../domain/studio-data";
 import type { AdminSection } from "./admin-entities";
 import type { RelatedRecordFocus } from "./editor-section";
-import type { LocationForm, MapTarget } from "./location-form";
+import type { CoordinateFields, LocationForm, MapTarget } from "./location-form";
 import type { RegionForm, RegionMapTarget } from "./region-form";
 import type { RouteEditState } from "./use-route-builder";
 import type { WorkbenchEditState } from "./workbench-draft";
@@ -16,6 +16,7 @@ export type AdminEditorSession = {
   dateInputs?: Map<string, { number: number; raw: string }>;
   locationForm?: LocationForm;
   locationTarget?: MapTarget;
+  locationCaptureStart?: CoordinateFields;
   locationError?: string;
   regionForm?: RegionForm;
   regionTarget?: RegionMapTarget;

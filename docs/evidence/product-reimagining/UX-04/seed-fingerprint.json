@@ -1,0 +1,96 @@
+﻿{
+    "scope":  "packaged data/*.json read only",
+    "backup":  ".tools/ux-04/seed-baseline",
+    "format":  "lexically sorted filename, space, lowercase SHA-256, LF between rows",
+    "fingerprint":  "cf43d6c136ae51848d149981541d47deb41c3e61ca5b83f504383e1112f9c439",
+    "files":  [
+                  {
+                      "name":  "characters.json",
+                      "sha256":  "2dc99e5a3d03795180e1c11b99cae6ff101461f3bd0a894588e9183a774cd5d4"
+                  },
+                  {
+                      "name":  "citations.json",
+                      "sha256":  "718f01545f6ef2c1cdf6b3e46493a18b6fdc444addbae949595d9c59a1626776"
+                  },
+                  {
+                      "name":  "editorial-reviews.json",
+                      "sha256":  "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+                  },
+                  {
+                      "name":  "event-locations.json",
+                      "sha256":  "5bba71b97b74e619483c537a286f19a5967060ec746a3cdbde4f82b7924dd47e"
+                  },
+                  {
+                      "name":  "event-participants.json",
+                      "sha256":  "749843ae063869bec56f897ab60f43bbebedc4c851875f8d3dfc83aa9ca9a5bc"
+                  },
+                  {
+                      "name":  "events.json",
+                      "sha256":  "23c69120d5d971f2c01c1a6b41a67e344eac0d9c7d0d8c2eb94a3032e85a89be"
+                  },
+                  {
+                      "name":  "label-styles.json",
+                      "sha256":  "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+                  },
+                  {
+                      "name":  "location-names.json",
+                      "sha256":  "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+                  },
+                  {
+                      "name":  "locations.json",
+                      "sha256":  "47f18c01ccf8e93be282068a68758ed8742bbf644dc54508f7c9d5026edc2e66"
+                  },
+                  {
+                      "name":  "maps.json",
+                      "sha256":  "bf79a631f999e8b9d5f56a10be81fa32c4438959b890881a694df40a3aef8171"
+                  },
+                  {
+                      "name":  "map-styles.json",
+                      "sha256":  "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+                  },
+                  {
+                      "name":  "media.json",
+                      "sha256":  "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+                  },
+                  {
+                      "name":  "person-locations.json",
+                      "sha256":  "245781930ecbb2fee6f77219cb1d4a028cb1f40734eedb486c2f68c5edad7dd3"
+                  },
+                  {
+                      "name":  "regions.json",
+                      "sha256":  "8e01038111e86a445dd3849cf1e8e9598353509d8d487c3dcd654a94eacfce7e"
+                  },
+                  {
+                      "name":  "route-event-links.json",
+                      "sha256":  "1b31b8249191a3930817ced902bb5b712ab387a8b701b544f98ce6d3667ca6f6"
+                  },
+                  {
+                      "name":  "routes.json",
+                      "sha256":  "54ec9b6d749d4e395e523f2452da7e78de19fa2a0b134477ed2e92e783a9bf27"
+                  },
+                  {
+                      "name":  "route-segments.json",
+                      "sha256":  "3b238a78dfd0fa17a3e19a4196fcc085f57299da49edbc5fdf4b34711304e38a"
+                  },
+                  {
+                      "name":  "route-waypoints.json",
+                      "sha256":  "ea8614bdabc69b1497e894dc7e1b308e590aea05faa9d7f24adfa4ec36186c9a"
+                  },
+                  {
+                      "name":  "schema-version.json",
+                      "sha256":  "ee766f88e21c96df5af14e60a011509146f91af20006d514ecb061d881b6daf9"
+                  },
+                  {
+                      "name":  "settings.json",
+                      "sha256":  "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+                  },
+                  {
+                      "name":  "shared-route-legs.json",
+                      "sha256":  "2bb9eb4ebfe47747e2c1771767e4881286180e3857d811914e5a7cab1ae5c59d"
+                  },
+                  {
+                      "name":  "sources.json",
+                      "sha256":  "ccda2f851bcd9a7d9167569dd8fb84f317d92646a78de7e36ea5cee7e32aa778"
+                  }
+              ]
+}

@@ -25,7 +25,7 @@ import { emptyRouteLines, routeFeatures } from "../map/route-features";
 import { TimelineControls, TimelineEventCards, timelineYearText } from "../map/timeline-view";
 import { JourneyControls, JourneyTimelineCards, useJourneyEnvironment } from "../map/journey-transport";
 import { createJourneyPlayback, type JourneyPlayback } from "../map/journey-playback";
-import type { Position } from "../domain/data-values";
+import type { HistoricalDate, Position } from "../domain/data-values";
 import { buildDiscoveryIndex, discoveryEntry, initialDiscoverySearch, type DiscoveryKind, type DiscoveryResult, type DiscoveryTarget } from "../domain/discovery";
 import { loadMapLibre } from "../map/studio-map";
 import { HistoricalEvidence, HistoricalEvidenceScope } from "../shared/historical-evidence";
@@ -39,6 +39,10 @@ import { projectHome, type FeaturedHomeItem } from "../domain/home-curation";
 import { HomeFeatures, HomeVisual } from "../shared/home-features";
 import { journeyTracks } from "../domain/journey";
 import { useAtlasHistory } from "./use-atlas-history";
+import { discoveryPeriods } from "../domain/historical-period";
+import { approximateHistoricalName, resolveHistoricalName } from "../domain/historical-names";
+import { categoryName, locationAccuracy } from "../map/location-presentation";
+import { LocationSymbol } from "../map/location-symbol";
 
 const HistoryDirectory = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryDirectory })));
 const RouteDirectory = lazy(() => loadRouteDirectory().then(module => ({ default: module.RouteDirectory })));
@@ -58,7 +62,7 @@ const scopes = { locations: "المواقع", regions: "الأقاليم", event
 type DiscoveryScope = keyof typeof scopes;
 const panelTitles = {
   home: "اكتشف التاريخ الإسلامي", guide: "خطوات الاستكشاف", discovery: "البحث في الأطلس", period: "الخط الزمني والأقاليم", settings: "إعدادات الخريطة",
-  journey: "خيارات الرحلات", story: "قصة الرحلات",
+  journey: "خيارات الرحلات", story: "قصة الرحلات", unlocated: "مواقع بلا إحداثيات",
 };
 type AtlasPanel = keyof typeof panelTitles;
 type AtlasButtonEvent = MouseEvent<HTMLButtonElement>;
@@ -122,6 +126,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const [localEditor, setLocalEditor] = useState(false);
   const [localDemo, setLocalDemo] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();
+  const [placePeek, setPlacePeek] = useState(false);
   const [focus, setFocus] = useState<LocationOverlay>();
   const [era, setEra] = useState<string>();
   const [facets, setFacets] = useState<Omit<TimelineFilters, "year" | "era">>({});
@@ -149,6 +154,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const detailsIndex = useMemo(() => publication && discoveryUsed && buildDiscoveryIndex({ dataset: publication.dataset,
     revision: publication.revision, scope: "published" }), [publication, discoveryUsed]);
   const stage = useRef<HTMLDivElement>(null);
+  const panelElement = useRef<HTMLElement>(null);
   const panelHeading = useRef<HTMLHeadingElement>(null);
   const panelOrigin = useRef<HTMLElement | null>(null);
   const directory = useRef<HTMLDivElement>(null);
@@ -206,6 +212,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     return projected && validHistoricalYear(projected.year) ? projected : undefined;
   }, [anchor, calendar]);
   const filters = useMemo(() => ({ ...facets, era, year }), [facets, era, year]);
+  const activePeriod = discoveryPeriods.find(item => item.id === facets.period);
   const comparisonPeriod = useMemo(() => ({ year, mode, calendar }), [year, mode, calendar]);
   const index = useMemo(() => dataset && timelineIndex(dataset.collections), [dataset]);
   const timeline = useMemo(() => index && deriveTimeline(index, filters, mode, calendar), [index, filters, mode, calendar]);
@@ -223,6 +230,22 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   useJourneyEnvironment(playback);
   const categories = useMemo(() => dataset ? [...new Set(dataset.collections.events.map(event => event.category))].sort() : [], [dataset]);
   const selected = records.find(record => record.id === selectedId);
+  const locationNames = useMemo(() => {
+    const byPlace = new Map<string, Array<{ name: { ar: string }; validDuring: HistoricalDate;
+      citationIds: string[] }>>();
+    for (const alias of dataset?.collections["location-names"] ?? []) {
+      if (alias.language !== "ar") continue;
+      const names = byPlace.get(alias.locationId) ?? [];
+      names.push({ name: { ar: alias.name }, validDuring: alias.validDuring, citationIds: alias.citationIds });
+      byPlace.set(alias.locationId, names);
+    }
+    return byPlace;
+  }, [dataset]);
+  const selectedHistoricalName = selected && resolveHistoricalName(selected.name, locationNames.get(selected.id) ?? [], year);
+  const mapLocations = useMemo(() => (timeline?.locations ?? noLocations).map(record => {
+    const { selected } = resolveHistoricalName(record.name, locationNames.get(record.id) ?? [], year);
+    return selected ? { ...record, name: { ...record.name, ar: selected.alternate.name.ar } } : record;
+  }), [timeline, locationNames, year]);
   const selectedLocationInView = !!(selected && timeline?.locations.includes(selected));
   const selectedLocationUndated = !!(selected && timeline?.undatedLocations.includes(selected));
   const labels = useMemo(() => dataset && mapLabels(dataset.collections.maps), [dataset]);
@@ -239,6 +262,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const listed = regionChoices === "all" ? matches : matches.filter(({ record }) => regionChoices?.includes(record.id));
   const links = index?.links;
   const featured = useMemo(() => dataset?.schemaVersion === 7 ? projectHome(dataset).items : [], [dataset]);
+  const selectedArtwork = featured.find(item => item.kind === "record" && item.target.kind === "place" && item.target.id === selectedId)?.artwork;
   const curatedGuides = featured.filter(item => item.kind === "path");
   const derivedGuide = useMemo(() => dataset && dataset.schemaVersion < 7 && links ? atlasDiscoveryPath(dataset, links) : undefined, [dataset, links]);
   const guide = curatedGuides.find(item => item.id === guideId) ?? (derivedGuide?.id === guideId ? derivedGuide : undefined);
@@ -267,6 +291,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const selectedRoutePoints = routeSelected ? routeData.features.filter(line => line.properties.routeId === routeSelected)
     .flatMap(line => line.geometry.coordinates as Position[]).filter(inLocationMap) : [];
 
+  const mapMounted = dataset !== undefined;
   useEffect(() => {
     const request = new AbortController();
     void loadMapLibre().catch(() => {});
@@ -294,7 +319,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     const opener = document.activeElement instanceof HTMLElement && stage.current?.contains(document.activeElement) ? document.activeElement : null;
     const attribute = focusAttributes.find(name => opener?.hasAttribute(name));
     const selector = attribute && opener ? `[${attribute}="${CSS.escape(opener.getAttribute(attribute) ?? "")}"]` : undefined;
-    return { history, scope, panel, selectedId, regionId, regionChoices, linkedRegion, periodDetail, unavailable, citation, resultsOnly,
+    return { history, scope, panel, selectedId, placePeek, regionId, regionChoices, linkedRegion, periodDetail, unavailable, citation, resultsOnly,
       rosterIds, anchor, calendarChoice, modeChoice, era, facets, discoverySearch, opener, selector, revision: publication?.revision,
       camera: cameraView.current, guidePosition, guideId,
       miniOpen: Array.from(stage.current?.querySelectorAll<HTMLDetailsElement>("[data-mini-genealogy][open]") ?? [])
@@ -308,6 +333,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setPanel(previous.panel);
     setScope(previous.scope);
     setSelectedId(previous.selectedId);
+    setPlacePeek(previous.placePeek);
     setRegionId(previous.regionId);
     setRegionChoices(previous.regionChoices);
     setLinkedRegion(previous.linkedRegion);
@@ -350,6 +376,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
 
   function clearRecord() {
     setSelectedId(undefined);
+    setPlacePeek(false);
     setRegionId(undefined);
     setRegionChoices(undefined);
     setLinkedRegion(false);
@@ -418,6 +445,15 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     const timer = window.setTimeout(() => setPrepareOffline(true), 750);
     return () => window.clearTimeout(timer);
   }, [dataset, terrainSettled]);
+
+  useEffect(() => {
+    const surface = stage.current;
+    const sheet = panelElement.current;
+    if (!surface || !sheet) return;
+    const observer = new ResizeObserver(() => surface.style.setProperty("--atlas-sheet-size", `${sheet.offsetHeight}px`));
+    observer.observe(sheet);
+    return () => observer.disconnect();
+  }, [mapMounted]);
 
   function mapCanvas() {
     return stage.current?.querySelector<HTMLElement>("canvas.maplibregl-canvas");
@@ -626,7 +662,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setResultsOnly(false);
     setFocus(undefined);
     setSelectedId(id);
-    requestAnimationFrame(() => detailsHeading.current?.focus());
+    setPlacePeek(!fromHistory);
+    requestAnimationFrame(() => (detailsHeading.current ?? panelHeading.current)?.focus({ preventScroll: true }));
   }
 
   function chooseRegion(ids: string[] | "all", fromList = false) {
@@ -782,7 +819,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   function resetPeriod() {
     playback?.reset();
     setEra(undefined);
-    setFacets(previous => previous.routeId ? { ...previous, routeId: undefined } : previous);
+    setFacets(previous => ({ ...previous, routeId: undefined, period: undefined }));
     setAnchor(undefined);
     resetMapFocus();
   }
@@ -906,6 +943,14 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setDiscoveryFocus(undefined);
     openDiscovery(scopeForTarget[target.kind], false);
     selectLinkedTarget(target);
+    if (target.kind === "place") {
+      const site = records.find(record => record.id === target.id);
+      if (site?.geometry && timeline?.locations.includes(site)) {
+        const points = site.geometry.type === "Point" ? [site.geometry.coordinates] : site.geometry.coordinates[0];
+        setDiscoveryFocus({ points });
+      }
+      setPlacePeek(true);
+    }
   }
 
   const currentTarget: DiscoveryTarget | undefined = selectedRegion ? { kind: periodDetail ? "period" : "region", id: selectedRegion.record.id }
@@ -953,7 +998,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   }
 
   const toolbar = <div className="atlas-toolbar">
-    <div className="atlas-title"><h1 id="map-title">{atlas?.title.ar ?? "معاينة الخريطة"}</h1>
+    <div className="atlas-title"><h1 id="map-title">{atlas?.title.ar ?? "الأطلس التاريخي"}</h1>
       {atlas && <p className="map-location-alt" dir="ltr" lang="en">{atlas.title.en}</p>}
     </div>
     <div className="atlas-tools" role="group" aria-label="أدوات الأطلس">
@@ -968,15 +1013,19 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       <button type="button" className="map-action atlas-search" disabled={!dataset}
         aria-label="البحث في الأطلس"
         aria-expanded={panel === "discovery"} aria-controls={panel === "discovery" ? panelId : undefined}
-        onClick={event => togglePanel("discovery", event)}>
+        onClick={event => {
+          if (!browsingDetails) { togglePanel("discovery", event); return; }
+          if (panel !== "discovery") togglePanel("discovery", event);
+          switchDiscoveryPane(true);
+        }}>
         <Search aria-hidden="true" /><span>البحث في الأطلس</span>
       </button>
       <button type="button" className="map-action atlas-period" disabled={!dataset}
-        aria-label={"الخط الزمني والأقاليم · " + ([eraName, year && timelineYearText(year)].filter(Boolean).join(" · ") || "عرض بلا تاريخ")}
+        aria-label={"الخط الزمني والأقاليم · " + ([activePeriod?.label, eraName, year && timelineYearText(year)].filter(Boolean).join(" · ") || "عرض بلا تاريخ")}
         aria-expanded={panel === "period"} aria-controls={panel === "period" ? panelId : undefined}
         onClick={event => togglePanel("period", event)}>
-        <Calendar aria-hidden="true" /><span>{eraName && <bdi>{eraName}</bdi>}{eraName && year && " · "}
-        {year && <bdi>{timelineYearText(year)}</bdi>}{!eraName && !year && "عرض بلا تاريخ"}</span>
+        <Calendar aria-hidden="true" /><span>{activePeriod?.label ?? eraName ??
+          (year ? timelineYearText(year) : "كل الحقب")}</span>
       </button>
       <button type="button" className="map-action atlas-settings" disabled={dataset === undefined}
         aria-label="إعدادات الخريطة" title="إعدادات الخريطة"
@@ -995,16 +1044,20 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     }}>إعادة تحميل السجلات</button>
   </div>;
 
-  function layout({ viewport, status, settings, locationDirectory, locationChoices, clearLocationChoices }:
+  function layout({ viewport, status, settings, overview, locationDirectory, locationChoices, clearLocationChoices }:
     Pick<MapLayoutParts, "viewport"> & Partial<Omit<MapLayoutParts, "viewport">>) {
     const inChoices = scope === "locations" && !!locationChoices;
     const details = browsingDetails || (scope === "regions" && !!regionChoices) || inChoices;
+    const peek = panel === "discovery" && !!selected && !selectedRegion && !citation && !resultsOnly && placePeek;
     return <>
-      {toolbar}
       <div className="atlas-stage" ref={stage}>
+        {toolbar}
         {viewport}
+        {overview && <div className="atlas-overview">{overview}</div>}
         <div className="atlas-map-status">{snapshotError}{status}</div>
-        <section className="atlas-panel studio-panel" id={panelId} aria-labelledby={panelId + "-title"} hidden={!panel}
+        <section className="atlas-panel studio-panel" ref={panelElement} id={panelId} aria-labelledby={panelId + "-title"} hidden={!panel}
+          data-place-peek={peek || undefined}
+          data-place-open={panel === "discovery" && !!selected && !selectedRegion && !resultsOnly || undefined}
           data-home-open={panel === "home" || undefined}
           data-guide-open={panel === "guide" || undefined}
           data-discovery-open={panel === "discovery" || undefined}
@@ -1012,11 +1065,26 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           data-story-open={panel === "story" || undefined}
           data-history-open={panel === "discovery" && !!(selected || selectedRegion || eventSelected) || undefined}>
           <header className="atlas-panel-header">
-            <h2 id={panelId + "-title"} ref={panelHeading} tabIndex={-1}>{panel === "guide" ? guideStep?.title : panel && panelTitles[panel]}</h2>
-            <button className="map-action studio-button-icon" type="button" onClick={closePanel} aria-label="إغلاق اللوحة" title="إغلاق اللوحة">
+            {peek && selected && <LocationSymbol category={selected.featureType} />}
+            <div className="atlas-panel-title">
+              <h2 id={panelId + "-title"} ref={panelHeading} tabIndex={-1}>{peek ? selectedHistoricalName?.name.ar :
+                panel === "guide" ? guideStep?.title : panel && panelTitles[panel]}</h2>
+              {peek && selected && <small>{categoryName(selected.featureType)} · {selected.geometry ?
+                `دقة الموضع: ${locationAccuracy[selected.accuracy]}` : "بلا إحداثيات تاريخية"}</small>}
+            </div>
+            <button className="map-action studio-button-icon" type="button" onClick={peek ? close : closePanel} aria-label="إغلاق اللوحة" title="إغلاق اللوحة">
               <X aria-hidden="true" />
             </button>
           </header>
+          {peek && selected && <div className="atlas-peek-actions">
+            <button type="button" className="map-action studio-button-primary" data-discovery-focus="place-expand" onClick={() => {
+              setPlacePeek(false);
+              requestAnimationFrame(() => detailsHeading.current?.focus({ preventScroll: true }));
+            }}>التفاصيل</button>
+            {selected.citationIds[0] && <button type="button" className="map-action" data-discovery-focus="place-evidence"
+              onClick={() => openCitation(selected.citationIds[0])}>الشواهد</button>}
+            <button type="button" className="map-action" onClick={() => switchDiscoveryPane(true)}>نتائج البحث</button>
+          </div>}
           {panel === "home" && <div className="atlas-panel-scroll atlas-home">
             <p>تتبّع صلات الأشخاص والأماكن والأحداث وافتح شواهدها.</p>
             {dataset?.schemaVersion === 7 && <HomeFeatures items={featured} dataset={dataset}
@@ -1073,7 +1141,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
             <p role="status">خطوة الاستكشاف غير متاحة في النسخة الحالية.</p>
             <button type="button" className="map-action" onClick={() => setPanel("home")}>العودة إلى مختارات الأطلس</button>
           </div>}
-          {discoveryUsed && <div className="atlas-discovery" hidden={panel !== "discovery"}>
+          {discoveryUsed && <div className="atlas-discovery" hidden={panel !== "discovery" || peek}>
             {details && <div className="atlas-discovery-panes" role="group" aria-label="عرض السجلات والخريطة">
               <button type="button" className="map-action" aria-label={resultsOnly ? "عرض التفاصيل" : "نتائج البحث"}
                 onClick={() => switchDiscoveryPane(!resultsOnly)}>
@@ -1152,6 +1220,10 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                   onChoose={chooseHistory} timeline={relatedTimeline} /></Suspense>}
               </RegionDetails></Suspense>}
               {dataset && selected && !selectedRegion && <Suspense fallback={detailsLoading}><LocationDetails record={selected} dataset={dataset} heading={mountDetailsHeading} onClose={close}
+                displayName={selectedHistoricalName?.selected ? { label: selectedHistoricalName.name.ar,
+                  approximate: approximateHistoricalName(selectedHistoricalName.selected) } : undefined}
+                artwork={selectedArtwork} allowImages={publication?.offline !== true}
+                onCollapse={() => { setPlacePeek(true); requestAnimationFrame(() => panelHeading.current?.focus({ preventScroll: true })); }}
                 onFocus={geometry && locatable && selectedLocationInView ? () => {
                   setFocus({ kind: "historical", geometry });
                   showOnMap();
@@ -1180,6 +1252,16 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           </div>}
           <div className="atlas-panel-scroll" hidden={panel !== "period"}>
             {dataset && <div className="map-region-form map-timeline-controls">
+              <fieldset className="atlas-period-choices">
+                <legend>الحقب التاريخية</legend>
+                {[{ id: undefined, label: "كل الحقب" }, ...discoveryPeriods].map(item => <button type="button"
+                  key={item.id ?? "all"} className="map-action" aria-pressed={facets.period === item.id}
+                  onClick={() => {
+                    playback?.reset();
+                    setFacets(previous => ({ ...previous, period: item.id }));
+                    resetMapFocus();
+                  }}>{item.label}</button>)}
+              </fieldset>
               <TimelineControls calendar={calendar} year={year} bounds={bounds} projected={!!year && anchor?.calendar !== calendar}
                 mode={mode} facets={facets} categories={categories}
                 eraControl={<label>العصر
@@ -1204,7 +1286,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
             </div>}
             {timeline && <section className="atlas-period-results" aria-label="نتائج الفترة">
               <p className="map-region-status" role="status">
-                {year ? <bdi>{timelineYearText(year)}</bdi> : eraName ? <bdi>{eraName}</bdi> : "عرض بلا تاريخ"}
+                {activePeriod?.label ?? (year ? timelineYearText(year) : eraName ?? "عرض بلا تاريخ")}
                 {" · "}الأحداث {timeline.events.length} · المسارات {mapRoutes.length} · المواقع {timeline.locations.length} · الأقاليم {matches.length}
               </p>
               <RegionPeriodNotes matches={matches} filters={filters} showPeriod={false} />
@@ -1216,6 +1298,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           </div>
           <div className="atlas-panel-scroll" hidden={panel !== "settings"}>
             {settings}
+            {dataset && <button type="button" className="map-action" onClick={event => togglePanel("unlocated", event)}>
+              مواقع بلا إحداثيات</button>}
             {dataset && <label className="atlas-region-language">لغة الأقاليم
               <select value={regionLanguage} onChange={event => setRegionLanguage(event.target.value === "en" ? "en" : "ar")}>
                 <option value="ar">العربية</option><option value="en">English</option>
@@ -1223,6 +1307,11 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
             </label>}
             {prepareOffline && <Suspense><OfflineMapStatus /></Suspense>}
           </div>
+          {panel === "unlocated" && <div className="atlas-panel-scroll">
+            <p>يمكن قراءة شواهد هذه المواقع وتشابكاتها التاريخية.</p>
+            <Suspense fallback={detailsLoading}><LocationList records={records.filter(record => !record.geometry)}
+              aliases={dataset?.collections["location-names"]} language="ar" onChoose={id => choose(id, true)} /></Suspense>
+          </div>}
           {panel === "journey" && playback && <div className="atlas-panel-scroll">
             <JourneyControls playback={playback} {...journeyProps} optionsOnly />
           </div>}
@@ -1259,7 +1348,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           (directory.current?.querySelector<HTMLInputElement>('input[type="search"]') ?? panelHeading.current)?.focus({ preventScroll: true });
         }),
       }}
-      locationControl={{ active: false, records: timeline?.locations ?? noLocations, directoryRecords: directoryLocations, categoryRecords: records, styles: settings?.locationAppearance,
+      locationControl={{ active: false, records: mapLocations, directoryRecords: directoryLocations, categoryRecords: records, styles: settings?.locationAppearance,
         aliases: dataset?.collections["location-names"], selectedId: selectedLocationInView ? selectedId : guidePlace?.id,
         highlightedIds: placeHighlights, focus, onChoose: id => choose(id) }}
       regionControl={{ ...regionData, focus: regionFocus, language: regionLanguage, onChoose: ids => chooseRegion(ids) }}

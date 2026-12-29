@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأطلس التاريخي · مراجعة التصميم</title>
+<link rel="stylesheet" href="proposal.css">
+<script src="proposal.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span id="brand-icon" aria-hidden="true"></span><span>مستكشف التاريخ الإسلامي</span></div>
+  <nav aria-label="مشاهد المقترح">
+    <button id="atlas-tab" type="button" aria-pressed="true">الأطلس</button>
+    <button id="admin-tab" type="button" aria-pressed="false">الاستوديو</button>
+  </nav>
+</header>
+<main id="workspace">
+  <section class="atlas" aria-label="الأطلس التاريخي">
+    <div id="terrain" aria-hidden="true"></div>
+    <div id="map-points" aria-label="المواقع على الخريطة"></div>
+    <h1 class="atlas-heading">الأطلس التاريخي</h1>
+    <div id="map-tools" class="map-tools" aria-label="أدوات الأطلس">
+      <button type="button" class="search" data-panel="search"><span data-icon="search"></span>ابحث عن مكان أو حدث</button>
+      <button type="button" class="period" data-panel="period"><span data-icon="calendar"></span><span id="period-label">كل الحقب</span></button>
+    </div>
+    <div id="map-actions" class="map-actions" aria-label="التحكم بالخريطة">
+      <button type="button" data-panel="layers" aria-label="طبقات الخريطة"><span data-icon="layers"></span></button>
+      <div class="zoom">
+        <button type="button" id="zoom-in" aria-label="تكبير"><span data-icon="plus"></span></button>
+        <button type="button" id="zoom-out" aria-label="تصغير"><span data-icon="minus"></span></button>
+      </div>
+      <button type="button" id="fit" aria-label="عرض الحجاز"><span data-icon="fit"></span></button>
+    </div>
+    <div id="atlas-notice" role="status" hidden></div>
+    <div class="map-credits"><a href="https://www.naturalearthdata.com/about/terms-of-use/" dir="ltr">Made with Natural Earth</a></div>
+    <aside id="public-panel" class="panel" aria-label="بيانات الأطلس" hidden></aside>
+    <div id="map-admin" class="map-admin" hidden></div>
+  </section>
+  <aside id="admin-panel" class="admin-panel" aria-label="محرر المواقع" hidden></aside>
+</main>
+</body>
+</html>

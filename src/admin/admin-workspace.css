@@ -124,6 +124,43 @@
 .admin-field textarea { min-block-size: 4rem; resize: vertical; }
 .admin-location-map-actions { margin-block-end: .55rem; }
 .admin-location-map-actions > button { justify-self: start; }
+.admin-location-map-actions[data-atlas-location-capture] {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-line);
+  border-radius: var(--studio-radius-panel);
+  padding: clamp(.5rem, 2vw, 1rem);
+}
+.admin-atlas-capture-title h3, .admin-atlas-capture-title p, .admin-atlas-marker p, .admin-atlas-media p { margin: 0; }
+.admin-atlas-capture-delta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.admin-atlas-capture-delta bdi { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.admin-atlas-marker { display: flex; align-items: center; gap: .5rem; }
+.admin-atlas-media { display: grid; gap: .25rem; padding: .5rem; border-block-start: 1px solid var(--studio-line); }
+
+@media (max-width: 959px) {
+  .admin-workspace[data-atlas-capture] { padding-block: .25rem 0; }
+  .admin-workspace[data-atlas-capture] > :is(.admin-toolbar, .admin-context-actions, .admin-pending-editors) { display: none; }
+  .admin-workspace[data-atlas-capture] .admin-map { position: relative; }
+  .admin-workspace[data-atlas-capture] .admin-map .map-viewport {
+    block-size: max(23rem, calc(100dvh - 8rem));
+  }
+  .admin-workspace[data-atlas-capture] .admin-map > :is(.map-feedback, .coordinates-bar) { display: none; }
+  .admin-workspace[data-atlas-capture] .admin-map > [data-atlas-location-capture] {
+    position: absolute;
+    z-index: 3;
+    inset-inline: .35rem;
+    inset-block-end: .35rem;
+    max-block-size: 46%;
+    margin: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--studio-shadow-dialog);
+  }
+  .admin-workspace[data-atlas-capture] .admin-map-controls {
+    flex-wrap: nowrap;
+    align-items: start;
+  }
+  .admin-workspace[data-atlas-capture] .admin-map-controls .map-layer-controls { display: none; }
+}
 .admin-field input[type="range"] { padding-inline: .2rem; min-block-size: var(--studio-target); }
 .admin-field input[type="color"] { width: 4.5rem; }
 .admin-filters { align-items: end; }

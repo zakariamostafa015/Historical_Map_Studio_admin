@@ -32,6 +32,7 @@ export function HistoricalEvidence({ ids, dataset, exact = false, compact = fals
     return <li key={citation.id}>
       {href ? <a href={href} rel="noreferrer" target="_blank"><bdi>{title}</bdi></a> : <bdi>{title}</bdi>}
       {" · "}<bdi>{citation.locator.value}</bdi>
+      {exact && source?.edition && <p className="map-location-alt" dir="auto">{source.edition}</p>}
       {!compact && (exact || title !== citation.claim.ar) && <p dir="auto">{citation.claim.ar}</p>}
       {exact && citation.claim.en && <p lang="en" dir="ltr">{citation.claim.en}</p>}
       {exact && citation.quote && <blockquote dir="auto">{citation.quote}</blockquote>}

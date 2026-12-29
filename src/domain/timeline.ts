@@ -1,5 +1,6 @@
 import type { HistoricalDate } from "./data-values";
 import { historicalDateYears, type HistoricalCalendar, type HistoricalYear, type HistoricalYearSpan } from "./historical-year";
+import { dateInPeriod, discoveryPeriods, type DiscoveryPeriod } from "./historical-period";
 import { historyLinks } from "./history-links";
 import { matchingRegions, regionEraKey, type RegionFilters } from "./regions";
 import { routeIndex, routeLegs, type Route } from "./routes";
@@ -7,6 +8,7 @@ import type { StudioDataset, StudioRecord } from "./studio-data";
 
 export type TimelineMode = StudioRecord<"settings">["timelineMode"];
 export type TimelineFilters = RegionFilters & {
+  period?: DiscoveryPeriod;
   personId?: string;
   personIds?: readonly string[];
   sharedEventsOnly?: boolean;
@@ -65,6 +67,7 @@ export function timelineBounds(dates: HistoricalDate[], calendar: HistoricalCale
 export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters: TimelineFilters, mode: TimelineMode, calendar: HistoricalCalendar) {
   const { collections, links, routes, stopsByRoute, stopEventIds, relatedDatedPlaceIds } = index;
   const { era, year, personId, personIds, sharedEventsOnly, category, routeConfidence, routeId } = filters;
+  const period = discoveryPeriods.find(candidate => candidate.id === filters.period);
   const selectedPeople = personIds ? new Set(personIds) : personId ? new Set([personId]) : undefined;
   const matchesPerson = (id: string) => !selectedPeople || selectedPeople.has(id);
   const sharedPeople = sharedEventsOnly ? selectedPeople ?? new Set(links.people.keys()) : undefined;
@@ -78,12 +81,13 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
   }
   const eraRegions = era ? new Set(collections.regions.filter(region => regionEraKey(region.era) === era).map(region => region.id)) : undefined;
   const matchesEra = (ids?: string[]) => !eraRegions || !!ids?.some(id => eraRegions.has(id));
+  const inPeriod = (date?: HistoricalDate) => !period || dateInPeriod(date, period);
   const timeOf = (date?: HistoricalDate) => timelineTiming(date, year, mode, calendar);
 
   function entries<T extends { id: string; date: HistoricalDate }>(records: T[], matches: (record: T) => boolean): TimelineEntry<T>[] {
     const seen = new Set<string>();
     return records.flatMap(record => {
-      if (seen.has(record.id) || !matches(record)) return [];
+      if (seen.has(record.id) || !inPeriod(record.date) || !matches(record)) return [];
       seen.add(record.id);
       const time = timeOf(record.date);
       return time ? [{ record, ...time }] : [];
@@ -118,13 +122,15 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
   const locations = collections.locations.filter(record => {
     const time = timeOf(record.validDuring);
     if (restrictPlaces && !contextPlaces.has(record.id)) return false;
+    if (period && !inPeriod(record.validDuring) && !contextPlaces.has(record.id)) return false;
     if (!year) return true;
     return time?.time === "undated" ? contextPlaces.has(record.id) : !!time;
   });
   const undatedLocations = collections.locations.filter(record => !knownDate(record.validDuring) && !relatedDatedPlaceIds.has(record.id) &&
     (!restrictPlaces || undatedContextPlaces.has(record.id)));
   const undatedRegions = collections.regions.filter(record => !knownDate(record.validDuring) && (!eraRegions || eraRegions.has(record.id)));
-  const regions = matchingRegions(year ? collections.regions.filter(record => knownDate(record.validDuring)) : collections.regions, filters);
+  const regions = matchingRegions(collections.regions.filter(record => inPeriod(record.validDuring) &&
+    (!year || knownDate(record.validDuring))), filters);
   return {
     events: events.filter(entry => entry.time !== "undated"),
     undatedEvents: events.filter(entry => entry.time === "undated"),

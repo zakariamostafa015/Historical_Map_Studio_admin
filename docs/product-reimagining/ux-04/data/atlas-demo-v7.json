@@ -1,0 +1,4873 @@
+{
+  "schemaVersion": 7,
+  "collections": {
+    "characters": [
+      {
+        "aliases": [
+          {
+            "ar": "ابن أبي قحافة"
+          }
+        ],
+        "citationIds": [
+          "sira-thawr",
+          "tabari-saqifa",
+          "tabari-yamama"
+        ],
+        "color": "#835d24",
+        "createdAt": "2026-11-29T13:42:43.205Z",
+        "editorialStatus": "draft",
+        "id": "abu-bakr-al-siddiq",
+        "name": {
+          "ar": "أبو بكر الصديق",
+          "en": "Abu Bakr al-Siddiq"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "biography": {
+          "ar": "تذكره السيرة رفيقًا للنبي ﷺ في الهجرة، ويرد اسمه في أخبار السقيفة واليمامة عند الطبري."
+        },
+        "biographyCitationIds": [
+          "sira-thawr",
+          "tabari-saqifa",
+          "tabari-yamama"
+        ]
+      },
+      {
+        "aliases": [
+          {
+            "ar": "ذات النطاقين"
+          }
+        ],
+        "citationIds": [
+          "sira-asma"
+        ],
+        "color": "#794b5b",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "asma-bint-abi-bakr",
+        "name": {
+          "ar": "أسماء بنت أبي بكر",
+          "en": "Asma bint Abi Bakr"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "biography": {
+          "ar": "تظهر أسماء في خبر إعداد زاد الهجرة. وتنقل السيرة تفسير لقب ذات النطاقين."
+        },
+        "biographyCitationIds": [
+          "sira-asma"
+        ]
+      },
+      {
+        "aliases": [
+          {
+            "ar": "محمد بن عبد الله"
+          }
+        ],
+        "citationIds": [
+          "sira-hira",
+          "sira-thawr",
+          "sira-medina",
+          "sira-badr"
+        ],
+        "color": "#286851",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "prophet-muhammad",
+        "name": {
+          "ar": "النبي محمد ﷺ",
+          "en": "Prophet Muhammad"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "biography": {
+          "ar": "ينقل ابن هشام خبر بدء الوحي بحراء وهجرة النبي ﷺ إلى المدينة، ويورد خبر بدر الكبرى."
+        },
+        "biographyCitationIds": [
+          "sira-hira",
+          "sira-thawr",
+          "sira-medina",
+          "sira-badr"
+        ]
+      },
+      {
+        "aliases": [
+          {
+            "ar": "عثمان"
+          }
+        ],
+        "citationIds": [
+          "sira-abyssinia",
+          "tabari-uthman-siege",
+          "tabari-uthman"
+        ],
+        "color": "#276684",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "uthman-ibn-affan",
+        "name": {
+          "ar": "عثمان بن عفان",
+          "en": "Uthman ibn Affan"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "biography": {
+          "ar": "يسمي ابن هشام عثمان في الهجرة إلى الحبشة. يجمع الطبري روايات عن حصاره ومقتله."
+        },
+        "biographyCitationIds": [
+          "sira-abyssinia",
+          "tabari-uthman-siege",
+          "tabari-uthman"
+        ]
+      },
+      {
+        "id": "khadija-bint-khuwaylid",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hira"
+        ],
+        "name": {
+          "ar": "خديجة بنت خويلد",
+          "en": "Khadija bint Khuwaylid"
+        },
+        "color": "#6b4961",
+        "aliases": [
+          {
+            "ar": "خديجة"
+          }
+        ],
+        "biography": {
+          "ar": "يروي ابن هشام رجوع النبي ﷺ إلى خديجة في سياق خبر بدء الوحي."
+        },
+        "biographyCitationIds": [
+          "sira-hira"
+        ]
+      },
+      {
+        "id": "ruqayya-bint-muhammad",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "name": {
+          "ar": "رقية بنت محمد",
+          "en": "Ruqayya bint Muhammad"
+        },
+        "color": "#3f6e6a",
+        "aliases": [],
+        "biography": {
+          "ar": "يسميها ابن هشام ابنة النبي ﷺ وزوجة عثمان في قائمة من هاجروا إلى الحبشة."
+        },
+        "biographyCitationIds": [
+          "sira-abyssinia"
+        ]
+      },
+      {
+        "id": "umar-ibn-al-khattab",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa",
+          "tabari-jerusalem",
+          "tabari-qadisiyya"
+        ],
+        "name": {
+          "ar": "عمر بن الخطاب",
+          "en": "Umar ibn al-Khattab"
+        },
+        "color": "#386c43",
+        "aliases": [
+          {
+            "ar": "عمر"
+          }
+        ],
+        "biography": {
+          "ar": "يذكر الطبري حضور عمر في خبر السقيفة، ويروي عنه أخبارًا في سياق إيلياء والقادسية."
+        },
+        "biographyCitationIds": [
+          "tabari-saqifa",
+          "tabari-jerusalem",
+          "tabari-qadisiyya"
+        ]
+      },
+      {
+        "id": "ali-ibn-abi-talib",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-basra",
+          "tabari-kufa-mission",
+          "tabari-ali-death"
+        ],
+        "name": {
+          "ar": "علي بن أبي طالب",
+          "en": "Ali ibn Abi Talib"
+        },
+        "color": "#665090",
+        "aliases": [
+          {
+            "ar": "علي"
+          }
+        ],
+        "biography": {
+          "ar": "يروي الطبري مسيره نحو البصرة وبعثه إلى أهل الكوفة، ويورد خبر مقتله في حوادث سنة أربعين."
+        },
+        "biographyCitationIds": [
+          "tabari-basra",
+          "tabari-kufa-mission",
+          "tabari-ali-death"
+        ]
+      },
+      {
+        "id": "hasan-ibn-ali",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-mission"
+        ],
+        "name": {
+          "ar": "الحسن بن علي",
+          "en": "Hasan ibn Ali"
+        },
+        "color": "#397080",
+        "aliases": [],
+        "biography": {
+          "ar": "يذكر الطبري الحسن ابنًا لعلي في خبر البعث إلى أهل الكوفة."
+        },
+        "biographyCitationIds": [
+          "tabari-kufa-mission"
+        ]
+      },
+      {
+        "id": "saad-ibn-ubada",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "name": {
+          "ar": "سعد بن عبادة",
+          "en": "Sa'd ibn Ubada"
+        },
+        "color": "#6b6730",
+        "aliases": [],
+        "biography": {
+          "ar": "ينقل الطبري ذكر سعد بن عبادة في خبر اجتماع الأنصار في السقيفة."
+        },
+        "biographyCitationIds": [
+          "tabari-saqifa"
+        ]
+      },
+      {
+        "id": "amr-ibn-al-as",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-alexandria"
+        ],
+        "name": {
+          "ar": "عمرو بن العاص",
+          "en": "Amr ibn al-As"
+        },
+        "color": "#586746",
+        "aliases": [],
+        "biography": {
+          "ar": "يذكره الطبري في الرواية المنقولة عن الواقدي في خبر الإسكندرية."
+        },
+        "biographyCitationIds": [
+          "tabari-alexandria"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "claim": {
+          "ar": "مرجع لنقطة بلدة بدر الحديثة.",
+          "en": "Modern town reference for Badr."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "evidence-badr-modern-point",
+        "locator": {
+          "kind": "archive-id",
+          "value": "geonames-107744"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "sourceId": "gazetteer-geonames",
+        "updatedAt": "2026-11-30T09:36:18.735Z",
+        "url": "https://www.geonames.org/107744/badr-hunayn.html"
+      },
+      {
+        "claim": {
+          "ar": "نقطة الكعبة الحالية مرجع تقريبي لعرض مكة.",
+          "en": "The present Kaaba is an approximate map anchor for Mecca."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "evidence-mecca-map-anchor",
+        "locator": {
+          "kind": "section",
+          "value": "Q16348080, coordinate location (P625)"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "sourceId": "source-wikidata-landmarks",
+        "updatedAt": "2026-11-30T09:36:18.735Z",
+        "url": "https://www.wikidata.org/wiki/Q16348080"
+      },
+      {
+        "claim": {
+          "ar": "نقطة المسجد النبوي الحالي مرجع تقريبي لعرض المدينة.",
+          "en": "The present Prophet’s Mosque is an approximate map anchor for Medina."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "evidence-medina-map-anchor",
+        "locator": {
+          "kind": "section",
+          "value": "Q486080, coordinate location (P625)"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "sourceId": "source-wikidata-landmarks",
+        "updatedAt": "2026-11-30T09:36:18.735Z",
+        "url": "https://www.wikidata.org/wiki/Q486080"
+      },
+      {
+        "claim": {
+          "ar": "يشير الإحداثي إلى مسجد قباء الحالي.",
+          "en": "The coordinate identifies the present Quba Mosque."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "evidence-quba-modern-point",
+        "locator": {
+          "kind": "section",
+          "value": "Q276569, coordinate location (P625)"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "sourceId": "source-wikidata-landmarks",
+        "updatedAt": "2026-11-30T09:36:18.735Z",
+        "url": "https://www.wikidata.org/wiki/Q276569"
+      },
+      {
+        "claim": {
+          "ar": "يحدد السجل موضع غار ثور المعاصر.",
+          "en": "The item supplies a modern point for the Cave of Thawr."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "evidence-thawr-modern-point",
+        "locator": {
+          "kind": "section",
+          "value": "Q6025084, coordinate location (P625)"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "sourceId": "source-wikidata-landmarks",
+        "updatedAt": "2026-11-30T09:36:18.735Z",
+        "url": "https://www.wikidata.org/wiki/Q6025084"
+      },
+      {
+        "claim": {
+          "ar": "يشير الإحداثي إلى جبل أحد.",
+          "en": "The coordinate identifies Mount Uhud."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "evidence-uhud-modern-point",
+        "locator": {
+          "kind": "section",
+          "value": "Q1436040, coordinate location (P625)"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "sourceId": "source-wikidata-landmarks",
+        "updatedAt": "2026-11-30T09:36:18.735Z",
+        "url": "https://www.wikidata.org/wiki/Q1436040"
+      },
+      {
+        "claim": {
+          "ar": "النقطة المرجعية الحديثة: مكة"
+        },
+        "createdAt": "2026-11-24T11:10:25.680Z",
+        "editorialStatus": "draft",
+        "id": "gazetteer-reference-geonames-104515",
+        "locator": {
+          "kind": "archive-id",
+          "value": "geonames-104515"
+        },
+        "notes": "نقطة مرجعية للمدينة الحديثة؛ دقة الموضع غير محددة في المصدر.",
+        "revision": 3,
+        "schemaVersion": 1,
+        "sourceId": "gazetteer-geonames",
+        "updatedAt": "2026-11-24T11:10:25.680Z",
+        "url": "https://www.geonames.org/104515/makkah.html"
+      },
+      {
+        "claim": {
+          "ar": "النقطة المرجعية الحديثة: المدينة المنورة"
+        },
+        "createdAt": "2026-11-24T14:02:06.737Z",
+        "editorialStatus": "draft",
+        "id": "gazetteer-reference-geonames-109223",
+        "locator": {
+          "kind": "archive-id",
+          "value": "geonames-109223"
+        },
+        "notes": "نقطة مرجعية للمدينة الحديثة؛ دقة الموضع غير محددة في المصدر.",
+        "revision": 5,
+        "schemaVersion": 1,
+        "sourceId": "gazetteer-geonames",
+        "updatedAt": "2026-11-24T14:02:06.737Z",
+        "url": "https://www.geonames.org/109223/madinah.html"
+      },
+      {
+        "claim": {
+          "ar": "مصدر تضاريس الخريطة التاريخية",
+          "en": "Source raster for the verified regional Historical tiles"
+        },
+        "createdAt": "2026-11-23T11:39:13Z",
+        "editorialStatus": "published",
+        "id": "natural-earth-raster",
+        "locator": {
+          "kind": "section",
+          "value": "Natural Earth II with Shaded Relief, Water, and Drainages — large size"
+        },
+        "revision": 1,
+        "schemaVersion": 1,
+        "sourceId": "natural-earth",
+        "updatedAt": "2026-11-23T11:39:13Z"
+      },
+      {
+        "claim": {
+          "ar": "خدمة بلاطات الخريطة المرجعية",
+          "en": "Usage policy for the Standard Reference tile service"
+        },
+        "createdAt": "2026-11-23T11:39:13Z",
+        "editorialStatus": "published",
+        "id": "osm-standard-tiles",
+        "locator": {
+          "kind": "url",
+          "value": "https://operations.osmfoundation.org/policies/tiles/"
+        },
+        "revision": 1,
+        "schemaVersion": 1,
+        "sourceId": "openstreetmap",
+        "updatedAt": "2026-11-23T11:39:13Z"
+      },
+      {
+        "id": "quran-badr",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "quran-arabic-digital",
+        "claim": {
+          "ar": "تذكر الآية بدرًا بالاسم."
+        },
+        "locator": {
+          "kind": "section",
+          "value": "3/123"
+        },
+        "url": "https://quran.com/3/123"
+      },
+      {
+        "id": "quran-cave",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "quran-arabic-digital",
+        "claim": {
+          "ar": "تذكر الآية الغار والرفيق دون تسمية الموضع أو إيراد إحداثيات."
+        },
+        "locator": {
+          "kind": "section",
+          "value": "9/40"
+        },
+        "url": "https://quran.com/9/40"
+      },
+      {
+        "id": "sira-hira",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "ينقل ابن هشام خبر بدء الوحي في حراء ورجوع النبي ﷺ إلى خديجة."
+        },
+        "locator": {
+          "kind": "section",
+          "value": "ابتداء الوحي، الخزانة، الصفحة الرقمية ١٠٥"
+        },
+        "url": "https://khzanah.com/books/23833?pageIndex=105"
+      },
+      {
+        "id": "sira-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يروي ابن هشام خروج جماعة إلى أرض الحبشة، ويسمي عثمان ورقية زوجته وابنة النبي ﷺ."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ١، ص ٣٢١–٣٢٢ · أول الهجرة"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/344-1"
+      },
+      {
+        "id": "sira-thawr",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "ينقل ابن هشام خبر خروج النبي ﷺ وأبي بكر من مكة إلى غار ثور."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ١، ص ٤٨٥–٤٨٦ · غار ثور"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+      },
+      {
+        "id": "sira-asma",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يذكر ابن هشام أسماء بنت أبي بكر في خبر إعداد زاد الهجرة."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ١، ص ٤٨٦–٤٨٨ · زاد الرحلة"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+      },
+      {
+        "id": "sira-quba",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يروي ابن هشام قدوم النبي ﷺ وأبي بكر إلى قباء."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ١، ص ٤٩٢–٤٩٤ · قدوم قباء"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+      },
+      {
+        "id": "sira-medina",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يروي ابن هشام خروج النبي ﷺ من قباء إلى المدينة بعد الإقامة فيها."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ١، ص ٤٩٤–٤٩٥ · الخروج إلى المدينة"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+      },
+      {
+        "id": "sira-badr",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "تورد السيرة خبر استنفار النبي ﷺ أصحابه في سياق بدر الكبرى."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ١، ص ٦٠٦–٦٠٧ · غزوة بدر الكبرى"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/629-1"
+      },
+      {
+        "id": "sira-uhud",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يورد ابن هشام رواية غزوة أحد وخروج النبي ﷺ إلى موضعها."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٢، ص ٦٠–٦٦ · غزوة أحد"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/797"
+      },
+      {
+        "id": "sira-trench",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يذكر ابن هشام حفر الخندق عند المدينة في خبر شوال سنة خمس."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٢، ص ٢١٤، ٢١٦ · تاريخ الغزوة وحفر الخندق"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/951"
+      },
+      {
+        "id": "sira-hudaybiyya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يورد ابن هشام خروج النبي ﷺ من المدينة وخبر الحديبية أواخر السنة السادسة."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٢، ص ٣٠٨–٣١٥ · أمر الحديبية"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/1045"
+      },
+      {
+        "id": "sira-khaybar",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يروي ابن هشام المسير إلى خيبر في المحرم سنة سبع."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٢، ص ٣٢٨–٣٣٦ · المسير إلى خيبر"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/1065"
+      },
+      {
+        "id": "sira-hijaz",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "ibn-hisham-saqqa-1955",
+        "claim": {
+          "ar": "يذكر النص الحجاز اسمًا جغرافيًا، دون وصف حدود الإقليم."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٢، ص ٦٠٨ · ذكر جملة الغزوات"
+        },
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham/1345-1"
+      },
+      {
+        "id": "tabari-saqifa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يروي الطبري اجتماع الأنصار في السقيفة، ومجيء أبي بكر وعمر، وذكر سعد بن عبادة."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٣، ص ٢١٨–٢١٩ · خبر السقيفة"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/1492"
+      },
+      {
+        "id": "tabari-yamama",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "ينقل الطبري ما يفيد صلة أبي بكر بتحركات في اليمامة. لا يحدد هذا المقطع موضع المعركة."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٣، ص ٣١٥ · خبر إرسال الأمر إلى اليمامة"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/1586"
+      },
+      {
+        "id": "tabari-jerusalem",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "ينقل الطبري خبرًا عن الصلح مع أهل إيلياء في عهد عمر."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٣، ص ٦٠٧–٦٠٩ · ذكر فتح بيت المقدس"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/1879",
+        "notes": "يتضمن الباب صيغًا متعددة للأحداث. لم يعتمد الأطلس نص العهد أو يومًا محددًا."
+      },
+      {
+        "id": "tabari-yarmuk",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يروي الطبري أخبار وقعة اليرموك ويوردها في سياق أحداث سنة ثلاث عشرة."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٣، ص ٣٩٤ وما بعدها · خبر اليرموك"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/1667",
+        "notes": "تأريخ التقرير ضمن الحولية لا يحسم الخلاف. العرض مرتبط بحدود انتقال الفترتين."
+      },
+      {
+        "id": "tabari-qadisiyya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يورد الطبري خبر التهيؤ للقادسية وتوجيهات منسوبة إلى عمر."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٣، ص ٤٧٧–٤٧٩ · ما هيّج أمر القادسية"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/1750"
+      },
+      {
+        "id": "tabari-kufa-founding",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يورد الطبري خبر الانتقال من المدائن واختطاط الكوفة في رواية سيف ضمن حوادث سنة سبع عشرة."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٤، ص ٤٠–٤١ · اختطاط الكوفة في رواية سيف"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/1931-1"
+      },
+      {
+        "id": "tabari-alexandria",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يذكر الطبري أقوالًا مختلفة في خبر الإسكندرية وتأريخه. يسمي الواقدي عمرو بن العاص في روايته."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٤، ص ٢٥٠ · أحداث سنة خمس وعشرين"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/2141"
+      },
+      {
+        "id": "tabari-sham",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يذكر الخبر الشام بوصفها سياقًا جغرافيًا للوقائع."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٣، ص ٦٠٥–٦٠٧ · فتح بيسان ووقعة أجنادين"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/1877"
+      },
+      {
+        "id": "tabari-uthman",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "ينقل الطبري روايات مختلفة في تاريخ مقتل عثمان، ومنها سنة خمس وثلاثين وأخرى سنة ست وثلاثين."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٤، ص ٤١٥–٤١٧ · وقت مقتل عثمان"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/2304"
+      },
+      {
+        "id": "tabari-uthman-siege",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يروي الطبري أخبارًا عن الصلاة في مسجد النبي ﷺ أثناء حصار عثمان."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٤، ص ٤٢٣ · مَن كان يصلي حين حصر عثمان"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/2312"
+      },
+      {
+        "id": "tabari-basra",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يفرد الطبري خبرًا لمسير علي نحو البصرة في سياق أحداث سنة ست وثلاثين."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٤، ص ٤٧٧–٤٨٧ · مسير علي نحو البصرة"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/2366"
+      },
+      {
+        "id": "tabari-kufa-mission",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يروي الطبري بعث علي ابنه الحسن وعمار بن ياسر إلى أهل الكوفة."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٤، ص ٤٩٩–٥٠٠ · بعث الحسن وعمار إلى الكوفة"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/2388"
+      },
+      {
+        "id": "tabari-ali-death",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يورد الطبري مقتل علي في حوادث ٤٠هـ، وينقل رواية تذكر الكوفة مع خلاف في اليوم والشهر."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٥، ص ١٤٣ · خبر مقتل علي"
+        },
+        "url": "https://usul.ai/ar/t/tarikh-al-tabari/2604"
+      },
+      {
+        "id": "atlas-geo-khaybar",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "gazetteer-geonames",
+        "claim": {
+          "ar": "إحداثيا الموضع المعاصر (طول، عرض): 39.28031, 25.71344"
+        },
+        "locator": {
+          "kind": "dataset-version",
+          "value": "GeoNames 104979"
+        },
+        "url": "https://www.geonames.org/104979/khaybar.html",
+        "notes": "مرجع جغرافي معاصر. العرض التاريخي تقريبٌ على مستوى البلدة."
+      },
+      {
+        "id": "atlas-geo-jerusalem",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "gazetteer-geonames",
+        "claim": {
+          "ar": "إحداثيا الموضع المعاصر (طول، عرض): 35.21633, 31.76904"
+        },
+        "locator": {
+          "kind": "dataset-version",
+          "value": "GeoNames 281184"
+        },
+        "url": "https://www.geonames.org/281184/jerusalem.html",
+        "notes": "مرجع جغرافي معاصر. العرض التاريخي تقريبٌ على مستوى البلدة."
+      },
+      {
+        "id": "atlas-geo-kufa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "gazetteer-geonames",
+        "claim": {
+          "ar": "إحداثيا الموضع المعاصر (طول، عرض): 44.44017, 32.05114"
+        },
+        "locator": {
+          "kind": "dataset-version",
+          "value": "GeoNames 99135"
+        },
+        "url": "https://www.geonames.org/99135/kufa.html",
+        "notes": "مرجع جغرافي معاصر. العرض التاريخي تقريبٌ على مستوى البلدة."
+      },
+      {
+        "id": "atlas-geo-alexandria",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "gazetteer-geonames",
+        "claim": {
+          "ar": "إحداثيا الموضع المعاصر (طول، عرض): 29.91582, 31.20176"
+        },
+        "locator": {
+          "kind": "dataset-version",
+          "value": "GeoNames 361058"
+        },
+        "url": "https://www.geonames.org/361058/alexandria.html",
+        "notes": "مرجع جغرافي معاصر. العرض التاريخي تقريبٌ على مستوى البلدة."
+      },
+      {
+        "id": "quran-yathrib",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "quran-arabic-digital",
+        "claim": {
+          "ar": "تورد الآية اسم يثرب في خطاب أثناء سياق الأحزاب."
+        },
+        "locator": {
+          "kind": "section",
+          "value": "33/13"
+        },
+        "url": "https://quran.com/33/13"
+      },
+      {
+        "id": "asset-badr-rights",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "asset-badr-mortel",
+        "claim": {
+          "ar": "يبيّن سجل الصورة الرخصة CC BY 2.0 وإسناد المصوّر ومراجعة رخصة Flickr سنة ٢٠٢٢."
+        },
+        "locator": {
+          "kind": "section",
+          "value": "Commons oldid 962450860 · Licensing"
+        },
+        "url": "https://commons.wikimedia.org/w/index.php?title=File:General_view_of_the_battlefield_and_burial_ground_of_Badr,_Saudi_Arabia,_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_(4).jpg&oldid=962450860"
+      }
+    ],
+    "editorial-reviews": [],
+    "event-locations": [
+      {
+        "citationIds": [
+          "quran-badr"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-battle-of-badr",
+        "id": "site-battle-of-badr-badr",
+        "locationId": "location-badr",
+        "revision": 49,
+        "role": "site",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-uhud"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-battle-of-uhud",
+        "id": "site-battle-of-uhud-uhud",
+        "locationId": "location-mount-uhud",
+        "revision": 49,
+        "role": "site",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "site-hijrah-to-medina-mecca",
+        "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+        "revision": 49,
+        "role": "origin",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-medina"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "site-hijrah-to-medina-medina",
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "revision": 49,
+        "role": "destination",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-quba"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "site-hijrah-to-medina-quba",
+        "locationId": "location-quba",
+        "revision": 49,
+        "role": "stop",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "site-hijrah-to-medina-thawr",
+        "locationId": "location-thawr-cave",
+        "revision": 49,
+        "role": "stop",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "id": "site-first-revelation-location-hira-cave",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hira"
+        ],
+        "eventId": "event-first-revelation",
+        "locationId": "location-hira-cave",
+        "role": "site",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-abyssinia-location-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "eventId": "event-abyssinia",
+        "locationId": "location-abyssinia",
+        "role": "destination",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-trench-location-trench",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-trench"
+        ],
+        "eventId": "event-trench",
+        "locationId": "location-trench",
+        "role": "site",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-trench-location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-trench"
+        ],
+        "eventId": "event-trench",
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "role": "context",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-hudaybiyya-location-hudaybiyya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hudaybiyya"
+        ],
+        "eventId": "event-hudaybiyya",
+        "locationId": "location-hudaybiyya",
+        "role": "site",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-hudaybiyya-location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hudaybiyya"
+        ],
+        "eventId": "event-hudaybiyya",
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "role": "origin",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-khaybar-location-khaybar",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-khaybar"
+        ],
+        "eventId": "event-khaybar",
+        "locationId": "location-khaybar",
+        "role": "destination",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-saqifa-location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "eventId": "event-saqifa",
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "role": "context",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-saqifa-location-saqifa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "eventId": "event-saqifa",
+        "locationId": "location-saqifa",
+        "role": "site",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-yamama-orders-location-yamama",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-yamama"
+        ],
+        "eventId": "event-yamama-orders",
+        "locationId": "location-yamama",
+        "role": "context",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-jerusalem-accord-location-jerusalem",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-jerusalem"
+        ],
+        "eventId": "event-jerusalem-accord",
+        "locationId": "location-jerusalem",
+        "role": "context",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-yarmuk-location-yarmuk",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-yarmuk"
+        ],
+        "eventId": "event-yarmuk",
+        "locationId": "location-yarmuk",
+        "role": "site",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-qadisiyya-context-location-qadisiyya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-qadisiyya"
+        ],
+        "eventId": "event-qadisiyya-context",
+        "locationId": "location-qadisiyya",
+        "role": "context",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-kufa-founding-location-kufa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-founding"
+        ],
+        "eventId": "event-kufa-founding",
+        "locationId": "location-kufa",
+        "role": "site",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-alexandria-accounts-location-alexandria",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-alexandria"
+        ],
+        "eventId": "event-alexandria-accounts",
+        "locationId": "location-alexandria",
+        "role": "site",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-uthman-siege-location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-uthman-siege"
+        ],
+        "eventId": "event-uthman-siege",
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "role": "context",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-basra-approach-location-basra",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-basra"
+        ],
+        "eventId": "event-basra-approach",
+        "locationId": "location-basra",
+        "role": "destination",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-kufa-mission-location-kufa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-mission"
+        ],
+        "eventId": "event-kufa-mission",
+        "locationId": "location-kufa",
+        "role": "destination",
+        "confidence": "documented"
+      },
+      {
+        "id": "site-ali-death-location-kufa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-ali-death"
+        ],
+        "eventId": "event-ali-death",
+        "locationId": "location-kufa",
+        "role": "site",
+        "confidence": "documented"
+      }
+    ],
+    "event-participants": [
+      {
+        "citationIds": [
+          "sira-badr"
+        ],
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-battle-of-badr",
+        "id": "assoc-battle-of-badr-prophet-muhammad",
+        "personId": "prophet-muhammad",
+        "revision": 49,
+        "role": "leader",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-uhud"
+        ],
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-battle-of-uhud",
+        "id": "assoc-battle-of-uhud-prophet-muhammad",
+        "personId": "prophet-muhammad",
+        "revision": 49,
+        "role": "leader",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "assoc-hijrah-to-medina-abu-bakr-al-siddiq",
+        "personId": "abu-bakr-al-siddiq",
+        "revision": 49,
+        "role": "traveler",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-asma"
+        ],
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "assoc-hijrah-to-medina-asma-bint-abi-bakr",
+        "personId": "asma-bint-abi-bakr",
+        "revision": 49,
+        "role": "support",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "assoc-hijrah-to-medina-prophet-muhammad",
+        "personId": "prophet-muhammad",
+        "revision": 49,
+        "role": "traveler",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "id": "assoc-first-revelation-prophet-muhammad",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hira"
+        ],
+        "eventId": "event-first-revelation",
+        "personId": "prophet-muhammad",
+        "role": "participant"
+      },
+      {
+        "id": "assoc-first-revelation-khadija-bint-khuwaylid",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hira"
+        ],
+        "eventId": "event-first-revelation",
+        "personId": "khadija-bint-khuwaylid",
+        "role": "associated"
+      },
+      {
+        "id": "assoc-abyssinia-uthman-ibn-affan",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "eventId": "event-abyssinia",
+        "personId": "uthman-ibn-affan",
+        "role": "traveler"
+      },
+      {
+        "id": "assoc-abyssinia-ruqayya-bint-muhammad",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "eventId": "event-abyssinia",
+        "personId": "ruqayya-bint-muhammad",
+        "role": "traveler"
+      },
+      {
+        "id": "assoc-trench-prophet-muhammad",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-trench"
+        ],
+        "eventId": "event-trench",
+        "personId": "prophet-muhammad",
+        "role": "leader"
+      },
+      {
+        "id": "assoc-hudaybiyya-prophet-muhammad",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hudaybiyya"
+        ],
+        "eventId": "event-hudaybiyya",
+        "personId": "prophet-muhammad",
+        "role": "participant"
+      },
+      {
+        "id": "assoc-khaybar-prophet-muhammad",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-khaybar"
+        ],
+        "eventId": "event-khaybar",
+        "personId": "prophet-muhammad",
+        "role": "leader"
+      },
+      {
+        "id": "assoc-saqifa-abu-bakr-al-siddiq",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "eventId": "event-saqifa",
+        "personId": "abu-bakr-al-siddiq",
+        "role": "participant"
+      },
+      {
+        "id": "assoc-saqifa-umar-ibn-al-khattab",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "eventId": "event-saqifa",
+        "personId": "umar-ibn-al-khattab",
+        "role": "participant"
+      },
+      {
+        "id": "assoc-saqifa-saad-ibn-ubada",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "eventId": "event-saqifa",
+        "personId": "saad-ibn-ubada",
+        "role": "participant"
+      },
+      {
+        "id": "assoc-yamama-orders-abu-bakr-al-siddiq",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-yamama"
+        ],
+        "eventId": "event-yamama-orders",
+        "personId": "abu-bakr-al-siddiq",
+        "role": "associated"
+      },
+      {
+        "id": "assoc-jerusalem-accord-umar-ibn-al-khattab",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-jerusalem"
+        ],
+        "eventId": "event-jerusalem-accord",
+        "personId": "umar-ibn-al-khattab",
+        "role": "negotiator"
+      },
+      {
+        "id": "assoc-qadisiyya-context-umar-ibn-al-khattab",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-qadisiyya"
+        ],
+        "eventId": "event-qadisiyya-context",
+        "personId": "umar-ibn-al-khattab",
+        "role": "associated"
+      },
+      {
+        "id": "assoc-kufa-founding-umar-ibn-al-khattab",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-founding"
+        ],
+        "eventId": "event-kufa-founding",
+        "personId": "umar-ibn-al-khattab",
+        "role": "associated"
+      },
+      {
+        "id": "assoc-alexandria-accounts-amr-ibn-al-as",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-alexandria"
+        ],
+        "eventId": "event-alexandria-accounts",
+        "personId": "amr-ibn-al-as",
+        "role": "participant"
+      },
+      {
+        "id": "assoc-uthman-siege-uthman-ibn-affan",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-uthman-siege"
+        ],
+        "eventId": "event-uthman-siege",
+        "personId": "uthman-ibn-affan",
+        "role": "subject"
+      },
+      {
+        "id": "assoc-uthman-death-uthman-ibn-affan",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-uthman"
+        ],
+        "eventId": "event-uthman-death",
+        "personId": "uthman-ibn-affan",
+        "role": "subject"
+      },
+      {
+        "id": "assoc-basra-approach-ali-ibn-abi-talib",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-basra"
+        ],
+        "eventId": "event-basra-approach",
+        "personId": "ali-ibn-abi-talib",
+        "role": "traveler"
+      },
+      {
+        "id": "assoc-kufa-mission-ali-ibn-abi-talib",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-mission"
+        ],
+        "eventId": "event-kufa-mission",
+        "personId": "ali-ibn-abi-talib",
+        "role": "associated"
+      },
+      {
+        "id": "assoc-kufa-mission-hasan-ibn-ali",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-mission"
+        ],
+        "eventId": "event-kufa-mission",
+        "personId": "hasan-ibn-ali",
+        "role": "traveler"
+      },
+      {
+        "id": "assoc-ali-death-ali-ibn-abi-talib",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-ali-death"
+        ],
+        "eventId": "event-ali-death",
+        "personId": "ali-ibn-abi-talib",
+        "role": "subject"
+      }
+    ],
+    "events": [
+      {
+        "category": "battle",
+        "citationIds": [
+          "quran-badr",
+          "sira-badr"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 2
+          },
+          "originalText": null
+        },
+        "editorialStatus": "draft",
+        "id": "event-battle-of-badr",
+        "revision": 49,
+        "schemaVersion": 1,
+        "summary": {
+          "ar": "تذكر الآية بدرًا بالاسم، وتورد السيرة خبر الغزوة."
+        },
+        "summaryCitationIds": [
+          "quran-badr",
+          "sira-badr"
+        ],
+        "title": {
+          "ar": "غزوة بدر",
+          "en": "Battle of Badr"
+        },
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "regionIds": [
+          "hijaz"
+        ],
+        "mediaIds": [
+          "media-badr-modern"
+        ]
+      },
+      {
+        "category": "battle",
+        "citationIds": [
+          "sira-uhud"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 3
+          },
+          "originalText": null
+        },
+        "editorialStatus": "draft",
+        "id": "event-battle-of-uhud",
+        "revision": 49,
+        "schemaVersion": 1,
+        "summary": {
+          "ar": "يورد ابن هشام خبر خروج النبي ﷺ إلى أحد في سياق الغزوة."
+        },
+        "summaryCitationIds": [
+          "sira-uhud"
+        ],
+        "title": {
+          "ar": "غزوة أحد",
+          "en": "Battle of Uhud"
+        },
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "category": "migration",
+        "citationIds": [
+          "sira-thawr",
+          "sira-quba",
+          "sira-medina",
+          "sira-asma"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 1
+          },
+          "originalText": null
+        },
+        "editorialStatus": "draft",
+        "id": "event-hijrah-to-medina",
+        "revision": 49,
+        "schemaVersion": 1,
+        "summary": {
+          "ar": "تسمي السيرة غار ثور ثم قباء، وتذكر خروج النبي ﷺ بعد ذلك إلى المدينة."
+        },
+        "summaryCitationIds": [
+          "sira-thawr",
+          "sira-quba",
+          "sira-medina",
+          "sira-asma"
+        ],
+        "title": {
+          "ar": "الهجرة إلى المدينة",
+          "en": "Hijrah to Medina"
+        },
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "regionIds": [
+          "hijaz"
+        ]
+      },
+      {
+        "id": "event-first-revelation",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hira"
+        ],
+        "title": {
+          "ar": "بدء الوحي في حراء"
+        },
+        "summary": {
+          "ar": "ينقل ابن هشام خبر بدء الوحي بحراء ورجوع النبي ﷺ إلى خديجة. سنة ٦١٠م إطار تقريبي للعرض."
+        },
+        "summaryCitationIds": [
+          "sira-hira"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "date": {
+            "precision": "year",
+            "year": 610
+          },
+          "originalText": null
+        },
+        "category": "religious",
+        "confidence": "approximate"
+      },
+      {
+        "id": "event-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "title": {
+          "ar": "الهجرة الأولى إلى الحبشة"
+        },
+        "summary": {
+          "ar": "تسمي السيرة أرض الحبشة وجهة للمهاجرين وتذكر عثمان ورقية في الخبر. التاريخ هنا نطاق الفترة."
+        },
+        "summaryCitationIds": [
+          "sira-abyssinia"
+        ],
+        "date": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 610
+          },
+          "end": {
+            "precision": "year",
+            "year": 622
+          },
+          "originalText": null
+        },
+        "category": "migration",
+        "confidence": "approximate"
+      },
+      {
+        "id": "event-trench",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-trench"
+        ],
+        "title": {
+          "ar": "غزوة الخندق"
+        },
+        "summary": {
+          "ar": "يروي ابن هشام خبر حفر الخندق عند المدينة في شوال سنة خمس."
+        },
+        "summaryCitationIds": [
+          "sira-trench"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "month",
+            "year": 5,
+            "month": 10
+          },
+          "originalText": null
+        },
+        "category": "battle",
+        "confidence": "documented",
+        "regionIds": [
+          "hijaz"
+        ]
+      },
+      {
+        "id": "event-hudaybiyya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hudaybiyya"
+        ],
+        "title": {
+          "ar": "صلح الحديبية"
+        },
+        "summary": {
+          "ar": "تورد السيرة خبر الحديبية أواخر السنة السادسة."
+        },
+        "summaryCitationIds": [
+          "sira-hudaybiyya"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 6
+          },
+          "originalText": null
+        },
+        "category": "political",
+        "confidence": "documented"
+      },
+      {
+        "id": "event-khaybar",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-khaybar"
+        ],
+        "title": {
+          "ar": "المسير إلى خيبر"
+        },
+        "summary": {
+          "ar": "يورد ابن هشام المسير إلى خيبر في المحرم."
+        },
+        "summaryCitationIds": [
+          "sira-khaybar"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "month",
+            "year": 7,
+            "month": 1
+          },
+          "originalText": null
+        },
+        "category": "other",
+        "confidence": "documented"
+      },
+      {
+        "id": "event-saqifa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "title": {
+          "ar": "اجتماع السقيفة"
+        },
+        "summary": {
+          "ar": "ينقل الطبري خبر اجتماع الأنصار ومجيء أبي بكر وعمر."
+        },
+        "summaryCitationIds": [
+          "tabari-saqifa"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 11
+          },
+          "originalText": null
+        },
+        "category": "political",
+        "confidence": "documented"
+      },
+      {
+        "id": "event-yamama-orders",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-yamama"
+        ],
+        "title": {
+          "ar": "خبر التوجيه إلى اليمامة"
+        },
+        "summary": {
+          "ar": "يروي الطبري أخبار توجيهات أبي بكر في سياق اليمامة."
+        },
+        "summaryCitationIds": [
+          "tabari-yamama"
+        ],
+        "date": {
+          "kind": "range",
+          "calendar": "hijri",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 11
+          },
+          "end": {
+            "precision": "year",
+            "year": 12
+          },
+          "originalText": null
+        },
+        "category": "political",
+        "confidence": "approximate"
+      },
+      {
+        "id": "event-jerusalem-accord",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-jerusalem"
+        ],
+        "title": {
+          "ar": "الصلح مع أهل إيلياء"
+        },
+        "summary": {
+          "ar": "تورد حوليات الطبري خبر الصلح مع أهل إيلياء في عهد عمر."
+        },
+        "summaryCitationIds": [
+          "tabari-jerusalem"
+        ],
+        "date": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 634
+          },
+          "end": {
+            "precision": "year",
+            "year": 644
+          },
+          "originalText": null
+        },
+        "category": "political",
+        "confidence": "approximate",
+        "regionIds": [
+          "region-sham"
+        ]
+      },
+      {
+        "id": "event-yarmuk",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-yarmuk"
+        ],
+        "title": {
+          "ar": "وقعة اليرموك"
+        },
+        "summary": {
+          "ar": "تورد حوليات الطبري خبر اليرموك، ويظل تثبيت التأريخ ضمن فترة الانتقال قيد التحقق."
+        },
+        "summaryCitationIds": [
+          "tabari-yarmuk"
+        ],
+        "date": {
+          "kind": "range",
+          "calendar": "hijri",
+          "certainty": "disputed",
+          "start": {
+            "precision": "year",
+            "year": 13
+          },
+          "end": {
+            "precision": "year",
+            "year": 15
+          },
+          "originalText": null
+        },
+        "category": "battle",
+        "confidence": "disputed",
+        "regionIds": [
+          "region-sham"
+        ]
+      },
+      {
+        "id": "event-qadisiyya-context",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-qadisiyya"
+        ],
+        "title": {
+          "ar": "التهيؤ للقادسية"
+        },
+        "summary": {
+          "ar": "يورد الطبري خبر التهيؤ للقادسية في سياق أخبار عمر."
+        },
+        "summaryCitationIds": [
+          "tabari-qadisiyya"
+        ],
+        "date": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 634
+          },
+          "end": {
+            "precision": "year",
+            "year": 644
+          },
+          "originalText": null
+        },
+        "category": "other",
+        "confidence": "approximate"
+      },
+      {
+        "id": "event-kufa-founding",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-founding"
+        ],
+        "title": {
+          "ar": "خبر اختطاط الكوفة"
+        },
+        "summary": {
+          "ar": "يورد الطبري رواية سيف عن اختطاط الكوفة ضمن أخبار سنة سبع عشرة."
+        },
+        "summaryCitationIds": [
+          "tabari-kufa-founding"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "approximate",
+          "date": {
+            "precision": "year",
+            "year": 17
+          },
+          "originalText": null
+        },
+        "category": "other",
+        "confidence": "approximate"
+      },
+      {
+        "id": "event-alexandria-accounts",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-alexandria"
+        ],
+        "title": {
+          "ar": "خبر الإسكندرية في سنة خمس وعشرين"
+        },
+        "summary": {
+          "ar": "يورد الطبري خبر الإسكندرية في حوادث سنة خمس وعشرين ويذكر من خالف في تأريخه."
+        },
+        "summaryCitationIds": [
+          "tabari-alexandria"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "disputed",
+          "date": {
+            "precision": "year",
+            "year": 25
+          },
+          "originalText": null
+        },
+        "category": "political",
+        "confidence": "disputed"
+      },
+      {
+        "id": "event-uthman-siege",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-uthman-siege"
+        ],
+        "title": {
+          "ar": "حصار عثمان"
+        },
+        "summary": {
+          "ar": "ترد أخبار الصلاة في مسجد النبي ﷺ في باب حصار عثمان."
+        },
+        "summaryCitationIds": [
+          "tabari-uthman-siege"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "approximate",
+          "date": {
+            "precision": "year",
+            "year": 35
+          },
+          "originalText": null
+        },
+        "category": "political",
+        "confidence": "approximate"
+      },
+      {
+        "id": "event-uthman-death",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-uthman"
+        ],
+        "title": {
+          "ar": "مقتل عثمان بن عفان"
+        },
+        "summary": {
+          "ar": "ينقل الطبري روايات مختلفة تؤرخ مقتل عثمان في ٣٥ أو ٣٦هـ."
+        },
+        "summaryCitationIds": [
+          "tabari-uthman"
+        ],
+        "date": {
+          "kind": "range",
+          "calendar": "hijri",
+          "certainty": "disputed",
+          "start": {
+            "precision": "year",
+            "year": 35
+          },
+          "end": {
+            "precision": "year",
+            "year": 36
+          },
+          "originalText": null
+        },
+        "category": "death",
+        "confidence": "disputed"
+      },
+      {
+        "id": "event-basra-approach",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-basra"
+        ],
+        "title": {
+          "ar": "مسير علي نحو البصرة"
+        },
+        "summary": {
+          "ar": "يفرد الطبري بابًا لمسير علي نحو البصرة ضمن أخبار سنة ست وثلاثين."
+        },
+        "summaryCitationIds": [
+          "tabari-basra"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 36
+          },
+          "originalText": null
+        },
+        "category": "other",
+        "confidence": "documented"
+      },
+      {
+        "id": "event-kufa-mission",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-mission"
+        ],
+        "title": {
+          "ar": "بعث الحسن وعمار إلى الكوفة"
+        },
+        "summary": {
+          "ar": "يورد الطبري خبر بعث علي ابنه الحسن وعمار بن ياسر إلى أهل الكوفة."
+        },
+        "summaryCitationIds": [
+          "tabari-kufa-mission"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 36
+          },
+          "originalText": null
+        },
+        "category": "political",
+        "confidence": "documented"
+      },
+      {
+        "id": "event-ali-death",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-ali-death"
+        ],
+        "title": {
+          "ar": "مقتل علي بن أبي طالب"
+        },
+        "summary": {
+          "ar": "يورد الطبري مقتل علي في أخبار سنة أربعين، ويسمي الكوفة في إحدى الروايات. اختلفت الأخبار في اليوم والشهر."
+        },
+        "summaryCitationIds": [
+          "tabari-ali-death"
+        ],
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 40
+          },
+          "originalText": null
+        },
+        "category": "death",
+        "confidence": "documented"
+      }
+    ],
+    "label-styles": [],
+    "location-names": [
+      {
+        "id": "medina-yathrib",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "quran-yathrib"
+        ],
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "name": "يثرب",
+        "language": "ar",
+        "script": "Arab",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "date": {
+            "precision": "year",
+            "year": 627
+          },
+          "originalText": null
+        }
+      },
+      {
+        "id": "jerusalem-iliya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-jerusalem"
+        ],
+        "locationId": "location-jerusalem",
+        "name": "إيلياء",
+        "language": "ar",
+        "script": "Arab",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 634
+          },
+          "end": {
+            "precision": "year",
+            "year": 644
+          },
+          "originalText": null
+        }
+      },
+      {
+        "id": "badr-ar",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-badr"
+        ],
+        "locationId": "location-badr",
+        "name": "بدر الكبرى",
+        "language": "ar",
+        "script": "Arab",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 2
+          },
+          "originalText": null
+        }
+      },
+      {
+        "id": "kufa-en",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "atlas-geo-kufa"
+        ],
+        "locationId": "location-kufa",
+        "name": "Al-Kufah",
+        "language": "en",
+        "script": "Latn",
+        "validDuring": {
+          "kind": "unknown",
+          "calendar": null,
+          "certainty": "unknown",
+          "originalText": null
+        }
+      }
+    ],
+    "locations": [
+      {
+        "accuracy": "approximate",
+        "citationIds": [
+          "sira-medina",
+          "sira-trench",
+          "tabari-uthman-siege"
+        ],
+        "confidence": "approximate",
+        "coordinateProvenance": {
+          "citationIds": [
+            "evidence-medina-map-anchor"
+          ],
+          "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
+        },
+        "createdAt": "2026-11-24T14:02:06.737Z",
+        "editorialStatus": "draft",
+        "featureType": "city",
+        "geometry": {
+          "coordinates": [
+            39.6108,
+            24.4683
+          ],
+          "type": "Point"
+        },
+        "id": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "modernReference": {
+          "centroid": {
+            "coordinates": [
+              39.61417,
+              24.46861
+            ],
+            "type": "Point"
+          },
+          "citationIds": [
+            "gazetteer-reference-geonames-109223"
+          ],
+          "name": {
+            "ar": "المدينة المنورة",
+            "en": "Medina"
+          }
+        },
+        "name": {
+          "ar": "المدينة المنورة",
+          "en": "Medina"
+        },
+        "notes": {
+          "ar": "وجهة الهجرة في السيرة. تمثل العلامة مرجعًا للمدينة."
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 622
+          },
+          "end": {
+            "precision": "year",
+            "year": 656
+          },
+          "originalText": null
+        }
+      },
+      {
+        "accuracy": "approximate",
+        "citationIds": [
+          "sira-thawr",
+          "sira-hira"
+        ],
+        "confidence": "approximate",
+        "coordinateProvenance": {
+          "citationIds": [
+            "evidence-mecca-map-anchor"
+          ],
+          "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
+        },
+        "createdAt": "2026-11-24T11:10:25.680Z",
+        "editorialStatus": "draft",
+        "featureType": "city",
+        "geometry": {
+          "coordinates": [
+            39.8262,
+            21.4225
+          ],
+          "type": "Point"
+        },
+        "id": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+        "modernReference": {
+          "centroid": {
+            "coordinates": [
+              39.82563,
+              21.42664
+            ],
+            "type": "Point"
+          },
+          "citationIds": [
+            "gazetteer-reference-geonames-104515"
+          ],
+          "name": {
+            "ar": "مكة",
+            "en": "Mecca"
+          }
+        },
+        "name": {
+          "ar": "مكة",
+          "en": "Mecca"
+        },
+        "notes": {
+          "ar": "مكة في رواية الخروج إلى غار ثور. تمثل العلامة مرجعًا للمدينة."
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 610
+          },
+          "end": {
+            "precision": "year",
+            "year": 632
+          },
+          "originalText": null
+        }
+      },
+      {
+        "accuracy": "approximate",
+        "citationIds": [
+          "quran-badr",
+          "sira-badr"
+        ],
+        "confidence": "approximate",
+        "coordinateProvenance": {
+          "citationIds": [
+            "evidence-badr-modern-point"
+          ],
+          "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "featureType": "battlefield",
+        "geometry": {
+          "coordinates": [
+            38.79047,
+            23.78292
+          ],
+          "type": "Point"
+        },
+        "id": "location-badr",
+        "modernReference": {
+          "centroid": {
+            "coordinates": [
+              38.79047,
+              23.78292
+            ],
+            "type": "Point"
+          },
+          "citationIds": [
+            "evidence-badr-modern-point"
+          ],
+          "name": {
+            "ar": "بدر",
+            "en": "Badr"
+          }
+        },
+        "name": {
+          "ar": "بدر",
+          "en": "Badr"
+        },
+        "notes": {
+          "ar": "يعرض الأطلس موضع البلدة الحديثة تقريبًا، دون تحديد حدود الوقعة."
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 2
+          },
+          "originalText": null
+        },
+        "mediaIds": [
+          "media-badr-modern"
+        ]
+      },
+      {
+        "accuracy": "approximate",
+        "citationIds": [
+          "sira-uhud"
+        ],
+        "confidence": "approximate",
+        "coordinateProvenance": {
+          "citationIds": [
+            "evidence-uhud-modern-point"
+          ],
+          "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "featureType": "mountain",
+        "geometry": {
+          "coordinates": [
+            39.6139,
+            24.5103
+          ],
+          "type": "Point"
+        },
+        "id": "location-mount-uhud",
+        "modernReference": {
+          "centroid": {
+            "coordinates": [
+              39.6139,
+              24.5103
+            ],
+            "type": "Point"
+          },
+          "citationIds": [
+            "evidence-uhud-modern-point"
+          ],
+          "name": {
+            "ar": "جبل أحد",
+            "en": "Mount Uhud"
+          }
+        },
+        "name": {
+          "ar": "جبل أُحد",
+          "en": "Mount Uhud"
+        },
+        "notes": {
+          "ar": "تشير العلامة إلى الجبل مرجعًا عامًا لموضع الغزوة.",
+          "en": "The map pin gives the mountain as a general reference for the battle."
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 3
+          },
+          "originalText": null
+        }
+      },
+      {
+        "accuracy": "approximate",
+        "citationIds": [
+          "sira-quba"
+        ],
+        "confidence": "approximate",
+        "coordinateProvenance": {
+          "citationIds": [
+            "evidence-quba-modern-point"
+          ],
+          "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "featureType": "settlement",
+        "geometry": {
+          "coordinates": [
+            39.617222,
+            24.439167
+          ],
+          "type": "Point"
+        },
+        "id": "location-quba",
+        "modernReference": {
+          "centroid": {
+            "coordinates": [
+              39.617222,
+              24.439167
+            ],
+            "type": "Point"
+          },
+          "citationIds": [
+            "evidence-quba-modern-point"
+          ],
+          "name": {
+            "ar": "قباء",
+            "en": "Quba"
+          }
+        },
+        "name": {
+          "ar": "قباء",
+          "en": "Quba"
+        },
+        "notes": {
+          "ar": "المسجد الحالي مرجع تقريبي للحي الذي يرد في خبر الوصول.",
+          "en": "The present mosque serves as an approximate reference for the settlement in the arrival account."
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 1
+          },
+          "originalText": null
+        }
+      },
+      {
+        "accuracy": "approximate",
+        "citationIds": [
+          "sira-thawr",
+          "quran-cave"
+        ],
+        "confidence": "approximate",
+        "coordinateProvenance": {
+          "citationIds": [
+            "evidence-thawr-modern-point"
+          ],
+          "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
+        },
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "featureType": "cave",
+        "geometry": {
+          "coordinates": [
+            39.850039,
+            21.376819
+          ],
+          "type": "Point"
+        },
+        "id": "location-thawr-cave",
+        "modernReference": {
+          "centroid": {
+            "coordinates": [
+              39.850039,
+              21.376819
+            ],
+            "type": "Point"
+          },
+          "citationIds": [
+            "evidence-thawr-modern-point"
+          ],
+          "name": {
+            "ar": "غار ثور",
+            "en": "Cave of Thawr"
+          }
+        },
+        "name": {
+          "ar": "غار ثور",
+          "en": "Cave of Thawr"
+        },
+        "revision": 49,
+        "schemaVersion": 1,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null,
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 1
+          },
+          "originalText": null
+        }
+      },
+      {
+        "id": "location-hira-cave",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hira"
+        ],
+        "name": {
+          "ar": "غار حراء",
+          "en": "Cave of Hira"
+        },
+        "featureType": "cave",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "date": {
+            "precision": "year",
+            "year": 610
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "يذكر النص حراء. سنة ٦١٠م إطار تقريبي للعرض، وتحديد نقطة تاريخية دقيقة قيد المراجعة."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "name": {
+          "ar": "أرض الحبشة",
+          "en": "Abyssinia"
+        },
+        "featureType": "region",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 610
+          },
+          "end": {
+            "precision": "year",
+            "year": 622
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "وجهة إقليمية يسميها الخبر. المرفأ ومحل الإقامة غير محددين في هذا السجل."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-trench",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-trench"
+        ],
+        "name": {
+          "ar": "موضع الخندق",
+          "en": "Trench campaign area"
+        },
+        "featureType": "battlefield",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 5
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "الموقع في سياق المدينة. امتداد الخندق ونقاطه قيد التحقق."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-hudaybiyya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-hudaybiyya"
+        ],
+        "name": {
+          "ar": "الحديبية",
+          "en": "Hudaybiyyah"
+        },
+        "featureType": "landmark",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 6
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "اسم موضع في نص السيرة. موضع الصلح التفصيلي قيد التحقق."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-khaybar",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-khaybar"
+        ],
+        "name": {
+          "ar": "خيبر",
+          "en": "Khaybar"
+        },
+        "featureType": "settlement",
+        "confidence": "approximate",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 7
+          },
+          "originalText": null
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            39.28031,
+            25.71344
+          ]
+        },
+        "accuracy": "approximate",
+        "modernReference": {
+          "name": {
+            "ar": "خيبر",
+            "en": "Khaybar"
+          },
+          "centroid": {
+            "type": "Point",
+            "coordinates": [
+              39.28031,
+              25.71344
+            ]
+          },
+          "citationIds": [
+            "atlas-geo-khaybar"
+          ]
+        },
+        "coordinateProvenance": {
+          "description": "مرجع معاصر للبلدة على مقياس إقليمي؛ الموضع التاريخي تفصيليًا قيد البحث.",
+          "citationIds": [
+            "atlas-geo-khaybar"
+          ]
+        },
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-saqifa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "name": {
+          "ar": "سقيفة بني ساعدة",
+          "en": "Saqifa Bani Saida"
+        },
+        "featureType": "landmark",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 11
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "مجلس في المدينة في الخبر. تحديد موقع البناء ورسمه قيد التحقق."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-yamama",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-yamama"
+        ],
+        "name": {
+          "ar": "اليمامة",
+          "en": "Al-Yamamah"
+        },
+        "featureType": "region",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "hijri",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 11
+          },
+          "end": {
+            "precision": "year",
+            "year": 12
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "سياق إقليمي في الرواية. لا يحدد هذا السجل مركزًا تاريخيًا أو حدودًا للإقليم."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-jerusalem",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-jerusalem"
+        ],
+        "name": {
+          "ar": "بيت المقدس",
+          "en": "Jerusalem"
+        },
+        "featureType": "city",
+        "confidence": "approximate",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 634
+          },
+          "end": {
+            "precision": "year",
+            "year": 644
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "بيت المقدس وإيلياء في باب الطبري. يرتكز العرض على مرجع للمدينة المعاصرة."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            35.21633,
+            31.76904
+          ]
+        },
+        "accuracy": "approximate",
+        "modernReference": {
+          "name": {
+            "ar": "بيت المقدس",
+            "en": "Jerusalem"
+          },
+          "centroid": {
+            "type": "Point",
+            "coordinates": [
+              35.21633,
+              31.76904
+            ]
+          },
+          "citationIds": [
+            "atlas-geo-jerusalem"
+          ]
+        },
+        "coordinateProvenance": {
+          "description": "مرجع معاصر للبلدة على مقياس إقليمي؛ الموضع التاريخي تفصيليًا قيد البحث.",
+          "citationIds": [
+            "atlas-geo-jerusalem"
+          ]
+        },
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-yarmuk",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-yarmuk"
+        ],
+        "name": {
+          "ar": "اليرموك",
+          "en": "Yarmuk"
+        },
+        "featureType": "battlefield",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "hijri",
+          "certainty": "disputed",
+          "start": {
+            "precision": "year",
+            "year": 13
+          },
+          "end": {
+            "precision": "year",
+            "year": 15
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "تختلف مواضع التأريخ والتحديد في المراجعة. لم تُرسم ساحة للقتال."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-qadisiyya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-qadisiyya"
+        ],
+        "name": {
+          "ar": "القادسية",
+          "en": "Al-Qadisiyyah"
+        },
+        "featureType": "battlefield",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 634
+          },
+          "end": {
+            "precision": "year",
+            "year": 644
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "الموضع المذكور في خبر التهيؤ للقادسية. علاقة الاسم بالمواقع الحديثة تحتاج إلى تحقق."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-kufa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-founding",
+          "tabari-kufa-mission",
+          "tabari-ali-death"
+        ],
+        "name": {
+          "ar": "الكوفة",
+          "en": "Kufa"
+        },
+        "featureType": "city",
+        "confidence": "approximate",
+        "validDuring": {
+          "kind": "range",
+          "calendar": "hijri",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 17
+          },
+          "end": {
+            "precision": "year",
+            "year": 40
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "علامة على مستوى المدينة. موضع مقتل علي داخلها غير محدد في الأطلس."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            44.44017,
+            32.05114
+          ]
+        },
+        "accuracy": "approximate",
+        "modernReference": {
+          "name": {
+            "ar": "الكوفة",
+            "en": "Kufa"
+          },
+          "centroid": {
+            "type": "Point",
+            "coordinates": [
+              44.44017,
+              32.05114
+            ]
+          },
+          "citationIds": [
+            "atlas-geo-kufa"
+          ]
+        },
+        "coordinateProvenance": {
+          "description": "مرجع معاصر للبلدة على مقياس إقليمي؛ الموضع التاريخي تفصيليًا قيد البحث.",
+          "citationIds": [
+            "atlas-geo-kufa"
+          ]
+        },
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-basra",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-basra"
+        ],
+        "name": {
+          "ar": "البصرة المبكرة",
+          "en": "Early Basra"
+        },
+        "featureType": "city",
+        "confidence": "documented",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 36
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "وجهة المسير في الرواية. البصرة الحالية ليست بديلًا جغرافيًا عن المدينة المبكرة."
+        },
+        "geometry": null,
+        "accuracy": "unknown",
+        "modernReference": null,
+        "coordinateProvenance": null,
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      },
+      {
+        "id": "location-alexandria",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-alexandria"
+        ],
+        "name": {
+          "ar": "الإسكندرية",
+          "en": "Alexandria"
+        },
+        "featureType": "city",
+        "confidence": "approximate",
+        "validDuring": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "disputed",
+          "date": {
+            "precision": "year",
+            "year": 25
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "ترد الإسكندرية في أخبار مختلفة. العلامة مرجع للمدينة المعاصرة."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            29.91582,
+            31.20176
+          ]
+        },
+        "accuracy": "approximate",
+        "modernReference": {
+          "name": {
+            "ar": "الإسكندرية",
+            "en": "Alexandria"
+          },
+          "centroid": {
+            "type": "Point",
+            "coordinates": [
+              29.91582,
+              31.20176
+            ]
+          },
+          "citationIds": [
+            "atlas-geo-alexandria"
+          ]
+        },
+        "coordinateProvenance": {
+          "description": "مرجع معاصر للبلدة على مقياس إقليمي؛ الموضع التاريخي تفصيليًا قيد البحث.",
+          "citationIds": [
+            "atlas-geo-alexandria"
+          ]
+        },
+        "uncertaintyArea": null,
+        "uncertaintyRadiusMeters": null
+      }
+    ],
+    "map-styles": [],
+    "maps": [
+      {
+        "id": "natural-earth-ii",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-23T11:39:13Z",
+        "updatedAt": "2026-11-23T11:39:13Z",
+        "revision": 1,
+        "editorialStatus": "published",
+        "mode": "historical",
+        "label": {
+          "ar": "الخريطة التاريخية",
+          "en": "Historical map"
+        },
+        "tileTemplate": "/maps/tiles/natural-earth-ii/{z}/{x}/{y}.webp",
+        "bounds": [
+          24,
+          11,
+          62,
+          39
+        ],
+        "cameraBounds": [
+          20,
+          8,
+          66,
+          43
+        ],
+        "minZoom": 3,
+        "maxZoom": 6,
+        "nativeDetailZoom": 5,
+        "attribution": "Made with Natural Earth",
+        "attributionUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+        "license": "Public domain",
+        "sourceId": "natural-earth",
+        "citationIds": [
+          "natural-earth-raster"
+        ]
+      },
+      {
+        "id": "openstreetmap-standard",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-23T11:39:13Z",
+        "updatedAt": "2026-11-23T11:39:13Z",
+        "revision": 1,
+        "editorialStatus": "published",
+        "mode": "reference",
+        "label": {
+          "ar": "الخريطة المرجعية",
+          "en": "Reference map"
+        },
+        "tileTemplate": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "bounds": [
+          20,
+          8,
+          66,
+          43
+        ],
+        "cameraBounds": [
+          20,
+          8,
+          66,
+          43
+        ],
+        "minZoom": 2,
+        "maxZoom": 18,
+        "nativeDetailZoom": 18,
+        "attribution": "© OpenStreetMap contributors",
+        "attributionUrl": "https://www.openstreetmap.org/copyright",
+        "license": "Open Database License (data); standard tiles subject to the OSMF Tile Usage Policy",
+        "sourceId": "openstreetmap",
+        "citationIds": [
+          "osm-standard-tiles"
+        ]
+      }
+    ],
+    "media": [
+      {
+        "id": "media-badr-modern",
+        "schemaVersion": 2,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "asset-badr-rights"
+        ],
+        "kind": "image",
+        "title": {
+          "ar": "بدر اليوم · ٩ يونيو ٢٠٢١"
+        },
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/General_view_of_the_battlefield_and_burial_ground_of_Badr%2C_Saudi_Arabia%2C_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_%284%29.jpg/500px-General_view_of_the_battlefield_and_burial_ground_of_Badr%2C_Saudi_Arabia%2C_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_%284%29.jpg",
+        "sourceId": "asset-badr-mortel",
+        "rights": "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+        "attribution": "بدر اليوم · ٩ يونيو ٢٠٢١ · Prof. Mortel · Wikimedia Commons · CC BY 2.0",
+        "restrictions": "صورة معاصرة. العرض بحجم مصغّر مع الإسناد. معاينة مختارات الأطلس عبر الاتصال فقط.",
+        "allowPublicLink": true,
+        "homeUse": {
+          "embed": true,
+          "crop": false,
+          "offline": false,
+          "citationIds": [
+            "asset-badr-rights"
+          ]
+        }
+      }
+    ],
+    "person-locations": [
+      {
+        "citationIds": [
+          "sira-quba"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "date": {
+          "calendar": null,
+          "certainty": "unknown",
+          "kind": "unknown",
+          "originalText": "Al-Bukhari 3926 describes illness after arrival in Medina."
+        },
+        "editorialStatus": "draft",
+        "id": "association-abu-bakr-medina",
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "personId": "abu-bakr-al-siddiq",
+        "revision": 49,
+        "role": "attested-presence",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-medina"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "date": {
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 1
+          },
+          "kind": "point",
+          "originalText": "1 AH / 622 CE"
+        },
+        "editorialStatus": "draft",
+        "id": "association-prophet-medina",
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "personId": "prophet-muhammad",
+        "revision": 49,
+        "role": "arrival",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "id": "asma-mecca",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-asma"
+        ],
+        "personId": "asma-bint-abi-bakr",
+        "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+        "role": "associated",
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 1
+          },
+          "originalText": null
+        },
+        "confidence": "approximate"
+      },
+      {
+        "id": "uthman-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "personId": "uthman-ibn-affan",
+        "locationId": "location-abyssinia",
+        "role": "associated",
+        "date": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 610
+          },
+          "end": {
+            "precision": "year",
+            "year": 622
+          },
+          "originalText": null
+        },
+        "confidence": "approximate"
+      },
+      {
+        "id": "ali-kufa",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-ali-death"
+        ],
+        "personId": "ali-ibn-abi-talib",
+        "locationId": "location-kufa",
+        "role": "associated",
+        "date": {
+          "kind": "point",
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 40
+          },
+          "originalText": null
+        },
+        "confidence": "approximate"
+      },
+      {
+        "id": "umar-jerusalem",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-jerusalem"
+        ],
+        "personId": "umar-ibn-al-khattab",
+        "locationId": "location-jerusalem",
+        "role": "associated",
+        "date": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 634
+          },
+          "end": {
+            "precision": "year",
+            "year": 644
+          },
+          "originalText": null
+        },
+        "confidence": "approximate"
+      }
+    ],
+    "regions": [
+      {
+        "id": "hijaz",
+        "schemaVersion": 1,
+        "createdAt": "2026-11-25T00:00:00Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "published",
+        "confidence": "illustrative",
+        "name": {
+          "ar": "الحجاز",
+          "en": "Hejaz"
+        },
+        "validDuring": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 610
+          },
+          "end": {
+            "precision": "year",
+            "year": 632
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "موضع التسمية توضيحي؛ لا تقترح الخريطة حدودًا للإقليم."
+        },
+        "citationIds": [
+          "sira-hijaz"
+        ],
+        "alternateNames": [],
+        "geometry": null,
+        "labelAnchor": {
+          "type": "Point",
+          "coordinates": [
+            40.65,
+            24.31
+          ]
+        },
+        "minZoom": 2,
+        "maxZoom": 10,
+        "softBorder": true
+      },
+      {
+        "id": "region-sham",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-sham"
+        ],
+        "name": {
+          "ar": "بلاد الشام",
+          "en": "Bilad al-Sham"
+        },
+        "validDuring": {
+          "kind": "range",
+          "calendar": "hijri",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 13
+          },
+          "end": {
+            "precision": "year",
+            "year": 23
+          },
+          "originalText": null
+        },
+        "notes": {
+          "ar": "موضع التسمية للتصفح الإقليمي. لا يعبّر عن حدود أو سيطرة سياسية."
+        },
+        "geometry": null,
+        "labelAnchor": {
+          "type": "Point",
+          "coordinates": [
+            36.5,
+            33.8
+          ]
+        },
+        "softBorder": true,
+        "minZoom": 2,
+        "maxZoom": 10,
+        "alternateNames": [],
+        "confidence": "illustrative"
+      }
+    ],
+    "route-event-links": [
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "link-journey-abu-bakr-hijrah",
+        "revision": 49,
+        "routeId": "journey-abu-bakr-hijrah",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "eventId": "event-hijrah-to-medina",
+        "id": "link-journey-prophet-hijrah",
+        "revision": 49,
+        "routeId": "journey-prophet-hijrah",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-29T00:00:00.000Z"
+      },
+      {
+        "id": "link-journey-uthman-ibn-affan-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "routeId": "journey-uthman-ibn-affan-abyssinia",
+        "eventId": "event-abyssinia"
+      },
+      {
+        "id": "link-journey-ruqayya-bint-muhammad-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "routeId": "journey-ruqayya-bint-muhammad-abyssinia",
+        "eventId": "event-abyssinia"
+      }
+    ],
+    "route-segments": [
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "endLocationId": "location-thawr-cave",
+        "explanation": {
+          "ar": "تتبع السيرة المحطة التالية. الجزء بين الموضعين غير مرسوم."
+        },
+        "geometry": null,
+        "id": "journey-abu-bakr-hijrah-leg-1",
+        "revision": 53,
+        "routeId": "journey-abu-bakr-hijrah",
+        "schemaVersion": 1,
+        "sequence": 0,
+        "sharedDirection": "forward",
+        "sharedLegId": "shared-hijrah-mecca-thawr",
+        "startLocationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+        "status": "shared",
+        "travelMode": "land",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "waypointIds": []
+      },
+      {
+        "citationIds": [
+          "sira-quba"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "endLocationId": "location-quba",
+        "explanation": {
+          "ar": "تتبع السيرة المحطة التالية. الجزء بين الموضعين غير مرسوم."
+        },
+        "geometry": null,
+        "id": "journey-abu-bakr-hijrah-leg-2",
+        "revision": 49,
+        "routeId": "journey-abu-bakr-hijrah",
+        "schemaVersion": 1,
+        "sequence": 1,
+        "sharedDirection": "forward",
+        "sharedLegId": "shared-hijrah-thawr-quba",
+        "startLocationId": "location-thawr-cave",
+        "status": "shared",
+        "travelMode": "land",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "waypointIds": []
+      },
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "endLocationId": "location-thawr-cave",
+        "explanation": {
+          "ar": "تتبع السيرة المحطة التالية. الجزء بين الموضعين غير مرسوم."
+        },
+        "geometry": null,
+        "id": "journey-prophet-hijrah-leg-1",
+        "revision": 53,
+        "routeId": "journey-prophet-hijrah",
+        "schemaVersion": 1,
+        "sequence": 0,
+        "sharedDirection": "forward",
+        "sharedLegId": "shared-hijrah-mecca-thawr",
+        "startLocationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+        "status": "shared",
+        "travelMode": "land",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "waypointIds": []
+      },
+      {
+        "citationIds": [
+          "sira-quba"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "endLocationId": "location-quba",
+        "explanation": {
+          "ar": "تتبع السيرة المحطة التالية. الجزء بين الموضعين غير مرسوم."
+        },
+        "geometry": null,
+        "id": "journey-prophet-hijrah-leg-2",
+        "revision": 49,
+        "routeId": "journey-prophet-hijrah",
+        "schemaVersion": 1,
+        "sequence": 1,
+        "sharedDirection": "forward",
+        "sharedLegId": "shared-hijrah-thawr-quba",
+        "startLocationId": "location-thawr-cave",
+        "status": "shared",
+        "travelMode": "land",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "waypointIds": []
+      },
+      {
+        "citationIds": [
+          "sira-medina"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "endLocationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "explanation": {
+          "ar": "تتبع السيرة المحطة التالية. الجزء بين الموضعين غير مرسوم."
+        },
+        "geometry": null,
+        "id": "journey-prophet-hijrah-leg-3",
+        "revision": 53,
+        "routeId": "journey-prophet-hijrah",
+        "schemaVersion": 1,
+        "sequence": 2,
+        "startLocationId": "location-quba",
+        "status": "undrawn",
+        "travelMode": "land",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "waypointIds": []
+      },
+      {
+        "id": "journey-uthman-ibn-affan-abyssinia-leg-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "routeId": "journey-uthman-ibn-affan-abyssinia",
+        "sequence": 0,
+        "startLocationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+        "endLocationId": "location-abyssinia",
+        "status": "undrawn",
+        "geometry": null,
+        "waypointIds": [],
+        "confidence": "approximate",
+        "travelMode": "unknown"
+      },
+      {
+        "id": "journey-ruqayya-bint-muhammad-abyssinia-leg-1",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "routeId": "journey-ruqayya-bint-muhammad-abyssinia",
+        "sequence": 0,
+        "startLocationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+        "endLocationId": "location-abyssinia",
+        "status": "undrawn",
+        "geometry": null,
+        "waypointIds": [],
+        "confidence": "approximate",
+        "travelMode": "unknown"
+      }
+    ],
+    "route-waypoints": [],
+    "routes": [
+      {
+        "allowAnimation": false,
+        "citationIds": [
+          "sira-thawr",
+          "sira-quba"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "date": {
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 1
+          },
+          "kind": "point",
+          "originalText": "1 AH / 622 CE"
+        },
+        "editorialStatus": "draft",
+        "explanation": {
+          "ar": "المحطات مسمّاة في السيرة. لم يُرسم الطريق بينها."
+        },
+        "id": "journey-abu-bakr-hijrah",
+        "interpretation": "stops-only",
+        "movementContext": {
+          "ar": "خرج أبو بكر في صحبة النبي ﷺ ووصل معه إلى قباء.",
+          "en": "Abu Bakr departed with the Prophet ﷺ and arrived with him at Quba."
+        },
+        "participationCitationIds": [
+          "sira-thawr"
+        ],
+        "personId": "abu-bakr-al-siddiq",
+        "revision": 53,
+        "schemaVersion": 1,
+        "segmentIds": [
+          "journey-abu-bakr-hijrah-leg-1",
+          "journey-abu-bakr-hijrah-leg-2"
+        ],
+        "sourceIds": [
+          "ibn-hisham-saqqa-1955"
+        ],
+        "title": {
+          "ar": "هجرة أبي بكر",
+          "en": "Abu Bakr’s Hijrah"
+        },
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "visible": true,
+        "regionIds": [
+          "hijaz"
+        ]
+      },
+      {
+        "allowAnimation": false,
+        "citationIds": [
+          "sira-thawr",
+          "sira-quba",
+          "sira-medina"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "date": {
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 1
+          },
+          "kind": "point",
+          "originalText": "1 AH / 622 CE"
+        },
+        "editorialStatus": "draft",
+        "explanation": {
+          "ar": "المحطات مسمّاة في السيرة. لم يُرسم الطريق بينها."
+        },
+        "id": "journey-prophet-hijrah",
+        "interpretation": "stops-only",
+        "movementContext": {
+          "ar": "الهجرة من مكة إلى المدينة.",
+          "en": "Migration from Mecca to Medina."
+        },
+        "participationCitationIds": [
+          "sira-thawr"
+        ],
+        "personId": "prophet-muhammad",
+        "revision": 53,
+        "schemaVersion": 1,
+        "segmentIds": [
+          "journey-prophet-hijrah-leg-1",
+          "journey-prophet-hijrah-leg-2",
+          "journey-prophet-hijrah-leg-3"
+        ],
+        "sourceIds": [
+          "ibn-hisham-saqqa-1955"
+        ],
+        "title": {
+          "ar": "هجرة النبي ﷺ",
+          "en": "The Prophet’s Hijrah"
+        },
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "visible": true,
+        "regionIds": [
+          "hijaz"
+        ]
+      },
+      {
+        "id": "journey-uthman-ibn-affan-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "personId": "uthman-ibn-affan",
+        "title": {
+          "ar": "هجرة عثمان إلى الحبشة"
+        },
+        "date": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 610
+          },
+          "end": {
+            "precision": "year",
+            "year": 622
+          },
+          "originalText": null
+        },
+        "sourceIds": [
+          "ibn-hisham-saqqa-1955"
+        ],
+        "participationCitationIds": [
+          "sira-abyssinia"
+        ],
+        "interpretation": "stops-only",
+        "confidence": "approximate",
+        "allowAnimation": false,
+        "visible": true,
+        "segmentIds": [
+          "journey-uthman-ibn-affan-abyssinia-leg-1"
+        ],
+        "explanation": {
+          "ar": "أرض الحبشة وجهة في الخبر. الميناء والخط بين الموضعين غير موثقين هنا."
+        }
+      },
+      {
+        "id": "journey-ruqayya-bint-muhammad-abyssinia",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "personId": "ruqayya-bint-muhammad",
+        "title": {
+          "ar": "هجرة رقية إلى الحبشة"
+        },
+        "date": {
+          "kind": "range",
+          "calendar": "gregorian",
+          "certainty": "approximate",
+          "start": {
+            "precision": "year",
+            "year": 610
+          },
+          "end": {
+            "precision": "year",
+            "year": 622
+          },
+          "originalText": null
+        },
+        "sourceIds": [
+          "ibn-hisham-saqqa-1955"
+        ],
+        "participationCitationIds": [
+          "sira-abyssinia"
+        ],
+        "interpretation": "stops-only",
+        "confidence": "approximate",
+        "allowAnimation": false,
+        "visible": true,
+        "segmentIds": [
+          "journey-ruqayya-bint-muhammad-abyssinia-leg-1"
+        ],
+        "explanation": {
+          "ar": "أرض الحبشة وجهة في الخبر. الميناء والخط بين الموضعين غير موثقين هنا."
+        }
+      }
+    ],
+    "settings": [],
+    "shared-route-legs": [
+      {
+        "citationIds": [
+          "sira-thawr"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "endLocationId": "location-thawr-cave",
+        "explanation": {
+          "ar": "محطتان مسمّاتان. لم تعتمد هندسة بينهما."
+        },
+        "geometry": null,
+        "id": "shared-hijrah-mecca-thawr",
+        "revision": 53,
+        "schemaVersion": 1,
+        "startLocationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+        "status": "undrawn",
+        "title": {
+          "ar": "مكة إلى ثور",
+          "en": "Mecca to Thawr"
+        },
+        "travelMode": "land",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "waypointIds": []
+      },
+      {
+        "citationIds": [
+          "sira-quba"
+        ],
+        "confidence": "documented",
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "endLocationId": "location-quba",
+        "explanation": {
+          "ar": "محطتان مسمّاتان. لم تعتمد هندسة بينهما."
+        },
+        "geometry": null,
+        "id": "shared-hijrah-thawr-quba",
+        "revision": 53,
+        "schemaVersion": 1,
+        "startLocationId": "location-thawr-cave",
+        "status": "undrawn",
+        "title": {
+          "ar": "ثور إلى قباء",
+          "en": "Thawr to Quba"
+        },
+        "travelMode": "land",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "waypointIds": []
+      }
+    ],
+    "sources": [
+      {
+        "authors": [],
+        "createdAt": "2026-11-24T11:10:25.680Z",
+        "editorialStatus": "draft",
+        "id": "gazetteer-geonames",
+        "kind": "dataset",
+        "revision": 3,
+        "rights": "CC BY 4.0",
+        "schemaVersion": 1,
+        "title": {
+          "ar": "GeoNames"
+        },
+        "updatedAt": "2026-11-24T11:10:25.680Z",
+        "url": "https://www.geonames.org/export/"
+      },
+      {
+        "authors": [
+          "Natural Earth"
+        ],
+        "createdAt": "2026-11-23T11:39:13Z",
+        "editorialStatus": "published",
+        "id": "natural-earth",
+        "kind": "map",
+        "notes": "See the Phase 01 asset inventory and tile manifest for the exact archive checksum and publisher versus bundled version labels.",
+        "revision": 1,
+        "rights": "Public domain",
+        "schemaVersion": 1,
+        "title": {
+          "ar": "ناتشورال إيرث ٢",
+          "en": "Natural Earth II with Shaded Relief, Water, and Drainages"
+        },
+        "updatedAt": "2026-11-23T11:39:13Z",
+        "url": "https://www.naturalearthdata.com/downloads/10m-natural-earth-2/10m-natural-earth-2-with-shaded-relief-water-and-drainages/"
+      },
+      {
+        "authors": [
+          "OpenStreetMap contributors"
+        ],
+        "createdAt": "2026-11-23T11:39:13Z",
+        "editorialStatus": "published",
+        "id": "openstreetmap",
+        "kind": "map",
+        "revision": 1,
+        "rights": "OpenStreetMap data is available under the Open Database License. The OSMF Tile Usage Policy applies to requests to the Standard tile service.",
+        "schemaVersion": 1,
+        "title": {
+          "ar": "خريطة الشارع المفتوحة",
+          "en": "OpenStreetMap Standard"
+        },
+        "updatedAt": "2026-11-23T11:39:13Z",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "attribution": "Wikidata contributors",
+        "authors": [
+          "Wikidata contributors"
+        ],
+        "createdAt": "2026-11-30T09:36:18.735Z",
+        "editorialStatus": "draft",
+        "id": "source-wikidata-landmarks",
+        "kind": "dataset",
+        "publisher": "Wikimedia Foundation",
+        "revision": 49,
+        "rights": "CC0 1.0 for structured data. Atlas identifies the items and uses the points as modern references.",
+        "schemaVersion": 1,
+        "title": {
+          "ar": "إحداثيات المعالم الحديثة في ويكي بيانات",
+          "en": "Wikidata modern landmark coordinates"
+        },
+        "updatedAt": "2026-11-30T09:36:18.735Z",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+      },
+      {
+        "id": "quran-arabic-digital",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "kind": "primary-text",
+        "title": {
+          "ar": "القرآن الكريم"
+        },
+        "authors": [],
+        "edition": "النص العربي، العرض الرقمي في Quran.com، روجع في ٢٩ ديسمبر ٢٠٢٦",
+        "url": "https://quran.com/",
+        "rights": "إحالة إلى الآية وعرض خلاصة أصلية."
+      },
+      {
+        "id": "ibn-hisham-saqqa-1955",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "kind": "book",
+        "title": {
+          "ar": "السيرة النبوية لابن هشام"
+        },
+        "authors": [
+          "عبد الملك بن هشام"
+        ],
+        "publisher": "مصطفى البابي الحلبي",
+        "edition": "تحقيق السقا والأبياري والشلبي، الطبعة الثانية، ١٣٧٥هـ / ١٩٥٥م. النص الرقمي المطابق لترقيم الشاملة.",
+        "url": "https://hadits.net/ar/sirah/books/ibn-hisham",
+        "rights": "إحالة وتلخيص؛ لا يعاد نشر نص الطبعة."
+      },
+      {
+        "id": "tabari-ibrahim-1967",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "kind": "book",
+        "title": {
+          "ar": "تاريخ الرسل والملوك"
+        },
+        "authors": [
+          "محمد بن جرير الطبري"
+        ],
+        "publisher": "دار المعارف بمصر",
+        "edition": "تحقيق محمد أبو الفضل إبراهيم، الطبعة الثانية، ١٣٨٧هـ / ١٩٦٧م. نسخة الشاملة الرقمية.",
+        "url": "https://usul.ai/ar/t/tarikh-al-tabari/2604",
+        "rights": "إحالة وتلخيص؛ لا يعاد نشر نص الطبعة."
+      },
+      {
+        "id": "asset-badr-mortel",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "kind": "website",
+        "title": {
+          "ar": "صورة حديثة لبدر"
+        },
+        "authors": [
+          "Prof. Mortel"
+        ],
+        "url": "https://commons.wikimedia.org/w/index.php?title=File:General_view_of_the_battlefield_and_burial_ground_of_Badr,_Saudi_Arabia,_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_(4).jpg&oldid=962450860",
+        "rights": "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+        "attribution": "Prof. Mortel · Wikimedia Commons",
+        "publicationDate": "2021-06-09"
+      }
+    ],
+    "external-identity-bindings": [],
+    "relationship-claims": [
+      {
+        "id": "abu-bakr-asma",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-asma"
+        ],
+        "fromPersonId": "abu-bakr-al-siddiq",
+        "toPersonId": "asma-bint-abi-bakr",
+        "kind": "parentage",
+        "confidence": "documented",
+        "parentRole": "father"
+      },
+      {
+        "id": "prophet-ruqayya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "fromPersonId": "prophet-muhammad",
+        "toPersonId": "ruqayya-bint-muhammad",
+        "kind": "parentage",
+        "confidence": "documented",
+        "parentRole": "father"
+      },
+      {
+        "id": "uthman-ruqayya",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-abyssinia"
+        ],
+        "fromPersonId": "uthman-ibn-affan",
+        "toPersonId": "ruqayya-bint-muhammad",
+        "kind": "spouse",
+        "confidence": "documented"
+      },
+      {
+        "id": "ali-hasan",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-mission"
+        ],
+        "fromPersonId": "ali-ibn-abi-talib",
+        "toPersonId": "hasan-ibn-ali",
+        "kind": "parentage",
+        "confidence": "documented",
+        "parentRole": "father"
+      }
+    ],
+    "event-relations": [
+      {
+        "id": "hijrah-badr",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-badr"
+        ],
+        "fromEventId": "event-hijrah-to-medina",
+        "toEventId": "event-battle-of-badr"
+      },
+      {
+        "id": "siege-uthman-death",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-uthman"
+        ],
+        "fromEventId": "event-uthman-siege",
+        "toEventId": "event-uthman-death"
+      },
+      {
+        "id": "basra-kufa-mission",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "tabari-kufa-mission"
+        ],
+        "fromEventId": "event-basra-approach",
+        "toEventId": "event-kufa-mission"
+      }
+    ],
+    "route-stop-event-links": [
+      {
+        "id": "stop-journey-abu-bakr-hijrah-arrival",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-quba"
+        ],
+        "routeId": "journey-abu-bakr-hijrah",
+        "eventId": "event-hijrah-to-medina",
+        "segmentId": "journey-abu-bakr-hijrah-leg-2",
+        "locationId": "location-quba",
+        "stopKind": "end",
+        "confidence": "documented"
+      },
+      {
+        "id": "stop-journey-prophet-hijrah-arrival",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "sira-medina"
+        ],
+        "routeId": "journey-prophet-hijrah",
+        "eventId": "event-hijrah-to-medina",
+        "segmentId": "journey-prophet-hijrah-leg-3",
+        "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+        "stopKind": "end",
+        "confidence": "documented"
+      }
+    ],
+    "home-curations": [
+      {
+        "id": "atlas-home",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "revision": 1,
+        "items": [
+          {
+            "kind": "path",
+            "id": "hira-to-medina",
+            "title": {
+              "ar": "من حراء إلى المدينة"
+            },
+            "description": {
+              "ar": "اقرأ الشواهد واتبع محطات الاستكشاف."
+            },
+            "visual": {
+              "kind": "icon",
+              "key": "compass"
+            },
+            "steps": [
+              {
+                "id": "revelation",
+                "target": {
+                  "collection": "locations",
+                  "id": "location-hira-cave"
+                },
+                "introduction": {
+                  "ar": "حراء في خبر بدء الوحي."
+                },
+                "citationIds": [
+                  "sira-hira"
+                ],
+                "visual": {
+                  "kind": "icon",
+                  "key": "mountain"
+                }
+              },
+              {
+                "id": "thawr",
+                "target": {
+                  "collection": "locations",
+                  "id": "location-thawr-cave"
+                },
+                "introduction": {
+                  "ar": "غار ثور في خبر الهجرة."
+                },
+                "citationIds": [
+                  "sira-thawr"
+                ],
+                "visual": {
+                  "kind": "icon",
+                  "key": "mountain"
+                }
+              },
+              {
+                "id": "hijrah",
+                "target": {
+                  "collection": "routes",
+                  "id": "journey-prophet-hijrah"
+                },
+                "introduction": {
+                  "ar": "محطات ترويها السيرة. العرض يتبع المحطات المسماة."
+                },
+                "citationIds": [
+                  "sira-thawr",
+                  "sira-quba",
+                  "sira-medina"
+                ],
+                "visual": {
+                  "kind": "icon",
+                  "key": "route"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "record",
+            "id": "badr-view",
+            "target": {
+              "collection": "locations",
+              "id": "location-badr"
+            },
+            "title": {
+              "ar": "بدر اليوم"
+            },
+            "citationIds": [
+              "quran-badr"
+            ],
+            "visual": {
+              "kind": "media",
+              "mediaId": "media-badr-modern",
+              "alt": {
+                "ar": "جبال وأرض مفتوحة في صورة حديثة لبدر"
+              },
+              "fallbackIcon": "flag"
+            }
+          },
+          {
+            "kind": "record",
+            "id": "saqifa",
+            "target": {
+              "collection": "events",
+              "id": "event-saqifa"
+            },
+            "title": {
+              "ar": "اجتماع السقيفة"
+            },
+            "citationIds": [
+              "tabari-saqifa"
+            ],
+            "visual": {
+              "kind": "icon",
+              "key": "book"
+            }
+          },
+          {
+            "kind": "record",
+            "id": "iliya",
+            "target": {
+              "collection": "locations",
+              "id": "location-jerusalem"
+            },
+            "title": {
+              "ar": "إيلياء في خبر الطبري"
+            },
+            "citationIds": [
+              "tabari-jerusalem"
+            ],
+            "visual": {
+              "kind": "icon",
+              "key": "pin"
+            }
+          },
+          {
+            "kind": "record",
+            "id": "uthman",
+            "target": {
+              "collection": "characters",
+              "id": "uthman-ibn-affan"
+            },
+            "title": {
+              "ar": "عثمان بن عفان"
+            },
+            "citationIds": [
+              "sira-abyssinia",
+              "tabari-uthman"
+            ],
+            "visual": {
+              "kind": "icon",
+              "key": "user"
+            }
+          },
+          {
+            "kind": "record",
+            "id": "kufa",
+            "target": {
+              "collection": "locations",
+              "id": "location-kufa"
+            },
+            "title": {
+              "ar": "الكوفة"
+            },
+            "citationIds": [
+              "tabari-ali-death"
+            ],
+            "visual": {
+              "kind": "icon",
+              "key": "pin"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

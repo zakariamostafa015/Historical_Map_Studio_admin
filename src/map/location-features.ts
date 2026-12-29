@@ -1,9 +1,10 @@
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { Position } from "../domain/data-values";
 import { resolveLocationAppearance, type HistoricalLocation, type LocationStyleSettings } from "../domain/location-appearance";
+import { locationGlyph } from "./location-glyph";
 
 type Polygon = Extract<NonNullable<HistoricalLocation["geometry"]>, { type: "Polygon" }>;
-export type LocationOverlay = { geometry: NonNullable<HistoricalLocation["geometry"]>; kind: "historical" | "modern" | "uncertainty" };
+export type LocationOverlay = { geometry: NonNullable<HistoricalLocation["geometry"]>; kind: "historical" | "modern" | "uncertainty" | "previous" };
 
 export function collection(features: Feature[]): FeatureCollection {
   return { type: "FeatureCollection", features };
@@ -94,7 +95,7 @@ export function locationFeatures(records: HistoricalLocation[], styles?: Locatio
     const visible = marker.visible && marker.opacity > 0;
     const labelVisible = showLabels && label.visible && label.opacity > 0 && !!name.ar.trim() && label.minZoom <= label.maxZoom;
     if (geometry.type === "Point" && (visible || labelVisible)) {
-      const point = feature(geometry, { id, meaning, shape: marker.shape, color: marker.color, size: marker.size,
+      const point = feature(geometry, { id, meaning, shape: marker.shape, glyph: locationGlyph(record.featureType), color: marker.color, size: marker.size,
         opacity: visible ? marker.opacity : 0, outlineColor: marker.outlineColor, outlineWidth: marker.outlineWidth,
         selectable: visible }, id);
       points.push(point);

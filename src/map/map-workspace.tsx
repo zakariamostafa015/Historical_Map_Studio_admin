@@ -6,7 +6,8 @@ import type { LabelAppearance, RasterAppearance } from "../domain/appearance";
 import type { HistoricalLocation, LocationStyleSettings } from "../domain/location-appearance";
 import type { StudioRecord } from "../domain/studio-data";
 import { basemaps, formatCoordinates, terrainDetailZoom, type BasemapLabels, type BasemapMode, type Coordinates } from "./map-config";
-import { categoryName } from "./location-presentation";
+import { categoryName, locationAccuracy, locationConfidence, locationName } from "./location-presentation";
+import { LocationSymbol } from "./location-symbol";
 import { locationFeatures } from "./location-features";
 import { LocationLabels } from "./location-labels";
 import { referencePoints, searchReferencePoints } from "./reference-points";
@@ -74,7 +75,7 @@ export type RouteMapControl = {
   onChoose?: (ids: string[]) => void;
 };
 const confidencePriority = { documented: 0, approximate: 1, disputed: 2, illustrative: 3, unknown: 4 };
-const overlayLabels = { historical: "الموضع التاريخي", modern: "المرجع الحديث", uncertainty: "مساحة عدم اليقين" };
+const overlayLabels = { historical: "الموضع التاريخي", modern: "المرجع الحديث", uncertainty: "مساحة عدم اليقين", previous: "الموضع قبل التعديل" };
 const emptyRecords: HistoricalLocation[] = [];
 const emptyVertices: Coordinates[] = [];
 const emptyOverlays: LocationOverlay[] = [];
@@ -85,6 +86,7 @@ export type MapLayoutParts = {
   viewport: ReactNode;
   settings: ReactNode;
   status: ReactNode;
+  overview: ReactNode;
   locationDirectory: ReactNode;
   locationChoices: ReactNode;
   clearLocationChoices: () => void;
@@ -257,7 +259,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
           if (routes?.length) { routeRef.current?.onChoose?.(routes); return; }
           const regions = regionRef.current && findRegions();
           if (regions?.length) regionRef.current?.onChoose(regions);
-          else selectAndCopy(coordinates);
+          else if (!coverOverview) selectAndCopy(coordinates);
         }
         if (!control?.records.length) { remaining(); return; }
         void findLocations().then(({ ids, expand }) => {
@@ -326,7 +328,8 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   }, [mapState, loadedMap, capture, selectedId, highlightedIds]);
 
   useEffect(() => {
-    if (mapState === "ready" && locationEnabled) loadedMap?.setLocationPreview(overlays.filter(overlay => overlay.kind === "modern"), vertices);
+    if (mapState === "ready" && locationEnabled) loadedMap?.setLocationPreview(
+      overlays.filter(overlay => overlay.kind === "modern" || overlay.kind === "previous"), vertices);
   }, [mapState, loadedMap, locationEnabled, overlays, vertices]);
 
   useEffect(() => {
@@ -371,7 +374,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   useEffect(() => {
     if (mapState !== "ready" || !discoveryFocus) return;
     loadedMap?.fitJourney(discoveryFocus.points, container.current?.closest(".atlas-stage")
-      ?.querySelector(".atlas-panel[data-guide-open]")?.getBoundingClientRect(), terrainDetailZoom);
+      ?.querySelector(".atlas-panel:is([data-guide-open], [data-place-open]):not([hidden])")?.getBoundingClientRect(), terrainDetailZoom);
     return () => loadedMap?.cancelJourneyFit();
   }, [mapState, loadedMap, discoveryFocus]);
 
@@ -404,10 +407,18 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   }
 
   function chooseLocation(id: string) {
-    if (!layout) setChoiceIds([]);
+    setChoiceIds([]);
     locationControl?.onChoose(id);
   }
 
+  const overviewLabel = atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي";
+  const overview = <button className="map-action map-reset" type="button" disabled={!ready} onClick={() => {
+    playback?.suspendFollow();
+    map.current?.reset(atlasCamera);
+  }} aria-label={overviewLabel} title={overviewLabel}>
+    <RotateCcw className="map-reset-icon" aria-hidden="true" />
+    <span className="map-reset-label">{overviewLabel}</span>
+  </button>;
   const viewToolbar = (
     <div className="map-toolbar">
       <div className="map-modes" role="group" aria-label="طبقة الأساس">
@@ -418,15 +429,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
           </button>
         ))}
       </div>
-      <button className="map-action map-reset" type="button" disabled={!ready} onClick={() => {
-        playback?.suspendFollow();
-        map.current?.reset(atlasCamera);
-      }}
-        aria-label={atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}
-        title={atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}>
-        <RotateCcw className="map-reset-icon" aria-hidden="true" />
-        <span className="map-reset-label">{atlasCamera ? "إعادة عرض الأطلس" : "إعادة العرض الإقليمي"}</span>
-      </button>
+      {!layout && overview}
     </div>
   );
   const locationOptions = (categoryRecords.length > 0 && <div className="map-location-controls" role="group" aria-label="خيارات المواقع التاريخية">
@@ -494,6 +497,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   );
   const viewport = (
     <div className="map-viewport" data-raster-status={ready ? rasterStatus : mapState}
+      data-location-count={locationData.points.features.length + locationData.areas.features.length}
       data-region-boundary-count={visibleRegions.features.length}
       data-route-count={new Set(visibleLines.features.map(line => line.properties.routeId)).size}
       data-zoom={view?.zoom} data-bearing={view?.bearing} data-center={view && formatCoordinates(view.center)}>
@@ -521,7 +525,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   const feedback = (
     <div className="map-feedback">
       <p id={helpId}>{capture ? "حدّد موضعًا على الخريطة أو استخدم مفاتيح الأسهم ثم اختر مركز العرض."
-        : records.length > 0 ? "اختر موقعًا لعرض تفاصيله. انقر على الخريطة لنسخ الإحداثيات، أو حدّد مركز العرض بلوحة المفاتيح."
+        : layout ? "اختر علامة أو ابحث في المواقع. استخدم مفاتيح الأسهم لتحريك الخريطة."
           : "انقر على الخريطة لنسخ الإحداثيات، أو استخدم مفاتيح الأسهم وحدّد مركز العرض."}</p>
       {!layout && !failed && <p role="status">{ready ? statusText[rasterStatus] : statusText.loading}</p>}
       {!layout && ready && rasterFailed && (
@@ -576,11 +580,18 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   const locationChoices = !capture && chooserOpen && (
     <div className="map-location-details map-location-chooser" id={chooserId} ref={chooser} tabIndex={-1} role="region" aria-label="اختيار موقع"
       onKeyDown={event => { if (event.key === "Escape" && !layout) closeChooser(); }}>
-      <div className="map-location-actions"><h3>اختيار موقع</h3><button type="button" className="map-action" onClick={closeChooser}>إغلاق قائمة المواقع</button></div>
-      <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
+      <div className="map-location-actions"><h3>{choiceIds === "all" ? "اختيار موقع" : "مواقع متقاربة"}</h3>
+        <button type="button" className="map-action" onClick={closeChooser}>إغلاق قائمة المواقع</button></div>
+      {choiceIds !== "all" && choiceRecords.length <= 8 ? <ul className="atlas-overlap-list">
+        {choiceRecords.map(record => <li key={record.id}><button type="button" className="map-action" onClick={() => chooseLocation(record.id)}>
+          <LocationSymbol category={record.featureType} />
+          <span><bdi>{locationName(record, language)}</bdi>
+            <small>{categoryName(record.featureType)} · {locationAccuracy[record.accuracy]} · {locationConfidence[record.confidence]}</small></span>
+        </button></li>)}
+      </ul> : <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
         <LocationList key={choiceIds === "all" ? "all" : choiceIds.join(",")} records={choiceIds === "all" ? filtered : choiceRecords}
           aliases={aliases} language={language} selected={selectedId} onChoose={chooseLocation} paginationFirst={!!layout} />
-      </Suspense>
+      </Suspense>}
       {choiceIds !== "all" && (
         <button type="button" className="map-action" onClick={() => layout ? closeChooser() : setChoiceIds("all")}>البحث في كل المواقع</button>
       )}
@@ -589,10 +600,11 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
 
   if (layout) return <JourneyMapFocusContext value={journeyMapFocus}>{layout.render({
     viewport,
+    overview,
     settings: <>{viewControls}{referenceSearch}{coordinatesBar}{feedback}</>,
-    status: !failed && rasterStatus !== "ready" && (
+    status: !failed && (rasterStatus !== "ready" || enlarged) && (
       <div className="atlas-raster-status">
-        <p className="studio-status" role="status">{ready ? statusText[rasterStatus] : statusText.loading}</p>
+        <p className="studio-status" role="status">{ready ? statusText[rasterStatus] || "التضاريس للعرض الإقليمي." : statusText.loading}</p>
         {ready && rasterFailed && <button className="map-action" type="button" onClick={() => map.current?.setBasemap(mode)}>
           إعادة تحميل الخلفية
         </button>}

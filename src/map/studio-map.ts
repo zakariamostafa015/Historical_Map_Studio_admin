@@ -51,7 +51,8 @@ export function loadMapLibre() {
 export async function createStudioMap(container: HTMLElement, events: MapEvents, signal: AbortSignal, initialCamera?: AtlasCamera,
   initialView?: View, coverOverview = false) {
   const {
-    AJAXError, LngLat, LngLatBounds, Map: MapLibre, Marker, MercatorCoordinate, NavigationControl, addProtocol, getVersion, removeProtocol, setWorkerUrl,
+    AJAXError, LngLat, LngLatBounds, Map: MapLibre, Marker, MercatorCoordinate, NavigationControl, ScaleControl,
+    addProtocol, getVersion, removeProtocol, setWorkerUrl,
   } = await loadMapLibre();
   signal.throwIfAborted();
   setWorkerUrl(`/maps/vendor/maplibre-gl-worker.mjs?v=${getVersion()}`);
@@ -97,6 +98,8 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       "NavigationControl.ZoomIn": "تكبير",
       "NavigationControl.ZoomOut": "تصغير",
       "NavigationControl.ResetBearing": "إعادة توجيه الخريطة إلى الشمال",
+      "ScaleControl.Meters": "م",
+      "ScaleControl.Kilometers": "كم",
       "CooperativeGesturesHandler.WindowsHelpText": "استخدم Ctrl مع التمرير للتكبير",
       "CooperativeGesturesHandler.MacHelpText": "استخدم ⌘ مع التمرير للتكبير",
       "CooperativeGesturesHandler.MobileHelpText": "استخدم إصبعين لتحريك الخريطة",
@@ -200,6 +203,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
   });
 
   map.addControl(new NavigationControl(), "top-left");
+  if (coverOverview) map.addControl(new ScaleControl({ maxWidth: 88 }), "bottom-left");
   let resizeFrame = 0;
   const resize = new ResizeObserver(() => {
     if (!resizeFrame) resizeFrame = requestAnimationFrame(() => {

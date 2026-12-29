@@ -1,0 +1,98 @@
+{
+  "browser": "151.0.7922.34",
+  "public": [
+    {
+      "size": "390x844",
+      "rtl": true,
+      "overflow": false,
+      "map": 0.7956161137440758,
+      "photo": "licensed web image rendered",
+      "controls": "zoom, fit and attribution reachable"
+    },
+    {
+      "size": "320x640",
+      "rtl": true,
+      "overflow": false,
+      "map": 0.737890625,
+      "photo": "licensed web image rendered",
+      "controls": "zoom, fit and attribution reachable"
+    },
+    {
+      "size": "375x812",
+      "rtl": true,
+      "overflow": false,
+      "map": 0.8232758620689655,
+      "photo": "licensed web image rendered",
+      "controls": "zoom, fit and attribution reachable"
+    },
+    {
+      "size": "430x932",
+      "rtl": true,
+      "overflow": false,
+      "map": 0.8417381974248928,
+      "photo": "licensed web image rendered",
+      "controls": "zoom, fit and attribution reachable"
+    },
+    {
+      "size": "768x1024",
+      "rtl": true,
+      "overflow": false,
+      "map": 0.85595703125,
+      "photo": "licensed web image rendered",
+      "controls": "zoom, fit and attribution reachable"
+    },
+    {
+      "size": "1440x900",
+      "rtl": true,
+      "overflow": false,
+      "map": 0.8361111111111111,
+      "photo": "licensed web image rendered",
+      "controls": "zoom, fit and attribution reachable"
+    },
+    {
+      "overlap": "coincident test-only geometry, keyboard selection through real MapLibre"
+    },
+    {
+      "fallback": "search while all terrain requests fail"
+    }
+  ],
+  "admin": [
+    {
+      "size": "390x844",
+      "capture": "invalid candidate blocked, Cancel restored coordinates and retained text, Apply updated the working form"
+    },
+    {
+      "size": "1440x900",
+      "saved": 1,
+      "readOnlyDemoRevision": 0,
+      "publishDisabled": true
+    }
+  ],
+  "failures": [],
+  "browserErrors": [],
+  "screenshots": [
+    "atlas-390x844.png",
+    "atlas-peek-390x844.png",
+    "atlas-evidence-390x844.png",
+    "atlas-period-390x844.png",
+    "atlas-layers-390x844.png",
+    "atlas-unlocated-390x844.png",
+    "admin-place-390x844.png",
+    "admin-capture-390x844.png",
+    "atlas-320x640.png",
+    "atlas-375x812.png",
+    "atlas-430x932.png",
+    "atlas-768x1024.png",
+    "atlas-1440x900.png",
+    "atlas-peek-1440x900.png",
+    "atlas-evidence-1440x900.png",
+    "atlas-period-1440x900.png",
+    "atlas-layers-1440x900.png",
+    "atlas-unlocated-1440x900.png",
+    "admin-place-1440x900.png",
+    "admin-capture-1440x900.png",
+    "admin-review-1440x900.png",
+    "atlas-overlap-technical-fixture-1440x900.png",
+    "atlas-terrain-fallback-1440x900.png"
+  ]
+}

@@ -17,6 +17,10 @@ import { LocationAreaFields, LocationPointFields } from "./location-geometry";
 import { LocationReferenceSearch } from "./location-reference";
 import { LocationStyleFields } from "./location-style-editor";
 import { AdminHistoryPreview } from "./history-preview";
+import { homeMediaRights, publicMediaUrl } from "../domain/home-curation";
+import { useEditorLinks } from "./editor-view";
+import { RelatedRecordButton } from "./record-reference";
+import { LocationSymbol } from "../map/location-symbol";
 import type { AdminDraft } from "./use-admin-draft";
 
 export type LocationPreview = { geometry: NonNullable<Location["geometry"]>; kind: "historical" | "modern" | "uncertainty" };
@@ -91,6 +95,9 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
   onMapPreview?: () => void;
 }) {
   const [error, setError] = useState("");
+  const [relatedEvent, setRelatedEvent] = useState("");
+  const [relatedPerson, setRelatedPerson] = useState("");
+  const editorLinks = useEditorLinks();
   const { record } = form;
   const modern = record.modernReference ?? emptyModernReference;
   const provenance = record.coordinateProvenance ?? emptyProvenance;
@@ -103,6 +110,8 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
   const aliasSuggestions = query.length < 2 ? [] : dataset.collections["location-names"].filter(alias =>
     alias.locationId !== record.id && alias.citationIds.length && normalizePlaceName(alias.name).startsWith(query) &&
     !form.aliases.some(row => row.name === alias.name && row.language === alias.language)).slice(0, 5);
+  const eventLinks = dataset.collections["event-locations"].filter(link => link.locationId === record.id);
+  const personLinks = dataset.collections["person-locations"].filter(link => link.locationId === record.id);
 
   function update(recordChanges: Partial<Location>) {
     onChange({ ...form, record: { ...record, ...recordChanges }, dirty: true });
@@ -161,6 +170,8 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
             {!Object.hasOwn(placeCategories, record.featureType) && <option value={record.featureType}>{record.featureType}</option>}
           </select>
         </label>
+        <div className="admin-atlas-marker"><LocationSymbol category={record.featureType} />
+          <p className="admin-note">أيقونة الفئة. اختر شكل إطار العلامة من إعدادات المظهر.</p></div>
         </EditorSection>
         <EditorSection title="المرجع الحديث" fields="modernReference"
           missing={form.modernEnabled ? [modern.name.ar.trim() ? "" : "اسم المرجع"] : undefined}
@@ -278,6 +289,33 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
             })} /></label>
           </div>
         </EditorSection>
+        <EditorSection title="الأحداث والشخصيات المرتبطة" fields="related-records"
+          complete={eventLinks.length + personLinks.length ? `الارتباطات (${eventLinks.length + personLinks.length})` : "يمكن إضافة ارتباط موثّق"}>
+          {eventLinks.map(link => <RelatedRecordButton key={link.id} collection="event-locations" id={link.id}>
+            {dataset.collections.events.find(event => event.id === link.eventId)?.title.ar ?? link.eventId}
+          </RelatedRecordButton>)}
+          {personLinks.map(link => <RelatedRecordButton key={link.id} collection="person-locations" id={link.id}>
+            {dataset.collections.characters.find(person => person.id === link.personId)?.name.ar ?? link.personId}
+          </RelatedRecordButton>)}
+          {editorLinks && <details className="admin-change">
+            <summary>إدارة ارتباط جديد</summary>
+            <p className="admin-note">افتح السجل المالك وأضف ارتباط الموقع ودوره وشاهده.</p>
+            <label className="admin-field">الحدث المالك
+              <select value={relatedEvent} onChange={event => setRelatedEvent(event.target.value)}>
+                <option value="">اختر حدثًا</option>
+                {dataset.collections.events.map(event => <option key={event.id} value={event.id}>{event.title.ar}</option>)}
+              </select>
+            </label>
+            <RelatedRecordButton collection="events" id={relatedEvent}>فتح محرر الحدث</RelatedRecordButton>
+            <label className="admin-field">الشخصية المالكة
+              <select value={relatedPerson} onChange={event => setRelatedPerson(event.target.value)}>
+                <option value="">اختر شخصية</option>
+                {dataset.collections.characters.map(person => <option key={person.id} value={person.id}>{person.name.ar}</option>)}
+              </select>
+            </label>
+            <RelatedRecordButton collection="characters" id={relatedPerson}>فتح محرر الشخصية</RelatedRecordButton>
+          </details>}
+        </EditorSection>
         <EditorSection title="الأدلة والوسائط" fields="citationIds mediaIds"
           complete={record.citationIds.length ? `الاستشهادات المرفقة (${record.citationIds.length})` : "لم يُرفق دليل وصف الموقع"}>
         <CitationChoices dataset={dataset} sources={sources} label="استشهادات وصف الموقع" citations={historicalCitations} value={record.citationIds}
@@ -286,11 +324,23 @@ export function LocationEditor({ form, dataset, base, state, onChange, onReview,
           onChange={sourceDraft => onChange({ ...form, sourceDraft })} />
         <details className="admin-change">
           <summary>الوسائط المرتبطة ({record.mediaIds?.length ?? 0})</summary>
-          {dataset.collections.media.length ? dataset.collections.media.map(media => (
-            <label className="admin-checkbox" key={media.id}><input type="checkbox" checked={!!record.mediaIds?.includes(media.id)}
-              onChange={event => update({ mediaIds: event.target.checked ? [...(record.mediaIds ?? []), media.id] : record.mediaIds?.filter(id => id !== media.id) })} />
-              {media.title.ar}</label>
-          )) : <p className="admin-note">لا توجد وسائط في مساحة العمل.</p>}
+          {dataset.collections.media.length ? dataset.collections.media.map(media => {
+            const linked = !!record.mediaIds?.includes(media.id);
+            const rights = homeMediaRights(dataset, media.id);
+            const publicLink = media.allowPublicLink && media.editorialStatus !== "rejected" && publicMediaUrl(media.url);
+            return <div className="admin-atlas-media" key={media.id}>
+              <label className="admin-checkbox"><input type="checkbox" checked={linked}
+                onChange={event => update({ mediaIds: event.target.checked ? [...(record.mediaIds ?? []), media.id] : record.mediaIds?.filter(id => id !== media.id) })} />
+                {media.title.ar}</label>
+              <p className="admin-note">{rights ? "عرض مصوّر في مختارات الأطلس مع الإسناد" : publicLink ?
+                "الإحالة الخارجية متاحة مع رمز بديل" : "العرض العام غير متاح؛ يظهر الرمز البديل"}</p>
+              {linked && <>
+                <p dir="auto">{media.attribution} · {media.rights}</p>
+                <p dir="auto">{media.restrictions}</p>
+                <RelatedRecordButton collection="media" id={media.id}>تحرير حقوق الوسيط</RelatedRecordButton>
+              </>}
+            </div>;
+          }) : <p className="admin-note">لا توجد وسائط في مساحة العمل.</p>}
         </details>
         </EditorSection>
         </EditorSections>

@@ -1,0 +1,120 @@
+{
+  "browser": "151.0.7922.34",
+  "baseline": [
+    {
+      "size": "1440x900",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true,
+      "canvases": 1
+    },
+    {
+      "size": "1440x900",
+      "surface": "admin-record",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true
+    },
+    {
+      "size": "390x844",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true,
+      "canvases": 1
+    },
+    {
+      "size": "390x844",
+      "surface": "admin-record",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": false
+    },
+    {
+      "size": "320x640",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true,
+      "canvases": 1
+    },
+    {
+      "size": "375x812",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true,
+      "canvases": 1
+    },
+    {
+      "size": "430x932",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true,
+      "canvases": 1
+    },
+    {
+      "size": "768x1024",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true,
+      "canvases": 1
+    }
+  ],
+  "proposal": [
+    {
+      "size": "1440x900",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true
+    },
+    {
+      "size": "1440x900",
+      "interaction": "selection, keyboard/touch evidence, period, cluster chooser, search with unavailable terrain, admin apply/cancel, and preview scope"
+    },
+    {
+      "size": "390x844",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true
+    },
+    {
+      "size": "390x844",
+      "interaction": "selection, keyboard/touch evidence, period, cluster chooser, search with unavailable terrain, admin apply/cancel, and preview scope"
+    },
+    {
+      "size": "320x640",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true
+    },
+    {
+      "size": "375x812",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true
+    },
+    {
+      "size": "430x932",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true
+    },
+    {
+      "size": "768x1024",
+      "surface": "atlas-place",
+      "direction": "rtl",
+      "overflow": false,
+      "credit": true
+    }
+  ],
+  "errors": []
+}

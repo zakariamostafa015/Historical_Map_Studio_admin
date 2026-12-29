@@ -50,8 +50,15 @@ Before PR handoff capture the implemented app again. Compare actual before/after
 | 28 December 2026 | Mini genealogy in Atlas detail · visual supplement | Pending approval for the added detail disclosure. The existing tree and claim schema supply the planned destination and projection. | [Mini genealogy visual review](ux-03/MINI_GENEALOGY_REVIEW.md) |
 | 28 December 2026 | Sandbox release and live release | Separate decisions. Neither is authorized by T01. | [Release procedure](#disposable-editorial-rehearsal) |
 | 29 December 2026 | Dataset v7 contract 1.0 and compact Mini Genealogy | Owner approved implementation and isolated integration testing. A separately scoped positive release and restore rehearsal remains pending. | [Contract](ux-03/CONTRACT_V7.md) · [Visual supplement](ux-03/MINI_GENEALOGY_REVIEW.md) |
-| 29 December 2026 | UX-04 entry and visual review | Owner authorized UX-04 after explicit UX-03 PR acceptance. Substantial UX-04 UI implementation requires its own visual approval. | [Phase brief](phases/phase-04.md) |
 | 29 December 2026 | One disposable rehearsal `ux03-v7-01` | Owner authorized the named synthetic fixture, empty activation, editorial review, one sandbox release and readback, and both sandbox restores. The single execution aborted before activation. | [Run scope, isolation and result](ux-03/SANDBOX_RELEASE.md) |
+
+### UX-04 scope and review record
+
+| Date | Decision and version | Owner status | Evidence |
+| --- | --- | --- | --- |
+| 29 December 2026 | UX-03 manual PR acceptance and UX-04 entry | Owner confirmed acceptance and authorized UX-04 only. PR URL unavailable. Ordinary additions and corrections to the isolated development demo are in scope, with backup, initial fingerprint and the specified three-work historical library. | [Phase brief](phases/phase-04.md) · [Recorded data boundary](ux-04/RESEARCH_BASELINE.md) |
+| 29 December 2026 | Green Atlas 0.1 · public Atlas, search and period controls, overlap and place sheets, Studio location editor, map capture and snapshot preview | Owner explicitly approved Green Atlas 0.1 and authorized implementation through the manual UX-04 PR checkpoint. | [Visual review](ux-04/VISUAL_REVIEW.md) · [Screenshots](../evidence/product-reimagining/UX-04/INDEX.md) |
+| 29 December 2026 | UX-04 contracts and release | The implementation reuses the approved v7 contract. The isolated demo supports private drafts and review. The positive V04 sandbox rehearsal requires a scoped owner grant. | [Integration and manual handoff](ux-04/HANDOFF.md#review-status) |
 
 ## Versioned JSON and API decisions
 
