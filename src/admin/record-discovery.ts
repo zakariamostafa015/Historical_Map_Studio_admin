@@ -1,6 +1,6 @@
 import type { StudioDataset, StudioRecord, CollectionName } from "../domain/studio-data";
 import type { RecordDiff } from "../domain/data-transfer";
-import { adminSections, entityKey, listEntities, type Entity } from "./admin-entities";
+import { adminSections, entityKey, listEntities, type Entity, type RecordEditorialStatus } from "./admin-entities";
 
 export const collectionGroups = [
   { label: "السجلات التاريخية", collections: ["locations", "location-names", "regions", "characters", "relationship-claims", "person-locations",
@@ -22,12 +22,13 @@ export const collectionLabels = {
   "route-stop-event-links": "أحداث محطات الرحلات",
   sources: "المصادر", citations: "الاستشهادات", media: "الوسائط", "editorial-reviews": "المراجعات",
   "external-identity-bindings": "روابط المعرّفات الخارجية",
+  "home-curations": "مختارات واجهة الأطلس",
 } satisfies Record<CollectionName, string>;
 
 export const recordCollator = new Intl.Collator("ar", { numeric: true });
 
 export function discoveryEntities(dataset: StudioDataset, changes: RecordDiff[],
-  statuses: ReadonlyMap<string, StudioRecord["editorialStatus"]>): Entity[] {
+  statuses: ReadonlyMap<string, RecordEditorialStatus>): Entity[] {
   const direct = listEntities(dataset, changes, statuses);
   const byKey = new Map(direct.map(entity => [entity.key, entity]));
   const rows = dataset.collections;

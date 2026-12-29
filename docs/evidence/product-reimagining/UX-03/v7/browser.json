@@ -1,0 +1,91 @@
+{
+  "browser": "151.0.7922.34",
+  "origin": "http://127.0.0.1:4415",
+  "results": [
+    {
+      "size": "1440x900",
+      "public": "single map, curated path and Back, citation, exact ancestry, focus return and reload"
+    },
+    {
+      "size": "1440x900",
+      "admin": "working, saved, published and unavailable review previews with private input"
+    },
+    {
+      "size": "390x844",
+      "public": "single map, curated path and Back, citation, exact ancestry, focus return and reload"
+    },
+    {
+      "size": "390x844",
+      "admin": "working, saved, published and unavailable review previews with private input"
+    },
+    {
+      "size": "320x640",
+      "public": "single map, curated path and Back, citation, exact ancestry, focus return and reload"
+    },
+    {
+      "size": "320x640",
+      "admin": "working, saved, published and unavailable review previews with private input"
+    },
+    {
+      "size": "375x812",
+      "public": "single map, curated path and Back, citation, exact ancestry, focus return and reload"
+    },
+    {
+      "size": "375x812",
+      "admin": "working, saved, published and unavailable review previews with private input"
+    },
+    {
+      "size": "430x932",
+      "public": "single map, curated path and Back, citation, exact ancestry, focus return and reload"
+    },
+    {
+      "size": "430x932",
+      "admin": "working, saved, published and unavailable review previews with private input"
+    },
+    {
+      "size": "768x1024",
+      "public": "single map, curated path and Back, citation, exact ancestry, focus return and reload"
+    },
+    {
+      "size": "768x1024",
+      "review": "saved curation submitted at its exact revision and previewed privately"
+    },
+    {
+      "size": "768x1024",
+      "admin": "working, saved, published and unavailable review previews with private input"
+    }
+  ],
+  "requests": [
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png",
+    "https://images.example.org/ux03-fixture.png"
+  ],
+  "consoleErrors": [],
+  "legacy": {
+    "client": "compatible v6 published revision 0; private v7 refused",
+    "writer": "pre-v7 generation reader refused a v7 fixture initialized for private editing",
+    "preserved": true
+  }
+}

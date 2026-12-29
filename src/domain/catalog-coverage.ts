@@ -8,7 +8,7 @@ export const coverageEligibility = ["unassessed", "eligible", "ineligible"] as c
 export const coverageDispositions = ["pending-review", "migrated", "merged", "deferred", "rejected", "excluded"] as const;
 const revision = z.int().nonnegative();
 const detail = z.string().trim().min(1);
-const snapshot = z.strictObject({ revision, schemaVersion: z.literal([1, 2, 3, 4, 5, 6]), sha256: sha256Text });
+const snapshot = z.strictObject({ revision, schemaVersion: z.literal([1, 2, 3, 4, 5, 6, 7]), sha256: sha256Text });
 const target = z.strictObject({ collection: z.enum(collectionNames), id: stableId, role: z.enum(["primary", "dependent"]) });
 const claimEvidence = z.strictObject({ id: stableId, locator: detail });
 

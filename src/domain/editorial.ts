@@ -1,6 +1,8 @@
 import { canonicalJson, type RecordDiff } from "./data-transfer";
 import type { DataIssue } from "./data-validation";
 import { genealogyEvidenceIssues } from "./genealogy";
+import { homeRecord, projectHome, type CurationDependency } from "./home-curation";
+import { homeCurationCollection } from "./home-curation-schema";
 import { regionEvidenceIssues } from "./location-publication";
 import { routePublicationIssues } from "./route-publication";
 import { collectionRecords, type StudioDataset, type StudioRecord } from "./studio-data";
@@ -8,7 +10,7 @@ import { evidenceReplacementIssues, workbenchEvidenceIssues } from "./workbench"
 
 export type ReviewTarget = Omit<RecordDiff, "before" | "after"> & { revision: number; kind: "upsert" | "delete" };
 export type ReviewDecision = { target: ReviewTarget; status: "in-review" | "approved" | "rejected";
-  reviewer: string; notes?: string; at: string };
+  reviewer: string; notes?: string; at: string; curationClosure?: CurationDependency[] };
 export type ReviewItem = { target: ReviewTarget; before: StudioRecord | null; after: StudioRecord | null };
 
 export function reviewKey({ collection, id, revision, kind }: ReviewTarget) {
@@ -67,10 +69,20 @@ export function publicationEvidence(changes: RecordDiff[], published: StudioData
   const route = routePublicationIssues(changes, draft, new Set());
   const regions = changes.flatMap(({ collection, before, after }) => collection === "regions" && after && "alternateNames" in after
     ? regionEvidenceIssues(after, before && "alternateNames" in before ? before : undefined) : []);
+  const home = homeRecord(draft);
+  const curation = projectHome(draft);
+  const items = reviewItems(changes, draft, route);
+  if (home && !items.some(({ target }) => target.collection === homeCurationCollection) &&
+      canonicalJson(projectHome(published).closure) !== canonicalJson(curation.closure)) {
+    items.push({ target: { collection: homeCurationCollection, id: home.id, revision: home.revision, kind: "upsert" },
+      before: homeRecord(published) ?? null, after: home });
+  }
   return {
     workbench: [...workbenchEvidenceIssues(changes), ...evidenceReplacementIssues(changes, published), ...genealogyEvidenceIssues(changes, draft)],
     locations: locationIssues(changes), regions,
     routes: route.filter(issue => issue.code !== "missing_route_review"),
-    items: reviewItems(changes, draft, route),
+    curation: curation.issues,
+    curationClosure: curation.closure,
+    items,
   };
 }

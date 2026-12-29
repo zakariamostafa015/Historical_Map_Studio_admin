@@ -1,0 +1,13 @@
+﻿AssertionError [ERR_ASSERTION]: The input did not match the regular expression /rehearsal interruption/. Input:
+
+'Error [ERR_ACCESS_DENIED]: fsync API is disabled when Permission Model is enabled.'
+
+    at async verify (C:\Users\TUF\AppData\Local\Temp\hms-ux03-v7-release-20261229-01\runner\modern\scripts\verify-ux03-release.js:90:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Error],
+  expected: /rehearsal interruption/,
+  operator: 'rejects',
+  diff: 'simple'
+}
+

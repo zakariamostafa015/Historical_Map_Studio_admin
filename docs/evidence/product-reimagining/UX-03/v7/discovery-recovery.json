@@ -1,0 +1,81 @@
+{
+  "browser": "151.0.7922.34",
+  "node": "v26.13.1",
+  "screens": [
+    {
+      "size": "1440x900",
+      "input": "keyboard and pointer",
+      "dir": "rtl",
+      "overflow": 0,
+      "height": 786,
+      "canvas": 1
+    },
+    {
+      "size": "768x1024",
+      "input": "touch emulation",
+      "dir": "rtl",
+      "overflow": 0,
+      "height": 910,
+      "canvas": 1
+    },
+    {
+      "size": "430x932",
+      "input": "touch emulation",
+      "dir": "rtl",
+      "overflow": 0,
+      "height": 818,
+      "canvas": 1
+    },
+    {
+      "size": "390x844",
+      "input": "touch emulation",
+      "dir": "rtl",
+      "overflow": 0,
+      "height": 730,
+      "canvas": 1
+    },
+    {
+      "size": "375x812",
+      "input": "touch emulation",
+      "dir": "rtl",
+      "overflow": 0,
+      "height": 702,
+      "canvas": 1
+    },
+    {
+      "size": "320x640",
+      "input": "touch emulation",
+      "dir": "rtl",
+      "overflow": 0,
+      "height": 505.75,
+      "canvas": 1
+    }
+  ],
+  "recovery": [
+    {
+      "size": "390x844",
+      "checks": [
+        "published data retry",
+        "stale preference",
+        "corrupt preference",
+        "denied storage",
+        "search completes while terrain responses are held"
+      ]
+    },
+    {
+      "size": "1440x900",
+      "checks": [
+        "published data retry",
+        "stale preference",
+        "corrupt preference",
+        "denied storage",
+        "search completes while terrain responses are held"
+      ]
+    }
+  ],
+  "supplement": [
+    "390x844",
+    "1440x900"
+  ],
+  "failures": []
+}

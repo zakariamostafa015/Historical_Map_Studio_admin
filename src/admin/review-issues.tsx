@@ -20,6 +20,11 @@ export function reviewIssueMessage(issue: DataIssue) {
     case "linked_evidence_replacement": return "جهّز مصدرًا أو استشهادًا بديلًا، ثم حدّث الروابط التي تعتمد عليه.";
     case "mixed_publication": return "هذا السجل خارج نطاق النشر الحالي. راجع تغييره في المقارنة.";
     case "unapproved_publication": return "اعتمد المراجعة المحفوظة لهذا السجل قبل النشر.";
+    case "target_unpublished": return "اختر سجلًا مؤهّلًا في النسخة المرشحة للنشر.";
+    case "citation_missing": return "اربط الادعاء بمصدر متاح وموضع استشهاد محدد.";
+    case "media_embed_denied": return "اختر رمزًا أو صورة ذات إذن للتضمين وأرفق استشهاد الترخيص.";
+    case "dependency_invalid": return "راجع السجل المرتبط، وتأكد من وجود خطوتين مؤهّلتين في كل مسار.";
+    case "review_stale": return "تغيّرت السجلات المرتبطة. أعد إرسال النسخة للمراجعة.";
     case "duplicate_id": return "احذف تكرار المعرّف من الملف وأعد المعاينة.";
     case "conflicting_id": return "يتضمن الملف معرّفًا موجودًا ببيانات مختلفة. صحّح الملف وأعد المعاينة.";
     case "unsupported_schema_version": return "اختر ملفًا بتنسيق البيانات المدعوم وأعد المعاينة.";

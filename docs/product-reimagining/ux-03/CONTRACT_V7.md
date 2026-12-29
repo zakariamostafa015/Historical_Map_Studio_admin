@@ -1,6 +1,6 @@
 # UX-03 home curation · v7 decision proposal
 
-**Final specification 1.0 · Pending explicit contract approval.** Approve or revise the bounded curation record, usage rights, review closure, and compatibility mechanism as one contract decision. The owner has approved the [visual direction](VISUAL_REVIEW.md). Contract adoption, activation or migration, sandbox publication, and live publication each have their own authorization.
+**Final specification 1.0 · Owner approved 29 December 2026.** The implementation and isolated checks are recorded in the [local handoff](HANDOFF.md). The owner approved the [visual direction](VISUAL_REVIEW.md) and one [disposable release rehearsal](SANDBOX_RELEASE.md). Live activation, migration and publication each require separate authorization.
 
 ## Decision
 
@@ -103,7 +103,7 @@ Modern writes carry `X-Studio-Writer-Dataset: 7`. The local service treats absen
 
 Check locality first. Check compatibility once before parsing and again against the live generation within the serialized mutation, so activation racing with a legacy request cannot slip past the first check. Use the existing request limit, origin policy and revision checks after compatibility validation. Headers are capabilities claimed by the client; the server remains authoritative.
 
-On disk, add `writerDatasetFloor: 7` to every generation from activation onwards. Accept its absence only for generations that predate activation and contain no newer head. Persist the floor even after independent restores move both heads to v6. The existing strict generation parser then fails closed if an unguarded old binary encounters a generation with the new field, including after restore. Keep a version-aware adapter at the active workspace. Do not deploy an old writer against files with v7 history or reset the floor as part of rollback. Add this field to the generation format specification; it is not part of StudioDataset or an export.
+On disk, add `writerDatasetFloor: 7` to every generation from activation onwards. Accept its absence only for generations that predate activation and contain no newer head. Persist the floor even after independent restores move both heads to v6. The existing strict generation parser then fails closed if an unguarded old binary encounters a generation with the new field, including after restore. Keep a version-aware adapter at the active workspace. Do not deploy an old writer against files with v7 history or reset the floor as part of rollback. See the [generation format](../../security-and-deployment.md#v7-generation-format-and-writer-compatibility).
 
 | Example | Response |
 | --- | --- |

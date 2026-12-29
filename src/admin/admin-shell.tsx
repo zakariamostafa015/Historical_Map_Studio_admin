@@ -8,6 +8,7 @@ import { defaultLabelStyle, defaultMapStyle, labelDefaults, rasterByMode, type B
 import { locationAppearanceSchema, locationStyleSettingsSchema } from "../domain/location-appearance";
 import { matchingRegions, type Region, type RegionFilters } from "../domain/regions";
 import { bindingCollection, type CollectionName, type StudioRecord } from "../domain/studio-data";
+import { homeCurationCollection } from "../domain/home-curation-schema";
 import type { DataIssue } from "../domain/data-validation";
 import type { DiscoveryOwner } from "../domain/discovery";
 import { MapWorkspace, type MapSelection } from "../map/map-workspace";
@@ -56,13 +57,14 @@ const StyleEditor = dynamic(() => import("./style-editor.tsx").then(module => mo
 const RecordInspector = dynamic(() => import("./record-inspector.tsx").then(module => module.RecordInspector), { loading: editorLoading });
 const EntityPicker = dynamic(() => import("./entity-picker.tsx").then(module => module.EntityPicker), { loading: editorLoading });
 const AdminDiscoveryPreview = dynamic(() => import("./discovery-preview.tsx").then(module => module.AdminDiscoveryPreview));
+const HomeCurationEditor = dynamic(() => import("./home-curation-editor.tsx").then(module => module.HomeCurationEditor), { loading: editorLoading });
 const BulkRouteVisibility = dynamic(() => import("./editorial-panel.tsx").then(module => module.BulkRouteVisibility));
 const CompletenessPanel = dynamic(() => import("./editorial-panel.tsx").then(module => module.CompletenessPanel), { loading: editorLoading });
 const RegionList = dynamic(() => import("../map/region-list.tsx").then(module => module.RegionList), { loading: editorLoading });
 
 type InspectorView = "selection" | "changes";
 type Workspace = "map" | "records" | "review";
-type MapTool = "basemaps" | "styles" | "preview";
+type MapTool = "basemaps" | "styles" | "preview" | "curation";
 type ReviewTool = "changes" | "maintenance" | "exports" | "record";
 const wideLayout = "(min-width: 84rem)";
 const getWide = () => window.matchMedia(wideLayout).matches;
@@ -95,6 +97,8 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   const [mapTool, setMapTool] = useState<MapTool>("preview");
   const [mapToolsOpen, setMapToolsOpen] = useState(false);
   const [previewVisited, setPreviewVisited] = useState(false);
+  const [curationVisited, setCurationVisited] = useState(false);
+  const [curationDirty, setCurationDirty] = useState(false);
   const [atlasDirty, setAtlasDirty] = useState(false);
   const [reviewTool, setReviewTool] = useState<ReviewTool>("changes");
   const [reviewOpen, setReviewOpen] = useState(false);
@@ -222,7 +226,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   const targetPoint = movingPoint && readLocationPoint(movingPoint.longitude, movingPoint.latitude);
   const locationDirty = isLocationDirty(locationForm);
   const locationKey = locationForm && entityKey("locations", locationForm.record.id);
-  const hasPendingEditors = editors.pending.length > 0 || atlasDirty;
+  const hasPendingEditors = editors.pending.length > 0 || atlasDirty || curationDirty;
 
   useEffect(() => {
     if (!hasPendingEditors) return;
@@ -349,6 +353,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
     setMapTool(tool);
     setMapToolsOpen(true);
     if (tool === "preview") setPreviewVisited(true);
+    if (tool === "curation") setCurationVisited(true);
     focusPanel("admin-inspector-title");
   }
 
@@ -482,6 +487,11 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   }
 
   function openIssue(issue: DataIssue) {
+    if (issue.collection === homeCurationCollection) {
+      openMapTool("curation");
+      setPendingIssue(issue);
+      return;
+    }
     const panel = document.getElementById("admin-record-editor");
     const record = issue.recordId && panel?.querySelector(`[data-studio-record="${CSS.escape(issue.recordId)}"]`);
     if (inspectorOpen && !resultsOnly && activeWorkspace === "records" && panel && (record || issue.recordId === active?.record.id) && focusEditorIssue(panel, issue)) return;
@@ -504,7 +514,27 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        if (panel && focusEditorIssue(panel, issue)) {
+        if (panel && issue.collection === homeCurationCollection) {
+          const editor = panel.querySelector<HTMLElement>(".admin-curation-workspace");
+          if (!editor) return;
+          if (editor.dataset.curationPane === "preview") editor.querySelector<HTMLButtonElement>(".admin-curation-tabs button")?.click();
+          const path = [...issue.path];
+          let field: HTMLElement | null = null;
+          while (path.length && !field) {
+            field = editor.querySelector<HTMLElement>(`[data-home-field="${CSS.escape(path.join("."))}"]`);
+            path.pop();
+          }
+          if (field) {
+            if (field instanceof HTMLDetailsElement) field.open = true;
+            for (let parent = field.parentElement; parent && parent !== editor; parent = parent.parentElement) {
+              if (parent instanceof HTMLDetailsElement) parent.open = true;
+            }
+          }
+          const control = field?.querySelector<HTMLElement>("input, select, textarea, summary, button");
+          if (control) control.focus();
+          else document.getElementById("admin-inspector-title")?.focus();
+          setPendingIssue(undefined);
+        } else if (panel && focusEditorIssue(panel, issue)) {
           setPendingIssue(undefined);
         } else if (panel && (panel.querySelector("[data-studio-record]:not([hidden]), [data-studio-related]:not([hidden])") ||
           mapVisible && panel.querySelector(".admin-field"))) {
@@ -896,7 +926,8 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   const recordInspector = activeWorkspace === "records" && inspectorOpen && !resultsOnly;
   const browserVisible = activeWorkspace === "records" && browserOpen && (!recordInspector || triple);
   const inspectorVisible = recordInspector || activeWorkspace === "map" && mapToolsOpen || activeWorkspace === "review" && reviewOpen;
-  const mapVisible = !compact || activeWorkspace === "map" && !mapToolsOpen;
+  const curationVisible = activeWorkspace === "map" && mapTool === "curation" && mapToolsOpen;
+  const mapVisible = !curationVisible && (!compact || activeWorkspace === "map" && !mapToolsOpen);
   const paneSize = panels.sizes(browserVisible, inspectorVisible);
   const columns = [
     browserVisible && paneSize.browser.value + "px 1.5rem",
@@ -964,6 +995,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
         <button type="button" className="admin-button" onClick={() => openMapTool("basemaps")}>خرائط الأساس</button>
         <button type="button" className="admin-button" onClick={() => openMapTool("styles")}>الأنماط</button>
         <button type="button" className="admin-button" onClick={() => openMapTool("preview")}>المعاينة</button>
+        <button type="button" className="admin-button" onClick={() => openMapTool("curation")}>مختارات الأطلس</button>
         {!capturing && (activeEditor?.locationTarget || activeEditor?.regionTarget || activeEditor?.route?.target) &&
           <button type="button" className="admin-button" onClick={() => {
             setMapToolsOpen(false);
@@ -1000,11 +1032,12 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
           onClick={() => openReviewTool("exports")}>التصدير والاستيراد</button>
       </div>}
       {hasPendingEditors && <details className="admin-change admin-pending-editors">
-        <summary>المحررات غير المحفوظة ({(editors.pending.length + Number(atlasDirty)).toLocaleString("ar")})</summary>
+        <summary>المحررات غير المحفوظة ({(editors.pending.length + Number(atlasDirty) + Number(curationDirty)).toLocaleString("ar")})</summary>
         <div className="admin-actions">
           {editors.pending.map(editor => <button type="button" className="admin-button" key={editor.key}
             onClick={() => resumeEditor(editor)}><bdi>{editorName(editor)}</bdi></button>)}
           {atlasDirty && <button type="button" className="admin-button" onClick={() => openMapTool("preview")}>عرض الأطلس</button>}
+          {curationDirty && <button type="button" className="admin-button" onClick={() => openMapTool("curation")}>مختارات الأطلس</button>}
         </div>
       </details>}
       {state.loadError && (
@@ -1014,9 +1047,11 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
         </div>
       )}
       {feedback}
-      <div className="admin-layout" ref={layoutRef} data-compact={compact} style={compact ? undefined : { gridTemplateColumns: columns }}>
+      <div className="admin-layout" ref={layoutRef} data-compact={compact}
+        style={compact ? undefined : { gridTemplateColumns: curationVisible ? "minmax(0, 1fr)" : columns }}>
         <WorkspacePanel id="admin-browser" title="السجلات" visible={browserVisible} onClose={closeBrowser}
           size={compact ? undefined : paneSize.browser}>
+          <button type="button" className="admin-button" onClick={() => openMapTool("curation")}>مختارات الأطلس</button>
           {dataset && <AdminDiscoveryPreview dataset={dataset} confirmed={state.confirmed} published={state.published}
             locationForm={locationForm} regionForm={regionForm} routeForm={routeForm} workbench={workbench} onOwner={openDiscoveryOwner} />}
           <EntityPicker entities={entities} selected={selectedResult ?? selected} activeParent={selected} preferences={preferences}
@@ -1027,7 +1062,10 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
         </WorkspacePanel>
         {!compact && browserVisible && <PaneDivider title="السجلات" controls="admin-browser" size={paneSize.browser} />}
         <WorkspacePanel id="admin-inspector" title={inspectorTitle} visible={inspectorVisible} onClose={closeInspector}
-          size={compact ? undefined : paneSize.inspector}>
+          size={compact || curationVisible ? undefined : paneSize.inspector}>
+          {curationVisited && <div hidden={activeWorkspace !== "map" || mapTool !== "curation"}>
+            <HomeCurationEditor state={state} onDirty={setCurationDirty} onReview={() => openReviewTool("changes")} focusIssue={openIssue} />
+          </div>}
           {reviewReturn && activeWorkspace !== "review" && <button type="button" className="admin-button"
             onClick={returnToReview}>العودة إلى المراجعة</button>}
           {previewVisited && <div hidden={activeWorkspace !== "map" || mapTool !== "preview"}>
@@ -1174,7 +1212,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
               <button type="button" className="admin-button" onClick={discardEditor}>تجاهل تعديلات المحرر</button>}
           </div>
         </WorkspacePanel>
-        {!compact && inspectorVisible && <PaneDivider title={inspectorTitle} controls="admin-inspector" size={paneSize.inspector} />}
+        {!compact && inspectorVisible && !curationVisible && <PaneDivider title={inspectorTitle} controls="admin-inspector" size={paneSize.inspector} />}
         <div className="admin-map" hidden={!mapVisible} role="region" aria-label="خريطة مساحة العمل">
           {previewAtlas && <p className="map-location-alt"><bdi>{previewAtlas.title.ar}</bdi>{" / "}
             <bdi lang="en" dir="ltr">{previewAtlas.title.en}</bdi></p>}

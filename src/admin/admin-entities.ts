@@ -14,10 +14,12 @@ export const adminSections = [
   { id: "reviews", label: "المراجعات", collections: ["editorial-reviews"] },
   { id: "maintenance", label: "اكتمال البيانات", collections: [] },
   { id: "preview", label: "المعاينة", collections: [] },
+  { id: "curation", label: "مختارات الأطلس", collections: [] },
   { id: "exports", label: "التصدير", collections: [] },
 ] as const satisfies readonly { id: string; label: string; collections: readonly CollectionName[] }[];
 
 export type AdminSection = (typeof adminSections)[number];
+export type RecordEditorialStatus = StudioRecord<"characters">["editorialStatus"];
 export type Entity = {
   key: string;
   collection: CollectionName;
@@ -28,7 +30,7 @@ export type Entity = {
   relationship?: { parentKey?: string; legId?: string; sharedId?: string; uses?: ReadonlyArray<{ parentKey: string; legId: string }> };
   date?: HistoricalDate;
   isDraft: boolean;
-  status: StudioRecord["editorialStatus"];
+  status: RecordEditorialStatus;
 };
 
 export const editorialLabels = {
@@ -62,7 +64,7 @@ function entityName(record: StudioRecord): Entity["name"] {
   return { ar: record.id };
 }
 
-export function listEntities(dataset: StudioDataset, diff: RecordDiff[], statuses?: ReadonlyMap<string, StudioRecord["editorialStatus"]>): Entity[] {
+export function listEntities(dataset: StudioDataset, diff: RecordDiff[], statuses?: ReadonlyMap<string, RecordEditorialStatus>): Entity[] {
   const changed = new Set(diff.map(({ collection, id }) => entityKey(collection, id)));
   const aliases = new Map<string, string[]>();
   for (const { locationId, name } of dataset.collections["location-names"]) {

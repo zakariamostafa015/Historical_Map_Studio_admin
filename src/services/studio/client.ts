@@ -15,7 +15,7 @@ export function createStudioClient(fetchRequest: typeof fetch = fetch) {
 
   function post<T>(operation: StudioOperation): Promise<T> {
     return requestStudio(fetchRequest, "", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(operation),
+      method: "POST", headers: { "Content-Type": "application/json", "X-Studio-Writer-Dataset": "7" }, body: JSON.stringify(operation),
     });
   }
   async function mutate(operation: Mutation): Promise<StudioSnapshot> {
@@ -25,7 +25,7 @@ export function createStudioClient(fetchRequest: typeof fetch = fetch) {
   return {
     read,
     async readDraftRevision(revision: number, signal?: AbortSignal) {
-      const snapshot = await requestStudio<StudioSnapshot>(fetchRequest, `?snapshot=draft&revision=${revision}`, { signal });
+      const snapshot = await requestStudio<StudioSnapshot>(fetchRequest, `?snapshot=draft&revision=${revision}&acceptDataset=7`, { signal });
       return decodeSnapshot(snapshot, "draft");
     },
     repositories: createStudioRepositories(read),

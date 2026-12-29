@@ -5,6 +5,7 @@ import { confidenceNames, historicalDateText } from "../domain/history-presentat
 import { safeWebLink } from "../domain/narrative";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { HistoricalEvidence } from "./historical-evidence";
+import { MiniGenealogy } from "./mini-genealogy";
 
 function BiographyBlockView({ block, dataset }: { block: BiographyBlock; dataset: StudioDataset }) {
   const [open, setOpen] = useState<{ marker: string; ids: string[] }>();
@@ -94,6 +95,7 @@ export function CharacterProfileView({ profile, dataset, onNavigate, onFamily }:
     {!!person.aliases.length && <ul aria-label="الأسماء البديلة" className="character-profile-aliases">
       {person.aliases.map((name, index) => <li key={index}><bdi>{name.ar}</bdi>{name.en && <> · <bdi lang="en">{name.en}</bdi></>}</li>)}
     </ul>}
+    <MiniGenealogy dataset={dataset} personId={person.id} onFamily={onFamily} />
     <ProfileEvidence label="استشهادات هوية الشخصية" ids={person.citationIds} dataset={dataset} />
     <section className="character-profile-section"><h3>الميلاد والوفاة</h3>
       <dl>{([["birth", "الميلاد"], ["death", "الوفاة"]] as const).map(([field, label]) => {
@@ -127,9 +129,5 @@ export function CharacterProfileView({ profile, dataset, onNavigate, onFamily }:
         <ProfileEvidence label="استشهادات المسار" ids={route.citationIds} dataset={dataset} />
       </li>)}
     </ul></section>}
-    <section className="character-profile-section"><h3>القرابة</h3>
-      {onFamily ? <button type="button" className="map-action" data-family-opener="" onClick={onFamily}>فتح شجرة القرابة</button>
-        : <p>لا توجد روابط قرابة موثّقة في سجل الشخصية.</p>}
-    </section>
   </div>;
 }

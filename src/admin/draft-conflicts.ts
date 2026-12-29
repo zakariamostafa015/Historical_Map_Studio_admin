@@ -1,5 +1,6 @@
 import { canonicalJson, type RecordDiff } from "../domain/data-transfer";
 import { bindingCollection, collectionRecords, eventRelationCollection, routeStopEventCollection, type StudioDataset, type StudioRecord } from "../domain/studio-data";
+import { homeCurationCollection, type HomeCuration, type HomePlacement, type HomeStep } from "../domain/home-curation-schema";
 
 type ReviewItem = RecordDiff & { latest: StudioRecord | null; blocked: boolean; overlapping: boolean; fields: string[] };
 
@@ -49,27 +50,53 @@ function changedFields(before: unknown, after: unknown, path: string[] = []): st
   return path.length ? [path.join(".")] : [];
 }
 
+type Ordered<T> = { order: string[]; byId: Record<string, T> };
+type CurationItem = Exclude<HomePlacement, { kind: "path" }> |
+  (Omit<Extract<HomePlacement, { kind: "path" }>, "steps"> & { steps: Ordered<HomeStep> });
+type CurationFields = Omit<HomeCuration, "items"> & { items: Ordered<CurationItem> };
+
+function ordered<T extends { id: string }>(rows: T[]): Ordered<T> {
+  return { order: rows.map(row => row.id), byId: Object.fromEntries(rows.map(row => [row.id, row])) };
+}
+
+function curationFields(record: StudioRecord | null): CurationFields | undefined {
+  if (!record || !("items" in record)) return;
+  return { ...record, items: ordered(record.items.map(item =>
+    item.kind === "path" ? { ...item, steps: ordered(item.steps) } : item)) };
+}
+
+function curationRecord(record: CurationFields): HomeCuration {
+  return { ...record, items: record.items.order.map(id => {
+    const item = record.items.byId[id];
+    return item.kind === "path" ? { ...item, steps: item.steps.order.map(step => item.steps.byId[step]) } : item;
+  }) };
+}
+
 export function reviewDraftChanges(changes: RecordDiff[], dataset: StudioDataset): ReviewItem[] {
   return changes.map(change => {
     const { collection, id, before, after } = change;
     const latest = collectionRecords(dataset, collection).find(record => record.id === id) ?? null;
     const newSettings = collection === "settings" && !before && after && latest?.id === after.id;
-    const base = changeBase(change);
+    const home = collection === homeCurationCollection;
+    const base = home ? curationFields(before) : changeBase(change);
+    const nextValue = home ? curationFields(after) : after;
+    const latestValue = home ? curationFields(latest) : latest;
     return {
       ...change, latest,
       blocked: (collection === bindingCollection && dataset.schemaVersion === 1) ||
         (collection === eventRelationCollection && dataset.schemaVersion < 5) ||
         (collection === routeStopEventCollection && dataset.schemaVersion < 6) ||
+        (home && dataset.schemaVersion !== 7) ||
         (collection === "characters" && dataset.schemaVersion < 3 && !!after && "profile" in after && !!after.profile) ||
         (before ? !latest || (!after && !equal(before, latest)) : (!!latest && !newSettings) ||
           (collection === "settings" && !latest && dataset.collections.settings.length > 0)),
-      overlapping: !!latest && overlaps(base, after, latest),
-      fields: changedFields(base, after),
+      overlapping: !!latest && overlaps(base, nextValue, latestValue),
+      fields: changedFields(base, nextValue),
     };
   });
 }
 
-export function reapplyDraftChanges(dataset: StudioDataset, changes: ReviewItem[]) {
+export function reapplyDraftChanges(dataset: StudioDataset, changes: ReviewItem[], useWorkingCuration = false) {
   const result = structuredClone(dataset);
   for (const change of changes) {
     const { collection, id, after, latest } = change;
@@ -77,7 +104,10 @@ export function reapplyDraftChanges(dataset: StudioDataset, changes: ReviewItem[
     if (!latest && after) records.push(after);
     if (latest && after) {
       const index = records.findIndex(record => record.id === id);
-      records[index] = merge(changeBase(change), after, latest) as StudioRecord;
+      records[index] = collection === homeCurationCollection
+        ? (change.overlapping && useWorkingCuration ? after : curationRecord(
+          merge(curationFields(change.before), curationFields(after), curationFields(latest)) as CurationFields))
+        : merge(changeBase(change), after, latest) as StudioRecord;
     }
     if (latest && !after) records.splice(records.findIndex(record => record.id === id), 1);
   }

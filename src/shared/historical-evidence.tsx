@@ -10,7 +10,9 @@ export function HistoricalEvidenceScope({ ids, onOpen, children }: {
   return <HistoricalEvidenceNavigation.Provider value={ids ? { open: onOpen, ids } : undefined}>{children}</HistoricalEvidenceNavigation.Provider>;
 }
 
-export function HistoricalEvidence({ ids, dataset, exact = false }: { ids: string[]; dataset: StudioDataset; exact?: boolean }) {
+export function HistoricalEvidence({ ids, dataset, exact = false, compact = false }: {
+  ids: string[]; dataset: StudioDataset; exact?: boolean; compact?: boolean;
+}) {
   const navigation = useContext(HistoricalEvidenceNavigation);
   const index = new Map(dataset.collections.citations.map(row => [row.id, row]));
   const citations = [...new Set(ids)].flatMap(id => index.get(id) ?? []);
@@ -21,13 +23,19 @@ export function HistoricalEvidence({ ids, dataset, exact = false }: { ids: strin
     const title = source?.title.ar ?? citation.claim.ar;
     const href = safeWebLink(citation.url) ?? (citation.locator.kind === "url" ? safeWebLink(citation.locator.value) : undefined)
       ?? safeWebLink(source?.url);
+    if (compact && navigation?.ids.has(citation.id)) return <li key={citation.id}>
+      <button type="button" className="map-action mini-genealogy-source" data-discovery-focus={`citation:${citation.id}`}
+        onClick={() => navigation.open(citation.id)}>
+        <span className="sr-only">عرض نص الاستشهاد </span><bdi>{title}</bdi> · <bdi>{citation.locator.value}</bdi>
+      </button>
+    </li>;
     return <li key={citation.id}>
       {href ? <a href={href} rel="noreferrer" target="_blank"><bdi>{title}</bdi></a> : <bdi>{title}</bdi>}
       {" · "}<bdi>{citation.locator.value}</bdi>
-      {(exact || title !== citation.claim.ar) && <p dir="auto">{citation.claim.ar}</p>}
+      {!compact && (exact || title !== citation.claim.ar) && <p dir="auto">{citation.claim.ar}</p>}
       {exact && citation.claim.en && <p lang="en" dir="ltr">{citation.claim.en}</p>}
       {exact && citation.quote && <blockquote dir="auto">{citation.quote}</blockquote>}
-      {source?.attribution && <small dir="auto">{source.attribution}</small>}
+      {!compact && source?.attribution && <small dir="auto">{source.attribution}</small>}
       {navigation?.ids.has(citation.id) && <button type="button" className="map-action" data-discovery-focus={`citation:${citation.id}`}
         onClick={() => navigation.open(citation.id)}>عرض نص الاستشهاد</button>}
     </li>;

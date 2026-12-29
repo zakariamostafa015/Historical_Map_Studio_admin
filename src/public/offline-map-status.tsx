@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { loadMapLibre } from "../map/studio-map";
-import { loadComparisonPanel, loadDiscoverySearch, loadFamilyPanel, loadHistoryPanels, loadJourneyStory, loadLocationList, loadLocationPanels, loadRegionPanels } from "./load-public-panels";
+import { loadComparisonPanel, loadDiscoverySearch, loadFamilyPanel, loadHistoryPanels, loadJourneyStory, loadLocationList,
+  loadLocationPanels, loadRegionList, loadRegionPanels, loadRouteDirectory } from "./load-public-panels";
 
 type OfflineState = { ready: true; terrain: number } | { ready: false; previous?: boolean };
 const workerPath = "/maps/vendor/studio-offline-worker.js";
@@ -31,7 +32,7 @@ async function prepareOfflineMap(signal: AbortSignal): Promise<OfflineState> {
   if (!worker) return { ready: false };
 
   const [mapLibre] = await Promise.all([loadMapLibre(), loadHistoryPanels(), loadFamilyPanel(), loadComparisonPanel(), loadJourneyStory(),
-    loadLocationList(), loadLocationPanels(), loadRegionPanels(), loadDiscoverySearch(), document.fonts.ready]);
+    loadLocationList(), loadLocationPanels(), loadRegionList(), loadRegionPanels(), loadRouteDirectory(), loadDiscoverySearch(), document.fonts.ready]);
   signal.throwIfAborted();
   const paths = new Set(performance.getEntriesByType("resource").map(resource => {
     const url = new URL(resource.name, location.href);

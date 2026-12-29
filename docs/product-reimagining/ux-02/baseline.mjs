@@ -113,7 +113,7 @@ try {
       await page.getByRole("searchbox", { name: "البحث في السجلات التاريخية" }).fill("Hejaz");
       await page.locator('[data-discovery-focus="region:hijaz"]:visible').first().tap();
       await page.locator('[data-discovery-focus="citation:hijaz-pcgn-name-anchor"]:visible').last().tap();
-      const exactLocator = page.getByText("9 (Al Ḥijāz)", { exact: true });
+      const exactLocator = page.getByRole("region", { name: "الاستشهاد التاريخي" }).getByText("9 (Al Ḥijāz)", { exact: true });
       const error = page.getByText("تعذّر عرض الصفحة", { exact: true });
       await exactLocator.or(error).first().waitFor({ timeout: 8_000 });
       await page.waitForTimeout(1000);

@@ -1,6 +1,6 @@
 # Redesign progress
 
-**28 December 2026 · UX-03 visual direction approved.** The owner approved Green 0.1 and authorized work supported by the current contract. The final v7 specification, sandbox release and live release have separate gates.
+**29 December 2026 · UX-03 verification blocked.** Dataset v7 and compact Mini Genealogy are implemented. The single authorized sandbox rehearsal stopped before activation when Node permission mode rejected `fsync`. See the [manual review packet](ux-03/HANDOFF.md).
 
 **Sole active plan (28 December 2026).** The owner deactivated the earlier tracks — [UI redesign (`UI-01`–`UI-08`)](../ui-redesign/PROGRESS.md), [Platform Integration (`INT-00`–`INT-11`)](../platform-integration/PROGRESS.md), and the [original roadmap](../../PROJECT_PROGRESS.md) — for reference only. Historical acceptance records remain intact; none of those plans is active.
 
@@ -13,8 +13,8 @@ Sizing is relative planning effort. M covers an existing workflow, L spans multi
 | [UX-00 · Baseline and isolation](phases/phase-00.md) | Blueprint accepted | L | [Owner accepted · findings carried forward](UX-00-REVIEW.md) | Acceptance confirmed in the UX-01 owner brief · PR URL unavailable |
 | [UX-01 · Identity and navigation](phases/phase-01.md) | UX-00 accepted | L | [Owner accepted · Green with Atlas as Home](ux-01/recovery/CHECKPOINT_A.md) | Owner confirmed manual PR acceptance on 28 Dec 2026 · PR URL unavailable |
 | [UX-02 · Components and service boundaries](phases/phase-02.md) | UX-01 accepted | XL | Owner confirmed manual PR acceptance | UX-03 entry request · PR URL and intervening UX-02 evidence not supplied |
-| [UX-03 · Adaptive Home and search](phases/phase-03.md) | UX-02 accepted | L | T01 visual approved · [current-contract slice verified](ux-03/CURRENT_CONTRACT_HANDOFF.md) | [Final v7 specification](ux-03/CONTRACT_V7.md) and [mini genealogy visual supplement](ux-03/MINI_GENEALOGY_REVIEW.md) pending · full phase handoff remains open |
-| [UX-04 · Atlas and places](phases/phase-04.md) | UX-03 accepted | XL | Planned | Neither recorded |
+| [UX-03 · Adaptive Home and search](phases/phase-03.md) | UX-02 accepted | L | [Blocked at V04](ux-03/HANDOFF.md) · one [sandbox run](ux-03/SANDBOX_RELEASE.md) aborted before activation | Manual PR acceptance pending |
+| [UX-04 · Atlas and places](phases/phase-04.md) | UX-03 accepted | XL | Planned | Entry authorized after explicit UX-03 PR acceptance |
 | [UX-05 · Directory and biographies](phases/phase-05.md) | UX-04 accepted | L | Planned | Neither recorded |
 | [UX-06 · Genealogy](phases/phase-06.md) | UX-05 accepted | XL | Planned | Neither recorded |
 | [UX-07 · Comparison](phases/phase-07.md) | UX-06 accepted | L | Planned | Neither recorded |
@@ -118,6 +118,9 @@ At each task log the project skills actually applied, resulting decisions, front
 | UX-03-T02/T03 · Current-contract slice | Added the Atlas Home overlay, cited linked-record guide and exact camera return. Shared alias, kind and period filters with the existing Studio preview. Added explicit validated device continuation. The application uses the same published reader and existing player. | [Implementation review](ux-03/CURRENT_CONTRACT_HANDOFF.md) | Durable Home and story selection depend on v7. |
 | UX-03-T01 supplement | Recorded the Green 0.1 approval, submitted the final v7 specification, and prepared the requested sourced, collapsible mini genealogy disclosure as a visual supplement. | [Contract 1.0](ux-03/CONTRACT_V7.md) · [Mini genealogy](ux-03/MINI_GENEALOGY_REVIEW.md) | Separate owner decisions on the contract and new disclosure. |
 | UX-03-T04 · Current-contract verification | Production build, data validation and 111 tests passed. Six Chromium runs covered the live current-contract screens and two recovery runs proved search while terrain was held. Tested the mini disclosure separately. Repository-wide lint has two existing UX-01 warnings. The offline Hejaz citation failure reproduced on the current build. | [Commands, screenshots and receipts](../evidence/product-reimagining/UX-03/current-contract/INDEX.md) | Current slice verified. H01 remains open pending the remaining contract, visual and editorial checkpoints. |
+| UX-03-T02/T03 · Approval and baseline | On 29 December the owner approved v7 and Mini Genealogy. Compiled the pre-v7 client and writer into an ignored directory for compatibility checks. Gemini Helium reviewed the approved desktop and phone designs. | [Approval record](APPROVALS.md#ux-03-scope-and-review-record) | Implement the approved contract and surfaces. |
+| UX-03-T02/T03 · Integrated features | Implemented v7 curation, file-generation compatibility, shared Home projection, Atlas navigation and compact ancestry, and Studio editing and review. The owner separately authorized one named sandbox rehearsal. | [Contract](ux-03/CONTRACT_V7.md) · [Sandbox scope](ux-03/SANDBOX_RELEASE.md) | Run the implementation and isolation checks. |
+| UX-03-T04 · Verification and local review | 117 automated tests, v1–v7 validation, TypeScript, production build and scoped lint passed. Chromium exercised the real Atlas and Studio with isolated fixtures at six widths. The approved rehearsal stopped before the first v7 generation could activate. Its store was empty after the failure. | [Handoff and evidence](ux-03/HANDOFF.md) · [Rehearsal result](ux-03/SANDBOX_RELEASE.md) | Hold at UX-03. Positive release and both restores need an isolated runner with durable writes and a new scoped grant. |
 
 ### T01 skill and tool record
 

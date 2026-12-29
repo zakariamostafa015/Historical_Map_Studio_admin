@@ -228,5 +228,5 @@ test("the client reads typed repositories and exports validated proposals withou
   const exported = client.exportProposal(proposal);
   assert.equal(exported.filename, "historical-map-studio-v1.json");
   assert.equal(JSON.parse(await exported.file.text()).collections.maps[0].label.ar, "اقتراح");
-  assert.deepEqual(requests, ["?snapshot=published", "?snapshot=published"]);
+  assert.deepEqual(requests, ["?snapshot=published&acceptDataset=7", "?snapshot=published&acceptDataset=7"]);
 });

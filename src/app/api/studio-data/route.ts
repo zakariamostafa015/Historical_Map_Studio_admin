@@ -15,7 +15,8 @@ const workspace = origin ? globalEditor.studioWorkspace : undefined;
 const studio = createStudioHttp(studioSeed, origin && workspace ? {
   origin,
   read: (kind, revision) => workspace.read(kind, revision),
-  run: (operation) => workspace.run(operation),
+  checkWriterVersion: capability => workspace.checkWriterVersion(capability),
+  run: (operation, capability) => workspace.run(operation, capability),
 } : undefined);
 
 export const GET = studio.read;

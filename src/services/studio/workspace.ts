@@ -6,12 +6,15 @@ import { outsideAppearanceChanges } from "../../domain/appearance";
 import { canonicalJson, datasetContentDiff, datasetDiff, previewImport, recordContent } from "../../domain/data-transfer";
 import { validateDataset } from "../../domain/data-validation";
 import { publicationEvidence, reviewKey } from "../../domain/editorial";
+import { curationMediaIds, homeMediaRights, homeRecord, projectHome, type CurationDependency } from "../../domain/home-curation";
+import { homeCurationCollection, type HomePlacement, type HomeStep } from "../../domain/home-curation-schema";
 import { mapFeaturePublication } from "../../domain/location-publication";
 import { sharedLegImpacts } from "../../domain/route-publication";
 import { bindingCollection, collectionRecords, datasetSchema, eventRelationCollection, recordSchemas, relationshipCollection, routeStopEventCollection,
   type StudioDataset, type StudioRecord } from "../../domain/studio-data";
 import { evidenceReplacementIssues, workbenchContent } from "../../domain/workbench";
 import { StudioDataError } from "./data-error";
+import { publicDataset } from "./public-dataset";
 import { mapFeatureRollback, logEntrySchema, reviewDecisionSchema, workspaceRevision, type DraftChange, type ImportReport, type SnapshotKind, type StudioOperation, type StudioSnapshot } from "./protocol";
 
 const generationId = z.uuid();
@@ -24,6 +27,7 @@ const generationSchema = z.strictObject({
   published: z.strictObject({ revision: workspaceRevision, dataset: datasetSchema }),
   history: z.array(logEntrySchema),
   reviews: z.array(reviewDecisionSchema).optional(),
+  writerDatasetFloor: z.literal(7).optional(),
 });
 
 type Generation = z.infer<typeof generationSchema>;
@@ -77,6 +81,23 @@ function validateCandidate(candidate: StudioDataset): StudioDataset {
   const checked = validateDataset(candidate);
   if (!checked.ok) throw new StudioDataError(422, "invalid_dataset", "The changes would create an invalid dataset.", checked.issues);
   return checked.data;
+}
+
+function unchangedWithNewId(before: (HomePlacement | HomeStep)[], after: (HomePlacement | HomeStep)[]) {
+  const oldIds = new Set(before.map(({ id }) => id));
+  const newIds = new Set(after.map(({ id }) => id));
+  const content = (row: HomePlacement | HomeStep) => canonicalJson(Object.fromEntries(Object.entries(row).filter(([key]) => key !== "id")));
+  const removed = new Set(before.filter(({ id }) => !newIds.has(id)).map(content));
+  return after.some(row => !oldIds.has(row.id) && removed.has(content(row)));
+}
+
+function requireStableHomeIds(before: StudioDataset, next: StudioDataset) {
+  const items = homeRecord(before)?.items ?? [];
+  const replacement = homeRecord(next)?.items ?? [];
+  if (unchangedWithNewId(items, replacement) || replacement.some(item => {
+    const prior = items.find(row => row.id === item.id);
+    return item.kind === "path" && prior?.kind === "path" && unchangedWithNewId(prior.steps, item.steps);
+  })) throw new StudioDataError(422, "id_mismatch", "Keep the existing ID when editing a Home placement or step.");
 }
 
 function restoreDataset(current: StudioDataset, backup: StudioDataset, revision: number, at: string): StudioDataset {
@@ -186,12 +207,17 @@ function editDraft(base: StudioDataset, changes: DraftChange[], nextRevision: nu
     }
   }
   const validated = validateCandidate(candidate);
+  if (changes.some(change => change.collection === homeCurationCollection)) requireStableHomeIds(base, validated);
   if (changes.some(change => change.kind === "upsert" && change.expectedRevision !== null &&
     (change.collection === "sources" || change.collection === "citations"))) {
     const evidenceIssues = evidenceReplacementIssues(datasetContentDiff(base, validated), base);
     if (evidenceIssues.length) throw new StudioDataError(422, "linked_evidence_replacement", "Create a replacement for linked evidence.", evidenceIssues);
   }
   return validated;
+}
+
+function sameClosure(before: CurationDependency[] | undefined, current: CurationDependency[]) {
+  return before !== undefined && canonicalJson(before) === canonicalJson(current);
 }
 
 function recordReview(input: Extract<StudioOperation, { operation: "review" }>, state: State, at: string) {
@@ -211,17 +237,24 @@ function recordReview(input: Extract<StudioOperation, { operation: "review" }>, 
     if (!active.has(key)) throw new StudioDataError(409, "stale_record", "The saved review target changed.");
     if (seen.has(key)) throw new StudioDataError(422, "duplicate_review_target", "Each record may be reviewed once per request.");
     seen.add(key);
-    const previous = reviews.get(key)?.status;
+    const curation = target.collection === homeCurationCollection && target.kind === "upsert";
+    const decision = reviews.get(key);
+    const stale = decision && curation && !sameClosure(decision.curationClosure, evidence.curationClosure);
+    if (stale && input.decision === "approve") {
+      throw new StudioDataError(409, "review_stale", "A Home dependency changed. Submit the current candidate for review again.");
+    }
+    const previous = stale && input.decision === "submit" ? undefined : decision?.status;
     if (input.decision === "submit" ? previous && previous !== "rejected" : previous !== "in-review") {
       throw new StudioDataError(422, "invalid_review_transition", "Submit the saved record for review before making a decision.");
     }
     if (input.decision === "approve") {
-      const issues = [...evidence.workbench, ...evidence.locations, ...evidence.regions, ...evidence.routes]
+      const issues = [...evidence.workbench, ...evidence.locations, ...evidence.regions, ...evidence.routes, ...evidence.curation]
         .filter(issue => issue.collection === target.collection && issue.recordId === target.id);
       if (issues.length) throw new StudioDataError(422, "invalid_review_evidence", "Resolve the record's evidence issues before approval.", issues);
     }
     const status = { submit: "in-review", approve: "approved", reject: "rejected" } as const;
-    reviews.set(key, { target, status: status[input.decision], reviewer, notes, at });
+    reviews.set(key, { target, status: status[input.decision], reviewer, notes, at,
+      ...(curation && { curationClosure: stale && input.decision === "reject" ? decision.curationClosure : evidence.curationClosure }) });
   }
   return [...reviews.values()];
 }
@@ -236,7 +269,7 @@ export class StudioWorkspace {
     this.root = resolve(root);
     this.pointer = join(this.root, "active.json");
     this.initial = { id: null, previous: null, revision: 0, draft: { revision: 0, dataset: seed },
-      published: { revision: 0, dataset: seed }, history: [] };
+      published: { revision: 0, dataset: seed }, history: [], ...(seed.schemaVersion === 7 && { writerDatasetFloor: 7 }) };
   }
 
   private async checkRoot(): Promise<boolean> {
@@ -255,6 +288,7 @@ export class StudioWorkspace {
     if (generation.id !== id || generation.history.length !== generation.revision
         || generation.history.at(-1)?.revision !== generation.revision
         || generation.draft.revision > generation.revision || generation.published.revision > generation.revision
+        || (!generation.writerDatasetFloor && [generation.draft, generation.published].some(head => head.dataset.schemaVersion === 7))
         || !validateDataset(generation.draft.dataset).ok || !validateDataset(generation.published.dataset).ok) {
       throw corruptWorkspace();
     }
@@ -269,7 +303,12 @@ export class StudioWorkspace {
         throw error;
       });
       if (pointer === undefined) return this.initial;
-      return await this.readGeneration(pointerSchema.parse(pointer).active);
+      const active = await this.readGeneration(pointerSchema.parse(pointer).active);
+      if (active.previous && !active.writerDatasetFloor) {
+        const previous = await this.readGeneration(active.previous);
+        if (previous.writerDatasetFloor) throw corruptWorkspace();
+      }
+      return active;
     } catch {
       throw corruptWorkspace();
     }
@@ -327,15 +366,26 @@ export class StudioWorkspace {
     return structuredClone({ ...current, revision, dataset, history: undefined, reviews: undefined });
   }
 
-  async run(operation: StudioOperation): Promise<StudioSnapshot | ImportReport> {
+  private requireWriterVersion(state: State, capability: number) {
+    if (capability < Math.max(state.writerDatasetFloor ?? 6, state.draft.dataset.schemaVersion, state.published.dataset.schemaVersion)) {
+      throw new StudioDataError(409, "unsupported_writer_version", "This workspace requires a Dataset v7 editor.");
+    }
+  }
+
+  async checkWriterVersion(capability: number) {
+    this.requireWriterVersion(await this.load(), capability);
+  }
+
+  async run(operation: StudioOperation, capability = 6): Promise<StudioSnapshot | ImportReport> {
     const task = this.queue.then(() => operation.operation === "preview-import"
-      ? this.apply(operation)
-      : this.withWriteLock(operation));
+      ? this.apply(operation, capability)
+      : this.withWriteLock(operation, capability));
     this.queue = task.catch(() => {});
     return task;
   }
 
-  private async withWriteLock(operation: StudioOperation): Promise<StudioSnapshot | ImportReport> {
+  private async withWriteLock(operation: StudioOperation, capability: number): Promise<StudioSnapshot | ImportReport> {
+    await this.checkWriterVersion(capability);
     await mkdir(this.root, { recursive: true });
     await this.checkRoot();
     const lockPath = join(this.root, "write.lock");
@@ -347,15 +397,16 @@ export class StudioWorkspace {
     });
     try {
       await lock.writeFile(canonicalJson({ pid: process.pid, startedAt: new Date().toISOString() }));
-      return await this.apply(operation);
+      return await this.apply(operation, capability);
     } finally {
       await lock.close();
       await rm(lockPath);
     }
   }
 
-  private async apply(input: StudioOperation): Promise<StudioSnapshot | ImportReport> {
+  private async apply(input: StudioOperation, capability: number): Promise<StudioSnapshot | ImportReport> {
     const state = await this.load();
+    this.requireWriterVersion(state, capability);
     if (input.baseRevision !== state.revision) {
       throw new StudioDataError(409, "stale_workspace", "The workspace changed. Reload or preview the import again.");
     }
@@ -375,6 +426,14 @@ export class StudioWorkspace {
       changedRecords = input.targets.length;
     } else if (operation === "preview-import" || operation === "apply-import") {
       const imported = getImport(draft, input.dataset);
+      if (imported.data.schemaVersion === 7 && capability < 7 ||
+          state.writerDatasetFloor === 7 && (input.dataset as StudioDataset).schemaVersion < 7) {
+        throw new StudioDataError(409, "unsupported_writer_version", "Import a v7 dataset with a v7 editor.");
+      }
+      if (imported.data.schemaVersion === 7 && draft.schemaVersion !== 7 &&
+          (draft.schemaVersion !== 6 || imported.diff.length > 0)) {
+        throw new StudioDataError(422, "invalid_import", "Activate from a verified v6 draft with empty Home curation.");
+      }
       const fingerprint = createHash("sha256").update(canonicalJson({ revision: state.revision, base: draft, dataset: input.dataset })).digest("hex");
       if (operation === "preview-import") return { baseRevision: state.revision, fingerprint, diff: imported.diff,
         fromVersion: draft.schemaVersion, toVersion: imported.data.schemaVersion };
@@ -387,13 +446,17 @@ export class StudioWorkspace {
       draft = validateCandidate(draft);
       const changes = datasetContentDiff(state.published.dataset, draft);
       const evidence = publicationEvidence(changes, state.published.dataset, draft);
+      if (evidence.curation.length) throw new StudioDataError(422, "invalid_curation", "Resolve Home eligibility before publishing.", evidence.curation);
       const workbenchIssues = evidence.workbench.filter(issue => issue.code !== "linked_evidence_replacement");
       if (workbenchIssues.length) throw new StudioDataError(422, "missing_workbench_evidence", "Review the claims before publishing.", workbenchIssues);
       const routeIssues = evidence.routes;
       if (routeIssues.length) throw new StudioDataError(422, "missing_route_evidence", "Review the routes before publishing.", routeIssues);
-      featureScope = mapFeaturePublication(changes, draft);
+      featureScope = mapFeaturePublication(changes, draft, published.dataset);
       const appearanceBlockers = input.appearanceOnly
         ? outsideAppearanceChanges(changes, state.published.dataset.collections.maps.find(map => map.mode === "historical")?.id) : [];
+      if (input.appearanceOnly && draft.schemaVersion !== published.dataset.schemaVersion && draft.schemaVersion === 7) {
+        throw new StudioDataError(422, "mixed_publication", "Dataset v7 activation needs a reviewed publication.");
+      }
       const unrelated = [...new Set([...appearanceBlockers, ...(featureScope?.blockers ?? [])])];
       if (unrelated.length) throw new StudioDataError(422, "mixed_publication", "Review unrelated changes before publishing.", unrelated.map(({ collection, id }) => ({
         collection, recordId: id, path: [], code: "mixed_publication", message: "This record is outside the publication scope.",
@@ -403,11 +466,17 @@ export class StudioWorkspace {
       const evidenceIssues = evidence.workbench.filter(issue => issue.code === "linked_evidence_replacement");
       if (evidenceIssues.length) throw new StudioDataError(422, "linked_evidence_replacement", "Create a replacement for linked evidence.", evidenceIssues);
       if (evidence.locations.length) throw new StudioDataError(422, "missing_location_evidence", "Review the place claims and coordinates before publishing.", evidence.locations);
+      if (evidence.items.some(({ target }) => {
+        if (target.collection !== homeCurationCollection || target.kind !== "upsert") return false;
+        const decision = reviews.find(review => review.status === "approved" && reviewKey(review.target) === reviewKey(target));
+        return decision && !sameClosure(decision.curationClosure, evidence.curationClosure);
+      })) throw new StudioDataError(409, "review_stale", "Review the current Home dependencies before publishing.");
       const approved = new Set(reviews.filter(review => review.status === "approved").map(review => reviewKey(review.target)));
       const unapproved = evidence.items.filter(({ target }) => !approved.has(reviewKey(target)));
       if (unapproved.length) throw new StudioDataError(422, "unapproved_publication", "Approve every saved change before publishing.",
         unapproved.map(({ target }) => ({ collection: target.collection, recordId: target.id, path: ["editorialStatus"],
           code: "unapproved_publication", message: "Approve this saved revision before publishing." })));
+      publicDataset(draft, 7);
       workbenchPublication = changes.some(({ collection }) => workbenchContent(collection) &&
         (!featureScope || collection !== "sources" && collection !== "citations"));
       bindingsPublication = draft.schemaVersion !== published.dataset.schemaVersion || changes.some(change => change.collection === bindingCollection);
@@ -419,12 +488,24 @@ export class StudioWorkspace {
         throw new StudioDataError(409, "invalid_rollback", "The current publication has no eligible map feature rollback.");
       }
       const previous = await this.previousDataset(state, "published", input.publishedRevision);
+      const restoredHome = projectHome(previous);
+      const revoked = [...curationMediaIds(homeRecord(previous))].some(id => {
+        const before = homeMediaRights(previous, id);
+        const current = homeMediaRights(published.dataset, id);
+        const working = homeMediaRights(draft, id);
+        return !before || canonicalJson(before) !== canonicalJson(current) || canonicalJson(current) !== canonicalJson(working);
+      });
+      if (restoredHome.issues.length || revoked) {
+        throw new StudioDataError(422, "invalid_curation", "The prior publication includes unavailable Home evidence or media rights.", restoredHome.issues);
+      }
       const changes = datasetContentDiff(previous, published.dataset);
       const scope = mapFeaturePublication(changes, published.dataset);
       if (!target.editorial && !target.bindings && (scope ? scope.blockers.length > 0 : !target.workbench && !target.routes && !target.atlas)) {
         throw new StudioDataError(422, "mixed_publication", "The publication includes unrelated changes.");
       }
-      published = { revision, dataset: restoreDataset(published.dataset, previous, revision, at) };
+      const restored = restoreDataset(published.dataset, previous, revision, at);
+      publicDataset(restored, 7);
+      published = { revision, dataset: restored };
       changedRecords = changes.length;
     } else {
       if (operation === "edit") {
@@ -462,6 +543,7 @@ export class StudioWorkspace {
       draft: draftChanged ? { revision, dataset: draft } : state.draft,
       published,
       reviews,
+      ...((state.writerDatasetFloor === 7 || draft.schemaVersion === 7 || published.dataset.schemaVersion === 7) && { writerDatasetFloor: 7 }),
       history: [...state.history, {
         revision, operation, at, changedRecords,
         draftRevision: draftChanged ? revision : state.draft.revision,

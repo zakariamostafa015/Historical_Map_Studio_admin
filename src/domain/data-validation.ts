@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { homeCurationCollection } from "./home-curation-schema";
 import { atlasCameraProblem } from "./atlas-display";
 import { biographyLines, profileCitationFields } from "./biography";
 import { findAreaIssue } from "../lib/geo/validate-area";
@@ -121,7 +122,7 @@ export function validateDatasetShape(input: unknown): DataValidation {
   const version = asObject(input)?.schemaVersion;
   if (version !== undefined && !datasetSchema.options.some(schema => schema.shape.schemaVersion.value === version)) {
     return { ok: false, issues: [{ collection: null, recordId: null, path: ["schemaVersion"],
-      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 through 6." }] };
+      code: "unsupported_schema_version", message: "Studio supports snapshot versions 1 through 7." }] };
   }
   const parsed = datasetSchema.safeParse(input);
   return parsed.success ? { ok: true, data: parsed.data } : { ok: false, issues: structuralIssues(input, parsed.error) };
@@ -187,6 +188,39 @@ export function validateDataset(input: unknown): DataValidation {
   }
 
   issues.push(...relationshipIssues(collectionRecords(parsed.data, relationshipCollection)));
+
+  for (const media of collections.media) {
+    if (media.schemaVersion === 2) checkReferences("citations", media.homeUse.citationIds,
+      ["homeUse", "citationIds"], issueFor("media", media.id));
+  }
+  for (const home of collectionRecords(parsed.data, homeCurationCollection)) {
+    const report = issueFor(homeCurationCollection, home.id);
+    if (new TextEncoder().encode(JSON.stringify(home)).length > 64 * 1024) {
+      report(["items"], "curation_too_large", "Home curation must fit within 64 KiB.");
+    }
+    function copy(value: { citationIds?: string[]; visual?: { kind: string; mediaId?: string } }, path: DataIssue["path"]) {
+      checkReferences("citations", value.citationIds ?? [], [...path, "citationIds"], report);
+      if (value.visual?.mediaId) checkReference("media", value.visual.mediaId, [...path, "visual", "mediaId"], report);
+    }
+    const itemIds = new Set<string>();
+    home.items.forEach((item, index) => {
+      const path = ["items", index];
+      if (itemIds.has(item.id)) report([...path, "id"], "duplicate_id", "Use a unique placement ID.");
+      itemIds.add(item.id);
+      copy(item, path);
+      if (item.kind === "record") checkReference(item.target.collection, item.target.id, [...path, "target", "id"], report);
+      else {
+        const stepIds = new Set<string>();
+        item.steps.forEach((step, stepIndex) => {
+          const field = [...path, "steps", stepIndex];
+          if (stepIds.has(step.id)) report([...field, "id"], "duplicate_id", "Use a unique step ID within the path.");
+          stepIds.add(step.id);
+          checkReference(step.target.collection, step.target.id, [...field, "target", "id"], report);
+          copy(step, field);
+        });
+      }
+    });
+  }
 
   const sourceKeys = new Set<string>();
   for (const record of collectionRecords(parsed.data, bindingCollection)) {

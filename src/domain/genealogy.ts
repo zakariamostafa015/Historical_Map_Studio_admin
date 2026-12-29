@@ -17,6 +17,35 @@ export function personClaims(dataset: StudioDataset, personId: string) {
     claim.fromPersonId === personId || claim.toPersonId === personId);
 }
 
+export function paternalLine(dataset: StudioDataset, personId: string) {
+  const people = new Map(dataset.collections.characters.map(person => [person.id, person]));
+  const sources = new Set(dataset.collections.sources.filter(row => row.editorialStatus !== "rejected").map(row => row.id));
+  const evidence = new Set(dataset.collections.citations.filter(row => row.editorialStatus !== "rejected" &&
+    row.locator.value.trim() && sources.has(row.sourceId)).map(row => row.id));
+  const claims = collectionRecords(dataset, relationshipCollection).filter(claim =>
+    claim.kind === "parentage" && claim.parentRole === "father" && claim.editorialStatus !== "rejected");
+  const line: { person: StudioRecord<"characters">; generation: number; citationIds: string[] }[] = [];
+  const subject = people.get(personId);
+  if (!subject) return line;
+  line.push({ person: subject, generation: 0, citationIds: [] });
+  const seen = new Set([personId]);
+  for (let generation = 1; generation <= 3; generation++) {
+    const child = line.at(-1)!.person;
+    const candidates = claims.filter(claim => claim.toPersonId === child.id);
+    const fathers = new Set(candidates.map(claim => claim.fromPersonId));
+    if (fathers.size !== 1) break;
+    const father = people.get([...fathers][0]);
+    if (!father || father.editorialStatus === "rejected" || seen.has(father.id)) break;
+    const ids = candidates.filter(isLineage).flatMap(claim => {
+      return claim.citationIds.length && claim.citationIds.every(id => evidence.has(id)) ? claim.citationIds : [];
+    });
+    if (!ids.length || candidates.some(claim => claim.disputeId || claim.confidence === "disputed")) break;
+    seen.add(father.id);
+    line.push({ person: father, generation, citationIds: [...new Set(ids)] });
+  }
+  return line.reverse();
+}
+
 function isLineage(claim: RelationshipClaim): claim is Parentage {
   return claim.kind === "parentage" && claim.confidence === "documented" && !claim.disputeId;
 }

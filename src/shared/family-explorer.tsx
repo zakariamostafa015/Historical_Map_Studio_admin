@@ -4,6 +4,7 @@ import { closestCommonAncestors, genealogyIndex, reachableAncestors, recordedSib
 import { confidenceNames, historicalDateText } from "../domain/history-presentation";
 import type { StudioDataset } from "../domain/studio-data";
 import { HistoricalEvidence } from "./historical-evidence";
+import { MiniGenealogy } from "./mini-genealogy";
 
 function ClaimEvidence({ claim, index, dataset, highlight }: {
   claim: RelationshipClaim; index: GenealogyIndex; dataset: StudioDataset; highlight?: boolean;
@@ -58,6 +59,7 @@ export function FamilyExplorer({ dataset, personId, onProfile, claimId }: {
   if (!index.people.has(personId)) return <p role="status">الشخصية غير متاحة في هذه النسخة.</p>;
 
   return <section className="family-explorer" aria-label="شجرة القرابة">
+    <MiniGenealogy dataset={dataset} personId={personId} />
     {selectedClaim && <ClaimEvidence claim={selectedClaim} index={index} dataset={dataset} highlight />}
     {subjectClaims.length === 0 ? <p role="status">لا توجد روابط قرابة موثقة في سجل الشخصية.</p> : <>
       <div className="family-controls">

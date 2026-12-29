@@ -1,4 +1,5 @@
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
+import { legacyMedia } from "../domain/home-curation";
 import { type EvidenceUse, evidenceUsageKey } from "../domain/workbench";
 import { EditorSection } from "./editor-section";
 import { evidenceUseLabel } from "./evidence-label";
@@ -90,7 +91,7 @@ export function CitationFields({ record, dataset, onChange, correction, selected
 }
 
 export function MediaFields({ record, dataset, onChange }: { record: Media; dataset: StudioDataset; onChange: (record: Media) => void }) {
-  const update = (values: Partial<Media>) => onChange({ ...record, ...values });
+  const update = (values: Partial<Omit<Media, "schemaVersion" | "homeUse">>) => onChange({ ...record, ...values });
   return <>
     <EditorSection title="تعريف الوسائط ومصدرها" fields="kind title sourceId url" initial
       missing={[record.title.ar.trim() ? "" : "العنوان", record.sourceId ? "" : "المصدر", record.url.trim() ? "" : "رابط الوسائط"]}>
@@ -111,6 +112,23 @@ export function MediaFields({ record, dataset, onChange }: { record: Media; data
       تسمح الحقوق بإظهار رابط الوسائط للزائر
     </label>
     </EditorSection>
+    {dataset.schemaVersion === 7 && (record.kind === "image" || record.schemaVersion === 2) &&
+      <EditorSection title="حقوق استخدام الصورة في واجهة الأطلس" fields="homeUse">
+        <label className="admin-checkbox"><input type="checkbox" checked={record.schemaVersion === 2}
+          onChange={event => {
+            if (event.target.checked) onChange({ ...record, schemaVersion: 2,
+              homeUse: { embed: true, crop: false, offline: false, citationIds: [] } });
+            else if (record.schemaVersion === 2) onChange(legacyMedia(record));
+          }} /> يسمح الترخيص بتضمين الصورة</label>
+        {record.schemaVersion === 2 && <>
+          <ClaimChoices dataset={dataset} ids={record.homeUse.citationIds}
+            onChange={citationIds => onChange({ ...record, homeUse: { ...record.homeUse, citationIds } })} />
+          <label className="admin-checkbox"><input type="checkbox" checked={record.homeUse.crop}
+            onChange={event => onChange({ ...record, homeUse: { ...record.homeUse, crop: event.target.checked } })} /> يسمح الترخيص بالاقتصاص</label>
+          <label className="admin-checkbox"><input type="checkbox" checked={record.homeUse.offline}
+            onChange={event => onChange({ ...record, homeUse: { ...record.homeUse, offline: event.target.checked } })} /> يسمح الترخيص بالتوزيع دون اتصال</label>
+        </>}
+      </EditorSection>}
     <EditorSection title="أدلة الوسائط" fields="citationIds" optional="إرفاق دليل للوسائط">
     <ClaimChoices required={false} dataset={dataset} ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
     </EditorSection>

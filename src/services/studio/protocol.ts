@@ -16,7 +16,9 @@ const changes = z.discriminatedUnion("kind", [
 export type DraftChange = z.infer<typeof changes>;
 export const reviewTargetSchema = z.strictObject({ ...target, revision, kind: z.enum(["upsert", "delete"]) });
 export const reviewDecisionSchema = z.strictObject({ target: reviewTargetSchema,
-  status: z.enum(["in-review", "approved", "rejected"]), reviewer: text, notes: text.optional(), at: timestamp });
+  status: z.enum(["in-review", "approved", "rejected"]), reviewer: text, notes: text.optional(), at: timestamp,
+  curationClosure: z.array(z.strictObject({ ...target, revision })).optional(),
+});
 export const operationSchema = z.discriminatedUnion("operation", [
   z.strictObject({ operation: z.literal("edit"), baseRevision: workspaceRevision, changes: z.array(changes).min(1),
     sharedLegConfirmations: z.array(z.strictObject({ legId: stableId,

@@ -8,7 +8,7 @@ import { mapOnlySeed } from "./fixtures/map-only-seed";
 test("the atlas reader only requests and exposes the published revision", async () => {
   const { signal } = new AbortController();
   const reader = createPublishedReader(async (input, init) => {
-    assert.equal(input, "/api/studio-data?snapshot=published");
+    assert.equal(input, "/api/studio-data?snapshot=published&acceptDataset=7");
     assert.deepEqual(init, { cache: "no-store", credentials: "same-origin", signal });
     return Response.json({ kind: "published", revision: 3, dataset: mapOnlySeed, writable: true, workspaceRevision: 12 });
   });

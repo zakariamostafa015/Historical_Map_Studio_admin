@@ -44,6 +44,12 @@ The client adapter exposes repositories, query and mutation options, and `export
 
 The ignored `.studio-data` directory contains immutable generation files and `active.json`. Each generation holds both complete snapshots, the current local review decisions, and its predecessor. Shut down the editor and copy the entire directory to a separate backup location. Keep the pointer and generation files together. The saved-draft and published JSON downloads in **التصدير** provide validated dataset copies. Keep the workspace directory backup for restoring revision history and local review decisions.
 
+### V7 generation format and writer compatibility
+
+From the first v7 generation, the top-level generation envelope stores `writerDatasetFloor: 7`. The same pointer switch activates the floor and the first v7 draft. Each subsequent generation preserves the floor, including after independent restores of earlier datasets. An export contains only its dataset and omits the floor and private decisions. The loopback API checks writer capability before parsing the body and again inside the serialized mutation. An older strict workspace adapter rejects the new generation envelope. Keep a compatible writer with the workspace and retain a complete backup for recovery.
+
+Use `acceptDataset=7` to negotiate reads and `X-Studio-Writer-Dataset: 7` for local authoring. Legacy public reads of a v7 publication receive the same publication revision with a safe v6 projection or an explicit incompatibility response. The same-origin local editor sends both declarations for its private comparison read of the published head. The Atlas reader requests the public representation and the offline worker caches only the negotiated production response. [Approved v7 contract](product-reimagining/ux-03/CONTRACT_V7.md)
+
 The appearance editor uses the same revision-checked local draft. Its publication request checks the saved changes before activating a new version. If the draft also contains unrelated records or basemap configuration changes, the Changes panel lists them and keeps the draft available for review.
 
 For a normal rollback, use **استعادة المسودة** in Exports or POST `rollback` with the current `baseRevision` and an earlier `draftRevision` listed in the change log. Revision 0 restores the seed into a new draft. Review the restored changes before a new publication.

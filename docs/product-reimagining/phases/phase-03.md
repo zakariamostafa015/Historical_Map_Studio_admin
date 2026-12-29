@@ -8,7 +8,7 @@ Let new visitors find a story or map quickly and let returning visitors choose w
 
 ## Controls for this phase
 
-**Skills.** Read and apply `ui-design-system`, `admin-ux`, `map-ux`, `ux-testing`, `public-explorer-ux`, `historical-research-and-citations`, `historical-media-iconography`, `editorial-integrity`, `integration-testing` using the [project skill index](../SKILLS.md). Log the task, decision or evidence each informed. Record frontend design and testing tools actually used, versions, commands or artifact links and limitations. If none, state why. No tools have run for this phase.
+**Skills.** Read and apply `ui-design-system`, `admin-ux`, `map-ux`, `ux-testing`, `public-explorer-ux`, `historical-research-and-citations`, `historical-media-iconography`, `editorial-integrity`, `integration-testing` using the [project skill index](../SKILLS.md). Log the task, decision or evidence each informed. Record frontend design and testing tools actually used, versions, commands or artifact links and limitations. See the [execution record](../ux-03/HANDOFF.md).
 
 **Visual approval.** Fresh and returning Home, out-of-period results, expired target and Studio featured selection. At T01 flag every new or materially changed visitor and Admin screen. Submit realistic desktop and mobile proposals with key interaction states and obtain explicit owner approval of the version [before substantial implementation](../APPROVALS.md). Keep the design decision separate from final V03 comparisons. Record the reason for any nonvisual scope.
 
@@ -39,3 +39,5 @@ Update the [task log](../PROGRESS.md) after each task. Apply the [research proto
 - [ ] **UX-03-A03** Matching Admin, adapter results, applicable contract decisions, skill and tool log, isolation and recovery evidence are recorded. No required check is missing or blocked.
 
 **UX-03-H01 · Manual PR checkpoint.** Prepare [the owner packet](../PR_HANDOFF_TEMPLATE.md) titled “UX-03 · Adaptive Home and search” with files, evidence, commands, failures and rollback. Stop locally. Only the owner performs Git and GitHub operations and accepts this PR. The next phase needs separate authorization.
+
+**29 December 2026 disposition.** The [owner packet](../ux-03/HANDOFF.md) is available for manual review. The single approved sandbox rehearsal stopped before activation. V04 and A03 remain blocked pending positive release and restore evidence.

@@ -2,7 +2,7 @@
 const prefix = "studio-public-";
 const cacheName = prefix + studioRelease.build;
 const readyPath = "/.studio-offline-ready";
-const snapshotPath = "/api/studio-data?snapshot=published";
+const snapshotPath = "/api/studio-data?snapshot=published&acceptDataset=7";
 const tiles = new Set(studioRelease.tiles);
 let preparing;
 
@@ -41,7 +41,8 @@ async function save(cache, path, { optional = false, observedAssets } = {}) {
     if (optional) return false;
     throw new Error("Required public resource unavailable");
   }
-  if (path === snapshotPath && response.headers.get("X-Studio-Public-Snapshot") !== "1") {
+  if (path === snapshotPath && (response.headers.get("X-Studio-Public-Snapshot") !== "1" ||
+      response.headers.has("X-Studio-Dataset-Projection"))) {
     throw new Error("A production snapshot was expected");
   }
   if (path === "/") {
@@ -106,12 +107,19 @@ self.addEventListener("message", event => {
 });
 
 async function networkFirst(request, path) {
+  async function fallback() {
+    const value = await cached(path);
+    if (!value || path !== snapshotPath) return value;
+    const headers = new Headers(value.headers);
+    headers.set("X-Studio-Offline-Snapshot", "1");
+    return new Response(value.body, { status: value.status, headers });
+  }
   try {
     const response = await fetch(request);
     if (response.status < 500) return response;
-    return await cached(path) ?? response;
+    return await fallback() ?? response;
   } catch {
-    return await cached(path) ?? Response.error();
+    return await fallback() ?? Response.error();
   }
 }
 

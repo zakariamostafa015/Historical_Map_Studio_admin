@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import { catalogCoverageSchema, unresolvedCoverageTargets, type CatalogCoverage } from "../domain/catalog-coverage";
 import type { RecordDiff } from "../domain/data-transfer";
 import type { DataIssue } from "../domain/data-validation";
+import { homeCurationCollection, type HomeCuration } from "../domain/home-curation-schema";
 import { migrationReportSchema, type MigrationReport } from "../domain/migration-report";
 import { sharedLegImpacts } from "../domain/route-publication";
 import { snapshotCollections, type SnapshotVersion } from "../domain/studio-data";
@@ -48,6 +49,17 @@ function labelAt(name: string, revision: number) {
   return name + " · " + revision;
 }
 
+function CurationOrder({ title, value }: { title: string; value: HomeCuration | null }) {
+  return <div><h5>{title}</h5>
+    {value?.items.length ? <ol>{value.items.map(item => <li key={item.id}>
+      <bdi>{item.title?.ar || item.id}</bdi> <bdi dir="ltr">{item.id}</bdi>
+      {item.kind === "path" && <ol>{item.steps.map(step => <li key={step.id}>
+        <bdi>{step.introduction.ar}</bdi> <bdi dir="ltr">{step.id}</bdi>
+      </li>)}</ol>}
+    </li>)}</ol> : <p>لا توجد مختارات.</p>}
+  </div>;
+}
+
 export function DraftPanel({ state, hasPendingEditors, onIssue }: {
   state: AdminDraft; hasPendingEditors: boolean; onIssue: ReviewIssueHandler;
 }) {
@@ -76,6 +88,7 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
     ? sharedLegImpacts(published.dataset, confirmed.dataset) : [], [confirmed, dirty, published, writable]);
   const evidenceIssues = publicationIssues(state);
   const blockedReapply = latest?.pending.some(record => record.blocked);
+  const curationConflict = latest?.pending.some(record => record.collection === homeCurationCollection && record.overlapping);
   const conflictPair = pairs?.conflict;
   const savedPair = pairs?.saved;
 
@@ -124,12 +137,20 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
         <h3 id="admin-conflict-title">مراجعة أحدث نسخة</h3>
         <p>أحدث مسودة محفوظة هي المراجعة <bdi>{latest.draft.revision}</bdi>. راجع ما سيُعاد إلى نسخة العمل قبل المتابعة.</p>
         {latest.pending.map(conflictRecord => {
-          const { collection, id, latest, after, overlapping, blocked, fields } = conflictRecord;
+          const { collection, id, before, latest, after, overlapping, blocked, fields } = conflictRecord;
           const change: RecordDiff = { collection, id, before: latest, after };
           return <div className="admin-stack" key={collection + ":" + id}>
             <h4>{collectionLabels[collection]} · <bdi>{reviewRecordName(after ? conflictPair.after : conflictPair.before, change, after ?? latest ?? undefined)}</bdi></h4>
             <p><bdi dir="ltr">{id}</bdi></p>
-            {overlapping && !blocked && <p className="admin-note">تغيّر حقل عدّلته أيضًا. ستستخدم نسخة العمل قيمتك لهذا الحقل عند إعادة التطبيق.</p>}
+            {collection === homeCurationCollection && <div className="admin-curation-copy">
+              <CurationOrder title="الترتيب قبل التعديل" value={before && "items" in before ? before : null} />
+              <CurationOrder title="أحدث ترتيب محفوظ" value={latest && "items" in latest ? latest : null} />
+              <CurationOrder title="ترتيب نسخة العمل" value={after && "items" in after ? after : null} />
+              {fields.length > 0 && <ul>{fields.map(field => <li key={field}><bdi dir="ltr">{field}</bdi></li>)}</ul>}
+            </div>}
+            {overlapping && !blocked && <p className="admin-note">{collection === homeCurationCollection
+              ? "تداخلت تعديلات المختارات. اختر الاحتفاظ بمختارات نسخة عملك كاملة أو تجاهلها بعد المقارنة."
+              : "تغيّر حقل عدّلته أيضًا. ستستخدم نسخة العمل قيمتك لهذا الحقل عند إعادة التطبيق."}</p>}
             {blocked && <p className="admin-note">يتعذر تطبيق هذا التغيير تلقائيًا بسبب اختلاف السجل أو معرّفه في أحدث مسودة.</p>}
             <RecordComparison change={change} pair={conflictPair} fields={fields} />
           </div>;
@@ -138,7 +159,7 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
           : <p>ستُعاد تعديلاتك إلى نسخة العمل فوق المراجعة <bdi>{latest.draft.revision}</bdi>. تبقى هذه المسودة محفوظة حتى تختار الحفظ.</p>}
         <div className="admin-actions">
           <button type="button" className="admin-button admin-primary" disabled={blockedReapply || state.busy}
-            onClick={state.reapply}>إعادة تطبيق تعديلاتي</button>
+            onClick={() => state.reapply(!!curationConflict)}>{curationConflict ? "الاحتفاظ بمختارات نسخة العمل" : "إعادة تطبيق تعديلاتي"}</button>
           {blockedReapply && <ProposalDownloadButton state={state} />}
         </div>
       </section>}
@@ -297,6 +318,8 @@ export function ExportPanel({ state, bindingRequest, onChanges, onIssue }: { sta
             disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(5)}>معاينة الترقية إلى الإصدار 5</button>}
           {confirmed && confirmed.dataset.schemaVersion < 6 && <button type="button" className="admin-button"
             disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(6)}>معاينة الترقية إلى الإصدار 6</button>}
+          {confirmed?.dataset.schemaVersion === 6 && <button type="button" className="admin-button"
+            disabled={!state.reviewEnabled || reading} onClick={() => void previewUpgrade(7)}>معاينة الإصدار 7 بواجهة مختارات فارغة</button>}
           {fileError && <p role="alert">{fileError}</p>}
           {rehearsal?.kind === "studio-migration-rehearsal" && <MigrationReportView report={rehearsal} stale={reportIsStale} />}
           {confirmed && rehearsal?.kind === "studio-catalog-coverage" && <CatalogCoverageView report={rehearsal} stale={reportIsStale}

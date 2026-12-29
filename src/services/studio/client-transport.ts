@@ -8,5 +8,7 @@ export async function requestStudio<T>(fetchRequest: typeof fetch, suffix: strin
 }
 
 export async function readStudioSnapshot(kind: SnapshotKind, signal?: AbortSignal, fetchRequest: typeof fetch = fetch) {
-  return decodeSnapshot(await requestStudio<StudioSnapshot>(fetchRequest, `?snapshot=${kind}`, { signal }), kind);
+  return decodeSnapshot(await requestStudio<StudioSnapshot>(fetchRequest, `?snapshot=${kind}&acceptDataset=7`, {
+    signal, headers: { "X-Studio-Writer-Dataset": "7" },
+  }), kind);
 }

@@ -231,7 +231,7 @@ async function verifyOfflineUpgrade() {
 
 async function verifyRecovery() {
   await testPage(390, 844, "reduce", async (page, context) => {
-    const snapshot = "**/api/studio-data?snapshot=published";
+    const snapshot = "**/api/studio-data?snapshot=published&acceptDataset=7";
     const tiles = "**/maps/tiles/natural-earth-ii/**";
     await context.route(snapshot, route => route.abort());
     await context.route(tiles, route => route.fulfill({ status: 404 }));
@@ -276,7 +276,7 @@ async function verifyDenseLocations() {
     })));
     fixture.dataset.collections.settings = [{ atlasDisplay: { title: { ar: "اختبار الكثافة", en: "Density test" },
       initialCamera: { center: [42, 24], zoom: 5 } } }];
-    await context.route("**/api/studio-data?snapshot=published", route => route.fulfill({ json: fixture }));
+    await context.route("**/api/studio-data?snapshot=published&acceptDataset=7", route => route.fulfill({ json: fixture }));
     await page.goto(origin);
     await status(page, "ready");
     // A fully coincident group at the initial camera centre cannot be visually split.

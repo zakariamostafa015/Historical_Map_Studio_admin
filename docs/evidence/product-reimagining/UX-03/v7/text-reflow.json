@@ -1,0 +1,44 @@
+[
+  {
+    "width": 1440,
+    "route": "/",
+    "rootFont": "32px",
+    "horizontalOverflow": 0,
+    "keyboardFocus": "INPUT"
+  },
+  {
+    "width": 1440,
+    "route": "/admin",
+    "rootFont": "32px",
+    "horizontalOverflow": 0,
+    "keyboardFocus": "H2"
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "rootFont": "32px",
+    "horizontalOverflow": 0,
+    "keyboardFocus": "INPUT"
+  },
+  {
+    "width": 390,
+    "route": "/admin",
+    "rootFont": "32px",
+    "horizontalOverflow": 0,
+    "keyboardFocus": "H2"
+  },
+  {
+    "width": 320,
+    "route": "/",
+    "rootFont": "32px",
+    "horizontalOverflow": 0,
+    "keyboardFocus": "INPUT"
+  },
+  {
+    "width": 320,
+    "route": "/admin",
+    "rootFont": "32px",
+    "horizontalOverflow": 0,
+    "keyboardFocus": "H2"
+  }
+]

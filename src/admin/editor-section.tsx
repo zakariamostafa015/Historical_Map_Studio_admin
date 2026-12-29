@@ -101,7 +101,7 @@ export function revealInvalidField(event: React.InvalidEvent<HTMLElement>) {
 }
 
 export function EditorialState({ status, revision, dirty }: {
-  status: StudioRecord["editorialStatus"]; revision?: number; dirty?: boolean;
+  status: StudioRecord<"characters">["editorialStatus"]; revision?: number; dirty?: boolean;
 }) {
   return <p className="admin-editorial-state" data-editorial-state={status}>
     <strong>{editorialLabels[status]}</strong>

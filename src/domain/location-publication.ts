@@ -2,6 +2,8 @@ import { isAppearanceStyleCollection, mapAppearanceSettingFields } from "./appea
 import { canonicalJson, recordContent, type RecordDiff } from "./data-transfer";
 import { displayRegionBoundary, type Region } from "./regions";
 import type { DataIssue } from "./data-validation";
+import { curationMediaIds, homeRecord, projectHome } from "./home-curation";
+import { homeCurationCollection } from "./home-curation-schema";
 import { isRouteContent } from "./routes";
 import { bindingCollection, type StudioDataset, type StudioRecord } from "./studio-data";
 import { citationFields, workbenchContent } from "./workbench";
@@ -12,7 +14,7 @@ function style(record: StudioRecord | null) {
 
 const appearanceSettingFields = ["atlasDisplay", "locationAppearance", ...mapAppearanceSettingFields] as const;
 
-export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioDataset) {
+export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioDataset, previous?: StudioDataset) {
   const regions = changes.some(change => change.collection === "regions");
   const atlas = changes.some(({ collection, before, after }) => collection === "settings" &&
     canonicalJson(before && "atlasDisplay" in before ? before.atlasDisplay : undefined) !==
@@ -26,6 +28,14 @@ export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioData
   const citationIds = new Set<string>();
   const mediaIds = new Set<string>();
   const directSources = new Set<string>();
+  for (const candidate of [previous, dataset]) {
+    if (!candidate || candidate.schemaVersion < 7) continue;
+    for (const { collection, id } of projectHome(candidate).closure) {
+      if (collection === "citations") citationIds.add(id);
+      if (collection === "sources") directSources.add(id);
+    }
+    for (const id of curationMediaIds(homeRecord(candidate))) mediaIds.add(id);
+  }
   for (const { collection, after } of changes) {
     if (!after || !["locations", "location-names", "regions", "characters", "events", "event-participants",
       "event-locations", "person-locations", bindingCollection].includes(collection) && !isRouteContent(collection) &&
@@ -47,11 +57,13 @@ export function mapFeaturePublication(changes: RecordDiff[], dataset: StudioData
   const blockers = changes.filter(({ collection, id, before, after }) => {
     if (collection === "locations" || collection === "location-names" || collection === "regions" ||
       isAppearanceStyleCollection(collection)) return false;
+    if (collection === homeCurationCollection) return false;
     if (isRouteContent(collection) || (collection === "editorial-reviews" && (routeReview(before) || routeReview(after)))) return false;
     if (collection === "citations" || collection === "sources") {
       return !!before || !after || !(collection === "citations" ? citationIds : sourceIds).has(id);
     }
-    if (collection === "media") return !after || !mediaIds.has(id);
+    if (collection === "media") return !mediaIds.has(id) ||
+      (!after && !curationMediaIds(previous && homeRecord(previous)).has(id));
     if (workbenchContent(collection)) return false;
     if (collection === "settings" && after && "defaultMapId" in after) {
       const settings = canonicalJson(recordContent(after, appearanceSettingFields));

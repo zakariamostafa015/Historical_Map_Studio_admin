@@ -1,0 +1,11 @@
+﻿{
+  "baseDigest": "dc00b5e1b487308092ba39939ba58075662ce784bdb77db2cf341e85b636a242",
+  "compiledRunner": "C:\\Users\\TUF\\AppData\\Local\\Temp\\hms-ux03-v7-release-20261229-01\\runner\\modern\\scripts\\verify-ux03-release.js",
+  "initialFiles": [],
+  "legacyDirectory": "C:\\Users\\TUF\\AppData\\Local\\Temp\\hms-ux03-v7-release-20261229-01\\runner\\legacy",
+  "permissions": "workspace write and read only; runner read only; network and child processes disabled",
+  "root": "C:\\Users\\TUF\\AppData\\Local\\Temp\\hms-ux03-v7-release-20261229-01\\workspace",
+  "run": "ux03-v7-01"
+}
+
+

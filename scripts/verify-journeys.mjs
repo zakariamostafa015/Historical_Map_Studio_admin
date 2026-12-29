@@ -47,6 +47,7 @@ const camera = page => page.locator(".map-viewport").evaluate(map => [map.datase
 const card = (story, id) => story.locator(`[data-journey-event="${id}"]`);
 const screenshot = (page, name) => page.screenshot({ path: join(evidence, name + ".png"), fullPage: true });
 const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
+let driverStalls = 0;
 
 async function open(width, height, reducedMotion, path, verify, prepare) {
   const page = await browser.newPage({ viewport: { width, height },
@@ -55,6 +56,10 @@ async function open(width, height, reducedMotion, path, verify, prepare) {
   const problems = [];
   page.on("pageerror", error => problems.push(error.message));
   page.on("console", message => {
+    if (message.type() === "warning" && /GL Driver Message .*GPU stall due to ReadPixels/.test(message.text())) {
+      driverStalls++;
+      return;
+    }
     if (["warning", "error"].includes(message.type()) &&
       !/global-error\.css.*preloaded using link preload but not used/.test(message.text())) problems.push(message.text());
   });
@@ -79,6 +84,10 @@ async function open(width, height, reducedMotion, path, verify, prepare) {
     assert.match(await page.title(), /\S/);
     assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
     await page.locator("[data-raster-status=ready]").waitFor();
+    if (path === "/") {
+      const enter = button(page, "استكشف الخريطة");
+      if (await enter.isVisible()) await enter.click();
+    }
     await verify(page);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Horizontal RTL overflow");
     assert.equal(await page.locator("nextjs-portal").evaluateAll(nodes => nodes.some(node =>
@@ -391,7 +400,7 @@ async function serveUndrawnFixture(page) {
     delete segment.sharedLegId;
     delete segment.sharedDirection;
   }
-  await page.route("**/api/studio-data?snapshot=published", route => route.fulfill({ json: fixture }));
+  await page.route("**/api/studio-data?snapshot=published&acceptDataset=7", route => route.fulfill({ json: fixture }));
 }
 
 async function adminPreview(page) {
@@ -452,5 +461,6 @@ try {
   console.log(bundled ? "Production admin override is absent" : "Temporary admin playback passed in all three snapshots and reset on reload");
   console.log(`Screenshots: ${evidence}`);
 } finally {
+  if (driverStalls) console.log(`Headless WebGL ReadPixels warnings: ${driverStalls}`);
   await browser.close();
 }

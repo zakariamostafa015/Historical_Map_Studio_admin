@@ -1,6 +1,6 @@
 # UX-03 · Mini genealogy visual supplement
 
-**Visual review requested.** The owner added this compact detail after Green 0.1 approval. Review the disclosure in the existing Atlas detail sheet. This supplement uses the current genealogy model and is independently reviewable from v7.
+**Visual direction approved 29 December 2026.** The owner added this compact detail after Green 0.1 approval. The production disclosure uses the existing genealogy model. See the [local handoff](HANDOFF.md) for main-app evidence.
 
 [Character detail](http://127.0.0.1:4193/?mini=1#person=ali-person) · [Expanded ancestry](http://127.0.0.1:4193/?mini=1&expanded=1#person=ali-person)
 

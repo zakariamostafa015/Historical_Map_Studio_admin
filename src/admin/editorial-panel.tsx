@@ -2,6 +2,8 @@ import { useId, useMemo, useRef, useState } from "react";
 import { datasetCompleteness, previewRouteVisibility } from "../domain/dataset-maintenance";
 import type { RecordDiff } from "../domain/data-transfer";
 import { reviewKey, type ReviewItem } from "../domain/editorial";
+import { curationDependencies } from "../domain/home-curation";
+import { homeCurationCollection } from "../domain/home-curation-schema";
 import type { CollectionName, StudioDataset } from "../domain/studio-data";
 import { workbenchRecordName } from "../domain/workbench";
 import { editorialLabels } from "./admin-entities";
@@ -26,6 +28,7 @@ function RecordReview({ item, state, pair, reviewer, onIssue }: {
   const status = decision?.status ?? "draft";
   const name = reviewRecordName(after ? pair.after : pair.before, target, after ?? before ?? undefined);
   const recordIssues = publicationIssues(state).filter(issue => issue.collection === target.collection && issue.recordId === target.id);
+  const homeUses = curationDependencies(pair.before.dataset, target.collection, target.id);
   const enabled = state.reviewEnabled && !!reviewer.trim();
   const hint = !state.reviewEnabled ? "تتاح القرارات عند استقرار المسودة المحفوظة."
     : !reviewer.trim() ? "أدخل اسم المراجع."
@@ -54,6 +57,16 @@ function RecordReview({ item, state, pair, reviewer, onIssue }: {
           <small>المراجع <bdi>{decision.reviewer}</bdi> · <bdi dir="ltr">{decision.at.slice(0, 10)}</bdi></small>
         </div>}
         <RecordComparison change={change} pair={pair} />
+        {target.collection === homeCurationCollection && target.kind === "upsert" && <details className="admin-change">
+          <summary>السجلات المرتبطة بالمراجعة ({(decision?.curationClosure ?? state.evidence?.curationClosure)?.length ?? 0})</summary>
+          <ul>{(decision?.curationClosure ?? state.evidence?.curationClosure ?? []).map(row =>
+            <li key={row.collection + ":" + row.id}>{collectionLabels[row.collection]} · <bdi dir="ltr">{row.id}</bdi> · مراجعة {row.revision}</li>)}</ul>
+        </details>}
+        {homeUses.length > 0 && <div className="admin-review-impact"><strong>المختارات المتأثرة</strong>
+          <ul>{homeUses.map(({ itemId, stepId }) => <li key={itemId + "/" + (stepId ?? "")}>
+            <bdi dir="ltr">{stepId ? itemId + " / " + stepId : itemId}</bdi>
+          </li>)}</ul>
+        </div>}
         {recordIssues.length > 0 && <section className="admin-stack">
           <h4>أدلة مطلوبة للاعتماد</h4>
           <ReviewIssues issues={recordIssues} snapshot={pair.after} onIssue={onIssue} />

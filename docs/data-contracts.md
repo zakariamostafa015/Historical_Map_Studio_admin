@@ -107,6 +107,12 @@ A stop event link references an existing event, route, route segment and named l
 
 Atlas and Admin derive step cards from the snapshot and existing timeline filters. An unlocated but documented stop can expose event evidence in the text story. The card uses the existing event’s source calendar, precision and uncertainty. The year view continues to derive participation from event role records. Event association revisions and retirements use the existing editorial queue and snapshot restore.
 
+## Version 7 Home curation
+
+The [v7 snapshot schema](studio-data-v7.schema.json) adds the optional `atlas-home` record in the required `home-curations` collection. The collection holds zero or one record. The ordered arrays hold up to 12 placements and 12 steps per path. Stable IDs identify placements and steps. Editorial order carries no geographic or chronological assertion. An empty curation keeps search, era browsing and the Atlas available.
+
+Media v2 adds the permission fields `homeUse.embed`, `crop`, `offline`, and rights citation IDs. A published placement resolves its record, evidence, media and related map dependencies in one snapshot. Home review decisions bind the exact dependency revisions in private `curationClosure` metadata. Deployed views and legacy snapshots use the negotiated [read and write rules](security-and-deployment.md#v7-generation-format-and-writer-compatibility). [Approved v7 contract](product-reimagining/ux-03/CONTRACT_V7.md)
+
 ## Editorial decisions and research gaps
 
 Version 1 datasets and legacy editorial rows load with their original metadata. The local editor records workflow decisions in its private workspace generation. Approval binds to the saved record revision or pending deletion. The editor derives publication status from snapshot membership. A restored draft starts a fresh review for changes against the current publication. Canonical JSON downloads carry the data records. The full directory backup preserves decision history.

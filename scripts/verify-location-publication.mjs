@@ -102,7 +102,7 @@ async function verifyDenseMap(saved, mecca) {
     ...mecca, id: `load-site-${index}`, name: { ar: `موضع تحقق ${index}` }, uncertaintyRadiusMeters: null,
     geometry: { type: "Point", coordinates: [25 + index % 100 / 3, 23 + Math.floor(index / 100) / 4] },
   }));
-  await dense.route("**/api/studio-data?snapshot=published", route => route.fulfill({ json: { ...saved, kind: "published",
+  await dense.route("**/api/studio-data?snapshot=published&acceptDataset=7", route => route.fulfill({ json: { ...saved, kind: "published",
     writable: false, history: undefined, dataset: { ...saved.dataset, collections: { ...saved.dataset.collections,
       locations: [mecca, unknown, polygon, standalone, ...duplicates, ...regional] } } } }));
   const start = performance.now();

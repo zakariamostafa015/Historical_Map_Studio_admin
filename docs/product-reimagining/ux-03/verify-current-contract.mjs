@@ -136,7 +136,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   const page = await context.newPage();
   page.setDefaultTimeout(10_000);
   const home = page.locator('[data-home-open="true"]');
-  const datasetUrl = origin + "/api/studio-data?snapshot=published";
+  const datasetUrl = origin + "/api/studio-data?snapshot=published&acceptDataset=7";
   const unavailable = route => route.fulfill({ status: 503, contentType: "application/json", body: "{}" });
   try {
     await page.route(datasetUrl, unavailable);

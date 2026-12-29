@@ -1,5 +1,6 @@
 import type { DataIssue, DataValidation } from "./data-validation";
 import { validateDataset, validateDatasetShape } from "./data-validation";
+import { homeCurationCollection } from "./home-curation-schema";
 import { bindingCollection, collectionNames, collectionRecords, eventRelationCollection, relationshipCollection, routeStopEventCollection, snapshotCollections,
   type CollectionName, type SnapshotVersion, type StudioDataset, type StudioRecord } from "./studio-data";
 
@@ -36,6 +37,9 @@ export function serializeDataset(dataset: StudioDataset): string {
   }
   if ((dataset.schemaVersion >= 6) !== (dataset.collections[routeStopEventCollection] !== undefined)) {
     throw new Error("The route stop event links collection must match the snapshot version.");
+  }
+  if ((dataset.schemaVersion >= 7) !== (dataset.collections[homeCurationCollection] !== undefined)) {
+    throw new Error("The Home curation collection must match the snapshot version.");
   }
   const names = snapshotCollections(dataset.schemaVersion);
   const collections = Object.fromEntries(names.map((name) => [
@@ -94,6 +98,7 @@ export function upgradeSnapshot(dataset: StudioDataset, target: Exclude<Snapshot
   if (schemaVersion >= 4) collections[relationshipCollection] ??= [];
   if (schemaVersion >= 5) collections[eventRelationCollection] ??= [];
   if (schemaVersion >= 6) collections[routeStopEventCollection] ??= [];
+  if (schemaVersion >= 7) collections[homeCurationCollection] ??= [];
   return { schemaVersion, collections };
 }
 

@@ -9,7 +9,7 @@ export const snapshotNames = {
 
 export function publicationIssues(state: AdminDraft): DataIssue[] {
   const evidence = state.evidence;
-  return evidence ? [...evidence.locations, ...evidence.regions, ...evidence.routes, ...evidence.workbench] : [];
+  return evidence ? [...evidence.locations, ...evidence.regions, ...evidence.routes, ...evidence.workbench, ...evidence.curation] : [];
 }
 
 export function ReviewSummary({ state, hasPendingEditors }: { state: AdminDraft; hasPendingEditors: boolean }) {

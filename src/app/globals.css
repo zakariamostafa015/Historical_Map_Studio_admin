@@ -4,6 +4,31 @@
 @source "../admin";
 
 .family-explorer { display: grid; gap: .75rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.mini-genealogy { padding: .125rem .75rem .5rem; border: 1px solid var(--studio-line); border-radius: .5rem; background: var(--studio-inset); }
+.mini-genealogy > summary { min-block-size: 2.75rem; align-content: center; cursor: pointer; scroll-margin-block: 1rem; }
+.mini-genealogy ol { margin-block: .5rem; padding-inline-start: .85rem; list-style: none; }
+.mini-genealogy ol > li { position: relative; padding-block: .35rem .65rem; padding-inline-start: .9rem; border-inline-start: 1px solid var(--studio-boundary); }
+.mini-genealogy ol > li::before {
+  content: ""; position: absolute; inset-inline-start: -.24rem; inset-block-start: .85rem;
+  inline-size: .42rem; block-size: .42rem; border-radius: 50%; background: var(--studio-teal);
+}
+.mini-genealogy li small { color: var(--studio-muted); }
+.mini-genealogy .historical-evidence { padding-inline-start: 0; font-size: .9em; }
+.mini-genealogy .mini-genealogy-source {
+  justify-content: flex-start; text-align: start; min-block-size: 2.75rem; white-space: normal; flex-wrap: wrap;
+  overflow-wrap: anywhere; max-inline-size: 100%;
+}
+.home-features { display: grid; gap: .75rem; padding: 0; list-style: none; min-inline-size: 0; }
+.home-features .atlas-home-feature { padding: .75rem; border-radius: .5rem; border: 1px solid var(--studio-line); }
+.home-features h3, .home-features p { overflow-wrap: anywhere; }
+.home-feature-image { margin: 0; max-inline-size: 100%; }
+.home-feature-image img { display: block; inline-size: 100%; max-block-size: 14rem; object-fit: contain; }
+.home-feature-image img[data-crop] { aspect-ratio: 16/9; object-fit: cover; }
+.home-feature-image figcaption { color: var(--studio-muted); font-size: .875em; overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .mini-genealogy > button { inline-size: 100%; }
+  .mini-genealogy ol > li > small { display: block; }
+}
 .family-controls, .family-node { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .family-controls label, label.family-controls { display: grid; gap: .25rem; min-inline-size: 0; }
 .family-controls select {

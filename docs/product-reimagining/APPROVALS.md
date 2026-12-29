@@ -49,6 +49,9 @@ Before PR handoff capture the implemented app again. Compare actual before/after
 | 28 December 2026 | Home curation dataset v7 and transport · final specification 1.0 | Pending explicit contract approval. Visual approval did not grant adoption, migration, sandbox release or live release. | [Contract decision packet](ux-03/CONTRACT_V7.md) |
 | 28 December 2026 | Mini genealogy in Atlas detail · visual supplement | Pending approval for the added detail disclosure. The existing tree and claim schema supply the planned destination and projection. | [Mini genealogy visual review](ux-03/MINI_GENEALOGY_REVIEW.md) |
 | 28 December 2026 | Sandbox release and live release | Separate decisions. Neither is authorized by T01. | [Release procedure](#disposable-editorial-rehearsal) |
+| 29 December 2026 | Dataset v7 contract 1.0 and compact Mini Genealogy | Owner approved implementation and isolated integration testing. A separately scoped positive release and restore rehearsal remains pending. | [Contract](ux-03/CONTRACT_V7.md) · [Visual supplement](ux-03/MINI_GENEALOGY_REVIEW.md) |
+| 29 December 2026 | UX-04 entry and visual review | Owner authorized UX-04 after explicit UX-03 PR acceptance. Substantial UX-04 UI implementation requires its own visual approval. | [Phase brief](phases/phase-04.md) |
+| 29 December 2026 | One disposable rehearsal `ux03-v7-01` | Owner authorized the named synthetic fixture, empty activation, editorial review, one sandbox release and readback, and both sandbox restores. The single execution aborted before activation. | [Run scope, isolation and result](ux-03/SANDBOX_RELEASE.md) |
 
 ## Versioned JSON and API decisions
 
