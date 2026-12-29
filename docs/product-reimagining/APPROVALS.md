@@ -40,6 +40,16 @@ Before PR handoff capture the implemented app again. Compare actual before/after
 | 28 December 2026 | One sourced UX-02 historical example | Authorized only in a disposable private draft, alongside synthetic test cases. Working, saved, reviewed and unchanged published views must be distinguishable. A publication or restore rehearsal requires its own grant. | [Private example and controls](https://chatgpt.com/space/page_2acfbcf287c881919b2b3384862b03c8) |
 | 28 December 2026 | UX-02 v0.1 · Atlas and contextual discovery, search/evidence, Admin Records/editor/preview, media roles | Visual decision pending. The phase authorization covers T01 preparation. | [Desktop, phone and interaction proposals](ux-02/VISUAL_REVIEW.md) |
 
+### UX-03 scope and review record
+
+| Date | Decision and version | Owner status | Evidence |
+| --- | --- | --- | --- |
+| 28 December 2026 | Manual UX-02 PR acceptance and UX-03 T01 entry | Owner confirmed acceptance and explicitly authorized baseline, research and proposals. The PR URL was not supplied. | [Approved planning direction](https://chatgpt.com/space/page_383bafe93600819192c47b6c3e820f54) |
+| 28 December 2026 | UX-03 Green 0.1 visual proposal | Owner approved the Atlas Home, search, guided path and Studio curation visual direction. Existing-contract work may proceed. | [Visual decision packet](ux-03/VISUAL_REVIEW.md) |
+| 28 December 2026 | Home curation dataset v7 and transport · final specification 1.0 | Pending explicit contract approval. Visual approval did not grant adoption, migration, sandbox release or live release. | [Contract decision packet](ux-03/CONTRACT_V7.md) |
+| 28 December 2026 | Mini genealogy in Atlas detail · visual supplement | Pending approval for the added detail disclosure. The existing tree and claim schema supply the planned destination and projection. | [Mini genealogy visual review](ux-03/MINI_GENEALOGY_REVIEW.md) |
+| 28 December 2026 | Sandbox release and live release | Separate decisions. Neither is authorized by T01. | [Release procedure](#disposable-editorial-rehearsal) |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

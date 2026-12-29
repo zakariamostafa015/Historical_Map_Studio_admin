@@ -1,5 +1,7 @@
 # Historical Map Studio UI redesign
 
+> **Status: Deactivated / Reference Only (2026-12-28).** Superseded as the active plan by [Product Reimagining (`UX-00`–`UX-14`)](../product-reimagining/MASTER_BLUEPRINT.md). Retained for historical reference only.
+
 ## Goal and scope
 
 Make the existing atlas easier to explore and the existing editorial workspace easier to operate. The public map should show the terrain and its historical context on arrival. Editors should be able to find a record, understand their current revision, and identify the next available action. Validate both with meaningful workflows at desktop, tablet, and phone widths.

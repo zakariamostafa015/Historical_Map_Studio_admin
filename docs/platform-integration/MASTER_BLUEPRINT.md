@@ -1,5 +1,7 @@
 # Historical Platform Integration Program
 
+> **Status: Deactivated / Reference Only (2026-12-28).** Superseded as the active plan by [Product Reimagining (`UX-00`–`UX-14`)](../product-reimagining/MASTER_BLUEPRINT.md). Retained for historical reference only.
+
 **INT-00 · master blueprint · prepared 2026-12-07 · accepted 2026-12-12**
 
 Historical Map Studio is the canonical authoring and publication platform. Islamic History Explorer supplies read-only evidence of existing product behavior, domain rules and historical content for review. The program extends Studio’s public atlas into a connected Arabic-first Explorer and extends its existing Admin alongside every new domain feature.

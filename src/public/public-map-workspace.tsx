@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, Layers, Search, X } from "lucide-react";
+import { BookOpen, Calendar, Compass, Layers, Map as MapIcon, Route, Search, UserRound, Users, X } from "lucide-react";
 
 import { Activity, lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { rasterByMode } from "../domain/appearance";
@@ -31,6 +31,9 @@ import { loadMapLibre } from "../map/studio-map";
 import { HistoricalEvidence, HistoricalEvidenceScope } from "../shared/historical-evidence";
 import { loadDiscoverySearch, loadHistoryPanels, loadJourneyStory, loadLocationList, loadLocationPanels, loadRegionPanels } from "./load-public-panels";
 import { atlasHash, parseAtlasHash, type AtlasLink } from "./atlas-links";
+import { atlasPreferenceKey, decodeAtlasContinuation, type AtlasContinuation, type AtlasView } from "./atlas-continuation";
+import { atlasDiscoveryPath } from "../domain/atlas-discovery-path";
+import { journeyTracks } from "../domain/journey";
 import { useAtlasHistory } from "./use-atlas-history";
 
 const HistoryDirectory = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryDirectory })));
@@ -50,7 +53,7 @@ const detailsLoading = <p role="status">جارٍ تحميل التفاصيل…<
 const scopes = { locations: "المواقع", regions: "الأقاليم", events: "الأحداث", characters: "الشخصيات", routes: "المسارات" };
 type DiscoveryScope = keyof typeof scopes;
 const panelTitles = {
-  discovery: "البحث في الأطلس", period: "الخط الزمني والأقاليم", settings: "إعدادات الخريطة",
+  home: "اكتشف التاريخ الإسلامي", guide: "خطوات الاستكشاف", discovery: "البحث في الأطلس", period: "الخط الزمني والأقاليم", settings: "إعدادات الخريطة",
   journey: "خيارات الرحلات", story: "قصة الرحلات",
 };
 type AtlasPanel = keyof typeof panelTitles;
@@ -120,6 +123,13 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const [panel, setPanel] = useState<AtlasPanel>();
   const [scope, setScope] = useState<DiscoveryScope>("locations");
   const [discoverySearch, setDiscoverySearch] = useState(initialDiscoverySearch);
+  const [continuation, setContinuation] = useState<AtlasContinuation>();
+  const [continuationNotice, setContinuationNotice] = useState("");
+  const [guidePosition, setGuidePosition] = useState(0);
+  const [discoveryFocus, setDiscoveryFocus] = useState<{ points: Position[] }>();
+  const cameraView = useRef<AtlasView | undefined>(undefined);
+  const [restoreViewport, setRestoreViewport] = useState<AtlasView>();
+  const recordViewport = useCallback((view: AtlasView) => { cameraView.current = view; }, []);
   const [resultsOnly, setResultsOnly] = useState(false);
   const [periodDetail, setPeriodDetail] = useState(false);
   const [citation, setCitation] = useState<string>();
@@ -218,6 +228,15 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const regionGeometry = filteredRegion && displayRegionBoundary(filteredRegion.record);
   const listed = regionChoices === "all" ? matches : matches.filter(({ record }) => regionChoices?.includes(record.id));
   const links = index?.links;
+  const guide = useMemo(() => dataset && links ? atlasDiscoveryPath(dataset, links) : undefined, [dataset, links]);
+  const guideStep = guide?.steps[guidePosition];
+  const guidePlace = panel === "guide" && guideStep?.locationId ? links?.places.get(guideStep.locationId) : undefined;
+  const guideYear = useMemo(() => {
+    if (panel !== "guide" || guideStep?.target.kind !== "journey" || !dataset || !guide) return;
+    const track = journeyTracks(dataset.collections).get(guide.route.id);
+    const years = historicalDateYears(guide.route.date, calendar);
+    if (years && track?.stages.some(stage => stage.kind === "draw" || stage.kind === "stop")) return years.first;
+  }, [calendar, dataset, guide, guideStep, panel]);
   const historySelection = history.at(-1);
   const comparisonIndex = history.findIndex(entry => entry.comparison);
   let familyId: string | undefined;
@@ -242,6 +261,9 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
         setPublication(snapshot);
         setSnapshotFailed(false);
         setLocalEditor(process.env.NODE_ENV === "development" && window.location.origin === localDemoOrigin);
+        try {
+          setContinuation(decodeAtlasContinuation(window.localStorage.getItem(atlasPreferenceKey)));
+        } catch { /* Local storage may be disabled. */ }
       }
     }, () => {
       if (!request.signal.aborted) {
@@ -260,6 +282,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     const selector = attribute && opener ? `[${attribute}="${CSS.escape(opener.getAttribute(attribute) ?? "")}"]` : undefined;
     return { history, scope, panel, selectedId, regionId, regionChoices, linkedRegion, periodDetail, unavailable, citation, resultsOnly,
       rosterIds, anchor, calendarChoice, modeChoice, era, facets, discoverySearch, opener, selector, revision: publication?.revision,
+      camera: cameraView.current, guidePosition,
       resultsScroll: directory.current?.scrollTop, detailsScroll: detailScroll.current?.scrollTop };
   }
 
@@ -283,6 +306,12 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setFacets(previous.facets);
     setDiscoverySearch(previous.discoverySearch);
     setResultsOnly(previous.resultsOnly);
+    setFocus(undefined);
+    setRouteFocus(undefined);
+    setRegionFocus(undefined);
+    setDiscoveryFocus(undefined);
+    setGuidePosition(previous.guidePosition);
+    setRestoreViewport(previous.camera && { ...previous.camera });
     if (previous.panel === "discovery") setDiscoveryUsed(true);
     if (previous.revision !== publication?.revision) resolveAtlasLink(window.location.hash);
     requestAnimationFrame(() => {
@@ -312,9 +341,14 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   }
 
   function resolveAtlasLink(hash: string) {
+    if (hash === "#atlas") {
+      clearRecord();
+      setPanel(undefined);
+      return;
+    }
     const parsed = parseAtlasHash(hash);
     if (!parsed || !publication) {
-      if (!hash) clearRecord();
+      if (!hash) { clearRecord(); setPanel("home"); }
       return;
     }
     clearRecord();
@@ -408,6 +442,112 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setScope(next);
     setDiscoveryUsed(true);
     setPanel("discovery");
+  }
+
+  function findFromHome(kind?: DiscoveryKind) {
+    address.visit("", true);
+    clearRecord();
+    setDiscoverySearch({ ...initialDiscoverySearch, kind });
+    searchNeedsFocus.current = !kind;
+    openDiscovery(kind ? scopeForTarget[kind] : "locations", false);
+    requestAnimationFrame(() => {
+      const field = directory.current?.querySelector<HTMLInputElement>("[data-discovery-focus=search]");
+      if (kind || !field) panelHeading.current?.focus({ preventScroll: true });
+      else mountDiscoveryInput(field);
+    });
+  }
+
+  function rememberAtlas() {
+    const candidate = decodeAtlasContinuation(JSON.stringify({
+      version: 1, fragment: parseAtlasHash(window.location.hash) ? window.location.hash : "",
+      query: discoverySearch.query, kind: discoverySearch.kind, period: discoverySearch.period,
+      year, camera: cameraView.current,
+      guide: panel === "guide" && guide && guideStep ? { id: guide.id, stepId: guideStep.id } : undefined,
+    }));
+    if (!candidate) return;
+    try {
+      window.localStorage.setItem(atlasPreferenceKey, JSON.stringify(candidate));
+      setContinuation(candidate);
+      setContinuationNotice("حُفظ سياق الاستكشاف على هذا الجهاز.");
+    } catch { setContinuationNotice("لا يمكن الحفظ على هذا الجهاز."); }
+  }
+
+  function resumeAtlas() {
+    if (!continuation || !publication) return;
+    const savedGuide = continuation.guide;
+    const savedStep = savedGuide && guide?.id === savedGuide.id ? guide.steps.findIndex(step => step.id === savedGuide.stepId) : -1;
+    if (savedGuide && savedStep < 0) {
+      setContinuationNotice("خطوة الاستكشاف المحفوظة غير متاحة في النسخة الحالية.");
+      return;
+    }
+    const parsed = parseAtlasHash(continuation.fragment);
+    if (parsed) {
+      const records = detailsIndex || buildDiscoveryIndex({ dataset: publication.dataset, revision: publication.revision, scope: "published" });
+      const target = "target" in parsed && parsed.target;
+      const entry = target && discoveryEntry(records, evidenceTarget(target));
+      if (!target || !entry || (target.citation && (!entry.citations.has(target.citation)
+        || !publication.dataset.collections.citations.some(row => row.id === target.citation)))) {
+        setContinuationNotice("السياق المحفوظ غير متاح في النسخة المنشورة الحالية.");
+        return;
+      }
+    }
+    address.visit(continuation.fragment || "#atlas", true);
+    playback?.pause();
+    if (continuation.year) {
+      setCalendarChoice(continuation.year.calendar);
+      setAnchor({ day: historicalYearAnchor(continuation.year), calendar: continuation.year.calendar });
+    }
+    setDiscoverySearch({ ...initialDiscoverySearch, query: continuation.query, kind: continuation.kind, period: continuation.period });
+    setRestoreViewport(continuation.camera && { ...continuation.camera });
+    setContinuationNotice("");
+    if (savedGuide) {
+      setPanel("guide");
+      setGuidePosition(savedStep);
+      if (!continuation.camera) focusGuideStep(savedStep);
+      requestAnimationFrame(() => panelHeading.current?.focus({ preventScroll: true }));
+    } else if (continuation.fragment) resolveAtlasLink(continuation.fragment);
+    else if (continuation.query || continuation.kind || continuation.period) openDiscovery("locations", false);
+    else closePanel();
+  }
+
+  function focusGuideStep(position: number) {
+    const step = guide?.steps[position];
+    if (!step) return;
+    setGuidePosition(position);
+    const place = step.locationId && links?.places.get(step.locationId);
+    const geometry = place && place.accuracy !== "disputed" && place.accuracy !== "unknown" && place.geometry;
+    const points = geometry ? (geometry.type === "Point" ? [geometry.coordinates] : geometry.coordinates[0]).filter(inLocationMap) : [];
+    setDiscoveryFocus(points.length ? { points } : undefined);
+    requestAnimationFrame(() => panelHeading.current?.focus({ preventScroll: true }));
+  }
+
+  function openGuide() {
+    if (!guide) return;
+    address.visit("", true);
+    clearRecord();
+    playback?.pause();
+    setPanel("guide");
+    focusGuideStep(0);
+  }
+
+  function openGuidedPlayback() {
+    if (!guide || guideYear === undefined) return;
+    address.visit(atlasHash({ kind: "journey", id: guide.route.id }), true);
+    playback?.pause();
+    setEra(undefined);
+    setFacets({ routeId: guide.route.id, personIds: [guide.route.personId] });
+    setAnchor({ day: historicalYearAnchor({ calendar, year: guideYear }), calendar });
+    setRouteVisibility(true);
+    setDiscoveryFocus(undefined);
+    setPanel(undefined);
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".atlas-play")?.focus({ preventScroll: true }));
+  }
+
+  function forgetAtlas() {
+    try { window.localStorage.removeItem(atlasPreferenceKey); }
+    catch { setContinuationNotice("لا يمكن إزالة التخزين على هذا الجهاز."); return; }
+    setContinuation(undefined);
+    setContinuationNotice("مُسح سياق الاستكشاف المحفوظ.");
   }
 
   function chooseLocationChoices() {
@@ -553,6 +693,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     if (hash) address.visit(hash);
     else if (target) address.visit(atlasHash(target));
     playback?.pause();
+    setDiscoveryFocus(undefined);
     const fromAnotherPanel = panel !== "discovery";
     if (!history.length || fromAnotherPanel || missingProfile) {
       historyOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -588,6 +729,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   function resetPeriod() {
     playback?.reset();
     setEra(undefined);
+    setFacets(previous => previous.routeId ? { ...previous, routeId: undefined } : previous);
     setAnchor(undefined);
     resetMapFocus();
   }
@@ -690,7 +832,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const journeyProps = {
     year, onYear: selectJourneyYear, onStart: () => setRouteVisibility(previous => previous ?? true),
     onFit: (points: Position[]) => setRouteFocus({ points }),
-    onPeople: (personIds?: string[]) => { playback?.reset(); setFacets(previous => ({ ...previous, personIds,
+    onPeople: (personIds?: string[]) => { playback?.reset(); setFacets(previous => ({ ...previous, personIds, routeId: undefined,
       sharedEventsOnly: personIds && personIds.length < 2 ? false : previous.sharedEventsOnly })); },
     detailsOpen: panel === "discovery" && (browsingDetails || !!regionChoices),
     demo: localEditor ? { label: "وضع تجربة الرحلات على الخريطة المحلية", enabled: localDemo,
@@ -699,15 +841,16 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const selectScope = (next: DiscoveryScope) => {
     if (next === scope && !browsingDetails && !regionChoices && !discoverySearch.query && !unavailable) return;
     setScope(next);
-    setDiscoverySearch({ ...discoverySearch, query: "", limit: initialDiscoverySearch.limit });
+    setDiscoverySearch(initialDiscoverySearch);
     clearRecord();
     address.replace("");
   };
 
-  function chooseDiscovery({ target }: DiscoveryResult) {
+  function chooseDiscovery({ target }: Pick<DiscoveryResult, "target">) {
     address.visit(atlasHash(target));
     playback?.pause();
     clearRecord();
+    setDiscoveryFocus(undefined);
     openDiscovery(scopeForTarget[target.kind], false);
     selectLinkedTarget(target);
   }
@@ -758,7 +901,16 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       {atlas && <p className="map-location-alt" dir="ltr" lang="en">{atlas.title.en}</p>}
     </div>
     <div className="atlas-tools" role="group" aria-label="أدوات الأطلس">
+      <button type="button" className="map-action studio-button-icon" aria-label="الاكتشاف" title="الاكتشاف"
+        aria-expanded={panel === "home"} aria-controls={panelId} onClick={event => {
+          if (panel === "home") { showOnMap(); return; }
+          address.visit("", true);
+          playback?.pause();
+          clearRecord();
+          togglePanel("home", event);
+        }}><Compass aria-hidden="true" /></button>
       <button type="button" className="map-action atlas-search" disabled={!dataset}
+        aria-label="البحث في الأطلس"
         aria-expanded={panel === "discovery"} aria-controls={panel === "discovery" ? panelId : undefined}
         onClick={event => togglePanel("discovery", event)}>
         <Search aria-hidden="true" /><span>البحث في الأطلس</span>
@@ -797,16 +949,67 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
         {viewport}
         <div className="atlas-map-status">{snapshotError}{status}</div>
         <section className="atlas-panel studio-panel" id={panelId} aria-labelledby={panelId + "-title"} hidden={!panel}
+          data-home-open={panel === "home" || undefined}
+          data-guide-open={panel === "guide" || undefined}
           data-discovery-open={panel === "discovery" || undefined}
           data-comparison-open={panel === "discovery" && historySelection?.comparison && !selected && !selectedRegion || undefined}
           data-story-open={panel === "story" || undefined}
           data-history-open={panel === "discovery" && !!(selected || selectedRegion || eventSelected) || undefined}>
           <header className="atlas-panel-header">
-            <h2 id={panelId + "-title"} ref={panelHeading} tabIndex={-1}>{panel && panelTitles[panel]}</h2>
+            <h2 id={panelId + "-title"} ref={panelHeading} tabIndex={-1}>{panel === "guide" ? guideStep?.title : panel && panelTitles[panel]}</h2>
             <button className="map-action studio-button-icon" type="button" onClick={closePanel} aria-label="إغلاق اللوحة" title="إغلاق اللوحة">
               <X aria-hidden="true" />
             </button>
           </header>
+          {panel === "home" && <div className="atlas-panel-scroll atlas-home">
+            <p>تتبّع صلات الأشخاص والأماكن والأحداث وافتح شواهدها.</p>
+            {guide && <div className="atlas-home-feature">
+              <BookOpen aria-hidden="true" />
+              <p>مسار من سجلات الأطلس</p><h3>{guide.title}</h3>
+              <button type="button" className="map-action" data-discovery-focus="start-guide" onClick={openGuide}>ابدأ الاستكشاف</button>
+            </div>}
+            <div className="atlas-home-actions atlas-home-entry">
+              <button type="button" className="map-action studio-button-primary" onClick={() => findFromHome()}>
+                <Search aria-hidden="true" /> ابحث في الأطلس</button>
+              <button type="button" className="map-action" onClick={() => {
+                address.visit("#atlas", true); closePanel();
+              }}><MapIcon aria-hidden="true" /> استكشف الخريطة</button>
+            </div>
+            <div className="atlas-home-discover">
+              <button type="button" className="map-action" onClick={() => findFromHome("character")}><UserRound aria-hidden="true" /> الشخصيات</button>
+              <button type="button" className="map-action" onClick={() => findFromHome("event")}><Calendar aria-hidden="true" /> الأحداث</button>
+              <button type="button" className="map-action" onClick={() => findFromHome("journey")}><Route aria-hidden="true" /> الرحلات</button>
+              <button type="button" className="map-action" onClick={() => findFromHome("family")}><Users aria-hidden="true" /> الأنساب</button>
+            </div>
+            {continuation && <div className="atlas-home-actions">
+              <button type="button" className="map-action" onClick={resumeAtlas}>تابع الاستكشاف</button>
+              <button type="button" className="map-action" onClick={forgetAtlas}>انسَ التقدّم</button>
+            </div>}
+            {continuationNotice && <p role="status">{continuationNotice}</p>}
+          </div>}
+          {panel === "guide" && guide && guideStep && <div className="atlas-panel-scroll atlas-home">
+            <p>ترتيب الاستكشاف · الخطوة <bdi>{guidePosition + 1} / {guide.steps.length}</bdi></p>
+            {guideStep.description && <p>{guideStep.description}</p>}
+            {guidePlace && <p className="map-location-alt">المكان المرتبط: <bdi>{guidePlace.name.ar}</bdi></p>}
+            {guideStep.target.kind === "journey" && <p>تُعرض الرحلة وفق سجلها. ترتيب خطوات الاستكشاف لا يصف مسار السفر.
+              {guide.route.interpretation === "illustrative" && " يتضمن السجل عرضًا توضيحيًا للرحلة."}</p>}
+            <details><summary>الشواهد والمصادر</summary>
+              {dataset && <HistoricalEvidence ids={guideStep.citationIds} dataset={dataset} exact />}
+            </details>
+            <div className="atlas-home-actions">
+              <button type="button" className="map-action" data-discovery-focus="guide-record"
+                onClick={() => chooseDiscovery({ target: guideStep.target })}>افتح السجل</button>
+              {guideYear !== undefined && <button type="button" className="map-action" onClick={openGuidedPlayback}>افتح عرض الرحلة في الأطلس</button>}
+            </div>
+            <div className="atlas-home-actions">
+              {guidePosition > 0 && <button type="button" className="map-action" onClick={() => focusGuideStep(guidePosition - 1)}>الخطوة السابقة</button>}
+              {guidePosition < guide.steps.length - 1 && <button type="button" className="map-action studio-button-primary"
+                onClick={() => focusGuideStep(guidePosition + 1)}>الخطوة التالية</button>}
+              <button type="button" className="map-action" onClick={() => { if (!address.back()) setPanel("home"); }}>العودة إلى الاكتشاف</button>
+              <button type="button" className="map-action" onClick={rememberAtlas}>احفظ سياق الاستكشاف</button>
+            </div>
+            {continuationNotice && <p role="status">{continuationNotice}</p>}
+          </div>}
           {discoveryUsed && <div className="atlas-discovery" hidden={panel !== "discovery"}>
             {details && <div className="atlas-discovery-panes" role="group" aria-label="عرض السجلات والخريطة">
               <button type="button" className="map-action" aria-label={resultsOnly ? "عرض التفاصيل" : "نتائج البحث"}
@@ -832,7 +1035,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               {unavailable && <p role="status" className="studio-status">
                 {unavailable === "character" || unavailable === "family" ? "الشخصية المطلوبة غير متاحة في النسخة المنشورة." : "السجل أو الاستشهاد المطلوب غير متاح في النسخة المنشورة."}
               </p>}
-              <div hidden={!!discoverySearch.query.trim() && !unavailable}>
+              <div hidden={!!(discoverySearch.query.trim() || discoverySearch.kind || discoverySearch.period) && !unavailable}>
               {scope === "locations" && locationDirectory}
               {dataset && timeline && scope === "regions" && <Suspense fallback={detailsLoading}>
                 <RegionList matches={matches} filters={filters} language={regionLanguage} onChoose={id => chooseRegion([id], true)} />
@@ -850,6 +1053,10 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                 <RouteDirectory dataset={dataset} timeline={timeline} hasYear={!!year} onChoose={chooseHistory} />
               </Suspense>}
               </div>
+            </div>
+            <div className="atlas-save-context">
+              <button className="map-action" type="button" onClick={rememberAtlas}>احفظ سياق الاستكشاف</button>
+              {continuationNotice && <p role="status">{continuationNotice}</p>}
             </div>
             <div className="atlas-panel-scroll" ref={detailScroll} hidden={!details || resultsOnly}>
               {dataset && citation && <section className="map-location-details" aria-labelledby={panelId + "-citation"}>
@@ -963,7 +1170,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           </Activity>}
         </section>
       </div>
-      <footer className="atlas-dock">
+      <footer className="atlas-dock" hidden={panel === "home" || panel === "guide"}>
         {playback && <JourneyControls playback={playback} {...journeyProps} activePanel={panel} panelId={panelId}
           onOptions={event => togglePanel("journey", event)} onStory={event => togglePanel("story", event)} />}
         {!year && <p className="atlas-context">قد تمثّل الحدود المعروضة فترات مختلفة.</p>}
@@ -980,6 +1187,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     {dataset === undefined ? layout({
       viewport: <div className="map-viewport map-loading"><p className="studio-status" data-kind="pending" role="status">جارٍ تحميل الخريطة…</p></div>,
     }) : <MapWorkspace labels={labels ?? undefined} appearances={appearances ?? undefined} atlasCamera={atlas?.initialCamera}
+      onViewport={recordViewport} restoreViewport={restoreViewport} discoveryFocus={discoveryFocus}
       onTerrainSettled={settleTerrain} layout={{ render: layout, onLocationChoices: chooseLocationChoices,
         renderLocationDirectory: props => <Suspense fallback={<p role="status">جارٍ تحميل المواقع…</p>}>
           <LocationList {...props} paginationFirst />
@@ -989,7 +1197,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
         }),
       }}
       locationControl={{ active: false, records: timeline?.locations ?? noLocations, directoryRecords: directoryLocations, categoryRecords: records, styles: settings?.locationAppearance,
-        aliases: dataset?.collections["location-names"], selectedId: selectedLocationInView ? selectedId : undefined,
+        aliases: dataset?.collections["location-names"], selectedId: selectedLocationInView ? selectedId : guidePlace?.id,
         highlightedIds: placeHighlights, focus, onChoose: id => choose(id) }}
       regionControl={{ ...regionData, focus: regionFocus, language: regionLanguage, onChoose: ids => chooseRegion(ids) }}
       routeControl={dataset ? { lines: routeData, playback, visible: showRoutes, onVisibility: setRouteVisibility,

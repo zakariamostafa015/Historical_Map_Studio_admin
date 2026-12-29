@@ -1,5 +1,7 @@
 # Historical Platform Integration Program progress
 
+> **Status: Deactivated / Reference Only (2026-12-28).** The owner deactivated the `INT-00`–`INT-11` integration track in favor of [Product Reimagining (`UX-00`–`UX-14`)](../product-reimagining/PROGRESS.md), which is now the sole active plan. All accepted records, evidence, and open handoff notes remain preserved here for reference. Do not start or advance work under this track without explicit owner reactivation.
+
 | Field | Current state |
 | --- | --- |
 | Phase and status | INT-10 · Admin extraction readiness ready for manual PR. The owner confirmed full INT-09 acceptance. |

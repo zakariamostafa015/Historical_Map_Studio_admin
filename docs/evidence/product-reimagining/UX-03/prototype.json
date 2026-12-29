@@ -1,0 +1,214 @@
+{
+  "browser": "151.0.7922.34",
+  "node": "v26.13.1",
+  "screens": [
+    {
+      "size": "1440x900",
+      "surface": "home",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": [
+        1440,
+        832
+      ],
+      "terrain": "ready",
+      "markerProjectionDeltaPx": 0.535
+    },
+    {
+      "size": "1440x900",
+      "surface": "studio",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": null,
+      "terrain": null,
+      "markerProjectionDeltaPx": 0
+    },
+    {
+      "size": "768x1024",
+      "surface": "home",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": [
+        768,
+        964
+      ],
+      "terrain": "ready",
+      "markerProjectionDeltaPx": 0.311
+    },
+    {
+      "size": "768x1024",
+      "surface": "studio",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": null,
+      "terrain": null,
+      "markerProjectionDeltaPx": 0
+    },
+    {
+      "size": "430x932",
+      "surface": "home",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": [
+        430,
+        874
+      ],
+      "terrain": "ready",
+      "markerProjectionDeltaPx": 0.311
+    },
+    {
+      "size": "430x932",
+      "surface": "studio",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": null,
+      "terrain": null,
+      "markerProjectionDeltaPx": 0
+    },
+    {
+      "size": "390x844",
+      "surface": "home",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": [
+        390,
+        786
+      ],
+      "terrain": "ready",
+      "markerProjectionDeltaPx": 0.311
+    },
+    {
+      "size": "390x844",
+      "surface": "studio",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": null,
+      "terrain": null,
+      "markerProjectionDeltaPx": 0
+    },
+    {
+      "size": "375x812",
+      "surface": "home",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": [
+        375,
+        754
+      ],
+      "terrain": "ready",
+      "markerProjectionDeltaPx": 0.538
+    },
+    {
+      "size": "375x812",
+      "surface": "studio",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": null,
+      "terrain": null,
+      "markerProjectionDeltaPx": 0
+    },
+    {
+      "size": "320x640",
+      "surface": "home",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": [
+        320,
+        582
+      ],
+      "terrain": "ready",
+      "markerProjectionDeltaPx": 0.311
+    },
+    {
+      "size": "320x640",
+      "surface": "studio",
+      "rtl": true,
+      "overflow": 0,
+      "canvas": null,
+      "terrain": null,
+      "markerProjectionDeltaPx": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "size": "1440x900",
+      "input": "keyboard and pointer",
+      "outcomes": [
+        "story/evidence return and focus",
+        "named journey stops",
+        "opt-in resume and stale fallback",
+        "Arabic alias and six period filters",
+        "direct citation",
+        "Studio reorder and blockers",
+        "private review and separate published comparison"
+      ]
+    },
+    {
+      "size": "768x1024",
+      "input": "touch emulation",
+      "outcomes": [
+        "story/evidence return and focus",
+        "named journey stops",
+        "opt-in resume and stale fallback",
+        "Arabic alias and six period filters",
+        "direct citation",
+        "Studio reorder and blockers",
+        "private review and separate published comparison"
+      ]
+    },
+    {
+      "size": "430x932",
+      "input": "touch emulation",
+      "outcomes": [
+        "story/evidence return and focus",
+        "named journey stops",
+        "opt-in resume and stale fallback",
+        "Arabic alias and six period filters",
+        "direct citation",
+        "Studio reorder and blockers",
+        "private review and separate published comparison"
+      ]
+    },
+    {
+      "size": "390x844",
+      "input": "touch emulation",
+      "outcomes": [
+        "story/evidence return and focus",
+        "named journey stops",
+        "opt-in resume and stale fallback",
+        "Arabic alias and six period filters",
+        "direct citation",
+        "Studio reorder and blockers",
+        "private review and separate published comparison"
+      ]
+    },
+    {
+      "size": "375x812",
+      "input": "touch emulation",
+      "outcomes": [
+        "story/evidence return and focus",
+        "named journey stops",
+        "opt-in resume and stale fallback",
+        "Arabic alias and six period filters",
+        "direct citation",
+        "Studio reorder and blockers",
+        "private review and separate published comparison"
+      ]
+    },
+    {
+      "size": "320x640",
+      "input": "touch emulation",
+      "outcomes": [
+        "story/evidence return and focus",
+        "named journey stops",
+        "opt-in resume and stale fallback",
+        "Arabic alias and six period filters",
+        "direct citation",
+        "Studio reorder and blockers",
+        "private review and separate published comparison"
+      ]
+    }
+  ],
+  "failures": [],
+  "unexpectedRequests": []
+}

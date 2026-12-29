@@ -1,5 +1,7 @@
 # UI redesign progress
 
+> **Status: Deactivated / Reference Only (2026-12-28).** The owner deactivated the `UI-01`–`UI-08` redesign track in favor of [Product Reimagining (`UX-00`–`UX-14`)](../product-reimagining/PROGRESS.md), which is now the sole active plan. All completed records, evidence, and open backlog items remain preserved here for reference. Do not start or advance work under this track without explicit owner reactivation.
+
 ## Current state
 
 | Item | Status |

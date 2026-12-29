@@ -1,0 +1,127 @@
+{
+  "browser": "151.0.7922.34",
+  "node": "v26.13.1",
+  "origin": "http://127.0.0.1:4192",
+  "screens": [
+    {
+      "size": "1440x900",
+      "surface": "atlas",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 714
+    },
+    {
+      "size": "1440x900",
+      "surface": "admin-read-only",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 682
+    },
+    {
+      "size": "768x1024",
+      "surface": "atlas",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 838
+    },
+    {
+      "size": "768x1024",
+      "surface": "admin-read-only",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 574
+    },
+    {
+      "size": "430x932",
+      "surface": "atlas",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 721
+    },
+    {
+      "size": "430x932",
+      "surface": "admin-read-only",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 574
+    },
+    {
+      "size": "390x844",
+      "surface": "atlas",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 633
+    },
+    {
+      "size": "390x844",
+      "surface": "admin-read-only",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 495
+    },
+    {
+      "size": "375x812",
+      "surface": "atlas",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 634
+    },
+    {
+      "size": "375x812",
+      "surface": "admin-read-only",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 463
+    },
+    {
+      "size": "320x640",
+      "surface": "atlas",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 438
+    },
+    {
+      "size": "320x640",
+      "surface": "admin-read-only",
+      "rtl": true,
+      "overflow": 0,
+      "mapVisibleHeight": 267
+    }
+  ],
+  "visitor": [
+    {
+      "size": "1440x900",
+      "locatorVisible": true,
+      "citationFocus": "citation:evidence-abu-bakr-succession",
+      "query": "أبو بكر",
+      "resultFocus": "character:abu-bakr-al-siddiq",
+      "cameraRetained": true
+    },
+    {
+      "size": "390x844",
+      "locatorVisible": true,
+      "citationFocus": "citation:evidence-abu-bakr-succession",
+      "query": "أبو بكر",
+      "resultFocus": "character:abu-bakr-al-siddiq",
+      "cameraRetained": true
+    }
+  ],
+  "offline": [
+    {
+      "attempt": 1,
+      "outcome": "error boundary",
+      "failedChunks": [
+        "/_next/static/chunks/3fobct43lvt24.js",
+        "/_next/static/chunks/3fobct43lvt24.js"
+      ]
+    },
+    {
+      "attempt": 2,
+      "outcome": "error boundary",
+      "failedChunks": [
+        "/_next/static/chunks/3fobct43lvt24.js",
+        "/_next/static/chunks/3fobct43lvt24.js"
+      ]
+    }
+  ]
+}

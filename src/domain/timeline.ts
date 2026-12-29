@@ -11,6 +11,7 @@ export type TimelineFilters = RegionFilters & {
   personIds?: readonly string[];
   sharedEventsOnly?: boolean;
   category?: string;
+  routeId?: string;
   routeConfidence?: Route["confidence"];
 };
 export type TimelineTime = "current" | "earlier" | "overview" | "undated";
@@ -63,7 +64,7 @@ export function timelineBounds(dates: HistoricalDate[], calendar: HistoricalCale
 
 export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters: TimelineFilters, mode: TimelineMode, calendar: HistoricalCalendar) {
   const { collections, links, routes, stopsByRoute, stopEventIds, relatedDatedPlaceIds } = index;
-  const { era, year, personId, personIds, sharedEventsOnly, category, routeConfidence } = filters;
+  const { era, year, personId, personIds, sharedEventsOnly, category, routeConfidence, routeId } = filters;
   const selectedPeople = personIds ? new Set(personIds) : personId ? new Set([personId]) : undefined;
   const matchesPerson = (id: string) => !selectedPeople || selectedPeople.has(id);
   const sharedPeople = sharedEventsOnly ? selectedPeople ?? new Set(links.people.keys()) : undefined;
@@ -94,7 +95,7 @@ export function deriveTimeline(index: ReturnType<typeof timelineIndex>, filters:
     .sort((a, b) => (a.years?.first ?? Infinity) - (b.years?.first ?? Infinity) || a.record.id.localeCompare(b.record.id, "en"));
   const stopEvents = entries(collections.events, event => stopEventIds.has(event.id) && eventInScope(event) &&
     (!sharedEventsOnly || matchesParticipants(event.id)));
-  const journeys = entries(routes, route => matchesPerson(route.personId) && matchesEra(route.regionIds) &&
+  const journeys = entries(routes, route => (!routeId || route.id === routeId) && matchesPerson(route.personId) && matchesEra(route.regionIds) &&
     (!routeConfidence || route.confidence === routeConfidence));
   const associations = entries(collections["person-locations"], row => !era && matchesPerson(row.personId));
   const contextPlaces = new Set<string>();

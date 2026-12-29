@@ -89,9 +89,10 @@ export type MapLayoutParts = {
   locationChoices: ReactNode;
   clearLocationChoices: () => void;
 };
+type Viewport = { center: Coordinates; zoom: number; bearing: number };
 
 export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onModeChange, selectionControl, locationControl, regionControl, routeControl,
-  atlasCamera, journeyStory, onTerrainSettled, layout, compactControls = false }: {
+  atlasCamera, journeyStory, onTerrainSettled, layout, compactControls = false, onViewport, restoreViewport, discoveryFocus }: {
   labels?: BasemapLabels;
   appearances?: Partial<Record<BasemapMode, RasterAppearance | undefined>>;
   labelPreview?: LabelAppearance;
@@ -104,6 +105,9 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   atlasCamera?: AtlasCamera;
   journeyStory?: ReactNode;
   onTerrainSettled?: () => void;
+  onViewport?: (view: Viewport) => void;
+  restoreViewport?: Viewport;
+  discoveryFocus?: { points: Coordinates[] };
   compactControls?: boolean;
   layout?: { render: (parts: MapLayoutParts) => ReactNode; renderLocationDirectory: (props: LocationListProps) => ReactNode;
     onLocationChoices: () => void; onCloseLocationChoices: () => void };
@@ -235,7 +239,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
     void createStudioMap(container.current, {
       helpId,
       onReady: () => { window.clearTimeout(initializationTimeout); setMapState("ready"); },
-      onView: next => { lastView.current = next; setView(next); },
+      onView: next => { lastView.current = next; setView(next); onViewport?.(next); },
       onManualNavigate: () => routeRef.current?.playback?.suspendFollow(),
       onRasterStatus: setRasterStatus,
       onSelect: selectAndCopy,
@@ -294,7 +298,7 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
       map.current?.remove();
       map.current = null;
     };
-  }, [attempt, coverOverview, helpId, locationEnabled, regionEnabled, selectAndCopy]);
+  }, [attempt, coverOverview, helpId, locationEnabled, onViewport, regionEnabled, selectAndCopy]);
 
   useEffect(() => {
     if (mapState === "ready") map.current?.setBasemap(mode);
@@ -360,6 +364,16 @@ export function MapWorkspace({ labels, appearances, labelPreview, styleMode, onM
   useEffect(() => {
     if (mapState === "ready" && routeFocus) loadedMap?.fitPoints(routeFocus.points);
   }, [mapState, loadedMap, routeFocus]);
+
+  useEffect(() => {
+    if (mapState === "ready" && restoreViewport) loadedMap?.restoreView(restoreViewport);
+  }, [mapState, loadedMap, restoreViewport]);
+  useEffect(() => {
+    if (mapState !== "ready" || !discoveryFocus) return;
+    loadedMap?.fitJourney(discoveryFocus.points, container.current?.closest(".atlas-stage")
+      ?.querySelector(".atlas-panel[data-guide-open]")?.getBoundingClientRect(), terrainDetailZoom);
+    return () => loadedMap?.cancelJourneyFit();
+  }, [mapState, loadedMap, discoveryFocus]);
 
   const ready = mapState === "ready";
   const canFrameJourney = ready && !capture && !!playback;

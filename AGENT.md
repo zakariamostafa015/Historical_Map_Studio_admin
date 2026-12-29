@@ -1,8 +1,8 @@
 Mandatory agent instructions
 
-The repository entry point for Codex is now [AGENTS.md](AGENTS.md). Before redesign work, read the [master plan](docs/ui-redesign/MASTER_PLAN.md), [research](docs/ui-redesign/RESEARCH.md), [progress](docs/ui-redesign/PROGRESS.md), and the current phase linked from the [phase index](docs/ui-redesign/PHASES.md).
+The repository entry point is now [AGENTS.md](AGENTS.md). **As of 2026-12-28, Product Reimagining (`UX-00`–`UX-14`) is the sole active plan.** Start with the [overview](docs/product-reimagining/README.md), [master blueprint](docs/product-reimagining/MASTER_BLUEPRINT.md), [progress tracker](docs/product-reimagining/PROGRESS.md), [approval record](docs/product-reimagining/APPROVALS.md), and the current phase linked from `PROGRESS.md`.
 
-The owner accepted original Phase 13. The reverse-integration program supersedes original Phase 14; legacy integration work has no authorization. For the separate UI redesign, each phase requires explicit owner approval to start. The original roadmap's phase acceptance rule applies only to that historical roadmap.
+The three earlier tracks — the original roadmap ([PROJECT_PROGRESS.md](PROJECT_PROGRESS.md)), the earlier UI redesign ([docs/ui-redesign/PROGRESS.md](docs/ui-redesign/PROGRESS.md)), and the reverse-integration program ([docs/platform-integration/PROGRESS.md](docs/platform-integration/PROGRESS.md)) — are **deactivated for reference only** unless explicitly re-activated by the owner.
 
 1- Read the complete blueprint and the user's original Explorer blueprint before coding.
 
@@ -44,11 +44,11 @@ The owner accepted original Phase 13. The reverse-integration program supersedes
 
 20- Report readiness and stop at each owner checkpoint. The superseded Phase 14 provides no authorization to import into Explorer or build production authentication/backend.
 
-## Reverse-integration planning and phase gates
+## Deactivated earlier plans (reference only)
 
-For the Historical Platform Integration Program, start with the [master blueprint](docs/platform-integration/MASTER_BLUEPRINT.md), [progress and current phase](docs/platform-integration/PROGRESS.md) and [phase specifications](docs/platform-integration/ROADMAP.md). Read the current owner-approved phase before changing code. Consult the [decision log](docs/platform-integration/ARCHITECTURE_DECISIONS.md), [current data contracts](docs/data-contracts.md), [proposed contracts](docs/platform-integration/DATA_MODEL.md), [migration plan](docs/platform-integration/MIGRATION_STRATEGY.md), [Admin dependency matrix](docs/platform-integration/ADMIN_EXTRACTION.md) and [UI and integration skills](docs/platform-integration/SKILLS.md).
+The reverse-integration program ([docs/platform-integration/MASTER_BLUEPRINT.md](docs/platform-integration/MASTER_BLUEPRINT.md), [PROGRESS.md](docs/platform-integration/PROGRESS.md)), the earlier UI redesign ([docs/ui-redesign/PROGRESS.md](docs/ui-redesign/PROGRESS.md)), and the original roadmap ([PROJECT_PROGRESS.md](PROJECT_PROGRESS.md)) were **deactivated by the owner on 2026-12-28** in favor of [Product Reimagining](docs/product-reimagining/PROGRESS.md). Keep their records intact as read-only history; do not advance or start new work under them without explicit owner authorization.
 
-Studio is canonical. The sibling Islamic History Explorer repository is read-only. Preparation ends at master blueprint review. Every INT phase, including INT-01, needs separate explicit owner authorization. Every new domain feature completes Admin management, validation, evidence, review, preview and publication before phase acceptance. Account for every legacy input and retain the reason, evidence and identity mapping for its disposition.
+Studio is canonical. The sibling Islamic History Explorer repository is read-only. Every new domain feature completes Admin management, validation, evidence, review, preview and publication before phase acceptance.
 
 
 You have access to the following frontend tools:

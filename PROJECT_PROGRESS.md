@@ -1,5 +1,7 @@
 # Historical Map Studio progress
 
+> **Status: Deactivated / Reference Only (2026-12-28).** The owner deactivated this original roadmap in favor of [Product Reimagining (`UX-00`–`UX-14`)](docs/product-reimagining/PROGRESS.md), which is now the sole active plan. Phases 00–13 remain preserved here as accepted historical records; Phase 14 was superseded. Do not start or advance work under this tracker without explicit owner reactivation.
+
 Original Phase 13 — Performance, Offline Strategy, UX and Accessibility Polish (accepted).
 The original roadmap has 16 phases. Phases 00–13 were accepted by the owner. Original Phase 14 is paused.
 

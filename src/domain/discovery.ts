@@ -1,5 +1,5 @@
 import type { HistoricalDate } from "./data-values";
-import { matchingHistoricalYear, type HistoricalYear, type YearMatch } from "./historical-year";
+import { historicalDateYears, matchingHistoricalYear, type HistoricalYear, type YearMatch } from "./historical-year";
 import { roleLabels } from "./history-presentation";
 import { normalizeSearchText } from "./search-text";
 import type { CollectionName, StudioDataset, StudioRecord } from "./studio-data";
@@ -20,8 +20,18 @@ export type DiscoveryResult = { key: string; target: DiscoveryTarget; label: Nam
   owner: DiscoveryOwner; matched?: string; citations: readonly string[]; dates: readonly HistoricalDate[];
   timing?: YearMatch; unlocated?: boolean };
 export const discoveryQueryLimit = 160;
-export const initialDiscoverySearch = { query: "", currentOnly: false, limit: 24 };
-export type DiscoverySearchState = typeof initialDiscoverySearch;
+// The discovery windows include shared transition years. They do not narrow recorded dates.
+export const discoveryPeriods = [
+  { id: "meccan", label: "العهد المكي", first: 610, last: 622 },
+  { id: "medinan", label: "العهد المدني", first: 622, last: 632 },
+  { id: "abu-bakr", label: "خلافة أبي بكر", first: 632, last: 634 },
+  { id: "umar", label: "خلافة عمر", first: 634, last: 644 },
+  { id: "uthman", label: "خلافة عثمان", first: 644, last: 656 },
+  { id: "ali", label: "خلافة علي", first: 656, last: 661 },
+] as const;
+export type DiscoveryPeriod = typeof discoveryPeriods[number]["id"];
+export type DiscoverySearchState = { query: string; currentOnly: boolean; limit: number; kind?: DiscoveryKind; period?: DiscoveryPeriod };
+export const initialDiscoverySearch: DiscoverySearchState = { query: "", currentOnly: false, limit: 24 };
 
 export function discoveryKey({ kind, id, claim }: DiscoveryTarget) {
   return claim ? `${kind}:${id}:${claim}` : `${kind}:${id}`;
@@ -148,31 +158,38 @@ function timingFor(dates: HistoricalDate[], year: HistoricalYear | undefined): Y
 
 const collator = new Intl.Collator("ar", { numeric: true });
 
-export function searchDiscovery(index: DiscoveryIndex, rawQuery: string, options: { year?: HistoricalYear; currentOnly?: boolean } = {}): DiscoveryResult[] {
+export function searchDiscovery(index: DiscoveryIndex, rawQuery: string,
+  options: { year?: HistoricalYear; currentOnly?: boolean; kind?: DiscoveryKind; period?: DiscoveryPeriod } = {}): DiscoveryResult[] {
   if (rawQuery.length > discoveryQueryLimit) return [];
   const query = normalizeSearchText(rawQuery);
-  if (!query) return [];
+  const period = discoveryPeriods.find(row => row.id === options.period);
+  if (!query && !options.kind && !period) return [];
   const ranked = [];
   const names = new Map<string, number>();
   for (const [key, entry] of index.entries) {
+    if (options.kind && options.kind !== entry.target.kind) continue;
     let rank = 0;
     let match: Term | undefined;
-    for (const term of entry.terms) {
+    for (const term of query ? entry.terms : []) {
       const value = term.normalized;
       const strength = value === query ? 3 : value.startsWith(query) ? 2 : value.includes(query) ? 1 : 0;
       const score = strength && strength * 2 + Number(!term.related);
       if (score > rank) { rank = score; match = term; }
     }
-    if (!match) continue;
-    const dates = match.date && match.date.kind !== "unknown" ? [match.date] : entry.dates;
+    if (query && !match) continue;
+    const dates = match?.date && match.date.kind !== "unknown" ? [match.date] : entry.dates;
+    if (period && !dates.some(date => {
+      const years = historicalDateYears(date, "gregorian");
+      return years && years.first <= period.last && years.last >= period.first;
+    })) continue;
     const timing = timingFor(dates, options.year);
     if (options.year && options.currentOnly && timing !== "source" && timing !== "estimated") continue;
     const nameKey = `${entry.target.kind}:${normalizeSearchText(entry.label.ar)}`;
     names.set(nameKey, (names.get(nameKey) ?? 0) + 1);
     const { target, label, detail, unlocated } = entry;
-    const matched = match.label === label.ar || match.label === label.en ? undefined : match.label;
+    const matched = match?.label === label.ar || match?.label === label.en ? undefined : match?.label;
     ranked.push({ rank, nameKey, result: { key, target, label, detail, dates, unlocated, timing,
-      owner: match.owner, matched, citations: match.citations } });
+      owner: match?.owner ?? entry.owner, matched, citations: match?.citations ?? [...entry.citations] } });
   }
   return ranked.sort((a, b) => b.rank - a.rank || collator.compare(a.result.label.ar, b.result.label.ar)
     || a.result.key.localeCompare(b.result.key, "en"))

@@ -317,7 +317,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
       }
     },
     cancelJourneyFit,
-    fitJourney(points: Coordinates[], panel?: DOMRect) {
+    fitJourney(points: Coordinates[], panel?: DOMRect, maxZoom = 15) {
       const bounded = points.filter(inLocationMap);
       if (!bounded.length) return;
       const bounds = new LngLatBounds(bounded[0], bounded[0]);
@@ -333,7 +333,7 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
           padding.left += Math.max(0, panel.right - canvas.left);
         }
       }
-      const options: FitBoundsOptions = { padding, maxZoom: 15, bearing: map.getBearing(), linear: true,
+      const options: FitBoundsOptions = { padding, maxZoom, bearing: map.getBearing(), linear: true,
         easing: time => 1 - (1 - time) ** 2 };
       const fit = { run: (animate: boolean) => {
         map.fitBounds(bounds, { ...options, duration: animate ? 320 : 0 }, { journeyFit: true });
@@ -433,6 +433,9 @@ export async function createStudioMap(container: HTMLElement, events: MapEvents,
         marker.getElement().removeAttribute("aria-label");
       }
       if (locate) map.jumpTo({ center: coordinates });
+    },
+    restoreView(camera: { center: Coordinates; zoom: number; bearing: number }) {
+      if (inLocationMap(camera.center)) map.jumpTo(camera);
     },
     reset(camera?: AtlasCamera) {
       if (!camera && coverOverview) map.jumpTo(overviewCamera());
