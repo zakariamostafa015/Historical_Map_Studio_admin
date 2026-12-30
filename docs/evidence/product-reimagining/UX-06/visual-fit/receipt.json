@@ -1,0 +1,104 @@
+{
+  "node": "v26.13.1",
+  "playwright": "1.63.0",
+  "browser": "159.0.8154.113",
+  "fixtureSize": 40,
+  "runs": [
+    {
+      "suffix": "1440x900",
+      "touch": false,
+      "allNodes": 40,
+      "allNodesFit": true,
+      "closestGenerations": [
+        7,
+        9
+      ],
+      "fallbackDepths": [
+        8,
+        10
+      ],
+      "fitReset": true,
+      "listParity": true
+    },
+    {
+      "suffix": "390x844",
+      "touch": true,
+      "allNodes": 40,
+      "allNodesFit": true,
+      "closestGenerations": [
+        7,
+        9
+      ],
+      "fallbackDepths": [
+        8,
+        10
+      ],
+      "fitReset": true,
+      "listParity": true
+    },
+    {
+      "suffix": "320x640",
+      "touch": true,
+      "allNodes": 40,
+      "allNodesFit": true,
+      "closestGenerations": [
+        7,
+        9
+      ],
+      "fallbackDepths": [
+        8,
+        10
+      ],
+      "fitReset": true,
+      "listParity": true
+    },
+    {
+      "suffix": "375x812",
+      "touch": true,
+      "allNodes": 40,
+      "allNodesFit": true,
+      "closestGenerations": [
+        7,
+        9
+      ],
+      "fallbackDepths": [
+        8,
+        10
+      ],
+      "fitReset": true,
+      "listParity": true
+    },
+    {
+      "suffix": "430x932",
+      "touch": true,
+      "allNodes": 40,
+      "allNodesFit": true,
+      "closestGenerations": [
+        7,
+        9
+      ],
+      "fallbackDepths": [
+        8,
+        10
+      ],
+      "fitReset": true,
+      "listParity": true
+    },
+    {
+      "suffix": "768x1024",
+      "touch": false,
+      "allNodes": 40,
+      "allNodesFit": true,
+      "closestGenerations": [
+        7,
+        9
+      ],
+      "fallbackDepths": [
+        8,
+        10
+      ],
+      "fitReset": true,
+      "listParity": true
+    }
+  ]
+}

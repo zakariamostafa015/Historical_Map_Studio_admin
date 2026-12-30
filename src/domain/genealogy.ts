@@ -152,8 +152,10 @@ export function genealogyEvidenceIssues(changes: RecordDiff[], draft: StudioData
 }
 
 export function genealogyIndex(dataset: StudioDataset) {
-  const people = new Map(dataset.collections.characters.map(person => [person.id, person]));
-  const citations = new Set(dataset.collections.citations.map(citation => citation.id));
+  const people = new Map(dataset.collections.characters.filter(person => person.editorialStatus !== "rejected").map(person => [person.id, person]));
+  const sources = new Set(dataset.collections.sources.filter(source => source.editorialStatus !== "rejected").map(source => source.id));
+  const citations = new Set(dataset.collections.citations.filter(citation => citation.editorialStatus !== "rejected" &&
+    citation.locator.value.trim() && sources.has(citation.sourceId)).map(citation => citation.id));
   const claims = new Map<string, RelationshipClaim[]>();
   const ancestors = new Map<string, Parentage[]>();
   const descendants = new Map<string, Parentage[]>();
@@ -168,7 +170,7 @@ export function genealogyIndex(dataset: StudioDataset) {
 
   for (const claim of rows) {
     const { fromPersonId: from, toPersonId: to } = claim;
-    if (from === to || !people.has(from) || !people.has(to)) continue;
+    if (claim.editorialStatus === "rejected" || from === to || !people.has(from) || !people.has(to)) continue;
     if (!claim.citationIds.length || !claim.citationIds.every(id => citations.has(id))) continue;
     append(claims, from, claim);
     append(claims, to, claim);
@@ -182,6 +184,25 @@ export function genealogyIndex(dataset: StudioDataset) {
 }
 
 export type GenealogyIndex = ReturnType<typeof genealogyIndex>;
+
+export function fullFamily(index: GenealogyIndex) {
+  const nodes = [...index.people.keys()].map(id => ({ id, depth: 0, claims: index.ancestors.get(id) ?? [] }));
+  const people = new Map(nodes.map(node => [node.id, node]));
+  const pending = new Map(nodes.map(node => [node.id, node.claims.length]));
+  const order = nodes.filter(node => !node.claims.length);
+  for (let cursor = 0; cursor < order.length; cursor++) {
+    const node = order[cursor];
+    for (const edge of index.descendants.get(node.id) ?? []) {
+      const child = people.get(edge.toPersonId)!;
+      child.depth = Math.max(child.depth, node.depth + 1);
+      const remaining = pending.get(child.id)! - 1;
+      pending.set(child.id, remaining);
+      if (!remaining) order.push(child);
+    }
+  }
+  // A working snapshot can contain a cycle before validation. Keep its people selectable.
+  return [...order, ...nodes.filter(node => pending.get(node.id)! > 0)];
+}
 
 export function familyBranches(index: GenealogyIndex, personId: string, direction: Direction) {
   const grouped = Map.groupBy(index[direction].get(personId) ?? [], edge => relatedPerson(edge, personId));
@@ -209,7 +230,7 @@ export function visibleFamily(index: GenealogyIndex, root: string, direction: Di
   return rows;
 }
 
-function lineageSearch(index: GenealogyIndex, start: string) {
+function lineageSearch(index: GenealogyIndex, start: string, maxDepth = Infinity) {
   const results = new Map<string, { distance: number; towardSubject?: Parentage }>();
   if (!index.people.has(start)) return results;
   const queue = [start];
@@ -217,6 +238,7 @@ function lineageSearch(index: GenealogyIndex, start: string) {
   for (let cursor = 0; cursor < queue.length; cursor++) {
     const personId = queue[cursor];
     const distance = results.get(personId)!.distance + 1;
+    if (distance > maxDepth) continue;
     for (const edge of index.ancestors.get(personId) ?? []) {
       if (results.has(edge.fromPersonId)) continue;
       results.set(edge.fromPersonId, { distance, towardSubject: edge });
@@ -230,8 +252,21 @@ export function reachableAncestors(index: GenealogyIndex, personId: string) {
   return [...lineageSearch(index, personId).keys()];
 }
 
+export function recordedAncestry(index: GenealogyIndex, personId: string, maxDepth: number) {
+  return [...lineageSearch(index, personId, maxDepth)].flatMap(([id, { distance }]) => distance ? [{ id, distance }] : []);
+}
+
 export function closestCommonAncestors(index: GenealogyIndex, first: string, second: string) {
   return closestRosterAncestors(index, [first, second]);
+}
+
+export function relationshipByGeneration(first: number, second: number) {
+  const nearer = Math.min(first, second);
+  const farther = Math.max(first, second);
+  if (!nearer) return { kind: "direct" as const, generations: farther };
+  if (farther === 1) return { kind: "shared-parent" as const };
+  if (nearer === 1) return { kind: "parent-sibling-line" as const, generations: farther - 1 };
+  return { kind: "cousins" as const, degree: nearer - 1, removal: farther - nearer };
 }
 
 export function closestRosterAncestors(index: GenealogyIndex, subjects: readonly string[]) {

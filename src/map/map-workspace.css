@@ -821,3 +821,19 @@ body:has(> #workspace > .map-sheet) > #workspace,
   .atlas-stage:has(:is([data-comparison-open="true"], [data-character-reading="true"])) .maplibregl-ctrl-bottom-left { display: none; }
   .atlas-stage .atlas-map-status { inset-block-start: calc(var(--studio-target) + 1rem); inset-inline-start: .5rem; inset-inline-end: auto; }
 }
+
+.atlas-stage > .atlas-panel[data-family-open="true"] {
+  inset: .25rem; inline-size: auto; max-block-size: none;
+}
+.atlas-stage:has(> .atlas-panel[data-family-open="true"]) > :is(.atlas-toolbar, .map-viewport, .atlas-overview, .atlas-map-status) {
+  visibility: hidden;
+}
+.atlas-panel[data-family-open="true"] > .atlas-panel-header,
+.atlas-panel[data-family-open="true"] :is(.atlas-discovery-panes, .atlas-save-context) { display: none; }
+.atlas-panel[data-family-open="true"] :is(.atlas-detail-scroll, .atlas-detail-content, .atlas-history-content):not([hidden]) {
+  display: flex; flex-direction: column; flex: 1; min-block-size: 0; min-inline-size: 0;
+}
+.atlas-panel[data-family-open="true"] .atlas-detail-scroll { overflow: hidden; padding-block: .35rem; }
+.atlas:has(.atlas-panel[data-family-open="true"]) .atlas-dock:not(:has(.atlas-transport[data-journey-status]:not([data-journey-status="idle"]))) {
+  display: none;
+}

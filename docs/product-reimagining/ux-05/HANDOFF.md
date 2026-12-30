@@ -1,6 +1,6 @@
 # UX-05 · Directory and biographies
 
-30 December 2026 · Ready for manual PR acceptance. You approved Green Biographies 0.1 and separately authorized the completed sandbox release rehearsal. [Approval record](../APPROVALS.md#ux-05-scope-and-review-record) · [Evidence and before/after screenshots](../../evidence/product-reimagining/UX-05/integrated/INDEX.md)
+30 December 2026 · Owner accepted UX-05. You approved Green Biographies 0.1 and separately authorized the completed sandbox release rehearsal. [Approval record](../APPROVALS.md#ux-05-scope-and-review-record) · [Evidence and before/after screenshots](../../evidence/product-reimagining/UX-05/integrated/INDEX.md)
 
 ## What to review
 
@@ -35,4 +35,4 @@ The earlier Studio walkthrough used a private demonstration store with the visit
 
 **UX-05 · Directory and biographies**
 
-Include the character directory and shared profile/evidence UI, Studio biography and preview changes, the optional demo extension and fixture, the browser and sandbox verification scripts, and the UX-05 evidence and decision records. Owner PR creation, PR reference and acceptance are pending. UX-06 awaits the owner’s decision.
+Include the character directory and shared profile/evidence UI, Studio biography and preview changes, the optional demo extension and fixture, the browser and sandbox verification scripts, and the UX-05 evidence and decision records. The owner confirmed UX-05 acceptance and authorized UX-06 entry on 30 December 2026. PR reference unavailable.

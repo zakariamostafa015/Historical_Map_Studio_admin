@@ -109,18 +109,22 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
   const routeInView = !!routeMatch || (!period.year && timeline.undatedRoutes.some(entry => entry.record.id === route?.id));
   const viewName = selection.comparison ? "مقارنة الشخصيات" : selection.family ? "شجرة القرابة" : names[selection.collection];
   const readingProfile = profile && !selection.family && !selection.comparison;
-  return <section className="map-location-details" aria-label={viewName}>
+  return <section className={selection.family ? "map-location-details family-history-panel" : "map-location-details"} aria-label={viewName}>
     <div className="map-location-actions">
       {!readingProfile && <h2 tabIndex={-1} ref={heading} dir="auto">
         {character && <span className="map-character-color" style={{ backgroundColor: character.color }} aria-hidden="true" />}
         {selection.family ? "شجرة القرابة" + (title ? " · " + title.ar : "") : title?.ar ?? viewName}
       </h2>}
-      {onBack && <button type="button" className="map-action" onClick={onBack}>رجوع إلى السجل السابق</button>}
-      <button type="button" className="map-action" onClick={onClose}>إغلاق {viewName}</button>
+      {onBack && <button type="button" className="map-action" onClick={onBack} aria-label="رجوع إلى السجل السابق">
+        {selection.family ? "رجوع" : "رجوع إلى السجل السابق"}</button>}
+      {selection.family && character && <button type="button" className="map-action" data-comparison-opener="family"
+        aria-label="قارن هذه الشخصية" onClick={() => onCompare(character.id)}>قارن الشخصية</button>}
+      <button type="button" className="map-action" onClick={onClose} aria-label={`إغلاق ${viewName}`}>
+        {selection.family ? "إغلاق" : `إغلاق ${viewName}`}</button>
     </div>
     {readingProfile ? <CharacterIdentity person={profile.person} heading={heading} />
-      : title?.en && <p lang="en" dir="ltr" className="map-location-alt">{title.en}</p>}
-    {character && <button type="button" className="map-action" data-comparison-opener={selection.family ? "family" : "profile"}
+      : !selection.family && title?.en && <p lang="en" dir="ltr" className="map-location-alt">{title.en}</p>}
+    {character && !selection.family && <button type="button" className="map-action" data-comparison-opener="profile"
       onClick={() => onCompare(character.id)}>قارن هذه الشخصية</button>}
     {comparison && <div hidden={!selection.comparison} data-comparison-revision={comparison.revision}>
       <Suspense fallback={<p role="status">جارٍ تحميل المقارنة…</p>}>
@@ -128,8 +132,8 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
           onRosterChange={comparison.onChange} onNavigate={comparison.onNavigate} />
       </Suspense>
     </div>}
-    {familyId && <div hidden={!selection.family}><Suspense fallback={<p role="status">جارٍ تحميل شجرة القرابة…</p>}>
-      <FamilyExplorer key={familyId} personId={familyId} dataset={dataset} claimId={selection.claim}
+    {familyId && <div className="family-history-content" hidden={!selection.family}><Suspense fallback={<p role="status">جارٍ تحميل شجرة القرابة…</p>}>
+      <FamilyExplorer key={familyId} personId={familyId} dataset={dataset} claimId={selection.claim} overview
         onProfile={id => navigation.onChoose({ collection: "characters", id })} />
     </Suspense></div>}
     {selection.family || selection.comparison ? null : event ? <>

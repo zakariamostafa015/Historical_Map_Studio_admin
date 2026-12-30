@@ -1066,6 +1066,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           data-home-open={panel === "home" || undefined}
           data-guide-open={panel === "guide" || undefined}
           data-discovery-open={panel === "discovery" || undefined}
+          data-family-open={panel === "discovery" && historySelection?.family && !selected && !selectedRegion &&
+            !citation && !resultsOnly || undefined}
           data-comparison-open={panel === "discovery" && historySelection?.comparison && !selected && !selectedRegion || undefined}
           data-character-reading={panel === "discovery" && !selected && !selectedRegion && !regionChoices &&
             (historySelection?.collection === "characters" && !historySelection.family && !historySelection.comparison ||
@@ -1203,7 +1205,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               <button className="map-action" type="button" onClick={rememberAtlas}>احفظ سياق الاستكشاف</button>
               {continuationNotice && <p role="status">{continuationNotice}</p>}
             </div>
-            <div className="atlas-panel-scroll" ref={detailScroll} hidden={!details || resultsOnly}>
+            <div className="atlas-panel-scroll atlas-detail-scroll" ref={detailScroll} hidden={!details || resultsOnly}>
               {dataset && citation && <section className="map-location-details" aria-labelledby={panelId + "-citation"}>
                 <div className="map-location-actions">
                   <h2 id={panelId + "-citation"} tabIndex={-1} ref={evidenceHeading}>الاستشهاد التاريخي</h2>
@@ -1212,7 +1214,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                 <HistoricalEvidence ids={[citation]} dataset={dataset} exact />
               </section>}
               <HistoricalEvidenceScope ids={evidenceIds} onOpen={openCitation}>
-              <div hidden={!!citation}>
+              <div className="atlas-detail-content" hidden={!!citation}>
               {inChoices && <div hidden={browsingDetails}>{locationChoices}</div>}
               {regionChoices && <section hidden={browsingDetails} className="map-location-details" aria-label="اختيار إقليم تاريخي">
                 <div className="map-location-actions">
@@ -1246,7 +1248,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                 {links && <Suspense><LocationHistory id={selected.id} eventId={eventSelected} dataset={dataset} links={links} navigation={navigation} period={comparisonPeriod}
                   routes={mapRoutes.filter(route => index?.stopsByRoute.get(route.id)?.includes(selected.id))} /></Suspense>}
               </LocationDetails></Suspense>}
-              {dataset && links && timeline && historySelection && !missingProfile && <div hidden={!!(selected || selectedRegion)}>
+              {dataset && links && timeline && historySelection && !missingProfile && <div className="atlas-history-content" hidden={!!(selected || selectedRegion)}>
                 <Suspense fallback={detailsLoading}><HistoryPanel selection={historySelection}
                 dataset={dataset} links={links} heading={mountHistoryHeading} onClose={closeHistory}
                 timeline={timeline} period={comparisonPeriod} onFocusRoute={selectedRoutePoints.length ? () => {

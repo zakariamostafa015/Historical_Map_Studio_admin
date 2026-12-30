@@ -1,6 +1,6 @@
 # UX-06 · Genealogy
 
-Explore a family from one person while explaining the status of every connection.
+Explore the full available family tree and explain the status of every connection.
 
 **Entry.** Owner acceptance of [UX-05](phase-05.md) and separate explicit UX-06 authorization in [Progress](../PROGRESS.md). This brief grants no permission to implement or publish.
 
@@ -19,7 +19,7 @@ Explore a family from one person while explaining the status of every connection
 | ID | Scope and dependency |
 | --- | --- |
 | UX-06-T01 | **Research and baseline.** Capture the current task first. Research linked generations through Umar’s period. Keep conflicting accounts distinct. Test invalid cycles only in isolated fictional examples. Include a person with no supported parent. |
-| UX-06-T02 | **Visitor.** Use T01 evidence. Start with immediate relationships. Add branch expansion, search, center and fit plus a complete keyboard list. Show evidence on a directed claim and explain derived paths. |
+| UX-06-T02 | **Visitor.** Use T01 evidence. Open the full available tree by default, highlight selected people and explain their exact recorded relationship. Search all available generations for common ancestors and let the visitor choose the display depth of separate ancestry lists. Keep directed claim evidence, branch controls, search, center and fit and an equivalent keyboard list in the visual scope. [Behavior-first owner direction](../ux-06/OVERVIEW_REVIEW.md) |
 | UX-06-T03 | **Studio.** Starting with T01, design and verify alongside T02. Edit both endpoints, role, dates, evidence and competing assertions. Preview both affected people and inherited medallions. Show removal impact and block cycles before review. |
 | UX-06-T04 | **Integrated review.** After T02 and T03, run the checks below. Fix authorized defects, repeat the demonstration and record gaps. |
 

@@ -1,0 +1,84 @@
+{
+  "node": "v26.13.1",
+  "playwright": "1.63.0",
+  "published": {
+    "revision": 0,
+    "schema": 1,
+    "writable": false
+  },
+  "staticFixtureSha256": "c9f61d9f112117986a689310d4ec34fb49c5184eea07591e3fc47bb9c6198703",
+  "baseline": [
+    {
+      "suffix": "1440x900",
+      "kind": "packaged",
+      "baselinePerson": "abu-bakr-al-siddiq",
+      "dir": "rtl",
+      "overflow": 0,
+      "reduced": true
+    },
+    {
+      "suffix": "1440x900",
+      "kind": "fixture",
+      "baselinePerson": "asma-bint-abi-bakr",
+      "dir": "rtl",
+      "overflow": 0,
+      "reduced": true
+    },
+    {
+      "suffix": "390x844",
+      "kind": "packaged",
+      "baselinePerson": "abu-bakr-al-siddiq",
+      "dir": "rtl",
+      "overflow": 0,
+      "reduced": true
+    },
+    {
+      "suffix": "390x844",
+      "kind": "fixture",
+      "baselinePerson": "asma-bint-abi-bakr",
+      "dir": "rtl",
+      "overflow": 0,
+      "reduced": true
+    }
+  ],
+  "proposal": [
+    {
+      "suffix": "1440x900",
+      "touch": false,
+      "zeroOverflow": true,
+      "checks": "branch, list/tree, focus, search, dispute, derived path, states, cycle, locator, three scopes, removal, stale conflict"
+    },
+    {
+      "suffix": "390x844",
+      "touch": true,
+      "zeroOverflow": true,
+      "checks": "branch, list/tree, focus, search, dispute, derived path, states, cycle, locator, three scopes, removal, stale conflict"
+    },
+    {
+      "suffix": "320x640",
+      "touch": true,
+      "zeroOverflow": true,
+      "checks": "branch, list/tree, focus, search, dispute, derived path, states, cycle, locator, three scopes, removal, stale conflict"
+    },
+    {
+      "suffix": "375x812",
+      "touch": true,
+      "zeroOverflow": true,
+      "checks": "branch, list/tree, focus, search, dispute, derived path, states, cycle, locator, three scopes, removal, stale conflict"
+    },
+    {
+      "suffix": "430x932",
+      "touch": true,
+      "zeroOverflow": true,
+      "checks": "branch, list/tree, focus, search, dispute, derived path, states, cycle, locator, three scopes, removal, stale conflict"
+    },
+    {
+      "suffix": "768x1024",
+      "touch": false,
+      "zeroOverflow": true,
+      "checks": "branch, list/tree, focus, search, dispute, derived path, states, cycle, locator, three scopes, removal, stale conflict"
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113"
+}

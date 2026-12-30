@@ -1,0 +1,34 @@
+{
+  "node": "v26.13.1",
+  "playwright": "1.63.0",
+  "browser": "159.0.8154.113",
+  "fixtureSize": 40,
+  "runs": [
+    {
+      "suffix": "1440x900",
+      "touch": false,
+      "allNodes": 40,
+      "closestGenerations": [
+        7,
+        9
+      ],
+      "fallbackDepths": [
+        8,
+        10
+      ]
+    },
+    {
+      "suffix": "390x844",
+      "touch": true,
+      "allNodes": 40,
+      "closestGenerations": [
+        7,
+        9
+      ],
+      "fallbackDepths": [
+        8,
+        10
+      ]
+    }
+  ]
+}

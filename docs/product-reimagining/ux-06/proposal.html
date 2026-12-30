@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>معاينة الأنساب · مستكشف التاريخ الإسلامي</title>
+  <link rel="stylesheet" href="proposal.css">
+  <script src="proposal.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <span class="mark" aria-hidden="true">ن</span><strong id="brand">مستكشف التاريخ الإسلامي</strong>
+      <nav aria-label="مساحات المعاينة"><button data-screen="visitor" aria-pressed="true">المستكشف</button><button data-screen="studio" aria-pressed="false">الاستوديو</button></nav>
+    </div>
+  </header>
+  <main>
+    <section id="visitor">
+      <div class="breadcrumb"><button id="profile-open">العودة إلى الملف الشخصي</button><span aria-hidden="true">‹</span><span>الأنساب</span></div>
+      <div id="profile" class="card" hidden><h1 id="profile-title" tabindex="-1">عمر بن الخطاب</h1><button id="family-open" class="primary">استكشف الأنساب</button></div>
+      <div id="genealogy">
+        <header class="identity">
+          <div class="medallion" aria-hidden="true">ع</div>
+          <div><p>شجرة القرابة</p><h1 id="subject" tabindex="-1">عمر بن الخطاب</h1></div>
+          <button id="person-change" class="light-action">تغيير الشخصية</button>
+        </header>
+        <div id="person-options" class="card" hidden><button data-person="umar">عمر بن الخطاب</button> <button data-person="saad">سعد بن عبادة · مثال فجوة البيانات</button></div>
+        <div id="load-state" class="notice" role="status" hidden></div>
+        <div id="workspace" class="workspace">
+          <section class="canvas card" aria-labelledby="family-title">
+            <div class="canvas-head">
+              <h2 id="family-title">العائلة المباشرة</h2>
+              <div class="segmented" aria-label="طريقة عرض القرابة" role="group"><button data-mode="tree">الشجرة</button><button data-mode="list">القائمة</button></div>
+            </div>
+            <div id="controls" class="toolbar">
+              <label class="search"><span class="sr-only">ابحث في العائلة</span><input id="search" type="search" placeholder="ابحث في العائلة بالاسم أو الكنية"></label>
+              <button id="center">توسيط</button><button id="fit">ملاءمة العرض</button>
+              <div id="results" class="results" hidden></div>
+            </div>
+            <div id="lineage" class="lineage"></div>
+            <div id="legend" class="legend"><span><i></i> صلة مباشرة واردة في مصدر</span><span><i class="dashed"></i> قول مختلف عليه يُفحص منفصلًا</span></div>
+          </section>
+          <aside class="context card" aria-labelledby="context-title">
+            <h2 id="context-title">أدلة القرابة</h2>
+            <p id="context-copy" class="muted">اختر دليلًا من الشجرة أو القائمة لقراءة الرواية وموضعها في المصدر.</p>
+            <button class="context-row" data-open="father"><span>الأب</span><strong>الخطاب بن نفيل</strong><small>تاريخ الطبري · ج ٤، ص ١٩٥</small></button>
+            <button class="context-row" data-open="mother"><span>الأم</span><strong>حنتمة</strong><small>تاريخ الطبري · ج ٤، ص ١٩٥</small></button>
+            <button class="context-row disputed" data-open="dispute"><span>قولان حول والد حنتمة</span><strong>هاشم أم هشام؟</strong><small>اقرأ ما ورد في المصادر ←</small></button>
+            <div class="context-foot"><button data-open="path">كيف يُستنتج مسار القرابة؟</button></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="studio" hidden>
+      <div class="breadcrumb"><button id="editor-record">السجلات</button><span aria-hidden="true">‹</span><span>الشخصيات</span><span aria-hidden="true">‹</span><span>ادعاءات القرابة</span></div>
+      <header class="identity studio-identity"><div><p>مثال تحريري خيالي</p><h1 id="studio-title" tabindex="-1">تحرير صلة القرابة</h1></div><span id="editor-revision">المسودة المحفوظة · المراجعة ٤</span></header>
+      <div class="editor-grid">
+        <section id="form-panel" class="card form-panel" aria-labelledby="edit-head">
+          <div class="panel-title"><div><h2 id="edit-head">طرفا العلاقة</h2><p class="muted">سجل قرابة مشترك بين الملفين</p></div><bdi class="record-id" dir="ltr">demo-zayd-salim</bdi></div>
+          <form id="claim-form">
+            <div class="field-grid"><label>الطرف الأول<select id="from"><option value="zayd">زيد بن عاصم</option><option value="salim">سالم بن زيد</option><option value="azim">عاصم بن راشد</option></select></label>
+            <label>الطرف الثاني<select id="to"><option value="salim">سالم بن زيد</option><option value="azim">عاصم بن راشد</option><option value="zayd">زيد بن عاصم</option></select></label>
+            <label>نوع العلاقة<select id="role"><option value="father">أب</option><option value="mother">أم</option><option value="spouse">زواج بين الطرفين</option></select></label>
+            <label>درجة توثيق القرابة<select id="certainty"><option value="documented">موثّقة</option><option value="disputed">مختلف عليها</option><option value="unknown">غير معروفة</option></select></label></div>
+            <p id="direction" class="direction"></p>
+            <p id="cycle" class="error" role="alert" hidden>تُنشئ هذه الصلة حلقة نسب. <span id="cycle-path"></span> غيّر أحد الطرفين قبل الحفظ.</p>
+            <div id="dispute-fields" class="notice" hidden><label>مجموعة الأقوال<select id="dispute-group"><option value="">اختر مجموعة</option><option value="sample">والد سالم · مجموعة تجريبية</option></select></label><p>يلزم قولان متميزان، ولكل قول استشهاده.</p></div>
+            <details><summary>الفترة ولفظ المصدر</summary><div class="field-grid"><label>الفترة المذكورة في المصدر<input value="غير محددة" id="date-value"></label><label>لفظ المصدر<textarea id="wording" rows="2">نص اصطناعي لاختبار واجهة الاستشهاد.</textarea></label></div></details>
+            <div class="citation-edit"><h3>الاستشهاد</h3><p class="muted">دفتر العائلة التجريبي</p><label>الموضع المحدد في المصدر<input id="locator" value="ص ١٧، السطر ٣" aria-describedby="locator-error"></label><small id="locator-error" class="error" hidden>أدخل موضعًا محددًا قبل المتابعة.</small></div>
+            <div class="form-actions"><button id="preview-open" type="button">معاينة الأثر</button><button id="save" class="primary">حفظ المسودة</button><button type="button" id="cancel-edit">إلغاء التعديلات</button><button type="button" id="remove" class="danger-text">إزالة الادعاء</button></div>
+            <p id="save-status" aria-live="polite" class="muted"></p>
+          </form>
+        </section>
+        <aside id="preview-panel" class="card preview-panel" aria-labelledby="preview-head">
+          <div class="panel-title"><div><h2 id="preview-head" tabindex="-1">معاينة الأثر</h2><p class="muted">افحص الصلة من الملفين</p></div><button id="preview-close">العودة إلى الحقل</button></div>
+          <div class="segmented scopes" role="group" aria-label="نطاق المعاينة"><button data-scope="working">العمل</button><button data-scope="saved">المسودة المحفوظة</button><button data-scope="published">المنشورة</button></div>
+          <p id="scope-label" class="revision" aria-live="polite"></p>
+          <div id="preview-content"></div>
+          <button id="review">مراجعة التغييرات</button>
+        </aside>
+      </div>
+    </section>
+    <footer class="demo-bar"><label>حالة المعاينة<select id="scenario"><option value="ready">الحالة العادية</option><option value="loading">جارٍ التحميل</option><option value="empty">لا توجد صلة موثّقة</option><option value="offline">النسخة المتاحة بلا اتصال</option><option value="error">تعذّر التحميل</option><option value="restricted">وسيط مقيّد</option><option value="conflict">تعارض المراجعات في الاستوديو</option></select></label><span>نموذج تصميم محلي · لا يتصل ببيانات الاستوديو</span></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="detail-panel"><header><h2 id="detail-title" tabindex="-1"></h2><button id="detail-close" autofocus>العودة</button></header><div id="detail-body"></div></div></dialog>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

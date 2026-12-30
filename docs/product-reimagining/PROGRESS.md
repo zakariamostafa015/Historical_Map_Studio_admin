@@ -1,6 +1,6 @@
 # Redesign progress
 
-**30 December 2026 · UX-05 ready for manual PR acceptance.** Green Biographies 0.1 is implemented and the authorized V04 sandbox publication and restores passed. [Owner handoff](ux-05/HANDOFF.md) · [Sandbox evidence](ux-05/SANDBOX_RELEASE.md)
+**30 December 2026 · UX-06 approved family visualization verified locally.** The full tree fits the available width and height on entry and after fit reset. All 40 fixture people fit at six viewport sizes. [Owner decision](APPROVALS.md#ux-06-scope-and-review-record) · [Implementation evidence](../evidence/product-reimagining/UX-06/visual-fit/INDEX.md)
 
 **Sole active plan (28 December 2026).** The owner deactivated the earlier tracks — [UI redesign (`UI-01`–`UI-08`)](../ui-redesign/PROGRESS.md), [Platform Integration (`INT-00`–`INT-11`)](../platform-integration/PROGRESS.md), and the [original roadmap](../../PROJECT_PROGRESS.md) — for reference only. Historical acceptance records remain intact; none of those plans is active.
 
@@ -15,8 +15,8 @@ Sizing is relative planning effort. M covers an existing workflow, L spans multi
 | [UX-02 · Components and service boundaries](phases/phase-02.md) | UX-01 accepted | XL | Owner confirmed manual PR acceptance | UX-03 entry request · PR URL and intervening UX-02 evidence not supplied |
 | [UX-03 · Adaptive Home and search](phases/phase-03.md) | UX-02 accepted | L | Owner accepted manually · historical [V04 result](ux-03/SANDBOX_RELEASE.md) retained | Owner confirmed acceptance in the UX-04 brief · PR URL unavailable |
 | [UX-04 · Atlas and places](phases/phase-04.md) | UX-03 accepted | XL | [Owner accepted](ux-04/HANDOFF.md) · V04 positive rehearsal remains unrun | Owner confirmed phase acceptance on 29 Dec 2026. PR URL unavailable. |
-| [UX-05 · Directory and biographies](phases/phase-05.md) | UX-04 accepted | L | [Ready for manual PR acceptance](ux-05/HANDOFF.md) · [V04 passed](ux-05/SANDBOX_RELEASE.md) | Owner approved [Green Biographies 0.1](ux-05/VISUAL_REVIEW.md) and authorized the sandbox rehearsal. PR acceptance pending. |
-| [UX-06 · Genealogy](phases/phase-06.md) | UX-05 accepted | XL | Planned | Neither recorded |
+| [UX-05 · Directory and biographies](phases/phase-05.md) | UX-04 accepted | L | [Owner accepted](ux-05/HANDOFF.md) · [V04 passed](ux-05/SANDBOX_RELEASE.md) | Owner confirmed acceptance on 30 Dec 2026. PR URL unavailable. |
+| [UX-06 · Genealogy](phases/phase-06.md) | UX-05 accepted | XL | [T02 approved public canvas verified](../evidence/product-reimagining/UX-06/visual-fit/INDEX.md) | Owner approved the revised public design and default fit on 30 Dec 2026. Broader editor and release gates remain open. |
 | [UX-07 · Comparison](phases/phase-07.md) | UX-06 accepted | L | Planned | Neither recorded |
 | [UX-08 · Events and historical time](phases/phase-08.md) | UX-07 accepted | L | Planned | Neither recorded |
 | [UX-09 · Journeys and playback](phases/phase-09.md) | UX-08 accepted | XL | Planned | Neither recorded |
@@ -192,3 +192,26 @@ At each task log the project skills actually applied, resulting decisions, front
 | `historical-domain-modeling`, `historical-research-and-citations`, `historical-media-iconography` | Extended three known people with separately located reports. Kept the partial source date and used Saʿd for the unmapped walkthrough after finding Asmāʾ’s recorded geographic association. Profiles use name medallions and permitted media links. [Research and fixture](ux-05/RESEARCH_BASELINE.md#implementation-specimen) |
 | Node, Next.js, Playwright, Chromium | Node 26.13.1 and Next.js 16.4.6 built and served the release bundle. Playwright 1.63.0 and Chromium 151.0.7922.34 ran the private demo separately with a fresh JSON store, plus the production and offline reads. No physical device or assistive-technology run. [Commands and results](ux-05/HANDOFF.md#commands-and-adapters) |
 | `editorial-integrity`, `integration-testing`, Windows AppContainer | Verified the scope and immutable demo inputs before permitting exact revision approval, publication and recovery. The normal filesystem adapter committed and reread nine generations through the Studio HTTP modules. Denied outside access and verified both restore hashes. [Rehearsal](ux-05/SANDBOX_RELEASE.md) |
+
+## UX-06 · 30 December 2026
+
+| Task | Result | Evidence | Checkpoint |
+| --- | --- | --- | --- |
+| Entry | Owner accepted UX-05, authorized UX-06 and requested Antigravity Gemini Helium for design help. | [Decision record](APPROVALS.md#ux-06-scope-and-review-record) | T01 baseline and proposal. |
+| UX-06-T01 · Starting behavior and research | Inspected packaged v1 and static v7 genealogy through the existing app. Recorded evidence locators for Umar’s multigeneration branch, the competing reports about Ḥantama’s father and one fixture gap. Five existing regressions passed. Verified the package hashes. | [Research and baseline](ux-06/RESEARCH_BASELINE.md) · [Evidence](../evidence/product-reimagining/UX-06/INDEX.md) | Final V01–V04 apply to the implemented app. |
+| UX-06-T01 · Visual proposal | Green Genealogy 0.1 pairs a tree and phone list with exact claim evidence and a Studio editor for direction, cycle, removal, conflict and two endpoint previews. Captured paired screenshots and passed six-width checks after corrections. | [Visual review](ux-06/VISUAL_REVIEW.md) · [Evidence](../evidence/product-reimagining/UX-06/INDEX.md) | Explicit visual approval before T02/T03. V04 rehearsal needs its own grant. |
+
+| Skills or tools | T01 decision or evidence |
+| --- | --- |
+| `ui-design-system`, `public-explorer-ux`, `admin-ux` | Applied Green colors and local IBM Plex Sans Arabic, retained the profile and Atlas return context, chose list-first phone entry, and paired the existing claim owner with two endpoint previews. [Proposal](ux-06/VISUAL_REVIEW.md) |
+| `genealogy-modeling`, `historical-domain-modeling`, `historical-research-and-citations`, `historical-media-iconography` | Separated directed claims, dispute and derived path. Verified volume/page locators and recorded the evidence eligibility discrepancy and approval holds. Chose inherited name medallions and link-only fallback. [Research register](ux-06/RESEARCH_BASELINE.md) |
+| `editorial-integrity`, `integration-testing`, `ux-testing` | Restricted baseline requests to GET on a read-only build. Checked fictional cycle, revision retention, in-memory scopes and six widths, with known integration and device gaps. [Verification](../evidence/product-reimagining/UX-06/INDEX.md) |
+| Antigravity `gemini-helium`, local HTML/CSS/JS, PDF skill and PDFium, web, Playwright | Executed `gemini-helium-high` and incorporated its dual-endpoint and dispute guidance. Rendered the fingerprinted owner PDF pp. 8, 25, 29 and 30. Verified source pages and captured Chrome evidence with Playwright 1.63.0 on Windows. [Design input](ux-06/VISUAL_REVIEW.md#design-input) · [Tool and browser evidence](../evidence/product-reimagining/UX-06/INDEX.md) |
+
+| Follow-up task | Result | Evidence | Checkpoint |
+| --- | --- | --- | --- |
+| UX-06-T02 · Functionality first | The existing Studio family renderer opens the complete available forest, highlights selected people, compares through uncapped documented ancestry and shows separate bounded lists if no common ancestor is established. Six focused tests, build, scoped lint and keyboard/touch browser runs passed. | [Behavior evidence](../evidence/product-reimagining/UX-06/behavior/INDEX.md) | Functional subset verified locally. No phase acceptance. |
+| UX-06-T01 · Revised visual proposal | Compared portrait, landscape, fan and connection views. Proposed the full forest with a result rail and a phone result above the canvas. | [Revised design review](ux-06/OVERVIEW_REVIEW.md) | Explicit approval before the revised visual implementation. |
+| UX-06-T02 · Approved public visualization | Implemented an RTL graph for the full forest, fit-to-width-and-height on entry and reset, exact-path comparison, search and a keyboard list. The 40-person fixture and six-width browser run passed, including the smallest phone after comparison. The production build and v1–v7 data verification passed. | [Visual fit, screenshots and commands](../evidence/product-reimagining/UX-06/visual-fit/INDEX.md) | Verified local handoff for this visual scope. T03 and release verification remain separate. |
+
+`genealogy-modeling` and `historical-domain-modeling` kept comparison within the documented lineage and preserved tied ancestors and exact directed claims. `public-explorer-ux` retained the canonical family link and profile return. `ui-design-system` and `ux-testing` informed the subdued selection treatment, result focus and keyboard/touch checks. Checked isolation through the read-only browser harness under `editorial-integrity` and `integration-testing`. [Tool and input details](../evidence/product-reimagining/UX-06/behavior/INDEX.md)

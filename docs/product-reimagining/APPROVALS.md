@@ -70,6 +70,16 @@ Before PR handoff capture the implemented app again. Compare actual before/after
 | 30 December 2026 | UX-05 sandbox release | Owner authorized disposable publication, readback, both restores and fresh reruns needed to complete V04. | [Scoped grant and run record](ux-05/SANDBOX_RELEASE.md) |
 | 29 December 2026 | UX-05 live release | No owner decision recorded. | [Live release rule](#disposable-editorial-rehearsal) |
 
+### UX-06 scope and review record
+
+| Date | Decision and version | Owner status | Evidence |
+| --- | --- | --- | --- |
+| 30 December 2026 | UX-05 acceptance and UX-06 entry | Owner confirmed Phase 5 acceptance, authorized the next phase and requested design input from `antigravity/gemini-helium`. PR URL unavailable. | [UX-05 handoff](ux-05/HANDOFF.md) · [UX-06 brief](phases/phase-06.md) |
+| 30 December 2026 | UX-06 Green Genealogy 0.1 · Visitor tree/list, claim evidence and Studio relationship editing/impact preview | Visual decision pending. | [Design decision packet](ux-06/VISUAL_REVIEW.md) · [Paired evidence](../evidence/product-reimagining/UX-06/INDEX.md) |
+| 30 December 2026 | UX-06 contract, sandbox release and live release | Proposal uses existing typed v4–v7 claim and evidence fields. Sandbox and live release decisions remain separate and pending. | [Contract and verification](ux-06/VISUAL_REVIEW.md#implementation-and-test-decisions) |
+| 30 December 2026 | UX-06 follow-up · full family tree, selection and deep ancestry comparison | Owner explicitly prioritized implementing the behavior on the current renderer, followed by a redesigned experience. Approval of the revised visuals is pending. | [Behavior and revised design](ux-06/OVERVIEW_REVIEW.md) |
+| 30 December 2026 | UX-06 revised full-tree visualization · full forest, comparison results rail, phone layout and automatic fit | Owner explicitly approved implementation and requested the whole tree fit on screen by default. | [Approved overview concept](ux-06/overview-design.html) · [Visual scope](ux-06/OVERVIEW_REVIEW.md) |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

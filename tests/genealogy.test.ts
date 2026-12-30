@@ -6,7 +6,8 @@ import { test } from "node:test";
 import { parseDatasetJson, previewImport, serializeDataset, upgradeSnapshot } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
 import { recordDependencies } from "../src/domain/dataset-maintenance";
-import { closestCommonAncestors, genealogyIndex, personClaims, reachableAncestors, recordedSiblings, relationshipIssues,
+import { closestCommonAncestors, fullFamily, genealogyIndex, personClaims, reachableAncestors, recordedAncestry, recordedSiblings,
+  relationshipByGeneration, relationshipIssues,
   visibleFamily, type RelationshipClaim } from "../src/domain/genealogy";
 import { relationshipCollection, snapshotCollections, type StudioRecord } from "../src/domain/studio-data";
 import { StudioWorkspace } from "../src/services/studio/workspace";
@@ -99,6 +100,42 @@ test("a 4,000-person lineage is validated, traversed and expanded iteratively", 
   assert.equal(reachableAncestors(index, people.at(-1)!).length, 4000);
   assert.equal(visibleFamily(index, people[0], "descendants", new Set(people)).length, 4000);
   assert.equal(closestCommonAncestors(index, people[0], people.at(-1)!)[0].paths[1].length, 3999);
+});
+
+test("full family includes isolated people and finds 7th-, 8th- and 9th-generation common ancestors", () => {
+  const chain = (prefix: string, root: string, length: number) => Array.from({ length }, (_, i) =>
+    parent(i ? `${prefix}-${i}` : root, `${prefix}-${i + 1}`));
+  const rows = [...chain("left", "shared", 9), ...chain("right", "shared", 9), ...chain("other", "separate", 9)];
+  const people = [...new Set([...rows.flatMap(row => [row.fromPersonId, row.toPersonId]), "unlinked"])];
+  const index = genealogyIndex(fixture(rows, people));
+  const overview = fullFamily(index);
+  assert.equal(overview.length, index.people.size);
+  assert.equal(overview.find(row => row.id === "unlinked")?.claims.length, 0);
+  assert.ok(overview.findIndex(row => row.id === "shared") < overview.findIndex(row => row.id === "left-1"));
+  assert.ok(overview.findIndex(row => row.id === "left-8") < overview.findIndex(row => row.id === "left-9"));
+  for (const generation of [7, 8, 9]) {
+    const [match] = closestCommonAncestors(index, `left-${generation}`, "right-9");
+    assert.equal(match.id, "shared");
+    assert.deepEqual(match.paths.map(path => path.length), [generation, 9]);
+    assert.deepEqual(relationshipByGeneration(generation, 9), { kind: "cousins", degree: generation - 1, removal: 9 - generation });
+  }
+  assert.deepEqual(relationshipByGeneration(1, 1), { kind: "shared-parent" });
+  assert.deepEqual(relationshipByGeneration(3, 1), { kind: "parent-sibling-line", generations: 2 });
+  assert.deepEqual(relationshipByGeneration(0, 4), { kind: "direct", generations: 4 });
+  assert.deepEqual(closestCommonAncestors(index, "left-9", "other-9"), []);
+  assert.deepEqual(recordedAncestry(index, "left-9", 8).at(-1), { id: "left-1", distance: 8 });
+  assert.deepEqual(recordedAncestry(index, "other-9", 10).at(-1), { id: "separate", distance: 9 });
+  assert.deepEqual(recordedAncestry(index, "unlinked", 8), []);
+});
+
+test("comparison does not use rejected claims or evidence without an exact locator", () => {
+  const rejected = { ...parent("one", "three"), editorialStatus: "rejected" as const };
+  const dataset = fixture([rejected, parent("one", "four")]);
+  assert.deepEqual(closestCommonAncestors(genealogyIndex(dataset), "three", "four"), []);
+  const pointer = dataset.collections.citations.find(item => item.id === citation)!;
+  dataset.collections.citations = dataset.collections.citations.map(item => item.id === citation
+    ? { ...item, locator: { ...pointer.locator, value: "   " } } : item);
+  assert.deepEqual(recordedAncestry(genealogyIndex(dataset), "four", 8), []);
 });
 
 test("workspace upgrade and reviewed genealogy publish and restore independently", async context => {
