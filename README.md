@@ -6,7 +6,7 @@ For instructions on using the features available in each phase, see the [Histori
 
 ## Local setup
 
-Use Node **26.13.1** and npm **11.20.0**. On Windows x64, the following boots a fresh checkout from PowerShell, verifies the official archive, and sets PATH for the current shell.
+Use Node **26.x** and npm **11.x**. On Windows x64, the following boots a fresh checkout from PowerShell using a verified Node 26.13.1 archive and sets PATH for the current shell.
 
 ```powershell
 $nodeFolder = 'node-v26.13.1-win-x64'
@@ -22,13 +22,12 @@ $env:Path = "$(Resolve-Path ".tools/$nodeFolder");$env:Path"
 node --version
 npm.cmd --version
 npm.cmd ci
-npm.cmd run stage:terrain
 npm.cmd run dev -- --hostname 127.0.0.1
 ```
 
-Open [the Studio](http://127.0.0.1:3000). For later shells, repeat the PATH line with `$nodeFolder = 'node-v26.13.1-win-x64'`. On other platforms select the exact version in `.nvmrc` with your Node version manager, verify npm, then run `npm ci` and `npm run dev`.
+Open [the Studio](http://127.0.0.1:3000). For later shells, repeat the PATH line with `$nodeFolder = 'node-v26.13.1-win-x64'`. On other platforms select the Node major in `.nvmrc` with your Node version manager, verify npm, then run `npm ci` and `npm run dev`.
 
-`stage:terrain` expects the prepared Phase 01 XYZ tiles under `processing/phase-01-proof/site/tiles`. Follow the [geospatial pipeline](docs/geospatial-pipeline.md) to reproduce them on a fresh checkout, or run `npm run stage:terrain -- <path-to-prepared-tiles>`. Staging verifies all 78 hashes and writes the 3.7 MB tile set into the ignored `public/maps/tiles` directory. With no staged tiles, the map opens with a neutral background. Stage the tiles before starting a production build that should include terrain.
+The checkout includes the 78 verified Natural Earth II tiles under `public/maps/tiles`. To reproduce them, follow the [geospatial pipeline](docs/geospatial-pipeline.md) and run `npm run stage:terrain`. The command verifies all 78 checksums using the prepared Phase 01 tiles under `processing/phase-01-proof/site/tiles` or a path supplied as an argument.
 
 ## Map workspace
 

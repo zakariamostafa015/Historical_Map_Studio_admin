@@ -19,7 +19,6 @@ next-env.d.ts
 *.tif
 *.tiff
 *.pmtiles
-/public/maps/tiles/
 /processing/
 /.studio-data/
 *.pem

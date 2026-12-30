@@ -46,11 +46,10 @@ async function save(cache, path, { optional = false, observedAssets } = {}) {
     throw new Error("A production snapshot was expected");
   }
   if (path === "/") {
-    const bytes = await response.clone().arrayBuffer();
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
-    if (hex !== studioRelease.shell) throw new Error("The public page changed during preparation");
-    const html = new TextDecoder().decode(bytes);
+    if (response.headers.get("X-Studio-Offline-Build") !== studioRelease.build) {
+      throw new Error("The public page changed during preparation");
+    }
+    const html = await response.clone().text();
     const declared = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
       .map(match => localPath(match[1].replaceAll("&amp;", "&"))).filter(publicAsset);
     if (declared.some(asset => !observedAssets.has(asset))) throw new Error("Reload to prepare the new public page");
