@@ -10,7 +10,7 @@ const pageSize = 60;
 type ViewFilter = "all" | "favorites" | "recent";
 
 export function EntityPicker({ entities, selected, activeParent, preferences, onSelect, onAddLocation, onAddRegion, onAddRoute, onAddWorkbench,
-  onRouteTools, isLoading, loadError, onRetry }: {
+  onRouteTools, isLoading, loadError, onRetry, scope, onScopeChange }: {
   entities: Entity[];
   selected: string | null;
   activeParent: string | null;
@@ -24,10 +24,11 @@ export function EntityPicker({ entities, selected, activeParent, preferences, on
   isLoading: boolean;
   loadError: boolean;
   onRetry: () => void;
+  scope: CollectionName | "";
+  onScopeChange: (scope: CollectionName | "") => void;
 }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
-  const [scope, setScope] = useState<CollectionName | "">("");
   const [filter, setFilter] = useState<ViewFilter>("all");
   const [draftOnly, setDraftOnly] = useState(false);
   const [precision, setPrecision] = useState<DatePrecision | "">("");
@@ -68,7 +69,7 @@ export function EntityPicker({ entities, selected, activeParent, preferences, on
   }
 
   function changeScope(next: CollectionName | "") {
-    setScope(next);
+    onScopeChange(next);
     restartResults();
   }
 

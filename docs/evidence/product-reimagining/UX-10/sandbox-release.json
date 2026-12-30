@@ -1,0 +1,90 @@
+{
+  "adapter": "isolated v7 JSON workspace (disposable temporary store, in-process, no listener or network)",
+  "fixture": "data/ (canonical dataset)",
+  "fixtureSha256": "d37d2c8cd028632f0dd9e7ccc1e52ac4857a3627a84189b685d5e0b5a14b3054",
+  "runs": [
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 1,
+      "draftRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 2,
+      "draftRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "reject",
+      "workspaceRevision": 3,
+      "draftRevision": 1
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 4,
+      "draftRevision": 4
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 5,
+      "draftRevision": 5
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 6,
+      "draftRevision": 5
+    },
+    {
+      "operation": "review",
+      "decision": "approve",
+      "workspaceRevision": 7,
+      "draftRevision": 5
+    },
+    {
+      "operation": "publish",
+      "decision": null,
+      "workspaceRevision": 8,
+      "draftRevision": 5
+    },
+    {
+      "operation": "rollback-publication",
+      "decision": null,
+      "workspaceRevision": 9,
+      "draftRevision": 5
+    },
+    {
+      "operation": "rollback",
+      "decision": null,
+      "workspaceRevision": 10,
+      "draftRevision": 10
+    }
+  ],
+  "mediaUses": [
+    "events:event-battle-of-badr",
+    "locations:location-badr",
+    "home:badr-view"
+  ],
+  "withdrawnPermissionDeniedEmbed": true,
+  "missingEvidenceRejected": true,
+  "staleTargetBlocked": true,
+  "publishBeforeApprovalRefused": "unapproved_publication",
+  "exactReview": {
+    "kind": "upsert",
+    "collection": "home-curations",
+    "id": "atlas-home",
+    "revision": 6
+  },
+  "publishedRevision": 8,
+  "publishedDiff": [
+    "home-curations:atlas-home"
+  ],
+  "dependentUsesPreserved": true,
+  "publicationRestoredContentMatches": true,
+  "draftRestoredContentMatches": true,
+  "canonicalDataset": true
+}

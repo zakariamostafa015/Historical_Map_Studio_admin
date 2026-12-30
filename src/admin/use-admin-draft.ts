@@ -387,7 +387,7 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
   }
 
   return {
-    dataset, confirmed, published: published.data, changes, writable, loadError, reportError: report,
+    dataset, confirmed, published: published.data, changes, savedChangeCount: savedChanges.length, writable, loadError, reportError: report,
     isLoading: !confirmed && !loadError, dirty: !!working, busy, conflict, notice, issues, publicationBlockers,
     evidence, reviewItems, decisions, pendingReviews, reviewEnabled, recordStatus, savedRecordStatus, statuses, sharedImpactLabels,
     review, previewImport, applyImport, restoreDraft, versionChanged,

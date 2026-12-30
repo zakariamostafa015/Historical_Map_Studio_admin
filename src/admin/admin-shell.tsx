@@ -45,6 +45,8 @@ import { assembleRoute, makeRouteForm, newRouteVariant, type RouteForm, type Rou
 import { useRouteBuilder, type RouteEditState } from "./use-route-builder";
 import { AtlasDisplayFields } from "./atlas-display-fields";
 import { useAdminJourney } from "./use-admin-journey";
+import { StudioDashboard } from "./studio-dashboard";
+import type { StudioNextTask } from "../domain/studio-tasks";
 
 const editorLoading = () => <p role="status">جارٍ تحميل المحرر…</p>;
 const LocationEditor = dynamic(() => import("./location-editor.tsx").then(module => module.LocationEditor), { loading: editorLoading });
@@ -114,6 +116,7 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   const [pendingIssue, setPendingIssue] = useState<DataIssue>();
   const [reviewReturn, setReviewReturn] = useState<{ field: HTMLElement | null; scroll: number; tool: ReviewTool }>();
   const [section, setSection] = useState<AdminSection>(adminSections[0]);
+  const [pickerScope, setPickerScope] = useState<CollectionName | "">("");
   const [selected, setSelected] = useState<string | null>(null);
   const [preview, setPreview] = useState<AdminPreviewMode>("working");
   const workingPreview = preview === "working";
@@ -391,6 +394,22 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
     focusPanel("admin-inspector-title");
   }
 
+  function dashboardScope(collection: CollectionName) {
+    setPickerScope(collection);
+    showResults(false, triple && recordInspector);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("#admin-browser .admin-results .admin-result")?.focus({ preventScroll: true }));
+  }
+  function dashboardNext(task: StudioNextTask) {
+    if (task === "reload") state.retry();
+    else if (task === "resume-parked") {
+      const parked = editors.pending[0];
+      if (parked) resumeEditor(parked);
+      else if (atlasDirty) openMapTool("preview");
+      else if (curationDirty) openMapTool("curation");
+    }
+    else if (task === "browse-records") showResults(true, triple && recordInspector);
+    else openReviewTool("changes");
+  }
   function openRouteTools(fallback?: Entity) {
     setRelated(undefined);
     setRelatedFallback(fallback);
@@ -1077,14 +1096,23 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
         style={compact ? undefined : { gridTemplateColumns: curationVisible ? "minmax(0, 1fr)" : columns }}>
         <WorkspacePanel id="admin-browser" title="السجلات" visible={browserVisible} onClose={closeBrowser}
           size={compact ? undefined : paneSize.browser}>
-          <button type="button" className="admin-button" onClick={() => openMapTool("curation")}>مختارات الأطلس</button>
+          {dataset && <StudioDashboard dataset={dataset} schemaVersion={dataset.schemaVersion}
+            savedRevision={state.writable ? state.confirmed?.revision : undefined}
+            publishedRevision={state.published?.revision} writable={state.writable}
+            loadError={state.loadError} conflict={!!state.conflict}
+            parkedEditors={editors.pending.length + Number(atlasDirty) + Number(curationDirty)}
+            validationIssues={state.issues.length} pendingReviews={state.pendingReviews}
+            unsavedChanges={state.dirty} savedUnpublished={state.savedChangeCount}
+            onScope={dashboardScope} onNext={dashboardNext} onMap={showMap}
+            onReview={() => openReviewTool("changes")} onMaintenance={() => openReviewTool("maintenance")}
+            onCuration={() => openMapTool("curation")} />}
           {dataset && <AdminDiscoveryPreview dataset={dataset} confirmed={state.confirmed} published={state.published}
             locationForm={locationForm} regionForm={regionForm} routeForm={routeForm} workbench={workbench} onOwner={openDiscoveryOwner} />}
           <EntityPicker entities={entities} selected={selectedResult ?? selected} activeParent={selected} preferences={preferences}
             onAddLocation={dataset ? () => openLocation() : undefined} onAddRegion={dataset ? () => openRegion() : undefined}
             onAddRoute={dataset ? () => openRoute() : undefined} onSelect={chooseEntity} onRouteTools={() => openRouteTools()}
             onAddWorkbench={dataset ? collection => openWorkbench({ collection }) : undefined} isLoading={state.isLoading}
-            loadError={state.loadError} onRetry={state.retry} />
+            loadError={state.loadError} onRetry={state.retry} scope={pickerScope} onScopeChange={setPickerScope} />
         </WorkspacePanel>
         {!compact && browserVisible && <PaneDivider title="السجلات" controls="admin-browser" size={paneSize.browser} />}
         <WorkspacePanel id="admin-inspector" title={inspectorTitle} visible={inspectorVisible} onClose={closeInspector}

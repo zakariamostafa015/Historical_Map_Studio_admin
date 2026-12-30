@@ -51,7 +51,7 @@ export function homeMediaRights(dataset: StudioDataset, id: string) {
   const url = publicMediaUrl(asset.url);
   const source = dataset.collections.sources.find(row => row.id === asset.sourceId && row.editorialStatus !== "rejected");
   const proof = asset.homeUse.citationIds.map(id => locatedCitation(dataset, id));
-  if (!url || !source || !proof.every(row => row !== undefined)) return;
+  if (!url || !source || !proof.length || !proof.every(row => row !== undefined)) return;
   return { asset, source, url, proof };
 }
 

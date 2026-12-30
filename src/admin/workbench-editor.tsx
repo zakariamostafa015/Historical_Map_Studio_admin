@@ -18,6 +18,7 @@ import type { AdminDraft } from "./use-admin-draft";
 import { TextField } from "./workbench-fields";
 import { workbenchLabels } from "./admin-entities";
 import { EditorSection, EditorSections, revealInvalidField } from "./editor-section";
+import { MediaUsagePanel } from "./media-usage-panel";
 
 import { newMetadata, projectWorkbenchDraft, type CatalogDraft, type WorkbenchDraft, type WorkbenchEditState, type WorkbenchTarget } from "./workbench-draft";
 
@@ -235,6 +236,10 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
       relatedIds={[...draft.related.map(row => row.toEventId), ...(dataset.collections["event-relations"] ?? []).flatMap(row =>
         row.toEventId === draft.record.id ? [row.fromEventId] : row.fromEventId === draft.record.id ? [row.toEventId] : [])]}
       working={() => projectWorkbenchDraft(dataset, draft)} confirmed={state.confirmed} published={state.published} />}
+    {draft.collection === "media" && id && !replacement && <MediaUsagePanel dataset={dataset}
+      record={dataset.collections.media.find(row => row.id === id) ?? draft.record}
+      dirty={edit.dirty} disabled={state.busy || !!state.conflict}
+      onStage={next => { if (state.stageWorkbench(next, base)) onReview(id); }} />}
     {(draft.collection === "characters" || draft.collection === "events") &&
       <AdminComparisonPreview working={() => projectWorkbenchDraft(dataset, draft)} confirmed={state.confirmed} published={state.published} dirty={edit.dirty || state.dirty}
         initialIds={draft.collection === "characters" ? [draft.record.id] : draft.participants.map(role => role.personId)} />}

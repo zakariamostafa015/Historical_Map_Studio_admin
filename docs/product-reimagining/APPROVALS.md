@@ -126,6 +126,14 @@ removed before UX-08 feature work. [Consolidation record](DEMO_DATA_CATALOG.md)
 | 30 December 2026 | UX-09 contract | No schema, API, dependency, backend or data change. Derived playback projections only; stops carry existing confidence, undrawn gaps stay undrawn, no geometry invented. Traveler-icon/stop-art fields would need a versioned proposal and were recorded as a gap. |
 | 30 December 2026 | UX-09 sandbox release | Isolated disposable rehearsal seeded from `data/` under the same completion authorization: denied release, positive publish/readback and independent restores. [Record](ux-09/SANDBOX_RELEASE.md) Live publication remains a separate owner decision. |
 
+### UX-10 scope and review record
+
+| Date | Decision | Owner status |
+| --- | --- | --- |
+| 30 December 2026 | UX-10 entry and design direction | Covered by the owner's direction to complete UX-08–UX-14 without asking except important yes/no decisions, committing and pushing each phase, with running/building/testing approved («آه، شغّله وكمل»). Per-phase visual approval gates are superseded; implementation follows the approved Green/manuscript direction and the design decision is recorded here and in the [handoff](ux-10/HANDOFF.md). |
+| 30 December 2026 | UX-10 contract | No schema, API, dependency, backend or data change. Derived usage/task projections only; rights, attribution, citations and dependent uses preserved. Per-usage display metadata would need a versioned proposal and was recorded as a gap. |
+| 30 December 2026 | UX-10 sandbox release | Isolated disposable rehearsal seeded from `data/` under the same completion authorization: denied release, positive publish/readback and independent restores. [Record](ux-10/SANDBOX_RELEASE.md) Live publication remains a separate owner decision. |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

@@ -489,11 +489,17 @@ export class StudioWorkspace {
       }
       const previous = await this.previousDataset(state, "published", input.publishedRevision);
       const restoredHome = projectHome(previous);
+      // Compare rights content only: a revision/timestamp bump from an
+      // edit that restored the published rights is not a revocation.
+      const rightsContent = (rights: ReturnType<typeof homeMediaRights>) => rights && canonicalJson({
+        asset: recordContent(rights.asset), source: recordContent(rights.source), url: rights.url,
+        proof: rights.proof.map(row => row && { citation: recordContent(row.citation), source: recordContent(row.source) }),
+      });
       const revoked = [...curationMediaIds(homeRecord(previous))].some(id => {
-        const before = homeMediaRights(previous, id);
-        const current = homeMediaRights(published.dataset, id);
-        const working = homeMediaRights(draft, id);
-        return !before || canonicalJson(before) !== canonicalJson(current) || canonicalJson(current) !== canonicalJson(working);
+        const before = rightsContent(homeMediaRights(previous, id));
+        const current = rightsContent(homeMediaRights(published.dataset, id));
+        const working = rightsContent(homeMediaRights(draft, id));
+        return !before || before !== current || current !== working;
       });
       if (restoredHome.issues.length || revoked) {
         throw new StudioDataError(422, "invalid_curation", "The prior publication includes unavailable Home evidence or media rights.", restoredHome.issues);

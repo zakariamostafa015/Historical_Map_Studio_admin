@@ -50,8 +50,16 @@ export function ConfidenceField({ value, onChange }: {
 export function MediaChoices({ dataset, value, onChange }: {
   dataset: StudioDataset; value?: string[]; onChange: (ids: string[]) => void;
 }) {
-  return <OptionsField collection="media" label="الوسائط المرتبطة" options={dataset.collections.media.map(row => ({ id: row.id,
-    label: row.title.ar + " · " + row.rights, search: row.title.en }))} value={value ?? []} onChange={onChange} empty="أضف سجل وسائط من قسم المصادر والوسائط." />;
+  const denied = dataset.collections.media.filter(row => value?.includes(row.id) && !row.allowPublicLink);
+  return <div className="admin-stack">
+    <OptionsField collection="media" label="الوسائط المرتبطة" options={dataset.collections.media.map(row => ({ id: row.id,
+      label: row.title.ar + " · " + row.rights + (row.allowPublicLink ? "" : " · دون رابط عام"),
+      search: row.title.en }))} value={value ?? []} onChange={onChange} empty="أضف سجل وسائط من قسم المصادر والوسائط." />
+    {!!denied.length && <p className="admin-note" role="status">
+      بديل العرض: «<bdi>{denied.map(row => row.title.ar).join("، ")}</bdi>» لا تسمح حقوقها برابط عام،
+      فيرى الزائر العنوان والنسبة فقط دون رابط أو تضمين.
+    </p>}
+  </div>;
 }
 
 type Relation = Pick<StudioRecord<"event-participants">, "id" | "role" | "citationIds">;

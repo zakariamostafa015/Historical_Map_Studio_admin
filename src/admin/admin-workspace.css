@@ -262,6 +262,17 @@
 }
 
 .admin-pending-editors { margin-block-end: var(--studio-space-2); }
+.admin-dashboard { padding: var(--studio-space-2); border: 1px solid var(--studio-line);
+  border-radius: var(--studio-radius-panel); margin-block-end: var(--studio-space-2); }
+.admin-dashboard h3 { margin: 0; }
+.admin-dashboard-next { display: grid; gap: .35rem; justify-items: start; }
+.admin-dashboard-next p { margin: 0; }
+.admin-dashboard-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.admin-dashboard-counts .admin-button { inline-size: 100%; min-block-size: var(--studio-target);
+  overflow-wrap: anywhere; }
+[data-media-usage] h4 { margin-block: .4rem 0; }
+[data-media-usage] ul { margin: 0; padding-inline-start: 1.1rem; }
 
 .admin-layout[data-compact="true"] { display: block; }
 .admin-discovery > .admin-field:first-child {
