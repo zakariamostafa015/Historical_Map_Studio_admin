@@ -4,6 +4,8 @@ Standalone Arabic RTL workspace for preparing historical maps. The map at `/` op
 
 For instructions on using the features available in each phase, see the [Historical Map Studio phase guide](docs/phase-guide.md).
 
+The Product Reimagining programme (UX-00–UX-14) is complete. The [UX-14 frontend handoff](docs/product-reimagining/ux-14/HANDOFF.md) is the operator entry point: how to run and deploy (Vercel, Node 26.x, no env vars, terrain tiles in the repo, offline worker), the single-dataset rule for `data/` and how to add genealogy, events and characters visibly, the working/saved/published flow, gate commands, rollback, known gaps and the open owner decisions. Progress: [docs/product-reimagining/PROGRESS.md](docs/product-reimagining/PROGRESS.md).
+
 ## Local setup
 
 Use Node **26.x** and npm **11.x**. On Windows x64, the following boots a fresh checkout from PowerShell using a verified Node 26.13.1 archive and sets PATH for the current shell.
@@ -55,9 +57,9 @@ The production public map can reopen offline after an online visit. Wait for **�
 
 ## Verification and workflow
 
-Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and all 21 seed collections. [Data contracts](docs/data-contracts.md) · [Phase 07 verification](docs/phase-07-verification.md)
+Run `npm test`, `npm run validate:data`, `npm run lint`, `npm run typecheck`, and `npm run build`. Use `npm start` to serve the production build. The data check verifies the schema and every collection of the one canonical dataset in `data/` (schema v7). [Data contracts](docs/data-contracts.md) · [Phase 07 verification](docs/phase-07-verification.md)
 
-The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and GitHub operations, including read-only checks, branches, commits, pushes, and PRs. The agent stops at each verified local handoff. The user's confirmation of PR acceptance authorizes the next phase through Phase 14.
+The local `PROJECT_PROGRESS.md` records each task. The user owns all Git and GitHub operations, including read-only checks, branches, commits, pushes, and PRs. The agent stops at each verified local handoff. Product Reimagining UX-00–UX-14 is complete; no later phase is authorized. Live publication, backend, auth and database work each require separate explicit owner approval.
 
 Original map assets belong outside the web root. See the [asset inventory](docs/asset-inventory.md) and [issue register](docs/issues.md) for provenance and open work.
 

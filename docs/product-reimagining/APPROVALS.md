@@ -158,6 +158,15 @@ removed before UX-08 feature work. [Consolidation record](DEMO_DATA_CATALOG.md)
 | 30 December 2026 | UX-13 contract | No schema, API, dependency, backend or data change. The manifest joins the offline worker's public-shell allowlist; cache boundary stays public shell + published snapshot + viewed terrain, never Admin/draft. Raster manifest icons remain an owner yes/no. |
 | 30 December 2026 | UX-13 sandbox release | Isolated disposable rehearsal seeded from `data/` under the same completion authorization: denied release, approval without evidence refused, exact-evidence correction, positive publish/readback and independent restores. [Record](ux-13/SANDBOX_RELEASE.md) Live publication remains a separate owner decision. |
 
+### UX-14 scope and review record
+
+| Date | Decision | Owner status |
+| --- | --- | --- |
+| 31 December 2026 | UX-14 entry and design direction | Covered by the owner's direction to complete UX-08–UX-14 without asking except important yes/no decisions, committing and pushing each phase, with running/building/testing approved («آه، شغّله وكمل»). Per-phase visual approval gates are superseded; this phase is nonvisual handoff scope — no screen changed — recorded here and in the [handoff](ux-14/HANDOFF.md). |
+| 31 December 2026 | UX-14 contract | No schema, API, dependency, backend, auth or data change. Replaceable persistence proven behind the existing `PublishedReader`/`StudioEditorPort` ports: the same task script passes identically through the production HTTP adapter and a second direct adapter. Traveler-icon/stop-art and per-usage media metadata proposals remain unadopted and need separate approval. |
+| 31 December 2026 | UX-14 sandbox release | Isolated disposable rehearsal seeded from `data/` under the same completion authorization: denied release, approval without evidence refused, exact-evidence correction, positive publish/readback and independent restores. [Record](ux-14/SANDBOX_RELEASE.md) Live publication remains a separate owner decision. |
+| 31 December 2026 | Programme close | UX-00–UX-14 complete. No backend, auth, database or public-write work follows automatically; each needs its own owner authorization. Open owner yes/no items (QA source/citations removal, raster manifest icons, contract proposals, local `.studio-data` v1 upgrade timing, physical-phone verification) are listed in the [handoff](ux-14/HANDOFF.md#gaps-and-owner-decisions). |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

@@ -1,0 +1,33 @@
+{
+  "origin": "http://127.0.0.1:4331",
+  "studioOrigin": "http://127.0.0.1:4332",
+  "viewports": [
+    "1440x900",
+    "768x1024",
+    "430x932",
+    "390x844",
+    "375x812",
+    "320x640"
+  ],
+  "checks": {
+    "sixViewportFitAndTargets": true,
+    "visitorRoute390": true,
+    "visitorRoute1440": true,
+    "malformedResponseRecovery": true,
+    "cacheInventory": {
+      "studio-public-75b74105-78db-40af-a9fe-71a27f0133dd": {
+        "entries": 46,
+        "tiles": 8,
+        "manifest": true,
+        "adminOrDraft": []
+      }
+    },
+    "offlineReopenAndReconnect": true,
+    "studioRoute1440": true,
+    "studioRoute390": true,
+    "staleEditCode": "stale_workspace",
+    "publishBeforeApproval": "unapproved_publication",
+    "draftRestoredRevision": 2,
+    "publishedUnchangedThroughout": true
+  }
+}

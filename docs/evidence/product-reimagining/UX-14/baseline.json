@@ -1,0 +1,356 @@
+{
+  "phase": "UX-14-T01",
+  "dataset": "data/ (the one canonical dataset, schema v7)",
+  "datasetSha256": "d37d2c8cd028632f0dd9e7ccc1e52ac4857a3627a84189b685d5e0b5a14b3054",
+  "files": {
+    "characters.json": {
+      "bytes": 14184,
+      "sha256": "349a56aa3d318054af2bfa1b031862f525cb1ce621cbfc8e95f471fcddb6c5a5"
+    },
+    "citations.json": {
+      "bytes": 45092,
+      "sha256": "86c5ec6c24423aaec542e8c28d3b162be7cb4922143c9d70b41a8dd5ab13618d"
+    },
+    "editorial-reviews.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "event-locations.json": {
+      "bytes": 10458,
+      "sha256": "5bcd6c913e16f391a0536d0e255deb911816ebb55ce7e1a44753425c68fd4215"
+    },
+    "event-participants.json": {
+      "bytes": 11123,
+      "sha256": "a3c45fa872809c8ac56491fff7d59e50ec068ba2de74fac10037c1fc4ef8c008"
+    },
+    "event-relations.json": {
+      "bytes": 1011,
+      "sha256": "4633e7081575471746635592f65f9f9ba9db138c9272d355b2a4c55c47e1c0c2"
+    },
+    "events.json": {
+      "bytes": 17616,
+      "sha256": "e84c2dd4f5c74029964fc9d470e4160ecda3e204ce1a8985e8cad5f7e5f5b64d"
+    },
+    "external-identity-bindings.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "home-curations.json": {
+      "bytes": 4730,
+      "sha256": "bfaaf784e2315ad99a30298df269bf9f5806ff48975a235e5c5b9a98b1bd9cb5"
+    },
+    "label-styles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "location-names.json": {
+      "bytes": 2306,
+      "sha256": "2a4e5f4144e1f6e30ece742db3dfe3143ab9f19395a2cc4dd1703e93e542ac77"
+    },
+    "locations.json": {
+      "bytes": 24764,
+      "sha256": "bbaf34f7eaca567dede88d19be92c91e35f1e7c575e537c7979d8752511913d1"
+    },
+    "map-styles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "maps.json": {
+      "bytes": 1731,
+      "sha256": "4d4e2355a6149120db52c1e58643b7cfa7e925595da8f9b700a423f74c6bde4e"
+    },
+    "media.json": {
+      "bytes": 1353,
+      "sha256": "990c8e402ba25b2b86a9a784d761140318e819b82370172f04c449bb11c7d0d5"
+    },
+    "person-locations.json": {
+      "bytes": 3865,
+      "sha256": "4813ed38cf7b1c5b9ae0fd58b306447196d8ecdab351ae0eaab46099bb93d872"
+    },
+    "regions.json": {
+      "bytes": 2081,
+      "sha256": "c1150376cd7df3231310abed42d88658a225dbdd8140cfe8e8e55bd3c3c2addf"
+    },
+    "relationship-claims.json": {
+      "bytes": 1639,
+      "sha256": "a34ef3ce51873609f1ae6b1ad4b64d045d05847245a5792dc048ddd8a2f556b3"
+    },
+    "route-event-links.json": {
+      "bytes": 1516,
+      "sha256": "cbbee9c5431d6bc1c0bf4e56e29a45dbf085c2dd654f8cf3bbee90d8e4748618"
+    },
+    "route-segments.json": {
+      "bytes": 5367,
+      "sha256": "f26786a8fa0f5f306e6ee418c8e0caee2ec5567845f0cadf31e507305b6bbeca"
+    },
+    "route-stop-event-links.json": {
+      "bytes": 1018,
+      "sha256": "807d2459a993f6dcca28c7b248b47d179df7def102b572af089fa28979b36a51"
+    },
+    "route-waypoints.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "routes.json": {
+      "bytes": 5493,
+      "sha256": "41a04c24822d68ff9095f33c628e1f007f88bb8a3e42fc17bbd6044128c713a7"
+    },
+    "schema-version.json": {
+      "bytes": 25,
+      "sha256": "9a45c22cd850dedad5963289f113f647e69535be0cbf12a7a67c5f4ec1c28e90"
+    },
+    "settings.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "shared-route-legs.json": {
+      "bytes": 1461,
+      "sha256": "de343cdead0688d2d75a888c5be1793fbc0f7ad6ba674061f89bc38d74ddee32"
+    },
+    "sources.json": {
+      "bytes": 11483,
+      "sha256": "c378c66412644bd9168935b0ced948a2191e9f9cc76d475e9ddd7f4033cffc0d"
+    }
+  },
+  "counts": {
+    "maps": 2,
+    "map-styles": 0,
+    "label-styles": 0,
+    "regions": 2,
+    "locations": 19,
+    "location-names": 4,
+    "characters": 11,
+    "events": 20,
+    "event-participants": 29,
+    "event-locations": 25,
+    "routes": 4,
+    "route-segments": 7,
+    "shared-route-legs": 2,
+    "route-waypoints": 0,
+    "person-locations": 6,
+    "route-event-links": 4,
+    "sources": 16,
+    "citations": 73,
+    "media": 1,
+    "editorial-reviews": 0,
+    "settings": 0,
+    "external-identity-bindings": 0,
+    "relationship-claims": 4,
+    "event-relations": 3,
+    "route-stop-event-links": 2,
+    "home-curations": 1
+  },
+  "periods": [
+    {
+      "period": "meccan",
+      "label": "العهد المكي",
+      "window": [
+        610,
+        622
+      ],
+      "events": 3,
+      "people": 6,
+      "places": 6,
+      "journeys": 4,
+      "citations": 13,
+      "sources": 3,
+      "disputed": [],
+      "approximate": [
+        "event-first-revelation",
+        "event-abyssinia"
+      ],
+      "unlocated": [
+        "event-first-revelation",
+        "event-abyssinia"
+      ],
+      "eventsWithoutParticipants": [],
+      "eventsWithoutPlaces": []
+    },
+    {
+      "period": "medinan",
+      "label": "العهد المدني",
+      "window": [
+        622,
+        632
+      ],
+      "events": 9,
+      "people": 7,
+      "places": 12,
+      "journeys": 4,
+      "citations": 26,
+      "sources": 7,
+      "disputed": [],
+      "approximate": [
+        "event-abyssinia",
+        "event-yamama-orders"
+      ],
+      "unlocated": [
+        "event-abyssinia",
+        "event-yamama-orders"
+      ],
+      "eventsWithoutParticipants": [],
+      "eventsWithoutPlaces": []
+    },
+    {
+      "period": "abu-bakr",
+      "label": "خلافة أبي بكر",
+      "window": [
+        632,
+        634
+      ],
+      "events": 5,
+      "people": 3,
+      "places": 6,
+      "journeys": 0,
+      "citations": 5,
+      "sources": 1,
+      "disputed": [
+        "event-yarmuk"
+      ],
+      "approximate": [
+        "event-yamama-orders",
+        "event-jerusalem-accord",
+        "event-qadisiyya-context"
+      ],
+      "unlocated": [
+        "event-yamama-orders",
+        "event-yarmuk",
+        "event-qadisiyya-context"
+      ],
+      "eventsWithoutParticipants": [
+        "event-yarmuk"
+      ],
+      "eventsWithoutPlaces": []
+    },
+    {
+      "period": "umar",
+      "label": "خلافة عمر",
+      "window": [
+        634,
+        644
+      ],
+      "events": 5,
+      "people": 2,
+      "places": 5,
+      "journeys": 0,
+      "citations": 5,
+      "sources": 1,
+      "disputed": [
+        "event-yarmuk"
+      ],
+      "approximate": [
+        "event-yamama-orders",
+        "event-jerusalem-accord",
+        "event-qadisiyya-context",
+        "event-kufa-founding"
+      ],
+      "unlocated": [
+        "event-yamama-orders",
+        "event-yarmuk",
+        "event-qadisiyya-context"
+      ],
+      "eventsWithoutParticipants": [
+        "event-yarmuk"
+      ],
+      "eventsWithoutPlaces": []
+    },
+    {
+      "period": "uthman",
+      "label": "خلافة عثمان",
+      "window": [
+        644,
+        656
+      ],
+      "events": 7,
+      "people": 5,
+      "places": 6,
+      "journeys": 0,
+      "citations": 9,
+      "sources": 1,
+      "disputed": [
+        "event-alexandria-accounts",
+        "event-uthman-death"
+      ],
+      "approximate": [
+        "event-jerusalem-accord",
+        "event-qadisiyya-context",
+        "event-uthman-siege"
+      ],
+      "unlocated": [
+        "event-qadisiyya-context",
+        "event-basra-approach"
+      ],
+      "eventsWithoutParticipants": [],
+      "eventsWithoutPlaces": [
+        "event-uthman-death"
+      ]
+    },
+    {
+      "period": "ali",
+      "label": "خلافة علي",
+      "window": [
+        656,
+        661
+      ],
+      "events": 5,
+      "people": 3,
+      "places": 3,
+      "journeys": 0,
+      "citations": 7,
+      "sources": 1,
+      "disputed": [
+        "event-uthman-death"
+      ],
+      "approximate": [
+        "event-uthman-siege"
+      ],
+      "unlocated": [
+        "event-basra-approach"
+      ],
+      "eventsWithoutParticipants": [],
+      "eventsWithoutPlaces": [
+        "event-uthman-death"
+      ]
+    }
+  ],
+  "findings": {
+    "duplicateIds": 0,
+    "duplicateNames": 0,
+    "missingEndpoints": 0,
+    "uncitedRecords": 0,
+    "unusedCitations": 0,
+    "uncitedSources": 0,
+    "broadLocators": 20,
+    "inventedPrecision": 7,
+    "licenseRestrictions": 10,
+    "mediaWithoutAttribution": 0,
+    "stopsOnlyJourneys": 4,
+    "periodsWithoutJourneys": 4,
+    "peopleWithoutEvents": 0,
+    "peopleWithoutKinship": 4,
+    "peopleWithoutJourney": 7,
+    "peopleWithoutPlace": 5,
+    "eventsWithoutParticipants": 1,
+    "eventsWithoutPlaces": 1,
+    "eventsWithoutMedia": 19,
+    "privateLabels": 4,
+    "emptyHijriYears": 16,
+    "preciseLocatorCount": 53,
+    "undrawnLegs": 9,
+    "linkedPaths": 73,
+    "editorialStatuses": {
+      "draft": 223,
+      "published": 11,
+      "—": 1
+    }
+  },
+  "researchHolds": [
+    "Yarmuk participants and Uthman's death place: no existing citation supports adding either.",
+    "No caliphate-period journeys; 16 empty Hijri years (4, 8-10, 26-34, 37-39); no undated events.",
+    "20 broad locators await edition-level verification; one rights-reviewed media asset only.",
+    "Phase-09 QA source and its 3 citations remain in data/ pending an owner yes/no."
+  ],
+  "fictionalTests": "Synthetic records live only in tests/fixtures/; the 40-person UX-06 tree was a design study, never merged.",
+  "releasePermissions": "None granted by this baseline. Live publication always requires separate explicit owner approval; sandbox rehearsal runs only in a disposable store seeded from data/.",
+  "limitations": "Headless Chromium emulation only; physical phones, real software keyboards, assistive technology and the hosted Vercel environment are unverified."
+}
