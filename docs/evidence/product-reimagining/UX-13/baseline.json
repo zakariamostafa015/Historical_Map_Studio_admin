@@ -1,0 +1,498 @@
+{
+  "origin": "http://127.0.0.1:4321",
+  "studioOrigin": "http://127.0.0.1:4322",
+  "captures": [
+    "before-visitor-1440x900.png",
+    "before-admin-1440x900.png",
+    "before-visitor-390x844.png",
+    "before-admin-390x844.png",
+    "before-offline-reload-390x844.png",
+    "before-admin-keyboard-390x420.png"
+  ],
+  "observations": {
+    "visitor-1440x900": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        },
+        {
+          "label": "القرآن الكريم",
+          "width": 74,
+          "height": 24,
+          "className": ""
+        }
+      ],
+      "errors": []
+    },
+    "admin-1440x900": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "visitor-768x1024": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "admin-768x1024": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "visitor-430x932": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "admin-430x932": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "visitor-390x844": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "admin-390x844": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "visitor-375x812": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "admin-375x812": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "visitor-320x640": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "admin-320x640": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "انتقل إلى المحتوى",
+          "width": 138,
+          "height": 40,
+          "className": "skip-link"
+        },
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "Made with Natural Earth",
+          "width": 142,
+          "height": 24,
+          "className": "map-credit studio-focus-over-map"
+        }
+      ],
+      "errors": []
+    },
+    "head": {
+      "viewport": "width=device-width, initial-scale=1",
+      "themeColor": null,
+      "manifest": null
+    },
+    "text200-visitor": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": [
+        {
+          "label": "الحجاز",
+          "width": 87,
+          "height": 40,
+          "className": ""
+        },
+        {
+          "label": "بلاد الشام",
+          "width": 135,
+          "height": 40,
+          "className": ""
+        }
+      ]
+    },
+    "text200-admin": {
+      "overflowX": 0,
+      "dir": "rtl",
+      "lang": "ar",
+      "smallTargets": []
+    },
+    "offlineStatusVisibleOnHome": false,
+    "caches": {
+      "studio-public-b0468d22-fa0c-4f98-8136-6dc41a9b1455": {
+        "entries": 45,
+        "tiles": 8,
+        "adminOrDraft": []
+      }
+    },
+    "offlineReload": {
+      "timelineButton": 1,
+      "banner": 0,
+      "statusText": "أنت غير متصل. تُعرض البيانات المحفوظة والتضاريس المتاحة."
+    },
+    "coldOfflineFirstVisit": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:4321/",
+    "throttled": [
+      {
+        "domMs": 841,
+        "rasterReadyMs": 9040,
+        "resources": 33,
+        "transferBytes": 1444193,
+        "jsBytes": 707617,
+        "tileCount": 9,
+        "tileBytes": 541522,
+        "fontBytes": 148912,
+        "heapMB": 20
+      },
+      {
+        "domMs": 824,
+        "rasterReadyMs": 8768,
+        "resources": 33,
+        "transferBytes": 1444193,
+        "jsBytes": 707617,
+        "tileCount": 9,
+        "tileBytes": 541522,
+        "fontBytes": 148912,
+        "heapMB": 25
+      },
+      {
+        "domMs": 824,
+        "rasterReadyMs": 8950,
+        "resources": 33,
+        "transferBytes": 1444193,
+        "jsBytes": 707617,
+        "tileCount": 9,
+        "tileBytes": 541522,
+        "fontBytes": 148912,
+        "heapMB": 25
+      }
+    ],
+    "terrain-partial": {
+      "rasterStatus": "partial",
+      "retryVisible": 1
+    },
+    "terrain-none": {
+      "rasterStatus": "unavailable",
+      "retryVisible": 1
+    },
+    "keyboardObstruction": {
+      "top": 629,
+      "bottom": 707,
+      "innerHeight": 420,
+      "focused": true,
+      "fieldVisible": false
+    }
+  }
+}

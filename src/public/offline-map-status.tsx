@@ -40,7 +40,8 @@ async function prepareOfflineMap(signal: AbortSignal): Promise<OfflineState> {
   }).filter(path => path.startsWith("/_next/static/") || path.startsWith("/maps/tiles/natural-earth-ii/")));
   for (const element of document.querySelectorAll<HTMLLinkElement | HTMLScriptElement>("link[href],script[src]")) {
     const url = new URL(element instanceof HTMLScriptElement ? element.src : element.href, location.href);
-    if (url.origin === location.origin && (url.pathname.startsWith("/_next/static/") || url.pathname === "/icon.svg")) {
+    if (url.origin === location.origin && (url.pathname.startsWith("/_next/static/") ||
+        url.pathname === "/icon.svg" || url.pathname === "/manifest.webmanifest")) {
       paths.add(url.pathname + url.search);
     }
   }

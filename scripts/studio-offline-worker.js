@@ -12,7 +12,8 @@ function localPath(input) {
 }
 
 function publicAsset(path) {
-  return /^\/icon\.svg(?:\?[\w.-]+)?$/.test(path) || /^\/_next\/static\/[\w./~-]+\.(?:js|css|woff2)(?:\?dpl=[\w-]+)?$/.test(path) ||
+  return /^\/icon\.svg(?:\?[\w.-]+)?$/.test(path) || path === "/manifest.webmanifest" ||
+    /^\/_next\/static\/[\w./~-]+\.(?:js|css|woff2)(?:\?dpl=[\w-]+)?$/.test(path) ||
     /^\/maps\/vendor\/maplibre-gl-worker\.mjs\?v=[\d.]+$/.test(path);
 }
 

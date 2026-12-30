@@ -1,0 +1,72 @@
+{
+  "adapter": "isolated v7 JSON workspace (disposable temporary store, in-process, no listener or network)",
+  "fixture": "data/ (canonical dataset)",
+  "fixtureSha256": "d37d2c8cd028632f0dd9e7ccc1e52ac4857a3627a84189b685d5e0b5a14b3054",
+  "runs": [
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 2
+    },
+    {
+      "operation": "review",
+      "decision": "reject",
+      "workspaceRevision": 3
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 4
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 5
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 6
+    },
+    {
+      "operation": "review",
+      "decision": "approve",
+      "workspaceRevision": 7
+    },
+    {
+      "operation": "publish",
+      "decision": null,
+      "workspaceRevision": 8
+    },
+    {
+      "operation": "rollback-publication",
+      "decision": null,
+      "workspaceRevision": 9
+    },
+    {
+      "operation": "rollback",
+      "decision": null,
+      "workspaceRevision": 10
+    }
+  ],
+  "publishBeforeApprovalRefused": "missing_workbench_evidence",
+  "approvalWithoutEvidenceRefused": "invalid_review_evidence",
+  "rejectionReasonRecorded": true,
+  "correctionRestoresExactEvidence": true,
+  "publishedUnchangedUntilPublish": true,
+  "approvedTargets": [
+    "events:event-yarmuk@6"
+  ],
+  "publishedRevision": 8,
+  "publishedDiff": [
+    "events:event-yarmuk"
+  ],
+  "publicationRestoredContentMatches": true,
+  "draftRestoredContentMatches": true,
+  "canonicalDataset": true
+}

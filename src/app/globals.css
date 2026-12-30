@@ -388,6 +388,9 @@ body {
   inset-inline-start: var(--studio-space-3);
   inset-block-start: var(--studio-space-1);
   z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--studio-target);
   padding: var(--studio-space-2) var(--studio-space-4);
   border-radius: var(--studio-radius-control);
   color: var(--studio-ink);
@@ -511,6 +514,14 @@ details[open] > :is(.studio-disclosure, summary.map-action, .admin-change > summ
 
 :is(.studio-field, .admin-field, .admin-checkbox, .map-layer-controls, .map-journey-tools) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
   accent-color: var(--studio-teal);
+}
+
+/* The label already provides the 44px target; the box itself was
+   13px and hard to see/tap precisely on phones (UX-13 audit). */
+:is(.admin-checkbox, .map-location-controls, .map-journey-tools, .map-layer-controls) :is(input[type="checkbox"], input[type="radio"]) {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
 }
 
 :is(.studio-panel, .admin-panel, .map-location-details, .reference-search, .sheet) {

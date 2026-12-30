@@ -264,6 +264,37 @@ function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
 
   useEffect(() => savePickerPreferences(preferences), [preferences]);
 
+  // Software-keyboard obstruction (UX-13): when the visual viewport
+  // shrinks, keep the focused editor field inside the visible panel
+  // instead of leaving it below the keyboard. Instant scroll only, so
+  // reduced-motion preferences are honoured.
+  useEffect(() => {
+    let frame = 0;
+    function revealFocusedField() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const field = document.activeElement;
+        if (!(field instanceof HTMLElement) ||
+            !field.matches("input, select, textarea") ||
+            !field.closest("#admin-inspector")) return;
+        const rect = field.getBoundingClientRect();
+        const visibleBottom = window.visualViewport?.height ?? window.innerHeight;
+        if (rect.bottom > visibleBottom || rect.top < 0) {
+          field.scrollIntoView({ block: "center", behavior: "auto" });
+        }
+      });
+    }
+    window.visualViewport?.addEventListener("resize", revealFocusedField);
+    window.addEventListener("resize", revealFocusedField);
+    document.addEventListener("focusin", revealFocusedField);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.visualViewport?.removeEventListener("resize", revealFocusedField);
+      window.removeEventListener("resize", revealFocusedField);
+      document.removeEventListener("focusin", revealFocusedField);
+    };
+  }, []);
+
   function toggleFavorite(key: string) {
     setPreferences(previous => ({
       ...previous,

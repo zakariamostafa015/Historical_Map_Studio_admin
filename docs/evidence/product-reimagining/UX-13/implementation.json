@@ -1,0 +1,95 @@
+{
+  "origin": "http://127.0.0.1:4321",
+  "studioOrigin": "http://127.0.0.1:4322",
+  "viewports": [
+    "1440x900",
+    "768x1024",
+    "430x932",
+    "390x844",
+    "375x812",
+    "320x640"
+  ],
+  "checks": {
+    "sixViewportFitAndTargets": true,
+    "headMetadata": {
+      "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "theme": "#163832",
+      "manifest": "/manifest.webmanifest"
+    },
+    "visitorTouchAndKeyboardRoute": true,
+    "staticJourney": {
+      "status1": "paused",
+      "status2": "paused"
+    },
+    "cacheInventory": {
+      "studio-public-cbd977f5-50e2-49d0-bc66-a06c637c10bc": {
+        "entries": 46,
+        "tiles": 8,
+        "manifest": true,
+        "adminOrDraft": []
+      }
+    },
+    "offlineReopenAndReconnect": true,
+    "staleUpgradeFallback": {
+      "ready": false,
+      "previous": true
+    },
+    "terrainFailureStates": true,
+    "text200": true,
+    "approvalBlockedByEvidence": "invalid_review_evidence",
+    "keyboardObstruction": {
+      "top": 228,
+      "bottom": 306,
+      "innerHeight": 420,
+      "focused": true,
+      "fieldVisible": true
+    },
+    "draftCorrectionSaved": 3,
+    "publishedUnchangedThroughout": true
+  },
+  "measurements": {
+    "throttled": {
+      "runs": [
+        {
+          "domMs": 817,
+          "rasterReadyMs": 8984,
+          "transferBytes": 1444528,
+          "jsBytes": 707853,
+          "tileCount": 9,
+          "tileBytes": 541522,
+          "heapMB": 20
+        },
+        {
+          "domMs": 834,
+          "rasterReadyMs": 8955,
+          "transferBytes": 1444528,
+          "jsBytes": 707853,
+          "tileCount": 9,
+          "tileBytes": 541522,
+          "heapMB": 20
+        },
+        {
+          "domMs": 824,
+          "rasterReadyMs": 8933,
+          "transferBytes": 1444528,
+          "jsBytes": 707853,
+          "tileCount": 9,
+          "tileBytes": 541522,
+          "heapMB": 20
+        }
+      ],
+      "medianDomMs": 824,
+      "medianRasterReadyMs": 8955,
+      "transferBytes": 1444528,
+      "jsBytes": 707853,
+      "tileCount": 9,
+      "tileBytes": 541522
+    },
+    "journeyFrames": {
+      "frames": 72,
+      "medianMs": 83.3,
+      "p95Ms": 83.4,
+      "heapMB": 28
+    }
+  }
+}

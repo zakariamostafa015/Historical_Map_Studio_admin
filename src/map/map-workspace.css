@@ -32,6 +32,14 @@
 .map-layer-controls input { margin-inline-end: var(--studio-space-1); }
 .map-loading { display: grid; place-items: center; }
 .map-offline-status { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; margin-block: .5rem; color: var(--color-muted); }
+.map-offline-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem;
+  margin-inline: var(--studio-space-3); padding: var(--studio-space-2) var(--studio-space-3);
+  border: 1px solid var(--studio-line); border-inline-start: 3px solid var(--studio-gold, #76551d);
+  border-radius: var(--studio-radius-panel); background: var(--studio-selected); color: var(--studio-ink);
+  font-size: var(--studio-type-note); line-height: var(--studio-leading);
+}
+.map-offline-banner p { margin: 0; }
 .map-reset-icon { display: none; }
 .map-modes { gap: var(--studio-space-1); }
 
@@ -72,7 +80,10 @@
 .map-label-preview [data-region-label] {
   border: 0;
   background: transparent;
-  padding: 0 .15em;
+  /* 44px touch target (UX-13 audit measured 40px); the label text
+     stays centred because layout anchors by transform. */
+  min-block-size: var(--studio-target);
+  padding: .35rem .15em;
   pointer-events: auto;
   cursor: pointer;
 }
@@ -123,7 +134,9 @@
   bottom: .25rem;
   right: .25rem;
   z-index: 1;
-  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--studio-target);
   padding: .15rem .45rem;
   border-radius: .2rem;
   background: var(--color-paper);

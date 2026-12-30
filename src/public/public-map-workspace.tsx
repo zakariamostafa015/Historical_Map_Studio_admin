@@ -45,6 +45,7 @@ import { eventPlaceStatus, participantSummary, periodEventCounts } from "../doma
 import { approximateHistoricalName, resolveHistoricalName } from "../domain/historical-names";
 import { categoryName, locationAccuracy } from "../map/location-presentation";
 import { LocationSymbol } from "../map/location-symbol";
+import { OfflineBanner } from "./offline-banner";
 
 const HistoryDirectory = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryDirectory })));
 const CharacterDirectory = lazy(() => loadHistoryPanels().then(module => ({ default: module.CharacterDirectory })));
@@ -1412,6 +1413,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           </Activity>}
         </section>
       </div>
+      <OfflineBanner savedSnapshot={publication?.offline === true}
+        onRefresh={() => setSnapshotAttempt(attempt => attempt + 1)} />
       <footer className="atlas-dock" hidden={panel === "home" || panel === "guide" || comparisonOpen}>
         {playback && <JourneyControls playback={playback} {...journeyProps} activePanel={panel} panelId={panelId}
           onOptions={event => togglePanel("journey", event)} onStory={event => togglePanel("story", event)} />}
