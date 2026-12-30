@@ -4,9 +4,13 @@ import { RouteList } from "./route-browser";
 
 export function UndatedTimeline({ view, navigation, hidden }: { view: TimelineView; navigation: HistoryNavigation; hidden: boolean }) {
   const { undatedEvents, undatedRoutes, undatedLocations, undatedRegions } = view;
-  if (!(undatedEvents.length || undatedRoutes.length || undatedLocations.length || undatedRegions.length)) return null;
+  const total = undatedEvents.length + undatedRoutes.length + undatedLocations.length + undatedRegions.length;
+  // UX-08: the undated group stays discoverable even when the canonical
+  // dataset currently has no undated records; absence is stated, not hidden.
   return <details className="map-location-details map-undated-timeline" hidden={hidden}>
-    <summary className="map-action">سجلات غير مؤرخة</summary>
+    <summary className="map-action">سجلات غير مؤرخة ({total})</summary>
+    {total === 0 && <p>لا توجد سجلات غير مؤرخة في البيانات الحالية. كل حدث مسجل له تاريخ مصدر بدقته وتقويمه.</p>}
+    {total > 0 && <p className="map-location-alt">تبقى هذه السجلات قابلة للاكتشاف خارج مرشّح السنة؛ لا يُخترع لها تاريخ.</p>}
     {undatedEvents.length > 0 && <section><h3>أحداث غير مؤرخة</h3><ul className="map-history-list">
       {undatedEvents.map(({ record }) => <li key={record.id}>
         <button type="button" className="map-action" onClick={() => navigation.onChoose({ collection: "events", id: record.id })}>

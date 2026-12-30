@@ -40,6 +40,7 @@ import { HomeFeatures, HomeVisual } from "../shared/home-features";
 import { journeyTracks } from "../domain/journey";
 import { useAtlasHistory } from "./use-atlas-history";
 import { discoveryPeriods } from "../domain/historical-period";
+import { eventPlaceStatus, participantSummary, periodEventCounts } from "../domain/event-time";
 import { approximateHistoricalName, resolveHistoricalName } from "../domain/historical-names";
 import { categoryName, locationAccuracy } from "../map/location-presentation";
 import { LocationSymbol } from "../map/location-symbol";
@@ -231,6 +232,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     localEditor && localDemo) : undefined, [dataset, index, calendar, mode, facets, era, localEditor, localDemo]);
   useJourneyEnvironment(playback);
   const categories = useMemo(() => dataset ? [...new Set(dataset.collections.events.map(event => event.category))].sort() : [], [dataset]);
+  const periodCounts = useMemo(() => dataset ? periodEventCounts(dataset.collections.events) : undefined, [dataset]);
   const selected = records.find(record => record.id === selectedId);
   const locationNames = useMemo(() => {
     const byPlace = new Map<string, Array<{ name: { ar: string }; validDuring: HistoricalDate;
@@ -1002,6 +1004,21 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     focusHistory();
   }
 
+  const selectedEventPlaces = eventSelected && links ? links.placesByEvent.get(eventSelected) ?? [] : [];
+  const selectedEventPlaceStatus = eventSelected && links
+    ? eventPlaceStatus(selectedEventPlaces, links.places) : undefined;
+  function focusEventPlaces() {
+    if (!links) return;
+    const points = selectedEventPlaces.flatMap(row => {
+      const geometry = links.places.get(row.locationId)?.geometry;
+      if (!geometry) return [];
+      return (geometry.type === "Point" ? [geometry.coordinates] : geometry.coordinates[0]).filter(inLocationMap);
+    });
+    if (!points.length) return;
+    setDiscoveryFocus({ points });
+    showOnMap();
+  }
+
   const selectedEventDate = eventSelected ? links?.events.get(eventSelected)?.date : undefined;
   const firstEventYear = selectedEventDate && year && matchingHistoricalYear(selectedEventDate, year) === "outside"
     ? historicalDateYears(selectedEventDate, calendar)?.first : undefined;
@@ -1291,7 +1308,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                 } : undefined}
                 onBack={history.length > 1 ? backInHistory : undefined}
                 onCompare={openComparison} eventYearLabel={eventYear && timelineYearText(eventYear)}
-                onEventYear={goToEventYear}
+                onEventYear={goToEventYear} onFocusEvent={focusEventPlaces}
+                eventPlaceStatus={selectedEventPlaceStatus}
                 comparison={comparisonIndex >= 0 && publication ? { ids: rosterIds, period: comparisonPeriod,
                   revision: publication.revision, offline: publication.offline, onChange: updateRoster, onNavigate: openComparisonRecord } : undefined}
                 familyId={familyId} navigation={navigation} /></Suspense></div>}
@@ -1304,12 +1322,16 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               <fieldset className="atlas-period-choices">
                 <legend>الحقب التاريخية</legend>
                 {[{ id: undefined, label: "كل الحقب" }, ...discoveryPeriods].map(item => <button type="button"
-                  key={item.id ?? "all"} className="map-action" aria-pressed={facets.period === item.id}
+                  key={item.id ?? "all"} className="map-action atlas-period-card" aria-pressed={facets.period === item.id}
                   onClick={() => {
                     playback?.reset();
                     setFacets(previous => ({ ...previous, period: item.id }));
                     resetMapFocus();
-                  }}>{item.label}</button>)}
+                  }}><span>{item.label}</span>
+                  {"first" in item && <small><bdi>{item.first}–{item.last} م</bdi>
+                    {" · "}الأحداث {periodCounts?.get(item.id) ?? 0}</small>}
+                  {!("first" in item) && <small>الأحداث {dataset.collections.events.length}</small>}
+                </button>)}
               </fieldset>
               <TimelineControls calendar={calendar} year={year} bounds={bounds} projected={!!year && anchor?.calendar !== calendar}
                 mode={mode} facets={facets} categories={categories}
@@ -1340,8 +1362,10 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               </p>
               <RegionPeriodNotes matches={matches} filters={filters} showPeriod={false} />
             </section>}
-            {playback && timeline && year && <JourneyTimelineCards playback={playback}>
-              <TimelineEventCards events={timeline.events} year={year} onChoose={id => chooseHistory({ collection: "events", id })} hidden={false} />
+            {playback && timeline && <JourneyTimelineCards playback={playback}>
+              <TimelineEventCards events={timeline.events} year={year} onChoose={id => chooseHistory({ collection: "events", id })} hidden={false}
+                participantSummaryFor={links ? id => participantSummary(links.participantsByEvent.get(id) ?? [], links.people) : undefined}
+                placeStatusFor={links ? id => eventPlaceStatus(links.placesByEvent.get(id) ?? [], links.places) : undefined} />
             </JourneyTimelineCards>}
             {timeline && <UndatedTimeline view={timeline} navigation={navigation} hidden={false} />}
           </div>

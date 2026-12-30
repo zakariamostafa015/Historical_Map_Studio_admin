@@ -18,6 +18,9 @@ export const roleLabels: Record<string, string> = {
   departure: "موضع الانطلاق", destination: "الوجهة", "attested-stop": "محطة موثقة", "primary-site": "الموضع الرئيس",
   "associated-site": "موضع مرتبط", "reported-site": "موضع مروي", "attested-presence": "وجود موثق بالموقع",
   arrival: "وصل إلى الموقع", associated: "ارتباط بالموقع",
+  // Roles present in the canonical dataset (UX-08): never show raw keys.
+  participant: "مشارك", leader: "قائد", subject: "المعنيّ بالحدث", support: "داعم",
+  negotiator: "مفاوض", witness: "شاهد", context: "سياق مكاني", origin: "موضع الانطلاق", stop: "محطة",
 };
 
 function pointText(point: DatePoint) {

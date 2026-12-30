@@ -87,11 +87,12 @@ function historyRecordLink(navigation: HistoryNavigation): HistoryRecordLink {
 }
 
 export function HistoryPanel({ selection, dataset, links, navigation, heading, onBack, onClose, timeline, period, onFocusRoute, familyId, eventYearLabel, onEventYear,
-  onCompare, comparison }: {
+  onCompare, comparison, onFocusEvent, eventPlaceStatus }: {
   selection: HistorySelection; dataset: StudioDataset; links: HistoryLinks; navigation: HistoryNavigation;
   heading: Ref<HTMLHeadingElement>; onBack?: () => void; onClose: () => void;
   timeline: TimelineView; period: HistoryPeriod; onFocusRoute?: () => void; familyId?: string;
   eventYearLabel?: string; onEventYear?: () => void;
+  onFocusEvent?: () => void; eventPlaceStatus?: "mapped" | "unlocated" | "none";
   onCompare: (id: string) => void;
   comparison?: { ids: readonly string[]; period: ComparisonPeriod; revision: number; offline?: boolean; onChange: (ids: string[]) => void;
     onNavigate: (collection: ComparisonLink, id: string) => void };
@@ -109,6 +110,8 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
   const routeInView = !!routeMatch || (!period.year && timeline.undatedRoutes.some(entry => entry.record.id === route?.id));
   const viewName = selection.comparison ? "مقارنة الشخصيات" : selection.family ? "شجرة القرابة" : names[selection.collection];
   const readingProfile = profile && !selection.family && !selection.comparison;
+  const [stayedOutside, setStayedOutside] = useState<string>();
+  const outsideKey = event && eventYearLabel ? event.id + ":" + eventYearLabel : undefined;
   return <section className={selection.family ? "map-location-details family-history-panel" :
     selection.comparison ? "map-location-details comparison-history-panel" : "map-location-details"} aria-label={viewName}>
     <div className="map-location-actions">
@@ -139,9 +142,20 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
     </Suspense></div>}
     {selection.family || selection.comparison ? null : event ? <>
       {!eventMatch && !eventUndated && <p>هذا الحدث خارج نتائج العرض الحالي.</p>}
-      {eventYearLabel && <button type="button" className="map-action" data-discovery-focus="event-year" onClick={onEventYear}>
-        الانتقال إلى سنة الحدث <bdi>{eventYearLabel}</bdi>
-      </button>}
+      {eventYearLabel && stayedOutside !== outsideKey && <div className="map-event-time-choice" role="group" aria-label="اختيار زمن الحدث">
+        <p>هذا الحدث خارج السنة المختارة. لن يتغيّر الزمن إلا باختيارك، ويمكنك الرجوع بعد الانتقال.</p>
+        <button type="button" className="map-action" data-discovery-focus="event-year" onClick={onEventYear}>
+          الانتقال إلى سنة الحدث <bdi>{eventYearLabel}</bdi>
+        </button>
+        <button type="button" className="map-action" onClick={() => setStayedOutside(outsideKey)}>
+          البقاء في السنة الحالية
+        </button>
+      </div>}
+      {eventYearLabel && stayedOutside === outsideKey && <p role="status">بقيت في السنة الحالية؛ الحدث خارج نتائجها.</p>}
+      {eventPlaceStatus === "mapped" && onFocusEvent && <button type="button" className="map-action"
+        data-discovery-focus="event-map" onClick={onFocusEvent}>إظهار مواقع الحدث على الخريطة</button>}
+      {eventPlaceStatus === "unlocated" && <p>مواضع هذا الحدث غير مرسومة؛ لا تُعرض له علامة على الخريطة حتى لا يُخترع موضع.</p>}
+      {eventPlaceStatus === "none" && <p>لا موقع مرتبطًا مسجلًا لهذا الحدث؛ لا تُعرض له علامة على الخريطة.</p>}
       {eventMatch?.estimated && <p>مطابقة السنة تقريبية في التقويم الآخر.</p>}
       <EventDetails record={event} dataset={dataset}>
         {!!eventRoutes.length && <section><h3>المسارات المرتبطة</h3><RouteList routes={eventRoutes} onChoose={navigation.onChoose} /></section>}

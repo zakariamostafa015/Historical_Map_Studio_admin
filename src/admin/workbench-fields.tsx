@@ -57,8 +57,9 @@ export function MediaChoices({ dataset, value, onChange }: {
 type Relation = Pick<StudioRecord<"event-participants">, "id" | "role" | "citationIds">;
 
 const rolesByCollection = {
-  "event-participants": ["present-at-badr", "commander", "combatant", "travel-companion", "provisioning", "traveler", "narrator", "scribe"],
-  "event-locations": ["site", "departure", "destination", "attested-stop", "primary-site", "associated-site", "reported-site"],
+  "event-participants": ["participant", "leader", "subject", "support", "negotiator", "witness",
+    "present-at-badr", "commander", "combatant", "travel-companion", "provisioning", "traveler", "narrator", "scribe"],
+  "event-locations": ["site", "context", "origin", "stop", "departure", "destination", "attested-stop", "primary-site", "associated-site", "reported-site"],
   "person-locations": ["attested-presence", "arrival", "associated"],
 };
 

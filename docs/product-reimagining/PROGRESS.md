@@ -24,7 +24,7 @@ Sizing is relative planning effort. M covers an existing workflow, L spans multi
 | [UX-05 · Directory and biographies](phases/phase-05.md) | UX-04 accepted | L | [Owner accepted](ux-05/HANDOFF.md) · [V04 passed](ux-05/SANDBOX_RELEASE.md) | Owner confirmed acceptance on 30 Dec 2026. PR URL unavailable. |
 | [UX-06 · Genealogy](phases/phase-06.md) | UX-05 accepted | XL | Owner accepted · [local visualization evidence](../evidence/product-reimagining/UX-06/visual-fit/INDEX.md) | Owner accepted on 30 Dec 2026. PR URL unavailable. |
 | [UX-07 · Comparison](phases/phase-07.md) | UX-06 accepted | L | Complete · [handoff](ux-07/HANDOFF.md) · [positive V04 sandbox rehearsal](ux-07/SANDBOX_RELEASE.md) passed | Owner authorized entry and approved [Green Comparison 0.1](ux-07/VISUAL_REVIEW.md) on 30 Dec 2026; completion and push directed by the owner the same day. |
-| [UX-08 · Events and historical time](phases/phase-08.md) | UX-07 accepted | L | Planned · dataset consolidated first | Owner authorized UX-08–UX-14 execution and push on 30 Dec 2026; single-dataset consolidation precedes feature work. |
+| [UX-08 · Events and historical time](phases/phase-08.md) | UX-07 accepted | L | Complete · [handoff](ux-08/HANDOFF.md) · [V04 sandbox rehearsal](ux-08/SANDBOX_RELEASE.md) passed | Owner authorized UX-08–UX-14 execution and push on 30 Dec 2026; implemented in the approved Green direction without a per-phase visual gate. |
 | [UX-09 · Journeys and playback](phases/phase-09.md) | UX-08 accepted | XL | Planned | Neither recorded |
 | [UX-10 · Unified Studio workspace](phases/phase-10.md) | UX-09 accepted | L | Planned | Neither recorded |
 | [UX-11 · Review and recovery](phases/phase-11.md) | UX-10 accepted | XL | Planned | Neither recorded |
@@ -261,3 +261,13 @@ Antigravity ran the requested model as Gemini Helium High. Its advice informed t
 ## Vercel deployment blockers · 30 December 2026
 
 Owner-authorized deployment fixes. `stage:terrain` produced 78 files (3,723,320 bytes), each independently checked against the [Phase 01 manifest](../evidence/phase-01/tile-manifest.json). Vercel verification guidance informed the check of Node 26.x and npm 11.x. A clean `npm ci`, `npm run build`, `npm run typecheck`, all 123 tests and `npm run validate:data` passed. `npm run lint` reported the two existing archived UX-01 warnings. `next start` returned HTTP 200 for a versioned terrain tile and the offline worker. Chrome verified offline reopening with cached terrain and the published snapshot. See the [packaging procedure](../geospatial-pipeline.md). The owner handles Git and Vercel deployment. The hosted environment remains unverified.
+
+## UX-08 · 30 December 2026
+
+| Task | Result | Evidence | Checkpoint |
+| --- | --- | --- | --- |
+| Entry | Owner authorized UX-08–UX-14 execution, commit/push per phase and running/testing the cloned code; per-phase visual gates superseded, Green/manuscript direction applies. Single canonical dataset in `data/`. | [Authorization](APPROVALS.md#ux-08-scope-and-review-record) | T01 |
+| UX-08-T01 · Baseline | Before captures 1440×900/390×844; chronology assessed: 20 events to 40 AH, precision/calendar variety, 3 disputed, empty Hijri years, 7 events without mapped geometry, 3 cross-period directed links, no undated events. | [Research baseline](ux-08/RESEARCH_BASELINE.md) · [Receipt](../evidence/product-reimagining/UX-08/baseline.json) | T02/T03 |
+| UX-08-T02 · Visitor | Period cards with range/count, pre-year event list with participant summary and place status, discoverable undated group, explicit reversible outside-year choice, optional map focus / no false pin, converted-overlap row, Arabic role labels. | [Evidence index](../evidence/product-reimagining/UX-08/INDEX.md) | T04 |
+| UX-08-T03 · Studio | Inline broken-link rejection with correction preview from both ends, time-filter impact, reversed-range error, canonical role pickers, illustration/locator notes. Existing date/calendar/range/participant/location editing preserved. | [Browser receipt](../evidence/product-reimagining/UX-08/implementation.json) | T04 |
+| UX-08-T04 · V01–V04 | 131 tests, validate:data, lint, typecheck, build and six-viewport browser demonstration passed. Isolated V04 rehearsal: broken-link rejection, denied release, positive publish/readback, independent restores. | [Handoff](ux-08/HANDOFF.md) · [Sandbox release](ux-08/SANDBOX_RELEASE.md) | Phase complete; UX-09 next. |

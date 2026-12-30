@@ -1,0 +1,49 @@
+{
+  "origin": "http://127.0.0.1:4311",
+  "studioOrigin": "http://127.0.0.1:4312",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "errors": []
+    }
+  ],
+  "checks": {
+    "periodCardsAndList": true,
+    "arabicNumeralYearAndZeroRejection": true,
+    "undatedGroupDiscoverable": true,
+    "moveAndRestoreSelection": true,
+    "eventToMapFocus": true,
+    "noFalsePin": true,
+    "stayChoice": true,
+    "studioMissingTargetRejected": true,
+    "studioDuplicateRejected": true,
+    "studioCorrectionPreview": true,
+    "studioNoSaveWrites": true
+  }
+}

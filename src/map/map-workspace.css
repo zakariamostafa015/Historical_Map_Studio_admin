@@ -805,6 +805,10 @@ body:has(> #workspace > .map-sheet) > #workspace,
 .atlas-overlap-list button > span:last-child { min-inline-size: 0; display: grid; }
 .atlas-overlap-list small { color: var(--studio-text-muted, #52645a); white-space: normal; }
 .atlas-period-choices { display: flex; flex-wrap: wrap; gap: .35rem; min-inline-size: 0; }
+.atlas-period-card { display: grid; gap: .1rem; justify-items: start; min-block-size: 44px; text-align: start; flex: 1 1 42%; }
+.atlas-period-card small { color: var(--studio-text-muted, #52645a); font-size: .78rem; white-space: normal; }
+.map-event-time-choice { display: grid; gap: .4rem; padding-block: .5rem; border-block: 1px solid var(--color-rule, #e3dccd); }
+.map-event-time-choice .map-action { min-block-size: 44px; }
 .atlas-place-evidence { border-block-start: 1px solid var(--studio-border, #e3dccd); padding-block: .3rem; }
 .atlas-place-evidence summary { min-block-size: var(--studio-target); cursor: pointer; padding-block: .5rem; }
 .atlas-place-media { padding-block: .35rem; }

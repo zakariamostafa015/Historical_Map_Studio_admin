@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
-import { categoryNames, confidenceNames, historicalDateText } from "../domain/history-presentation";
+import { convertedOverlap } from "../domain/event-time";
+import { categoryNames, confidenceNames, historicalDateText, timelineYearText } from "../domain/history-presentation";
 import { parseNarrative, type NarrativeBlock } from "../domain/narrative";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
@@ -39,11 +40,16 @@ export function EventDetails({ record, dataset, children }: {
 }) {
   const rows = dataset.collections;
   const stopLinks = rows["route-stop-event-links"]?.filter(link => link.eventId === record.id && link.citationIds.length) ?? [];
+  const overlap = convertedOverlap(record.date);
   return <>
     <dl>
       <dt>الفئة</dt><dd>{Object.hasOwn(categoryNames, record.category) ? categoryNames[record.category] : record.category}</dd>
       <dt>تاريخ المصدر</dt><dd><bdi>{historicalDateText(record.date)}</bdi></dd>
       {record.date.originalText && <><dt>النص الأصلي</dt><dd dir="auto">{record.date.originalText}</dd></>}
+      {overlap && <><dt>التداخل في التقويم الآخر</dt><dd>
+        <bdi>{timelineYearText({ calendar: overlap.calendar, year: overlap.first })}</bdi>
+        {overlap.last !== overlap.first && <> – <bdi>{timelineYearText({ calendar: overlap.calendar, year: overlap.last })}</bdi></>}
+        {" "}(تحويل تقريبي؛ يبقى تاريخ المصدر كما ورد)</dd></>}
       <dt>درجة التوثيق</dt><dd>{confidenceNames[record.confidence]}</dd>
     </dl>
     <Claims label="استشهادات الحدث وتاريخه" ids={record.citationIds} dataset={dataset} />

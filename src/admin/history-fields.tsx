@@ -1,5 +1,7 @@
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
-import { categoryNames, historicalDateText } from "../domain/history-presentation";
+import { convertedOverlap, eventPeriods, historicalDateIssue, eventTimeIssueText } from "../domain/event-time";
+import { discoveryPeriods } from "../domain/historical-period";
+import { categoryNames, historicalDateText, timelineYearText } from "../domain/history-presentation";
 import { newRecordMetadata, unknownDate } from "./location-draft";
 import { locationOptions, RelatedRecordButton } from "./record-reference";
 import { EditorSection } from "./editor-section";
@@ -112,9 +114,28 @@ export function EventFields({ draft, dataset, onChange, onUpgrade }: {
       <ConfidenceField value={record.confidence} onChange={confidence => update({ confidence })} />
     </div>
     </EditorSection>
-    <EditorSection title="التاريخ التاريخي" fields="date citationIds" complete={historicalDateText(record.date)}>
+    <EditorSection title="التاريخ التاريخي" fields="date citationIds" complete={historicalDateText(record.date)}
+      missing={[historicalDateIssue(record.date) ? eventTimeIssueText[historicalDateIssue(record.date)!] : ""]}>
     <SourceDate label="تاريخ الحدث في المصدر" value={record.date} onChange={date => update({ date })} />
+    {(() => {
+      const issue = historicalDateIssue(record.date);
+      const periods = eventPeriods(record.date);
+      const overlap = convertedOverlap(record.date);
+      return <>
+        {issue && <p role="alert" className="admin-field-error" data-event-date-issue={issue}>{eventTimeIssueText[issue]}</p>}
+        <p className="admin-note" role="status">أثر مرشّح الزمن: {record.date.kind === "unknown"
+          ? "يظهر الحدث في مجموعة «سجلات غير مؤرخة» ولا يدخل لقطة سنة أو تدرّجًا تاريخيًا."
+          : <>يظهر في حقب {periods.length
+              ? periods.map(id => discoveryPeriods.find(period => period.id === id)?.label).join("، ")
+              : "لا حقبة من الحقب الست"}؛ في لقطة السنة يظهر في سنواته فقط، وفي التدرّج التاريخي يبقى ظاهرًا بعدها بوصفه سابقًا.
+            {overlap && <> التداخل التقريبي في التقويم الآخر: <bdi>{timelineYearText({ calendar: overlap.calendar, year: overlap.first })}</bdi>
+              {overlap.last !== overlap.first && <> – <bdi>{timelineYearText({ calendar: overlap.calendar, year: overlap.last })}</bdi></>}.</>}
+          </>}
+        </p>
+      </>;
+    })()}
     <ClaimChoices dataset={dataset} label="استشهادات الحدث وتاريخه" ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
+    <p className="admin-note">مواضع الاستشهاد (الصفحة أو القسم أو الرواية) تُحرَّر في سجل الاستشهاد نفسه وتظهر للزائر مع الرابط.</p>
     </EditorSection>
     <EditorSection title="المواقع وفترات الأقاليم" fields="regionIds" optional="ربط فترة إقليمية">
     <OptionsField collection="regions" label="فترات الأقاليم المرتبطة" options={periods} value={record.regionIds ?? []}
@@ -154,6 +175,7 @@ export function EventFields({ draft, dataset, onChange, onUpgrade }: {
         { id: "section-" + crypto.randomUUID(), body: { ar: "" }, citationIds: [] }] })}>إضافة قسم سرد</button>
     </fieldset>
     <MediaChoices dataset={dataset} value={record.mediaIds} onChange={mediaIds => update({ mediaIds })} />
+    <p className="admin-note">الصورة التوضيحية لا تظهر للزائر إلا بسجل وسائط موثّق الحقوق والإسناد؛ عند غيابها يبقى الحدث نصيًا بلا صورة مخترعة.</p>
     </EditorSection>
     <EditorSection title="المشاركون" fields="personId role"
       missing={participants.some(row => !row.personId || !row.role) ? ["اسم المشارك ودوره"] : []}

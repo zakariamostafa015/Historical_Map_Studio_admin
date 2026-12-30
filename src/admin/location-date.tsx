@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import type { DatePoint, HistoricalDate } from "../domain/data-values";
+import { eventTimeIssueText, historicalDateIssue } from "../domain/event-time";
 import { validHistoricalYear } from "../domain/historical-year";
 import { readDecimal, unknownDate } from "./location-draft";
 import { useEditorLinks } from "./editor-view";
@@ -110,6 +111,8 @@ export function LocationDateFields({ value, onChange, label, optional, field = "
         onChange={date => onChange({ ...value, date, estimatedOverlap: undefined })} />}
       {value?.kind === "range" && <>
         <p className="admin-note">يشمل النطاق بدايته ونهايته. يمكنك اختيار دقة مختلفة لكل طرف.</p>
+        {historicalDateIssue(value) === "reversed-range" &&
+          <p role="alert" className="admin-field-error" data-event-date-issue="reversed-range">{eventTimeIssueText["reversed-range"]}</p>}
         <DatePointFields label="بداية الفترة" field="start" draftKey={draftKey + "/start"} value={value.start} onChange={start => onChange({ ...value, start, estimatedOverlap: undefined })} />
         <DatePointFields label="نهاية الفترة" field="end" draftKey={draftKey + "/end"} value={value.end} onChange={end => onChange({ ...value, end, estimatedOverlap: undefined })} />
       </>}

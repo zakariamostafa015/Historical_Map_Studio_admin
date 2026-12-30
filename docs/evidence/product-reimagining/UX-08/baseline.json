@@ -1,0 +1,45 @@
+{
+  "origin": "http://127.0.0.1:4311",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "periodButtons": [
+        "كل الحقب",
+        "العهد المكي",
+        "العهد المدني",
+        "خلافة أبي بكر",
+        "خلافة عمر",
+        "خلافة عثمان",
+        "خلافة علي"
+      ],
+      "undatedVisible": 0,
+      "cardsBeforeYear": 0,
+      "year2CardsIncludeBadr": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "periodButtons": [
+        "كل الحقب",
+        "العهد المكي",
+        "العهد المدني",
+        "خلافة أبي بكر",
+        "خلافة عمر",
+        "خلافة عثمان",
+        "خلافة علي"
+      ],
+      "undatedVisible": 0,
+      "cardsBeforeYear": 0,
+      "year2CardsIncludeBadr": true,
+      "errors": []
+    }
+  ],
+  "checks": {
+    "periodCardsPlainLabels": true,
+    "undatedGroupAbsentOnCanonicalData": true,
+    "eventCardsRequireYear": true,
+    "arabicNumeralYearWorks": true
+  }
+}

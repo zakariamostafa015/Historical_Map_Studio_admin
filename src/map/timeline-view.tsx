@@ -92,21 +92,31 @@ export function TimelineControls({ calendar, year, bounds, projected, mode, face
   </>;
 }
 
-export function TimelineEventCards({ events, year, onChoose, hidden }: {
-  events: TimelineView["events"]; year: HistoricalYear; onChoose: (eventId: string) => void; hidden: boolean;
+export function TimelineEventCards({ events, year, onChoose, hidden, participantSummaryFor, placeStatusFor }: {
+  events: TimelineView["events"]; year?: HistoricalYear; onChoose: (eventId: string) => void; hidden: boolean;
+  participantSummaryFor?: (eventId: string) => string | undefined;
+  placeStatusFor?: (eventId: string) => "mapped" | "unlocated" | "none";
 }) {
   return <section className="map-location-details" aria-label="أحداث الخط الزمني" hidden={hidden}>
-    <h2>أحداث الخط الزمني <bdi>{timelineYearText(year)}</bdi></h2>
+    <h2>أحداث الخط الزمني{year && <> <bdi>{timelineYearText(year)}</bdi></>}</h2>
+    {!year && <p className="map-location-alt">قائمة الأحداث وفق الحقبة والفئة المختارتين. اختر سنة للقطة أو التدرّج التاريخي.</p>}
     {events.some(entry => entry.estimated) && <p>بعض تواريخ الأحداث تتداخل تقريبًا مع سنوات هذا التقويم.</p>}
     {events.length ? <ul className="map-history-list">
-      {events.map(({ record, time, estimated }) => <li key={record.id} className="map-timeline-card" data-timeline-time={time}>
-        <button type="button" className="map-action" onClick={() => onChoose(record.id)}>
-          <bdi>{record.title.ar}</bdi>
-        </button>
-        <p className="map-location-alt">{time === "current" ? "في السنة المختارة" : "من السنوات السابقة"} ·{" "}
-          <bdi>{historicalDateText(record.date)}</bdi>{estimated && " · تداخل تقريبي"}</p>
-        <p dir="auto">{record.summary.ar}</p>
-      </li>)}
+      {events.map(({ record, time, estimated }) => {
+        const participants = participantSummaryFor?.(record.id);
+        const placeStatus = placeStatusFor?.(record.id);
+        return <li key={record.id} className="map-timeline-card" data-timeline-time={time}>
+          <button type="button" className="map-action" onClick={() => onChoose(record.id)}>
+            <bdi>{record.title.ar}</bdi>
+          </button>
+          <p className="map-location-alt">{time === "current" ? "في السنة المختارة" : time === "earlier" ? "من السنوات السابقة" : "ضمن العرض الحالي"} ·{" "}
+            <bdi>{historicalDateText(record.date)}</bdi>{estimated && " · تداخل تقريبي"}
+            {placeStatus === "unlocated" && " · الموضع غير مرسوم على الخريطة"}
+            {placeStatus === "none" && " · لا موقع مرتبطًا مسجلًا"}</p>
+          {participants && <p className="map-location-alt">المشاركون: <bdi>{participants}</bdi></p>}
+          <p dir="auto">{record.summary.ar}</p>
+        </li>;
+      })}
     </ul> : <p>لا توجد أحداث مؤرخة تطابق العرض الحالي.</p>}
   </section>;
 }
