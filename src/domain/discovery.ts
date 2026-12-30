@@ -59,6 +59,7 @@ export function buildDiscoveryIndex({ dataset, scope, revision }: DiscoverySourc
   for (const row of rows.characters) {
     const dates = [row.profile?.birth?.date, row.profile?.death?.date].flatMap(date => date ? [date] : []);
     const person = add("character", "characters", row, row.name, "name", dates, row.aliases[0]?.ar);
+    addTerms(person, row.explorerId, { collection: "characters", id: row.id, field: "explorerId" });
     row.aliases.forEach((alias, index) => addTerms(person, alias, { collection: "characters", id: row.id, field: "aliases", index }, row.citationIds));
   }
   for (const row of rows.events) add("event", "events", row, row.title, "title", [row.date]);

@@ -1,0 +1,77 @@
+{
+  "node": "v26.13.1",
+  "browser": "151.0.7922.34",
+  "visitor": [
+    {
+      "size": "320x640",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": true,
+      "relatedEventBack": true
+    },
+    {
+      "size": "375x812",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": true,
+      "relatedEventBack": true
+    },
+    {
+      "size": "390x844",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": true,
+      "relatedEventBack": true
+    },
+    {
+      "size": "430x932",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": true,
+      "relatedEventBack": true
+    },
+    {
+      "size": "768x1024",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": true,
+      "relatedEventBack": true
+    },
+    {
+      "size": "1440x900",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": true,
+      "relatedEventBack": true
+    }
+  ],
+  "studio": [
+    {
+      "size": "390x844",
+      "matchedPassage": true,
+      "workingSavedPublished": true,
+      "missingEvidence": true
+    },
+    {
+      "size": "1440x900",
+      "matchedPassage": true,
+      "workingSavedPublished": true,
+      "missingEvidence": true
+    }
+  ],
+  "operations": [
+    "edit",
+    "review",
+    "review"
+  ],
+  "errors": [],
+  "baseline": {
+    "revision": 0,
+    "fingerprint": "06f8d2f5f3b7d9f6fe04ce0b88d5dd572ba6c788b505e14d409ba5ba3604133b"
+  },
+  "privateReview": {
+    "saved": 1,
+    "approvedRecordRevision": 50,
+    "releaseDisabled": true
+  }
+}

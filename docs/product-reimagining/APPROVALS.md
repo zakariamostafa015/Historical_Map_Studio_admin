@@ -60,6 +60,16 @@ Before PR handoff capture the implemented app again. Compare actual before/after
 | 29 December 2026 | Green Atlas 0.1 · public Atlas, search and period controls, overlap and place sheets, Studio location editor, map capture and snapshot preview | Owner explicitly approved Green Atlas 0.1 and authorized implementation through the manual UX-04 PR checkpoint. | [Visual review](ux-04/VISUAL_REVIEW.md) · [Screenshots](../evidence/product-reimagining/UX-04/INDEX.md) |
 | 29 December 2026 | UX-04 contracts and release | The implementation reuses the approved v7 contract. The isolated demo supports private drafts and review. The positive V04 sandbox rehearsal requires a scoped owner grant. | [Integration and manual handoff](ux-04/HANDOFF.md#review-status) |
 
+### UX-05 scope and review record
+
+| Date | Decision and version | Owner status | Evidence |
+| --- | --- | --- | --- |
+| 29 December 2026 | UX-04 acceptance and UX-05 entry | Owner confirmed UX-04 acceptance, authorized UX-05 and requested design input from `antigravity/gemini-helium`. PR URL unavailable. | [UX-04 handoff and remaining rehearsal evidence](ux-04/HANDOFF.md) · [UX-05 brief](phases/phase-05.md) |
+| 29 December 2026 | UX-05 Green Biographies 0.1 · Directory, sourced profile, evidence, Studio editing and scoped preview | Owner approved Green Biographies 0.1 and authorized implementation. | [Design and interaction packet](ux-05/VISUAL_REVIEW.md) · [Paired desktop and phone evidence](../evidence/product-reimagining/UX-05/INDEX.md) |
+| 29 December 2026 | UX-05 contract | The proposal uses the existing v1–v7 reader and v3+ structured biography fields. There is no contract approval request. | [Contract review](ux-05/VISUAL_REVIEW.md#contract-and-verification-decisions) |
+| 30 December 2026 | UX-05 sandbox release | Owner authorized disposable publication, readback, both restores and fresh reruns needed to complete V04. | [Scoped grant and run record](ux-05/SANDBOX_RELEASE.md) |
+| 29 December 2026 | UX-05 live release | No owner decision recorded. | [Live release rule](#disposable-editorial-rehearsal) |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

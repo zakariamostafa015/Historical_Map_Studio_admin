@@ -942,6 +942,12 @@ function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; is
   const curationVisible = activeWorkspace === "map" && mapTool === "curation" && mapToolsOpen;
   const mapVisible = !curationVisible && (!compact || activeWorkspace === "map" && !mapToolsOpen);
   const paneSize = panels.sizes(browserVisible, inspectorVisible);
+  function expandRecordEditor() {
+    editorWidthBeforeExpansion.current ??= paneSize.inspector.value;
+    const expanded = panels.sizes(false, true).inspector;
+    expanded.change(expanded.max);
+    setBrowserOpen(false);
+  }
   const columns = [
     browserVisible && paneSize.browser.value + "px 1.5rem",
     inspectorVisible && paneSize.inspector.value + "px 1.5rem",
@@ -1154,10 +1160,7 @@ function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; is
           }}>
             {triple && browserVisible && recordInspector && <button type="button" className="admin-button"
               onClick={() => {
-                editorWidthBeforeExpansion.current = paneSize.inspector.value;
-                const expanded = panels.sizes(false, true).inspector;
-                expanded.change(expanded.max);
-                setBrowserOpen(false);
+                expandRecordEditor();
                 focusPanel("admin-inspector-title");
               }}>توسيع المحرر</button>}
             {returnLink && activeEditor?.key === returnLink.child &&
@@ -1219,6 +1222,7 @@ function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; is
                 <WorkbenchEditor key={activeEditor.key} edit={workbench} base={activeEditor.base}
                   dataset={dataset} published={state.published?.dataset} state={state} onEdit={edit => editors.update("workbench", edit)}
                   onUpgrade={() => openReviewTool("exports")}
+                  onExpandPreview={compact ? undefined : expandRecordEditor}
                   favorite={!!active && preferences.favorites.includes(active.key)}
                   onFavorite={active ? () => toggleFavorite(active.key) : undefined}
                   onReview={id => finishEditor(id ? entityKey(workbench.target.collection, id) : null)} />

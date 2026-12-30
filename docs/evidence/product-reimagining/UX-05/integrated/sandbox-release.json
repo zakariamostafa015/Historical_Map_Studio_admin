@@ -1,0 +1,284 @@
+{
+  "runId": "ux05v044e724601",
+  "node": "v26.13.1",
+  "origin": "http://127.0.0.1:4235",
+  "target": "abu-bakr-al-siddiq",
+  "passage": "saqifa-passage",
+  "locator": {
+    "kind": "page",
+    "value": "ج ٣، ص ٢١٩–٢٢٠"
+  },
+  "inputs": {
+    "atlas": "c9f61d9f112117986a689310d4ec34fb49c5184eea07591e3fc47bb9c6198703",
+    "biographies": "8aa6f2e7f316ddaf335f14b4684570de0bcb12133c838a0ef874959c69a0abe3",
+    "prepared": "06f8d2f5f3b7d9f6fe04ce0b88d5dd572ba6c788b505e14d409ba5ba3604133b"
+  },
+  "isolation": {
+    "initialStoreEmpty": true,
+    "unexpectedDestinationRejected": true,
+    "parentWriteDenied": true,
+    "fixtureWriteDenied": true,
+    "siblingReadDenied": true,
+    "writerClosedAfterSequence": true,
+    "windowsAppContainer": true,
+    "capabilities": 0,
+    "inheritedHandle": "anonymous diagnostics pipe only",
+    "profileRemoved": true
+  },
+  "transitions": [
+    {
+      "label": "starting snapshot",
+      "workspaceRevision": 0,
+      "draftRevision": 0,
+      "publicationRevision": 0,
+      "draftHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "draftContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "draftRecordRevision": 49,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": true,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "save without citation",
+      "workspaceRevision": 1,
+      "draftRevision": 1,
+      "publicationRevision": 0,
+      "draftHash": "f415dd7bced9b67119ea2bd7087c03026953d1eec23cd88e01e59f37151b8d43",
+      "draftContentHash": "1fd45b620716e02376bc6fba28a44aad2c572005331a731f114de80d44930831",
+      "draftRecordRevision": 50,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": false,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "submit incomplete draft",
+      "workspaceRevision": 2,
+      "draftRevision": 1,
+      "publicationRevision": 0,
+      "draftHash": "f415dd7bced9b67119ea2bd7087c03026953d1eec23cd88e01e59f37151b8d43",
+      "draftContentHash": "1fd45b620716e02376bc6fba28a44aad2c572005331a731f114de80d44930831",
+      "draftRecordRevision": 50,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": false,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "deny approval without exact evidence",
+      "workspaceRevision": 2,
+      "draftRevision": 1,
+      "publicationRevision": 0,
+      "draftHash": "f415dd7bced9b67119ea2bd7087c03026953d1eec23cd88e01e59f37151b8d43",
+      "draftContentHash": "1fd45b620716e02376bc6fba28a44aad2c572005331a731f114de80d44930831",
+      "draftRecordRevision": 50,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": false,
+      "readerHasExactCitation": true,
+      "refusal": "invalid_review_evidence"
+    },
+    {
+      "label": "reject incomplete revision",
+      "workspaceRevision": 3,
+      "draftRevision": 1,
+      "publicationRevision": 0,
+      "draftHash": "f415dd7bced9b67119ea2bd7087c03026953d1eec23cd88e01e59f37151b8d43",
+      "draftContentHash": "1fd45b620716e02376bc6fba28a44aad2c572005331a731f114de80d44930831",
+      "draftRecordRevision": 50,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": false,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "restore citation and save formatting change",
+      "workspaceRevision": 4,
+      "draftRevision": 4,
+      "publicationRevision": 0,
+      "draftHash": "f4d30a1ad19dff6a126506f03f08b17c4a6c4e39130255a9902a411da899257d",
+      "draftContentHash": "17af655e4badf16a5eeed299f2c7d292176757c83d8deaab3096f450a2ea97c2",
+      "draftRecordRevision": 51,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": true,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "deny publication before approval",
+      "workspaceRevision": 4,
+      "draftRevision": 4,
+      "publicationRevision": 0,
+      "draftHash": "f4d30a1ad19dff6a126506f03f08b17c4a6c4e39130255a9902a411da899257d",
+      "draftContentHash": "17af655e4badf16a5eeed299f2c7d292176757c83d8deaab3096f450a2ea97c2",
+      "draftRecordRevision": 51,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": true,
+      "readerHasExactCitation": true,
+      "refusal": "unapproved_publication"
+    },
+    {
+      "label": "submit corrected draft",
+      "workspaceRevision": 5,
+      "draftRevision": 4,
+      "publicationRevision": 0,
+      "draftHash": "f4d30a1ad19dff6a126506f03f08b17c4a6c4e39130255a9902a411da899257d",
+      "draftContentHash": "17af655e4badf16a5eeed299f2c7d292176757c83d8deaab3096f450a2ea97c2",
+      "draftRecordRevision": 51,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": true,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "approve exact corrected revision",
+      "workspaceRevision": 6,
+      "draftRevision": 4,
+      "publicationRevision": 0,
+      "draftHash": "f4d30a1ad19dff6a126506f03f08b17c4a6c4e39130255a9902a411da899257d",
+      "draftContentHash": "17af655e4badf16a5eeed299f2c7d292176757c83d8deaab3096f450a2ea97c2",
+      "draftRecordRevision": 51,
+      "readerHash": "ec15a7d37eadb212e3b2ef9dfd0bc5b94d20f20aa26f9aac7e3fe9602dcab7b0",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 49,
+      "draftHasExactCitation": true,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "publish approved sandbox revision",
+      "workspaceRevision": 7,
+      "draftRevision": 4,
+      "publicationRevision": 7,
+      "draftHash": "f4d30a1ad19dff6a126506f03f08b17c4a6c4e39130255a9902a411da899257d",
+      "draftContentHash": "17af655e4badf16a5eeed299f2c7d292176757c83d8deaab3096f450a2ea97c2",
+      "draftRecordRevision": 51,
+      "readerHash": "f4d30a1ad19dff6a126506f03f08b17c4a6c4e39130255a9902a411da899257d",
+      "readerContentHash": "17af655e4badf16a5eeed299f2c7d292176757c83d8deaab3096f450a2ea97c2",
+      "readerRecordRevision": 51,
+      "draftHasExactCitation": true,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "restore publication from revision 0",
+      "workspaceRevision": 8,
+      "draftRevision": 4,
+      "publicationRevision": 8,
+      "draftHash": "f4d30a1ad19dff6a126506f03f08b17c4a6c4e39130255a9902a411da899257d",
+      "draftContentHash": "17af655e4badf16a5eeed299f2c7d292176757c83d8deaab3096f450a2ea97c2",
+      "draftRecordRevision": 51,
+      "readerHash": "8dbdcfc7e5a6d72432e5bb9120af691527090b21b4b8d8eb109938919db18358",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 52,
+      "draftHasExactCitation": true,
+      "readerHasExactCitation": true
+    },
+    {
+      "label": "restore draft from revision 0",
+      "workspaceRevision": 9,
+      "draftRevision": 9,
+      "publicationRevision": 8,
+      "draftHash": "04b27d0ed107d5c8b016bfad0c9e82f32fc1896f42dce52ee24ed0fb7286c945",
+      "draftContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "draftRecordRevision": 52,
+      "readerHash": "8dbdcfc7e5a6d72432e5bb9120af691527090b21b4b8d8eb109938919db18358",
+      "readerContentHash": "5259ee280b0f21fdb4070c5131b31451ba362991543c659eba5aa51e06a25d13",
+      "readerRecordRevision": 52,
+      "draftHasExactCitation": true,
+      "readerHasExactCitation": true
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "operation": "edit",
+      "at": "2026-12-30T08:15:11.776Z",
+      "draftRevision": 1,
+      "publishedRevision": 0,
+      "changedRecords": 1
+    },
+    {
+      "revision": 2,
+      "operation": "review",
+      "at": "2026-12-30T08:15:11.867Z",
+      "draftRevision": 1,
+      "publishedRevision": 0,
+      "changedRecords": 1
+    },
+    {
+      "revision": 3,
+      "operation": "review",
+      "at": "2026-12-30T08:15:11.975Z",
+      "draftRevision": 1,
+      "publishedRevision": 0,
+      "changedRecords": 1
+    },
+    {
+      "revision": 4,
+      "operation": "edit",
+      "at": "2026-12-30T08:15:12.036Z",
+      "draftRevision": 4,
+      "publishedRevision": 0,
+      "changedRecords": 1
+    },
+    {
+      "revision": 5,
+      "operation": "review",
+      "at": "2026-12-30T08:15:12.157Z",
+      "draftRevision": 4,
+      "publishedRevision": 0,
+      "changedRecords": 1
+    },
+    {
+      "revision": 6,
+      "operation": "review",
+      "at": "2026-12-30T08:15:12.219Z",
+      "draftRevision": 4,
+      "publishedRevision": 0,
+      "changedRecords": 1
+    },
+    {
+      "revision": 7,
+      "operation": "publish",
+      "at": "2026-12-30T08:15:12.281Z",
+      "draftRevision": 4,
+      "publishedRevision": 7,
+      "changedRecords": 1,
+      "workbenchPublication": true,
+      "editorialPublication": true
+    },
+    {
+      "revision": 8,
+      "operation": "rollback-publication",
+      "at": "2026-12-30T08:15:12.343Z",
+      "draftRevision": 4,
+      "publishedRevision": 8,
+      "changedRecords": 1
+    },
+    {
+      "revision": 9,
+      "operation": "rollback",
+      "at": "2026-12-30T08:15:12.431Z",
+      "draftRevision": 9,
+      "publishedRevision": 8,
+      "changedRecords": 1
+    }
+  ],
+  "recovery": {
+    "publicationOtherHeadByteIdentical": true,
+    "draftOtherHeadByteIdentical": true,
+    "bothContentsMatchStartingSnapshot": true,
+    "committedGenerations": 9,
+    "activePointer": true,
+    "lockReleased": true
+  }
+}

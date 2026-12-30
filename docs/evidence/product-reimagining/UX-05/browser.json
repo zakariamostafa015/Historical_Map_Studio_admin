@@ -1,0 +1,319 @@
+{
+  "node": "v26.13.1",
+  "playwright": "1.63.0",
+  "browser": "151.0.7922.34",
+  "publicRevision": 0,
+  "datasetVersion": 1,
+  "people": 4,
+  "baseline": [
+    {
+      "size": "1440x900",
+      "directory": {
+        "direction": "rtl",
+        "width": 1440,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 1440,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "biography": "absent from v1 fixture",
+      "actions": "GET only"
+    },
+    {
+      "size": "390x844",
+      "directory": {
+        "direction": "rtl",
+        "width": 390,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 390,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "biography": "absent from v1 fixture",
+      "actions": "GET only"
+    },
+    {
+      "size": "320x640",
+      "directory": {
+        "direction": "rtl",
+        "width": 320,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 320,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "biography": "absent from v1 fixture",
+      "actions": "GET only"
+    },
+    {
+      "size": "375x812",
+      "directory": {
+        "direction": "rtl",
+        "width": 375,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 375,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "biography": "absent from v1 fixture",
+      "actions": "GET only"
+    },
+    {
+      "size": "430x932",
+      "directory": {
+        "direction": "rtl",
+        "width": 430,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 430,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "biography": "absent from v1 fixture",
+      "actions": "GET only"
+    },
+    {
+      "size": "768x1024",
+      "directory": {
+        "direction": "rtl",
+        "width": 768,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 768,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "biography": "absent from v1 fixture",
+      "actions": "GET only"
+    }
+  ],
+  "proposal": [
+    {
+      "size": "1440x900",
+      "input": "mouse and keyboard",
+      "directory": {
+        "direction": "rtl",
+        "width": 1440,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 1440,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "evidence": {
+        "direction": "rtl",
+        "width": 1440,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "editor": {
+        "direction": "rtl",
+        "width": 1440,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "alias": true,
+      "evidenceFocusReturn": true,
+      "eventReturn": true,
+      "unpublishedBlocker": true,
+      "publishedScopeUnaffected": true,
+      "savedScopeAndCancel": true
+    },
+    {
+      "size": "390x844",
+      "input": "touch emulation",
+      "directory": {
+        "direction": "rtl",
+        "width": 390,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 390,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "evidence": {
+        "direction": "rtl",
+        "width": 390,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "editor": {
+        "direction": "rtl",
+        "width": 390,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "alias": true,
+      "evidenceFocusReturn": true,
+      "eventReturn": true,
+      "unpublishedBlocker": true,
+      "publishedScopeUnaffected": true,
+      "savedScopeAndCancel": true
+    },
+    {
+      "size": "320x640",
+      "input": "touch emulation",
+      "directory": {
+        "direction": "rtl",
+        "width": 320,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 320,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "evidence": {
+        "direction": "rtl",
+        "width": 320,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "editor": {
+        "direction": "rtl",
+        "width": 320,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "alias": true,
+      "evidenceFocusReturn": true,
+      "eventReturn": true,
+      "unpublishedBlocker": true,
+      "publishedScopeUnaffected": true,
+      "savedScopeAndCancel": true
+    },
+    {
+      "size": "375x812",
+      "input": "touch emulation",
+      "directory": {
+        "direction": "rtl",
+        "width": 375,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 375,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "evidence": {
+        "direction": "rtl",
+        "width": 375,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "editor": {
+        "direction": "rtl",
+        "width": 375,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "alias": true,
+      "evidenceFocusReturn": true,
+      "eventReturn": true,
+      "unpublishedBlocker": true,
+      "publishedScopeUnaffected": true,
+      "savedScopeAndCancel": true
+    },
+    {
+      "size": "430x932",
+      "input": "touch emulation",
+      "directory": {
+        "direction": "rtl",
+        "width": 430,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 430,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "evidence": {
+        "direction": "rtl",
+        "width": 430,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "editor": {
+        "direction": "rtl",
+        "width": 430,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "alias": true,
+      "evidenceFocusReturn": true,
+      "eventReturn": true,
+      "unpublishedBlocker": true,
+      "publishedScopeUnaffected": true,
+      "savedScopeAndCancel": true
+    },
+    {
+      "size": "768x1024",
+      "input": "mouse and keyboard",
+      "directory": {
+        "direction": "rtl",
+        "width": 768,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "profile": {
+        "direction": "rtl",
+        "width": 768,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "evidence": {
+        "direction": "rtl",
+        "width": 768,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "editor": {
+        "direction": "rtl",
+        "width": 768,
+        "overflow": 0,
+        "reducedMotion": true
+      },
+      "alias": true,
+      "evidenceFocusReturn": true,
+      "eventReturn": true,
+      "unpublishedBlocker": true,
+      "publishedScopeUnaffected": true,
+      "savedScopeAndCancel": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,114 @@
+{
+  "people": [
+    {
+      "id": "abu-bakr-al-siddiq",
+      "aliases": [{ "ar": "عتيق" }],
+      "citationIds": ["ux05-abu-bakr-identity"],
+      "profile": {
+        "death": {
+          "date": { "kind": "point", "calendar": "hijri", "date": { "precision": "year", "year": 13 }, "originalText": "سنة ثلاث عشرة من الهجرة", "certainty": "stated" },
+          "citationIds": ["ux05-abu-bakr-death"]
+        },
+        "biography": {
+          "ar": [
+            { "id": "hijrah-heading", "kind": "heading", "level": 1, "content": [{ "kind": "text", "text": "رفيق الهجرة" }] },
+            { "id": "hijrah-passage", "kind": "paragraph", "content": [
+              { "kind": "text", "text": "في الخبر الذي أورده ابن هشام عن عائشة، طلب أبو بكر صحبة النبي ﷺ عندما أُذن له بالخروج. وتذكر الرواية راحلتين أعدّهما أبو بكر والاستعانة بدليل للرحلة. وفي الخبر التالي يرد اسم أبي بكر في خبر الغار." },
+              { "kind": "citation", "citationIds": ["ux05-abu-bakr-hijrah"] }
+            ] },
+            { "id": "saqifa-heading", "kind": "heading", "level": 1, "content": [{ "kind": "text", "text": "اجتماع سقيفة بني ساعدة" }] },
+            { "id": "saqifa-passage", "kind": "paragraph", "content": [
+              { "kind": "text", "text": "يورد الطبري في أخبار سنة إحدى عشرة أن الأنصار اجتمعوا في سقيفة بني ساعدة. وفي رواية عبد الله بن عبد الرحمن الأنصاري، أبلغ عمر أبا بكر بالاجتماع، فتوجّها إليه ولقيا أبا عبيدة في الطريق. وترد مشاركة أبي بكر في الحديث في الرواية نفسها. يخص هذا الموضع خبر الوصول إلى الاجتماع والكلام فيه." },
+              { "kind": "citation", "citationIds": ["ux05-abu-bakr-saqifa"] }
+            ] },
+            { "id": "yamama-heading", "kind": "heading", "level": 1, "content": [{ "kind": "text", "text": "توجيهات إلى اليمامة" }] },
+            { "id": "yamama-passage", "kind": "paragraph", "content": [
+              { "kind": "text", "text": "ينقل الطبري إرسال أبي بكر عكرمة إلى اليمامة وتوجيه شرحبيل. وفي مطلع الفصل يورد روايات مختلفة في سنة بعض الوقائع. يذكر هذا الخبر دور أبي بكر في التوجيه." },
+              { "kind": "citation", "citationIds": ["ux05-abu-bakr-yamama"] }
+            ] }
+          ],
+          "en": [
+            { "id": "hijrah-passage-en", "kind": "paragraph", "content": [
+              { "kind": "text", "text": "In an account from Aisha related by Ibn Hisham, Abu Bakr asks to accompany the Prophet on the migration. The account mentions two mounts he prepared and the hiring of a guide." },
+              { "kind": "citation", "citationIds": ["ux05-abu-bakr-hijrah"] }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "id": "asma-bint-abi-bakr",
+      "aliases": [],
+      "citationIds": [],
+      "profile": {
+        "biography": {
+          "ar": [
+            { "id": "provisions-heading", "kind": "heading", "level": 1, "content": [{ "kind": "text", "text": "الزاد عند المغادرة" }] },
+            { "id": "provisions-passage", "kind": "paragraph", "content": [
+              { "kind": "text", "text": "يذكر ابن هشام أن أسماء بنت أبي بكر أحضرت الزاد واستعملت نطاقها لتعليقه عند الرحيل. ويرد في الخبر اسم ذات النطاق، وينقل ابن هشام أيضًا صيغة ذات النطاقين." },
+              { "kind": "citation", "citationIds": ["sira-asma"] }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "id": "saad-ibn-ubada",
+      "aliases": [],
+      "citationIds": [],
+      "profile": {
+        "biography": {
+          "ar": [
+            { "id": "saad-saqifa-heading", "kind": "heading", "level": 1, "content": [{ "kind": "text", "text": "ذكر سعد في خبر السقيفة" }] },
+            { "id": "saad-saqifa-passage", "kind": "paragraph", "content": [
+              { "kind": "text", "text": "يورد الطبري أن الأنصار اجتمعوا في سقيفة بني ساعدة، وأن فريقًا منهم أراد تولية سعد بن عبادة. ويذكر الخبر أنه حضر الاجتماع وهو مريض." },
+              { "kind": "citation", "citationIds": ["tabari-saqifa"] }
+            ] }
+          ]
+        }
+      }
+    }
+  ],
+  "citations": [
+    {
+      "id": "ux05-abu-bakr-identity", "schemaVersion": 1, "revision": 1, "editorialStatus": "draft",
+      "createdAt": "2026-12-29T00:00:00.000Z", "updatedAt": "2026-12-29T00:00:00.000Z",
+      "sourceId": "tabari-ibrahim-1967",
+      "claim": { "ar": "يورد الطبري اسمي عبد الله وعتيق في أخبار اسم أبي بكر، مع اختلاف الروايات في تفسير التسمية." },
+      "locator": { "kind": "page", "value": "ج ٣، ص ٤٢٤–٤٢٥" },
+      "url": "https://hadits.net/ar/sirah/books/al-tabari/1697-1"
+    },
+    {
+      "id": "ux05-abu-bakr-death", "schemaVersion": 1, "revision": 1, "editorialStatus": "draft",
+      "createdAt": "2026-12-29T00:00:00.000Z", "updatedAt": "2026-12-29T00:00:00.000Z",
+      "sourceId": "tabari-ibrahim-1967",
+      "claim": { "ar": "يضع الخبر وفاة أبي بكر في سنة ثلاث عشرة للهجرة." },
+      "locator": { "kind": "page", "value": "ج ٣، ص ٤٢٠" },
+      "url": "https://hadits.net/ar/sirah/books/al-tabari/1692"
+    },
+    {
+      "id": "ux05-abu-bakr-hijrah", "schemaVersion": 1, "revision": 1, "editorialStatus": "draft",
+      "createdAt": "2026-12-29T00:00:00.000Z", "updatedAt": "2026-12-29T00:00:00.000Z",
+      "sourceId": "ibn-hisham-saqqa-1955",
+      "claim": { "ar": "تذكر رواية الهجرة طلب أبي بكر الصحبة، وراحلتين أعدّهما، والاستعانة بدليل، ثم صحبته في الغار." },
+      "locator": { "kind": "page", "value": "ج ١، ص ٤٨٥–٤٨٦" },
+      "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+    },
+    {
+      "id": "ux05-abu-bakr-saqifa", "schemaVersion": 1, "revision": 1, "editorialStatus": "draft",
+      "createdAt": "2026-12-29T00:00:00.000Z", "updatedAt": "2026-12-29T00:00:00.000Z",
+      "sourceId": "tabari-ibrahim-1967",
+      "claim": { "ar": "يروي الطبري وصول أبي بكر وعمر وأبي عبيدة إلى اجتماع السقيفة، ويورد حديث أبي بكر فيه." },
+      "locator": { "kind": "page", "value": "ج ٣، ص ٢١٩–٢٢٠" },
+      "url": "https://hadits.net/ar/sirah/books/al-tabari/1492"
+    },
+    {
+      "id": "ux05-abu-bakr-yamama", "schemaVersion": 1, "revision": 1, "editorialStatus": "draft",
+      "createdAt": "2026-12-29T00:00:00.000Z", "updatedAt": "2026-12-29T00:00:00.000Z",
+      "sourceId": "tabari-ibrahim-1967",
+      "claim": { "ar": "ينقل الخبر إرسال عكرمة إلى اليمامة وتوجيه شرحبيل. ويورد الفصل روايات مختلفة في سنة بعض الوقائع." },
+      "locator": { "kind": "page", "value": "ج ٣، ص ٣١٣–٣١٥" },
+      "url": "https://hadits.net/ar/sirah/books/al-tabari/1586"
+    }
+  ]
+}

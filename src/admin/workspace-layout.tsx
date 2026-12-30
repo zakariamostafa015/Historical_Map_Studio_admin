@@ -20,7 +20,8 @@ export function useCompactAdmin() {
 
 function revealPanelFocus(event: FocusEvent<HTMLDivElement>) {
   const { currentTarget: body, target } = event;
-  if (!(target instanceof HTMLElement) || target.closest(".admin-primary-actions") || "restoringEditor" in body.dataset) return;
+  if (!(target instanceof HTMLElement) || target.closest(".admin-primary-actions") ||
+      target.matches("[data-biography-selected]") || "restoringEditor" in body.dataset) return;
 
   const stickyActions = body.querySelector<HTMLElement>(".admin-primary-actions");
   if (!stickyActions) return;

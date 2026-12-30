@@ -1,8 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 import { categoryNames, confidenceNames, historicalDateText } from "../domain/history-presentation";
-import { parseNarrative, safeWebLink, type NarrativeBlock } from "../domain/narrative";
+import { parseNarrative, type NarrativeBlock } from "../domain/narrative";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
+import { MediaDetails } from "../shared/media-details";
 
 type Event = StudioRecord<"events">;
 
@@ -11,21 +12,6 @@ export function Claims({ label, ids, dataset }: { label: string; ids?: string[];
     <summary>{label} ({ids?.length ?? 0})</summary>
     <HistoricalEvidence ids={ids ?? []} dataset={dataset} />
   </details>;
-}
-
-export function MediaDetails({ ids, dataset }: { ids?: string[]; dataset: StudioDataset }) {
-  const media = dataset.collections.media.filter(row => ids?.includes(row.id));
-  if (!media.length) return null;
-  return <section>
-    <h3>الوسائط</h3>
-    <ul>{media.map(row => {
-      const url = row.allowPublicLink ? safeWebLink(row.url) : undefined;
-      return <li key={row.id}>
-        {url ? <a href={url} rel="noreferrer" target="_blank"><bdi>{row.title.ar}</bdi></a> : <bdi>{row.title.ar}</bdi>}
-        <p dir="auto">{row.attribution} · {row.rights} · {row.restrictions}</p>
-      </li>;
-    })}</ul>
-  </section>;
 }
 
 function RichText({ value }: { value: string }) {

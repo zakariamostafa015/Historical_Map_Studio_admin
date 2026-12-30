@@ -4,15 +4,16 @@ import { projectCharacter } from "../domain/character-profile";
 import { personClaims } from "../domain/genealogy";
 import { relatedEvents, type HistoryLinks } from "../domain/history-links";
 import { historicalDateText } from "../domain/history-presentation";
-import { CharacterProfileView } from "../shared/character-profile";
+import { CharacterIdentity, CharacterProfileView } from "../shared/character-profile";
 import type { ComparisonLink } from "../shared/character-comparison";
 import type { StudioDataset, StudioRecord } from "../domain/studio-data";
-import { EventDetails, MediaDetails } from "../map/event-details";
+import { EventDetails } from "../map/event-details";
 import type { TimelineView } from "../domain/timeline";
 import { EventHistoryConnections, PlaceHistoryList, type HistoryPeriod, type HistoryRecordLink } from "../shared/event-place-history";
 import { RouteDetails, RouteDirectory, RouteList } from "./route-browser";
 import { normalizePlaceName } from "../services/places/search";
 import { loadComparisonPanel, loadFamilyPanel } from "./load-public-panels";
+export { CharacterDirectory } from "./character-directory";
 
 type Event = StudioRecord<"events">;
 type Character = StudioRecord<"characters">;
@@ -107,16 +108,18 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
   const routeMatch = route && timeline.routes.find(entry => entry.record.id === route.id);
   const routeInView = !!routeMatch || (!period.year && timeline.undatedRoutes.some(entry => entry.record.id === route?.id));
   const viewName = selection.comparison ? "مقارنة الشخصيات" : selection.family ? "شجرة القرابة" : names[selection.collection];
+  const readingProfile = profile && !selection.family && !selection.comparison;
   return <section className="map-location-details" aria-label={viewName}>
     <div className="map-location-actions">
-      <h2 tabIndex={-1} ref={heading} dir="auto">
+      {!readingProfile && <h2 tabIndex={-1} ref={heading} dir="auto">
         {character && <span className="map-character-color" style={{ backgroundColor: character.color }} aria-hidden="true" />}
         {selection.family ? "شجرة القرابة" + (title ? " · " + title.ar : "") : title?.ar ?? viewName}
-      </h2>
+      </h2>}
+      {onBack && <button type="button" className="map-action" onClick={onBack}>رجوع إلى السجل السابق</button>}
       <button type="button" className="map-action" onClick={onClose}>إغلاق {viewName}</button>
     </div>
-    {title?.en && <p lang="en" dir="ltr" className="map-location-alt">{title.en}</p>}
-    {onBack && <button type="button" className="map-action" onClick={onBack}>رجوع إلى السجل السابق</button>}
+    {readingProfile ? <CharacterIdentity person={profile.person} heading={heading} />
+      : title?.en && <p lang="en" dir="ltr" className="map-location-alt">{title.en}</p>}
     {character && <button type="button" className="map-action" data-comparison-opener={selection.family ? "family" : "profile"}
       onClick={() => onCompare(character.id)}>قارن هذه الشخصية</button>}
     {comparison && <div hidden={!selection.comparison} data-comparison-revision={comparison.revision}>
@@ -140,13 +143,11 @@ export function HistoryPanel({ selection, dataset, links, navigation, heading, o
         <EventHistoryConnections event={event} dataset={dataset} links={links} period={period} link={historyRecordLink(navigation)} />
       </EventDetails>
     </>
-      : profile ? <>
+      : profile ?
         <CharacterProfileView key={profile.person.id} profile={profile} dataset={dataset}
           onFamily={personClaims(dataset, profile.person.id).length ? () => navigation.onChoose({ collection: "characters", id: profile.person.id, family: true }) : undefined}
           onNavigate={(collection, id) =>
           collection === "locations" ? navigation.onPlace(id) : navigation.onChoose({ collection, id })} />
-        <MediaDetails ids={profile.person.mediaIds} dataset={dataset} />
-      </>
         : route ? <RouteDetails route={route} dataset={dataset} inView={routeInView} estimated={routeMatch?.estimated}
           navigation={navigation} onFocus={onFocusRoute} />
           : selection.collection === "routes" ? <RouteDirectory dataset={dataset} timeline={timeline} hasYear={!!period.year}

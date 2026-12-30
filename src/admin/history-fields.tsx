@@ -4,6 +4,7 @@ import { newRecordMetadata, unknownDate } from "./location-draft";
 import { locationOptions, RelatedRecordButton } from "./record-reference";
 import { EditorSection } from "./editor-section";
 import { BiographyEditor } from "./biography-editor";
+import type { BiographyPassage } from "../shared/character-profile";
 import { FamilyClaimFields } from "./family-claim-fields";
 import { EventRelationFields } from "./event-relation-fields";
 import type { RelationshipClaim } from "../domain/genealogy";
@@ -18,8 +19,9 @@ export type EventDraft = { collection: "events"; record: EventRecord;
   participants: StudioRecord<"event-participants">[]; locations: StudioRecord<"event-locations">[];
   related: StudioRecord<"event-relations">[] };
 
-export function CharacterFields({ draft, dataset, onChange, onUpgrade }: {
+export function CharacterFields({ draft, dataset, onChange, onUpgrade, onPreview }: {
   draft: CharacterDraft; dataset: StudioDataset; onChange: (draft: CharacterDraft) => void; onUpgrade: () => void;
+  onPreview: (passage: BiographyPassage, opener: HTMLButtonElement) => void;
 }) {
   const { record, associations } = draft;
   const update = (values: Partial<Character>) => onChange({ ...draft, record: { ...record, ...values } });
@@ -41,7 +43,7 @@ export function CharacterFields({ draft, dataset, onChange, onUpgrade }: {
     <ClaimChoices dataset={dataset} label="استشهادات هوية الشخصية" ids={record.citationIds} onChange={citationIds => update({ citationIds })} />
     </EditorSection>
     <EditorSection title="الملف والسيرة المنسّقة" fields="profile" optional="السيرة وتاريخا الميلاد والوفاة">
-      {dataset.schemaVersion >= 3 ? <BiographyEditor profile={record.profile} dataset={dataset} onChange={profile => update({ profile })} />
+      {dataset.schemaVersion >= 3 ? <BiographyEditor profile={record.profile} dataset={dataset} onPreview={onPreview} onChange={profile => update({ profile })} />
         : <><p className="admin-note">رقِّ المسودة إلى الإصدار 3 لتحرير السيرة المنسّقة وتاريخي الميلاد والوفاة.</p>
           <button type="button" className="admin-button" onClick={onUpgrade}>فتح الاستيراد والترقية</button></>}
     </EditorSection>

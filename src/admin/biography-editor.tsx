@@ -1,5 +1,8 @@
 import { useId, useRef, useState } from "react";
 import type { BiographyBlock, BiographyInline, BiographyLine, CharacterProfileFields } from "../domain/biography";
+import { biographyLines } from "../domain/biography";
+import type { BiographyPassage } from "../shared/character-profile";
+import { HistoricalEvidence } from "../shared/historical-evidence";
 import { safeWebLink } from "../domain/narrative";
 import type { StudioDataset } from "../domain/studio-data";
 import { unknownDate } from "./location-draft";
@@ -100,8 +103,11 @@ function LineEditor({ line, language, dataset, onChange }: {
     {line.map((run, index) => <div className="admin-biography-entry" key={index} data-studio-index={index}>
       {run.kind === "text" ? <TextRun run={run} language={language} label={`النص ${index + 1}`}
         update={value => replace(index, [value])} replace={values => replace(index, values)} />
-        : <div data-studio-field="citationIds"><ClaimChoices dataset={dataset} label={`استشهاد ${index + 1}`} ids={run.citationIds}
-          onChange={citationIds => replace(index, [{ kind: "citation", citationIds }])} /></div>}
+        : <div data-studio-field="citationIds" className="admin-biography-evidence">
+          <ClaimChoices dataset={dataset} label={`استشهاد ${index + 1}`} ids={run.citationIds}
+            onChange={citationIds => replace(index, [{ kind: "citation", citationIds }])} />
+          {!!run.citationIds.length && <HistoricalEvidence dataset={dataset} ids={run.citationIds} exact />}
+        </div>}
       {(line.length > 1 || run.kind === "citation") && <button type="button" className="admin-button"
         onClick={() => replace(index, [])}>إزالة {run.kind === "citation" ? "الاستشهاد" : "المقطع"} {index + 1}</button>}
     </div>)}
@@ -140,8 +146,9 @@ function BlockEditor({ block, language, dataset, update }: {
   </>;
 }
 
-function BiographyLanguage({ blocks, dataset, language, onChange }: {
+function BiographyLanguage({ blocks, dataset, language, onChange, onPreview }: {
   blocks: BiographyBlock[]; dataset: StudioDataset; language: "ar" | "en"; onChange: (blocks: BiographyBlock[]) => void;
+  onPreview: (passage: BiographyPassage, opener: HTMLButtonElement) => void;
 }) {
   const [kind, setKind] = useState<BiographyBlock["kind"]>("paragraph");
   function move(index: number, offset: number) {
@@ -150,16 +157,22 @@ function BiographyLanguage({ blocks, dataset, language, onChange }: {
     onChange(next);
   }
   return <div className="admin-stack" data-studio-field={language}>
-    {blocks.map((block, index) => <fieldset className="admin-stack admin-biography-block" key={block.id} data-studio-index={index}>
-      <legend>{blockNames[block.kind]} {index + 1}</legend>
+    {blocks.map((block, index) => <details className="admin-stack admin-biography-block" key={block.id} data-studio-index={index}
+      open={index === 0 || undefined}>
+      <summary>{blockNames[block.kind]} {index + 1}</summary>
       <BlockEditor block={block} language={language} dataset={dataset}
         update={value => onChange(blocks.map(row => row.id === block.id ? value : row))} />
+      {block.kind !== "heading" && biographyLines(block).some(({ content }) =>
+        !content.some(run => run.kind === "citation" && run.citationIds.length > 0)) &&
+        <p className="admin-field-error" role="status">أرفق استشهادًا يدعم كل فقرة أو بند في هذا المقطع.</p>}
+      <button type="button" className="admin-button" onClick={event =>
+        onPreview({ id: block.id, language }, event.currentTarget)}>معاينة هذا المقطع</button>
       <div className="admin-actions" role="group" aria-label={`ترتيب ${blockNames[block.kind]} ${index + 1}`}>
         <button type="button" className="admin-button" disabled={!index} onClick={() => move(index, -1)}>نقل لأعلى</button>
         <button type="button" className="admin-button" disabled={index + 1 >= blocks.length} onClick={() => move(index, 1)}>نقل لأسفل</button>
         <button type="button" className="admin-button" onClick={() => onChange(blocks.filter(row => row.id !== block.id))}>إزالة الكتلة</button>
       </div>
-    </fieldset>)}
+    </details>)}
     <div className="admin-actions">
       <label className="admin-field">نوع الكتلة<select value={kind} onChange={event => setKind(event.target.value as typeof kind)}>
         {Object.entries(blockNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
@@ -169,8 +182,9 @@ function BiographyLanguage({ blocks, dataset, language, onChange }: {
   </div>;
 }
 
-export function BiographyEditor({ profile, dataset, onChange }: {
+export function BiographyEditor({ profile, dataset, onChange, onPreview }: {
   profile: CharacterProfileFields | undefined; dataset: StudioDataset; onChange: (value?: CharacterProfileFields) => void;
+  onPreview: (passage: BiographyPassage, opener: HTMLButtonElement) => void;
 }) {
   function update(values: Partial<CharacterProfileFields>) {
     const next = { ...profile, ...values };
@@ -186,11 +200,11 @@ export function BiographyEditor({ profile, dataset, onChange }: {
     <fieldset className="admin-stack" data-studio-field="biography"><legend>السيرة المنسّقة</legend>
       <p className="admin-note">حدّد جزءًا من النص لتنسيقه، أو ضع المؤشر وحدّد موضع الاستشهاد. أرفق دليلًا بكل فقرة أو بند قبل المراجعة.</p>
       <details className="admin-change" open><summary>السيرة بالعربية</summary>
-        <BiographyLanguage language="ar" dataset={dataset} blocks={profile?.biography?.ar ?? []}
+        <BiographyLanguage language="ar" dataset={dataset} blocks={profile?.biography?.ar ?? []} onPreview={onPreview}
           onChange={blocks => updateBiography("ar", blocks)} />
       </details>
       <details className="admin-change"><summary>السيرة بالإنجليزية</summary>
-        <BiographyLanguage language="en" dataset={dataset} blocks={profile?.biography?.en ?? []}
+        <BiographyLanguage language="en" dataset={dataset} blocks={profile?.biography?.en ?? []} onPreview={onPreview}
           onChange={blocks => updateBiography("en", blocks)} />
       </details>
     </fieldset>

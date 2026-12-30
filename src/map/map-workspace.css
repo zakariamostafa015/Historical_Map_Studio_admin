@@ -480,6 +480,33 @@ body:has(> #workspace > .map-sheet) > #workspace,
 
 .atlas-discovery { flex: 1 1 auto; }
 .atlas-discovery .atlas-panel-scroll { flex: 1 1 auto; }
+.atlas-panel[data-character-reading="true"] { inline-size: min(73rem, calc(100% - 9rem)); }
+.atlas-panel[data-character-reading="true"]:has(.atlas-discovery-panes:not([hidden])) .atlas-save-context { display: none; }
+.character-directory { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-block: 1rem; }
+.character-directory-query, .character-directory-results { border-radius: var(--studio-radius-panel); padding: clamp(.75rem, 2vw, 1.4rem); }
+.character-directory-query { background: #163832; color: #fff8eb; border-block-start: 3px solid var(--studio-gold); }
+.character-directory-query h3 { margin-block: 0 .65rem; font-size: clamp(1.3rem, 2vw, 2rem); color: inherit; }
+.character-directory-query label { display: grid; gap: .35rem; }
+.character-directory-query input[type=search], .character-directory-query select {
+  inline-size: 100%; min-block-size: var(--studio-target); border-radius: var(--studio-radius-control); padding-inline: .6rem;
+  color: var(--studio-ink); background: var(--studio-surface);
+}
+.character-directory-query summary { min-block-size: var(--studio-target); align-content: center; }
+.character-directory-query .character-directory-check { display: flex; min-block-size: var(--studio-target); align-items: center; }
+.character-directory-query :focus-visible { outline-color: #ecc98e; }
+.character-directory-results { border: 1px solid var(--studio-line); min-inline-size: 0; }
+.character-directory-results > p { margin-block: 0 .5rem; }
+.character-directory-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .65rem;
+  inline-size: 100%; text-align: start; border-block-start: 1px solid var(--studio-line); min-block-size: var(--studio-target);
+  padding: .65rem .2rem; overflow-wrap: anywhere;
+}
+.character-directory-row:hover { background: var(--studio-selected); }
+.character-directory-row small { display: block; }
+.character-directory-chevron { font-size: 1.35rem; }
+@media (min-width: 1000px) {
+  .atlas-panel[data-character-reading="true"] .character-profile-reading { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
+}
 .atlas-scopes {
   flex-wrap: wrap;
   gap: var(--studio-space-1);
@@ -591,6 +618,8 @@ body:has(> #workspace > .map-sheet) > #workspace,
     inset: .25rem;
     max-block-size: none;
   }
+  .atlas-panel[data-character-reading="true"] { inset: .25rem; inline-size: auto; max-block-size: none; }
+  .character-directory { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
   .atlas-panel:is([data-home-open="true"], [data-guide-open="true"]) {
     inset-block-end: .25rem;
     inline-size: auto;
@@ -783,10 +812,12 @@ body:has(> #workspace > .map-sheet) > #workspace,
     max-block-size: min(52dvh, calc(100% - 8rem));
   }
   .atlas-stage > .atlas-panel[data-comparison-open="true"] { inset-block: 3.9rem .25rem; max-block-size: none; }
+  .atlas-stage > .atlas-panel[data-character-reading="true"] { inset-block: 4.75rem .25rem; max-block-size: none; }
   .atlas-stage .map-credit { inset: auto .55rem calc(.65rem + var(--atlas-sheet-size, 0px)) auto; }
   .atlas-stage .maplibregl-ctrl-bottom-left { inset: auto .55rem calc(1.7rem + var(--atlas-sheet-size, 0px)) auto; }
   .atlas-stage .maplibregl-ctrl-bottom-left .maplibregl-ctrl { margin-inline: 0; }
   .atlas-stage:has([data-comparison-open="true"]) .map-credit { inset: 3.35rem auto auto .55rem; }
-  .atlas-stage:has([data-comparison-open="true"]) .maplibregl-ctrl-bottom-left { display: none; }
+  .atlas-stage:has([data-character-reading="true"]) .map-credit { inset: 3.2rem .55rem auto auto; }
+  .atlas-stage:has(:is([data-comparison-open="true"], [data-character-reading="true"])) .maplibregl-ctrl-bottom-left { display: none; }
   .atlas-stage .atlas-map-status { inset-block-start: calc(var(--studio-target) + 1rem); inset-inline-start: .5rem; inset-inline-end: auto; }
 }

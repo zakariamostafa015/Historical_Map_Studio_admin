@@ -443,6 +443,26 @@
 .admin-biography-block, .admin-profile-preview { padding: .6rem; border: 1px solid var(--color-rule); border-radius: .5rem; }
 .admin-biography-entry { display: grid; gap: .4rem; border-block-end: 1px solid var(--color-rule); padding-block-end: .4rem; }
 .admin-biography-run { display: grid; gap: .35rem; min-inline-size: 0; }
+.admin-biography-block > summary { min-block-size: var(--studio-target); align-content: center; }
+.admin-biography-block[open] > :not(summary) { margin-block-end: .55rem; }
+.admin-biography-evidence { background: var(--studio-selected); border-radius: var(--studio-radius-control); padding: .55rem; }
+.admin-workbench-edit { min-inline-size: 0; display: grid; gap: .75rem; align-items: start; }
+.admin-workbench-fields, .admin-character-preview { min-inline-size: 0; }
+.admin-biography-preview-controls {
+  position: sticky; inset-block-start: 0; z-index: 1;
+  background: var(--studio-surface); border-block-end: 1px solid var(--studio-line); padding-block: .35rem;
+}
+.admin-character-preview [data-biography-selected] { scroll-margin-block-start: 9rem; }
+.admin-profile-preview .character-identity { margin-block-end: .65rem; }
+.admin-profile-preview .character-identity h2 { font-size: 1.35rem; }
+@container (min-width: 29rem) {
+  .admin-workbench-edit:has(.admin-character-preview[open]) { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+}
+.admin-workbench { container-type: inline-size; }
+@media (max-width: 959px) {
+  .admin-workbench-edit:has(.admin-character-preview[open]) > .admin-workbench-fields,
+  .admin-workbench:has(.admin-character-preview[open]) > .admin-primary-actions { display: none; }
+}
 .admin-coverage {
   overflow-wrap: anywhere;
 }

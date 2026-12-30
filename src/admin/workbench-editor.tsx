@@ -1,9 +1,9 @@
 import { Star } from "lucide-react";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useRef, useState } from "react";
 import { safeWebLink } from "../domain/narrative";
 import { projectCharacter } from "../domain/character-profile";
 import { personClaims, relatedPerson } from "../domain/genealogy";
-import { CharacterProfileView } from "../shared/character-profile";
+import { CharacterIdentity, CharacterProfileView, type BiographyPassage } from "../shared/character-profile";
 import { adminMapPreview, type AdminPreviewMode } from "./admin-preview";
 import { AdminComparisonPreview } from "./comparison-preview";
 import { AdminHistoryPreview } from "./history-preview";
@@ -61,16 +61,19 @@ function removeRecord(dataset: StudioDataset, collection: WorkbenchCollection, i
   return next;
 }
 
-export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit, onReview, onUpgrade, favorite, onFavorite }: {
+export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit, onReview, onUpgrade, onExpandPreview, favorite, onFavorite }: {
   edit: WorkbenchEditState; dataset: StudioDataset; base: StudioDataset; published?: StudioDataset; state: AdminDraft;
   onEdit: (edit: WorkbenchEditState) => void; onReview: (id: string | null) => void;
-  onUpgrade: () => void;
+  onUpgrade: () => void; onExpandPreview?: () => void;
   favorite: boolean; onFavorite?: () => void;
 }) {
   const { target, draft, replacement, relinks, error } = edit;
   const [deleting, setDeleting] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewMode, setPreviewMode] = useState<AdminPreviewMode>("working");
+  const [passage, setPassage] = useState<BiographyPassage>();
+  const preview = useRef<HTMLDetailsElement>(null);
+  const passageOpener = useRef<HTMLButtonElement>(null);
   const [familyPreviewOpen, setFamilyPreviewOpen] = useState(false);
   const [familyEndpoint, setFamilyEndpoint] = useState("");
   const profileId = draft.collection === "characters" && draft.record.id;
@@ -101,6 +104,24 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
   function update(next: WorkbenchDraft) {
     onEdit({ ...edit, draft: next, title: workbenchRecordName(next.record), error: "", dirty: true });
   }
+  function previewPassage(next: BiographyPassage, opener: HTMLButtonElement) {
+    passageOpener.current = opener;
+    setPassage(next);
+    setPreviewMode("working");
+    setPreviewOpen(true);
+    onExpandPreview?.();
+    requestAnimationFrame(() => {
+      const block = preview.current?.querySelector<HTMLElement>("[data-biography-selected]");
+      if (block) {
+        block.scrollIntoView({ block: "start", inline: "nearest" });
+        block.focus({ preventScroll: true });
+      } else preview.current?.querySelector<HTMLElement>("summary")?.focus();
+    });
+  }
+  function returnToPassage() {
+    setPreviewOpen(false);
+    requestAnimationFrame(() => passageOpener.current?.focus());
+  }
   function startReplacement() {
     if (draft.collection === "sources" || draft.collection === "citations") {
       onEdit({ ...edit, replacement: true, dirty: true,
@@ -124,7 +145,10 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
     }
     if (state.stageWorkbench(next, base)) onReview(record.id);
   }
-  return <form className="admin-stack" data-studio-record={draft.record.id} onInvalidCapture={revealInvalidField} onSubmit={event => { event.preventDefault(); stage(); }}>
+  return <form className="admin-stack admin-workbench" data-studio-record={draft.record.id} onInvalidCapture={event => {
+    if (preview.current?.open) preview.current.open = false;
+    revealInvalidField(event);
+  }} onSubmit={event => { event.preventDefault(); stage(); }}>
     <div className="admin-record-heading">
       <div className="admin-record-fields-header"><h3 dir="auto">{id && !replacement ? workbenchRecordName(draft.record) : ""}</h3>
         <p className="admin-note">{replacement ? "إنشاء بديل للدليل" : workbenchLabels[collection][id ? 1 : 0]}</p></div>
@@ -149,10 +173,11 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
       }}>تسجيل فحص المصدر الآن</button>
     </div>}
     {error && <p role="alert" className="admin-field-error">{error}</p>}
-    <fieldset className="admin-stack" disabled={state.busy || !!state.conflict || copyRequired}>
+    <div className="admin-workbench-edit">
+    <fieldset className="admin-stack admin-workbench-fields" disabled={state.busy || !!state.conflict || copyRequired}>
       <legend>بيانات السجل</legend>
       <EditorSections>
-      {draft.collection === "characters" && <CharacterFields draft={draft} dataset={dataset} onChange={update} onUpgrade={onUpgrade} />}
+      {draft.collection === "characters" && <CharacterFields draft={draft} dataset={dataset} onChange={update} onUpgrade={onUpgrade} onPreview={previewPassage} />}
       {draft.collection === "events" && <EventFields draft={draft} dataset={dataset} onChange={update} onUpgrade={onUpgrade} />}
       {draft.collection === "events" && <EventStopLinks dataset={dataset} eventId={draft.record.id} />}
       {draft.collection === "sources" && <SourceFields record={draft.record} onChange={record => update({ collection: "sources", record })} />}
@@ -170,9 +195,12 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
       </EditorSection>
       </EditorSections>
     </fieldset>
-    {draft.collection === "characters" && <details className="admin-change" onToggle={event => setPreviewOpen(event.currentTarget.open)}>
+    {draft.collection === "characters" && <details ref={preview} className="admin-change admin-character-preview" open={previewOpen}
+      onToggle={event => setPreviewOpen(event.currentTarget.open)}>
       <summary>معاينة الملف الشخصي</summary>
       {previewOpen && <div className="admin-stack">
+        <div className="admin-stack admin-biography-preview-controls">
+        {passage && <button type="button" className="admin-button" onClick={returnToPassage}>العودة إلى المقطع في المحرر</button>}
         <label className="admin-field">نسخة معاينة الملف<select value={previewMode}
           onChange={event => setPreviewMode(event.target.value as AdminPreviewMode)}>
           <option value="working">نسخة العمل الحالية</option>
@@ -181,9 +209,10 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
         </select></label>
         <p className="admin-note" role="status">{previewMode === "working" ? "نسخة العمل الحالية"
           : <>{previewMode === "saved" ? "المسودة المحفوظة" : "النسخة المنشورة"} · المراجعة <bdi>{profileSnapshot?.revision ?? "غير متاحة"}</bdi></>}</p>
+        </div>
         {previewProfile && previewDataset ? <section key={previewMode} className="admin-profile-preview">
-          <h3><bdi>{previewProfile.person.name.ar}</bdi></h3>
-          <CharacterProfileView profile={previewProfile} dataset={previewDataset}
+          <CharacterIdentity person={previewProfile.person} />
+          <CharacterProfileView profile={previewProfile} dataset={previewDataset} passage={passage}
             onFamily={familyEndpointIds.length > 1 ? () => setFamilyPreviewOpen(true) : undefined} />
           <details className="admin-change" open={familyPreviewOpen} onToggle={event => setFamilyPreviewOpen(event.currentTarget.open)}>
             <summary>معاينة شجرة القرابة</summary>
@@ -201,6 +230,7 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
         </section> : <p>الشخصية غير متاحة في هذه النسخة.</p>}
       </div>}
     </details>}
+    </div>
     {draft.collection === "events" && <AdminHistoryPreview subject="events" id={draft.record.id}
       relatedIds={[...draft.related.map(row => row.toEventId), ...(dataset.collections["event-relations"] ?? []).flatMap(row =>
         row.toEventId === draft.record.id ? [row.fromEventId] : row.fromEventId === draft.record.id ? [row.toEventId] : [])]}

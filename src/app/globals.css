@@ -409,7 +409,30 @@ dialog:is(.studio-panel, .admin-panel)::backdrop { background: var(--studio-scri
 .retry { margin-block-start: var(--studio-space-4); }
 
 /* Shared historical profile and revision previews. */
-.character-profile, .character-profile-section, .biography-document { display: grid; gap: .5rem; min-inline-size: 0; }
+.character-profile, .character-profile-section, .character-profile-context, .biography-document {
+  display: grid; gap: .65rem; min-inline-size: 0; overflow-wrap: anywhere;
+}
+.character-profile-jumps { display: flex; flex-wrap: wrap; gap: .35rem; }
+.character-profile-jumps .map-action { min-block-size: var(--studio-target); padding-inline: .55rem; }
+.character-profile-reading { display: grid; gap: .85rem; align-items: start; grid-template-columns: minmax(0, 1fr); }
+.character-profile-context { align-content: start; gap: .85rem; }
+.character-reading { background: var(--studio-surface); padding: .8rem; border: 1px solid var(--studio-line); border-radius: var(--studio-radius-panel); }
+.character-reading > header, .biography-evidence > header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.character-reading .biography-document { max-inline-size: 65ch; line-height: 1.9; }
+.character-medallion {
+  display: inline-grid; place-items: center; flex: none; inline-size: 2.75rem; aspect-ratio: 1;
+  border: 1px solid var(--studio-gold); outline: 1px solid var(--studio-gold); outline-offset: -4px;
+  border-radius: 50%; background: var(--studio-inset); color: var(--studio-ink); font-weight: 600;
+}
+.character-identity {
+  display: flex; align-items: center; gap: clamp(.65rem, 2vw, 1.5rem); min-inline-size: 0;
+  border-inline-start: 3px solid var(--studio-gold); border-radius: var(--studio-radius-panel);
+  padding: clamp(.75rem, 2vw, 1.75rem); background: #163832; color: #fff8eb; overflow-wrap: anywhere;
+}
+.character-identity :is(h2, p, ul) { color: inherit; margin: 0; }
+.character-identity h2 { font-size: clamp(1.35rem, 2.9vw, 2.5rem); }
+.character-identity h2:focus-visible { outline-color: #ecc98e; }
+.character-identity .character-medallion { inline-size: clamp(3rem, 6vw, 5rem); background: #274b43; color: #f7e2bb; }
 .character-profile-section { padding-block-start: .6rem; border-block-start: 1px solid var(--color-rule); }
 .character-profile-section h3, .biography-block :is(p, h4, h5, blockquote, ul, ol) { margin-block: 0; }
 .character-profile-section dl { display: grid; gap: .4rem; }
@@ -424,9 +447,26 @@ dialog:is(.studio-panel, .admin-panel)::backdrop { background: var(--studio-scri
 .biography-block ul { list-style: disc; }
 .biography-block ol { list-style: decimal; }
 .biography-block blockquote { border-inline-start: .18rem solid var(--color-rule); padding-inline-start: .7rem; }
-.biography-citation { min-block-size: 2.75rem; padding-inline: .4rem; color: var(--color-link, #185f59); text-decoration: underline; }
-.biography-evidence { border: 1px solid var(--color-rule); padding: .5rem; margin-block: .25rem; }
-.biography-evidence:focus { outline: 2px solid var(--color-focus, #876522); outline-offset: 1px; }
+.biography-block { padding: .65rem; border-inline-start: 2px solid transparent; }
+.biography-block + .biography-block { border-block-start: 1px solid var(--studio-line); }
+.biography-block:focus-within, .biography-block[data-biography-selected] { border-inline-start-color: var(--studio-teal); }
+.biography-block[data-biography-selected] { background: var(--studio-selected); }
+.biography-citation {
+  min-block-size: var(--studio-target); padding-inline: .55rem; color: var(--color-link, #185f59);
+  background: var(--studio-selected); border: 1px solid var(--studio-line); border-radius: var(--studio-radius-control);
+}
+.biography-evidence {
+  position: fixed; inset: 0; inline-size: min(38rem, 90vw); max-block-size: min(76dvh, 40rem);
+  padding: 1rem; margin: auto; margin-inline-end: 4vw;
+  background: var(--studio-surface); color: var(--studio-ink); overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--studio-line); border-block-start: 3px solid var(--studio-gold); border-radius: var(--studio-radius-panel);
+}
+.biography-evidence::backdrop { background: var(--studio-scrim); }
+.biography-evidence > header { margin-block-end: .7rem; }
+.biography-evidence > header h3 { margin: 0; }
+@media (max-width: 639px) {
+  .biography-evidence { margin: auto 0 0; inline-size: 100%; max-inline-size: 100%; border-radius: 1rem 1rem 0 0; }
+}
 .studio-discovery {
   display: grid;
   gap: .5rem;

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دليل الشخصيات · معاينة التصميم</title>
+  <link rel="stylesheet" href="proposal.css">
+  <script defer src="proposal.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><span aria-hidden="true">◇</span><strong id="brand">مستكشف التاريخ الإسلامي</strong></div>
+      <nav aria-label="مساحات المعاينة">
+        <button type="button" data-view="atlas">الأطلس</button>
+        <button type="button" data-view="directory" aria-current="page">الشخصيات</button>
+        <button type="button" data-view="editor">الاستوديو</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="atlas" hidden>
+    <div class="route"><h1 tabindex="-1">الأطلس</h1><button type="button" class="primary" data-view="directory">دليل الشخصيات</button></div>
+    <img class="atlas-image" alt="لقطة من الأطلس التاريخي في المرحلة الرابعة" src="../../evidence/product-reimagining/UX-04/integrated/after-packaged-atlas-1440x900.png">
+  </main>
+
+  <main id="directory">
+    <div class="route"><span>الأطلس <span aria-hidden="true">‹</span> الشخصيات</span><button type="button" data-view="atlas">العودة إلى الأطلس</button></div>
+    <div class="directory-grid">
+      <section class="directory-copy">
+        <h1 tabindex="-1">دليل الشخصيات</h1>
+        <p>ابحث بالاسم أو الاسم البديل، ثم افتح السيرة ومصادرها.</p>
+        <div class="search">
+          <label for="person-search">البحث في الشخصيات</label>
+          <input id="person-search" type="search" dir="auto" placeholder="مثال: عتيق" autocomplete="off">
+        </div>
+        <details class="filters">
+          <summary>تصفية النتائج</summary>
+          <label>الحقبة بحسب السجلات المرتبطة
+            <select id="period">
+              <option value="">كل الحقب</option>
+              <option value="medinan">العهد المدني</option>
+              <option value="abu-bakr">عهد أبي بكر</option>
+              <option value="undated">سجلات بلا تاريخ محدد</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="unmapped"> بدون موضع على الخريطة</label>
+        </details>
+      </section>
+      <section class="results" aria-label="نتائج دليل الشخصيات">
+        <p id="result-status" role="status"></p>
+        <div id="result-list"></div>
+        <button id="reset-search" type="button" hidden>مسح البحث والتصفية</button>
+      </section>
+    </div>
+  </main>
+
+  <main id="profile" hidden>
+    <div class="route"><button type="button" data-view="directory" id="profile-back">العودة إلى الدليل</button><span id="profile-entry"></span></div>
+    <section class="identity">
+      <span id="profile-medallion" class="medallion" aria-hidden="true"></span>
+      <div><h1 tabindex="-1" id="person-name"></h1><bdi lang="en" id="person-english"></bdi>
+        <p id="person-alias"></p><p id="person-summary"></p>
+      </div>
+    </section>
+    <nav class="jump" aria-label="أقسام الملف">
+      <button type="button" data-jump="biography">السيرة</button>
+      <button type="button" data-jump="milestones">المحطات</button>
+      <button type="button" data-jump="kinship">القرابة</button>
+      <button type="button" data-jump="sources">المصادر</button>
+    </nav>
+    <div class="reading">
+      <article class="paper" id="biography">
+        <div class="section-heading"><h2 tabindex="-1">السيرة</h2>
+          <button id="language" type="button" lang="en" aria-pressed="false">English</button>
+        </div>
+        <div id="biography-content"></div>
+      </article>
+      <aside class="context">
+        <section class="paper">
+          <h2>الميلاد والوفاة</h2>
+          <dl><div><dt>الميلاد</dt><dd>لم يُسجّل تاريخ</dd></div><div><dt>الوفاة</dt><dd id="death"></dd></div></dl>
+        </section>
+        <section class="paper" id="milestones">
+          <h2 tabindex="-1">المحطات المرتبطة</h2>
+          <ul class="milestones" id="milestone-list"></ul>
+        </section>
+        <section class="paper" id="kinship">
+          <h2 tabindex="-1">القرابة</h2>
+          <details><summary>لمحة عن القرابة</summary><div id="family"></div></details>
+          <button type="button" data-related="compare">قارن هذه الشخصية</button>
+        </section>
+        <section class="paper" id="sources">
+          <h2 tabindex="-1">المصادر والوسائط</h2>
+          <ul id="profile-sources"></ul>
+          <p class="muted">الوسائط · شارة اسمية. لا توجد صورة متاحة للعرض.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <main id="related" hidden>
+    <div class="route"><button type="button" data-view="profile">العودة إلى الملف</button></div>
+    <section class="paper standalone"><h1 tabindex="-1" id="related-title"></h1><p id="related-context"></p></section>
+  </main>
+
+  <main id="editor" hidden>
+    <div class="route"><span>السجلات <span aria-hidden="true">‹</span> الشخصيات</span><span>مسودة خاصة <bdi dir="ltr">r4</bdi></span></div>
+    <div class="editor-title"><div><h1 tabindex="-1">أبو بكر الصدّيق</h1><p>تحرير الملف والسيرة</p></div>
+      <button type="button" class="primary" data-show-review>مراجعة التغييرات</button>
+    </div>
+    <nav class="compact-editor" aria-label="لوحات تحرير الشخصية">
+      <button type="button" data-pane="form" aria-pressed="true">التحرير</button>
+      <button type="button" data-pane="preview" aria-pressed="false">معاينة الملف</button>
+    </nav>
+    <div class="editor-grid" data-pane="form">
+      <section class="editor-form paper" aria-label="تحرير الشخصية">
+        <details class="editor-section">
+          <summary>الهوية والأسماء</summary>
+          <label>الاسم بالعربية <input value="أبو بكر الصدّيق"></label>
+          <label>الاسم بالإنجليزية <input dir="ltr" value="Abu Bakr al-Siddiq"></label>
+          <label>الاسم البديل <input value="عتيق"></label>
+        </details>
+        <details class="editor-section">
+          <summary>الميلاد والوفاة</summary>
+          <p>الميلاد · لم يُسجّل تاريخ</p><p>الوفاة · ١٣ هـ، دقّة السنة</p>
+        </details>
+        <details class="editor-section" id="paragraph-editor" open>
+          <summary>السيرة العربية</summary>
+          <label for="passage">مقطع اجتماع السقيفة</label>
+          <textarea id="passage" rows="4"></textarea>
+          <div class="citation-field">
+            <label for="locator">الموضع المحدد في المصدر</label>
+            <p class="muted">الطبري · تاريخ الرسل والملوك</p>
+            <input id="locator" aria-describedby="locator-message">
+            <p id="locator-message" role="status"></p>
+          </div>
+          <button type="button" id="preview-passage">معاينة هذا المقطع</button>
+        </details>
+        <details class="editor-section">
+          <summary>الأدوار والسجلات المرتبطة</summary>
+          <p>الهجرة · رفيق في الرحلة بحسب رواية ابن هشام</p>
+          <p>السقيفة · مشارك في الاجتماع بحسب خبر الطبري</p>
+          <p>تُدار أدوار المشاركة في محرّر الحدث المرتبط.</p>
+        </details>
+        <details class="editor-section">
+          <summary>الوسائط والحقوق</summary>
+          <label>طريقة العرض في المعاينة
+            <select id="media"><option value="none">شارة اسمية</option><option value="restricted">وسيط مقيّد بالرابط</option></select>
+          </label>
+          <p id="media-hint" class="muted"></p>
+        </details>
+        <div class="editor-actions">
+          <button type="button" class="primary" id="save">حفظ المسودة</button>
+          <button type="button" id="cancel">إلغاء التعديلات</button>
+          <p role="status" id="save-status"></p>
+        </div>
+      </section>
+      <section class="editor-preview paper" aria-label="معاينة الشخصية">
+        <div class="section-heading"><h2 tabindex="-1">معاينة الملف</h2><button class="compact-editor back-to-form" type="button" data-pane="form">العودة إلى الحقل</button></div>
+        <div class="scopes" role="group" aria-label="نسخة المعاينة">
+          <button type="button" data-scope="working" aria-pressed="true">العمل</button>
+          <button type="button" data-scope="saved" aria-pressed="false">المسودة المحفوظة</button>
+          <button type="button" data-scope="published" aria-pressed="false">المنشورة</button>
+        </div>
+        <p class="scope-label" id="scope-label" role="status"></p>
+        <section class="identity compact-identity">
+          <span class="medallion" aria-hidden="true">أ ب</span>
+          <div><h3>أبو بكر الصدّيق</h3><p id="preview-media"></p></div>
+        </section>
+        <h3>من الهجرة إلى السقيفة</h3><p id="preview-text" tabindex="-1"></p>
+        <button id="preview-evidence" class="citation-trigger" type="button">مصدر ٢</button>
+        <p id="preview-error" class="error" hidden>الموضع المحدد مفقود في هذه النسخة.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="evidence" aria-labelledby="evidence-heading">
+    <div class="section-heading"><h2 id="evidence-heading">دليل المقطع</h2><button type="button" data-close="evidence" autofocus>العودة إلى المقطع</button></div>
+    <p class="evidence-source" id="evidence-source"></p>
+    <dl><div><dt>الطبعة</dt><dd id="evidence-edition"></dd></div><div><dt>الموضع</dt><dd id="evidence-locator"></dd></div></dl>
+    <h3>ما يسنده المصدر</h3><p id="evidence-note"></p>
+    <a class="button" id="evidence-link" target="_blank" rel="noopener noreferrer">فتح المصدر</a>
+  </dialog>
+
+  <dialog id="review" aria-labelledby="review-heading">
+    <div class="section-heading"><h2 id="review-heading">مراجعة التغييرات</h2><button type="button" data-close="review" autofocus>العودة إلى التحرير</button></div>
+    <p id="review-status"></p>
+    <button type="button" id="return-locator">الانتقال إلى الموضع المحدد</button>
+    <button type="button" id="submit-review">إرسال المسودة للمراجعة</button>
+  </dialog>
+
+  <footer class="prototype">
+    <span>مقترح تصميم · <bdi dir="ltr">Green Biographies 0.1</bdi></span>
+    <label>حالة العرض
+      <select id="scenario">
+        <option value="normal">العرض العادي</option><option value="loading">التحميل</option>
+        <option value="empty">لا سجلات منشورة</option><option value="error">تعذّر التحميل</option>
+        <option value="offline">دون اتصال</option><option value="conflict">تعارض المسودة</option>
+      </select>
+    </label>
+  </footer>
+</body>
+</html>

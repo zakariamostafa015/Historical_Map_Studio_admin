@@ -10,10 +10,11 @@ export function HistoricalEvidenceScope({ ids, onOpen, children }: {
   return <HistoricalEvidenceNavigation.Provider value={ids ? { open: onOpen, ids } : undefined}>{children}</HistoricalEvidenceNavigation.Provider>;
 }
 
-export function HistoricalEvidence({ ids, dataset, exact = false, compact = false }: {
-  ids: string[]; dataset: StudioDataset; exact?: boolean; compact?: boolean;
+export function HistoricalEvidence({ ids, dataset, exact = false, compact = false, linkToAtlas = true }: {
+  ids: string[]; dataset: StudioDataset; exact?: boolean; compact?: boolean; linkToAtlas?: boolean;
 }) {
-  const navigation = useContext(HistoricalEvidenceNavigation);
+  const atlasNavigation = useContext(HistoricalEvidenceNavigation);
+  const navigation = linkToAtlas ? atlasNavigation : undefined;
   const index = new Map(dataset.collections.citations.map(row => [row.id, row]));
   const citations = [...new Set(ids)].flatMap(id => index.get(id) ?? []);
   if (!citations.length) return <p>لا توجد استشهادات مسجّلة.</p>;

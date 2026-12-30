@@ -45,6 +45,7 @@ import { categoryName, locationAccuracy } from "../map/location-presentation";
 import { LocationSymbol } from "../map/location-symbol";
 
 const HistoryDirectory = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryDirectory })));
+const CharacterDirectory = lazy(() => loadHistoryPanels().then(module => ({ default: module.CharacterDirectory })));
 const RouteDirectory = lazy(() => loadRouteDirectory().then(module => ({ default: module.RouteDirectory })));
 const HistoryPanel = lazy(() => loadHistoryPanels().then(module => ({ default: module.HistoryPanel })));
 const RelatedHistory = lazy(() => loadHistoryPanels().then(module => ({ default: module.RelatedHistory })));
@@ -137,6 +138,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
   const [panel, setPanel] = useState<AtlasPanel>();
   const [scope, setScope] = useState<DiscoveryScope>("locations");
   const [discoverySearch, setDiscoverySearch] = useState(initialDiscoverySearch);
+  const [charactersWithoutMap, setCharactersWithoutMap] = useState(false);
   const [continuation, setContinuation] = useState<AtlasContinuation>();
   const [continuationNotice, setContinuationNotice] = useState("");
   const [guidePosition, setGuidePosition] = useState(0);
@@ -320,7 +322,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     const attribute = focusAttributes.find(name => opener?.hasAttribute(name));
     const selector = attribute && opener ? `[${attribute}="${CSS.escape(opener.getAttribute(attribute) ?? "")}"]` : undefined;
     return { history, scope, panel, selectedId, placePeek, regionId, regionChoices, linkedRegion, periodDetail, unavailable, citation, resultsOnly,
-      rosterIds, anchor, calendarChoice, modeChoice, era, facets, discoverySearch, opener, selector, revision: publication?.revision,
+      rosterIds, anchor, calendarChoice, modeChoice, era, facets, discoverySearch, charactersWithoutMap, opener, selector, revision: publication?.revision,
       camera: cameraView.current, guidePosition, guideId,
       miniOpen: Array.from(stage.current?.querySelectorAll<HTMLDetailsElement>("[data-mini-genealogy][open]") ?? [])
         .filter(element => element.getClientRects().length).map(element => element.dataset.miniGenealogy),
@@ -347,6 +349,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     setEra(previous.era);
     setFacets(previous.facets);
     setDiscoverySearch(previous.discoverySearch);
+    setCharactersWithoutMap(previous.charactersWithoutMap);
     setResultsOnly(previous.resultsOnly);
     setFocus(undefined);
     setRouteFocus(undefined);
@@ -514,6 +517,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     address.visit("", true);
     clearRecord();
     setDiscoverySearch({ ...initialDiscoverySearch, kind });
+    setCharactersWithoutMap(false);
     searchNeedsFocus.current = !kind;
     openDiscovery(kind ? scopeForTarget[kind] : "locations", false);
     requestAnimationFrame(() => {
@@ -932,6 +936,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     if (next === scope && !browsingDetails && !regionChoices && !discoverySearch.query && !unavailable) return;
     setScope(next);
     setDiscoverySearch(initialDiscoverySearch);
+    setCharactersWithoutMap(false);
     clearRecord();
     address.replace("");
   };
@@ -1062,6 +1067,9 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           data-guide-open={panel === "guide" || undefined}
           data-discovery-open={panel === "discovery" || undefined}
           data-comparison-open={panel === "discovery" && historySelection?.comparison && !selected && !selectedRegion || undefined}
+          data-character-reading={panel === "discovery" && !selected && !selectedRegion && !regionChoices &&
+            (historySelection?.collection === "characters" && !historySelection.family && !historySelection.comparison ||
+              scope === "characters" && (!historySelection || resultsOnly)) || undefined}
           data-story-open={panel === "story" || undefined}
           data-history-open={panel === "discovery" && !!(selected || selectedRegion || eventSelected) || undefined}>
           <header className="atlas-panel-header">
@@ -1150,7 +1158,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               <button type="button" className="map-action" aria-label="عرض الخريطة" onClick={showOnMap}>الخريطة</button>
             </div>}
             <div className="atlas-panel-scroll" ref={directory} hidden={details && !resultsOnly}>
-              {publication && <Suspense fallback={detailsLoading}>
+              {publication && scope !== "characters" && <Suspense fallback={detailsLoading}>
                 <DiscoverySearch source={{ dataset: publication.dataset, revision: publication.revision, scope: "published" }}
                   preparedIndex={detailsIndex || undefined}
                   search={discoverySearch} onSearch={setDiscoverySearch} input={mountDiscoveryInput} year={year} onChoose={chooseDiscovery} />
@@ -1166,13 +1174,19 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               {unavailable && <p role="status" className="studio-status">
                 {unavailable === "character" || unavailable === "family" ? "الشخصية المطلوبة غير متاحة في النسخة المنشورة." : "السجل أو الاستشهاد المطلوب غير متاح في النسخة المنشورة."}
               </p>}
+              {(unavailable || missingProfile) && scope === "characters" &&
+                <p role="status" className="studio-status">الشخصية أو الاستشهاد المطلوب غير متاح في النسخة المنشورة.</p>}
+              {scope === "characters" && publication && detailsIndex && <Suspense fallback={detailsLoading}>
+                <CharacterDirectory dataset={publication.dataset} index={detailsIndex} search={discoverySearch}
+                  onSearch={setDiscoverySearch} unlocated={charactersWithoutMap} onUnlocated={setCharactersWithoutMap}
+                  input={mountDiscoveryInput} onChoose={id => chooseHistory({ collection: "characters", id })} />
+              </Suspense>}
               <div hidden={!!(discoverySearch.query.trim() || discoverySearch.kind || discoverySearch.period) && !unavailable}>
               {scope === "locations" && locationDirectory}
               {dataset && timeline && scope === "regions" && <Suspense fallback={detailsLoading}>
                 <RegionList matches={matches} filters={filters} language={regionLanguage} onChoose={id => chooseRegion([id], true)} />
               </Suspense>}
-              {dataset && timeline && (scope === "events" || scope === "characters") && <Suspense fallback={detailsLoading}>
-                {missingProfile && <p role="status" className="studio-status">الشخصية المطلوبة غير متاحة في النسخة المنشورة.</p>}
+              {dataset && timeline && scope === "events" && <Suspense fallback={detailsLoading}>
                 <HistoryDirectory key={scope} collection={scope} dataset={dataset} timeline={timeline} onChoose={chooseHistory}
                   sharedEvents={(facets.personIds?.length ?? dataset.collections.characters.length) >= 2 ? {
                     enabled: !!facets.sharedEventsOnly, onChange: value => {

@@ -1,0 +1,71 @@
+{
+  "node": "v26.13.1",
+  "browser": "151.0.7922.34",
+  "visitor": [
+    {
+      "size": "320x640",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": false,
+      "relatedEventBack": false
+    },
+    {
+      "size": "375x812",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": false,
+      "relatedEventBack": false
+    },
+    {
+      "size": "390x844",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": false,
+      "relatedEventBack": false
+    },
+    {
+      "size": "430x932",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": false,
+      "relatedEventBack": false
+    },
+    {
+      "size": "768x1024",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": false,
+      "relatedEventBack": false
+    },
+    {
+      "size": "1440x900",
+      "rtl": true,
+      "overflow": 0,
+      "passageFocusReturn": false,
+      "relatedEventBack": false
+    }
+  ],
+  "studio": [
+    {
+      "size": "390x844",
+      "readOnly": true,
+      "legacyVersionGate": true
+    },
+    {
+      "size": "1440x900",
+      "readOnly": true,
+      "legacyVersionGate": true
+    }
+  ],
+  "operations": [],
+  "errors": [],
+  "baseline": {
+    "revision": 0,
+    "fingerprint": "a7551808fad7f73175d6654e1c674d11beb9eadfbc2f73178ff066db3e8a62e2"
+  },
+  "recovery": {
+    "pendingSearchDisabled": true,
+    "failedReadRetried": true,
+    "noResultsCleared": true
+  }
+}
