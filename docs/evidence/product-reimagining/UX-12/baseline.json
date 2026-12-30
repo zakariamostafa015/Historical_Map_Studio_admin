@@ -1,0 +1,30 @@
+{
+  "origin": "http://127.0.0.1:4321",
+  "studioOrigin": "http://127.0.0.1:4322",
+  "captures": [
+    "before-completeness-1440x900.png",
+    "before-completeness-390x844.png",
+    "before-period-umar-1440x900.png",
+    "before-yarmuk-1440x900.png",
+    "before-period-umar-390x844.png",
+    "before-yarmuk-390x844.png"
+  ],
+  "observations": {
+    "completeness1440": "اكتمال البيانات\n\nافتح السجل من أي قائمة لمراجعة الفجوة في البيانات.\n\nشخصيات بلا مسارات (7)\nأحداث بلا موقع مرسوم (7)\nمواقع بلا هندسة تاريخية (9)\nفترات مرتبطة غير متداخلة (0)\nأدلة ناقصة (2)\nمصادر تحتاج إعادة تحقق (16)",
+    "catalogAuditSections1440": 0,
+    "periodSummaries1440": 0,
+    "completeness390": "اكتمال البيانات\n\nافتح السجل من أي قائمة لمراجعة الفجوة في البيانات.\n\nشخصيات بلا مسارات (7)\nأحداث بلا موقع مرسوم (7)\nمواقع بلا هندسة تاريخية (9)\nفترات مرتبطة غير متداخلة (0)\nأدلة ناقصة (2)\nمصادر تحتاج إعادة تحقق (16)",
+    "catalogAuditSections390": 0,
+    "periodSummaries390": 0,
+    "periodResults1440": "خلافة عمر · الأحداث 5 · المسارات 0 · المواقع 6 · الأقاليم 1",
+    "yarmukDisputedShown1440": true,
+    "yarmukParticipantsHeading1440": 0,
+    "yarmukExplicitGap1440": false,
+    "yarmukUnlocatedShown1440": true,
+    "periodResults390": "خلافة عمر · الأحداث 5 · المسارات 0 · المواقع 6 · الأقاليم 1",
+    "yarmukDisputedShown390": true,
+    "yarmukParticipantsHeading390": 0,
+    "yarmukExplicitGap390": false,
+    "yarmukUnlocatedShown390": true
+  }
+}

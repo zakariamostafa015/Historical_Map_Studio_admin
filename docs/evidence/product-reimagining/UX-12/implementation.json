@@ -1,0 +1,51 @@
+{
+  "origin": "http://127.0.0.1:4321",
+  "studioOrigin": "http://127.0.0.1:4322",
+  "viewports": [
+    "1440x900",
+    "768x1024",
+    "430x932",
+    "390x844",
+    "375x812",
+    "320x640"
+  ],
+  "checks": {
+    "seededPeriodClaims": [
+      "meccan",
+      "medinan",
+      "abu-bakr",
+      "umar",
+      "uthman",
+      "ali"
+    ],
+    "sixViewportAudit": true,
+    "auditFieldToEditor": true,
+    "approvalBlockedByEvidence": "invalid_review_evidence",
+    "corrected-meccan": 5,
+    "corrected-medinan": 4,
+    "corrected-abu-bakr": 3,
+    "corrected-umar": 2,
+    "corrected-uthman": 1,
+    "corrected-ali": 0,
+    "correctionsChangeOnlyIntendedDraft": true,
+    "visitorEraWalkAndExplicitGaps": true,
+    "visitorPersonEntry": true,
+    "visitorUnavailableRetry": true,
+    "visitorFailedUpdateKeepsPublication": true,
+    "publishedUnchangedThroughout": true
+  },
+  "periodWalks": {
+    "العهد المكي-1440": "العهد المكي · الأحداث 3 · المسارات 4 · المواقع 6 · الأقاليم 1",
+    "العهد المدني-1440": "العهد المدني · الأحداث 9 · المسارات 4 · المواقع 12 · الأقاليم 1",
+    "خلافة أبي بكر-1440": "خلافة أبي بكر · الأحداث 5 · المسارات 0 · المواقع 7 · الأقاليم 2",
+    "خلافة عمر-1440": "خلافة عمر · الأحداث 5 · المسارات 0 · المواقع 6 · الأقاليم 1",
+    "خلافة عثمان-1440": "خلافة عثمان · الأحداث 7 · المسارات 0 · المواقع 6 · الأقاليم 1",
+    "خلافة علي-1440": "خلافة علي · الأحداث 5 · المسارات 0 · المواقع 3 · الأقاليم 0",
+    "العهد المكي-390": "العهد المكي · الأحداث 3 · المسارات 4 · المواقع 6 · الأقاليم 1",
+    "العهد المدني-390": "العهد المدني · الأحداث 9 · المسارات 4 · المواقع 12 · الأقاليم 1",
+    "خلافة أبي بكر-390": "خلافة أبي بكر · الأحداث 5 · المسارات 0 · المواقع 7 · الأقاليم 2",
+    "خلافة عمر-390": "خلافة عمر · الأحداث 5 · المسارات 0 · المواقع 6 · الأقاليم 1",
+    "خلافة عثمان-390": "خلافة عثمان · الأحداث 7 · المسارات 0 · المواقع 6 · الأقاليم 1",
+    "خلافة علي-390": "خلافة علي · الأحداث 5 · المسارات 0 · المواقع 3 · الأقاليم 0"
+  }
+}

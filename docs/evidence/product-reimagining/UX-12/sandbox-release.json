@@ -1,0 +1,142 @@
+{
+  "adapter": "isolated v7 JSON workspace (disposable temporary store, in-process, no listener or network)",
+  "fixture": "data/ (canonical dataset)",
+  "fixtureSha256": "d37d2c8cd028632f0dd9e7ccc1e52ac4857a3627a84189b685d5e0b5a14b3054",
+  "runs": [
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 2
+    },
+    {
+      "operation": "review",
+      "decision": "reject",
+      "workspaceRevision": 3
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 4
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 5
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 6
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 7
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 8
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 9
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 10
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 11
+    },
+    {
+      "operation": "review",
+      "decision": "approve",
+      "workspaceRevision": 12
+    },
+    {
+      "operation": "publish",
+      "decision": null,
+      "workspaceRevision": 13
+    },
+    {
+      "operation": "rollback-publication",
+      "decision": null,
+      "workspaceRevision": 14
+    },
+    {
+      "operation": "rollback",
+      "decision": null,
+      "workspaceRevision": 15
+    }
+  ],
+  "periodClaims": [
+    "meccan:event-first-revelation",
+    "medinan:event-battle-of-badr",
+    "abu-bakr:event-saqifa",
+    "umar:event-yarmuk",
+    "uthman:event-alexandria-accounts",
+    "ali:event-ali-death"
+  ],
+  "auditGaps": {
+    "eventsWithoutParticipants": [
+      "event-yarmuk"
+    ],
+    "periodsWithoutJourneys": [
+      "abu-bakr",
+      "umar",
+      "uthman",
+      "ali"
+    ],
+    "privateLabels": [
+      "sources:source-phase09-illustrative-route-qa",
+      "citations:evidence-phase09-qa-mecca-thawr",
+      "citations:evidence-phase09-qa-quba-medina",
+      "citations:evidence-phase09-qa-thawr-quba"
+    ],
+    "emptyHijriYears": [
+      4,
+      8,
+      9,
+      10,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      37,
+      38,
+      39
+    ],
+    "linkedPaths": 73
+  },
+  "publishBeforeApprovalRefused": "missing_workbench_evidence",
+  "approvalWithoutEvidenceRefused": "invalid_review_evidence",
+  "rejectionReasonRecorded": true,
+  "correctionsChangeOnlyIntendedDraft": true,
+  "dependentMediaRetained": true,
+  "approvedTargets": [
+    "events:event-yarmuk@11",
+    "home-curations:atlas-home@2"
+  ],
+  "publishedRevision": 13,
+  "publishedDiff": [
+    "events:event-yarmuk"
+  ],
+  "publicationRestoredContentMatches": true,
+  "draftRestoredContentMatches": true,
+  "canonicalDataset": true
+}

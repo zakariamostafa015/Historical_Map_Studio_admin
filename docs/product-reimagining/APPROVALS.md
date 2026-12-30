@@ -142,6 +142,14 @@ removed before UX-08 feature work. [Consolidation record](DEMO_DATA_CATALOG.md)
 | 30 December 2026 | UX-11 contract | No schema, API, dependency, backend or data change. Derived review/recovery projections only; revision tokens, error shapes, import compatibility and lossless export checked as found and preserved. Draft restore moved from the export pane into the unified recovery section. |
 | 30 December 2026 | UX-11 sandbox release | Isolated disposable rehearsal seeded from `data/` under the same completion authorization: approval without evidence refused, denied release, positive publish/readback and independent restores. [Record](ux-11/SANDBOX_RELEASE.md) Live publication remains a separate owner decision. |
 
+### UX-12 scope and review record
+
+| Date | Decision | Owner status |
+| --- | --- | --- |
+| 30 December 2026 | UX-12 entry and design direction | Covered by the owner's direction to complete UX-08–UX-14 without asking except important yes/no decisions, committing and pushing each phase, with running/building/testing approved («آه، شغّله وكمل»). Per-phase visual approval gates are superseded; implementation follows the approved Green/manuscript direction and the design decision is recorded here and in the [handoff](ux-12/HANDOFF.md). Audit surface sits inside the existing Studio completeness panel; visitor change is explicit gap sections only. |
+| 30 December 2026 | UX-12 contract | No schema, API, dependency, backend or data change. Derived audit projections only; unsourceable gaps (Yarmuk participants, Uthman death place, caliphate journeys) stay explicit, never invented. The Phase-09 QA source/citations inside canonical `data/` are surfaced as private labels; removing them needs a separate owner yes/no. Legacy INT catalog-coverage untouched. |
+| 30 December 2026 | UX-12 sandbox release | Isolated disposable rehearsal seeded from `data/` under the same completion authorization: denied release, approval without evidence refused, per-period corrections, positive publish/readback and independent restores. [Record](ux-12/SANDBOX_RELEASE.md) Live publication remains a separate owner decision. |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

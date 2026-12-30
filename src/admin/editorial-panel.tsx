@@ -1,5 +1,6 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { datasetCompleteness, previewRouteVisibility } from "../domain/dataset-maintenance";
+import { CatalogAuditPanel } from "./catalog-audit-panel";
 import type { RecordDiff } from "../domain/data-transfer";
 import { reviewKey, type ReviewItem } from "../domain/editorial";
 import { curationDependencies } from "../domain/home-curation";
@@ -158,6 +159,7 @@ export function CompletenessPanel({ dataset, onOpen }: { dataset: StudioDataset;
   const gaps = useMemo(() => datasetCompleteness(dataset, now), [dataset, now]);
   return <section className="admin-stack" aria-label="اكتمال البيانات">
     <p>افتح السجل من أي قائمة لمراجعة الفجوة في البيانات.</p>
+    <CatalogAuditPanel dataset={dataset} onOpen={onOpen} />
     {Object.entries(gaps).map(([key, rows]) => <details className="admin-change" key={key}>
       <summary>{gapLabels[key as keyof typeof gapLabels]} ({rows.length})</summary>
       {rows.length ? <ul className="admin-stack">{rows.map(({ collection, id, detail }, index) => {

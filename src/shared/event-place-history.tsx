@@ -48,6 +48,8 @@ export function EventHistoryConnections({ event, dataset, links, period, link }:
   const places = links.placesByEvent.get(event.id) ?? [];
   const regions = (event.regionIds ?? []).flatMap(id => links.regions.get(id) ?? []);
   return <>
+    {!people.length && <section data-event-gap="participants"><h3>المشاركون</h3>
+      <p>لا مشاركون موثّقون لهذا الحدث في البيانات بعد؛ تُترك الفجوة ظاهرة ولا تُملأ بتخمين.</p></section>}
     {!!people.length && <section><h3>المشاركون</h3><ul className="map-history-list">{people.map(row => {
       const person = links.people.get(row.personId);
       return person && <li key={row.id}>
@@ -57,6 +59,8 @@ export function EventHistoryConnections({ event, dataset, links, period, link }:
         </details>
       </li>;
     })}</ul></section>}
+    {!places.length && <section data-event-gap="places"><h3>المواقع المرتبطة</h3>
+      <p>لا موقع مرتبط بهذا الحدث في البيانات بعد؛ لا يظهر له دبوس على الخريطة.</p></section>}
     {!!places.length && <section><h3>المواقع المرتبطة</h3><ul className="map-history-list">{places.map(row => {
       const place = links.places.get(row.locationId);
       return place && <li key={row.id}>
