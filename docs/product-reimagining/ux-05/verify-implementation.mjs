@@ -80,7 +80,7 @@ try {
     assert.equal(draft.writable, true);
     assert.deepEqual(person(draft).profile, person(published).profile);
   } else {
-    assert.equal(published.dataset.schemaVersion, 1);
+    assert.equal(published.dataset.schemaVersion, 7);
     assert.equal(published.writable, false);
   }
   receipt.baseline = { revision: published.revision, fingerprint: fingerprint(published) };

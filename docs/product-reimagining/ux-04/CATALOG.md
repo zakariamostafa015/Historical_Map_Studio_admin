@@ -1,5 +1,8 @@
 # UX-04 · Historical Atlas demonstration catalog
 
+> **Superseded data location (30 December 2026).** The separate demonstration catalog and biography-additions files named below were merged into the single canonical dataset in `data/` and removed. See the [consolidation record](../DEMO_DATA_CATALOG.md). Historical counts and receipts below describe the runs as they happened.
+
+
 The [v7 demonstration snapshot](data/atlas-demo-v7.json) connects 19 places, 20 events, 11 people, four family claims, four journeys, two regions and one modern photograph. The UX-04 handoff contained 43 individual locators for historical, geographic, cartographic and image-rights evidence. Later additions are recorded below. This is local development content pending editorial review. A citation records what its source says. Spatial precision, dating certainty, and historical interpretation are tracked separately.
 
 ## Recovery and reconciliation

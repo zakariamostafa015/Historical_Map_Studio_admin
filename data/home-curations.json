@@ -1,0 +1,192 @@
+[
+  {
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "id": "atlas-home",
+    "items": [
+      {
+        "description": {
+          "ar": "من بدء الوحي في حراء إلى محطات الهجرة إلى المدينة."
+        },
+        "id": "hira-to-medina",
+        "kind": "path",
+        "steps": [
+          {
+            "citationIds": [
+              "sira-hira"
+            ],
+            "id": "revelation",
+            "introduction": {
+              "ar": "يرد غار حراء في خبر بدء الوحي، وترد فيه عودة النبي ﷺ إلى خديجة."
+            },
+            "target": {
+              "collection": "events",
+              "id": "event-first-revelation"
+            },
+            "visual": {
+              "key": "mountain",
+              "kind": "icon"
+            }
+          },
+          {
+            "citationIds": [
+              "sira-hira"
+            ],
+            "id": "khadija",
+            "introduction": {
+              "ar": "تظهر خديجة بنت خويلد في خبر بدء الوحي."
+            },
+            "target": {
+              "collection": "characters",
+              "id": "khadija-bint-khuwaylid"
+            },
+            "visual": {
+              "key": "user",
+              "kind": "icon"
+            }
+          },
+          {
+            "citationIds": [
+              "sira-thawr"
+            ],
+            "id": "thawr",
+            "introduction": {
+              "ar": "غار ثور في خبر الهجرة."
+            },
+            "target": {
+              "collection": "locations",
+              "id": "location-thawr-cave"
+            },
+            "visual": {
+              "key": "mountain",
+              "kind": "icon"
+            }
+          },
+          {
+            "citationIds": [
+              "sira-thawr",
+              "sira-quba",
+              "sira-medina"
+            ],
+            "id": "hijrah",
+            "introduction": {
+              "ar": "محطات ترويها السيرة. العرض يتبع المحطات المسماة."
+            },
+            "target": {
+              "collection": "routes",
+              "id": "journey-prophet-hijrah"
+            },
+            "visual": {
+              "key": "route",
+              "kind": "icon"
+            }
+          }
+        ],
+        "title": {
+          "ar": "من حراء إلى المدينة"
+        },
+        "visual": {
+          "key": "route",
+          "kind": "icon"
+        }
+      },
+      {
+        "citationIds": [
+          "quran-badr"
+        ],
+        "id": "badr-view",
+        "kind": "record",
+        "target": {
+          "collection": "locations",
+          "id": "location-badr"
+        },
+        "title": {
+          "ar": "بدر اليوم"
+        },
+        "visual": {
+          "alt": {
+            "ar": "جبال وأرض مفتوحة في صورة حديثة لبدر"
+          },
+          "fallbackIcon": "flag",
+          "kind": "media",
+          "mediaId": "media-badr-modern"
+        }
+      },
+      {
+        "citationIds": [
+          "tabari-saqifa"
+        ],
+        "id": "saqifa",
+        "kind": "record",
+        "target": {
+          "collection": "events",
+          "id": "event-saqifa"
+        },
+        "title": {
+          "ar": "اجتماع السقيفة"
+        },
+        "visual": {
+          "key": "book",
+          "kind": "icon"
+        }
+      },
+      {
+        "citationIds": [
+          "tabari-jerusalem"
+        ],
+        "id": "iliya",
+        "kind": "record",
+        "target": {
+          "collection": "locations",
+          "id": "location-jerusalem"
+        },
+        "title": {
+          "ar": "إيلياء في خبر الطبري"
+        },
+        "visual": {
+          "key": "pin",
+          "kind": "icon"
+        }
+      },
+      {
+        "citationIds": [
+          "sira-abyssinia",
+          "tabari-uthman"
+        ],
+        "id": "uthman",
+        "kind": "record",
+        "target": {
+          "collection": "characters",
+          "id": "uthman-ibn-affan"
+        },
+        "title": {
+          "ar": "عثمان بن عفان"
+        },
+        "visual": {
+          "key": "user",
+          "kind": "icon"
+        }
+      },
+      {
+        "citationIds": [
+          "tabari-ali-death"
+        ],
+        "id": "kufa",
+        "kind": "record",
+        "target": {
+          "collection": "locations",
+          "id": "location-kufa"
+        },
+        "title": {
+          "ar": "الكوفة"
+        },
+        "visual": {
+          "key": "pin",
+          "kind": "icon"
+        }
+      }
+    ],
+    "revision": 2,
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-30T00:00:00.000Z"
+  }
+]

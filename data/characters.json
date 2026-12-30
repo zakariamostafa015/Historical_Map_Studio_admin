@@ -1,10 +1,29 @@
 [
   {
-    "aliases": [],
+    "aliases": [
+      {
+        "ar": "ابن أبي قحافة"
+      },
+      {
+        "ar": "عتيق"
+      }
+    ],
+    "biography": {
+      "ar": "تذكره السيرة رفيقًا للنبي ﷺ في الهجرة، ويرد اسمه في أخبار السقيفة واليمامة عند الطبري."
+    },
+    "biographyCitationIds": [
+      "sira-thawr",
+      "tabari-saqifa",
+      "tabari-yamama"
+    ],
     "citationIds": [
+      "sira-thawr",
+      "tabari-saqifa",
+      "tabari-yamama",
+      "ux05-abu-bakr-identity",
       "evidence-abu-bakr-succession"
     ],
-    "color": "#0f766e",
+    "color": "#835d24",
     "createdAt": "2026-11-29T13:42:43.205Z",
     "editorialStatus": "draft",
     "id": "abu-bakr-al-siddiq",
@@ -12,16 +31,147 @@
       "ar": "أبو بكر الصديق",
       "en": "Abu Bakr al-Siddiq"
     },
+    "profile": {
+      "biography": {
+        "ar": [
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "رفيق الهجرة"
+              }
+            ],
+            "id": "hijrah-heading",
+            "kind": "heading",
+            "level": 1
+          },
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "في الخبر الذي أورده ابن هشام عن عائشة، طلب أبو بكر صحبة النبي ﷺ عندما أُذن له بالخروج. وتذكر الرواية راحلتين أعدّهما أبو بكر والاستعانة بدليل للرحلة. وفي الخبر التالي يرد اسم أبي بكر في خبر الغار."
+              },
+              {
+                "citationIds": [
+                  "ux05-abu-bakr-hijrah"
+                ],
+                "kind": "citation"
+              }
+            ],
+            "id": "hijrah-passage",
+            "kind": "paragraph"
+          },
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "اجتماع سقيفة بني ساعدة"
+              }
+            ],
+            "id": "saqifa-heading",
+            "kind": "heading",
+            "level": 1
+          },
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "يورد الطبري في أخبار سنة إحدى عشرة أن الأنصار اجتمعوا في سقيفة بني ساعدة. وفي رواية عبد الله بن عبد الرحمن الأنصاري، أبلغ عمر أبا بكر بالاجتماع، فتوجّها إليه ولقيا أبا عبيدة في الطريق. وترد مشاركة أبي بكر في الحديث في الرواية نفسها. يخص هذا الموضع خبر الوصول إلى الاجتماع والكلام فيه."
+              },
+              {
+                "citationIds": [
+                  "ux05-abu-bakr-saqifa"
+                ],
+                "kind": "citation"
+              }
+            ],
+            "id": "saqifa-passage",
+            "kind": "paragraph"
+          },
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "توجيهات إلى اليمامة"
+              }
+            ],
+            "id": "yamama-heading",
+            "kind": "heading",
+            "level": 1
+          },
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "ينقل الطبري إرسال أبي بكر عكرمة إلى اليمامة وتوجيه شرحبيل. وفي مطلع الفصل يورد روايات مختلفة في سنة بعض الوقائع. يذكر هذا الخبر دور أبي بكر في التوجيه."
+              },
+              {
+                "citationIds": [
+                  "ux05-abu-bakr-yamama"
+                ],
+                "kind": "citation"
+              }
+            ],
+            "id": "yamama-passage",
+            "kind": "paragraph"
+          }
+        ],
+        "en": [
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "In an account from Aisha related by Ibn Hisham, Abu Bakr asks to accompany the Prophet on the migration. The account mentions two mounts he prepared and the hiring of a guide."
+              },
+              {
+                "citationIds": [
+                  "ux05-abu-bakr-hijrah"
+                ],
+                "kind": "citation"
+              }
+            ],
+            "id": "hijrah-passage-en",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "death": {
+        "citationIds": [
+          "ux05-abu-bakr-death"
+        ],
+        "date": {
+          "calendar": "hijri",
+          "certainty": "stated",
+          "date": {
+            "precision": "year",
+            "year": 13
+          },
+          "kind": "point",
+          "originalText": "سنة ثلاث عشرة من الهجرة"
+        }
+      }
+    },
     "revision": 49,
     "schemaVersion": 1,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   },
   {
-    "aliases": [],
+    "aliases": [
+      {
+        "ar": "ذات النطاقين"
+      }
+    ],
+    "biography": {
+      "ar": "تظهر أسماء في خبر إعداد زاد الهجرة. وتنقل السيرة تفسير لقب ذات النطاقين."
+    },
+    "biographyCitationIds": [
+      "sira-asma"
+    ],
     "citationIds": [
+      "sira-asma",
       "evidence-asma-provisions"
     ],
-    "color": "#39717e",
+    "color": "#794b5b",
     "createdAt": "2026-11-30T09:36:18.735Z",
     "editorialStatus": "draft",
     "id": "asma-bint-abi-bakr",
@@ -29,34 +179,99 @@
       "ar": "أسماء بنت أبي بكر",
       "en": "Asma bint Abi Bakr"
     },
+    "profile": {
+      "biography": {
+        "ar": [
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "الزاد عند المغادرة"
+              }
+            ],
+            "id": "provisions-heading",
+            "kind": "heading",
+            "level": 1
+          },
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "يذكر ابن هشام أن أسماء بنت أبي بكر أحضرت الزاد واستعملت نطاقها لتعليقه عند الرحيل. ويرد في الخبر اسم ذات النطاق، وينقل ابن هشام أيضًا صيغة ذات النطاقين."
+              },
+              {
+                "citationIds": [
+                  "sira-asma"
+                ],
+                "kind": "citation"
+              }
+            ],
+            "id": "provisions-passage",
+            "kind": "paragraph"
+          }
+        ]
+      }
+    },
     "revision": 49,
     "schemaVersion": 1,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   },
   {
-    "aliases": [],
+    "aliases": [
+      {
+        "ar": "محمد بن عبد الله"
+      }
+    ],
+    "biography": {
+      "ar": "ينقل ابن هشام خبر بدء الوحي بحراء وهجرة النبي ﷺ إلى المدينة، ويورد خبر بدر الكبرى."
+    },
+    "biographyCitationIds": [
+      "sira-hira",
+      "sira-thawr",
+      "sira-medina",
+      "sira-badr"
+    ],
     "citationIds": [
+      "sira-hira",
+      "sira-thawr",
+      "sira-medina",
+      "sira-badr",
       "evidence-first-revelation",
       "evidence-prophet-migration-permission"
     ],
-    "color": "#166d59",
+    "color": "#286851",
     "createdAt": "2026-11-30T09:36:18.735Z",
     "editorialStatus": "draft",
     "id": "prophet-muhammad",
     "name": {
-      "ar": "محمد ﷺ",
-      "en": "Muhammad ﷺ"
+      "ar": "النبي محمد ﷺ",
+      "en": "Prophet Muhammad"
     },
     "revision": 49,
     "schemaVersion": 1,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   },
   {
-    "aliases": [],
+    "aliases": [
+      {
+        "ar": "عثمان"
+      }
+    ],
+    "biography": {
+      "ar": "يسمي ابن هشام عثمان في الهجرة إلى الحبشة. يجمع الطبري روايات عن حصاره ومقتله."
+    },
+    "biographyCitationIds": [
+      "sira-abyssinia",
+      "tabari-uthman-siege",
+      "tabari-uthman"
+    ],
     "citationIds": [
+      "sira-abyssinia",
+      "tabari-uthman-siege",
+      "tabari-uthman",
       "evidence-uthman-succession"
     ],
-    "color": "#775939",
+    "color": "#276684",
     "createdAt": "2026-11-30T09:36:18.735Z",
     "editorialStatus": "draft",
     "id": "uthman-ibn-affan",
@@ -66,6 +281,220 @@
     },
     "revision": 49,
     "schemaVersion": 1,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "aliases": [
+      {
+        "ar": "خديجة"
+      }
+    ],
+    "biography": {
+      "ar": "يروي ابن هشام رجوع النبي ﷺ إلى خديجة في سياق خبر بدء الوحي."
+    },
+    "biographyCitationIds": [
+      "sira-hira"
+    ],
+    "citationIds": [
+      "sira-hira"
+    ],
+    "color": "#6b4961",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "khadija-bint-khuwaylid",
+    "name": {
+      "ar": "خديجة بنت خويلد",
+      "en": "Khadija bint Khuwaylid"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "aliases": [],
+    "biography": {
+      "ar": "يسميها ابن هشام ابنة النبي ﷺ وزوجة عثمان في قائمة من هاجروا إلى الحبشة."
+    },
+    "biographyCitationIds": [
+      "sira-abyssinia"
+    ],
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "color": "#3f6e6a",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ruqayya-bint-muhammad",
+    "name": {
+      "ar": "رقية بنت محمد",
+      "en": "Ruqayya bint Muhammad"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "aliases": [
+      {
+        "ar": "عمر"
+      }
+    ],
+    "biography": {
+      "ar": "يذكر الطبري حضور عمر في خبر السقيفة، ويروي عنه أخبارًا في سياق إيلياء والقادسية."
+    },
+    "biographyCitationIds": [
+      "tabari-saqifa",
+      "tabari-jerusalem",
+      "tabari-qadisiyya"
+    ],
+    "citationIds": [
+      "tabari-saqifa",
+      "tabari-jerusalem",
+      "tabari-qadisiyya"
+    ],
+    "color": "#386c43",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "umar-ibn-al-khattab",
+    "name": {
+      "ar": "عمر بن الخطاب",
+      "en": "Umar ibn al-Khattab"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "aliases": [
+      {
+        "ar": "علي"
+      }
+    ],
+    "biography": {
+      "ar": "يروي الطبري مسيره نحو البصرة وبعثه إلى أهل الكوفة، ويورد خبر مقتله في حوادث سنة أربعين."
+    },
+    "biographyCitationIds": [
+      "tabari-basra",
+      "tabari-kufa-mission",
+      "tabari-ali-death"
+    ],
+    "citationIds": [
+      "tabari-basra",
+      "tabari-kufa-mission",
+      "tabari-ali-death"
+    ],
+    "color": "#665090",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ali-ibn-abi-talib",
+    "name": {
+      "ar": "علي بن أبي طالب",
+      "en": "Ali ibn Abi Talib"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "aliases": [],
+    "biography": {
+      "ar": "يذكر الطبري الحسن ابنًا لعلي في خبر البعث إلى أهل الكوفة."
+    },
+    "biographyCitationIds": [
+      "tabari-kufa-mission"
+    ],
+    "citationIds": [
+      "tabari-kufa-mission"
+    ],
+    "color": "#397080",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "hasan-ibn-ali",
+    "name": {
+      "ar": "الحسن بن علي",
+      "en": "Hasan ibn Ali"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "aliases": [],
+    "biography": {
+      "ar": "ينقل الطبري ذكر سعد بن عبادة في خبر اجتماع الأنصار في السقيفة."
+    },
+    "biographyCitationIds": [
+      "tabari-saqifa"
+    ],
+    "citationIds": [
+      "tabari-saqifa"
+    ],
+    "color": "#6b6730",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "saad-ibn-ubada",
+    "name": {
+      "ar": "سعد بن عبادة",
+      "en": "Sa'd ibn Ubada"
+    },
+    "profile": {
+      "biography": {
+        "ar": [
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "ذكر سعد في خبر السقيفة"
+              }
+            ],
+            "id": "saad-saqifa-heading",
+            "kind": "heading",
+            "level": 1
+          },
+          {
+            "content": [
+              {
+                "kind": "text",
+                "text": "يورد الطبري أن الأنصار اجتمعوا في سقيفة بني ساعدة، وأن فريقًا منهم أراد تولية سعد بن عبادة. ويذكر الخبر أنه حضر الاجتماع وهو مريض."
+              },
+              {
+                "citationIds": [
+                  "tabari-saqifa"
+                ],
+                "kind": "citation"
+              }
+            ],
+            "id": "saad-saqifa-passage",
+            "kind": "paragraph"
+          }
+        ]
+      }
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "aliases": [],
+    "biography": {
+      "ar": "يذكره الطبري في الرواية المنقولة عن الواقدي في خبر الإسكندرية."
+    },
+    "biographyCitationIds": [
+      "tabari-alexandria"
+    ],
+    "citationIds": [
+      "tabari-alexandria"
+    ],
+    "color": "#586746",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "amr-ibn-al-as",
+    "name": {
+      "ar": "عمرو بن العاص",
+      "en": "Amr ibn al-As"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   }
 ]

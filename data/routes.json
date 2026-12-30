@@ -1,11 +1,13 @@
 [
   {
-    "allowAnimation": true,
+    "allowAnimation": false,
     "citationIds": [
+      "sira-thawr",
+      "sira-quba",
       "evidence-hijrah-chronology",
       "evidence-hijrah-quba-arrival"
     ],
-    "confidence": "illustrative",
+    "confidence": "documented",
     "createdAt": "2026-11-30T09:36:18.735Z",
     "date": {
       "calendar": "hijri",
@@ -19,19 +21,22 @@
     },
     "editorialStatus": "draft",
     "explanation": {
-      "ar": "تذكر رواية أخرى وجود أبي بكر لاحقًا في المدينة. ينتهي هذا التسلسل في قباء حيث تثبت الرواية وصوله. الخط مرسوم يدويًا لاختبار محرّر المسارات. لا تمثّل رؤوسه أثر الطريق التاريخي.",
-      "en": "A separate account places Abu Bakr later in Medina. This itinerary ends at his attested arrival at Quba. This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path."
+      "ar": "المحطات مسمّاة في السيرة. لم يُرسم الطريق بينها."
     },
     "id": "journey-abu-bakr-hijrah",
-    "interpretation": "illustrative",
+    "interpretation": "stops-only",
     "movementContext": {
       "ar": "خرج أبو بكر في صحبة النبي ﷺ ووصل معه إلى قباء.",
       "en": "Abu Bakr departed with the Prophet ﷺ and arrived with him at Quba."
     },
     "participationCitationIds": [
+      "sira-thawr",
       "citation-abu-bakr-hijra-3905"
     ],
     "personId": "abu-bakr-al-siddiq",
+    "regionIds": [
+      "hijaz"
+    ],
     "revision": 53,
     "schemaVersion": 1,
     "segmentIds": [
@@ -39,6 +44,7 @@
       "journey-abu-bakr-hijrah-leg-2"
     ],
     "sourceIds": [
+      "ibn-hisham-saqqa-1955",
       "sahih-al-bukhari",
       "source-cambridge-islam-chronology",
       "source-phase09-illustrative-route-qa"
@@ -47,17 +53,20 @@
       "ar": "هجرة أبي بكر",
       "en": "Abu Bakr’s Hijrah"
     },
-    "updatedAt": "2026-11-30T10:06:26.229Z",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
     "visible": true
   },
   {
-    "allowAnimation": true,
+    "allowAnimation": false,
     "citationIds": [
+      "sira-thawr",
+      "sira-quba",
+      "sira-medina",
       "evidence-hijrah-chronology",
       "evidence-prophet-migration-permission",
       "evidence-prophet-medina-arrival"
     ],
-    "confidence": "illustrative",
+    "confidence": "documented",
     "createdAt": "2026-11-30T09:36:18.735Z",
     "date": {
       "calendar": "hijri",
@@ -71,19 +80,22 @@
     },
     "editorialStatus": "draft",
     "explanation": {
-      "ar": "تسلسل المحطات موثق في الروايات. تظهر المحطات مع بيان ما يتوفر عن كل مرحلة. الخط مرسوم يدويًا لاختبار محرّر المسارات. لا تمثّل رؤوسه أثر الطريق التاريخي.",
-      "en": "The accounts record an order of stops. Each leg describes the evidence available for that interval. This line was hand-drawn to test the Route Builder. Its vertices do not represent a verified historical path."
+      "ar": "المحطات مسمّاة في السيرة. لم يُرسم الطريق بينها."
     },
     "id": "journey-prophet-hijrah",
-    "interpretation": "illustrative",
+    "interpretation": "stops-only",
     "movementContext": {
       "ar": "الهجرة من مكة إلى المدينة.",
       "en": "Migration from Mecca to Medina."
     },
     "participationCitationIds": [
+      "sira-thawr",
       "evidence-prophet-migration-permission"
     ],
     "personId": "prophet-muhammad",
+    "regionIds": [
+      "hijaz"
+    ],
     "revision": 53,
     "schemaVersion": 1,
     "segmentIds": [
@@ -92,6 +104,7 @@
       "journey-prophet-hijrah-leg-3"
     ],
     "sourceIds": [
+      "ibn-hisham-saqqa-1955",
       "sahih-al-bukhari",
       "source-cambridge-islam-chronology",
       "source-phase09-illustrative-route-qa"
@@ -100,7 +113,97 @@
       "ar": "هجرة النبي ﷺ",
       "en": "The Prophet’s Hijrah"
     },
-    "updatedAt": "2026-11-30T10:06:26.229Z",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "visible": true
+  },
+  {
+    "allowAnimation": false,
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 622
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    },
+    "editorialStatus": "draft",
+    "explanation": {
+      "ar": "أرض الحبشة وجهة في الخبر. الميناء والخط بين الموضعين غير موثقين هنا."
+    },
+    "id": "journey-uthman-ibn-affan-abyssinia",
+    "interpretation": "stops-only",
+    "participationCitationIds": [
+      "sira-abyssinia"
+    ],
+    "personId": "uthman-ibn-affan",
+    "revision": 1,
+    "schemaVersion": 1,
+    "segmentIds": [
+      "journey-uthman-ibn-affan-abyssinia-leg-1"
+    ],
+    "sourceIds": [
+      "ibn-hisham-saqqa-1955"
+    ],
+    "title": {
+      "ar": "هجرة عثمان إلى الحبشة"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "visible": true
+  },
+  {
+    "allowAnimation": false,
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 622
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    },
+    "editorialStatus": "draft",
+    "explanation": {
+      "ar": "أرض الحبشة وجهة في الخبر. الميناء والخط بين الموضعين غير موثقين هنا."
+    },
+    "id": "journey-ruqayya-bint-muhammad-abyssinia",
+    "interpretation": "stops-only",
+    "participationCitationIds": [
+      "sira-abyssinia"
+    ],
+    "personId": "ruqayya-bint-muhammad",
+    "revision": 1,
+    "schemaVersion": 1,
+    "segmentIds": [
+      "journey-ruqayya-bint-muhammad-abyssinia-leg-1"
+    ],
+    "sourceIds": [
+      "ibn-hisham-saqqa-1955"
+    ],
+    "title": {
+      "ar": "هجرة رقية إلى الحبشة"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z",
     "visible": true
   }
 ]

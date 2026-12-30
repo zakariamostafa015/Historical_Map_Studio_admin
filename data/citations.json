@@ -1,6 +1,870 @@
 [
   {
     "claim": {
+      "ar": "مرجع لنقطة بلدة بدر الحديثة.",
+      "en": "Modern town reference for Badr."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-badr-modern-point",
+    "locator": {
+      "kind": "archive-id",
+      "value": "geonames-107744"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.geonames.org/107744/badr-hunayn.html"
+  },
+  {
+    "claim": {
+      "ar": "نقطة الكعبة الحالية مرجع تقريبي لعرض مكة.",
+      "en": "The present Kaaba is an approximate map anchor for Mecca."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-mecca-map-anchor",
+    "locator": {
+      "kind": "section",
+      "value": "Q16348080, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q16348080"
+  },
+  {
+    "claim": {
+      "ar": "نقطة المسجد النبوي الحالي مرجع تقريبي لعرض المدينة.",
+      "en": "The present Prophet’s Mosque is an approximate map anchor for Medina."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-medina-map-anchor",
+    "locator": {
+      "kind": "section",
+      "value": "Q486080, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q486080"
+  },
+  {
+    "claim": {
+      "ar": "يشير الإحداثي إلى مسجد قباء الحالي.",
+      "en": "The coordinate identifies the present Quba Mosque."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-quba-modern-point",
+    "locator": {
+      "kind": "section",
+      "value": "Q276569, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q276569"
+  },
+  {
+    "claim": {
+      "ar": "يحدد السجل موضع غار ثور المعاصر.",
+      "en": "The item supplies a modern point for the Cave of Thawr."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-thawr-modern-point",
+    "locator": {
+      "kind": "section",
+      "value": "Q6025084, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q6025084"
+  },
+  {
+    "claim": {
+      "ar": "يشير الإحداثي إلى جبل أحد.",
+      "en": "The coordinate identifies Mount Uhud."
+    },
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "evidence-uhud-modern-point",
+    "locator": {
+      "kind": "section",
+      "value": "Q1436040, coordinate location (P625)"
+    },
+    "revision": 49,
+    "schemaVersion": 1,
+    "sourceId": "source-wikidata-landmarks",
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Q1436040"
+  },
+  {
+    "claim": {
+      "ar": "النقطة المرجعية الحديثة: مكة"
+    },
+    "createdAt": "2026-11-24T11:10:25.680Z",
+    "editorialStatus": "draft",
+    "id": "gazetteer-reference-geonames-104515",
+    "locator": {
+      "kind": "archive-id",
+      "value": "geonames-104515"
+    },
+    "notes": "نقطة مرجعية للمدينة الحديثة؛ دقة الموضع غير محددة في المصدر.",
+    "revision": 3,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-11-24T11:10:25.680Z",
+    "url": "https://www.geonames.org/104515/makkah.html"
+  },
+  {
+    "claim": {
+      "ar": "النقطة المرجعية الحديثة: المدينة المنورة"
+    },
+    "createdAt": "2026-11-24T14:02:06.737Z",
+    "editorialStatus": "draft",
+    "id": "gazetteer-reference-geonames-109223",
+    "locator": {
+      "kind": "archive-id",
+      "value": "geonames-109223"
+    },
+    "notes": "نقطة مرجعية للمدينة الحديثة؛ دقة الموضع غير محددة في المصدر.",
+    "revision": 5,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-11-24T14:02:06.737Z",
+    "url": "https://www.geonames.org/109223/madinah.html"
+  },
+  {
+    "claim": {
+      "ar": "مصدر تضاريس الخريطة التاريخية",
+      "en": "Source raster for the verified regional Historical tiles"
+    },
+    "createdAt": "2026-11-23T11:39:13Z",
+    "editorialStatus": "published",
+    "id": "natural-earth-raster",
+    "locator": {
+      "kind": "section",
+      "value": "Natural Earth II with Shaded Relief, Water, and Drainages — large size"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "natural-earth",
+    "updatedAt": "2026-11-23T11:39:13Z"
+  },
+  {
+    "claim": {
+      "ar": "خدمة بلاطات الخريطة المرجعية",
+      "en": "Usage policy for the Standard Reference tile service"
+    },
+    "createdAt": "2026-11-23T11:39:13Z",
+    "editorialStatus": "published",
+    "id": "osm-standard-tiles",
+    "locator": {
+      "kind": "url",
+      "value": "https://operations.osmfoundation.org/policies/tiles/"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "openstreetmap",
+    "updatedAt": "2026-11-23T11:39:13Z"
+  },
+  {
+    "claim": {
+      "ar": "تذكر الآية بدرًا بالاسم."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "quran-badr",
+    "locator": {
+      "kind": "section",
+      "value": "3/123"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "quran-arabic-digital",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://quran.com/3/123"
+  },
+  {
+    "claim": {
+      "ar": "تذكر الآية الغار والرفيق دون تسمية الموضع أو إيراد إحداثيات."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "quran-cave",
+    "locator": {
+      "kind": "section",
+      "value": "9/40"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "quran-arabic-digital",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://quran.com/9/40"
+  },
+  {
+    "claim": {
+      "ar": "ينقل ابن هشام خبر بدء الوحي في حراء ورجوع النبي ﷺ إلى خديجة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-hira",
+    "locator": {
+      "kind": "section",
+      "value": "ابتداء الوحي، الخزانة، الصفحة الرقمية ١٠٥"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://khzanah.com/books/23833?pageIndex=105"
+  },
+  {
+    "claim": {
+      "ar": "يروي ابن هشام خروج جماعة إلى أرض الحبشة، ويسمي عثمان ورقية زوجته وابنة النبي ﷺ."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-abyssinia",
+    "locator": {
+      "kind": "page",
+      "value": "ج ١، ص ٣٢١–٣٢٢ · أول الهجرة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/344-1"
+  },
+  {
+    "claim": {
+      "ar": "ينقل ابن هشام خبر خروج النبي ﷺ وأبي بكر من مكة إلى غار ثور."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-thawr",
+    "locator": {
+      "kind": "page",
+      "value": "ج ١، ص ٤٨٥–٤٨٦ · غار ثور"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+  },
+  {
+    "claim": {
+      "ar": "يذكر ابن هشام أسماء بنت أبي بكر في خبر إعداد زاد الهجرة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-asma",
+    "locator": {
+      "kind": "page",
+      "value": "ج ١، ص ٤٨٦–٤٨٨ · زاد الرحلة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+  },
+  {
+    "claim": {
+      "ar": "يروي ابن هشام قدوم النبي ﷺ وأبي بكر إلى قباء."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-quba",
+    "locator": {
+      "kind": "page",
+      "value": "ج ١، ص ٤٩٢–٤٩٤ · قدوم قباء"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+  },
+  {
+    "claim": {
+      "ar": "يروي ابن هشام خروج النبي ﷺ من قباء إلى المدينة بعد الإقامة فيها."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-medina",
+    "locator": {
+      "kind": "page",
+      "value": "ج ١، ص ٤٩٤–٤٩٥ · الخروج إلى المدينة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+  },
+  {
+    "claim": {
+      "ar": "تورد السيرة خبر استنفار النبي ﷺ أصحابه في سياق بدر الكبرى."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-badr",
+    "locator": {
+      "kind": "page",
+      "value": "ج ١، ص ٦٠٦–٦٠٧ · غزوة بدر الكبرى"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/629-1"
+  },
+  {
+    "claim": {
+      "ar": "يورد ابن هشام رواية غزوة أحد وخروج النبي ﷺ إلى موضعها."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-uhud",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٢، ص ٦٠–٦٦ · غزوة أحد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/797"
+  },
+  {
+    "claim": {
+      "ar": "يذكر ابن هشام حفر الخندق عند المدينة في خبر شوال سنة خمس."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-trench",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٢، ص ٢١٤، ٢١٦ · تاريخ الغزوة وحفر الخندق"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/951"
+  },
+  {
+    "claim": {
+      "ar": "يورد ابن هشام خروج النبي ﷺ من المدينة وخبر الحديبية أواخر السنة السادسة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-hudaybiyya",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٢، ص ٣٠٨–٣١٥ · أمر الحديبية"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/1045"
+  },
+  {
+    "claim": {
+      "ar": "يروي ابن هشام المسير إلى خيبر في المحرم سنة سبع."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-khaybar",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٢، ص ٣٢٨–٣٣٦ · المسير إلى خيبر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/1065"
+  },
+  {
+    "claim": {
+      "ar": "يذكر النص الحجاز اسمًا جغرافيًا، دون وصف حدود الإقليم."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "sira-hijaz",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٢، ص ٦٠٨ · ذكر جملة الغزوات"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/1345-1"
+  },
+  {
+    "claim": {
+      "ar": "يروي الطبري اجتماع الأنصار في السقيفة، ومجيء أبي بكر وعمر، وذكر سعد بن عبادة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-saqifa",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٢١٨–٢١٩ · خبر السقيفة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1492"
+  },
+  {
+    "claim": {
+      "ar": "ينقل الطبري ما يفيد صلة أبي بكر بتحركات في اليمامة. لا يحدد هذا المقطع موضع المعركة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-yamama",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٣١٥ · خبر إرسال الأمر إلى اليمامة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1586"
+  },
+  {
+    "claim": {
+      "ar": "ينقل الطبري خبرًا عن الصلح مع أهل إيلياء في عهد عمر."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-jerusalem",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٦٠٧–٦٠٩ · ذكر فتح بيت المقدس"
+    },
+    "notes": "يتضمن الباب صيغًا متعددة للأحداث. لم يعتمد الأطلس نص العهد أو يومًا محددًا.",
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1879"
+  },
+  {
+    "claim": {
+      "ar": "يروي الطبري أخبار وقعة اليرموك ويوردها في سياق أحداث سنة ثلاث عشرة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-yarmuk",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٣٩٤ وما بعدها · خبر اليرموك"
+    },
+    "notes": "تأريخ التقرير ضمن الحولية لا يحسم الخلاف. العرض مرتبط بحدود انتقال الفترتين.",
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1667"
+  },
+  {
+    "claim": {
+      "ar": "يورد الطبري خبر التهيؤ للقادسية وتوجيهات منسوبة إلى عمر."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-qadisiyya",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٤٧٧–٤٧٩ · ما هيّج أمر القادسية"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1750"
+  },
+  {
+    "claim": {
+      "ar": "يورد الطبري خبر الانتقال من المدائن واختطاط الكوفة في رواية سيف ضمن حوادث سنة سبع عشرة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-kufa-founding",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٤، ص ٤٠–٤١ · اختطاط الكوفة في رواية سيف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1931-1"
+  },
+  {
+    "claim": {
+      "ar": "يذكر الطبري أقوالًا مختلفة في خبر الإسكندرية وتأريخه. يسمي الواقدي عمرو بن العاص في روايته."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-alexandria",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٤، ص ٢٥٠ · أحداث سنة خمس وعشرين"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/2141"
+  },
+  {
+    "claim": {
+      "ar": "يذكر الخبر الشام بوصفها سياقًا جغرافيًا للوقائع."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-sham",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٦٠٥–٦٠٧ · فتح بيسان ووقعة أجنادين"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1877"
+  },
+  {
+    "claim": {
+      "ar": "ينقل الطبري روايات مختلفة في تاريخ مقتل عثمان، ومنها سنة خمس وثلاثين وأخرى سنة ست وثلاثين."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-uthman",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٤، ص ٤١٥–٤١٧ · وقت مقتل عثمان"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/2304"
+  },
+  {
+    "claim": {
+      "ar": "يروي الطبري أخبارًا عن الصلاة في مسجد النبي ﷺ أثناء حصار عثمان."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-uthman-siege",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٤، ص ٤٢٣ · مَن كان يصلي حين حصر عثمان"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/2312"
+  },
+  {
+    "claim": {
+      "ar": "تذكر روايات أوردها الطبري أن علي بن أبي طالب صلّى بالناس أثناء حصار عثمان، وتختلف فيمن أمّ الناس قبله."
+    },
+    "createdAt": "2026-12-30T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ux07-tabari-ali-prayer-during-siege",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٤، ص ٤٢٣ · مَن كان يصلي حين حصر عثمان"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-30T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/2312"
+  },
+  {
+    "claim": {
+      "ar": "يذكر خبر سيف عند الطبري الحسن بن علي ضمن نفر نهضوا لنصرة عثمان ثم انصرفوا بطلبه."
+    },
+    "createdAt": "2026-12-30T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ux07-tabari-hasan-in-siege-report",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٤، ص ٣٥٣ · رجع الحديث إلى حديث سيف عن شيوخه"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-30T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/2234"
+  },
+  {
+    "claim": {
+      "ar": "يفرد الطبري خبرًا لمسير علي نحو البصرة في سياق أحداث سنة ست وثلاثين."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-basra",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٤، ص ٤٧٧–٤٨٧ · مسير علي نحو البصرة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/2366"
+  },
+  {
+    "claim": {
+      "ar": "يروي الطبري بعث علي ابنه الحسن وعمار بن ياسر إلى أهل الكوفة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-kufa-mission",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٤، ص ٤٩٩–٥٠٠ · بعث الحسن وعمار إلى الكوفة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/2388"
+  },
+  {
+    "claim": {
+      "ar": "يورد الطبري مقتل علي في حوادث ٤٠هـ، وينقل رواية تذكر الكوفة مع خلاف في اليوم والشهر."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "tabari-ali-death",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٥، ص ١٤٣ · خبر مقتل علي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://usul.ai/ar/t/tarikh-al-tabari/2604"
+  },
+  {
+    "claim": {
+      "ar": "إحداثيا الموضع المعاصر (طول، عرض): 39.28031, 25.71344"
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "atlas-geo-khaybar",
+    "locator": {
+      "kind": "dataset-version",
+      "value": "GeoNames 104979"
+    },
+    "notes": "مرجع جغرافي معاصر. العرض التاريخي تقريبٌ على مستوى البلدة.",
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://www.geonames.org/104979/khaybar.html"
+  },
+  {
+    "claim": {
+      "ar": "إحداثيا الموضع المعاصر (طول، عرض): 35.21633, 31.76904"
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "atlas-geo-jerusalem",
+    "locator": {
+      "kind": "dataset-version",
+      "value": "GeoNames 281184"
+    },
+    "notes": "مرجع جغرافي معاصر. العرض التاريخي تقريبٌ على مستوى البلدة.",
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://www.geonames.org/281184/jerusalem.html"
+  },
+  {
+    "claim": {
+      "ar": "إحداثيا الموضع المعاصر (طول، عرض): 44.44017, 32.05114"
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "atlas-geo-kufa",
+    "locator": {
+      "kind": "dataset-version",
+      "value": "GeoNames 99135"
+    },
+    "notes": "مرجع جغرافي معاصر. العرض التاريخي تقريبٌ على مستوى البلدة.",
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://www.geonames.org/99135/kufa.html"
+  },
+  {
+    "claim": {
+      "ar": "إحداثيا الموضع المعاصر (طول، عرض): 29.91582, 31.20176"
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "atlas-geo-alexandria",
+    "locator": {
+      "kind": "dataset-version",
+      "value": "GeoNames 361058"
+    },
+    "notes": "مرجع جغرافي معاصر. العرض التاريخي تقريبٌ على مستوى البلدة.",
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://www.geonames.org/361058/alexandria.html"
+  },
+  {
+    "claim": {
+      "ar": "تورد الآية اسم يثرب في خطاب أثناء سياق الأحزاب."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "quran-yathrib",
+    "locator": {
+      "kind": "section",
+      "value": "33/13"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "quran-arabic-digital",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://quran.com/33/13"
+  },
+  {
+    "claim": {
+      "ar": "يبيّن سجل الصورة الرخصة CC BY 2.0 وإسناد المصوّر ومراجعة رخصة Flickr سنة ٢٠٢٢."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "asset-badr-rights",
+    "locator": {
+      "kind": "section",
+      "value": "Commons oldid 962450860 · Licensing"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "asset-badr-mortel",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:General_view_of_the_battlefield_and_burial_ground_of_Badr,_Saudi_Arabia,_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_(4).jpg&oldid=962450860"
+  },
+  {
+    "claim": {
+      "ar": "يورد الطبري اسمي عبد الله وعتيق في أخبار اسم أبي بكر، مع اختلاف الروايات في تفسير التسمية."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ux05-abu-bakr-identity",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٤٢٤–٤٢٥"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1697-1"
+  },
+  {
+    "claim": {
+      "ar": "يضع الخبر وفاة أبي بكر في سنة ثلاث عشرة للهجرة."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ux05-abu-bakr-death",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٤٢٠"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1692"
+  },
+  {
+    "claim": {
+      "ar": "تذكر رواية الهجرة طلب أبي بكر الصحبة، وراحلتين أعدّهما، والاستعانة بدليل، ثم صحبته في الغار."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ux05-abu-bakr-hijrah",
+    "locator": {
+      "kind": "page",
+      "value": "ج ١، ص ٤٨٥–٤٨٦"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham/503"
+  },
+  {
+    "claim": {
+      "ar": "يروي الطبري وصول أبي بكر وعمر وأبي عبيدة إلى اجتماع السقيفة، ويورد حديث أبي بكر فيه."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ux05-abu-bakr-saqifa",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٢١٩–٢٢٠"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1492"
+  },
+  {
+    "claim": {
+      "ar": "ينقل الخبر إرسال عكرمة إلى اليمامة وتوجيه شرحبيل. ويورد الفصل روايات مختلفة في سنة بعض الوقائع."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "ux05-abu-bakr-yamama",
+    "locator": {
+      "kind": "page",
+      "value": "ج ٣، ص ٣١٣–٣١٥"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "tabari-ibrahim-1967",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/al-tabari/1586"
+  },
+  {
+    "claim": {
       "ar": "هاجر أبو بكر الصديق رضي الله عنه بصحبة النبي ﷺ إلى المدينة المنورة.",
       "en": "Abu Bakr accompanied Prophet Muhammad ﷺ during the migration to Medina."
     },
@@ -89,24 +953,6 @@
     "sourceId": "source-brockopp-companion-introduction",
     "updatedAt": "2026-11-30T09:36:18.735Z",
     "url": "https://assets.cambridge.org/97805217/13726/excerpt/9780521713726_excerpt.pdf#page=9"
-  },
-  {
-    "claim": {
-      "ar": "مرجع لنقطة بلدة بدر الحديثة.",
-      "en": "Modern town reference for Badr."
-    },
-    "createdAt": "2026-11-30T09:36:18.735Z",
-    "editorialStatus": "draft",
-    "id": "evidence-badr-modern-point",
-    "locator": {
-      "kind": "archive-id",
-      "value": "geonames-107744"
-    },
-    "revision": 49,
-    "schemaVersion": 1,
-    "sourceId": "gazetteer-geonames",
-    "updatedAt": "2026-11-30T09:36:18.735Z",
-    "url": "https://www.geonames.org/107744/badr-hunayn.html"
   },
   {
     "claim": {
@@ -215,42 +1061,6 @@
     "sourceId": "sahih-al-bukhari",
     "updatedAt": "2026-11-30T09:36:18.735Z",
     "url": "https://sunnah.com/bukhari:3905"
-  },
-  {
-    "claim": {
-      "ar": "نقطة الكعبة الحالية مرجع تقريبي لعرض مكة.",
-      "en": "The present Kaaba is an approximate map anchor for Mecca."
-    },
-    "createdAt": "2026-11-30T09:36:18.735Z",
-    "editorialStatus": "draft",
-    "id": "evidence-mecca-map-anchor",
-    "locator": {
-      "kind": "section",
-      "value": "Q16348080, coordinate location (P625)"
-    },
-    "revision": 49,
-    "schemaVersion": 1,
-    "sourceId": "source-wikidata-landmarks",
-    "updatedAt": "2026-11-30T09:36:18.735Z",
-    "url": "https://www.wikidata.org/wiki/Q16348080"
-  },
-  {
-    "claim": {
-      "ar": "نقطة المسجد النبوي الحالي مرجع تقريبي لعرض المدينة.",
-      "en": "The present Prophet’s Mosque is an approximate map anchor for Medina."
-    },
-    "createdAt": "2026-11-30T09:36:18.735Z",
-    "editorialStatus": "draft",
-    "id": "evidence-medina-map-anchor",
-    "locator": {
-      "kind": "section",
-      "value": "Q486080, coordinate location (P625)"
-    },
-    "revision": 49,
-    "schemaVersion": 1,
-    "sourceId": "source-wikidata-landmarks",
-    "updatedAt": "2026-11-30T09:36:18.735Z",
-    "url": "https://www.wikidata.org/wiki/Q486080"
   },
   {
     "claim": {
@@ -377,42 +1187,6 @@
   },
   {
     "claim": {
-      "ar": "يشير الإحداثي إلى مسجد قباء الحالي.",
-      "en": "The coordinate identifies the present Quba Mosque."
-    },
-    "createdAt": "2026-11-30T09:36:18.735Z",
-    "editorialStatus": "draft",
-    "id": "evidence-quba-modern-point",
-    "locator": {
-      "kind": "section",
-      "value": "Q276569, coordinate location (P625)"
-    },
-    "revision": 49,
-    "schemaVersion": 1,
-    "sourceId": "source-wikidata-landmarks",
-    "updatedAt": "2026-11-30T09:36:18.735Z",
-    "url": "https://www.wikidata.org/wiki/Q276569"
-  },
-  {
-    "claim": {
-      "ar": "يحدد السجل موضع غار ثور المعاصر.",
-      "en": "The item supplies a modern point for the Cave of Thawr."
-    },
-    "createdAt": "2026-11-30T09:36:18.735Z",
-    "editorialStatus": "draft",
-    "id": "evidence-thawr-modern-point",
-    "locator": {
-      "kind": "section",
-      "value": "Q6025084, coordinate location (P625)"
-    },
-    "revision": 49,
-    "schemaVersion": 1,
-    "sourceId": "source-wikidata-landmarks",
-    "updatedAt": "2026-11-30T09:36:18.735Z",
-    "url": "https://www.wikidata.org/wiki/Q6025084"
-  },
-  {
-    "claim": {
       "ar": "يؤرَّخ لقاء أحد في ٣هـ / ٦٢٥م.",
       "en": "The Battle of Uhud is dated 3 AH / 625 CE."
     },
@@ -428,24 +1202,6 @@
     "sourceId": "source-brockopp-companion-introduction",
     "updatedAt": "2026-11-30T09:36:18.735Z",
     "url": "https://assets.cambridge.org/97805217/13726/excerpt/9780521713726_excerpt.pdf#page=9"
-  },
-  {
-    "claim": {
-      "ar": "يشير الإحداثي إلى جبل أحد.",
-      "en": "The coordinate identifies Mount Uhud."
-    },
-    "createdAt": "2026-11-30T09:36:18.735Z",
-    "editorialStatus": "draft",
-    "id": "evidence-uhud-modern-point",
-    "locator": {
-      "kind": "section",
-      "value": "Q1436040, coordinate location (P625)"
-    },
-    "revision": 49,
-    "schemaVersion": 1,
-    "sourceId": "source-wikidata-landmarks",
-    "updatedAt": "2026-11-30T09:36:18.735Z",
-    "url": "https://www.wikidata.org/wiki/Q1436040"
   },
   {
     "claim": {
@@ -485,42 +1241,6 @@
   },
   {
     "claim": {
-      "ar": "النقطة المرجعية الحديثة: مكة"
-    },
-    "createdAt": "2026-11-24T11:10:25.680Z",
-    "editorialStatus": "draft",
-    "id": "gazetteer-reference-geonames-104515",
-    "locator": {
-      "kind": "archive-id",
-      "value": "geonames-104515"
-    },
-    "notes": "نقطة مرجعية للمدينة الحديثة؛ دقة الموضع غير محددة في المصدر.",
-    "revision": 3,
-    "schemaVersion": 1,
-    "sourceId": "gazetteer-geonames",
-    "updatedAt": "2026-11-24T11:10:25.680Z",
-    "url": "https://www.geonames.org/104515/makkah.html"
-  },
-  {
-    "claim": {
-      "ar": "النقطة المرجعية الحديثة: المدينة المنورة"
-    },
-    "createdAt": "2026-11-24T14:02:06.737Z",
-    "editorialStatus": "draft",
-    "id": "gazetteer-reference-geonames-109223",
-    "locator": {
-      "kind": "archive-id",
-      "value": "geonames-109223"
-    },
-    "notes": "نقطة مرجعية للمدينة الحديثة؛ دقة الموضع غير محددة في المصدر.",
-    "revision": 5,
-    "schemaVersion": 1,
-    "sourceId": "gazetteer-geonames",
-    "updatedAt": "2026-11-24T14:02:06.737Z",
-    "url": "https://www.geonames.org/109223/madinah.html"
-  },
-  {
-    "claim": {
       "ar": "يميّز المصدر بين عدة استعمالات تاريخية لاسم الحجاز وحدوده.",
       "en": "The source distinguishes several historical usages and extents of the name Hejaz."
     },
@@ -553,39 +1273,5 @@
     "schemaVersion": 1,
     "sourceId": "pcgn-saudi-arabia-2024",
     "updatedAt": "2026-11-25T00:00:00Z"
-  },
-  {
-    "claim": {
-      "ar": "مصدر تضاريس الخريطة التاريخية",
-      "en": "Source raster for the verified regional Historical tiles"
-    },
-    "createdAt": "2026-11-23T11:39:13Z",
-    "editorialStatus": "published",
-    "id": "natural-earth-raster",
-    "locator": {
-      "kind": "section",
-      "value": "Natural Earth II with Shaded Relief, Water, and Drainages — large size"
-    },
-    "revision": 1,
-    "schemaVersion": 1,
-    "sourceId": "natural-earth",
-    "updatedAt": "2026-11-23T11:39:13Z"
-  },
-  {
-    "claim": {
-      "ar": "خدمة بلاطات الخريطة المرجعية",
-      "en": "Usage policy for the Standard Reference tile service"
-    },
-    "createdAt": "2026-11-23T11:39:13Z",
-    "editorialStatus": "published",
-    "id": "osm-standard-tiles",
-    "locator": {
-      "kind": "url",
-      "value": "https://operations.osmfoundation.org/policies/tiles/"
-    },
-    "revision": 1,
-    "schemaVersion": 1,
-    "sourceId": "openstreetmap",
-    "updatedAt": "2026-11-23T11:39:13Z"
   }
 ]

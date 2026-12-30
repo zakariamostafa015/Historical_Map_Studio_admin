@@ -58,7 +58,7 @@ async function verify(browser) {
   const initial = await read("draft");
   assert.equal(initial.workspaceRevision, 0);
   assert.equal(initial.writable, true);
-  assert.equal(initial.dataset.schemaVersion, 1);
+  assert.equal(initial.dataset.schemaVersion, 7);
   assert.ok(initial.dataset.collections.characters.some(row => row.id === child && row.name.ar === name));
   assert.equal(initial.dataset.collections.sources.find(row => row.id === sourceId)?.rights, "Synthetic fixture");
   const errors = [];
@@ -112,7 +112,7 @@ async function verify(browser) {
   const upgraded = reviewRequest();
   await button(admin, "تطبيق الاستيراد على المسودة").click();
   await upgraded;
-  assert.equal((await read("published")).dataset.schemaVersion, 1);
+  assert.equal((await read("published")).dataset.schemaVersion, 7);
   assert.equal((await read("draft")).dataset.schemaVersion, 4);
 
   let panel = await showRecord(admin, child, name);
@@ -273,7 +273,7 @@ async function verify(browser) {
 async function verifyProductionFamily(browser) {
   const seed = await (await fetch(target + "/api/studio-data?snapshot=published")).json();
   assert.equal(seed.writable, false);
-  assert.equal(seed.dataset.schemaVersion, 1);
+  assert.equal(seed.dataset.schemaVersion, 7);
   const person = seed.dataset.collections.characters[0];
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ar", reducedMotion: "reduce" });
   const page = await context.newPage();

@@ -21,9 +21,15 @@ import citations from "../../../data/citations.json";
 import media from "../../../data/media.json";
 import editorialReviews from "../../../data/editorial-reviews.json";
 import settings from "../../../data/settings.json";
+import externalIdentityBindings from "../../../data/external-identity-bindings.json";
+import relationshipClaims from "../../../data/relationship-claims.json";
+import eventRelations from "../../../data/event-relations.json";
+import routeStopEventLinks from "../../../data/route-stop-event-links.json";
+import homeCurations from "../../../data/home-curations.json";
 
-// Explicit imports keep the preview seed in the server build without reading
-// the local editing workspace or exposing data files as static assets.
+// The single canonical dataset lives in data/. Explicit imports keep it in
+// the server build without reading the local editing workspace or exposing
+// data files as static assets. Every phase adds records here, in the open.
 const checked = validateDataset({
   ...schemaVersion,
   collections: {
@@ -48,8 +54,13 @@ const checked = validateDataset({
     media,
     "editorial-reviews": editorialReviews,
     settings,
+    "external-identity-bindings": externalIdentityBindings,
+    "relationship-claims": relationshipClaims,
+    "event-relations": eventRelations,
+    "route-stop-event-links": routeStopEventLinks,
+    "home-curations": homeCurations,
   },
 });
 
-if (!checked.ok) throw new Error("Invalid Studio seed. Run npm run validate:data for field errors.");
+if (!checked.ok) throw new Error("Invalid Studio dataset. Run npm run validate:data for field errors.");
 export const studioSeed = checked.data;

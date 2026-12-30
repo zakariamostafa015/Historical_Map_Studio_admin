@@ -57,7 +57,7 @@ try {
   const demoPublication = await snapshot(demo, "published");
   const saved = await snapshot(demo, "draft");
   assert.equal(packaged.writable, false);
-  assert.equal(packaged.dataset.schemaVersion, 1);
+  assert.equal(packaged.dataset.schemaVersion, 7);
   assert.equal(packaged.dataset.collections.locations.length, 6);
   assert.equal(demoPublication.dataset.schemaVersion, 7);
   assert.equal(demoPublication.dataset.collections.locations.length, 19);

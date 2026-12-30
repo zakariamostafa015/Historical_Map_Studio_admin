@@ -7,7 +7,7 @@ import { checkDataFiles, checkDataSchema, generateDataSchema } from "../scripts/
 import type { HistoricalDate } from "../src/domain/data-values";
 import { datasetContentDiff, datasetDiff, parseDatasetJson, previewImport, serializeDataset } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
-import { v1CollectionNames, type StudioDataset } from "../src/domain/studio-data";
+import { snapshotCollections, v1CollectionNames, type StudioDataset } from "../src/domain/studio-data";
 import { basemaps, cameraBounds, terrainDetailZoom } from "../src/map/map-config";
 import { studioSeed } from "../src/services/studio/seed";
 import { mapOnlySeed } from "./fixtures/map-only-seed";
@@ -92,14 +92,16 @@ test("canonical data and generated contracts agree with the verified Phase 02 ma
     assert.equal(map.maxZoom, existing.maxzoom);
     if (map.mode === "historical") assert.equal(map.nativeDetailZoom, terrainDetailZoom);
   }
-  assert.equal(studioSeed.collections.locations.length, 6);
+  assert.equal(studioSeed.collections.locations.length, 19);
 });
 
 test("data files reject unexpected entries, missing files and malformed JSON", (t) => {
   const directory = mkdtempSync(join(tmpdir(), "studio-seed-"));
   t.after(() => rmSync(directory, { recursive: true }));
+  assert.throws(() => checkDataFiles(directory), /Could not read schema-version\.json/);
+  writeFileSync(join(directory, "schema-version.json"), readFileSync("data/schema-version.json"));
   assert.throws(() => checkDataFiles(directory), /Missing data files/);
-  for (const name of ["schema-version", ...v1CollectionNames]) {
+  for (const name of snapshotCollections(studioSeed.schemaVersion)) {
     writeFileSync(join(directory, `${name}.json`), readFileSync(`data/${name}.json`));
   }
   writeFileSync(join(directory, "untrusted.json"), "[]");

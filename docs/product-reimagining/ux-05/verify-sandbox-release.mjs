@@ -8,10 +8,9 @@ const origin = "http://127.0.0.1:4235";
 const id = "abu-bakr-al-siddiq";
 const blockId = "saqifa-passage";
 const citationId = "ux05-abu-bakr-saqifa";
-const inputs = {
-  atlas: ["docs/product-reimagining/ux-04/data/atlas-demo-v7.json", "c9f61d9f112117986a689310d4ec34fb49c5184eea07591e3fc47bb9c6198703"],
-  biographies: ["docs/product-reimagining/ux-05/data/biography-additions.json", "8aa6f2e7f316ddaf335f14b4684570de0bcb12133c838a0ef874959c69a0abe3"],
-};
+// The canonical dataset in data/ is the single input; its seed hash is
+// pinned through UX05_SEED_SHA256 by the preparation step.
+const inputs = {};
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const fullHash = dataset => hash(serializeDataset(dataset));
 function contentHash({ schemaVersion, collections }) {
@@ -47,7 +46,7 @@ function requireSandbox(target) {
   assert.equal(resolve(target), root);
   assert.equal(basename(target), "hms-ux05-biographies-" + runId);
 }
-requireSandbox(process.env.STUDIO_ATLAS_DEMO_ROOT);
+requireSandbox(root);
 assert.throws(() => requireSandbox(fake), { code: "ERR_ASSERTION" });
 assert.equal(await realpath(root), root);
 assert.ok((await lstat(root)).isDirectory());

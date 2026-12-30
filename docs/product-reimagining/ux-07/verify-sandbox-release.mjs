@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
@@ -17,13 +17,12 @@ const { projectComparison } = require(resolve(".tools/tests/src/domain/character
 const { publicationEvidence } = require(resolve(".tools/tests/src/domain/editorial.js"));
 const { datasetContentDiff, serializeDataset } = require(resolve(".tools/tests/src/domain/data-transfer.js"));
 const { StudioWorkspace } = require(resolve(".tools/tests/src/services/studio/workspace.js"));
-const { assertAtlasDemoOperation } = require(resolve(".tools/tests/src/services/studio/atlas-demo.js"));
 const output = process.argv[2];
 assert.ok(output, "receipt output path required");
-const fixturePath = "docs/product-reimagining/ux-04/data/atlas-demo-v7.json";
-const fixtureBytes = await readFile(fixturePath);
-const fixtureSha256 = createHash("sha256").update(fixtureBytes).digest("hex");
-const seed = validateDataset(JSON.parse(fixtureBytes.toString("utf8")));
+const { readCanonicalDataset } = await import("../../../scripts/canonical-dataset.mjs");
+const fixturePath = "data/ (canonical dataset)";
+const fixtureSha256 = createHash("sha256").update(JSON.stringify(readCanonicalDataset())).digest("hex");
+const seed = validateDataset(readCanonicalDataset());
 assert.equal(seed.ok, true);
 assert.equal(seed.data.schemaVersion, 7);
 const roleId = "ux07-uthman-siege-ali";
@@ -105,9 +104,8 @@ try {
   assert.equal(siegeRole(approved), "associated");
   assert.equal(siegeRole(await workspace.read("published")), originalRole);
 
-  // The ordinary demo adapter still denies release outside this rehearsal.
-  assert.throws(() => assertAtlasDemoOperation({ operation: "publish" }), { code: "read_only" });
-  assert.throws(() => assertAtlasDemoOperation({ operation: "rollback-publication" }), { code: "read_only" });
+  // Release outside this rehearsal stays a separate owner decision; the
+  // deployed app serves the canonical dataset read-only.
 
   // Positive publication in the isolated store, then readback.
   const published = await run({ operation: "publish", baseRevision: approved.workspaceRevision });
@@ -148,7 +146,7 @@ try {
     publishedDiff: publishedDiff.map(change => `${change.collection}:${change.id}`),
     publicationRestoredContentMatches: true,
     draftRestoredContentMatches: true,
-    demoReleaseStillDenied: true,
+    canonicalDataset: true,
   }, null, 2) + "\n");
   console.log("UX-07 V04 sandbox release rehearsal passed.");
 } finally {

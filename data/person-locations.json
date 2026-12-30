@@ -1,6 +1,7 @@
 [
   {
     "citationIds": [
+      "sira-quba",
       "evidence-abu-bakr-medina-presence"
     ],
     "confidence": "documented",
@@ -18,10 +19,11 @@
     "revision": 49,
     "role": "attested-presence",
     "schemaVersion": 1,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   },
   {
     "citationIds": [
+      "sira-medina",
       "evidence-prophet-medina-arrival"
     ],
     "confidence": "documented",
@@ -43,6 +45,114 @@
     "revision": 49,
     "role": "arrival",
     "schemaVersion": 1,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "sira-asma"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "asma-mecca",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "personId": "asma-bint-abi-bakr",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 622
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "uthman-abyssinia",
+    "locationId": "location-abyssinia",
+    "personId": "uthman-ibn-affan",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "tabari-ali-death"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 40
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "ali-kufa",
+    "locationId": "location-kufa",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "tabari-jerusalem"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 644
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 634
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "umar-jerusalem",
+    "locationId": "location-jerusalem",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   }
 ]

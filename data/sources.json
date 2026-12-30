@@ -16,24 +16,6 @@
   },
   {
     "authors": [
-      "Admiralty War Staff, Intelligence Department"
-    ],
-    "createdAt": "2026-11-25T00:00:00Z",
-    "editorialStatus": "published",
-    "id": "handbook-of-arabia-hijaz",
-    "kind": "primary-text",
-    "revision": 1,
-    "rights": "British Library, India Office Records IOR/L/PS/20/E84/1. Linked citation via Qatar Digital Library.",
-    "schemaVersion": 1,
-    "title": {
-      "ar": "دليل الجزيرة العربية، المجلد الأول",
-      "en": "Handbook of Arabia, Volume I"
-    },
-    "updatedAt": "2026-11-25T00:00:00Z",
-    "url": "https://www.qdl.qa/en/archive/81055/vdc_100037114035.0x00006a"
-  },
-  {
-    "authors": [
       "Natural Earth"
     ],
     "createdAt": "2026-11-23T11:39:13Z",
@@ -68,6 +50,117 @@
     },
     "updatedAt": "2026-11-23T11:39:13Z",
     "url": "https://www.openstreetmap.org/copyright"
+  },
+  {
+    "attribution": "Wikidata contributors",
+    "authors": [
+      "Wikidata contributors"
+    ],
+    "createdAt": "2026-11-30T09:36:18.735Z",
+    "editorialStatus": "draft",
+    "id": "source-wikidata-landmarks",
+    "kind": "dataset",
+    "publisher": "Wikimedia Foundation",
+    "revision": 49,
+    "rights": "CC0 1.0 for structured data. Atlas identifies the items and uses the points as modern references.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "إحداثيات المعالم الحديثة في ويكي بيانات",
+      "en": "Wikidata modern landmark coordinates"
+    },
+    "updatedAt": "2026-11-30T09:36:18.735Z",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+  },
+  {
+    "authors": [],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "edition": "النص العربي، العرض الرقمي في Quran.com، روجع في ٢٩ ديسمبر ٢٠٢٦",
+    "editorialStatus": "draft",
+    "id": "quran-arabic-digital",
+    "kind": "primary-text",
+    "revision": 1,
+    "rights": "إحالة إلى الآية وعرض خلاصة أصلية.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "القرآن الكريم"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://quran.com/"
+  },
+  {
+    "authors": [
+      "عبد الملك بن هشام"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "edition": "تحقيق السقا والأبياري والشلبي، الطبعة الثانية، ١٣٧٥هـ / ١٩٥٥م. النص الرقمي المطابق لترقيم الشاملة.",
+    "editorialStatus": "draft",
+    "id": "ibn-hisham-saqqa-1955",
+    "kind": "book",
+    "publisher": "مصطفى البابي الحلبي",
+    "revision": 1,
+    "rights": "إحالة وتلخيص؛ لا يعاد نشر نص الطبعة.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "السيرة النبوية لابن هشام"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://hadits.net/ar/sirah/books/ibn-hisham"
+  },
+  {
+    "authors": [
+      "محمد بن جرير الطبري"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "edition": "تحقيق محمد أبو الفضل إبراهيم، الطبعة الثانية، ١٣٨٧هـ / ١٩٦٧م. نسخة الشاملة الرقمية.",
+    "editorialStatus": "draft",
+    "id": "tabari-ibrahim-1967",
+    "kind": "book",
+    "publisher": "دار المعارف بمصر",
+    "revision": 1,
+    "rights": "إحالة وتلخيص؛ لا يعاد نشر نص الطبعة.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "تاريخ الرسل والملوك"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://usul.ai/ar/t/tarikh-al-tabari/2604"
+  },
+  {
+    "attribution": "Prof. Mortel · Wikimedia Commons",
+    "authors": [
+      "Prof. Mortel"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "asset-badr-mortel",
+    "kind": "website",
+    "publicationDate": "2021-06-09",
+    "revision": 1,
+    "rights": "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "صورة حديثة لبدر"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:General_view_of_the_battlefield_and_burial_ground_of_Badr,_Saudi_Arabia,_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_(4).jpg&oldid=962450860"
+  },
+  {
+    "authors": [
+      "Admiralty War Staff, Intelligence Department"
+    ],
+    "createdAt": "2026-11-25T00:00:00Z",
+    "editorialStatus": "published",
+    "id": "handbook-of-arabia-hijaz",
+    "kind": "primary-text",
+    "revision": 1,
+    "rights": "British Library, India Office Records IOR/L/PS/20/E84/1. Linked citation via Qatar Digital Library.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "دليل الجزيرة العربية، المجلد الأول",
+      "en": "Handbook of Arabia, Volume I"
+    },
+    "updatedAt": "2026-11-25T00:00:00Z",
+    "url": "https://www.qdl.qa/en/archive/81055/vdc_100037114035.0x00006a"
   },
   {
     "authors": [
@@ -205,25 +298,5 @@
     },
     "updatedAt": "2026-11-30T09:36:18.735Z",
     "url": "https://saudipedia.com/en/the-site-of-the-battle-of-badr"
-  },
-  {
-    "attribution": "Wikidata contributors",
-    "authors": [
-      "Wikidata contributors"
-    ],
-    "createdAt": "2026-11-30T09:36:18.735Z",
-    "editorialStatus": "draft",
-    "id": "source-wikidata-landmarks",
-    "kind": "dataset",
-    "publisher": "Wikimedia Foundation",
-    "revision": 49,
-    "rights": "CC0 1.0 for structured data. Atlas identifies the items and uses the points as modern references.",
-    "schemaVersion": 1,
-    "title": {
-      "ar": "إحداثيات المعالم الحديثة في ويكي بيانات",
-      "en": "Wikidata modern landmark coordinates"
-    },
-    "updatedAt": "2026-11-30T09:36:18.735Z",
-    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
   }
 ]

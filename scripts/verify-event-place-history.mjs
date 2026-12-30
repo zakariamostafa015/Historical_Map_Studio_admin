@@ -196,7 +196,7 @@ async function verifyEditorial(browser, errors, read, initial) {
   await button(admin, "تطبيق الاستيراد على المسودة").click();
   await upgraded;
   assert.equal((await read("draft")).dataset.schemaVersion, 5);
-  assert.equal((await read("published")).dataset.schemaVersion, 1);
+  assert.equal((await read("published")).dataset.schemaVersion, 7);
 
   form = await openEditor(admin, "events", founding);
   section = await openEditorSection(form, "روابط الأحداث");
@@ -257,7 +257,7 @@ async function verifyEditorial(browser, errors, read, initial) {
       decision: "approve", checklistConfirmed: true }) });
   assert.equal(stale.status, 409);
   await approveInAdmin(admin);
-  assert.equal((await read("published")).dataset.schemaVersion, 1);
+  assert.equal((await read("published")).dataset.schemaVersion, 7);
   const publication = post("publish");
   await button(admin, "نشر المسودة").click();
   await publication;

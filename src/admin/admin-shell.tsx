@@ -83,7 +83,7 @@ const noVertices: Position[] = [];
 type CaptureCheckpoint = { view?: EditorView; location?: LocationForm; region?: RegionForm; route?: RouteEditState; locationFocus?: LocationPreview };
 type RelatedReturn = { parent: string; child: string; view?: EditorView; select?: (id: string) => void };
 
-function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; isolatedDemo?: boolean }) {
+function AdminWorkspace({ studio }: { studio: StudioEditorPort }) {
   const compactViewport = useCompactAdmin();
   const layoutRef = useRef<HTMLDivElement>(null);
   const panels = useAdminPanelSize(layoutRef);
@@ -994,7 +994,6 @@ function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; is
     }}>
       <header className="admin-toolbar">
         <h1 id="admin-title">مساحة الإدارة</h1>
-        {isolatedDemo && <p className="admin-note">كتالوج تجريبي · التعديلات والمراجعات خاصة بهذه المساحة المحلية.</p>}
         <nav className="admin-workspace-tabs" aria-label="مساحات الإدارة">
           <button type="button" className="admin-button" ref={mapButton} aria-pressed={activeWorkspace === "map"}
             onClick={showMap}><MapIcon aria-hidden="true" /> الخريطة</button>
@@ -1116,7 +1115,7 @@ function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; is
               onChange={value => { state.setAtlasDisplay(value); setPreview("working"); openInspector("changes"); }} /></div>}
           </div>}
           {changesVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "changes"}><DraftPanel state={state}
-            hasPendingEditors={hasPendingEditors} isolatedDemo={isolatedDemo} onIssue={openReviewIssue} /></div>}
+            hasPendingEditors={hasPendingEditors} onIssue={openReviewIssue} /></div>}
           {transferVisited && <div hidden={activeWorkspace !== "review" || reviewTool !== "exports"}>
             <ExportPanel state={state} bindingRequest={bindingRequest} onChanges={() => openReviewTool("changes")} onIssue={openReviewIssue} />
           </div>}
@@ -1394,7 +1393,7 @@ function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; is
   );
 }
 
-export function AdminShell({ studio, isolatedDemo }: { studio: StudioEditorPort; isolatedDemo?: boolean }) {
+export function AdminShell({ studio }: { studio: StudioEditorPort }) {
   const [queryClient] = useState(() => new QueryClient());
-  return <QueryClientProvider client={queryClient}><AdminWorkspace studio={studio} isolatedDemo={isolatedDemo} /></QueryClientProvider>;
+  return <QueryClientProvider client={queryClient}><AdminWorkspace studio={studio} /></QueryClientProvider>;
 }

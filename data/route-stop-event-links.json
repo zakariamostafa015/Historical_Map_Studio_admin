@@ -1,0 +1,36 @@
+[
+  {
+    "citationIds": [
+      "sira-quba"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "stop-journey-abu-bakr-hijrah-arrival",
+    "locationId": "location-quba",
+    "revision": 1,
+    "routeId": "journey-abu-bakr-hijrah",
+    "schemaVersion": 1,
+    "segmentId": "journey-abu-bakr-hijrah-leg-2",
+    "stopKind": "end",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "sira-medina"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "stop-journey-prophet-hijrah-arrival",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "routeId": "journey-prophet-hijrah",
+    "schemaVersion": 1,
+    "segmentId": "journey-prophet-hijrah-leg-3",
+    "stopKind": "end",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  }
+]

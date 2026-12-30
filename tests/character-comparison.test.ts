@@ -4,13 +4,13 @@ import { comparisonHash, comparisonIdsFromHash, comparisonRoster, projectCompari
 import { upgradeSnapshot } from "../src/domain/data-transfer";
 import type { HistoricalDate } from "../src/domain/data-values";
 import type { StudioRecord } from "../src/domain/studio-data";
-import { studioSeed } from "../src/services/studio/seed";
+import { legacyV1Dataset } from "./fixtures/legacy-dataset";
 
 const [first, second, third, fourth, fifth, elder, other] = ["qa-first", "qa-second", "qa-third", "qa-fourth", "qa-fifth", "qa-elder", "qa-other"];
 const people = [first, second, third, fourth, fifth, elder, other];
 const at = "2026-12-13T12:00:00.000Z";
 const meta = { schemaVersion: 1, createdAt: at, updatedAt: at, revision: 1, editorialStatus: "published" } as const;
-const citationIds = studioSeed.collections.citations.slice(0, 3).map(row => row.id);
+const citationIds = legacyV1Dataset.collections.citations.slice(0, 3).map(row => row.id);
 const historical = { confidence: "documented", citationIds: [citationIds[0]] } as const;
 const date: HistoricalDate = { kind: "point", calendar: "hijri", date: { precision: "month", year: 5, month: 4 },
   certainty: "approximate", originalText: "في ربيع الآخر" };
@@ -20,7 +20,7 @@ const characters: StudioRecord<"characters">[] = people.map(id => ({ ...meta, id
   color: "#253840", citationIds: [] }));
 
 function comparisonFixture(version: 1 | 2 | 3 | 4 = 4) {
-  const dataset = version === 1 ? structuredClone(studioSeed) : upgradeSnapshot(studioSeed, version);
+  const dataset = version === 1 ? structuredClone(legacyV1Dataset) : upgradeSnapshot(legacyV1Dataset, version);
   const rows = dataset.collections;
   rows.characters.push(...characters);
   const event = { ...meta, ...historical, citationIds: [citationIds[0]], id: "qa-event", category: "other",

@@ -2,6 +2,8 @@
   {
     "category": "battle",
     "citationIds": [
+      "quran-badr",
+      "sira-badr",
       "evidence-badr-chronology",
       "evidence-prophet-badr"
     ],
@@ -19,13 +21,20 @@
     },
     "editorialStatus": "draft",
     "id": "event-battle-of-badr",
+    "mediaIds": [
+      "media-badr-modern"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
     "revision": 49,
     "schemaVersion": 1,
     "summary": {
-      "ar": "وقعت غزوة بدر في السنة الثانية للهجرة. يذكر المصدر لقاء النبي ﷺ وأصحابه بجيش مكة في بدر.",
-      "en": "The Battle of Badr took place in 2 AH. The source records Muhammad ﷺ and his followers meeting the Meccan force at Badr."
+      "ar": "تذكر الآية بدرًا بالاسم، وتورد السيرة خبر الغزوة."
     },
     "summaryCitationIds": [
+      "quran-badr",
+      "sira-badr",
       "evidence-badr-chronology",
       "evidence-prophet-badr"
     ],
@@ -33,11 +42,12 @@
       "ar": "غزوة بدر",
       "en": "Battle of Badr"
     },
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   },
   {
     "category": "battle",
     "citationIds": [
+      "sira-uhud",
       "evidence-uhud-chronology",
       "evidence-prophet-uhud"
     ],
@@ -58,10 +68,10 @@
     "revision": 49,
     "schemaVersion": 1,
     "summary": {
-      "ar": "وقعت غزوة أحد في السنة الثالثة للهجرة. يذكر الخبر أن النبي ﷺ عيّن قائد الرماة.",
-      "en": "The Battle of Uhud took place in 3 AH. The account describes the Prophet ﷺ appointing the archers’ commander."
+      "ar": "يورد ابن هشام خبر خروج النبي ﷺ إلى أحد في سياق الغزوة."
     },
     "summaryCitationIds": [
+      "sira-uhud",
       "evidence-uhud-chronology",
       "evidence-prophet-uhud"
     ],
@@ -69,11 +79,15 @@
       "ar": "غزوة أحد",
       "en": "Battle of Uhud"
     },
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   },
   {
     "category": "migration",
     "citationIds": [
+      "sira-thawr",
+      "sira-quba",
+      "sira-medina",
+      "sira-asma",
       "evidence-prophet-migration-permission",
       "evidence-hijrah-chronology",
       "evidence-hijrah-quba-arrival",
@@ -94,13 +108,19 @@
     },
     "editorialStatus": "draft",
     "id": "event-hijrah-to-medina",
+    "regionIds": [
+      "hijaz"
+    ],
     "revision": 49,
     "schemaVersion": 1,
     "summary": {
-      "ar": "يروي البخاري خروج النبي ﷺ وأبي بكر، وإعداد أسماء للزاد، ووصولهما إلى قباء. وتتابع الرواية انتقال النبي ﷺ إلى المدينة.",
-      "en": "Al-Bukhari recounts the departure of the Prophet ﷺ and Abu Bakr, Asma’s help with provisions, and the arrival at Quba. The account follows the Prophet ﷺ onward into Medina."
+      "ar": "تسمي السيرة غار ثور ثم قباء، وتذكر خروج النبي ﷺ بعد ذلك إلى المدينة."
     },
     "summaryCitationIds": [
+      "sira-thawr",
+      "sira-quba",
+      "sira-medina",
+      "sira-asma",
       "evidence-prophet-migration-permission",
       "evidence-hijrah-chronology",
       "evidence-hijrah-quba-arrival",
@@ -111,6 +131,585 @@
       "ar": "الهجرة إلى المدينة",
       "en": "Hijrah to Medina"
     },
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "sira-hira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 610
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-first-revelation",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "ينقل ابن هشام خبر بدء الوحي بحراء ورجوع النبي ﷺ إلى خديجة. سنة ٦١٠م إطار تقريبي للعرض."
+    },
+    "summaryCitationIds": [
+      "sira-hira"
+    ],
+    "title": {
+      "ar": "بدء الوحي في حراء"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "migration",
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 622
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-abyssinia",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "تسمي السيرة أرض الحبشة وجهة للمهاجرين وتذكر عثمان ورقية في الخبر. التاريخ هنا نطاق الفترة."
+    },
+    "summaryCitationIds": [
+      "sira-abyssinia"
+    ],
+    "title": {
+      "ar": "الهجرة الأولى إلى الحبشة"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "sira-trench"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "month": 10,
+        "precision": "month",
+        "year": 5
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-trench",
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يروي ابن هشام خبر حفر الخندق عند المدينة في شوال سنة خمس."
+    },
+    "summaryCitationIds": [
+      "sira-trench"
+    ],
+    "title": {
+      "ar": "غزوة الخندق"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "sira-hudaybiyya"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 6
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-hudaybiyya",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "تورد السيرة خبر الحديبية أواخر السنة السادسة."
+    },
+    "summaryCitationIds": [
+      "sira-hudaybiyya"
+    ],
+    "title": {
+      "ar": "صلح الحديبية"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "other",
+    "citationIds": [
+      "sira-khaybar"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "month": 1,
+        "precision": "month",
+        "year": 7
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-khaybar",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يورد ابن هشام المسير إلى خيبر في المحرم."
+    },
+    "summaryCitationIds": [
+      "sira-khaybar"
+    ],
+    "title": {
+      "ar": "المسير إلى خيبر"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "tabari-saqifa"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 11
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-saqifa",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "ينقل الطبري خبر اجتماع الأنصار ومجيء أبي بكر وعمر."
+    },
+    "summaryCitationIds": [
+      "tabari-saqifa"
+    ],
+    "title": {
+      "ar": "اجتماع السقيفة"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "tabari-yamama"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 12
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 11
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-yamama-orders",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يروي الطبري أخبار توجيهات أبي بكر في سياق اليمامة."
+    },
+    "summaryCitationIds": [
+      "tabari-yamama"
+    ],
+    "title": {
+      "ar": "خبر التوجيه إلى اليمامة"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "tabari-jerusalem"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 644
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 634
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-jerusalem-accord",
+    "regionIds": [
+      "region-sham"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "تورد حوليات الطبري خبر الصلح مع أهل إيلياء في عهد عمر."
+    },
+    "summaryCitationIds": [
+      "tabari-jerusalem"
+    ],
+    "title": {
+      "ar": "الصلح مع أهل إيلياء"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "tabari-yarmuk"
+    ],
+    "confidence": "disputed",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "disputed",
+      "end": {
+        "precision": "year",
+        "year": 15
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 13
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-yarmuk",
+    "regionIds": [
+      "region-sham"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "تورد حوليات الطبري خبر اليرموك، ويظل تثبيت التأريخ ضمن فترة الانتقال قيد التحقق."
+    },
+    "summaryCitationIds": [
+      "tabari-yarmuk"
+    ],
+    "title": {
+      "ar": "وقعة اليرموك"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "other",
+    "citationIds": [
+      "tabari-qadisiyya"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 644
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 634
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-qadisiyya-context",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يورد الطبري خبر التهيؤ للقادسية في سياق أخبار عمر."
+    },
+    "summaryCitationIds": [
+      "tabari-qadisiyya"
+    ],
+    "title": {
+      "ar": "التهيؤ للقادسية"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "other",
+    "citationIds": [
+      "tabari-kufa-founding"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 17
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-kufa-founding",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يورد الطبري رواية سيف عن اختطاط الكوفة ضمن أخبار سنة سبع عشرة."
+    },
+    "summaryCitationIds": [
+      "tabari-kufa-founding"
+    ],
+    "title": {
+      "ar": "خبر اختطاط الكوفة"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "tabari-alexandria"
+    ],
+    "confidence": "disputed",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "disputed",
+      "date": {
+        "precision": "year",
+        "year": 25
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-alexandria-accounts",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يورد الطبري خبر الإسكندرية في حوادث سنة خمس وعشرين ويذكر من خالف في تأريخه."
+    },
+    "summaryCitationIds": [
+      "tabari-alexandria"
+    ],
+    "title": {
+      "ar": "خبر الإسكندرية في سنة خمس وعشرين"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "tabari-uthman-siege"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 35
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-uthman-siege",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "ترد أخبار الصلاة في مسجد النبي ﷺ في باب حصار عثمان."
+    },
+    "summaryCitationIds": [
+      "tabari-uthman-siege"
+    ],
+    "title": {
+      "ar": "حصار عثمان"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "death",
+    "citationIds": [
+      "tabari-uthman"
+    ],
+    "confidence": "disputed",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "disputed",
+      "end": {
+        "precision": "year",
+        "year": 36
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 35
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-uthman-death",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "ينقل الطبري روايات مختلفة تؤرخ مقتل عثمان في ٣٥ أو ٣٦هـ."
+    },
+    "summaryCitationIds": [
+      "tabari-uthman"
+    ],
+    "title": {
+      "ar": "مقتل عثمان بن عفان"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "other",
+    "citationIds": [
+      "tabari-basra"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 36
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-basra-approach",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يفرد الطبري بابًا لمسير علي نحو البصرة ضمن أخبار سنة ست وثلاثين."
+    },
+    "summaryCitationIds": [
+      "tabari-basra"
+    ],
+    "title": {
+      "ar": "مسير علي نحو البصرة"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "tabari-kufa-mission"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 36
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-kufa-mission",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يورد الطبري خبر بعث علي ابنه الحسن وعمار بن ياسر إلى أهل الكوفة."
+    },
+    "summaryCitationIds": [
+      "tabari-kufa-mission"
+    ],
+    "title": {
+      "ar": "بعث الحسن وعمار إلى الكوفة"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "category": "death",
+    "citationIds": [
+      "tabari-ali-death"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 40
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-ali-death",
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "يورد الطبري مقتل علي في أخبار سنة أربعين، ويسمي الكوفة في إحدى الروايات. اختلفت الأخبار في اليوم والشهر."
+    },
+    "summaryCitationIds": [
+      "tabari-ali-death"
+    ],
+    "title": {
+      "ar": "مقتل علي بن أبي طالب"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z"
   }
 ]

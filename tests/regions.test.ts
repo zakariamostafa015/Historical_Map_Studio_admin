@@ -16,6 +16,7 @@ import { regionFeatures } from "../src/map/region-features";
 import { createStudioHttp } from "../src/services/studio/http";
 import { mapFeatureRollback, type StudioSnapshot } from "../src/services/studio/protocol";
 import { studioSeed } from "../src/services/studio/seed";
+import { legacyV1Dataset } from "./fixtures/legacy-dataset";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
 const at = "2026-11-25T00:00:00Z";
@@ -117,14 +118,14 @@ test("regions use inclusive years and named eras together, preserving overlappin
   const records = [synthetic, other, label];
   const year = { calendar: "hijri", year: 2 } as const;
   assert.deepEqual(regionEras(records).map(([key]) => key), ["فترة اختبار أ", "فترة اختبار ب"]);
-  assert.deepEqual(matchingRegions(records, { year }).map(({ record }) => record.id), ["qa-region", "qa-other"]);
+  assert.deepEqual(matchingRegions(records, { year }).map(({ record }) => record.id), ["qa-region", "qa-other", "hijaz"]);
   assert.deepEqual(matchingRegions(records, { era: "فترة اختبار ب", year }).map(({ record }) => record.id), ["qa-other"]);
   assert.equal(matchingRegions(records, { era: "فترة اختبار ب", year: { ...year, year: 4 } }).length, 0);
   assert.equal(matchingRegions(records, { era: "فترة اختبار أ" }).length, 1);
   assert.equal(matchingRegions(records, {}).length, 3);
   assert.equal(matchingHistoricalYear(recorded, { ...year, year: 1 }), "source");
   assert.equal(matchingHistoricalYear(recorded, { ...year, year: 3 }), "source");
-  assert.equal(matchingHistoricalYear(label.validDuring, year), "unknown");
+  assert.equal(matchingHistoricalYear(label.validDuring, year), "estimated");
 });
 
 test("calendar conversions use source precision and prefer stored cross-calendar estimates", () => {
@@ -205,8 +206,9 @@ test("ring editing checks self-intersections and retains imported parts, holes a
 });
 
 test("the Hijaz package can be imported into a version 1 dataset with existing records", () => {
-  const previous = structuredClone(studioSeed);
-  const label = previous.collections.regions.pop()!;
+  const previous = structuredClone(legacyV1Dataset);
+  const label = previous.collections.regions.find(record => record.id === "hijaz")!;
+  previous.collections.regions = previous.collections.regions.filter(record => record.id !== label.id);
   const citations = previous.collections.citations.filter(row => label.citationIds.includes(row.id));
   const sources = previous.collections.sources.filter(row => citations.some(citation => citation.sourceId === row.id));
   previous.collections.citations = previous.collections.citations.filter(row => !citations.includes(row));
@@ -214,7 +216,8 @@ test("the Hijaz package can be imported into a version 1 dataset with existing r
   const blank = Object.fromEntries(v1CollectionNames.map(name => [name, []]));
   const result = previewImport(previous, { schemaVersion: 1, collections: { ...blank, regions: [label], sources, citations } });
   assert.ok(result.ok);
-  assert.deepEqual(result.diff.map(({ collection }) => collection), ["regions", "sources", "sources", "citations", "citations"]);
+  assert.deepEqual(result.diff.map(({ collection }) => collection),
+    ["regions", "sources", "sources", "sources", "citations", "citations", "citations"]);
   assert.deepEqual(result.data.collections.maps, previous.collections.maps);
   assert.ok(parseDatasetJson(serializeDataset(result.data)).ok);
 });
@@ -222,14 +225,15 @@ test("the Hijaz package can be imported into a version 1 dataset with existing r
 test("region releases validate evidence, expose committed draft history locally, and restore the original seed", async t => {
   const root = await mkdtemp(join(tmpdir(), "studio-regions-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const olderSeed = structuredClone(studioSeed);
+  const olderSeed = structuredClone(legacyV1Dataset);
   olderSeed.collections.regions = [];
+  for (const row of [...olderSeed.collections.events, ...olderSeed.collections.routes]) delete row.regionIds;
   const oldStore = new StudioWorkspace(root, olderSeed, { now: () => at });
   const first = await oldStore.run({ operation: "edit", baseRevision: 0,
     changes: [{ kind: "upsert", collection: "regions", id: synthetic.id, expectedRevision: null,
       record: { ...synthetic, boundaryEvidence: undefined } }],
   }) as StudioSnapshot;
-  const store = new StudioWorkspace(root, studioSeed, { now: () => at });
+  const store = new StudioWorkspace(root, legacyV1Dataset, { now: () => at });
   await assert.rejects(store.run({ operation: "publish", baseRevision: first.workspaceRevision }), { code: "missing_region_evidence" });
   const saved = await store.run({ operation: "edit", baseRevision: first.workspaceRevision,
     changes: [{ kind: "upsert", collection: "regions", id: synthetic.id, expectedRevision: first.dataset.collections.regions[0].revision,
@@ -247,11 +251,11 @@ test("region releases validate evidence, expose committed draft history locally,
   assert.equal((await store.read("published")).dataset.collections.regions.length, 0);
   assert.equal((await store.read("draft")).dataset.collections.regions[0].id, synthetic.id);
   const origin = "http://127.0.0.1:3000";
-  const local = createStudioHttp(studioSeed, { origin, read: (kind, revision) => store.read(kind, revision), run: operation => store.run(operation) });
+  const local = createStudioHttp(legacyV1Dataset, { origin, read: (kind, revision) => store.read(kind, revision), run: operation => store.run(operation) });
   const url = `${origin}/api/studio-data?snapshot=draft&revision=${first.revision}`;
   const response = await local.read(new Request(url, { headers: { host: "127.0.0.1:3000" } }));
   assert.equal(response.status, 200);
   assert.equal((await response.json()).revision, first.revision);
   assert.equal((await local.read(new Request(url, { headers: { host: "127.0.0.1:3000", origin: "https://example.org" } }))).status, 403);
-  assert.equal((await createStudioHttp(studioSeed).read(new Request(url))).status, 403);
+  assert.equal((await createStudioHttp(legacyV1Dataset).read(new Request(url))).status, 403);
 });

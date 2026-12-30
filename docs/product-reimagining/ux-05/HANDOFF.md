@@ -1,5 +1,8 @@
 # UX-05 · Directory and biographies
 
+> **Superseded data location (30 December 2026).** The separate demonstration catalog and biography-additions files named below were merged into the single canonical dataset in `data/` and removed. See the [consolidation record](../DEMO_DATA_CATALOG.md). Historical counts and receipts below describe the runs as they happened.
+
+
 30 December 2026 · Owner accepted UX-05. You approved Green Biographies 0.1 and separately authorized the completed sandbox release rehearsal. [Approval record](../APPROVALS.md#ux-05-scope-and-review-record) · [Evidence and before/after screenshots](../../evidence/product-reimagining/UX-05/integrated/INDEX.md)
 
 ## What to review

@@ -60,8 +60,8 @@ function CurationOrder({ title, value }: { title: string; value: HomeCuration | 
   </div>;
 }
 
-export function DraftPanel({ state, hasPendingEditors, onIssue, isolatedDemo }: {
-  state: AdminDraft; hasPendingEditors: boolean; onIssue: ReviewIssueHandler; isolatedDemo?: boolean;
+export function DraftPanel({ state, hasPendingEditors, onIssue }: {
+  state: AdminDraft; hasPendingEditors: boolean; onIssue: ReviewIssueHandler;
 }) {
   const saveHelp = useId();
   const reviewHeadingId = useId();
@@ -165,9 +165,8 @@ export function DraftPanel({ state, hasPendingEditors, onIssue, isolatedDemo }: 
       </section>}
       {pairs?.saved && confirmed && published && <section className="admin-stack admin-review-publication" aria-labelledby="admin-publication-title">
         <h3 id="admin-publication-title">النشر المحلي</h3>
-        <p id={publishHelp}>{isolatedDemo ? "النشر متوقف في الكتالوج التجريبي. يمكنك حفظ المسودة ومراجعتها." :
-          <>ستصبح المسودة المحفوظة <bdi>{confirmed.revision}</bdi> النسخة التي تعرضها الخريطة العامة المحلية،
-            بدلًا من المراجعة المنشورة <bdi>{published.revision}</bdi>. تبقى المسودة المحفوظة متاحة.</>}</p>
+        <p id={publishHelp}>ستصبح المسودة المحفوظة <bdi>{confirmed.revision}</bdi> النسخة التي تعرضها الخريطة العامة المحلية،
+          بدلًا من المراجعة المنشورة <bdi>{published.revision}</bdi>. تبقى المسودة المحفوظة متاحة.</p>
         {state.versionChanged && <p>إصدار البيانات المنشورة سيتغير من <bdi>{published.dataset.schemaVersion}</bdi> إلى <bdi>{confirmed.dataset.schemaVersion}</bdi>.</p>}
         {(evidenceIssues.length > 0 || state.publicationBlockers.length > 0) && <section className="admin-stack">
           <h4>عوائق النشر</h4>
@@ -177,8 +176,8 @@ export function DraftPanel({ state, hasPendingEditors, onIssue, isolatedDemo }: 
             snapshot={pairs.saved.after} onReviewRecord={showIssueComparison} />
         </section>}
         <div className="admin-actions">
-          <button type="button" className={!isolatedDemo && state.canPublish ? "admin-button admin-primary" : "admin-button"}
-            aria-describedby={publishHelp + " " + actionHint} disabled={isolatedDemo || !state.canPublish} onClick={() => void state.publish()}>نشر المسودة</button>
+          <button type="button" className={state.canPublish ? "admin-button admin-primary" : "admin-button"}
+            aria-describedby={publishHelp + " " + actionHint} disabled={!state.canPublish} onClick={() => void state.publish()}>نشر المسودة</button>
         </div>
       </section>}
       {pairs && (dirty || !writable) && <section className="admin-stack">
@@ -198,7 +197,7 @@ export function DraftPanel({ state, hasPendingEditors, onIssue, isolatedDemo }: 
               {" "}<bdi>{latest?.draft.revision ?? confirmed?.revision}</bdi>. تبقى النسخ المحفوظة والمنشورة على القرص.</p>
             <button type="button" className="admin-button" disabled={state.busy} onClick={() => void state.discard()}>تجاهل التعديلات</button>
           </div>}
-          {!isolatedDemo && writable && state.rollbackTarget !== undefined && <div className="admin-stack">
+          {writable && state.rollbackTarget !== undefined && <div className="admin-stack">
             <p>تعرض الخريطة العامة المحلية محتوى المراجعة المنشورة السابقة <bdi>{state.rollbackTarget}</bdi>
               {" "}في إصدار جديد بدلًا من المراجعة <bdi>{published?.revision}</bdi>. تبقى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> متاحة.</p>
             <button type="button" className="admin-button" disabled={dirty || state.busy || !!conflict}

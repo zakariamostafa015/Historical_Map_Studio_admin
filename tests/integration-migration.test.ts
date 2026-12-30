@@ -11,16 +11,16 @@ import { validateDataset } from "../src/domain/data-validation";
 import { legacyCollections } from "../src/domain/migration-report";
 import { bindingCollection, collectionRecords, type StudioRecord } from "../src/domain/studio-data";
 import { createPublishedReader } from "../src/services/studio/published-reader";
-import { studioSeed } from "../src/services/studio/seed";
+import { legacyV1Dataset } from "./fixtures/legacy-dataset";
 import type { ImportReport, StudioOperation, StudioSnapshot } from "../src/services/studio/protocol";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 import { mapOnlySeed } from "./fixtures/map-only-seed";
 
 const now = "2026-12-13T12:00:00.000Z";
 const sha = (bytes: string) => createHash("sha256").update(bytes).digest("hex");
-const citation = studioSeed.collections.citations[0];
-const person = studioSeed.collections.characters[0];
-const fixture = structuredClone(studioSeed);
+const citation = legacyV1Dataset.collections.citations[0];
+const person = legacyV1Dataset.collections.characters[0];
+const fixture = structuredClone(legacyV1Dataset);
 fixture.collections.characters.push({ ...person, id: "migration-qa-namesake" });
 const binding: StudioRecord<typeof bindingCollection> = {
   id: "migration-qa-binding", schemaVersion: 2, revision: 1, createdAt: now, updatedAt: now, editorialStatus: "draft",
@@ -36,7 +36,7 @@ test("snapshot contracts round-trip v1 and v2 in exports and the published reade
   assert.equal(legacy.data.schemaVersion, 1);
   assert.deepEqual(legacy.data.collections["shared-route-legs"], []);
   assert.deepEqual(datasetDiff(legacy.data, upgradeSnapshot(legacy.data)), []);
-  const next = upgradeSnapshot(studioSeed);
+  const next = upgradeSnapshot(legacyV1Dataset);
   next.collections[bindingCollection].push(binding);
   const text = serializeDataset(next);
   const decoded = parseDatasetJson(text);

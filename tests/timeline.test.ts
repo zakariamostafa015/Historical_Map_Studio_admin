@@ -81,20 +81,22 @@ test("progress retains independent shared-route traces and snapshot hides earlie
   assert.deepEqual(dataset, before);
 });
 
-test("region periods remain a year snapshot and the packaged seed supplies its undated region", () => {
+test("region periods remain a year snapshot in the canonical dataset", () => {
   const index = timelineIndex(makeValleyRoutes().collections);
   const era = index.collections.regions[0].era?.ar;
   assert.equal(deriveTimeline(index, { era, year: hijri(6) }, "historical-progress", "hijri").regions.length, 1);
   assert.equal(deriveTimeline(index, { era, year: hijri(101) }, "historical-progress", "hijri").regions.length, 0);
   const seed = timelineIndex(studioSeed.collections);
   const overview = deriveTimeline(seed, {}, "historical-progress", "hijri");
-  assert.equal(overview.regions[0].record.id, "hijaz");
-  assert.deepEqual(timelineBounds(seed.dates, "hijri"), { first: 1, last: 3 });
+  assert.deepEqual(overview.regions.map(entry => entry.record.id), ["hijaz", "region-sham"]);
+  assert.equal(overview.events.length, 20);
+  assert.equal(overview.undatedEvents.length, 0);
+  assert.deepEqual(timelineBounds(seed.dates, "hijri"), { first: -13, last: 40 });
   const snapshot = deriveTimeline(seed, { year: hijri(1) }, "year-snapshot", "hijri");
-  assert.equal(snapshot.regions.length, 0);
-  assert.equal(snapshot.undatedRegions[0].id, "hijaz");
-  assert.deepEqual([snapshot.events.length, snapshot.routes.length, snapshot.locations.length], [1, 2, 4]);
-  assert.equal(timelineBounds(timelineIndex(mapOnlySeed.collections).dates, "hijri"), undefined);
+  assert.deepEqual(snapshot.events.map(entry => entry.record.id), ["event-abyssinia", "event-hijrah-to-medina"]);
+  assert.deepEqual([snapshot.routes.length, snapshot.locations.length, snapshot.regions.length], [4, 5, 1]);
+  assert.equal(snapshot.undatedRegions.length, 0);
+  assert.deepEqual(timelineBounds(timelineIndex(mapOnlySeed.collections).dates, "hijri"), { first: -13, last: 23 });
 });
 
 test("shared event filtering requires every selected participant and preserves distinct roles and undated entries", () => {

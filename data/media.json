@@ -1,1 +1,31 @@
-[]
+[
+  {
+    "allowPublicLink": true,
+    "attribution": "بدر اليوم · ٩ يونيو ٢٠٢١ · Prof. Mortel · Wikimedia Commons · CC BY 2.0",
+    "citationIds": [
+      "asset-badr-rights"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "homeUse": {
+      "citationIds": [
+        "asset-badr-rights"
+      ],
+      "crop": false,
+      "embed": true,
+      "offline": false
+    },
+    "id": "media-badr-modern",
+    "kind": "image",
+    "restrictions": "صورة معاصرة. العرض بحجم مصغّر مع الإسناد. معاينة مختارات الأطلس عبر الاتصال فقط.",
+    "revision": 1,
+    "rights": "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+    "schemaVersion": 2,
+    "sourceId": "asset-badr-mortel",
+    "title": {
+      "ar": "بدر اليوم · ٩ يونيو ٢٠٢١"
+    },
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/General_view_of_the_battlefield_and_burial_ground_of_Badr%2C_Saudi_Arabia%2C_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_%284%29.jpg/500px-General_view_of_the_battlefield_and_burial_ground_of_Badr%2C_Saudi_Arabia%2C_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_%284%29.jpg"
+  }
+]

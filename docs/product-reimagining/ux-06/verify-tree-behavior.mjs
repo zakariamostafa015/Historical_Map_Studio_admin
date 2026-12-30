@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
@@ -10,7 +10,8 @@ const read = await (await fetch(endpoint + "?snapshot=published")).json();
 assert.equal(read.kind, "published");
 assert.equal(read.writable, false);
 assert.equal((await fetch(endpoint + "?snapshot=draft")).status, 403);
-const dataset = JSON.parse(await readFile("docs/product-reimagining/ux-04/data/atlas-demo-v7.json", "utf8"));
+const { readCanonicalDataset } = await import("../../../scripts/canonical-dataset.mjs");
+const dataset = readCanonicalDataset();
 const collections = dataset.collections;
 const stamp = { schemaVersion:1, createdAt:"2026-12-30T00:00:00Z", updatedAt:"2026-12-30T00:00:00Z", revision:1, editorialStatus:"published" };
 collections.sources.push({ ...stamp, id:"ux06-source", kind:"dataset", title:{ ar:"مصدر اصطناعي لاختبار النسب" }, authors:[], rights:"Synthetic QA" });

@@ -170,7 +170,7 @@ async function verifyEditorial(browser, errors, read, initial) {
   await button(admin, "تطبيق الاستيراد على المسودة").click();
   await upgraded;
   assert.equal((await read("draft")).dataset.schemaVersion, 6);
-  assert.equal((await read("published")).dataset.schemaVersion, 1);
+  assert.equal((await read("published")).dataset.schemaVersion, 7);
 
   form = await editRoute(admin);
   section = await openEditorSection(form, title);

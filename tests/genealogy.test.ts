@@ -11,11 +11,11 @@ import { closestCommonAncestors, fullFamily, genealogyIndex, personClaims, reach
   visibleFamily, type RelationshipClaim } from "../src/domain/genealogy";
 import { relationshipCollection, snapshotCollections, type StudioRecord } from "../src/domain/studio-data";
 import { StudioWorkspace } from "../src/services/studio/workspace";
-import { studioSeed } from "../src/services/studio/seed";
+import { legacyV1Dataset } from "./fixtures/legacy-dataset";
 import type { StudioOperation } from "../src/services/studio/protocol";
 
 const at = "2026-12-13T12:00:00.000Z";
-const citation = studioSeed.collections.citations[0].id;
+const citation = legacyV1Dataset.collections.citations[0].id;
 const metadata = { schemaVersion: 1, createdAt: at, updatedAt: at, revision: 1, editorialStatus: "draft", citationIds: [citation] } as const;
 
 function character(id: string): StudioRecord<"characters"> {
@@ -28,7 +28,7 @@ function parent(fromPersonId: string, toPersonId: string, parentRole?: "father" 
 }
 
 function fixture(rows: RelationshipClaim[] = [], people = ["one", "two", "three", "four", "five", "six"]) {
-  const dataset = upgradeSnapshot(studioSeed, 4);
+  const dataset = upgradeSnapshot(legacyV1Dataset, 4);
   dataset.collections.characters.push(...people.map(character));
   dataset.collections[relationshipCollection] = rows;
   return dataset;
@@ -36,7 +36,7 @@ function fixture(rows: RelationshipClaim[] = [], people = ["one", "two", "three"
 
 test("v4 requires genealogy; older snapshots export exactly their own collection set", () => {
   for (const version of [1, 2, 3, 4] as const) {
-    const snapshot = version === 1 ? studioSeed : upgradeSnapshot(studioSeed, version);
+    const snapshot = version === 1 ? legacyV1Dataset : upgradeSnapshot(legacyV1Dataset, version);
     const json = serializeDataset(snapshot);
     assert.deepEqual(Object.keys(JSON.parse(json).collections).sort(), [...snapshotCollections(version)].sort());
     const decoded = parseDatasetJson(json);
@@ -49,7 +49,7 @@ test("v4 requires genealogy; older snapshots export exactly their own collection
   const missing = structuredClone(v4);
   delete missing.collections[relationshipCollection];
   assert.ok(!validateDataset(missing).ok);
-  const old = previewImport(v4, studioSeed);
+  const old = previewImport(v4, legacyV1Dataset);
   assert.ok(old.ok && old.data.schemaVersion === 4 && old.diff.length === 0);
   const ref = validateDataset(fixture([parent("missing-person", "two"), { ...parent("one", "two"), citationIds: ["missing-citation"] }]));
   assert.ok(!ref.ok);
@@ -141,7 +141,7 @@ test("comparison does not use rejected claims or evidence without an exact locat
 test("workspace upgrade and reviewed genealogy publish and restore independently", async context => {
   const root = await mkdtemp(join(tmpdir(), "studio-int04-genealogy-"));
   context.after(() => rm(root, { recursive: true, force: true }));
-  const seed = structuredClone(studioSeed);
+  const seed = structuredClone(legacyV1Dataset);
   seed.collections.characters.push(character("one"), character("two"));
   const workspace = new StudioWorkspace(root, seed, { now: () => at });
   const draft = () => workspace.read("draft");

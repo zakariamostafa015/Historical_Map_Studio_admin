@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
@@ -11,11 +11,10 @@ const { projectComparison } = require(resolve(".tools/tests/src/domain/character
 const { publicationEvidence } = require(resolve(".tools/tests/src/domain/editorial.js"));
 const { datasetContentDiff, serializeDataset } = require(resolve(".tools/tests/src/domain/data-transfer.js"));
 const { StudioWorkspace } = require(resolve(".tools/tests/src/services/studio/workspace.js"));
-const { assertAtlasDemoOperation } = require(resolve(".tools/tests/src/services/studio/atlas-demo.js"));
 const output = process.argv[2];
 assert.ok(output);
-const path = "docs/product-reimagining/ux-04/data/atlas-demo-v7.json";
-const seed = validateDataset(JSON.parse(await readFile(path, "utf8")));
+const { readCanonicalDataset } = await import("../../../scripts/canonical-dataset.mjs");
+const seed = validateDataset(readCanonicalDataset());
 assert.equal(seed.ok, true);
 assert.equal(seed.data.schemaVersion, 7);
 const roleId = "ux07-uthman-siege-ali";
@@ -35,7 +34,6 @@ const runs = [];
 
 async function run(input) {
   assert.ok(input.operation === "edit" || input.operation === "review");
-  assertAtlasDemoOperation(input);
   const outcome = await workspace.run(input, 7);
   assert.ok("dataset" in outcome);
   runs.push({ operation: input.operation, decision: input.decision, workspaceRevision: outcome.workspaceRevision,
@@ -73,8 +71,6 @@ try {
   const approved = await review(resubmitted, exact, "approve", { checklistConfirmed: true });
   assert.equal(approved.reviews.find(row => row.target.id === roleId).status, "approved");
   assert.equal(result(approved).participants.find(row => row.id === roleId).role, "associated");
-  assert.throws(() => assertAtlasDemoOperation({ operation: "publish" }), { code: "read_only" });
-  assert.throws(() => assertAtlasDemoOperation({ operation: "rollback-publication" }), { code: "read_only" });
   const stillPublished = await workspace.read("published");
   assert.equal(result(stillPublished).participants.find(row => row.id === roleId).role, original.role);
   assert.equal(stillPublished.revision, published.revision);

@@ -361,7 +361,7 @@ try {
   }
   assert.equal(initial.writable, true);
   assert.equal(initial.revision, 0);
-  assert.equal(initial.dataset.schemaVersion, 1);
+  assert.equal(initial.dataset.schemaVersion, 7);
   assert.ok(!initial.dataset.collections.characters.some(record => record.id.startsWith("int-09-")));
   browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
   await verify(browser, initial);

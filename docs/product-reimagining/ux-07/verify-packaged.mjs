@@ -16,7 +16,7 @@ await mkdir(output, { recursive: true });
 
 try {
   const data = await (await fetch(revisionUrl)).json();
-  assert.equal(data.dataset.schemaVersion, 1);
+  assert.equal(data.dataset.schemaVersion, 7);
   assert.equal(data.writable, false);
   assert.equal((await fetch(origin + "/api/studio-data?snapshot=draft")).status, 403);
   const recovery = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ar", serviceWorkers: "block",

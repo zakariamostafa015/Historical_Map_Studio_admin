@@ -4,7 +4,7 @@ import { validateDataset } from "../src/domain/data-validation";
 import type { HistoricalDate } from "../src/domain/data-values";
 import { journeyTracks, planJourneyYear, sampleJourney, startJourney, tickJourney } from "../src/domain/journey";
 import { deriveTimeline, timelineBounds, timelineIndex, type TimelineMode } from "../src/domain/timeline";
-import { routeFeatures, routeMapData } from "../src/map/route-features";
+import { routeFeatures } from "../src/map/route-features";
 import { studioSeed } from "../src/services/studio/seed";
 import { makeValleyRoutes, routeMetadata, valleyRouteIds as ids } from "./fixtures/route-scenarios";
 
@@ -13,45 +13,31 @@ const date = (year: number): Extract<HistoricalDate, { kind: "point" }> => ({
   kind: "point", calendar: "hijri", certainty: "stated", originalText: null, date: { precision: "year", year },
 });
 
-test("the starter journeys play as two offset routes with one sourced year-level card", () => {
+test("the canonical Hijrah journeys are stops-only with cited stops and undrawn gaps", () => {
   const before = structuredClone(studioSeed);
   const index = timelineIndex(studioSeed.collections);
   const tracks = journeyTracks(studioSeed.collections);
   const view = deriveTimeline(index, { year: hijri(1) }, "historical-progress", "hijri");
   const plan = planJourneyYear(view, tracks, new Set());
-  assert.equal(plan.tracks.length, 2);
-  assert.equal(plan.events.length, 1);
-  assert.equal(plan.events[0].record.id, "event-hijrah-to-medina");
-  assert.equal(index.links.routesByEvent.get(plan.events[0].record.id)?.length, 2);
-  const lines = routeFeatures(studioSeed, plan.routes).features;
-  assert.ok(lines.every(line => line.properties.confidence === "illustrative"));
-  assert.equal(new Set(lines.map(line => line.properties.color)).size, 2);
-  assert.deepEqual(new Set(lines.filter(line => String(line.id).endsWith("leg-1")).map(line => line.properties.offset)), new Set([-3, 3]));
-  const samples = sampleJourney(plan, 450);
-  for (const [id, sample] of samples) {
-    assert.ok(sample.marker);
-    assert.equal(sample.ends.size, 1);
-    assert.deepEqual(sample.ends.get(`${id}-leg-1`)?.point, sample.marker.point);
-    const routeLine = lines.find(line => line.id === sample.marker?.segmentId)!;
-    const end = sample.ends.get(String(routeLine.id))!;
-    const prefix = [...routeLine.geometry.coordinates.slice(0, end.vertex + 1), end.point!];
-    const combined = routeMapData({ type: "FeatureCollection", features: [
-      { ...routeLine, geometry: { type: "LineString", coordinates: prefix } },
-    ] }, [{ id, personId: tracks.get(id)!.route.personId, ...sample.marker,
-      color: routeLine.properties.color, offset: routeLine.properties.offset, confidence: routeLine.properties.confidence }]);
-    assert.deepEqual(combined.features[1].geometry.coordinates, combined.features[0].geometry.coordinates.at(-1));
-    assert.equal(combined.features[1].properties.confidence, "illustrative");
-  }
-  const later = sampleJourney(plan, 3_200);
-  assert.notDeepEqual(later.get(plan.tracks[0].route.id)?.marker?.point, samples.get(plan.tracks[0].route.id)?.marker?.point);
-  assert.deepEqual(sampleJourney(plan, 450), samples);
+  assert.deepEqual(plan.tracks.map(track => track.route.id),
+    ["journey-abu-bakr-hijrah", "journey-prophet-hijrah"]);
+  assert.deepEqual(plan.events.map(entry => entry.record.id),
+    ["event-abyssinia", "event-hijrah-to-medina"]);
+  // Two route links plus two documented stop-event links.
+  assert.equal(index.links.routesByEvent.get("event-hijrah-to-medina")?.length, 4);
+  assert.ok(plan.routes.every(route => route.interpretation === "stops-only" && !route.allowAnimation));
+  assert.equal(routeFeatures(studioSeed, plan.routes).features.length, 0);
   for (const track of plan.tracks) {
-    const stop = track.stages.find(stage => stage.kind === "stop")!;
+    assert.ok(track.stages.slice(0, -1).every(stage => stage.kind === "gap"));
+    const stop = track.stages.at(-1)!;
+    assert.equal(stop.kind, "stop");
+    assert.ok(stop.citationIds?.length);
     const held = sampleJourney(plan, stop.start + 1_000).get(track.route.id)!;
-    assert.equal(held.currentStop?.id, "location-thawr-cave");
+    assert.ok(held.currentStop?.id);
     assert.ok(held.currentStop.citationIds.length);
-    assert.equal(held.marker?.stopped, true);
+    assert.equal(held.marker, undefined);
   }
+  assert.deepEqual(sampleJourney(plan, 450), sampleJourney(plan, 450));
   assert.deepEqual(studioSeed, before);
 });
 

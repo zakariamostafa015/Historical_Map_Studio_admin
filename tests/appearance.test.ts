@@ -11,7 +11,7 @@ import { datasetDiff, parseDatasetJson, serializeDataset } from "../src/domain/d
 import { validateDataset } from "../src/domain/data-validation";
 import type { StudioRecord } from "../src/domain/studio-data";
 import { StudioDataError } from "../src/services/studio/data-error";
-import { studioSeed } from "../src/services/studio/seed";
+import { legacyV1Dataset } from "./fixtures/legacy-dataset";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
 const metadata = {
@@ -32,9 +32,9 @@ const settings: StudioRecord<"settings"> = {
 };
 
 test("appearance defaults resolve independently and retain legacy JSON compatibility", () => {
-  assert.equal(defaultMapStyle(studioSeed, "historical"), undefined);
-  assert.equal(defaultLabelStyle(studioSeed), undefined);
-  const dataset = structuredClone(studioSeed);
+  assert.equal(defaultMapStyle(legacyV1Dataset, "historical"), undefined);
+  assert.equal(defaultLabelStyle(legacyV1Dataset), undefined);
+  const dataset = structuredClone(legacyV1Dataset);
   dataset.collections["map-styles"] = [reference, historical];
   dataset.collections["label-styles"] = [labels];
   dataset.collections.settings = [settings];
@@ -57,7 +57,7 @@ test("appearance defaults resolve independently and retain legacy JSON compatibi
 });
 
 test("appearance conflict review reapplies edited fields and preserves concurrent defaults", () => {
-  const before = structuredClone(studioSeed);
+  const before = structuredClone(legacyV1Dataset);
   before.collections["map-styles"] = [historical, reference];
   before.collections["label-styles"] = [labels];
   const work = structuredClone(before);
@@ -82,7 +82,7 @@ test("appearance conflict review reapplies edited fields and preserves concurren
 test("appearance publication versions styles and prevents a mixed historical publication", async t => {
   const root = await mkdtemp(join(tmpdir(), "studio-appearance-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const workspace = new StudioWorkspace(root, studioSeed);
+  const workspace = new StudioWorkspace(root, legacyV1Dataset);
   const initial = await workspace.read("published");
   await workspace.run({ operation: "edit", baseRevision: 0, changes: [
     { kind: "upsert", collection: "map-styles", id: historical.id, expectedRevision: null, record: historical },
@@ -99,7 +99,7 @@ test("appearance publication versions styles and prevents a mixed historical pub
   assert.deepEqual(datasetDiff(initial.dataset, published.dataset).map(change => change.collection),
     ["map-styles", "label-styles", "settings"]);
 
-  const source = { ...studioSeed.collections.sources[0], id: "test-only-source" };
+  const source = { ...legacyV1Dataset.collections.sources[0], id: "test-only-source" };
   const style = published.dataset.collections["map-styles"][0];
   await workspace.run({ operation: "edit", baseRevision: release.workspaceRevision, changes: [
     { kind: "upsert", collection: "map-styles", id: style.id, expectedRevision: style.revision, record: {
@@ -114,9 +114,9 @@ test("appearance publication versions styles and prevents a mixed historical pub
 test("saved locations and map styles publish and roll back together with appearance defaults", async t => {
   const root = await mkdtemp(join(tmpdir(), "studio-location-and-styles-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const workspace = new StudioWorkspace(root, studioSeed);
+  const workspace = new StudioWorkspace(root, legacyV1Dataset);
   const location = { ...newLocation(), ...metadata, id: "location-test", name: { ar: "موقع اختبار" },
-    citationIds: [studioSeed.collections.citations[0].id] };
+    citationIds: [legacyV1Dataset.collections.citations[0].id] };
   await workspace.run({ operation: "edit", baseRevision: 0, changes: [
     { kind: "upsert", collection: "locations", id: location.id, expectedRevision: null, record: location },
     { kind: "upsert", collection: "map-styles", id: historical.id, expectedRevision: null, record: historical },

@@ -1,1 +1,102 @@
-[]
+[
+  {
+    "citationIds": [
+      "quran-yathrib"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "medina-yathrib",
+    "language": "ar",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "name": "يثرب",
+    "revision": 1,
+    "schemaVersion": 1,
+    "script": "Arab",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 627
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "citationIds": [
+      "tabari-jerusalem"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "jerusalem-iliya",
+    "language": "ar",
+    "locationId": "location-jerusalem",
+    "name": "إيلياء",
+    "revision": 1,
+    "schemaVersion": 1,
+    "script": "Arab",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 644
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 634
+      }
+    }
+  },
+  {
+    "citationIds": [
+      "sira-badr"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "badr-ar",
+    "language": "ar",
+    "locationId": "location-badr",
+    "name": "بدر الكبرى",
+    "revision": 1,
+    "schemaVersion": 1,
+    "script": "Arab",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 2
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "citationIds": [
+      "atlas-geo-kufa"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "kufa-en",
+    "language": "en",
+    "locationId": "location-kufa",
+    "name": "Al-Kufah",
+    "revision": 1,
+    "schemaVersion": 1,
+    "script": "Latn",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": null,
+      "certainty": "unknown",
+      "kind": "unknown",
+      "originalText": null
+    }
+  }
+]

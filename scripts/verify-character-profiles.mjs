@@ -123,7 +123,7 @@ async function verify(browser) {
   await button(admin, "تطبيق الاستيراد على المسودة").click();
   await upgraded;
   assert.equal((await read("draft")).dataset.schemaVersion, 3);
-  assert.equal((await read("published")).dataset.schemaVersion, 1);
+  assert.equal((await read("published")).dataset.schemaVersion, 7);
 
   let panel = await record(admin);
   let fields = await openEditorSection(panel, "الملف والسيرة المنسّقة");
@@ -238,7 +238,7 @@ async function verify(browser) {
   await readProfile(publicPage, earlier);
   const restored = await read("published");
   const finalDraft = await read("draft");
-  assert.equal(restored.dataset.schemaVersion, 1);
+  assert.equal(restored.dataset.schemaVersion, 7);
   assert.equal(finalDraft.dataset.schemaVersion, 3);
   assert.equal(person(finalDraft).revision, correctionRevision);
   assert.deepEqual(errors, []);

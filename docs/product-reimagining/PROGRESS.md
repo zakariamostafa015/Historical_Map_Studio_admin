@@ -1,5 +1,7 @@
 # Redesign progress
 
+**30 December 2026 · One canonical dataset.** The owner pinned his data as the single dataset and cancelled every other variant. The v1 seed, cumulative v7 catalog and UX-05 biography additions were merged into `data/` (schema v7, 11 characters, 20 events, 73 citations); the isolated demo launcher and dataset switching were removed. All future phases add genealogy, events and characters onto this same visible dataset. [Consolidation record](DEMO_DATA_CATALOG.md) · [Owner decision](APPROVALS.md#single-canonical-dataset--30-december-2026)
+
 **30 December 2026 · UX-07 complete; UX-08–UX-14 authorized.** The owner directed Muse to work through every remaining phase to UX-14 without asking except important yes/no decisions, committing and pushing each finished phase, and explicitly approved running and testing the cloned code. UX-07 closed with the positive V04 sandbox rehearsal. [Sandbox release](ux-07/SANDBOX_RELEASE.md)
 
 **30 December 2026 · UX-07 authorized.** The owner accepted UX-06 and opened UX-07 Comparison with the [cumulative historical development catalog](DEMO_DATA_CATALOG.md#data-delivery-in-every-phase) and new source research. [Owner decision](APPROVALS.md#ux-07-scope-and-review-record)
@@ -22,7 +24,7 @@ Sizing is relative planning effort. M covers an existing workflow, L spans multi
 | [UX-05 · Directory and biographies](phases/phase-05.md) | UX-04 accepted | L | [Owner accepted](ux-05/HANDOFF.md) · [V04 passed](ux-05/SANDBOX_RELEASE.md) | Owner confirmed acceptance on 30 Dec 2026. PR URL unavailable. |
 | [UX-06 · Genealogy](phases/phase-06.md) | UX-05 accepted | XL | Owner accepted · [local visualization evidence](../evidence/product-reimagining/UX-06/visual-fit/INDEX.md) | Owner accepted on 30 Dec 2026. PR URL unavailable. |
 | [UX-07 · Comparison](phases/phase-07.md) | UX-06 accepted | L | Complete · [handoff](ux-07/HANDOFF.md) · [positive V04 sandbox rehearsal](ux-07/SANDBOX_RELEASE.md) passed | Owner authorized entry and approved [Green Comparison 0.1](ux-07/VISUAL_REVIEW.md) on 30 Dec 2026; completion and push directed by the owner the same day. |
-| [UX-08 · Events and historical time](phases/phase-08.md) | UX-07 accepted | L | Planned | Neither recorded |
+| [UX-08 · Events and historical time](phases/phase-08.md) | UX-07 accepted | L | Planned · dataset consolidated first | Owner authorized UX-08–UX-14 execution and push on 30 Dec 2026; single-dataset consolidation precedes feature work. |
 | [UX-09 · Journeys and playback](phases/phase-09.md) | UX-08 accepted | XL | Planned | Neither recorded |
 | [UX-10 · Unified Studio workspace](phases/phase-10.md) | UX-09 accepted | L | Planned | Neither recorded |
 | [UX-11 · Review and recovery](phases/phase-11.md) | UX-10 accepted | XL | Planned | Neither recorded |
@@ -246,6 +248,15 @@ At each task log the project skills actually applied, resulting decisions, front
 | UX-07 · Local data delivery | Identified the owner’s port 3000 workspace as Dataset v1. Backed up both snapshots and saved 11 additive siege records. Draft 59 preserves all existing draft records. Published stayed at revision 58. The migration skill informed the read-only v6/v7 previews and identity hold. | [Local data handoff](ux-07/LOCAL_DATA_HANDOFF.md) · Separate upgrade and publish decisions pending. |
 
 Antigravity ran the requested model as Gemini Helium High. Its advice informed the roster, replacement, sourced roles and contributor actions. The `ui-design-system`, `public-explorer-ux` and `ux-testing` skills informed responsive reading, stable rosters and evidence return. `admin-ux`, `editorial-integrity` and `integration-testing` informed the exact scope labels, simulated recovery and GET-only app walkthrough. `historical-research-and-citations`, `historical-domain-modeling`, `genealogy-modeling` and `historical-media-iconography` informed the two checked locators, preserved date, direct claims and text medallions. PDFium, Playwright, Chrome and the source search are recorded with their inputs and limits. [Evidence](../evidence/product-reimagining/UX-07/INDEX.md)
+
+## Single-dataset consolidation · 30 December 2026
+
+| Task | Scope | Outcome and evidence | Next step |
+| --- | --- | --- | --- |
+| Inventory | Seed `data/` v1, cumulative v7 catalog, UX-05 biography overlay, demo launcher/switcher, test fixtures, sandbox stores | Deployed app showed the small v1 seed; the richer catalog was visible only through the isolated demo. Genealogy's 40-person tree was a fictional design study, not owner data. | Merge into `data/` |
+| Merge | Catalog base + biography additions + every seed-only record; citation/source unions; source-date original text preserved | `data/` is now schema v7: 11 characters, 20 events, 29 participants, 19 locations, 73 citations, 16 sources. Only drop: 19 illustrative QA route vertices, which cannot exist on the undrawn stops-only routes. [Counts and rules](DEMO_DATA_CATALOG.md) | Remove variants |
+| Removal | Demo catalog files, `dev-atlas-demo` launcher, `atlas-demo` service, isolated-demo UI notices and publish block | One dataset everywhere; sandbox scripts seed disposable stores from `data/` via `scripts/canonical-dataset.mjs`. Version-upgrade tests derive a v1 projection at runtime. | Gates, then UX-08 |
+| Verification | `npm test` (123), `npm run validate:data`, lint, typecheck, build | Recorded in the consolidation handoff to the owner. A local `.studio-data` workspace keeps its own revision history and is not overwritten. | UX-08 on the single dataset |
 
 ## Vercel deployment blockers · 30 December 2026
 

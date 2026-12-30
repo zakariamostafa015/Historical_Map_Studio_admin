@@ -7,13 +7,8 @@ const require = createRequire(import.meta.url);
 const { validateDataset } = require(resolve(".tools/tests/src/domain/data-validation.js"));
 const { projectComparison } = require(resolve(".tools/tests/src/domain/character-comparison.js"));
 const { historicalDateText, roleLabels } = require(resolve(".tools/tests/src/domain/history-presentation.js"));
-const load = async path => JSON.parse(await readFile(resolve(path), "utf8"));
-const input = await load("docs/product-reimagining/ux-04/data/atlas-demo-v7.json");
-const biographies = await load("docs/product-reimagining/ux-05/data/biography-additions.json");
-for (const person of input.collections.characters) {
-  const update = biographies.people.find(item => item.id === person.id);
-  if (update) person.aliases.push(...update.aliases);
-}
+const { readCanonicalDataset } = await import("../../../scripts/canonical-dataset.mjs");
+const input = readCanonicalDataset();
 const checked = validateDataset(input);
 if (!checked.ok) throw new Error("The comparison proposal requires a valid historical development snapshot.");
 const dataset = checked.data;

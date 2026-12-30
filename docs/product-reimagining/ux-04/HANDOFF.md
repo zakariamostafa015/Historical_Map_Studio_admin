@@ -1,5 +1,8 @@
 # UX-04 · Atlas and places
 
+> **Superseded data location (30 December 2026).** The separate demonstration catalog and biography-additions files named below were merged into the single canonical dataset in `data/` and removed. See the [consolidation record](../DEMO_DATA_CATALOG.md). Historical counts and receipts below describe the runs as they happened.
+
+
 Green Atlas 0.1 is implemented on the main Explorer and Studio routes. The owner approved the design on 29 December 2026. This local handoff stops at UX-04-H01. Formal acceptance still requires the separately authorized V04 sandbox rehearsal. [Visual approval](VISUAL_REVIEW.md) · [Approval record](../APPROVALS.md#ux-04-scope-and-review-record)
 
 ## What shipped in the code

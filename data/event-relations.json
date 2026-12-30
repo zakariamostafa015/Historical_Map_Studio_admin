@@ -1,0 +1,41 @@
+[
+  {
+    "citationIds": [
+      "sira-badr"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "fromEventId": "event-hijrah-to-medina",
+    "id": "hijrah-badr",
+    "revision": 1,
+    "schemaVersion": 1,
+    "toEventId": "event-battle-of-badr",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "tabari-uthman"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "fromEventId": "event-uthman-siege",
+    "id": "siege-uthman-death",
+    "revision": 1,
+    "schemaVersion": 1,
+    "toEventId": "event-uthman-death",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "tabari-kufa-mission"
+    ],
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "fromEventId": "event-basra-approach",
+    "id": "basra-kufa-mission",
+    "revision": 1,
+    "schemaVersion": 1,
+    "toEventId": "event-kufa-mission",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  }
+]

@@ -13,18 +13,18 @@ import { v1DatasetSchema, v2DatasetSchema, type StudioRecord } from "../src/doma
 import { evidenceUses, relinkCitation } from "../src/domain/workbench";
 import { createPublishedReader } from "../src/services/studio/published-reader";
 import type { StudioOperation } from "../src/services/studio/protocol";
-import { studioSeed } from "../src/services/studio/seed";
+import { legacyV1Dataset } from "./fixtures/legacy-dataset";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 import { CharacterProfileView } from "../src/shared/character-profile";
 
-const citation = studioSeed.collections.citations[0];
+const citation = legacyV1Dataset.collections.citations[0];
 const name = "شخصية تجريبية للملف";
 const at = "2026-12-13T12:00:00.000Z";
 const person: StudioRecord<"characters"> = { id: "int-03-person", schemaVersion: 1, revision: 1,
   createdAt: at, updatedAt: at, editorialStatus: "published", name: { ar: name, en: "Profile fixture" },
   color: "#50776a", aliases: [{ ar: "لقب تجريبي" }], biography: { ar: "نبذة سابقة", en: "Plain fallback" },
   biographyCitationIds: [citation.id], citationIds: [citation.id] };
-const fixture = structuredClone(studioSeed);
+const fixture = structuredClone(legacyV1Dataset);
 fixture.collections.characters.push(person);
 const profile: NonNullable<typeof person.profile> = {
   biography: { ar: [

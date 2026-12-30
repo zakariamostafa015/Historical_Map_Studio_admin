@@ -100,7 +100,7 @@ async function verify(origin) {
       await atlas.locator(".map-viewport[data-raster-status=ready]").waitFor();
       return (await request).json();
     }
-    assert.equal((await atlasSnapshot()).dataset.schemaVersion, 1);
+    assert.equal((await atlasSnapshot()).dataset.schemaVersion, 7);
     await exports(page);
     await button(page, "معاينة الترقية إلى الإصدار 2").press("Enter");
     await page.getByText("تغييرات السجلات: 0.", { exact: true }).waitFor();

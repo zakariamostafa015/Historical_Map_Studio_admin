@@ -99,6 +99,17 @@ Before PR handoff capture the implemented app again. Compare actual before/after
 | 30 December 2026 | Complete UX-07–UX-14 and push each phase | Owner directed Muse to work through every remaining phase to the last without asking except important yes/no decisions, committing and pushing each finished phase and reporting updates; he explicitly approved running, building and testing the cloned code («آه، شغّله وكمل»). This covers the UX-07 V04 isolated sandbox rehearsal. Live publication, production backend/auth and dependency changes remain separate decisions. |
 | 30 December 2026 | Owner’s port 3000 data | Owner requested that the historical data be added to the local workspace. The same-version siege additions were saved to Draft. Dataset activation, tree claims in the upgraded workspace and publication retain separate decisions. [Local data handoff](ux-07/LOCAL_DATA_HANDOFF.md) |
 
+### Single canonical dataset · 30 December 2026
+
+The owner directed that his data be pinned as the one dataset and every
+other dataset removed because the variants confused him: future additions
+(genealogy, events, characters and more) go onto that same visible dataset,
+edits must be visible to him in the repository and deployed app rather than
+hidden in a local-only seed, and the data is experimental anyway. The v1
+seed, the cumulative v7 catalog and the UX-05 biography additions were
+merged into `data/` (schema v7) and the demo launcher and switcher were
+removed before UX-08 feature work. [Consolidation record](DEMO_DATA_CATALOG.md)
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

@@ -14,7 +14,7 @@ const { chromium } = require(resolve(".tools/phase-01-browser/node_modules/playw
 const browser = await chromium.launch({ executablePath: process.env.STUDIO_CHROMIUM, args: ["--enable-unsafe-swiftshader"] });
 const snapshot = await (await fetch(origin + "/api/studio-data?snapshot=published")).json();
 assert.equal(snapshot.writable, false);
-assert.equal(snapshot.dataset.schemaVersion, 1);
+assert.equal(snapshot.dataset.schemaVersion, 7);
 const receipt = { node: process.version, playwright: require(resolve(".tools/phase-01-browser/node_modules/playwright/package.json")).version,
   browser: browser.version(), publicRevision: snapshot.revision, datasetVersion: snapshot.dataset.schemaVersion,
   people: snapshot.dataset.collections.characters.length, baseline: [], proposal: [], errors: [] };

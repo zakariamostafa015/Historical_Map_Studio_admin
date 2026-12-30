@@ -3,15 +3,10 @@ import { join } from "node:path";
 import { z } from "zod";
 import { canonicalJson } from "../src/domain/data-transfer";
 import { validateDataset } from "../src/domain/data-validation";
-import { v1CollectionNames, v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, v4DatasetSchema, v5DatasetSchema, v6DatasetSchema, v7DatasetSchema,
+import { snapshotCollections, v1DatasetSchema, v2DatasetSchema, v3DatasetSchema, v4DatasetSchema, v5DatasetSchema, v6DatasetSchema, v7DatasetSchema,
   type SnapshotVersion } from "../src/domain/studio-data";
 
 export function checkDataFiles(directory: string) {
-  const expected = new Set(["schema-version.json", ...v1CollectionNames.map((name) => `${name}.json`)]);
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (!entry.isFile() || !expected.delete(entry.name)) throw new Error(`Unexpected data entry: ${entry.name}`);
-  }
-  if (expected.size) throw new Error(`Missing data files: ${[...expected].join(", ")}`);
   const load = (name: string): unknown => {
     try {
       return JSON.parse(readFileSync(join(directory, `${name}.json`), "utf8"));
@@ -20,9 +15,20 @@ export function checkDataFiles(directory: string) {
     }
   };
   const version = load("schema-version");
+  const schemaVersion = typeof version === "object" && version !== null && !Array.isArray(version)
+    ? (version as { schemaVersion?: unknown }).schemaVersion : undefined;
+  if (typeof schemaVersion !== "number" || !(schemaVersion in { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1 })) {
+    throw new Error(`Unsupported dataset schema version: ${String(schemaVersion)}`);
+  }
+  const collections = snapshotCollections(schemaVersion as SnapshotVersion);
+  const expected = new Set(["schema-version.json", ...collections.map((name) => `${name}.json`)]);
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (!entry.isFile() || !expected.delete(entry.name)) throw new Error(`Unexpected data entry: ${entry.name}`);
+  }
+  if (expected.size) throw new Error(`Missing data files: ${[...expected].join(", ")}`);
   const check = validateDataset({
-    ...(typeof version === "object" && version !== null && !Array.isArray(version) ? version : {}),
-    collections: Object.fromEntries(v1CollectionNames.map((name) => [name, load(name)])),
+    schemaVersion,
+    collections: Object.fromEntries(collections.map((name) => [name, load(name)])),
   });
   if (!check.ok) throw new Error(canonicalJson(check.issues));
   return check.data;
@@ -52,5 +58,5 @@ if (require.main === module) {
     if (process.argv.includes("--write-schema") || target === `--write-schema=${version}`) writeFileSync(schemaFile, generateDataSchema(version));
     checkDataSchema(readFileSync(schemaFile, "utf8"), version);
   }
-  console.log(`Verified v1–v7 contracts and the v${data.schemaVersion} seed with ${v1CollectionNames.length} collections.`);
+  console.log(`Verified v1–v7 contracts and the canonical v${data.schemaVersion} dataset in data/ with ${snapshotCollections(data.schemaVersion).length} collections.`);
 }

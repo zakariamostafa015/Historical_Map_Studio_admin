@@ -2,6 +2,9 @@
   {
     "accuracy": "approximate",
     "citationIds": [
+      "sira-medina",
+      "sira-trench",
+      "tabari-uthman-siege",
       "evidence-prophet-medina-arrival"
     ],
     "confidence": "approximate",
@@ -9,7 +12,7 @@
       "citationIds": [
         "evidence-medina-map-anchor"
       ],
-      "description": "Rounded modern landmark reference; historical map placement is approximate."
+      "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
     },
     "createdAt": "2026-11-24T14:02:06.737Z",
     "editorialStatus": "draft",
@@ -43,18 +46,33 @@
       "en": "Medina"
     },
     "notes": {
-      "ar": "وصل النبي ﷺ إلى المدينة بعد إقامته في قباء. تشير العلامة إلى المسجد النبوي مرجعًا للمدينة.",
-      "en": "The Prophet ﷺ reached Medina after his stay at Quba. The pin uses the Prophet’s Mosque as a city reference."
+      "ar": "وجهة الهجرة في السيرة. تمثل العلامة مرجعًا للمدينة."
     },
     "revision": 49,
     "schemaVersion": 1,
     "uncertaintyArea": null,
     "uncertaintyRadiusMeters": null,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 656
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 622
+      }
+    }
   },
   {
     "accuracy": "approximate",
     "citationIds": [
+      "sira-thawr",
+      "sira-hira",
       "evidence-prophet-migration-permission"
     ],
     "confidence": "approximate",
@@ -62,7 +80,7 @@
       "citationIds": [
         "evidence-mecca-map-anchor"
       ],
-      "description": "Rounded modern landmark reference; historical map placement is approximate."
+      "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
     },
     "createdAt": "2026-11-24T11:10:25.680Z",
     "editorialStatus": "draft",
@@ -96,18 +114,33 @@
       "en": "Mecca"
     },
     "notes": {
-      "ar": "مكة موضع الانطلاق في خبر الهجرة. تشير العلامة إلى الكعبة مرجعًا للمدينة.",
-      "en": "Mecca is the point of departure in the migration account. The pin uses the Kaaba as a city reference."
+      "ar": "مكة في رواية الخروج إلى غار ثور. تمثل العلامة مرجعًا للمدينة."
     },
     "revision": 49,
     "schemaVersion": 1,
     "uncertaintyArea": null,
     "uncertaintyRadiusMeters": null,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    }
   },
   {
     "accuracy": "approximate",
     "citationIds": [
+      "quran-badr",
+      "sira-badr",
       "evidence-badr-site"
     ],
     "confidence": "approximate",
@@ -115,11 +148,11 @@
       "citationIds": [
         "evidence-badr-modern-point"
       ],
-      "description": "Rounded modern landmark reference; historical map placement is approximate."
+      "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
     },
     "createdAt": "2026-11-30T09:36:18.735Z",
     "editorialStatus": "draft",
-    "featureType": "city",
+    "featureType": "battlefield",
     "geometry": {
       "coordinates": [
         38.79047,
@@ -128,6 +161,9 @@
       "type": "Point"
     },
     "id": "location-badr",
+    "mediaIds": [
+      "media-badr-modern"
+    ],
     "modernReference": {
       "centroid": {
         "coordinates": [
@@ -149,18 +185,28 @@
       "en": "Badr"
     },
     "notes": {
-      "ar": "تحدد العلامة البلدة الحديثة مرجعًا عامًا لمكان المعركة.",
-      "en": "The pin gives the modern town as a general reference for the battle site."
+      "ar": "يعرض الأطلس موضع البلدة الحديثة تقريبًا، دون تحديد حدود الوقعة."
     },
     "revision": 49,
     "schemaVersion": 1,
     "uncertaintyArea": null,
     "uncertaintyRadiusMeters": null,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 2
+      },
+      "kind": "point",
+      "originalText": null
+    }
   },
   {
     "accuracy": "approximate",
     "citationIds": [
+      "sira-uhud",
       "evidence-prophet-uhud"
     ],
     "confidence": "approximate",
@@ -168,7 +214,7 @@
       "citationIds": [
         "evidence-uhud-modern-point"
       ],
-      "description": "Rounded modern landmark reference; historical map placement is approximate."
+      "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
     },
     "createdAt": "2026-11-30T09:36:18.735Z",
     "editorialStatus": "draft",
@@ -198,7 +244,7 @@
       }
     },
     "name": {
-      "ar": "جبل أحد",
+      "ar": "جبل أُحد",
       "en": "Mount Uhud"
     },
     "notes": {
@@ -209,11 +255,22 @@
     "schemaVersion": 1,
     "uncertaintyArea": null,
     "uncertaintyRadiusMeters": null,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 3
+      },
+      "kind": "point",
+      "originalText": null
+    }
   },
   {
     "accuracy": "approximate",
     "citationIds": [
+      "sira-quba",
       "evidence-hijrah-quba-arrival"
     ],
     "confidence": "approximate",
@@ -221,11 +278,11 @@
       "citationIds": [
         "evidence-quba-modern-point"
       ],
-      "description": "Rounded modern landmark reference; historical map placement is approximate."
+      "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
     },
     "createdAt": "2026-11-30T09:36:18.735Z",
     "editorialStatus": "draft",
-    "featureType": "city",
+    "featureType": "settlement",
     "geometry": {
       "coordinates": [
         39.617222,
@@ -262,11 +319,23 @@
     "schemaVersion": 1,
     "uncertaintyArea": null,
     "uncertaintyRadiusMeters": null,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": null
+    }
   },
   {
     "accuracy": "approximate",
     "citationIds": [
+      "sira-thawr",
+      "quran-cave",
       "evidence-hijrah-thawr"
     ],
     "confidence": "approximate",
@@ -274,7 +343,7 @@
       "citationIds": [
         "evidence-thawr-modern-point"
       ],
-      "description": "Rounded modern landmark reference; historical map placement is approximate."
+      "description": "إحداثي مرجعي موروث من سجل الأطلس؛ الموضع التاريخي تقريبي على هذا المقياس."
     },
     "createdAt": "2026-11-30T09:36:18.735Z",
     "editorialStatus": "draft",
@@ -311,6 +380,611 @@
     "schemaVersion": 1,
     "uncertaintyArea": null,
     "uncertaintyRadiusMeters": null,
-    "updatedAt": "2026-11-30T09:36:18.735Z"
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "sira-hira"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "cave",
+    "geometry": null,
+    "id": "location-hira-cave",
+    "modernReference": null,
+    "name": {
+      "ar": "غار حراء",
+      "en": "Cave of Hira"
+    },
+    "notes": {
+      "ar": "يذكر النص حراء. سنة ٦١٠م إطار تقريبي للعرض، وتحديد نقطة تاريخية دقيقة قيد المراجعة."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 610
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "region",
+    "geometry": null,
+    "id": "location-abyssinia",
+    "modernReference": null,
+    "name": {
+      "ar": "أرض الحبشة",
+      "en": "Abyssinia"
+    },
+    "notes": {
+      "ar": "وجهة إقليمية يسميها الخبر. المرفأ ومحل الإقامة غير محددين في هذا السجل."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 622
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "sira-trench"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "battlefield",
+    "geometry": null,
+    "id": "location-trench",
+    "modernReference": null,
+    "name": {
+      "ar": "موضع الخندق",
+      "en": "Trench campaign area"
+    },
+    "notes": {
+      "ar": "الموقع في سياق المدينة. امتداد الخندق ونقاطه قيد التحقق."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 5
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "sira-hudaybiyya"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": null,
+    "id": "location-hudaybiyya",
+    "modernReference": null,
+    "name": {
+      "ar": "الحديبية",
+      "en": "Hudaybiyyah"
+    },
+    "notes": {
+      "ar": "اسم موضع في نص السيرة. موضع الصلح التفصيلي قيد التحقق."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 6
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "sira-khaybar"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "atlas-geo-khaybar"
+      ],
+      "description": "مرجع معاصر للبلدة على مقياس إقليمي؛ الموضع التاريخي تفصيليًا قيد البحث."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "settlement",
+    "geometry": {
+      "coordinates": [
+        39.28031,
+        25.71344
+      ],
+      "type": "Point"
+    },
+    "id": "location-khaybar",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.28031,
+          25.71344
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "atlas-geo-khaybar"
+      ],
+      "name": {
+        "ar": "خيبر",
+        "en": "Khaybar"
+      }
+    },
+    "name": {
+      "ar": "خيبر",
+      "en": "Khaybar"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 7
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "tabari-saqifa"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": null,
+    "id": "location-saqifa",
+    "modernReference": null,
+    "name": {
+      "ar": "سقيفة بني ساعدة",
+      "en": "Saqifa Bani Saida"
+    },
+    "notes": {
+      "ar": "مجلس في المدينة في الخبر. تحديد موقع البناء ورسمه قيد التحقق."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 11
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "tabari-yamama"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "region",
+    "geometry": null,
+    "id": "location-yamama",
+    "modernReference": null,
+    "name": {
+      "ar": "اليمامة",
+      "en": "Al-Yamamah"
+    },
+    "notes": {
+      "ar": "سياق إقليمي في الرواية. لا يحدد هذا السجل مركزًا تاريخيًا أو حدودًا للإقليم."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 12
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 11
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "tabari-jerusalem"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "atlas-geo-jerusalem"
+      ],
+      "description": "مرجع معاصر للبلدة على مقياس إقليمي؛ الموضع التاريخي تفصيليًا قيد البحث."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        35.21633,
+        31.76904
+      ],
+      "type": "Point"
+    },
+    "id": "location-jerusalem",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          35.21633,
+          31.76904
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "atlas-geo-jerusalem"
+      ],
+      "name": {
+        "ar": "بيت المقدس",
+        "en": "Jerusalem"
+      }
+    },
+    "name": {
+      "ar": "بيت المقدس",
+      "en": "Jerusalem"
+    },
+    "notes": {
+      "ar": "بيت المقدس وإيلياء في باب الطبري. يرتكز العرض على مرجع للمدينة المعاصرة."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 644
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 634
+      }
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "tabari-yarmuk"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "battlefield",
+    "geometry": null,
+    "id": "location-yarmuk",
+    "modernReference": null,
+    "name": {
+      "ar": "اليرموك",
+      "en": "Yarmuk"
+    },
+    "notes": {
+      "ar": "تختلف مواضع التأريخ والتحديد في المراجعة. لم تُرسم ساحة للقتال."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "disputed",
+      "end": {
+        "precision": "year",
+        "year": 15
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 13
+      }
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "tabari-qadisiyya"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "battlefield",
+    "geometry": null,
+    "id": "location-qadisiyya",
+    "modernReference": null,
+    "name": {
+      "ar": "القادسية",
+      "en": "Al-Qadisiyyah"
+    },
+    "notes": {
+      "ar": "الموضع المذكور في خبر التهيؤ للقادسية. علاقة الاسم بالمواقع الحديثة تحتاج إلى تحقق."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 644
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 634
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "tabari-kufa-founding",
+      "tabari-kufa-mission",
+      "tabari-ali-death"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "atlas-geo-kufa"
+      ],
+      "description": "مرجع معاصر للبلدة على مقياس إقليمي؛ الموضع التاريخي تفصيليًا قيد البحث."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        44.44017,
+        32.05114
+      ],
+      "type": "Point"
+    },
+    "id": "location-kufa",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          44.44017,
+          32.05114
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "atlas-geo-kufa"
+      ],
+      "name": {
+        "ar": "الكوفة",
+        "en": "Kufa"
+      }
+    },
+    "name": {
+      "ar": "الكوفة",
+      "en": "Kufa"
+    },
+    "notes": {
+      "ar": "علامة على مستوى المدينة. موضع مقتل علي داخلها غير محدد في الأطلس."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 40
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 17
+      }
+    }
+  },
+  {
+    "accuracy": "unknown",
+    "citationIds": [
+      "tabari-basra"
+    ],
+    "confidence": "documented",
+    "coordinateProvenance": null,
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": null,
+    "id": "location-basra",
+    "modernReference": null,
+    "name": {
+      "ar": "البصرة المبكرة",
+      "en": "Early Basra"
+    },
+    "notes": {
+      "ar": "وجهة المسير في الرواية. البصرة الحالية ليست بديلًا جغرافيًا عن المدينة المبكرة."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 36
+      },
+      "kind": "point",
+      "originalText": null
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "tabari-alexandria"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "atlas-geo-alexandria"
+      ],
+      "description": "مرجع معاصر للبلدة على مقياس إقليمي؛ الموضع التاريخي تفصيليًا قيد البحث."
+    },
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        29.91582,
+        31.20176
+      ],
+      "type": "Point"
+    },
+    "id": "location-alexandria",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          29.91582,
+          31.20176
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "atlas-geo-alexandria"
+      ],
+      "name": {
+        "ar": "الإسكندرية",
+        "en": "Alexandria"
+      }
+    },
+    "name": {
+      "ar": "الإسكندرية",
+      "en": "Alexandria"
+    },
+    "notes": {
+      "ar": "ترد الإسكندرية في أخبار مختلفة. العلامة مرجع للمدينة المعاصرة."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "hijri",
+      "certainty": "disputed",
+      "date": {
+        "precision": "year",
+        "year": 25
+      },
+      "kind": "point",
+      "originalText": null
+    }
   }
 ]

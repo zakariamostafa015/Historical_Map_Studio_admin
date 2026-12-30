@@ -1,0 +1,65 @@
+[
+  {
+    "citationIds": [
+      "sira-asma"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "fromPersonId": "abu-bakr-al-siddiq",
+    "id": "abu-bakr-asma",
+    "kind": "parentage",
+    "parentRole": "father",
+    "revision": 1,
+    "schemaVersion": 1,
+    "toPersonId": "asma-bint-abi-bakr",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "fromPersonId": "prophet-muhammad",
+    "id": "prophet-ruqayya",
+    "kind": "parentage",
+    "parentRole": "father",
+    "revision": 1,
+    "schemaVersion": 1,
+    "toPersonId": "ruqayya-bint-muhammad",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "fromPersonId": "uthman-ibn-affan",
+    "id": "uthman-ruqayya",
+    "kind": "spouse",
+    "revision": 1,
+    "schemaVersion": 1,
+    "toPersonId": "ruqayya-bint-muhammad",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "tabari-kufa-mission"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-29T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "fromPersonId": "ali-ibn-abi-talib",
+    "id": "ali-hasan",
+    "kind": "parentage",
+    "parentRole": "father",
+    "revision": 1,
+    "schemaVersion": 1,
+    "toPersonId": "hasan-ibn-ali",
+    "updatedAt": "2026-12-29T00:00:00.000Z"
+  }
+]

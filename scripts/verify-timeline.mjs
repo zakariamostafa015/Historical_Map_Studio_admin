@@ -16,7 +16,7 @@ const snapshot = await response.json();
 const { events, routes } = snapshot.dataset.collections;
 if (seed) {
   assert.equal(snapshot.revision, 0);
-  assert.equal(events.length, 3);
+  assert.equal(events.length, 20);
   assert.equal(routes.length, 2);
   assert.equal((await fetch(origin + "/api/studio-data?snapshot=draft")).status, 403);
 } else {

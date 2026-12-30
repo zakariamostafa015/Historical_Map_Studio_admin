@@ -8,7 +8,7 @@ import type { AtlasDisplay } from "../src/domain/atlas-display";
 import { validateDataset } from "../src/domain/data-validation";
 import type { StudioRecord } from "../src/domain/studio-data";
 import { mapFeatureRollback } from "../src/services/studio/protocol";
-import { studioSeed } from "../src/services/studio/seed";
+import { legacyV1Dataset } from "./fixtures/legacy-dataset";
 import { StudioWorkspace } from "../src/services/studio/workspace";
 
 const at = "2026-11-29T00:00:00.000Z";
@@ -22,8 +22,8 @@ const record: StudioRecord<"settings"> = {
 };
 
 test("version 1 atlas camera is optional and rejects inverted bounds or a center outside the opening bounds", () => {
-  assert.ok(validateDataset(studioSeed).ok);
-  const dataset = structuredClone(studioSeed);
+  assert.ok(validateDataset(legacyV1Dataset).ok);
+  const dataset = structuredClone(legacyV1Dataset);
   dataset.collections.settings = [structuredClone(record)];
   assert.ok(validateDataset(dataset).ok);
   const camera = dataset.collections.settings[0].atlasDisplay!.initialCamera;
@@ -37,7 +37,7 @@ test("version 1 atlas camera is optional and rejects inverted bounds or a center
 test("atlas display saves privately, publishes, and rolls back without altering the saved draft", async t => {
   const root = await mkdtemp(join(tmpdir(), "studio-atlas-settings-test-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const store = new StudioWorkspace(root, studioSeed);
+  const store = new StudioWorkspace(root, legacyV1Dataset);
   await store.run({ operation: "edit", baseRevision: 0, changes: [
     { kind: "upsert", collection: "settings", id: record.id, expectedRevision: null, record },
   ] });

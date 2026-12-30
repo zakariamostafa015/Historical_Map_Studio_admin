@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { openAdminScope, openEditorSection } from "../../../scripts/editorial-qa.mjs";
@@ -13,13 +13,14 @@ const playwrightPath = resolve(".tools/phase-01-browser/node_modules/playwright"
 const { chromium } = require(playwrightPath);
 const output = resolve("docs/evidence/product-reimagining/UX-06");
 const proposal = pathToFileURL(resolve("docs/product-reimagining/ux-06/proposal.html")).href;
-const fixtureText = await readFile("docs/product-reimagining/ux-04/data/atlas-demo-v7.json", "utf8");
+const { readCanonicalDataset } = await import("../../../scripts/canonical-dataset.mjs");
+const fixtureText = JSON.stringify(readCanonicalDataset());
 const packageResponse = await fetch(origin + "/api/studio-data?snapshot=published");
 const packaged = await packageResponse.json();
 assert.equal(packaged.kind, "published");
 assert.equal(packaged.revision, 0);
 assert.equal(packaged.writable, false);
-assert.equal(packaged.dataset.schemaVersion, 1);
+assert.equal(packaged.dataset.schemaVersion, 7);
 assert.equal((await fetch(origin + "/api/studio-data?snapshot=draft")).status, 403);
 const fixture = JSON.parse(fixtureText);
 assert.equal(fixture.schemaVersion, 7);
