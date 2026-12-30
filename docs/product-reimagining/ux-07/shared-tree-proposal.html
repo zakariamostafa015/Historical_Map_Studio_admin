@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشجرة المشتركة داخل مقارنة الشخصيات</title>
+<style>
+@font-face{font-family:Plex;src:url("../../../src/app/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url("../../../src/app/fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#1f2d2a;--forest:#163832;--teal:#1f7566;--muted:#52645a;--paper:#fffcf5;--canvas:#f7f5ef;--inset:#f1eee5;--line:#dcd8cc;--gold:#876522;--green:#e3f0ea;--branch:#79958a;font-family:Plex,Tahoma,sans-serif;background:var(--canvas);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p{margin:0}a{color:inherit}button{font:inherit}small{color:var(--muted)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mast{background:var(--forest);color:var(--paper);border-block-end:2px solid #c59b59}
+.mast>div{min-block-size:54px;max-inline-size:79rem;margin:auto;padding:.35rem clamp(.65rem,3vw,2.25rem);display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.mast strong{font-size:1.06rem}.mast nav{display:flex;gap:.3rem;font-size:.86rem}.mast a{display:grid;place-items:center;min-block-size:44px;padding:.2rem .65rem;text-decoration:none;border-radius:.5rem}
+.mast [aria-current="page"]{background:#2b5148}
+main{max-inline-size:75rem;margin:auto;padding:1.25rem 1rem 2rem}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-block-end:.75rem}
+h1{font-size:clamp(1.55rem,3vw,2.35rem);color:var(--forest);line-height:1.28}
+h2{font-size:clamp(1.15rem,2vw,1.6rem);color:var(--forest);line-height:1.35}
+h3{font-size:1.02rem;color:var(--forest)}.caption{color:var(--muted);font-size:.88rem}
+.preview{font-size:.78rem;color:#684e24;background:#f0e8d7;border-radius:.45rem;padding:.3rem .6rem}
+.roster{position:sticky;inset-block-start:0;z-index:2;display:grid;grid-template-columns:repeat(var(--count,4),minmax(0,1fr));gap:.4rem;padding:.55rem;background:var(--paper);border:1px solid var(--line);border-radius:.8rem;margin-block-end:.7rem;box-shadow:0 6px 16px #16383212}
+.roster .person{background:var(--canvas);border:1px solid var(--line);padding:.28rem .5rem;border-radius:.55rem}
+.person{display:flex;align-items:center;gap:.42rem;min-inline-size:0;font-weight:600;line-height:1.35}
+.person bdi{overflow-wrap:anywhere}.medallion{display:grid;place-items:center;flex:0 0 1.8rem;block-size:1.8rem;border:2px solid var(--person,#52796b);border-radius:50%;color:var(--forest);background:var(--paper)}
+.sections{display:flex;flex-wrap:wrap;gap:.35rem;margin-block-end:.85rem}
+.control,.sections a{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;min-block-size:44px;min-inline-size:44px;padding:.35rem .65rem;border:1px solid #9dab9d;border-radius:.55rem;background:var(--paper);color:var(--forest);text-decoration:none;cursor:pointer}
+.control[aria-pressed="true"],.sections [aria-current="location"]{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.tree{border:1px solid var(--line);background:var(--paper);border-radius:1rem;padding:clamp(.65rem,2vw,1.25rem)}
+.tree-head,.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.controls{display:flex;flex-wrap:wrap;gap:.35rem}
+.outcome{display:flex;align-items:flex-start;gap:.5rem;border-inline-start:3px solid var(--teal);background:var(--green);padding:.6rem .77rem;border-radius:.5rem;margin-block:.75rem;font-size:.9rem}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,18rem);gap:.7rem}
+.canvas{min-inline-size:0;display:grid;align-items:start;gap:.65rem;padding:.65rem;border:1px solid var(--line);border-radius:.75rem;background-color:var(--canvas);background-image:radial-gradient(#d5dacf 1px,transparent 1px);background-size:15px 15px}
+.clusters{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:.65rem;align-items:stretch}
+.cluster{display:grid;align-content:start;justify-items:center;gap:.26rem;min-inline-size:0;padding:.65rem .45rem;border:1px dashed #c7d1c6;border-radius:.65rem;background:#fffcf5e8}
+.cluster>small{justify-self:start;font-size:.73rem}
+.node{display:grid;align-content:center;min-block-size:51px;min-inline-size:0;padding:.35rem .5rem;border:1px solid #b4c3b9;border-radius:.6rem;background:var(--paper);color:var(--forest)}
+.node.selected{box-shadow:inset 0 -2px var(--person,#52796b);border-color:#8fa89a}
+.node.ancestor{border:2px solid var(--teal);background:var(--green)}
+.node small{font-size:.72rem;padding-inline-start:.2rem}
+.edge{display:flex;justify-content:center;align-items:center;min-block-size:58px;position:relative;isolation:isolate}
+.edge::before{content:"";position:absolute;inset-block:0;inset-inline-start:50%;border-inline-start:2px solid var(--branch);z-index:-1}
+.edge button,.spouse button{min-block-size:44px;min-inline-size:44px;padding:.1rem .4rem;border:1px solid #a8b8ac;border-radius:.45rem;background:var(--paper);color:var(--forest);cursor:pointer;font-size:.82rem}
+.edge button[aria-pressed="true"],.spouse button[aria-pressed="true"]{border-color:var(--teal);background:var(--green)}
+.couple{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 .25rem;inline-size:100%}
+.couple>.node{justify-self:stretch}.couple>.node:first-child{grid-column:1;justify-self:center}.couple>.edge{grid-column:1;grid-row:2}
+.couple>.node:nth-of-type(3){grid-column:1;grid-row:3}.couple>.spouse{grid-column:2;grid-row:3}
+.couple>.node:last-child{grid-column:3;grid-row:3}
+.spouse{min-block-size:45px;position:relative;display:grid;place-items:center;isolation:isolate}
+.spouse::before{content:"";position:absolute;inset-inline:-.25rem;inset-block-start:50%;border-block-start:2px dashed var(--gold);z-index:-1}
+.shared-cluster{grid-column:1/-1}
+.descendants{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;inline-size:100%;padding-block-start:.65rem}
+.descendants::before{content:"";inset-inline:25%;inset-block-start:0;position:absolute;border-block-start:2px solid var(--branch)}
+.descendants::after{content:"";position:absolute;inset-inline-start:50%;inset-block-start:-.7rem;block-size:.7rem;border-inline-start:2px solid var(--branch)}
+.branch{display:grid;justify-items:center;min-inline-size:0}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--muted);font-size:.77rem}
+.key span::before{content:"";display:inline-block;vertical-align:middle;inline-size:1.15rem;margin-inline-end:.3rem;border-block-start:2px solid var(--branch)}
+.key .marriage::before{border-top-style:dashed;border-top-color:var(--gold)}
+.rail{align-self:start;display:grid;gap:.45rem;min-inline-size:0;padding:.75rem;border:1px solid var(--line);border-radius:.7rem;background:var(--inset)}
+.rail p{font-size:.88rem}.rail .control{justify-self:start}
+.text-routes{display:grid;gap:.55rem;list-style:none;padding:0;margin:0}
+.text-routes li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.38rem;border:1px solid var(--line);border-radius:.5rem;background:var(--paper);padding:.4rem .5rem}
+.modes{display:flex;gap:.45rem;flex-wrap:wrap;margin-block:.65rem}.samples{margin-block-start:.85rem;border:1px solid var(--line);border-radius:.7rem;background:var(--inset);padding:.4rem .65rem}
+.samples summary{min-block-size:44px;align-content:center;cursor:pointer;color:var(--forest)}.samples .controls{padding-block-end:.3rem}
+dialog{inset:0;margin:auto;inline-size:min(32rem,calc(100% - 1.25rem));max-block-size:80dvh;border:1px solid #a0ae9f;border-radius:.85rem;background:var(--paper);color:var(--ink);padding:1rem}
+dialog::backdrop{background:#16383291}dialog article{display:grid;gap:.35rem;padding:.65rem;border-radius:.55rem;background:var(--canvas);border:1px solid var(--line);margin-block:.65rem}
+@media(max-width:820px){.workspace{grid-template-columns:minmax(0,1fr)}.rail{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.rail p{grid-column:1}.rail .control{grid-column:2;grid-row:1/3}}
+@media(max-width:540px){
+  .mast strong{font-size:.87rem}.mast nav{font-size:.76rem;gap:0}.mast a{padding-inline:.25rem}
+  main{padding:.65rem .55rem 1.15rem}.page-head{gap:.25rem;align-items:flex-start;flex-direction:column;margin-block-end:.55rem}
+  .roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;margin-block-end:.45rem;padding:.38rem}
+  .roster .person{font-size:.8rem}.medallion{flex-basis:1.5rem;block-size:1.5rem}
+  .sections{margin-block-end:.55rem;gap:.25rem}.sections a{font-size:.78rem;padding-inline:.35rem}
+  .tree-head{gap:.4rem}.tree-head .control,.modes button{font-size:.81rem;padding-inline:.42rem}
+  .outcome{margin-block:.55rem;font-size:.82rem}.canvas{padding:.35rem;gap:.45rem}
+  .clusters{grid-template-columns:minmax(0,1fr);gap:.45rem}.cluster{padding:.45rem .4rem;gap:.18rem}
+  .couple{gap:.18rem}.node{padding:.3rem .35rem;font-size:.81rem}.edge{min-block-size:50px}.spouse button{padding-inline:.18rem}
+  .rail{display:flex;flex-wrap:wrap;padding:.55rem;gap:.4rem}.rail p{flex-basis:100%}.rail .control{min-inline-size:5.4rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast"><div><strong>مستكشف التاريخ الإسلامي</strong><nav aria-label="معاينة"><a href="?view=client" id="visitor">المقارنة</a><a href="?view=studio" id="studio">الاستوديو</a></nav></div></header>
+<main>
+  <header class="page-head"><div><small id="breadcrumb">الأطلس / الشخصيات</small><h1>مقارنة الشخصيات</h1></div><span class="preview">مقترح للمراجعة</span></header>
+  <section class="roster" aria-label="الشخصيات المختارة" id="roster"></section>
+  <nav class="sections" aria-label="أقسام المقارنة"><span class="control">الأحداث</span><a href="#shared-tree" aria-current="location">شجرة المقارنة</a><span class="control">الأماكن</span><span class="control">الرحلات</span></nav>
+  <section id="shared-tree" class="tree" aria-labelledby="tree-title">
+    <header class="tree-head">
+      <div><h2 id="tree-title">الشجرة المشتركة</h2><p class="caption">اختر خطًا لقراءة الشاهد.</p></div>
+      <div class="controls" role="group" aria-label="طريقة عرض القرابة">
+        <button type="button" class="control" data-display="tree" aria-pressed="true">الشجرة</button>
+        <button type="button" class="control" data-display="list" aria-pressed="false">المسارات النصية</button>
+      </div>
+    </header>
+    <div class="modes" id="modes" hidden role="group" aria-label="نطاق معاينة الشجرة">
+      <button class="control" data-scope="working" aria-pressed="true">نسخة العمل</button>
+      <button class="control" data-scope="saved" aria-pressed="false">المسودة المحفوظة</button>
+      <button class="control" data-scope="published" aria-pressed="false">النسخة المنشورة</button>
+      <span class="preview" id="scope-status">محاكاة · أساس المراجعة ٠</span>
+    </div>
+    <p class="outcome" id="outcome" role="status"></p>
+    <div class="workspace">
+      <div class="canvas" id="canvas"></div>
+      <aside class="rail" aria-label="شاهد الصلة" id="evidence"></aside>
+    </div>
+  </section>
+  <details class="samples"><summary>حالات المراجعة</summary><div class="controls">
+    <button type="button" class="control" data-case="catalog">من السجل التاريخي</button>
+    <button type="button" class="control" data-case="ancestor">مثال لسلف مشترك</button>
+    <button type="button" class="control" data-case="separate">غياب مسار مشترك</button>
+  </div></details>
+</main>
+<dialog id="proof" aria-labelledby="proof-title"></dialog>
+<script>
+const people = new Map(Object.entries({
+  prophet: ["النبي محمد ﷺ","#246a55"], ruqayya: ["رقية بنت محمد","#8c576d"],
+  uthman: ["عثمان بن عفان","#237086"], abu: ["أبو بكر الصديق","#966723"],
+  asma: ["أسماء بنت أبي بكر","#9a546a"], ali: ["علي بن أبي طالب","#6d5195"],
+  root: ["السلف التجريبي","#397460"], a: ["الفرع الأول","#52796b"], b: ["الفرع الثاني","#52796b"],
+  one: ["الطرف الأول","#8a6a31"], two: ["الطرف الثاني","#66558d"],
+}));
+const historical = { title:"السيرة النبوية لابن هشام", locator:"ج ١، ص ٣٢١–٣٢٢ · أول الهجرة",
+  claim:"يروي ابن هشام خروج جماعة إلى أرض الحبشة، ويسمي عثمان ورقية زوجته وابنة النبي ﷺ." };
+const claims = {
+  "prophet-ruqayya": { ...historical, name:"النبي محمد ﷺ والد رقية بنت محمد", label:"أبوة", from:"prophet", to:"ruqayya", url:"https://hadits.net/ar/sirah/books/ibn-hisham/344-1" },
+  "uthman-ruqayya": { ...historical, name:"عثمان بن عفان ورقية بنت محمد", label:"زواج", from:"ruqayya", to:"uthman", url:"https://hadits.net/ar/sirah/books/ibn-hisham/344-1" },
+  "abu-bakr-asma": { name:"أبو بكر الصديق والد أسماء بنت أبي بكر", label:"أبوة", from:"abu", to:"asma", title:"السيرة النبوية لابن هشام",
+    locator:"ج ١، ص ٤٨٦–٤٨٨ · زاد الرحلة", claim:"يذكر ابن هشام أسماء بنت أبي بكر في خبر إعداد زاد الهجرة.", url:"https://hadits.net/ar/sirah/books/ibn-hisham/503" },
+  "qa-root-a": { name:"السلف التجريبي ← الفرع الأول", label:"أبوة", from:"root", to:"a" },
+  "qa-root-b": { name:"السلف التجريبي ← الفرع الثاني", label:"أبوة", from:"root", to:"b" },
+  "qa-a-one": { name:"الفرع الأول ← الطرف الأول", label:"أبوة", from:"a", to:"one" },
+  "qa-b-two": { name:"الفرع الثاني ← الطرف الثاني", label:"أبوة", from:"b", to:"two" },
+};
+const samples = {
+  catalog:{ ids:["prophet","ruqayya","uthman","asma"], edges:["prophet-ruqayya","uthman-ruqayya","abu-bakr-asma"],
+    summary:"وصلتان أبويتان وصلة زوجية مسجّلة. لا يظهر سلف مشترك لجميع المختارين." },
+  ancestor:{ ids:["one","two"], edges:["qa-root-a","qa-root-b","qa-a-one","qa-b-two"],
+    summary:"بيانات اختبار اصطناعية · سلف مشترك واحد. جيلان إلى كل طرف." },
+  separate:{ ids:["uthman","ali"], edges:[],
+    summary:"لا يظهر مسار نسب مشترك بين عثمان وعلي في السجلات المتاحة." },
+};
+const params = new URLSearchParams(location.search);
+let example = Object.hasOwn(samples, params.get("case")) ? params.get("case") : "catalog";
+const studio = params.get("view") === "studio";
+let view = "tree";
+let selected = samples[example].edges[0];
+let scope = "working";
+const $ = query => document.querySelector(query);
+const dialog = $("#proof");
+function person(id) {
+  const [name,color] = people.get(id);
+  return `<span class="person" style="--person:${color}"><span class="medallion" aria-hidden="true">${name.replace(/^ال/u,"")[0]}</span><bdi>${name}</bdi></span>`;
+}
+function node(id, context = "") {
+  return `<div class="node ${samples[example].ids.includes(id) ? "selected" : ""} ${id === "root" ? "ancestor" : ""}">${person(id)}${context ? `<small>${context}</small>` : ""}</div>`;
+}
+function edge(id, horizontal = false) {
+  return `<div class="${horizontal ? "spouse" : "edge"}"><button type="button" data-edge="${id}" aria-label="${claims[id].name}" aria-pressed="${id === selected}">${claims[id].label}</button></div>`;
+}
+function paintEvidence() {
+  const row = claims[selected];
+  $("#evidence").innerHTML = row ? `<small>الشاهد المحدد</small><h3>${row.name}</h3>
+    <p>${row.title ?? "معرّف الصلة في مثال الاختبار"}<br><bdi>${row.locator ?? selected}</bdi></p>
+    <button type="button" class="control" data-detail>قراءة الشاهد</button>`
+    : '<h3>حالة السجل</h3><p>لا يوجد شاهد لصلة مشتركة بين المختارين في هذه المعاينة.</p>';
+}
+function paint() {
+  const sample = samples[example];
+  $("#roster").style.setProperty("--count",sample.ids.length);
+  $("#roster").innerHTML = sample.ids.map(person).join("");
+  $("#outcome").textContent = sample.summary;
+  const body = view === "list" ? `<ul class="text-routes">${sample.edges.map(id => `<li><bdi>${claims[id].name}</bdi>
+    <button type="button" class="control" data-edge="${id}" aria-pressed="${selected === id}">عرض الشاهد</button></li>`).join("") ||
+    '<li>لا توجد صلة موثّقة للعرض في هذه القائمة.</li>'}</ul>` : example === "catalog"
+    ? `<div class="clusters">
+       <section class="cluster" aria-label="رقية وعثمان"><small>رقية وعثمان</small>
+       <div class="couple">${node("prophet")}${edge("prophet-ruqayya")}${node("ruqayya")}${edge("uthman-ruqayya",true)}${node("uthman")}</div></section>
+       <section class="cluster" aria-label="أسرة أسماء"><small>أسرة أسماء</small>${node("abu","والد الشخصية المختارة")}${edge("abu-bakr-asma")}${node("asma")}</section>
+       </div>`
+    : example === "ancestor" ? `<div class="clusters"><section class="cluster shared-cluster" aria-label="المساران من السلف المشترك">
+        ${node("root","أقرب سلف مشترك")}
+        <div class="descendants"><div class="branch">${edge("qa-root-a")}${node("a")}${edge("qa-a-one")}${node("one")}</div>
+        <div class="branch">${edge("qa-root-b")}${node("b")}${edge("qa-b-two")}${node("two")}</div></div></section></div>`
+    : `<div class="clusters"><section class="cluster">${node("uthman")}</section><section class="cluster">${node("ali")}</section></div>`;
+  $("#canvas").innerHTML = body + (view === "tree" && sample.edges.length ? '<div class="key"><span>أبوة</span><span class="marriage">زواج</span></div>' : "");
+  document.querySelectorAll("[data-display]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.display === view)));
+  document.querySelectorAll("[data-case]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.case === example)));
+  paintEvidence();
+}
+$(studio ? "#studio" : "#visitor").setAttribute("aria-current","page");
+if (studio) { $("#breadcrumb").textContent = "الاستوديو / معاينة المقارنة"; $("#modes").hidden = false; }
+document.addEventListener("click", event => {
+  const control = event.target.closest("button");
+  if (!control) return;
+  const action = control.dataset;
+  if (action.display) { view = action.display; paint(); }
+  if (action.case) { example = action.case; selected = samples[example].edges[0]; paint(); }
+  if (action.edge) {
+    selected = action.edge;
+    document.querySelectorAll("[data-edge]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.edge === selected)));
+    paintEvidence();
+  }
+  if (action.scope) {
+    scope = action.scope;
+    document.querySelectorAll("[data-scope]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.scope === scope)));
+    $("#scope-status").textContent = scope === "working" ? "محاكاة · أساس المراجعة ٠" : "محاكاة · المراجعة ٠";
+  }
+  if (action.edge || "detail" in action) {
+    const row = claims[selected];
+    dialog.innerHTML = `<div class="section-head"><h2 id="proof-title">شاهد الصلة</h2>
+      <form method="dialog"><button class="control" type="submit">إغلاق</button></form></div>
+      <article><h3>${row.name}</h3><strong>${row.title ?? "بيانات اختبار اصطناعية"}</strong>
+      <small><bdi>${row.locator ?? selected}</bdi></small><p>${row.claim ?? "صلة مصطنعة لعرض المسارين في المقترح."}</p>
+      ${row.url ? `<a href="${row.url}" target="_blank" rel="noreferrer">افتح المصدر</a>` : ""}</article>
+      ${studio ? `<small>السجل المساهم: <bdi>${selected}</bdi></small>` : ""}`;
+    dialog.showModal();
+  }
+});
+paint();
+</script>
+</body>
+</html>

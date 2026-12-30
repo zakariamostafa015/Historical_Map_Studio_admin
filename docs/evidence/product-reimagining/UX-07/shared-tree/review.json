@@ -1,0 +1,66 @@
+{
+  "browser": "159.0.8154.113",
+  "node": "v26.13.1",
+  "checks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "historicBranches": 2,
+      "ancestorNodes": 1,
+      "evidenceFocusReturn": true,
+      "textPaths": 3,
+      "independentBranches": true,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "historicBranches": 2,
+      "ancestorNodes": 1,
+      "evidenceFocusReturn": true,
+      "textPaths": 3,
+      "independentBranches": true,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "historicBranches": 2,
+      "ancestorNodes": 1,
+      "evidenceFocusReturn": true,
+      "textPaths": 3,
+      "independentBranches": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "historicBranches": 2,
+      "ancestorNodes": 1,
+      "evidenceFocusReturn": true,
+      "textPaths": 3,
+      "independentBranches": true,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "historicBranches": 2,
+      "ancestorNodes": 1,
+      "evidenceFocusReturn": true,
+      "textPaths": 3,
+      "independentBranches": true,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "historicBranches": 2,
+      "ancestorNodes": 1,
+      "evidenceFocusReturn": true,
+      "textPaths": 3,
+      "independentBranches": true,
+      "errors": []
+    }
+  ]
+}
