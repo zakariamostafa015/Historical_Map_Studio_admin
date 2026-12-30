@@ -388,6 +388,12 @@ body:has(> #workspace > .map-sheet) > #workspace,
   flex-wrap: wrap;
   gap: var(--studio-space-1) var(--studio-space-2);
 }
+.atlas-snapshot-error {
+  flex-direction: column;
+  align-items: stretch;
+  max-inline-size: min(24rem, 100%);
+}
+.atlas-snapshot-error p { margin: 0; }
 .atlas-raster-status .studio-status { background: var(--studio-surface); }
 
 .atlas-panel {
@@ -664,7 +670,8 @@ body:has(> #workspace > .map-sheet) > #workspace,
   .atlas-panel[data-guide-open="true"] { max-block-size: min(52dvh, calc(100% - 1rem)); }
 
   .atlas-stage .map-credit { inset: .5rem .5rem auto auto; }
-  .atlas-map-status { inset-block-start: 2.5rem; inset-inline: .5rem auto; }
+  .atlas-map-status { inset-block-start: 2.5rem; inset-inline: .5rem 4rem;
+    max-inline-size: calc(100% - 4.5rem); }
 }
 
 @media (max-width: 639px) {
@@ -856,7 +863,8 @@ body:has(> #workspace > .map-sheet) > #workspace,
   .atlas-stage:has([data-comparison-open="true"]) .map-credit { inset: 3.35rem auto auto .55rem; }
   .atlas-stage:has([data-character-reading="true"]) .map-credit { inset: 3.2rem .55rem auto auto; }
   .atlas-stage:has(:is([data-comparison-open="true"], [data-character-reading="true"])) .maplibregl-ctrl-bottom-left { display: none; }
-  .atlas-stage .atlas-map-status { inset-block-start: calc(var(--studio-target) + 1rem); inset-inline-start: .5rem; inset-inline-end: auto; }
+  .atlas-stage .atlas-map-status { inset-block-start: calc(var(--studio-target) * 2 + 1.75rem);
+    inset-inline-start: .5rem; inset-inline-end: .5rem; max-inline-size: calc(100% - 1rem); }
 }
 
 .atlas-stage > .atlas-panel[data-family-open="true"] {

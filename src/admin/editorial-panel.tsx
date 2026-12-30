@@ -4,6 +4,7 @@ import type { RecordDiff } from "../domain/data-transfer";
 import { reviewKey, type ReviewItem } from "../domain/editorial";
 import { curationDependencies } from "../domain/home-curation";
 import { homeCurationCollection } from "../domain/home-curation-schema";
+import { dependentRecords } from "../domain/review-recovery";
 import type { CollectionName, StudioDataset } from "../domain/studio-data";
 import { workbenchRecordName } from "../domain/workbench";
 import { editorialLabels } from "./admin-entities";
@@ -29,6 +30,8 @@ function RecordReview({ item, state, pair, reviewer, onIssue }: {
   const name = reviewRecordName(after ? pair.after : pair.before, target, after ?? before ?? undefined);
   const recordIssues = publicationIssues(state).filter(issue => issue.collection === target.collection && issue.recordId === target.id);
   const homeUses = curationDependencies(pair.before.dataset, target.collection, target.id);
+  const dependents = target.kind === "delete" ? []
+    : dependentRecords(pair.after.dataset, target.collection, target.id);
   const enabled = state.reviewEnabled && !!reviewer.trim();
   const hint = !state.reviewEnabled ? "تتاح القرارات عند استقرار المسودة المحفوظة."
     : !reviewer.trim() ? "أدخل اسم المراجع."
@@ -57,6 +60,18 @@ function RecordReview({ item, state, pair, reviewer, onIssue }: {
           <small>المراجع <bdi>{decision.reviewer}</bdi> · <bdi dir="ltr">{decision.at.slice(0, 10)}</bdi></small>
         </div>}
         <RecordComparison change={change} pair={pair} />
+        {target.kind !== "delete" && <section className="admin-stack" data-review-dependencies>
+          <h4>السجلات المعتمدة على هذا السجل ({dependents.length})</h4>
+          {dependents.length ? <>
+            <p className="admin-note">في {pair.after.label}. اعتماد هذا التغيير يشمل أثره في هذه السجلات؛
+              لا تتغير هي نفسها إلا إذا عُدّلت وحُفظت على حدة.</p>
+            <ul>{dependents.slice(0, 12).map(link => <li key={link.collection + ":" + link.id}>
+              {collectionLabels[link.collection]} · <bdi>{reviewRecordName(pair.after, link)}</bdi>
+              {" "}<bdi dir="ltr">{link.id}</bdi>
+            </li>)}</ul>
+            {dependents.length > 12 && <p className="admin-note">و{dependents.length - 12} سجلًا آخر يعتمد عليه.</p>}
+          </> : <p className="admin-note">لا توجد سجلات أخرى تشير إليه في {pair.after.label}.</p>}
+        </section>}
         {target.collection === homeCurationCollection && target.kind === "upsert" && <details className="admin-change">
           <summary>السجلات المرتبطة بالمراجعة ({(decision?.curationClosure ?? state.evidence?.curationClosure)?.length ?? 0})</summary>
           <ul>{(decision?.curationClosure ?? state.evidence?.curationClosure ?? []).map(row =>
@@ -71,6 +86,15 @@ function RecordReview({ item, state, pair, reviewer, onIssue }: {
           <h4>أدلة مطلوبة للاعتماد</h4>
           <ReviewIssues issues={recordIssues} snapshot={pair.after} onIssue={onIssue} />
         </section>}
+        <p className="admin-note" data-review-effect>
+          القرار يخص هذا السجل وحده عند مراجعته <bdi>{target.revision}</bdi> في {pair.after.label}،
+          ولا يتبع أي تعديل لاحق: تحرير السجل وحفظه ينشئ مراجعة جديدة تحتاج قرارًا جديدًا.
+          {status === "approved"
+            ? <> الاعتماد يجعله مؤهلًا للنشر ولا ينشره بنفسه؛ ما زال الزائر يرى النسخة المنشورة <bdi>{state.published?.revision}</bdi> حتى يُنشر صراحة.</>
+            : status === "in-review"
+              ? <> الاعتماد يجعله مؤهلًا للنشر ولا ينشره بنفسه، والرفض يُبقيه في المسودة المحفوظة مع سبب مكتوب لتصحيحه ثم إعادة إرساله. ما زال الزائر يرى النسخة المنشورة <bdi>{state.published?.revision}</bdi>.</>
+              : <> الإرسال يفتح القرار على هذه المراجعة المحفوظة بعينها؛ عند الرفض يظهر السبب هنا لتصحيح السجل ثم إعادة إرساله. ما زال الزائر يرى النسخة المنشورة <bdi>{state.published?.revision}</bdi>.</>}
+        </p>
         {status !== "approved" && <section className="admin-stack admin-review-decision">
           <h4>قرار المراجعة</h4>
           {hint && <p className="admin-note" id={hintId}>{hint}</p>}
@@ -114,7 +138,8 @@ export function ReviewQueue({ state, headingId, pair, onIssue }: {
   if (!state.reviewItems.length) return null;
   return <section className="admin-stack" aria-label="المراجعة التحريرية">
     <h3 id={headingId} tabIndex={-1}>المراجعة التحريرية</h3>
-    <p>القرارات تخص {pair.after.label}.</p>
+    <p>القرارات تخص {pair.after.label} وحدها. الزائر يرى {pair.before.label} حتى يُنشر اعتمادٌ صراحة،
+      وأي تحرير لاحق لسجل معتمد يحتاج مراجعة جديدة.</p>
     <p role="status">{state.pendingReviews ? "بانتظار الاعتماد: " + state.pendingReviews : "اعتُمدت جميع المراجعات المطلوبة."}</p>
     {state.dirty && <p className="admin-note">احفظ التعديلات الحالية قبل متابعة المراجعة.</p>}
     <label className="admin-field">اسم المراجع<input value={reviewer} onChange={event => setReviewer(event.target.value)} /></label>

@@ -260,12 +260,25 @@ export function useAdminDraft(studio: StudioEditorPort, onSaved: (keys: string[]
   async function previewImport(input: string) {
     if (!reviewEnabled || !draft.data) return;
     const baseRevision = draft.data.workspaceRevision;
-    let result: { report: ImportReport; dataset: unknown } | undefined;
+    let result: { report: ImportReport; dataset: unknown } |
+      { issues: NonNullable<StudioDataError["issues"]> } | undefined;
     await perform(async () => {
       let incoming: unknown;
       try { incoming = JSON.parse(input); }
-      catch { setNotice({ kind: "error", message: "ملف JSON غير صالح." }); return; }
-      result = { report: await studio.previewImport({ operation: "preview-import", baseRevision, dataset: incoming }), dataset: incoming };
+      catch {
+        result = { issues: [{ collection: null, recordId: null, path: [], code: "invalid_json",
+          message: "The file is not valid JSON." }] };
+        return;
+      }
+      try {
+        result = { report: await studio.previewImport(
+          { operation: "preview-import", baseRevision, dataset: incoming }), dataset: incoming };
+      } catch (error) {
+        // Import validation issues belong beside the file control, with
+        // the unchanged-data guarantee, not in a transient notice.
+        if (error instanceof StudioDataError && error.issues?.length) result = { issues: error.issues };
+        else throw error;
+      }
     });
     return result;
   }

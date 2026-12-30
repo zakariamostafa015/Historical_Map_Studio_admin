@@ -5,6 +5,7 @@ import type { RecordDiff } from "../domain/data-transfer";
 import type { DataIssue } from "../domain/data-validation";
 import { homeCurationCollection, type HomeCuration } from "../domain/home-curation-schema";
 import { migrationReportSchema, type MigrationReport } from "../domain/migration-report";
+import { draftRestoreOptions, importPreviewSummary, releaseBlockers, safeImportFilename } from "../domain/review-recovery";
 import { sharedLegImpacts } from "../domain/route-publication";
 import { snapshotCollections, type SnapshotVersion } from "../domain/studio-data";
 import { ReviewQueue } from "./editorial-panel";
@@ -87,6 +88,11 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
   const savedImpacts = useMemo(() => dirty && published && confirmed && writable
     ? sharedLegImpacts(published.dataset, confirmed.dataset) : [], [confirmed, dirty, published, writable]);
   const evidenceIssues = publicationIssues(state);
+  const blockers = releaseBlockers(state.pendingReviews, evidenceIssues.length,
+    state.publicationBlockers.length);
+  const [restoreRevision, setRestoreRevision] = useState("");
+  const restoreOptions = writable && confirmed
+    ? draftRestoreOptions(confirmed.history, confirmed.revision) : [];
   const blockedReapply = latest?.pending.some(record => record.blocked);
   const curationConflict = latest?.pending.some(record => record.collection === homeCurationCollection && record.overlapping);
   const conflictPair = pairs?.conflict;
@@ -136,6 +142,9 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
       {latest && conflictPair && <section className="admin-stack admin-change" aria-labelledby="admin-conflict-title">
         <h3 id="admin-conflict-title">مراجعة أحدث نسخة</h3>
         <p>أحدث مسودة محفوظة هي المراجعة <bdi>{latest.draft.revision}</bdi>. راجع ما سيُعاد إلى نسخة العمل قبل المتابعة.</p>
+        <p className="admin-note" data-conflict-effect>المقارنة بين تعديلاتك غير المحفوظة والمراجعة <bdi>{latest.draft.revision}</bdi> المحفوظة.
+          النسخة المنشورة <bdi>{published?.revision}</bdi> لم تتغير، ولن تُحفظ أي إعادة تطبيق إلا إذا اخترت الحفظ بعدها.
+          طرق الاستعادة: إعادة تطبيق تعديلاتك فوق الأحدث، أو تنزيل مقترحك، أو تجاهل التعديلات والانتقال إلى الأحدث.</p>
         {latest.pending.map(conflictRecord => {
           const { collection, id, before, latest, after, overlapping, blocked, fields } = conflictRecord;
           const change: RecordDiff = { collection, id, before: latest, after };
@@ -168,6 +177,12 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
         <p id={publishHelp}>ستصبح المسودة المحفوظة <bdi>{confirmed.revision}</bdi> النسخة التي تعرضها الخريطة العامة المحلية،
           بدلًا من المراجعة المنشورة <bdi>{published.revision}</bdi>. تبقى المسودة المحفوظة متاحة.</p>
         {state.versionChanged && <p>إصدار البيانات المنشورة سيتغير من <bdi>{published.dataset.schemaVersion}</bdi> إلى <bdi>{confirmed.dataset.schemaVersion}</bdi>.</p>}
+        {blockers.total > 0 && <p className="admin-note" data-blocked-release role="status">
+          النشر محظور الآن: {blockers.pendingReviews} بانتظار الاعتماد،
+          و{blockers.evidenceIssues} من أدلة مطلوبة، و{blockers.scopeBlockers} خارج نطاق النشر.
+          الزائر ما زال يرى النسخة المنشورة <bdi>{published.revision}</bdi>؛
+          الخطوة التالية هي استكمال المراجعة والأدلة أدناه، ولا يُنشر شيء جزئيًا.
+        </p>}
         {(evidenceIssues.length > 0 || state.publicationBlockers.length > 0) && <section className="admin-stack">
           <h4>عوائق النشر</h4>
           <ReviewIssues issues={evidenceIssues} snapshot={pairs.saved.after} onIssue={onIssue} onReviewRecord={showIssueComparison} />
@@ -189,22 +204,47 @@ export function DraftPanel({ state, hasPendingEditors, onIssue }: {
         {(dirty ? savedImpacts : currentImpacts).map(impact => <SharedRouteImpact key={impact.legId} impact={impact} pair={savedPair} />)}
         <ReviewQueue state={state} headingId={reviewHeadingId} pair={savedPair} onIssue={onIssue} />
       </>}
-      {(dirty || writable && state.rollbackTarget !== undefined) && <section className="admin-change admin-review-recovery admin-stack">
+      {(dirty || writable && (state.rollbackTarget !== undefined || restoreOptions.length > 0)) &&
+        <section className="admin-change admin-review-recovery admin-stack" data-review-recovery>
         <h3>استعادة النسخ أو تجاهل التعديلات</h3>
+        <p className="admin-note">كل استعادة مستقلة: استعادة المسودة لا تمس النسخة المنشورة،
+          واستعادة النشر لا تمس المسودة المحفوظة، وتجاهل العمل غير المحفوظ لا يمس أيًّا منهما.
+          كل إجراء ينشئ مراجعة جديدة ولا يمحو سجل الاستعادة.</p>
         <div className="admin-stack">
           {dirty && <div className="admin-stack">
+            <h4>تجاهل العمل غير المحفوظ</h4>
             <p>سيُزال العمل غير المحفوظ وتعود إلى {latest ? "أحدث مسودة محفوظة" : writable ? "المسودة المحفوظة" : "النسخة المنشورة"}
               {" "}<bdi>{latest?.draft.revision ?? confirmed?.revision}</bdi>. تبقى النسخ المحفوظة والمنشورة على القرص.</p>
             <button type="button" className="admin-button" disabled={state.busy} onClick={() => void state.discard()}>تجاهل التعديلات</button>
           </div>}
+          {writable && restoreOptions.length > 0 && <div className="admin-stack">
+            <h4>استعادة المسودة المحفوظة</h4>
+            <label className="admin-field">المراجعة السابقة<select value={restoreRevision}
+              onChange={event => setRestoreRevision(event.target.value)}>
+              <option value="">اختر مراجعة</option>
+              {restoreOptions.map(option => <option key={option.revision} value={option.revision}>
+                {option.revision}{option.at ? " · " + option.at.slice(0, 10) : ""}
+                {option.changedRecords !== undefined ? " · " + option.changedRecords + " سجلًا" : ""}
+              </option>)}
+            </select></label>
+            {restoreRevision !== "" && <p>سيصبح محتوى المسودة <bdi>{restoreRevision}</bdi> مسودة جديدة.
+              تبقى المسودة الحالية <bdi>{confirmed?.revision}</bdi> في سجل الاستعادة، وتظل النسخة المنشورة <bdi>{published?.revision}</bdi> كما هي للزائر.</p>}
+            <button type="button" className="admin-button"
+              disabled={!state.reviewEnabled || !restoreRevision ||
+                !restoreOptions.some(option => option.revision === Number(restoreRevision))}
+              onClick={() => void state.restoreDraft(Number(restoreRevision))}>استعادة إلى مسودة جديدة</button>
+            {!state.reviewEnabled && <p className="admin-note">تتاح استعادة المسودة عند استقرار المسودة المحفوظة بلا تعديلات غير محفوظة.</p>}
+          </div>}
           {writable && state.rollbackTarget !== undefined && <div className="admin-stack">
+            <h4>استعادة النسخة المنشورة</h4>
             <p>تعرض الخريطة العامة المحلية محتوى المراجعة المنشورة السابقة <bdi>{state.rollbackTarget}</bdi>
-              {" "}في إصدار جديد بدلًا من المراجعة <bdi>{published?.revision}</bdi>. تبقى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> متاحة.</p>
+              {" "}في إصدار جديد بدلًا من المراجعة <bdi>{published?.revision}</bdi>. تبقى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> متاحة كما هي.</p>
             <button type="button" className="admin-button" disabled={dirty || state.busy || !!conflict}
               onClick={() => void state.rollbackPublication()}>
               {state.rollbackIncludesWorkbench ? "استعادة النشر السابق" :
                 state.rollbackIncludesRegions ? "استعادة النشر السابق للخريطة" : "استعادة النشر السابق للمواقع"}
             </button>
+            {(dirty || conflict) && <p className="admin-note">احفظ أو تجاهل تعديلات العمل أولًا قبل استعادة النشر.</p>}
           </div>}
         </div>
       </section>}
@@ -239,19 +279,19 @@ export function ExportPanel({ state, bindingRequest, onChanges, onIssue }: { sta
   const [reading, setReading] = useState(false);
   const [preview, setPreview] = useState<Awaited<ReturnType<AdminDraft["previewImport"]>>>();
   const [rehearsal, setRehearsal] = useState<MigrationReport | CatalogCoverage>();
-  const [revision, setRevision] = useState("");
   const confirmed = state.writable ? state.confirmed : undefined;
   const reportIsStale = rehearsal?.target.workspaceRevision !== confirmed?.workspaceRevision ||
     rehearsal?.target.draft.revision !== confirmed?.revision || rehearsal?.target.published.revision !== state.published?.revision;
-  const currentPreview = preview?.report.baseRevision === confirmed?.workspaceRevision ? preview : undefined;
+  const previewSuccess = preview && "report" in preview ? preview : undefined;
+  const importIssues = preview && "issues" in preview ? preview.issues : undefined;
+  const currentPreview = previewSuccess?.report.baseRevision === confirmed?.workspaceRevision
+    ? previewSuccess : undefined;
+  const importSummary = currentPreview ? importPreviewSummary(currentPreview.report.diff) : undefined;
   const importPair = useMemo(() => currentPreview && confirmed ? {
     before: reviewSnapshot(labelAt(snapshotNames.saved, confirmed.revision), confirmed.dataset),
     after: reviewSnapshot("الإضافات المقترحة", confirmed.dataset, currentPreview.report.diff),
   } : undefined, [confirmed, currentPreview]);
   const importActionHint = useId();
-  const restoreHint = useId();
-  const revisions = [...new Set([...(state.confirmed?.history?.map(entry => entry.draftRevision) ?? []), 0])]
-    .filter(value => value < (state.confirmed?.revision ?? 0)).sort((a, b) => b - a);
   async function previewFile() {
     if (!file || reading) return;
     setReading(true);
@@ -292,20 +332,35 @@ export function ExportPanel({ state, bindingRequest, onChanges, onIssue }: { sta
   }
   return (
     <div className="admin-stack">
-      <p>ينزّل هذا الإجراء نسخة JSON من البيانات المعروضة في المحرر، بما فيها تعديلاتك الحالية.</p>
+      <p>التنزيل للقراءة فقط: لا يحفظ ولا ينشر ولا يغيّر أي مراجعة.
+        «تنزيل JSON» يصدّر البيانات المعروضة في المحرر بما فيها تعديلاتك الحالية غير المحفوظة.</p>
       {state.issues.length > 0 && <p className="admin-note">صحّح الحقول المحدّدة قبل تنزيل الملف.</p>}
       <ProposalDownloadButton state={state} />
       <div className="admin-actions">
         {state.writable && <button type="button" className="admin-button" disabled={!state.confirmed || state.busy}
-          onClick={() => state.download("draft")}>تنزيل المسودة المحفوظة</button>}
+          onClick={() => state.download("draft")}>تنزيل المسودة المحفوظة {state.confirmed?.revision}</button>}
         <button type="button" className="admin-button" disabled={!state.published || state.busy}
-          onClick={() => state.download("published")}>تنزيل النسخة المنشورة</button>
+          onClick={() => state.download("published")}>تنزيل النسخة المنشورة {state.published?.revision}</button>
       </div>
+      <p className="admin-note">استعادة المسودة أو النشر في قسم «استعادة النسخ» داخل التغييرات،
+        وكل استعادة مستقلة عن الأخرى.</p>
+      <button type="button" className="admin-button" onClick={onChanges}>فتح الاستعادة في التغييرات</button>
       {state.writable && <>
         <section className="admin-stack" aria-label="استيراد البيانات">
           <h3>استيراد JSON</h3>
+          <p className="admin-note">المعاينة لا تغيّر أي سجل: تتحقق من الملف وتعرض الإضافات فقط.
+            أي معرّف موجود ببيانات مختلفة يُرفض، والتطبيق يضيف إلى المسودة المحفوظة للمراجعة ولا ينشر شيئًا للزائر.</p>
           <label className="admin-field">ملف JSON<input type="file" accept=".json,application/json" disabled={reading || state.busy}
-            onChange={event => { setFile(event.target.files?.[0]); setPreview(undefined); setRehearsal(undefined); setFileError(""); }} /></label>
+            onChange={event => {
+              const chosen = event.target.files?.[0];
+              setPreview(undefined); setRehearsal(undefined);
+              if (chosen && !safeImportFilename(chosen.name)) {
+                setFile(undefined);
+                setFileError("اسم الملف غير مقبول. اختر ملفًا باسم بسيط ينتهي بـ .json؛ لم يتغير أي سجل.");
+              } else { setFile(chosen); setFileError(""); }
+            }} /></label>
+          {file && <p className="admin-note">الملف المختار: <bdi dir="ltr">{file.name}</bdi>
+            {" "}({Math.max(1, Math.round(file.size / 1024))} كيلوبايت)</p>}
           <button type="button" className="admin-button" disabled={!file || !state.reviewEnabled || reading}
             onClick={() => void previewFile()}>معاينة الاستيراد</button>
           {confirmed?.dataset.schemaVersion === 1 && <button type="button" className="admin-button" disabled={!state.reviewEnabled || reading}
@@ -324,9 +379,27 @@ export function ExportPanel({ state, bindingRequest, onChanges, onIssue }: { sta
           {rehearsal?.kind === "studio-migration-rehearsal" && <MigrationReportView report={rehearsal} stale={reportIsStale} />}
           {confirmed && rehearsal?.kind === "studio-catalog-coverage" && <CatalogCoverageView report={rehearsal} stale={reportIsStale}
             draft={confirmed.dataset} onOpen={({ collection, id }) => onIssue({ collection, recordId: id, path: [], code: "open_record", message: "" })} />}
-          {preview && !currentPreview && <p role="status">تغيّرت مساحة العمل. أعد معاينة الملف.</p>}
-          {currentPreview && importPair && <>
-            <p id={importActionHint}>ستُضاف السجلات الجديدة إلى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> في مراجعة جديدة.
+          {importIssues && <div className="admin-stack" data-import-issues>
+            <p role="alert">رُفضت معاينة الاستيراد ولم يتغير أي سجل في المسودة أو النسخة المنشورة.
+              صحّح الملف ثم أعد المعاينة.</p>
+            <ReviewIssues issues={importIssues} />
+          </div>}
+          {previewSuccess && !currentPreview && <p role="status">تغيّرت مساحة العمل منذ المعاينة. أعد معاينة الملف قبل التطبيق.</p>}
+          {currentPreview && importPair && importSummary && <>
+            <div className="admin-stack" data-import-summary>
+              <p>معاينة آمنة على المسودة المحفوظة <bdi>{confirmed?.revision}</bdi>:
+                ستُضاف {importSummary.added} من السجلات الجديدة
+                {importSummary.byCollection.length > 0 && <> ({importSummary.byCollection
+                  .map(row => collectionLabels[row.collection] + " " + row.count).join("، ")})</>}.
+                لم يتغير أي سجل بعد، والزائر ما زال يرى النسخة المنشورة <bdi>{state.published?.revision}</bdi>.</p>
+              <details className="admin-change">
+                <summary>بصمة المعاينة الدقيقة</summary>
+                <p>مراجعة مساحة العمل <bdi>{currentPreview.report.baseRevision}</bdi> ·
+                  البصمة <bdi dir="ltr">{currentPreview.report.fingerprint.slice(0, 16)}…</bdi>
+                  {" "}— أي تغيير في المسودة أو الملف بعد المعاينة يبطل التطبيق ويطلب معاينة جديدة.</p>
+              </details>
+            </div>
+            <p id={importActionHint}>عند التطبيق ستُضاف السجلات الجديدة إلى المسودة المحفوظة <bdi>{confirmed?.revision}</bdi> في مراجعة جديدة تحتاج اعتمادًا قبل النشر.
               تبقى السجلات الحالية في المسودة متاحة وتستمر الخريطة العامة في عرض المراجعة <bdi>{state.published?.revision}</bdi>.</p>
             {currentPreview.report.fromVersion !== currentPreview.report.toVersion && <p role="status">إصدار المسودة سيتغير من <bdi>{currentPreview.report.fromVersion}</bdi> إلى <bdi>{currentPreview.report.toVersion}</bdi>.</p>}
             {currentPreview.report.diff.length ? <ChangeList changes={currentPreview.report.diff} pair={importPair} />
@@ -337,18 +410,6 @@ export function ExportPanel({ state, bindingRequest, onChanges, onIssue }: { sta
           </>}
         </section>
         <IdentityBindings key={bindingRequest?.sequence ?? 0} state={state} requested={bindingRequest?.id} onChanges={onChanges} />
-        {revisions.length > 0 && <section className="admin-stack" aria-label="استعادة نسخة محفوظة">
-          <h3>استعادة المسودة</h3>
-          <label className="admin-field">المراجعة السابقة<select value={revision} onChange={event => setRevision(event.target.value)}>
-            <option value="">اختر مراجعة</option>
-            {revisions.map(value => <option key={value} value={value}>{value}</option>)}
-          </select></label>
-          {revision !== "" && <p id={restoreHint}>سيصبح محتوى المسودة <bdi>{revision}</bdi> مسودة جديدة.
-            تبقى المسودة الحالية <bdi>{confirmed?.revision}</bdi> في سجل الاستعادة، وتظل النسخة المنشورة كما هي.</p>}
-          <button type="button" className="admin-button" aria-describedby={revision !== "" ? restoreHint : undefined}
-            disabled={!state.reviewEnabled || !revision || !revisions.includes(Number(revision))}
-            onClick={() => void state.restoreDraft(Number(revision))}>استعادة إلى مسودة جديدة</button>
-        </section>}
       </>}
     </div>
   );

@@ -1,0 +1,91 @@
+{
+  "adapter": "isolated v7 JSON workspace (disposable temporary store, in-process, no listener or network)",
+  "fixture": "data/ (canonical dataset)",
+  "fixtureSha256": "d37d2c8cd028632f0dd9e7ccc1e52ac4857a3627a84189b685d5e0b5a14b3054",
+  "runs": [
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 2
+    },
+    {
+      "operation": "review",
+      "decision": "reject",
+      "workspaceRevision": 3
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 4
+    },
+    {
+      "operation": "preview-import",
+      "decision": null,
+      "workspaceRevision": 4
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 5
+    },
+    {
+      "operation": "review",
+      "decision": "approve",
+      "workspaceRevision": 6
+    },
+    {
+      "operation": "publish",
+      "decision": null,
+      "workspaceRevision": 7
+    },
+    {
+      "operation": "rollback-publication",
+      "decision": null,
+      "workspaceRevision": 8
+    },
+    {
+      "operation": "rollback",
+      "decision": null,
+      "workspaceRevision": 9
+    }
+  ],
+  "mixedDraft": {
+    "disputed": "event-yarmuk",
+    "removedMediaFrom": "event-battle-of-badr",
+    "late": "event-uthman-siege",
+    "staleSource": "gazetteer-geonames"
+  },
+  "approvalWithoutEvidenceRefused": "invalid_review_evidence",
+  "rejectionReasonRecorded": true,
+  "staleTargetBlocked": true,
+  "conflictingImportRefused": true,
+  "malformedGeometryRefused": true,
+  "safeImportPreviewDiff": [
+    "sources:source-ux11-import-probe"
+  ],
+  "wrongFingerprintRefused": "stale_preview",
+  "publishBeforeApprovalRefused": "unapproved_publication",
+  "approvedTargets": [
+    "events:event-battle-of-badr@50",
+    "events:event-uthman-siege@2",
+    "events:event-yarmuk@5",
+    "sources:gazetteer-geonames@4",
+    "home-curations:atlas-home@2"
+  ],
+  "publishedRevision": 7,
+  "publishedDiff": [
+    "events:event-battle-of-badr",
+    "events:event-uthman-siege",
+    "events:event-yarmuk",
+    "sources:gazetteer-geonames"
+  ],
+  "homeArtworkSurvivedMediaRemoval": true,
+  "publicationRestoredContentMatches": true,
+  "draftRestoredContentMatches": true,
+  "canonicalDataset": true
+}

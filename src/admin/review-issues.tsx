@@ -28,7 +28,13 @@ export function reviewIssueMessage(issue: DataIssue) {
     case "duplicate_id": return "احذف تكرار المعرّف من الملف وأعد المعاينة.";
     case "conflicting_id": return "يتضمن الملف معرّفًا موجودًا ببيانات مختلفة. صحّح الملف وأعد المعاينة.";
     case "unsupported_schema_version": return "اختر ملفًا بتنسيق البيانات المدعوم وأعد المعاينة.";
-    default: return editorIssueLabel(issue);
+    case "invalid_json": return "الملف ليس JSON صالحًا. صحّحه وأعد المعاينة؛ لم يتغير أي سجل.";
+    default:
+      if (issue.path.includes("locator")) return "موضع الاستشهاد في المصدر غير صالح. صحّح نوع الموضع وقيمته وأعد المعاينة.";
+      if (issue.path.some(part => part === "geometry" || part === "coordinates" || part === "uncertaintyArea")) {
+        return "الهندسة التاريخية غير صالحة. صحّح الإحداثيات أو الشكل وأعد المعاينة؛ لم يتغير أي سجل.";
+      }
+      return editorIssueLabel(issue);
   }
 }
 

@@ -36,6 +36,7 @@ import { atlasPreferenceKey, decodeAtlasContinuation, type AtlasContinuation, ty
 import { atlasDiscoveryPath } from "../domain/atlas-discovery-path";
 import { paternalLine } from "../domain/genealogy";
 import { projectHome, type FeaturedHomeItem } from "../domain/home-curation";
+import { publicationStatus } from "../domain/review-recovery";
 import { HomeFeatures, HomeVisual } from "../shared/home-features";
 import { journeyTracks } from "../domain/journey";
 import { useAtlasHistory } from "./use-atlas-history";
@@ -316,6 +317,14 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     });
     return () => request.abort();
   }, [reader, snapshotAttempt, localDemoOrigin]);
+
+  // Reconnecting re-reads the publication; a failed refresh keeps the
+  // last publication on screen and says so instead of blanking it.
+  useEffect(() => {
+    const refresh = () => setSnapshotAttempt(attempt => attempt + 1);
+    window.addEventListener("online", refresh);
+    return () => window.removeEventListener("online", refresh);
+  }, []);
 
   const address = useAtlasHistory(!!publication, captureNavigation, restoreNavigation, resolveAtlasLink);
 
@@ -1084,13 +1093,21 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     </div>
   </div>;
 
-  const snapshotError = snapshotFailed && <div className="atlas-snapshot-error studio-status" data-kind="error">
-    <p role="alert">تعذّر تحميل السجلات التاريخية.</p>
+  const publishedStatus = publicationStatus(publication, snapshotFailed);
+  const snapshotError = snapshotFailed && <div className="atlas-snapshot-error studio-status" data-kind="error"
+    data-publication-status={publishedStatus}>
+    <p role="alert">{publishedStatus === "update-failed"
+      ? <>تعذّر تحديث السجلات. ما زالت النسخة المنشورة <bdi>{publication?.revision}</bdi> معروضة كما هي.</>
+      : "السجلات المنشورة غير متاحة الآن؛ لم تُحمّل أي نسخة بعد."}</p>
     <button type="button" className="map-action" onClick={() => {
       setSnapshotFailed(false);
       setSnapshotAttempt(attempt => attempt + 1);
-    }}>إعادة تحميل السجلات</button>
+    }}>{publishedStatus === "update-failed" ? "إعادة محاولة التحديث" : "إعادة تحميل السجلات"}</button>
   </div>;
+  const snapshotLoading = publication === undefined && !snapshotFailed &&
+    <div className="studio-status" data-kind="pending" data-publication-status="loading">
+      <p role="status">جارٍ تحميل السجلات المنشورة…</p>
+    </div>;
 
   function layout({ viewport, status, settings, overview, locationDirectory, locationChoices, clearLocationChoices }:
     Pick<MapLayoutParts, "viewport"> & Partial<Omit<MapLayoutParts, "viewport">>) {
@@ -1103,7 +1120,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
         {toolbar}
         {viewport}
         {overview && <div className="atlas-overview">{overview}</div>}
-        <div className="atlas-map-status">{snapshotError}{status}</div>
+        <div className="atlas-map-status">{snapshotError}{snapshotLoading}{status}</div>
         <section className="atlas-panel studio-panel" ref={panelElement} id={panelId} aria-labelledby={panelId + "-title"} hidden={!panel}
           data-place-peek={peek || undefined}
           data-place-open={panel === "discovery" && !!selected && !selectedRegion && !resultsOnly || undefined}
