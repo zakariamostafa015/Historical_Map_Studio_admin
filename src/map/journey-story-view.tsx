@@ -2,7 +2,7 @@ import { Fragment, memo, useContext, useMemo, useState, useSyncExternalStore } f
 import { historicalDateStart, matchingHistoricalYear } from "../domain/historical-year";
 import { storyInterval } from "../domain/journey";
 import { confidenceNames, historicalDateText } from "../domain/history-presentation";
-import { illustrativeRouteWarning, legDisplayConfidence, routeIndex, routeLegs } from "../domain/routes";
+import { illustrativeRouteWarning, legDisplayConfidence, routeIndex, routeInterpretationNames, routeLegs } from "../domain/routes";
 import type { StudioRecord } from "../domain/studio-data";
 import { HistoricalEvidence } from "../shared/historical-evidence";
 import type { JourneyPlayback } from "./journey-playback";
@@ -42,6 +42,9 @@ export function JourneyStory({ playback, hidden, onEvent }: {
   const { track, route } = journeyFor(person?.id);
   const sample = track && samples.get(track.route.id);
   const stop = sample?.stage?.kind === "stop" ? sample.stage : undefined;
+  const gapStage = sample?.stage?.kind === "gap" ? sample.stage : undefined;
+  const nextStopStage = track && cursor ? track.stages.find(stage => stage.kind === "stop" &&
+    track.start + stage.start > cursor.elapsed + 1) : undefined;
   const stopCards = (stop?.events ?? []).flatMap(link => {
     const entry = plan?.stopEvents.get(link.eventId);
     return entry ? [{ link, entry }] : [];
@@ -79,14 +82,33 @@ export function JourneyStory({ playback, hidden, onEvent }: {
           {route.variantOfRouteId && " · رواية بديلة"}
           {" · "}{sample ? ({ active: "قيد العرض", completed: "مكتملة", upcoming: "قادمة" })[sample.status] :
             plan.staticRouteIds.has(route.id) ? "من الرحلات السابقة" : "سجل الرحلة"}</p>
-        <p className="map-location-alt"><bdi>{historicalDateText(route.date)}</bdi></p>
+        <p className="map-location-alt"><bdi>{historicalDateText(route.date)}</bdi>
+          {" · "}{routeInterpretationNames[route.interpretation]}
+          {" · الثقة: "}{confidenceNames[route.confidence]}</p>
+        {!!legs?.length && <p className="map-location-alt" data-journey-endpoints>
+          من <bdi>{index.places.get(legs[0].segment.startLocationId)?.name.ar ?? "—"}</bdi>
+          {" إلى "}<bdi>{index.places.get(legs.at(-1)!.segment.endLocationId)?.name.ar ?? "—"}</bdi>
+          {" · "}{legs.filter(leg => !leg.coordinates).length} مرحلة غير مرسومة من {legs.length}
+        </p>}
+        {route.explanation?.ar && <p className="map-location-alt">{route.explanation.ar}</p>}
         {mapFocus && !hasDrawableTrace && legs && <KnownLocationFit legs={legs} index={index} playback={playback} />}
         {sample && <dl>
           <dt>المحطة الحالية أو الأخيرة</dt><dd>{sample.currentStop?.name ?? "—"}</dd>
-          <dt>المحطة الموثّقة التالية</dt><dd>{sample.nextStop?.name ?? "—"}</dd>
+          <dt>المحطة التالية</dt><dd>{sample.nextStop
+            ? `${sample.nextStop.name}${sample.nextStop.confidence !== "documented" ? ` (${confidenceNames[sample.nextStop.confidence]})` : ""}`
+            : "—"}</dd>
         </dl>}
+        {gapStage && <article className="map-journey-stop" data-journey-gap={gapStage.segmentId}>
+          <h4>هذا الجزء غير موثّق جغرافيًا</h4>
+          <p>لا يُرسم خط بين <bdi>{gapStage.from ?? "المحطة السابقة"}</bdi> و<bdi>{gapStage.to ?? "المحطة التالية"}</bdi>،
+            ولا يُستنتج طريق أو موضع للمسافر بينهما.</p>
+          {nextStopStage && nextStopStage.kind === "stop" && track && <button type="button" className="map-action"
+            onClick={() => { playback.pause(); playback.seek(track.start + nextStopStage.start); }}>
+            الانتقال إلى المحطة التالية · <bdi>{nextStopStage.name}</bdi>
+          </button>}
+        </article>}
         {stop && <article className="map-journey-stop" data-journey-stop={stop.id}>
-          <h4>محطة موثّقة · <bdi>{stop.name}</bdi></h4>
+          <h4>{stop.confidence === "documented" ? "محطة موثّقة" : `محطة (${confidenceNames[stop.confidence]})`} · <bdi>{stop.name}</bdi></h4>
           <details>
             <summary onClick={event => {
               if (!event.currentTarget.parentElement?.hasAttribute("open")) playback.pause();
@@ -124,7 +146,7 @@ export function JourneyStory({ playback, hidden, onEvent }: {
             return <Fragment key={segment.id}>
               {gap && draw && <li data-journey-segment-state="gap">فجوة غير مرسومة قبل هذه المرحلة</li>}
               <li data-journey-segment-state={state} aria-current={sample?.activeSegment === segment.id ? "step" : undefined}>
-                <JourneyLegEvidence route={route} leg={leg} index={index} dataset={playback.dataset} label={label} gap={state === "gap"}
+                <JourneyLegEvidence route={route} leg={leg} index={index} dataset={playback.dataset} label={label}
                   pause={playback.pause} />
               </li>
             </Fragment>;
@@ -169,15 +191,16 @@ export function JourneyStory({ playback, hidden, onEvent }: {
 
 type JourneyYearRoute = StudioRecord<"routes">;
 
-const JourneyLegEvidence = memo(function JourneyLegEvidence({ route, leg, index, dataset, label, gap, pause }: {
+const JourneyLegEvidence = memo(function JourneyLegEvidence({ route, leg, index, dataset, label, pause }: {
   route: JourneyYearRoute; leg: ReturnType<typeof routeLegs>[number]; index: ReturnType<typeof routeIndex>;
-  dataset: JourneyPlayback["dataset"]; label: string; gap: boolean; pause: () => void;
+  dataset: JourneyPlayback["dataset"]; label: string; pause: () => void;
 }) {
   const { segment, shared } = leg;
   return <>
     <bdi>{index.places.get(segment.startLocationId)?.name.ar ?? "—"}</bdi> · <bdi>{index.places.get(segment.endLocationId)?.name.ar ?? "—"}</bdi>
-    <p className="map-location-alt">{label}{!gap && ` · ${confidenceNames[legDisplayConfidence(route, leg)]}`}
+    <p className="map-location-alt">{label}{` · الثقة: ${confidenceNames[legDisplayConfidence(route, leg)]}`}
       {shared && <> · مرحلة مشتركة · <bdi>{shared.title.ar}</bdi></>}</p>
+    {segment.explanation?.ar && <p className="map-location-alt">{segment.explanation.ar}</p>}
     <details>
       <summary onClick={event => { if (!event.currentTarget.parentElement?.hasAttribute("open")) pause(); }}>
         {shared ? "استشهادات استخدام المرحلة المشتركة" : "استشهادات المرحلة"}

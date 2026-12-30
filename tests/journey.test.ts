@@ -20,7 +20,8 @@ test("the canonical Hijrah journeys are stops-only with cited stops and undrawn 
   const view = deriveTimeline(index, { year: hijri(1) }, "historical-progress", "hijri");
   const plan = planJourneyYear(view, tracks, new Set());
   assert.deepEqual(plan.tracks.map(track => track.route.id),
-    ["journey-abu-bakr-hijrah", "journey-prophet-hijrah"]);
+    ["journey-ruqayya-bint-muhammad-abyssinia", "journey-uthman-ibn-affan-abyssinia",
+      "journey-abu-bakr-hijrah", "journey-prophet-hijrah"]);
   assert.deepEqual(plan.events.map(entry => entry.record.id),
     ["event-abyssinia", "event-hijrah-to-medina"]);
   // Two route links plus two documented stop-event links.
@@ -28,15 +29,31 @@ test("the canonical Hijrah journeys are stops-only with cited stops and undrawn 
   assert.ok(plan.routes.every(route => route.interpretation === "stops-only" && !route.allowAnimation));
   assert.equal(routeFeatures(studioSeed, plan.routes).features.length, 0);
   for (const track of plan.tracks) {
-    assert.ok(track.stages.slice(0, -1).every(stage => stage.kind === "gap"));
+    // Cited stops alternate with undrawn gaps; no connector is sampled.
+    assert.equal(track.stages[0].kind, "stop");
+    assert.ok(track.stages.every((stage, i) => i === 0 || stage.kind !== track.stages[i - 1].kind));
+    assert.ok(track.stages.filter(stage => stage.kind === "gap").length >= 1);
     const stop = track.stages.at(-1)!;
     assert.equal(stop.kind, "stop");
     assert.ok(stop.citationIds?.length);
-    const held = sampleJourney(plan, stop.start + 1_000).get(track.route.id)!;
+    const held = sampleJourney(plan, track.start + stop.start + 1_000).get(track.route.id)!;
     assert.ok(held.currentStop?.id);
     assert.ok(held.currentStop.citationIds.length);
     assert.equal(held.marker, undefined);
+    for (const step of plan.steps) {
+      assert.equal(sampleJourney(plan, step).get(track.route.id)?.marker, undefined);
+    }
   }
+  const prophet = plan.tracks.find(track => track.route.id === "journey-prophet-hijrah")!;
+  assert.deepEqual(prophet.stages.flatMap(stage => stage.kind === "stop" ? [stage.name] : []),
+    ["مكة", "غار ثور", "قباء", "المدينة المنورة"]);
+  const abyssinia = plan.tracks.find(track => track.route.id === "journey-uthman-ibn-affan-abyssinia")!;
+  const arrival = abyssinia.stages.at(-1)!;
+  assert.equal(arrival.kind, "stop");
+  assert.equal(arrival.name, "أرض الحبشة");
+  // The uncertain endpoint keeps its approximate confidence, never documented.
+  assert.equal(arrival.confidence, "approximate");
+  assert.ok(arrival.citationIds.includes("sira-abyssinia"));
   assert.deepEqual(sampleJourney(plan, 450), sampleJourney(plan, 450));
   assert.deepEqual(studioSeed, before);
 });
@@ -138,4 +155,71 @@ test("a continuous run crosses empty years and never restarts an overlapping rou
   assert.equal(replay.status, "paused");
   assert.equal(replay.year, bounds.last);
   assert.equal(tickJourney(replay, empty, 1_000, bounds), replay);
+});
+
+test("marker and trace end share one sampled position, in both shared directions", () => {
+  const dataset = makeValleyRoutes();
+  const rows = dataset.collections;
+  const index = timelineIndex(rows);
+  const view = deriveTimeline(index, { year: hijri(6) }, "year-snapshot", "hijri");
+  const plan = planJourneyYear(view, journeyTracks(rows, true), new Set());
+  const narrator = plan.tracks.find(track => track.route.id === ids.narrator)!;
+  const scribe = plan.tracks.find(track => track.route.id === ids.scribe)!;
+  const drawOf = (track: typeof narrator) => track.stages.find(stage => stage.kind === "draw")!;
+  const mid = (track: typeof narrator) => {
+    const draw = drawOf(track);
+    return sampleJourney(plan, track.start + (draw.start + draw.end) / 2).get(track.route.id)!;
+  };
+  const forward = mid(narrator);
+  const reverse = mid(scribe);
+  assert.ok(forward.marker && reverse.marker);
+  // The trace end point is the marker point, not a second interpolation.
+  assert.deepEqual(forward.ends.get(forward.marker.segmentId)?.point, forward.marker.point);
+  assert.deepEqual(reverse.ends.get(reverse.marker.segmentId)?.point, reverse.marker.point);
+  // Reversed usage travels the same vertices backwards.
+  const shared = rows["shared-route-legs"][0].geometry!.coordinates;
+  assert.ok(forward.marker.point[0] > shared[0][0] && forward.marker.point[0] < shared.at(-1)![0]);
+  assert.ok(reverse.marker.point[0] > shared[0][0] && reverse.marker.point[0] < shared.at(-1)![0]);
+  const earlyReverse = sampleJourney(plan, scribe.start + drawOf(scribe).start + 10).get(ids.scribe)!;
+  assert.ok(earlyReverse.marker!.point[0] > reverse.marker.point[0]);
+});
+
+test("a zero-length drawn leg still presents its documented stop without motion", () => {
+  const dataset = makeValleyRoutes();
+  const rows = dataset.collections;
+  const narrator = rows.routes.find(route => route.id === ids.narrator)!;
+  narrator.allowAnimation = true;
+  const archive = rows.locations.find(location => location.id === ids.archive)!;
+  const point = archive.geometry?.type === "Point" ? archive.geometry.coordinates : undefined;
+  assert.ok(point);
+  const id = `${ids.narrator}-zero`;
+  rows["route-segments"].push({ ...routeMetadata(id), routeId: narrator.id, startLocationId: ids.archive,
+    endLocationId: ids.archive, sequence: narrator.segmentIds.length, status: "drawn",
+    geometry: { type: "LineString", coordinates: [point, point] }, waypointIds: [],
+    citationIds: narrator.citationIds, confidence: "documented", travelMode: "land" });
+  narrator.segmentIds.push(id);
+  const index = timelineIndex(rows);
+  const view = deriveTimeline(index, { year: hijri(6) }, "year-snapshot", "hijri");
+  const plan = planJourneyYear(view, journeyTracks(rows), new Set());
+  const track = plan.tracks.find(candidate => candidate.route.id === ids.narrator)!;
+  assert.equal(track.stages.some(stage => stage.kind === "draw" && stage.segmentId === id), false);
+  const stop = track.stages.find(stage => stage.kind === "stop" && stage.segmentId === id);
+  assert.ok(stop && stop.kind === "stop");
+  const held = sampleJourney(plan, track.start + stop.start + 100).get(ids.narrator)!;
+  assert.equal(held.currentStop?.id, ids.archive);
+  assert.deepEqual(held.marker?.point, point);
+  assert.equal(held.marker?.stopped, true);
+});
+
+test("a paused cursor never advances, so backgrounding and reduced motion retain the stage", () => {
+  const dataset = makeValleyRoutes();
+  const rows = dataset.collections;
+  rows.routes.find(route => route.id === ids.narrator)!.allowAnimation = true;
+  const index = timelineIndex(rows);
+  const bounds = timelineBounds(index.dates, "hijri")!;
+  const plan = planJourneyYear(deriveTimeline(index, { year: hijri(6) }, "year-snapshot", "hijri"),
+    journeyTracks(rows), new Set());
+  const paused = { ...startJourney(6), status: "paused" as const, elapsed: 500 };
+  assert.equal(tickJourney(paused, plan, 60_000, bounds), paused);
+  assert.deepEqual(sampleJourney(plan, paused.elapsed), sampleJourney(plan, paused.elapsed));
 });

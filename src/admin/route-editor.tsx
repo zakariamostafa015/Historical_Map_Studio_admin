@@ -135,6 +135,22 @@ export function RouteEditor({ form, dataset, related, saved, confirmed, publishe
       </label>
       <label className="admin-checkbox"><input type="checkbox" checked={route.allowAnimation}
         onChange={event => updateRoute({ allowAnimation: event.target.checked })} />السماح بتشغيل المسار في الخط الزمني</label>
+      <div className="admin-note" data-journey-readiness>
+        <p>ما يراه الزائر: {route.interpretation === "stops-only"
+          ? "محطات مسمّاة وخطوات نصية، دون خط سير أو مؤشر متحرك بين المحطات."
+          : route.allowAnimation ? "تتبّع مرسوم من الرؤوس المحفوظة مع مؤشر رمزي وسرعة عرض تعليمية."
+          : "المسار مسجّل دون تشغيل متحرك في الخط الزمني."}
+          {" "}المراحل: {legs.length} · مرسومة أو مشتركة {legs.filter(leg => leg.record.status !== "undrawn").length}
+          {" "}· غير مرسومة {legs.filter(leg => leg.record.status === "undrawn").length}
+          {" "}· أحداث محطات مرتبطة {form.stopLinks.length}.</p>
+        <p>تمييز المسافر بلونه واسمه
+          {rows.characters.find(person => person.id === route.personId) &&
+            <> <span className="map-journey-swatch" aria-hidden="true"
+              style={{ backgroundColor: rows.characters.find(person => person.id === route.personId)!.color }} />
+              <bdi>{rows.characters.find(person => person.id === route.personId)!.name.ar}</bdi></>}
+          ؛ يُحرَّر اللون من سجل الشخصية. لا يحمل مخطط البيانات الحالي أيقونة مسافر أو صورة محطة،
+          فيظهر البديل النصي بدل اختراع صورة.</p>
+      </div>
     </fieldset>
     </EditorSection>
     <EditorSection title="المحطات والمراحل والهندسة" fields="segmentIds geometry startLocationId endLocationId"
@@ -199,8 +215,29 @@ export function RouteEditor({ form, dataset, related, saved, confirmed, publishe
             data-studio-related={"shared-route-legs:" + sharedView.record.id}>
             <legend>أصل المرحلة المشتركة</legend>
             <p>تعديل الأصل يؤثر في الرحلات التي تستخدمه. يُطلب تأكيد التعديل في التغييرات قبل الحفظ.</p>
-            <ul>{rows.routes.filter(journey => rows["route-segments"].some(segment => segment.routeId === journey.id && segment.sharedLegId === sharedView.record.id))
-              .map(journey => <li key={journey.id}><bdi>{journey.title.ar}</bdi></li>)}</ul>
+            <div data-shared-leg-impact>
+              <p>معاينة الاتجاهين: بنفس الاتجاه <bdi>{places.get(sharedView.record.startLocationId) ?? "—"}</bdi>
+                {" ← "}<bdi>{places.get(sharedView.record.endLocationId) ?? "—"}</bdi>
+                {" · بالاتجاه العكسي "}<bdi>{places.get(sharedView.record.endLocationId) ?? "—"}</bdi>
+                {" ← "}<bdi>{places.get(sharedView.record.startLocationId) ?? "—"}</bdi>
+                {" · "}{sharedView.vertices.length} رأسًا بالترتيب
+                {sharedView.record.status === "undrawn" ? " · دون خط مرسوم" : ""}.</p>
+              <ul>{rows["route-segments"].filter(segment => segment.sharedLegId === sharedView.record.id)
+                .map(segment => {
+                  const journey = rows.routes.find(item => item.id === segment.routeId);
+                  const traveler = journey && rows.characters.find(person => person.id === journey.personId);
+                  return <li key={segment.id}>
+                    <bdi>{journey?.title.ar ?? segment.routeId}</bdi>
+                    {traveler && <> · <bdi>{traveler.name.ar}</bdi></>}
+                    {" · المرحلة "}{segment.sequence + 1}
+                    {" · "}{segment.sharedDirection === "reverse" ? "بالاتجاه العكسي" : "بنفس الاتجاه"}
+                    {segment.routeId === route.id ? " · الرحلة الحالية" : ""}
+                  </li>;
+                })}</ul>
+              {sharedDraft && JSON.stringify(sharedDraft.record) !== JSON.stringify(rows["shared-route-legs"].find(item => item.id === sharedDraft.record.id)) &&
+                <p className="admin-notice" role="status">تنبيه الأثر: تغيّر أصل المرحلة المشتركة في نسخة العمل؛
+                  سينعكس التعديل على كل الرحلات المذكورة أعلاه عند الحفظ والمراجعة.</p>}
+            </div>
             <LocalizedFields label="اسم المرحلة المشتركة" value={sharedView.record.title}
               onChange={title => updateShared({ ...sharedView, record: { ...sharedView.record, title } })} />
             <LegFields leg={sharedView.record} vertices={sharedView.vertices} dataset={dataset} ocean={ocean} onMap={target => { if (!sharedDraft) updateShared(sharedView); onMap(target); }} lockedStops

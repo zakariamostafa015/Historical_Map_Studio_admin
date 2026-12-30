@@ -1,0 +1,83 @@
+{
+  "adapter": "isolated v7 JSON workspace (disposable temporary store, in-process, no listener or network)",
+  "fixture": "data/ (canonical dataset)",
+  "fixtureSha256": "d37d2c8cd028632f0dd9e7ccc1e52ac4857a3627a84189b685d5e0b5a14b3054",
+  "runs": [
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 1,
+      "draftRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 2,
+      "draftRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "reject",
+      "workspaceRevision": 3,
+      "draftRevision": 1
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 4,
+      "draftRevision": 4
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 5,
+      "draftRevision": 4
+    },
+    {
+      "operation": "review",
+      "decision": "approve",
+      "workspaceRevision": 6,
+      "draftRevision": 4
+    },
+    {
+      "operation": "publish",
+      "decision": null,
+      "workspaceRevision": 7,
+      "draftRevision": 4
+    },
+    {
+      "operation": "rollback-publication",
+      "decision": null,
+      "workspaceRevision": 8,
+      "draftRevision": 4
+    },
+    {
+      "operation": "rollback",
+      "decision": null,
+      "workspaceRevision": 9,
+      "draftRevision": 9
+    }
+  ],
+  "sharedLegUsers": [
+    "journey-abu-bakr-hijrah",
+    "journey-prophet-hijrah"
+  ],
+  "brokenStopLinkRejected": "invalid_dataset",
+  "missingEvidenceRejected": true,
+  "staleTargetBlocked": true,
+  "publishBeforeApprovalRefused": "unapproved_publication",
+  "exactReview": {
+    "kind": "upsert",
+    "collection": "shared-route-legs",
+    "id": "shared-hijrah-mecca-thawr",
+    "revision": 55
+  },
+  "publishedRevision": 7,
+  "publishedDiff": [
+    "shared-route-legs:shared-hijrah-mecca-thawr"
+  ],
+  "geometryStayedUndrawn": true,
+  "publicationRestoredContentMatches": true,
+  "draftRestoredContentMatches": true,
+  "canonicalDataset": true
+}

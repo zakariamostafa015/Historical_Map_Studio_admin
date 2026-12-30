@@ -1,12 +1,12 @@
 import type { Position } from "./data-values";
 import { historicalDateStart, stepHistoricalYear, type HistoricalYearSpan } from "./historical-year";
 import { documentedRouteStops, stopAnchorKey, type StopAnchor, type StopEvent } from "./route-stop-events";
-import { distanceMeters, endpointMatches, routeIndex, routeLegs, sameRoutePosition, type Route } from "./routes";
+import { distanceMeters, endpointMatches, legDisplayConfidence, routeIndex, routeLegs, sameRoutePosition, type Route } from "./routes";
 import type { StudioDataset } from "./studio-data";
 import type { TimelineView } from "./timeline";
 
 type Path = { points: Position[]; distances: number[] };
-export type JourneyStop = { id: string; name: string; citationIds: string[] };
+export type JourneyStop = { id: string; name: string; citationIds: string[]; confidence: Route["confidence"] };
 type StageContent = { segmentId: string } & (
   | { kind: "draw"; path: Path; firstVertex: number; lastVertex: number }
   | ({ kind: "stop"; position?: { point: Position; direction: [Position, Position] }; events?: StopEvent[] } & JourneyStop)
@@ -66,7 +66,9 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
     if (route.date.certainty === "unknown" || !cited(route.citationIds)) continue;
     const animate = route.allowAnimation || preview;
     const associations = stopLinks.get(route.id);
-    if (!animate && !associations?.length) continue;
+    // Stops-only journeys step through cited stops and undrawn gaps as text;
+    // no marker is animated for them, so allowAnimation does not gate them.
+    if (!animate && !associations?.length && route.interpretation !== "stops-only") continue;
     const legs = routeLegs(route, index);
     const stages: Stage[] = [];
     let elapsed = 0;
@@ -83,7 +85,8 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
     function documentedStop(place: ReturnType<typeof index.places.get>, point: Position, references: string[]) {
       if (!place || !endpointMatches(place, point)) return;
       const evidence = [...eventPlaces.get(place.id) ?? [], ...references].filter(id => knownCitations.has(id));
-      if (evidence.length) return { id: place.id, name: place.name.ar, citationIds: [...new Set([...evidence, ...place.citationIds])] };
+      if (evidence.length) return { id: place.id, name: place.name.ar, confidence: "documented" as const,
+        citationIds: [...new Set([...evidence, ...place.citationIds])] };
     }
     const anchors = new Map<string, { stop: JourneyStop; events: StopEvent[] }>();
     if (associations) {
@@ -93,7 +96,8 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
         const candidate = candidates.get(key);
         if (!candidate) continue;
         const place = index.places.get(link.locationId)!;
-        const entry = anchors.get(key) ?? { stop: { id: place.id, name: place.name.ar, citationIds: candidate.citationIds }, events: [] };
+        const entry = anchors.get(key) ?? { stop: { id: place.id, name: place.name.ar, confidence: "documented" as const,
+          citationIds: candidate.citationIds }, events: [] };
         entry.events.push(link);
         anchors.set(key, entry);
       }
@@ -112,7 +116,19 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
       append({ kind: "stop", segmentId, ...stop, events, position }, events?.length ? storyInterval : 1_500);
     }
     const anchored = (anchor: StopAnchor) => anchors.get(stopAnchorKey(anchor));
-    for (const { segment, record, coordinates, waypoints } of legs) {
+    // A cited leg endpoint is a named stop even when the interval before it
+    // is undrawn or the endpoint confidence is only approximate; the stop
+    // carries that confidence instead of claiming documentation.
+    function citedStop(leg: (typeof legs)[number], place: ReturnType<typeof index.places.get>) {
+      if (!place || !cited(leg.record.citationIds) && !cited(leg.segment.citationIds)) return;
+      const citationIds = [...leg.segment.citationIds, ...leg.record.citationIds, ...place.citationIds]
+        .filter(id => knownCitations.has(id));
+      if (!citationIds.length) return;
+      return { id: place.id, name: place.name.ar, confidence: legDisplayConfidence(route, leg),
+        citationIds: [...new Set(citationIds)] };
+    }
+    for (const [legIndex, leg] of legs.entries()) {
+      const { segment, record, coordinates, waypoints } = leg;
       const segmentId = segment.id;
       const from = index.places.get(segment.startLocationId);
       const to = index.places.get(segment.endLocationId);
@@ -121,6 +137,7 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
       const drawable = coordinates && coordinates.length >= 2 && cited(record.citationIds);
       if (!animate || !drawable) {
         if (startStop) showStop(segmentId, startStop.stop, startStop.events);
+        else if (legIndex === 0) { const departure = citedStop(leg, from); if (departure) showStop(segmentId, departure); }
         if (coordinates) for (const point of waypoints.slice(1, -1)) {
           if (!point.locationId) continue;
           const stop = anchored({ segmentId, stopKind: "waypoint", waypointId: point.id, locationId: point.locationId });
@@ -128,10 +145,12 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
         }
         if (drawable) {
           if (endStop) showStop(segmentId, endStop.stop, endStop.events);
+          else { const arrival = citedStop(leg, to); if (arrival) showStop(segmentId, arrival); }
           continue;
         }
         append({ kind: "gap", segmentId, from: from?.name.ar, to: to?.name.ar }, 1_350);
         if (endStop) showStop(segmentId, endStop.stop, endStop.events);
+        else { const arrival = citedStop(leg, to); if (arrival) showStop(segmentId, arrival); }
         previousEnd = undefined;
         continue;
       }
@@ -160,13 +179,13 @@ export function journeyTracks(collections: StudioDataset["collections"], preview
         if (length > 0) {
           append({ kind: "draw", segmentId, path: { points, distances }, firstVertex: start, lastVertex: vertex },
             Math.min(7_000, Math.max(1_200, length * 0.035)));
-          if (stop) showStop(segmentId, stop, explicit?.events,
-            { point: coordinates[vertex], direction: [coordinates[vertex - 1], coordinates[vertex]] });
         }
+        if (stop) showStop(segmentId, stop, explicit?.events,
+          { point: coordinates[vertex], direction: [coordinates[vertex - 1], coordinates[vertex]] });
         start = vertex;
       }
     }
-    if (stages.some(stage => stage.kind === "draw" || stage.kind === "stop" && stage.events?.length)) {
+    if (stages.some(stage => stage.kind === "draw" || stage.kind === "stop")) {
       tracks.set(route.id, { route, stages, duration: elapsed, origin });
     }
   }

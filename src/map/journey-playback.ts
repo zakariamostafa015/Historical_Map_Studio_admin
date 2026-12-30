@@ -106,8 +106,10 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     lastUpdate = now;
     const notices = [...samples ?? []].flatMap(([routeId, sample]) => {
       if (!sample.stage || routeHidden(routeId)) return [];
-      const label = sample.stage.kind === "stop" ? `محطة موثّقة: ${sample.stage.name}`
-        : ["فجوة غير مرسومة", [sample.stage.from, sample.stage.to].filter(Boolean).join(" ← ")].filter(Boolean).join(" · ");
+      const label = sample.stage.kind === "stop"
+        ? `${sample.stage.confidence === "documented" ? "محطة موثّقة" : "محطة"}: ${sample.stage.name}`
+        : ["هذا الجزء غير موثّق جغرافيًا", [sample.stage.from, sample.stage.to].filter(Boolean).join(" ← ")]
+          .filter(Boolean).join(" · ");
       return [{ routeId, label }];
     });
     snapshot = { cursor, plan, speed, reducedMotion, hidden: new Set(hidden), hiddenPeople: new Set(hiddenPeople),
@@ -127,6 +129,14 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     const previous = cursor;
     cursor = tickJourney(cursor, plan, Math.min(120, now - (previousTick ?? now)) * speed, bounds);
     previousTick = now;
+    // Reaching a documented stop pauses for its story and evidence; the
+    // visitor resumes explicitly. Seeking into a stop does not retrigger.
+    if (cursor.status === "playing" && cursor.year === previous.year && plan.tracks.some(track =>
+      !routeHidden(track.route.id) && track.stages.some(stage => stage.kind === "stop" &&
+        stage.confidence === "documented" && track.start + stage.start > previous.elapsed &&
+        track.start + stage.start <= cursor!.elapsed))) {
+      cursor = { ...cursor, status: "paused" };
+    }
     const changedYear = cursor.year !== previous.year;
     if (changedYear) {
       loadYear(cursor);
@@ -145,7 +155,7 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
   }
 
   function resume() {
-    if (cursor?.status !== "paused") return;
+    if (cursor?.status !== "paused" || reducedMotion) return;
     clearTick();
     cursor = { ...cursor, status: "playing" };
     update(true);
@@ -182,11 +192,13 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
       clearTick();
       resumeAfterScrub = undefined;
       cursor = startJourney(year, replay);
+      // Reduced motion is a static text-step presentation, not auto-play.
+      if (reducedMotion) cursor = { ...cursor, status: "paused" };
       onYear = setYear;
       const view = loadYear(cursor);
       onYear({ calendar, year });
       update(true);
-      raf = requestAnimationFrame(tick);
+      if (cursor.status === "playing") raf = requestAnimationFrame(tick);
       const current = new Set(view.routes.filter(entry => entry.time === "current").map(entry => entry.record.id));
       return lines?.features.flatMap(({ properties, geometry }) => current.has(properties.routeId) && !routeHidden(properties.routeId)
         ? (geometry.coordinates as Position[]).filter(inLocationMap) : []);
@@ -226,6 +238,11 @@ export function createJourneyPlayback(dataset: StudioDataset, index: ReturnType<
     },
     setReducedMotion(value: boolean) {
       reducedMotion = value;
+      // Switching mid-leg retains the current stage and its evidence.
+      if (value && cursor?.status === "playing") {
+        clearTick();
+        cursor = { ...cursor, status: "paused" };
+      }
       update(true);
     },
     toggleRoute(id: string) {

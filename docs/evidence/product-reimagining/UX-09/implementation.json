@@ -1,0 +1,57 @@
+{
+  "origin": "http://127.0.0.1:4311",
+  "studioOrigin": "http://127.0.0.1:4312",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "errors": []
+    }
+  ],
+  "checks": {
+    "reducedMotionStaticSteps": true,
+    "gapExplanationAndNextStop": true,
+    "endpointsConfidenceStepCount": true,
+    "twoTravelersTogether": true,
+    "autoPauseAtDocumentedStop": true,
+    "pauseForEvidence": true,
+    "keyboardSeek": true,
+    "illustrativeSpeedAndNoFalseFollow": true,
+    "replayYear": true,
+    "frameTimingMs": {
+      "frames": 45,
+      "median": 16.700000000000728,
+      "max": 283.39999999999964
+    },
+    "abyssiniaUncertainEndpoint": true,
+    "studioReadiness": true,
+    "sharedLegImpactBothDirections": true,
+    "sharedLegImpactWarning": true,
+    "studioNoSaveWrites": true
+  }
+}

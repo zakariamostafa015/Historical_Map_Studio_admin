@@ -58,9 +58,16 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
   }
   function play() {
     if (playing) playback.pause();
+    else if (reducedMotion && cursor && plan) {
+      // Static presentation advances one text step at a time.
+      if (nextStep !== undefined) playback.seek(nextStep);
+      else start(true);
+    }
     else if (cursor?.status === "paused") playback.resume();
     else start(false);
   }
+  const stepIndex = plan ? Math.max(0, plan.steps.filter(step => step <= elapsed + 1).length - 1) : 0;
+  const hasDrawable = !!plan?.tracks.some(track => track.stages.some(stage => stage.kind === "draw"));
 
   const options = (optionsOnly || !onOptions) && <div className="atlas-journey-options">
     <div className="map-journey-actions">
@@ -82,12 +89,12 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
     </div>
     <div className="map-journey-actions">
       <button type="button" className="map-action" disabled={!enabled} onClick={() => start(true)}>إعادة عرض السنة</button>
-      <label>السرعة <select dir="ltr" value={speed} onChange={event => playback.setSpeed(Number(event.target.value) as typeof speed)}>
+      <label>سرعة العرض التعليمية <select dir="ltr" value={speed} onChange={event => playback.setSpeed(Number(event.target.value) as typeof speed)}>
         <option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option>
       </select></label>
       {cursor && <button type="button" className="map-action" onClick={playback.reset}>إنهاء العرض</button>}
     </div>
-    {!reducedMotion && playback.people.length > 0 && <div className="map-journey-actions">
+    {!reducedMotion && hasDrawable && playback.people.length > 0 && <div className="map-journey-actions">
       <label>متابعة شخصية <select value={followPersonId ?? ""} onChange={event => playback.setFollow(event.target.value || undefined)}>
         <option value="">إيقاف المتابعة</option>
         {playback.people.map(person => <option key={person.id} value={person.id}>{person.name.ar}</option>)}
@@ -99,7 +106,9 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
 
   if (optionsOnly) return options;
 
-  const playLabel = playing ? "إيقاف مؤقت" : cursor?.status === "paused" ? "استئناف" : "تشغيل الرحلات";
+  const playLabel = playing ? "إيقاف مؤقت"
+    : reducedMotion && cursor ? "تقدّم خطوة نصية"
+    : cursor?.status === "paused" ? "استئناف" : "تشغيل الرحلات";
   return <section className="map-journey-tools atlas-transport" aria-label="تشغيل الرحلات" data-journey-status={cursor?.status ?? "idle"}>
     <div className="atlas-transport-actions">
       <button type="button" className="map-action studio-button-primary atlas-play" disabled={!enabled} onClick={play}
@@ -130,6 +139,7 @@ export function JourneyControls({ playback, year, onYear, onStart, onFit, detail
     </div>
     {cursor && plan && <div className="atlas-transport-position">
       <bdi>{timelineYearText({ calendar: playback.calendar, year: cursor.year })}</bdi>
+      <span className="map-location-alt" data-journey-step-count>خطوة {stepIndex + 1} من {plan.steps.length}</span>
       {reducedMotion ? <span className="map-location-alt">خطوات نصية · عرض ثابت</span> : <label className="map-journey-seek"><span className="sr-only">تقدّم العرض في السنة</span>
         <input type="range" min={0} max={100} step={0.1} value={Math.round(elapsed / plan.duration * 1000) / 10} disabled={detailsOpen}
           aria-valuetext={`${Math.round(elapsed / plan.duration * 100)}٪ من العرض`}
