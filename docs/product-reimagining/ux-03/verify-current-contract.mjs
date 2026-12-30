@@ -87,7 +87,7 @@ for (const [width, height] of sizes) {
     await home.waitFor();
     await activate(button(home, "انسَ التقدّم"));
     assert.equal(await page.evaluate(key => localStorage.getItem(key), preference), null);
-    await activate(button(home, "ابحث في الأطلس"));
+    await activate(button(page, "البحث في الأطلس"));
     const query = page.getByRole("searchbox", { name: "البحث في السجلات التاريخية", exact: true });
     await query.fill("ابو بَكر");
     await page.locator("[data-discovery-focus=kind]").selectOption("character");
@@ -173,7 +173,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     await page.route(tiles, pauseTile);
     try {
       await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
-      await button(home, "ابحث في الأطلس").click();
+      await button(page, "البحث في الأطلس").click();
       await page.getByRole("searchbox", { name: "البحث في السجلات التاريخية", exact: true }).fill("بدر");
       await page.locator('[data-discovery-focus="event:event-battle-of-badr"]').waitFor();
       assert.equal(waitingForTile, true, "Held terrain requests while the record was found");

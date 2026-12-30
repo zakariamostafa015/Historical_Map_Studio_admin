@@ -269,10 +269,11 @@ export function relationshipByGeneration(first: number, second: number) {
   return { kind: "cousins" as const, degree: nearer - 1, removal: farther - nearer };
 }
 
-export function closestRosterAncestors(index: GenealogyIndex, subjects: readonly string[]) {
+export function closestRosterAncestors(index: GenealogyIndex, subjects: readonly string[], { aboveRoster = false } = {}) {
   if (subjects.length < 2) return [];
   const searches = subjects.map(id => lineageSearch(index, id));
   const candidates = [...searches[0].keys()].flatMap(id => {
+    if (aboveRoster && subjects.includes(id)) return [];
     const distances = searches.flatMap(search => search.get(id)?.distance ?? []);
     return distances.length === searches.length
       ? [{ id, max: Math.max(...distances), sum: distances.reduce((total, distance) => total + distance, 0) }] : [];

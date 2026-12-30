@@ -2,6 +2,7 @@ import { useState, type SetStateAction } from "react";
 import type { StudioDataset } from "../domain/studio-data";
 import type { AdminSection } from "./admin-entities";
 import type { RelatedRecordFocus } from "./editor-section";
+import type { ComparisonEditorView } from "./editor-view";
 import type { CoordinateFields, LocationForm, MapTarget } from "./location-form";
 import type { RegionForm, RegionMapTarget } from "./region-form";
 import type { RouteEditState } from "./use-route-builder";
@@ -14,6 +15,7 @@ export type AdminEditorSession = {
   base: StudioDataset;
   related?: RelatedRecordFocus;
   dateInputs?: Map<string, { number: number; raw: string }>;
+  comparisonView?: ComparisonEditorView;
   locationForm?: LocationForm;
   locationTarget?: MapTarget;
   locationCaptureStart?: CoordinateFields;

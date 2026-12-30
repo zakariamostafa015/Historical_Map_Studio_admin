@@ -12,6 +12,7 @@
 | Skills | Task ID, exact project skill, decision or check it informed, evidence and any unavailable capability |
 | Tools actually used | Task, design or testing tool and version, command or file revision, purpose, environment, result, artifact and limitation. Record none with reason if applicable |
 | Coverage | Period, category, opening and closing counts in each status, source and asset holds, walkthrough links |
+| Historical data walkthrough | Designated cumulative local dataset, exact launch command and visitor links, matching Studio records, stable IDs, additions or links, validation and held items |
 | Sandbox | Grant reference, permitted operations, target identity, expiry, isolated run, revision history, before/after hashes, no-live-access proof and cleanup. Record unrun required checks as blocked |
 
 ## Demonstration

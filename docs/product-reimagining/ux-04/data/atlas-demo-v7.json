@@ -896,6 +896,40 @@
         "url": "https://hadits.net/ar/sirah/books/al-tabari/2312"
       },
       {
+        "id": "ux07-tabari-ali-prayer-during-siege",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-30T00:00:00.000Z",
+        "updatedAt": "2026-12-30T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "تذكر روايات أوردها الطبري أن علي بن أبي طالب صلّى بالناس أثناء حصار عثمان، وتختلف فيمن أمّ الناس قبله."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٤، ص ٤٢٣ · مَن كان يصلي حين حصر عثمان"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/2312"
+      },
+      {
+        "id": "ux07-tabari-hasan-in-siege-report",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-30T00:00:00.000Z",
+        "updatedAt": "2026-12-30T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "sourceId": "tabari-ibrahim-1967",
+        "claim": {
+          "ar": "يذكر خبر سيف عند الطبري الحسن بن علي ضمن نفر نهضوا لنصرة عثمان ثم انصرفوا بطلبه."
+        },
+        "locator": {
+          "kind": "page",
+          "value": "ج ٤، ص ٣٥٣ · رجع الحديث إلى حديث سيف عن شيوخه"
+        },
+        "url": "https://hadits.net/ar/sirah/books/al-tabari/2234"
+      },
+      {
         "id": "tabari-basra",
         "schemaVersion": 1,
         "createdAt": "2026-12-29T00:00:00.000Z",
@@ -1725,6 +1759,34 @@
         "eventId": "event-uthman-siege",
         "personId": "uthman-ibn-affan",
         "role": "subject"
+      },
+      {
+        "id": "ux07-uthman-siege-ali",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-30T00:00:00.000Z",
+        "updatedAt": "2026-12-30T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "ux07-tabari-ali-prayer-during-siege"
+        ],
+        "eventId": "event-uthman-siege",
+        "personId": "ali-ibn-abi-talib",
+        "role": "participant"
+      },
+      {
+        "id": "ux07-uthman-siege-hasan",
+        "schemaVersion": 1,
+        "createdAt": "2026-12-30T00:00:00.000Z",
+        "updatedAt": "2026-12-30T00:00:00.000Z",
+        "revision": 1,
+        "editorialStatus": "draft",
+        "citationIds": [
+          "ux07-tabari-hasan-in-siege-report"
+        ],
+        "eventId": "event-uthman-siege",
+        "personId": "hasan-ibn-ali",
+        "role": "participant"
       },
       {
         "id": "assoc-uthman-death-uthman-ibn-affan",
@@ -4699,8 +4761,8 @@
         "id": "atlas-home",
         "schemaVersion": 1,
         "createdAt": "2026-12-29T00:00:00.000Z",
-        "updatedAt": "2026-12-29T00:00:00.000Z",
-        "revision": 1,
+        "updatedAt": "2026-12-30T00:00:00.000Z",
+        "revision": 2,
         "items": [
           {
             "kind": "path",
@@ -4709,21 +4771,21 @@
               "ar": "من حراء إلى المدينة"
             },
             "description": {
-              "ar": "اقرأ الشواهد واتبع محطات الاستكشاف."
+              "ar": "من بدء الوحي في حراء إلى محطات الهجرة إلى المدينة."
             },
             "visual": {
               "kind": "icon",
-              "key": "compass"
+              "key": "route"
             },
             "steps": [
               {
                 "id": "revelation",
                 "target": {
-                  "collection": "locations",
-                  "id": "location-hira-cave"
+                  "collection": "events",
+                  "id": "event-first-revelation"
                 },
                 "introduction": {
-                  "ar": "حراء في خبر بدء الوحي."
+                  "ar": "يرد غار حراء في خبر بدء الوحي، وترد فيه عودة النبي ﷺ إلى خديجة."
                 },
                 "citationIds": [
                   "sira-hira"
@@ -4731,6 +4793,23 @@
                 "visual": {
                   "kind": "icon",
                   "key": "mountain"
+                }
+              },
+              {
+                "id": "khadija",
+                "target": {
+                  "collection": "characters",
+                  "id": "khadija-bint-khuwaylid"
+                },
+                "introduction": {
+                  "ar": "تظهر خديجة بنت خويلد في خبر بدء الوحي."
+                },
+                "citationIds": [
+                  "sira-hira"
+                ],
+                "visual": {
+                  "kind": "icon",
+                  "key": "user"
                 }
               },
               {

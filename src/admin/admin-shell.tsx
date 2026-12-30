@@ -1166,7 +1166,8 @@ function AdminWorkspace({ studio, isolatedDemo }: { studio: StudioEditorPort; is
             {returnLink && activeEditor?.key === returnLink.child &&
               <button type="button" className="admin-button" onClick={() => returnToParent(returnLink)}>العودة إلى السجل السابق</button>}
             {hasPendingCapture && !capturing && <p className="admin-note">أكمل التحديد من الخريطة أو ألغِه لمتابعة تحرير السجل.</p>}
-            <EditorLinksContext.Provider value={{ open: openLinkedRecord, create: createLinkedRecord, dateInputs: activeEditor?.dateInputs }}>
+            <EditorLinksContext.Provider value={{ open: openLinkedRecord, create: createLinkedRecord, dateInputs: activeEditor?.dateInputs,
+              comparisonView: activeEditor?.comparisonView, setComparisonView: view => editors.update("comparisonView", view) }}>
             <div inert={hasPendingCapture || undefined}>
             {activeWorkspace === "records" && editorCollection && <EditorialState
               status={savedRecord ? state.savedRecordStatus(editorCollection, savedRecord.id) : "draft"}

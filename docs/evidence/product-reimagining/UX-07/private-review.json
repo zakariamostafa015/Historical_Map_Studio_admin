@@ -1,0 +1,50 @@
+{
+  "adapter": "isolated v7 JSON workspace",
+  "runs": [
+    {
+      "operation": "edit",
+      "workspaceRevision": 1,
+      "draftRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 2,
+      "draftRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "reject",
+      "workspaceRevision": 3,
+      "draftRevision": 1
+    },
+    {
+      "operation": "edit",
+      "workspaceRevision": 4,
+      "draftRevision": 4
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 5,
+      "draftRevision": 4
+    },
+    {
+      "operation": "review",
+      "decision": "approve",
+      "workspaceRevision": 6,
+      "draftRevision": 4
+    }
+  ],
+  "missingEvidenceRejected": true,
+  "staleTargetBlocked": true,
+  "exactReview": {
+    "kind": "upsert",
+    "collection": "event-participants",
+    "id": "ux07-uthman-siege-ali",
+    "revision": 5
+  },
+  "publicationRevision": 0,
+  "publicationFingerprint": "657c77c6c7d160985baef08ee038669a261d813eec404e279bec4af0d787d2a3",
+  "releaseDenied": true
+}

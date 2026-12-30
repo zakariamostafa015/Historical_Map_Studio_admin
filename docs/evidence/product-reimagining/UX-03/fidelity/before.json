@@ -1,0 +1,30 @@
+{
+  "browser": "159.0.8154.113",
+  "node": "v26.13.1",
+  "mode": "before",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "revision": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "revision": 0,
+      "errors": []
+    }
+  ],
+  "dataset": {
+    "people": 11,
+    "events": 20,
+    "curationSteps": [
+      "revelation",
+      "thawr",
+      "hijrah"
+    ]
+  }
+}

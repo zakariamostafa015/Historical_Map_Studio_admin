@@ -1,15 +1,19 @@
 import { createContext, useContext } from "react";
 import type { CollectionName } from "../domain/studio-data";
+import type { AdminPreviewMode } from "./admin-preview";
 
 const controls = "button, summary, select, input, textarea, a[href]";
 const editor = () => document.querySelector<HTMLElement>("#admin-record-editor [data-studio-record]");
 
 type FocusTarget = { index: number; row?: string; tag: string; label: string; ordinal: number };
 export type EditorView = { scroll: number; page: number; focus?: FocusTarget; disclosures: boolean[] };
+export type ComparisonEditorView = { open: boolean; mode: AdminPreviewMode; selection?: string[] };
 export type EditorLinks = {
   open: (collection: CollectionName, id: string, from: HTMLElement) => void;
   create: (collection: CollectionName, onSelect: (id: string) => void, from: HTMLElement) => void;
   dateInputs?: Map<string, { number: number; raw: string }>;
+  comparisonView?: ComparisonEditorView;
+  setComparisonView?: (view: ComparisonEditorView) => void;
 };
 
 export const EditorLinksContext = createContext<EditorLinks | undefined>(undefined);
@@ -23,6 +27,8 @@ function controlName(node: HTMLElement) {
 export function readEditorView(focus: Element | null = document.activeElement): EditorView | undefined {
   const node = editor();
   if (!node || node.closest("[hidden]")) return;
+  const trigger = focus?.closest("[data-editor-return-to-trigger]")?.previousElementSibling;
+  if (trigger instanceof HTMLButtonElement) focus = trigger;
   let selected: FocusTarget | undefined;
   if (focus instanceof HTMLElement && node.contains(focus)) {
     const row = focus.closest<HTMLElement>("[data-studio-record]") ?? node;

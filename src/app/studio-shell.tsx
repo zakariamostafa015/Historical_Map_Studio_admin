@@ -13,6 +13,7 @@ export function StudioShell({ current, children }: {
         <nav className="studio-nav" aria-label="التنقل الرئيسي">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Document navigation lets the browser guard a dirty editor. */}
           <a href="/" aria-current={current === "map" ? "page" : undefined}>{current === "map" ? "الأطلس" : "الخريطة"}</a>
+          {current === "map" && <a href="#compare=">المقارنة</a>}
           <a href="/admin" aria-current={current === "admin" ? "page" : undefined}>{current === "map" ? "الاستوديو" : "الإدارة"}</a>
         </nav>
       </header>

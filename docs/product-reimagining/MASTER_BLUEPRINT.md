@@ -10,7 +10,7 @@ The owner accepted this blueprint and authorized UX-00 only. Check [Progress](PR
 
 **Editor.** Find the person, correct an alias and attach an attributed image or a respectful fallback. Review the connected claim, choose a stop on the map, cancel a second edit without losing the first, and compare the draft with the current publication. A reviewer rejects a missing locator. The editor corrects it and requests review of the new revision. Only an authorized release can change what visitors see.
 
-## Six conditions for every phase
+## Conditions for every phase
 
 | Owner requirement | Required proof |
 | --- | --- |
@@ -19,6 +19,7 @@ The owner accepted this blueprint and authorized UX-00 only. Check [Progress](PR
 | Replaceable persistence from the start | UI receives typed state and actions. Application services call domain rules and ports. Run the same scenarios through two adapters without changing screens. [Boundaries](FRONTEND_ARCHITECTURE.md) |
 | Media as content | Assign, attribute, preview, replace, restrict and remove illustrations, icons and other media with safe fallback in every affected view. [Media lifecycle](MEDIA_AND_ICONOGRAPHY.md) |
 | Mobile usability | Observe reading, taps, thumb reach, disclosure, return paths and recovery with real Arabic. Record failures even if dimensions fit. [Phone tasks](MOBILE_FIRST_UX.md) |
+| Historical data in the running app | Carry forward the Studio historical development catalog. Deliver the phase’s required sourced additions or links in the designated local review dataset, and show them in the real visitor and Studio entry points. Record stable IDs, evidence, how to open them and any held records. [Data delivery](DEMO_DATA_CATALOG.md#data-delivery-in-every-phase) |
 | Owner control | Give each phase its own tests, evidence, acceptance and manual PR stop. The owner alone runs all Git and GitHub operations, including checks. [Template](PR_HANDOFF_TEMPLATE.md) |
 
 ## Decisions that must precede work

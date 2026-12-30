@@ -54,7 +54,11 @@ export function projectComparison(dataset: StudioDataset, ids: readonly string[]
   const events = [...Map.groupBy(roles, role => role.eventId)].flatMap(([id, participants]) => {
     const record = links.events.get(id);
     const timing = record && timeOf(record.date);
-    return record && timing ? [{ record, timing, participants: participants.toSorted(comparePeople), shared: shared(participants) }] : [];
+    const sites = (links.placesByEvent.get(id) ?? []).flatMap(association => {
+      const place = links.places.get(association.locationId);
+      return place && place.editorialStatus !== "rejected" ? [{ association, place }] : [];
+    });
+    return record && timing ? [{ record, timing, participants: participants.toSorted(comparePeople), shared: shared(participants), sites }] : [];
   }).sort((a, b) => (a.timing.years?.first ?? Infinity) - (b.timing.years?.first ?? Infinity) || byId(a.record, b.record));
 
   const stays = people.flatMap(person => (links.placesByPerson.get(person.id) ?? []).filter(stay => !!stay.role));
@@ -79,6 +83,13 @@ export function projectComparison(dataset: StudioDataset, ids: readonly string[]
   const sharedLegs = [...Map.groupBy(uses, use => use.leg.id)].flatMap(([, uses]) =>
     shared(uses) ? [{ record: uses[0].leg, uses }] : []).sort((a, b) => byId(a.record, b.record));
 
-  const ancestry = people.length > 1 ? closestRosterAncestors(genealogyIndex(dataset), people.map(person => person.id)) : [];
-  return { people, events, places, journeys, sharedLegs, ancestry, personById: links.people };
+  const family = genealogyIndex(dataset);
+  const subjects = [...selection.keys()];
+  const direct = [...new Map(subjects.flatMap(id => family.claims.get(id) ?? [])
+    .filter(claim => selection.has(claim.fromPersonId) && selection.has(claim.toPersonId))
+    .map(claim => [claim.id, claim])).values()];
+  const ancestry = closestRosterAncestors(family, subjects);
+  const sharedAncestors = ancestry.some(row => selection.has(row.id))
+    ? closestRosterAncestors(family, subjects, { aboveRoster: true }) : ancestry;
+  return { people, events, places, journeys, sharedLegs, ancestry, sharedAncestors, direct, personById: links.people };
 }

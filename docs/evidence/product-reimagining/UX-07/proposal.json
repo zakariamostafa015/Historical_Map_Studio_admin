@@ -1,0 +1,48 @@
+{
+  "browser": "159.0.8154.113",
+  "node": "v26.13.1",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "fourPersonLimit": true,
+      "replacement": true,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "fourPersonLimit": true,
+      "replacement": true,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "fourPersonLimit": true,
+      "replacement": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "fourPersonLimit": true,
+      "replacement": true,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "fourPersonLimit": true,
+      "replacement": true,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "fourPersonLimit": true,
+      "replacement": true,
+      "errors": []
+    }
+  ]
+}

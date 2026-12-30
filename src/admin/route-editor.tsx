@@ -258,7 +258,7 @@ export function RouteEditor({ form, dataset, related, saved, confirmed, publishe
     {exportError && <p role="alert" className="admin-field-error">{exportError}</p>}
     </EditorSection>
     </EditorSections>
-    <AdminComparisonPreview working={() => assembleRoute(dataset, form)} confirmed={confirmed} published={published}
+    <AdminComparisonPreview working={() => assembleRoute(dataset, form)} confirmed={confirmed} published={published} dirty={dirty}
       initialIds={[route.personId]} />
     <div className="admin-actions admin-primary-actions">
       <button type="button" className="admin-button admin-primary" disabled={disabled} onClick={onStage}>إضافة المسار إلى مراجعة التغييرات</button>

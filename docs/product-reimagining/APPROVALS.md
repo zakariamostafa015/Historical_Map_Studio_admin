@@ -80,6 +80,22 @@ Before PR handoff capture the implemented app again. Compare actual before/after
 | 30 December 2026 | UX-06 follow-up · full family tree, selection and deep ancestry comparison | Owner explicitly prioritized implementing the behavior on the current renderer, followed by a redesigned experience. Approval of the revised visuals is pending. | [Behavior and revised design](ux-06/OVERVIEW_REVIEW.md) |
 | 30 December 2026 | UX-06 revised full-tree visualization · full forest, comparison results rail, phone layout and automatic fit | Owner explicitly approved implementation and requested the whole tree fit on screen by default. | [Approved overview concept](ux-06/overview-design.html) · [Visual scope](ux-06/OVERVIEW_REVIEW.md) |
 
+### 30 December follow-up
+
+| Owner direction | Recorded scope |
+| --- | --- |
+| Review the agreed UX-03 designs and correct the implementation | Restore the relevant approved Green 0.1 Home, search and guided-path details and Mini Genealogy styling. Use the later Green Atlas 0.1 decision for shared Atlas controls. [Original UX-03 review](ux-03/VISUAL_REVIEW.md) · [Later Atlas decision](ux-04/VISUAL_REVIEW.md) |
+| Show each phase with real project data | Update the active plan and demonstrate the correction with linked existing historical records in the cumulative local review catalog. Review and release decisions retain their separate scopes. [Data delivery](DEMO_DATA_CATALOG.md#data-delivery-in-every-phase) |
+| Start the next phase with Antigravity Gemini Helium | The owner requested UX-07 entry and named the model. Advisory preparation and source inventory are recorded. UX-06 still needs explicit acceptance before tracked UX-07 work opens. [Progress](PROGRESS.md) |
+
+### UX-07 scope and review record
+
+| Date | Decision | Owner status |
+| --- | --- | --- |
+| 30 December 2026 | UX-06 acceptance and UX-07 entry | Owner explicitly accepted UX-06 and authorized UX-07. PR URL unavailable. The owner requested Antigravity Gemini Helium and sourced additions to the cumulative local historical catalog. |
+| 30 December 2026 | UX-07 visual, contract and release decisions | The current authorization covers the baseline, research, local historical additions and visual proposal. The UX-07 visual implementation decision and both release decisions are pending. |
+| 30 December 2026 | Green Comparison 0.1 · visitor roster, events and kinship, Studio contributor preview | Owner explicitly approved this visual scope. The existing dataset and API contracts apply. Sandbox and live release require separate decisions. [Proposal and scope](ux-07/VISUAL_REVIEW.md) |
+
 ## Versioned JSON and API decisions
 
 First try an existing field or a derived projection. If information must persist, be shared between clients or survive a round trip and existing types lose meaning, submit an owner decision record before changing a schema, serializer, client, writer or public API. Keep dataset and API versions independent. Record “no change” with a reason when the current boundary suffices.

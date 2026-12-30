@@ -1,6 +1,6 @@
 # UX-04 · Historical Atlas demonstration catalog
 
-The [v7 demonstration snapshot](data/atlas-demo-v7.json) connects 19 places, 20 events, 11 people, four family claims, four journeys, two regions and one modern photograph. It contains 43 individual locators for historical, geographic, cartographic and image-rights evidence. This is local development content pending editorial review. A citation records what its source says. Spatial precision, dating certainty, and historical interpretation are tracked separately.
+The [v7 demonstration snapshot](data/atlas-demo-v7.json) connects 19 places, 20 events, 11 people, four family claims, four journeys, two regions and one modern photograph. The UX-04 handoff contained 43 individual locators for historical, geographic, cartographic and image-rights evidence. Later additions are recorded below. This is local development content pending editorial review. A citation records what its source says. Spatial precision, dating certainty, and historical interpretation are tracked separately.
 
 ## Recovery and reconciliation
 
@@ -53,3 +53,13 @@ The [research baseline](RESEARCH_BASELINE.md#historical-reference-library) ident
 ## Open research
 
 Review chronology and report variants for Yarmuk, al-Qadisiyyah, Hira, the siege and death of Uthman, and the Kufa founding account. Fustat remains a candidate for the next content pass. Trench and Hudaybiyyah footprint research, the location of early Basra, the Saqifa placement, the landing in Abyssinia, and detailed journey geometry remain open. Ali’s annal uses 40 AH. The 661 CE endpoint serves as presentation context, with the original source date preserved. Expand licensed location imagery and phase assignments as additional assets are reviewed. [Coverage and future phase assignments](../DEMO_DATA_CATALOG.md#ux-04-t01-coverage-and-delivery)
+
+## UX-03 fidelity follow-up
+
+30 December 2026. The historical development catalog now projects the approved four-step Hira-to-Medina lineup. The `revelation` step points at the existing `event-first-revelation` record, and `khadija` points at the existing `khadija-bint-khuwaylid` record. Both use `sira-hira`, the checked Ibn Hishām locator. The `thawr` and `hijrah` steps retain their IDs, targets and evidence. The path uses a route symbol. The missing Hira geometry and journey gaps remain as recorded in the historical records.
+
+Only the `atlas-home` curation changed, from record revision 1 to 2. The prior demo SHA-256 in the recovery table is the baseline. The updated file is `eba1950b9880115150705b79d6f5a17b05ece4cbb39f8f802f074bc23ca317e1`. For the cumulative historical view, launch the demo with `--biographies` to include the UX-05 profiles. [Local walkthrough and evidence](../../evidence/product-reimagining/UX-03/fidelity/INDEX.md)
+
+## UX-07 comparison additions
+
+The local historical catalog now includes two source-linked roles for ʿAlī and al-Ḥasan at the existing siege of ʿUthmān, bringing it to 45 citations and 28 participant links. The two new citations reuse the existing al-Ṭabarī edition. The 35 AH date and its approximate precision remain on the existing event. The catalog keeps both roles in draft status. [Pages, stable IDs, fingerprint and local review](../ux-07/RESEARCH_BASELINE.md)

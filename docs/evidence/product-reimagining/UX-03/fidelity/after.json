@@ -1,0 +1,59 @@
+{
+  "browser": "159.0.8154.113",
+  "node": "v26.13.1",
+  "mode": "after",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "revision": 0,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mobile": false,
+      "revision": 0,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "mobile": true,
+      "revision": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "revision": 0,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "mobile": true,
+      "revision": 0,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "mobile": true,
+      "revision": 0,
+      "errors": []
+    }
+  ],
+  "dataset": {
+    "people": 11,
+    "events": 20,
+    "curationSteps": [
+      "revelation",
+      "khadija",
+      "thawr",
+      "hijrah"
+    ]
+  }
+}

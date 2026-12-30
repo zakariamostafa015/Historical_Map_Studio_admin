@@ -111,3 +111,23 @@ test("three-person nearest ancestry retains all ties and excludes disputed edges
   assert.deepEqual(projectComparison(fixture, selected, period), result);
   assert.deepEqual(projectComparison(fixture, [third, "qa-absent"], period).ancestry, []);
 });
+
+test("direct relations retain evidence and event sites do not become personal places", () => {
+  const fixture = comparisonFixture();
+  const rows = fixture.collections;
+  const claims = rows["relationship-claims"]!;
+  claims.push({ ...meta, ...historical, id: "qa-spouses", kind: "spouse",
+    fromPersonId: first, toPersonId: second, citationIds: [citationIds[0]] });
+  claims.push({ ...meta, ...historical, id: "qa-missing-claim", kind: "spouse",
+    fromPersonId: elder, toPersonId: first, citationIds: ["qa-missing-citation"] });
+  rows["event-locations"].push({ ...meta, ...historical, id: "qa-event-site",
+    eventId: "qa-event", locationId: rows.locations[0].id, role: "site", citationIds: [citationIds[0]] });
+  const pair = projectComparison(fixture, [second, first], period);
+  assert.deepEqual(pair.direct.map(claim => claim.id), ["qa-spouses"]);
+  assert.deepEqual(pair.events[0].sites.map(site => site.association.id), ["qa-event-site"]);
+  assert.deepEqual(pair.places.map(place => place.record.id), ["qa-site"]);
+  const childAndAncestor = projectComparison(fixture, [elder, first], period);
+  assert.deepEqual(childAndAncestor.direct.map(claim => claim.id), [`${elder}-${first}`]);
+  assert.deepEqual(childAndAncestor.ancestry.map(row => row.id), [elder]);
+  assert.deepEqual(childAndAncestor.sharedAncestors, []);
+});

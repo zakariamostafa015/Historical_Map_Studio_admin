@@ -236,7 +236,7 @@ export function WorkbenchEditor({ edit, dataset, base, published, state, onEdit,
         row.toEventId === draft.record.id ? [row.fromEventId] : row.fromEventId === draft.record.id ? [row.toEventId] : [])]}
       working={() => projectWorkbenchDraft(dataset, draft)} confirmed={state.confirmed} published={state.published} />}
     {(draft.collection === "characters" || draft.collection === "events") &&
-      <AdminComparisonPreview working={() => projectWorkbenchDraft(dataset, draft)} confirmed={state.confirmed} published={state.published}
+      <AdminComparisonPreview working={() => projectWorkbenchDraft(dataset, draft)} confirmed={state.confirmed} published={state.published} dirty={edit.dirty || state.dirty}
         initialIds={draft.collection === "characters" ? [draft.record.id] : draft.participants.map(role => role.personId)} />}
     {id && !replacement && !copyRequired && <details className="admin-change" onToggle={event => setDeleting(event.currentTarget.open)}>
       <summary>حذف السجل</summary>

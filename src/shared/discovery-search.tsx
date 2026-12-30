@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import { useDeferredValue, useMemo, useRef, type MouseEvent, type ReactNode, type Ref } from "react";
 import { buildDiscoveryIndex, discoveryKinds, discoveryPeriods, discoveryQueryLimit, initialDiscoverySearch, searchDiscovery,
   type DiscoveryIndex, type DiscoveryResult, type DiscoverySearchState, type DiscoverySource } from "../domain/discovery";
@@ -10,9 +11,9 @@ const labels = { character: "شخصية", event: "حدث", place: "موقع", re
 const pageSize = initialDiscoverySearch.limit;
 
 export function DiscoverySearch({ source, search, onSearch, year, onChoose, canChoose, evidence, input, preparedIndex,
-  label = "البحث في السجلات التاريخية" }: {
+  label = "البحث في السجلات التاريخية", placeholder }: {
   source: DiscoverySource; search: DiscoverySearchState; onSearch: (value: DiscoverySearchState) => void;
-  year?: HistoricalYear; label?: string; input?: Ref<HTMLInputElement>; preparedIndex?: DiscoveryIndex;
+  year?: HistoricalYear; label?: string; placeholder?: string; input?: Ref<HTMLInputElement>; preparedIndex?: DiscoveryIndex;
   onChoose: (result: DiscoveryResult, event: MouseEvent<HTMLButtonElement>) => void;
   canChoose?: (result: DiscoveryResult) => boolean;
   evidence?: (result: DiscoveryResult) => ReactNode;
@@ -43,10 +44,18 @@ export function DiscoverySearch({ source, search, onSearch, year, onChoose, canC
       else (buttons[current + (event.key === "ArrowDown" ? 1 : -1)] ?? field).focus();
     }
   }}>
-    <label>{label}
-      <input type="search" dir="auto" value={query} maxLength={discoveryQueryLimit} data-discovery-focus="search" ref={input}
-        onChange={event => onSearch({ ...search, query: event.target.value, limit: pageSize })} />
-    </label>
+    <div className="studio-discovery-query">
+      <label>{label}
+        <input type="search" dir="auto" placeholder={placeholder} value={query} maxLength={discoveryQueryLimit}
+          data-discovery-focus="search" ref={input}
+          onChange={event => onSearch({ ...search, query: event.target.value, limit: pageSize })} />
+      </label>
+      {placeholder && query && <button type="button" className="map-action studio-button-icon" aria-label="مسح البحث"
+        onClick={() => {
+          onSearch({ ...search, query: "", limit: pageSize });
+          searchRoot.current?.querySelector<HTMLInputElement>("input[type=search]")?.focus();
+        }}><X aria-hidden="true" /></button>}
+    </div>
     <div className="studio-discovery-filters">
       <label>نوع السجل
         <select value={kind ?? ""} data-discovery-focus="kind" onChange={event => onSearch({ ...search, limit: pageSize,

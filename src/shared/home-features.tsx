@@ -1,4 +1,4 @@
-import { BookOpen, Calendar, Compass, Flag, MapPin, Mountain, Route, User, Users } from "lucide-react";
+import { ArrowLeft, BookOpen, Calendar, Compass, Flag, MapPin, Mountain, Route, User, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { FeaturedHomeItem, HomeArtwork } from "../domain/home-curation";
 import type { StudioDataset } from "../domain/studio-data";
@@ -40,17 +40,20 @@ export function HomeVisual({ artwork, allowImages }: { artwork: HomeArtwork; all
   </figure>;
 }
 
-export function HomeFeatures({ items, dataset, allowImages, onChoose }: {
-  items: FeaturedHomeItem[]; dataset: StudioDataset; allowImages: boolean | ReadonlySet<string>; onChoose: (item: FeaturedHomeItem) => void;
+export function HomeFeatures({ items, dataset, allowImages, onChoose, emphasizeFirst = false }: {
+  items: FeaturedHomeItem[]; dataset: StudioDataset; allowImages: boolean | ReadonlySet<string>;
+  onChoose: (item: FeaturedHomeItem) => void; emphasizeFirst?: boolean;
 }) {
   if (!items.length) return null;
-  return <ul className="home-features" aria-label="مختارات الأطلس">{items.map(item => <li className="atlas-home-feature" key={item.id}>
+  return <ul className="home-features" aria-label="مختارات الأطلس">{items.map((item, index) => <li className="atlas-home-feature"
+    data-lead={emphasizeFirst && index === 0 || undefined} key={item.id}>
     <HomeVisual artwork={item.artwork} allowImages={typeof allowImages === "boolean" ? allowImages :
       !!item.artwork.media && allowImages.has(item.artwork.media.url)} />
+    {item.kind === "path" && <p className="home-feature-context">مسار اكتشاف · {item.steps.length.toLocaleString("ar-EG")} خطوات</p>}
     <h3><bdi>{item.title}</bdi></h3>
     {item.description && <p dir="auto">{item.description}</p>}
     <button type="button" className="map-action" data-discovery-focus={`home-item:${item.id}`}
-      onClick={() => onChoose(item)}>{item.kind === "path" ? "ابدأ الاستكشاف" : "افتح السجل"}<span className="sr-only"> {item.title}</span></button>
+      onClick={() => onChoose(item)}><ArrowLeft aria-hidden="true" />{item.kind === "path" ? "ابدأ الاستكشاف" : "افتح السجل"}<span className="sr-only"> {item.title}</span></button>
     {item.citationIds.length > 0 && <details className="map-history-claims">
       <summary>الاستشهادات</summary><HistoricalEvidence ids={item.citationIds} dataset={dataset} exact />
     </details>}

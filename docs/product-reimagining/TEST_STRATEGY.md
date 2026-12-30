@@ -24,6 +24,7 @@ Use the [private draft procedure](DEMO_DATA_CATALOG.md) for demo tests. For prod
 3. Compare the [reference](DESIGN_REFERENCE_INDEX.md) and approved proposal version with each pair. Note hierarchy, typography, Arabic wrapping, density, color, imagery, credit visibility, tap targets and differences in behavior. Record the design decision, observable defect, severity and retest. Fix visual issues in authorized implementation scope and recapture. Baseline defects stay in the register for owner disposition.
 4. Demonstrate the visitor and matching editor tasks from the phase brief. Save a reproducible script with expected and actual outcomes, a trace or recording where safe, and a step-by-step owner walkthrough. Include an intentional failure and recovery. A screenshot alone cannot prove touch usability, motion continuity or persistence.
 5. Store approved, sanitized evidence under `docs/evidence/product-reimagining/UX-NN/`. Use `<check>-<surface>-<state>-<width>x<height>-<before|after>.png`. Index each file by route, browser, dataset, motion and reference page. Keep personal details and private drafts out of shareable captures. Record restricted traces privately.
+6. Run the owner walkthrough against the [designated historical development dataset](DEMO_DATA_CATALOG.md#data-delivery-in-every-phase). Record stable IDs, the exact launch command and matching Studio records. Verify the phase’s additions or links through the real app and identify any research holds.
 
 ## 3 · Functional and quality checks
 

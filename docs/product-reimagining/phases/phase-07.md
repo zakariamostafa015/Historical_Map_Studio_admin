@@ -8,11 +8,23 @@ Explain similarities and differences without duplicating historical data.
 
 ## Controls for this phase
 
-**Skills.** Read and apply `ui-design-system`, `admin-ux`, `ux-testing`, `public-explorer-ux`, `historical-research-and-citations`, `historical-media-iconography`, `historical-domain-modeling`, `genealogy-modeling`, `editorial-integrity`, `integration-testing` using the [project skill index](../SKILLS.md). Log the task, decision or evidence each informed. Record frontend design and testing tools actually used, versions, commands or artifact links and limitations. If none, state why. No tools have run for this phase.
+**Skills.** Read and apply `ui-design-system`, `admin-ux`, `ux-testing`, `public-explorer-ux`, `historical-research-and-citations`, `historical-media-iconography`, `historical-domain-modeling`, `genealogy-modeling`, `editorial-integrity`, `integration-testing` using the [project skill index](../SKILLS.md). Log the task, decision or evidence each informed. Record frontend design and testing tools actually used, versions, commands or artifact links and limitations. [T01 record](../PROGRESS.md#ux-07--30-december-2026)
 
 **Visual approval.** Two and four people, missing evidence, shared ancestor path and contributing-record correction. At T01 flag every new or materially changed visitor and Admin screen. Submit realistic desktop and mobile proposals with key interaction states and obtain explicit owner approval of the version [before substantial implementation](../APPROVALS.md). Keep the design decision separate from final V03 comparisons. Record the reason for any nonvisual scope.
 
 **Contract review.** Keep comparison derived. Assess changes only at a contributing source. Exercise [adapter cases](../FRONTEND_ARCHITECTURE.md) AC01, AC03, AC06, AC07, AC10. Repeat affected cases on both adapters when implemented.
+
+### Historical data walkthrough
+
+Use the cumulative [Atlas development catalog](../ux-04/CATALOG.md) with the [UX-05 biography additions](../ux-05/HANDOFF.md#data-and-recovery). The owner accepted UX-06 and authorized UX-07 and local historical research on 30 December 2026. [Decision](../APPROVALS.md#ux-07-scope-and-review-record)
+
+| Historical scenario | Existing stable records and checks |
+| --- | --- |
+| Hijrah and a four-person roster | Start with `prophet-muhammad` and `abu-bakr-al-siddiq`. Check the shared Hijrah event, independent journey IDs and recorded undrawn legs. Add `asma-bint-abi-bakr` and `ali-ibn-abi-talib`, then follow the linked Abu Bakr–Asmāʾ claim and try a fifth person. |
+| Shared event and missing geometry | Compare `abu-bakr-al-siddiq`, `umar-ibn-al-khattab` and `saad-ibn-ubada` at `event-saqifa`. Test the alias عتيق and confirm the gathering remains searchable without a pin. In Studio, trace one derived role to its contributor and compare the same roster across working, saved and published scope. |
+| Uthman and partial evidence | Use `uthman-ibn-affan` and `ruqayya-bint-muhammad` for the cited Abyssinia event, spouse claim and stops-only journeys. Compare Uthman, Ali and Hasan at the existing siege through two new [cited contributor links](../ux-07/RESEARCH_BASELINE.md#claims-read-in-context). Further dated place associations remain open research. |
+
+Capture the existing two- and four-person views and corresponding Studio previews when T01 opens. Use those cases to assess persistent phone roster names, replacement and links back to contributors. Demonstrate tied closest ancestors and bad inputs in technical fixtures. Record which historical data reached the real app under the [phase data requirement](../DEMO_DATA_CATALOG.md#data-delivery-in-every-phase).
 
 ## Reviewable tasks
 

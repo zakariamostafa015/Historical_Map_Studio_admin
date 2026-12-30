@@ -143,7 +143,7 @@ function Preview({ items, dataset, media }: { items: FeaturedHomeItem[]; dataset
   const step = item?.kind === "path" ? item.steps[choice?.step ?? 0] : undefined;
   return <div className="admin-stack">
     {!items.length && <p>تظهر واجهة البحث والأطلس دون مختارات في هذه النسخة.</p>}
-    <HomeFeatures items={items} dataset={dataset} allowImages={media} onChoose={row => setChoice({ id: row.id, step: 0 })} />
+    <HomeFeatures items={items} dataset={dataset} allowImages={media} emphasizeFirst onChoose={row => setChoice({ id: row.id, step: 0 })} />
     {item && <section className="admin-stack" aria-label="معاينة المختار">
       <h4>{step?.title ?? item.title}</h4>
       {step && <><PreviewArtwork artwork={step.artwork} allowImages={!!step.artwork.media && media.has(step.artwork.media.url)} />

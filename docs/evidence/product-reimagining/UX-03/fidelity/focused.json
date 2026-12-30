@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "directGuide": true,
+    "secondaryPlacementFocusReturn": true,
+    "miniLineageNodes": 2
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "directGuide": true,
+    "secondaryPlacementFocusReturn": true,
+    "miniLineageNodes": 2
+  }
+]

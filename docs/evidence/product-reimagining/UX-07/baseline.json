@@ -1,0 +1,64 @@
+{
+  "browser": "159.0.8154.113",
+  "node": "v26.13.1",
+  "widths": [
+    {
+      "width": 1440,
+      "height": 900,
+      "rosterLimit": 4,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "rosterLimit": 4,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "rosterLimit": 4,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "rosterLimit": 4,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "rosterLimit": 4,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "rosterLimit": 4,
+      "errors": []
+    }
+  ],
+  "updatedScopes": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scopes": [
+        "working",
+        "saved",
+        "published"
+      ],
+      "revision": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scopes": [
+        "working",
+        "saved",
+        "published"
+      ],
+      "revision": 0
+    }
+  ]
+}

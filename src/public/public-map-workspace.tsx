@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Calendar, Compass, Layers, Map as MapIcon, Route, Search, UserRound, Users, X } from "lucide-react";
+import { BookOpen, Calendar, ChevronDown, Compass, Layers, Route, Search, UserRound, Users, X } from "lucide-react";
 
 import { Activity, lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { rasterByMode } from "../domain/appearance";
@@ -321,9 +321,11 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     const opener = document.activeElement instanceof HTMLElement && stage.current?.contains(document.activeElement) ? document.activeElement : null;
     const attribute = focusAttributes.find(name => opener?.hasAttribute(name));
     const selector = attribute && opener ? `[${attribute}="${CSS.escape(opener.getAttribute(attribute) ?? "")}"]` : undefined;
+    const more = stage.current?.querySelector<HTMLDetailsElement>(".atlas-home-more");
     return { history, scope, panel, selectedId, placePeek, regionId, regionChoices, linkedRegion, periodDetail, unavailable, citation, resultsOnly,
       rosterIds, anchor, calendarChoice, modeChoice, era, facets, discoverySearch, charactersWithoutMap, opener, selector, revision: publication?.revision,
       camera: cameraView.current, guidePosition, guideId,
+      moreOpen: more?.open, homeScroll: more?.parentElement?.scrollTop,
       miniOpen: Array.from(stage.current?.querySelectorAll<HTMLDetailsElement>("[data-mini-genealogy][open]") ?? [])
         .filter(element => element.getClientRects().length).map(element => element.dataset.miniGenealogy),
       resultsScroll: directory.current?.scrollTop, detailsScroll: detailScroll.current?.scrollTop };
@@ -361,6 +363,11 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     if (previous.panel === "discovery") setDiscoveryUsed(true);
     if (previous.revision !== publication?.revision) resolveAtlasLink(window.location.hash);
     requestAnimationFrame(() => {
+      const more = stage.current?.querySelector<HTMLDetailsElement>(".atlas-home-more");
+      if (more && previous.panel === "home") {
+        more.open = previous.moreOpen ?? false;
+        if (more.parentElement) more.parentElement.scrollTop = previous.homeScroll ?? 0;
+      }
       for (const disclosure of stage.current?.querySelectorAll<HTMLDetailsElement>("[data-mini-genealogy]") ?? []) {
         if (disclosure.getClientRects().length) disclosure.open = previous.miniOpen.includes(disclosure.dataset.miniGenealogy);
       }
@@ -875,6 +882,13 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
       return;
     }
     if (address.back()) return;
+    if (historySelection?.comparison) {
+      setHistory([]);
+      address.replace("#atlas");
+      setPanel(undefined);
+      returnTo(mapCanvas());
+      return;
+    }
     setHistory([]);
     address.replace("");
     if (restoreHistoryDetail(historySelection && historyReturns.current.get(historySelection))) return;
@@ -1002,6 +1016,13 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     });
   }
 
+  const guideSteps = guide && <div className="atlas-guide-steps" role="group" aria-label="خطوات المسار">
+    {guide.steps.map((step, index) => <button key={step.id} type="button" className="map-action"
+      aria-current={index === guidePosition ? "step" : undefined}
+      aria-label={`${(index + 1).toLocaleString("ar-EG")} · ${step.title}`}
+      onClick={() => { if (index !== guidePosition) advanceGuide(index); }}>{(index + 1).toLocaleString("ar-EG")}</button>)}
+  </div>;
+
   const toolbar = <div className="atlas-toolbar">
     <div className="atlas-title"><h1 id="map-title">{atlas?.title.ar ?? "الأطلس التاريخي"}</h1>
       {atlas && <p className="map-location-alt" dir="ltr" lang="en">{atlas.title.en}</p>}
@@ -1019,11 +1040,16 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
         aria-label="البحث في الأطلس"
         aria-expanded={panel === "discovery"} aria-controls={panel === "discovery" ? panelId : undefined}
         onClick={event => {
+          if (panel === "home") {
+            panelOrigin.current = event.currentTarget;
+            findFromHome();
+            return;
+          }
           if (!browsingDetails) { togglePanel("discovery", event); return; }
           if (panel !== "discovery") togglePanel("discovery", event);
           switchDiscoveryPane(true);
         }}>
-        <Search aria-hidden="true" /><span>البحث في الأطلس</span>
+        <Search aria-hidden="true" /><span>شخصية، مكان، حدث…</span>
       </button>
       <button type="button" className="map-action atlas-period" disabled={!dataset}
         aria-label={"الخط الزمني والأقاليم · " + ([activePeriod?.label, eraName, year && timelineYearText(year)].filter(Boolean).join(" · ") || "عرض بلا تاريخ")}
@@ -1054,6 +1080,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
     const inChoices = scope === "locations" && !!locationChoices;
     const details = browsingDetails || (scope === "regions" && !!regionChoices) || inChoices;
     const peek = panel === "discovery" && !!selected && !selectedRegion && !citation && !resultsOnly && placePeek;
+    const comparisonOpen = panel === "discovery" && historySelection?.comparison && !selected && !selectedRegion && !citation && !resultsOnly;
     return <>
       <div className="atlas-stage" ref={stage}>
         {toolbar}
@@ -1066,9 +1093,10 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           data-home-open={panel === "home" || undefined}
           data-guide-open={panel === "guide" || undefined}
           data-discovery-open={panel === "discovery" || undefined}
+          data-search-open={panel === "discovery" && scope === "locations" && !details || undefined}
           data-family-open={panel === "discovery" && historySelection?.family && !selected && !selectedRegion &&
             !citation && !resultsOnly || undefined}
-          data-comparison-open={panel === "discovery" && historySelection?.comparison && !selected && !selectedRegion || undefined}
+          data-comparison-open={comparisonOpen || undefined}
           data-character-reading={panel === "discovery" && !selected && !selectedRegion && !regionChoices &&
             (historySelection?.collection === "characters" && !historySelection.family && !historySelection.comparison ||
               scope === "characters" && (!historySelection || resultsOnly)) || undefined}
@@ -1077,13 +1105,15 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           <header className="atlas-panel-header">
             {peek && selected && <LocationSymbol category={selected.featureType} />}
             <div className="atlas-panel-title">
+              {panel === "guide" && guide && <small>{guide.title} · ترتيب الاستكشاف</small>}
               <h2 id={panelId + "-title"} ref={panelHeading} tabIndex={-1}>{peek ? selectedHistoricalName?.name.ar :
                 panel === "guide" ? guideStep?.title : panel && panelTitles[panel]}</h2>
               {peek && selected && <small>{categoryName(selected.featureType)} · {selected.geometry ?
                 `دقة الموضع: ${locationAccuracy[selected.accuracy]}` : "بلا إحداثيات تاريخية"}</small>}
             </div>
-            <button className="map-action studio-button-icon" type="button" onClick={peek ? close : closePanel} aria-label="إغلاق اللوحة" title="إغلاق اللوحة">
-              <X aria-hidden="true" />
+            <button className="map-action studio-button-icon" type="button" onClick={peek ? close : panel === "home" ? showOnMap : closePanel}
+              aria-label="إغلاق اللوحة" title="إغلاق اللوحة">
+              {panel === "home" ? <ChevronDown aria-hidden="true" /> : <X aria-hidden="true" />}
             </button>
           </header>
           {peek && selected && <div className="atlas-peek-actions">
@@ -1097,26 +1127,24 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           </div>}
           {panel === "home" && <div className="atlas-panel-scroll atlas-home">
             <p>تتبّع صلات الأشخاص والأماكن والأحداث وافتح شواهدها.</p>
-            {dataset?.schemaVersion === 7 && <HomeFeatures items={featured} dataset={dataset}
-              allowImages={publication?.offline !== true} onChoose={chooseFeatured} />}
+            {dataset?.schemaVersion === 7 && featured.length > 0 && <HomeFeatures items={featured.slice(0, 1)} dataset={dataset}
+              allowImages={publication?.offline !== true} emphasizeFirst onChoose={chooseFeatured} />}
             {derivedGuide && <div className="atlas-home-feature">
               <BookOpen aria-hidden="true" />
               <p>مسار من سجلات الأطلس</p><h3>{derivedGuide.title}</h3>
               <button type="button" className="map-action" data-discovery-focus="start-guide" onClick={() => openGuide(derivedGuide)}>ابدأ الاستكشاف</button>
             </div>}
-            <div className="atlas-home-actions atlas-home-entry">
-              <button type="button" className="map-action studio-button-primary" onClick={() => findFromHome()}>
-                <Search aria-hidden="true" /> ابحث في الأطلس</button>
-              <button type="button" className="map-action" onClick={() => {
-                address.visit("#atlas", true); closePanel();
-              }}><MapIcon aria-hidden="true" /> استكشف الخريطة</button>
-            </div>
             <div className="atlas-home-discover">
               <button type="button" className="map-action" onClick={() => findFromHome("character")}><UserRound aria-hidden="true" /> الشخصيات</button>
               <button type="button" className="map-action" onClick={() => findFromHome("event")}><Calendar aria-hidden="true" /> الأحداث</button>
               <button type="button" className="map-action" onClick={() => findFromHome("journey")}><Route aria-hidden="true" /> الرحلات</button>
               <button type="button" className="map-action" onClick={() => findFromHome("family")}><Users aria-hidden="true" /> الأنساب</button>
             </div>
+            {dataset?.schemaVersion === 7 && featured.length > 1 && <details className="atlas-home-more">
+              <summary>مختارات أخرى</summary>
+              <HomeFeatures items={featured.slice(1)} dataset={dataset}
+                allowImages={publication?.offline !== true} onChoose={chooseFeatured} />
+            </details>}
             {continuation && <div className="atlas-home-actions">
               <button type="button" className="map-action" onClick={resumeAtlas}>تابع الاستكشاف</button>
               <button type="button" className="map-action" onClick={forgetAtlas}>انسَ التقدّم</button>
@@ -1124,21 +1152,25 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
             {continuationNotice && <p role="status">{continuationNotice}</p>}
           </div>}
           {panel === "guide" && guide && guideStep && <div className="atlas-panel-scroll atlas-home">
-            {"artwork" in guideStep && <HomeVisual artwork={guideStep.artwork} allowImages={publication?.offline !== true} />}
-            <p>ترتيب الاستكشاف · الخطوة <bdi>{guidePosition + 1} / {guide.steps.length}</bdi></p>
-            {guideStep.description && <p>{guideStep.description}</p>}
-            {guidePlace && <p className="map-location-alt">المكان المرتبط: <bdi>{guidePlace.name.ar}</bdi></p>}
+            {guideSteps}
+            <div className="atlas-guide-intro">
+              {"artwork" in guideStep && <HomeVisual artwork={guideStep.artwork} allowImages={publication?.offline !== true} />}
+              {guideStep.description && <p>{guideStep.description}</p>}
+            </div>
+            {guidePlace && <p className="atlas-guide-place">
+              {guidePlace.geometry ? "المكان المرتبط: " : "بلا موضع تاريخي مرسوم: "}<bdi>{guidePlace.name.ar}</bdi>
+            </p>}
             {guideStep.target.kind === "journey" && <p>تُعرض الرحلة وفق سجلها. ترتيب خطوات الاستكشاف لا يصف مسار السفر.
               {guideRoute?.interpretation === "illustrative" && " يتضمن السجل عرضًا توضيحيًا للرحلة."}</p>}
-            <details><summary>الشواهد والمصادر</summary>
-              {dataset && <HistoricalEvidence ids={guideStep.citationIds} dataset={dataset} exact />}
-            </details>
             <div className="atlas-home-actions">
               <button type="button" className="map-action" data-discovery-focus="guide-record"
                 onClick={openGuideRecord}>افتح السجل</button>
+              <details className="atlas-guide-evidence"><summary className="map-action">الشواهد والمصادر</summary>
+                {dataset && <HistoricalEvidence ids={guideStep.citationIds} dataset={dataset} exact />}
+              </details>
               {guideYear !== undefined && <button type="button" className="map-action" onClick={openGuidedPlayback}>افتح عرض الرحلة في الأطلس</button>}
             </div>
-            <div className="atlas-home-actions">
+            <div className="atlas-home-actions atlas-guide-navigation">
               {guidePosition > 0 && <button type="button" className="map-action" onClick={() => advanceGuide(guidePosition - 1)}>الخطوة السابقة</button>}
               {guidePosition < guide.steps.length - 1 && <button type="button" className="map-action studio-button-primary"
                 onClick={() => advanceGuide(guidePosition + 1)}>الخطوة التالية</button>}
@@ -1163,7 +1195,8 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
               {publication && scope !== "characters" && <Suspense fallback={detailsLoading}>
                 <DiscoverySearch source={{ dataset: publication.dataset, revision: publication.revision, scope: "published" }}
                   preparedIndex={detailsIndex || undefined}
-                  search={discoverySearch} onSearch={setDiscoverySearch} input={mountDiscoveryInput} year={year} onChoose={chooseDiscovery} />
+                  search={discoverySearch} onSearch={setDiscoverySearch} input={mountDiscoveryInput} year={year} onChoose={chooseDiscovery}
+                  placeholder="شخصية، مكان، حدث…" />
               </Suspense>}
               <div className="atlas-scopes" role="group" aria-label="نوع السجل">
               {(Object.keys(scopes) as DiscoveryScope[]).map(name => <button key={name} type="button" className="map-action"
@@ -1260,7 +1293,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
                 onCompare={openComparison} eventYearLabel={eventYear && timelineYearText(eventYear)}
                 onEventYear={goToEventYear}
                 comparison={comparisonIndex >= 0 && publication ? { ids: rosterIds, period: comparisonPeriod,
-                  revision: publication.revision, onChange: updateRoster, onNavigate: openComparisonRecord } : undefined}
+                  revision: publication.revision, offline: publication.offline, onChange: updateRoster, onNavigate: openComparisonRecord } : undefined}
                 familyId={familyId} navigation={navigation} /></Suspense></div>}
               </div>
               </HistoricalEvidenceScope>
@@ -1338,7 +1371,7 @@ export function PublicMapWorkspace({ reader, localDemoOrigin }: { reader: Publis
           </Activity>}
         </section>
       </div>
-      <footer className="atlas-dock" hidden={panel === "home" || panel === "guide"}>
+      <footer className="atlas-dock" hidden={panel === "home" || panel === "guide" || comparisonOpen}>
         {playback && <JourneyControls playback={playback} {...journeyProps} activePanel={panel} panelId={panelId}
           onOptions={event => togglePanel("journey", event)} onStory={event => togglePanel("story", event)} />}
         {!year && <p className="atlas-context">قد تمثّل الحدود المعروضة فترات مختلفة.</p>}

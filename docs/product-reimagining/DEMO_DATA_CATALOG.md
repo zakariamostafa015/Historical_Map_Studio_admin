@@ -2,6 +2,14 @@
 
 **Coverage target.** Develop a substantial linked catalog across the six owner-selected periods, approximately 610–661 CE. The following are research assignments. Dates identify research windows, not normalized dates for individual records. No entries, citations or releases were created by this package.
 
+## Data delivery in every phase
+
+The owner requires a walkthrough with the project's historical data at each phase. Use the cumulative Studio development catalog as the review baseline and identify the exact dataset, adapter and records for each task. At T01, name the existing records and any additions, corrections or links needed to exercise the phase. If a phase introduces no historical fields or claims, use representative existing records and record what the phase now demonstrates with them.
+
+Deliver in-scope data through the existing typed contract in the designated local review dataset. Preserve stable IDs, source dates, exact locators, rights and missing geometry. Use the owning Studio editor and scoped preview to demonstrate private corrections and review. Keep synthetic edge cases in technical tests. Record unsupported or unreviewed additions as research gaps. A prototype, screenshot fixture or automated test alone does not satisfy this requirement.
+
+For the handoff, include the local launch command, stable visitor links, matching Studio records, additions and held items, dataset validation result and desktop and phone captures from the running app. Reuse the same designated catalog in the following phase. The existing permissions for private review, sandbox release and live publication apply independently.
+
 | Period | Linked research and interface focus | Required demonstration |
 | --- | --- | --- |
 | First revelation and early Meccan years | Names, biographies, relatives, early events and uncertain sites | Find by alias, read a passage, inspect a family claim and distinguish an approximate site |

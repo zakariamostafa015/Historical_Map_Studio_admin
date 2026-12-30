@@ -1,0 +1,14 @@
+{
+  "browser": "159.0.8154.113",
+  "node": "v26.13.1",
+  "schema": 1,
+  "revision": 0,
+  "writable": false,
+  "snapshotRetry": true,
+  "navigation": [
+    "header",
+    "profile",
+    "family"
+  ],
+  "warmOfflineReopen": true
+}
