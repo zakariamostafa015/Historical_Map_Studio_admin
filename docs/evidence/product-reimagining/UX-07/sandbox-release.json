@@ -1,0 +1,77 @@
+{
+  "adapter": "isolated v7 JSON workspace (disposable temporary store, in-process, no listener or network)",
+  "fixture": "docs/product-reimagining/ux-04/data/atlas-demo-v7.json",
+  "fixtureSha256": "29ff8b9c0c054fcdc5200a74fe83f4587de2af6623af28cb816cad36f2b0162f",
+  "runs": [
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 1,
+      "draftRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 2,
+      "draftRevision": 1
+    },
+    {
+      "operation": "review",
+      "decision": "reject",
+      "workspaceRevision": 3,
+      "draftRevision": 1
+    },
+    {
+      "operation": "edit",
+      "decision": null,
+      "workspaceRevision": 4,
+      "draftRevision": 4
+    },
+    {
+      "operation": "review",
+      "decision": "submit",
+      "workspaceRevision": 5,
+      "draftRevision": 4
+    },
+    {
+      "operation": "review",
+      "decision": "approve",
+      "workspaceRevision": 6,
+      "draftRevision": 4
+    },
+    {
+      "operation": "publish",
+      "decision": null,
+      "workspaceRevision": 7,
+      "draftRevision": 4
+    },
+    {
+      "operation": "rollback-publication",
+      "decision": null,
+      "workspaceRevision": 8,
+      "draftRevision": 4
+    },
+    {
+      "operation": "rollback",
+      "decision": null,
+      "workspaceRevision": 9,
+      "draftRevision": 9
+    }
+  ],
+  "missingEvidenceRejected": true,
+  "staleTargetBlocked": true,
+  "publishBeforeApprovalRefused": "unapproved_publication",
+  "exactReview": {
+    "kind": "upsert",
+    "collection": "event-participants",
+    "id": "ux07-uthman-siege-ali",
+    "revision": 5
+  },
+  "publishedRevision": 7,
+  "publishedDiff": [
+    "event-participants:ux07-uthman-siege-ali"
+  ],
+  "publicationRestoredContentMatches": true,
+  "draftRestoredContentMatches": true,
+  "demoReleaseStillDenied": true
+}

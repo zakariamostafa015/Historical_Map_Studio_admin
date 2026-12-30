@@ -78,7 +78,7 @@ function mountStates(_,render) {
 }
 
 export function renderCurrent(options = {}) {
-  const { view, item, selected } = settings;
+  const { item, selected } = settings;
   main.innerHTML = selected.render(item) + footer();
   selected.mount?.(item, renderCurrent);
   if (options.resetScroll) window.scrollTo(0, 0);

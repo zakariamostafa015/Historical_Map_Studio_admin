@@ -122,7 +122,6 @@ async function genealogy(page,act,row,shot){
   const collapse=page.locator('[data-collapse-person][aria-expanded="true"]').first();
   const branch=await attr(collapse,'data-collapse-person');
   await act(collapse);
-  const toggle=page.locator('[data-collapse-person="'+branch+'"]');
   await page.waitForFunction(key=>document.querySelector('[data-collapse-person="'+key+'"]')?.getAttribute('aria-expanded')==='false',branch);
   row.collapse={branch,nodes:await nodes.count()};
   await act(button(page,'توسيع الكل'));
