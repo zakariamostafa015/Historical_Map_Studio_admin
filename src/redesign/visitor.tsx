@@ -7,36 +7,35 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import { Pause, Play, Users, X } from "lucide-react";
 import {
-  TIME_END, TIME_START, characterColors, easternDigits, palette, segmentState,
+  TIME_END, TIME_START, characterColors, easternDigits, segmentState,
   territoriesAt, timeLabel, travellerPosition,
   type HistEvent, type Place, type VisitorData,
 } from "./model";
 import "./visitor.css";
+import landTheatre from "./land-theatre.json";
 
-const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
-
-type StyleLayer = { id: string; type: string; paint?: Record<string, unknown>; layout?: Record<string, unknown> };
-
-/** Strip modern borders/labels; recolor to luminous sand/turquoise atlas. */
-function visitorStyle(style: { layers?: StyleLayer[]; [k: string]: unknown }) {
-  const layers = (style.layers ?? []).filter(layer => {
-    const id = layer.id.toLowerCase();
-    if (layer.type === "symbol") return false; // all modern names
-    if (id.includes("boundary") || id.includes("admin")) return false; // modern borders
-    if (id.includes("road") || id.includes("rail") || id.includes("building") || id.includes("aeroway")) return false;
-    return true;
-  }).map(layer => {
-    const id = layer.id.toLowerCase();
-    const paint = { ...(layer.paint ?? {}) };
-    if (id.includes("water")) paint["fill-color"] = "#1595a3";
-    else if (layer.type === "background") paint["background-color"] = palette.sand;
-    else if (id.includes("land") || id.includes("earth") || id.includes("sand") || id.includes("park") || id.includes("wood") || id.includes("grass")) {
-      if (paint["fill-color"] !== undefined) paint["fill-color"] = id.includes("park") || id.includes("wood") || id.includes("grass") ? "#b7cf9e" : "#ecd9ae";
-    }
-    return { ...layer, paint };
-  });
-  return { ...style, layers };
-}
+// Never-blank base: local Natural Earth land (public domain, clipped to the
+// theatre, bundled in the JS) + local terrain tiles always render. The
+// OpenFreeMap vector detail (water/landcover only — no boundary, label, road
+// or place layers, so no modern borders/names) is an enhancement on top; if
+// its tiles fail on a device, the local atlas remains fully usable.
+const visitorStyle = {
+  version: 8 as const,
+  sources: {
+    land: { type: "geojson" as const, data: landTheatre as GeoJSON.FeatureCollection },
+    terrain: { type: "raster" as const, tiles: ["/maps/tiles/natural-earth-ii/{z}/{x}/{y}.webp"], tileSize: 256, maxzoom: 6, attribution: "Made with Natural Earth" },
+    ofm: { type: "vector" as const, url: "https://tiles.openfreemap.org/planet", attribution: "© OpenStreetMap contributors" },
+  },
+  layers: [
+    { id: "sea", type: "background" as const, paint: { "background-color": "#1595a3" } },
+    { id: "terrain", type: "raster" as const, source: "terrain", paint: { "raster-opacity": 0.35 } },
+    { id: "land", type: "fill" as const, source: "land", paint: { "fill-color": "#ecd9ae", "fill-opacity": 0.65 } },
+    { id: "ofm-water", type: "fill" as const, source: "ofm", "source-layer": "water", paint: { "fill-color": "#1595a3" } },
+    { id: "ofm-wood", type: "fill" as const, source: "ofm", "source-layer": "landcover", filter: ["in", "class", "wood", "grass"], paint: { "fill-color": "#b7cf9e", "fill-opacity": 0.7 } },
+    { id: "ofm-sand", type: "fill" as const, source: "ofm", "source-layer": "landcover", filter: ["==", "class", "sand"], paint: { "fill-color": "#f2e2b8", "fill-opacity": 0.8 } },
+    { id: "coast", type: "line" as const, source: "land", paint: { "line-color": "#0e7c86", "line-width": 1.4, "line-opacity": 0.8 } },
+  ],
+};
 
 const typeIcon: Record<string, string> = {
   city: "◉", settlement: "◎", battlefield: "⚔", mountain: "▲", cave: "◠", landmark: "◆", region: "◇",
@@ -55,7 +54,6 @@ export function Visitor({ data }: { data: VisitorData }) {
   const [showBorders, setShowBorders] = useState(true);
   const [stopCard, setStopCard] = useState<{ name: string; label: string; index: number; approximate: boolean } | null>(null);
   const [mapReady, setMapReady] = useState(false);
-  const [mapError, setMapError] = useState(false);
   const reducedMotion = useMemo(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
@@ -71,29 +69,16 @@ export function Visitor({ data }: { data: VisitorData }) {
   // Map init: luminous atlas, no modern borders/names.
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
-    let cancelled = false;
-    (async () => {
-      let style: unknown;
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 4000);
-        const response = await fetch(STYLE_URL, { signal: controller.signal });
-        clearTimeout(timer);
-        if (!response.ok) throw new Error(`style ${response.status}`);
-        style = visitorStyle(await response.json());
-      } catch {
-        style = { version: 8, sources: { terrain: { type: "raster", tiles: ["/maps/tiles/natural-earth-ii/{z}/{x}/{y}.webp"], tileSize: 256, maxzoom: 6, attribution: "Made with Natural Earth" } },
-          layers: [{ id: "terrain", type: "raster", source: "terrain" }] };
-      }
-      if (cancelled || !containerRef.current) return;
     maplibregl.setWorkerUrl(`/maps/vendor/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
-      const map = new maplibregl.Map({
-        container: containerRef.current, style: style as maplibregl.StyleSpecification,
-        center: [39.8, 23.6], zoom: 5.4, minZoom: 3.5, maxZoom: 10,
-        maxBounds: [[28, 8], [58, 38]], attributionControl: { compact: true },
-      });
-      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
-      map.on("load", () => {
+    const map = new maplibregl.Map({
+      container: containerRef.current, style: visitorStyle as maplibregl.StyleSpecification,
+      center: [39.8, 23.6], zoom: 5.4, minZoom: 3.5, maxZoom: 10,
+      maxBounds: [[28, 8], [58, 38]], attributionControl: { compact: true },
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+    // style.load fires from the inline local style without waiting on any
+    // external tile service, so markers/borders/paths always appear.
+    map.on("style.load", () => {
         map.addSource("territories", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         map.addLayer({ id: "territories-fill", type: "fill", source: "territories",
           paint: { "fill-color": ["get", "color"], "fill-opacity": 0.16 } });
@@ -108,12 +93,12 @@ export function Visitor({ data }: { data: VisitorData }) {
             "line-width": ["match", ["get", "state"], "current", 3.4, 2.2],
             "line-opacity": ["match", ["get", "state"], "done", 0.35, "future", 0.45, 1],
             "line-dasharray": ["match", ["get", "state"], "future", ["literal", [1.5, 2]], ["literal", [1, 0]]] } });
-        setMapReady(true);
-      });
-      map.on("error", () => setMapError(true));
-      mapRef.current = map;
-    })();
-    return () => { cancelled = true; mapRef.current?.remove(); mapRef.current = null; };
+      setMapReady(true);
+    });
+    // Tile errors are non-fatal: the local land/terrain base stays visible.
+    map.on("error", () => {});
+    mapRef.current = map;
+    return () => { mapRef.current?.remove(); mapRef.current = null; };
   }, []);
 
   // Historical place markers (DOM labels: correct Arabic shaping).
@@ -217,16 +202,14 @@ export function Visitor({ data }: { data: VisitorData }) {
   return (
     <section className="rd-visitor" aria-label="خريطة العهدين المكي والمدني">
       <div ref={containerRef} className="rd-map" role="application" aria-label="الخريطة التاريخية" />
-      {mapError && <p className="rd-map-error">تعذّر تحميل بلاطات الخريطة؛ الأماكن والأحداث متاحة من القوائم.</p>}
-
       <div className="rd-topbar">
         <button type="button" className="rd-pill rd-pill-primary" onClick={() => setPickerOpen(v => !v)} aria-expanded={pickerOpen}>
-          <Users aria-hidden size={18} /> اختر شخصية{selected.length ? ` (${easternDigits(selected.length)})` : ""}
+          <Users aria-hidden size={16} /> اختر شخصية{selected.length ? ` (${easternDigits(selected.length)})` : ""}
         </button>
         <a className="rd-pill" href="/admin">مكتب المؤرّخ</a>
-        <label className="rd-pill rd-borders-toggle">
+        <label className="rd-pill rd-borders-toggle" aria-label="إظهار الحدود التاريخية">
           <input type="checkbox" checked={showBorders} onChange={e => setShowBorders(e.target.checked)} />
-          الحدود التاريخية
+          الحدود
         </label>
       </div>
 

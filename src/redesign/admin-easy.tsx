@@ -9,6 +9,7 @@ import * as maplibregl from "maplibre-gl";
 import { Download, Eye, MapPin, Search, Undo2 } from "lucide-react";
 import { palette, type VisitorData } from "./model";
 import "./admin-easy.css";
+import landTheatre from "./land-theatre.json";
 
 type LngLat = { lng: number; lat: number };
 const trio = ["الرحيق المختوم", "السيرة النبوية لابن هشام", "البداية والنهاية لابن كثير"];
@@ -52,10 +53,25 @@ export function AdminEasy({ data }: { data: VisitorData }) {
       const response = await fetch(style as string, { signal: controller.signal });
       clearTimeout(timer);
       if (!response.ok) throw new Error(`style ${response.status}`);
-      style = await response.json();
+      const fetched = await response.json();
+      // Local land base under the real-names style: never a blank admin map.
+      fetched.sources = { ...fetched.sources, land: { type: "geojson", data: landTheatre } };
+      fetched.layers = [
+        { id: "land-base", type: "fill", source: "land", paint: { "fill-color": "#ecd9ae" } },
+        { id: "coast-base", type: "line", source: "land", paint: { "line-color": "#0e7c86", "line-width": 1.2 } },
+        ...fetched.layers,
+      ];
+      style = fetched;
     } catch {
-      style = { version: 8, sources: { terrain: { type: "raster", tiles: ["/maps/tiles/natural-earth-ii/{z}/{x}/{y}.webp"], tileSize: 256, maxzoom: 6, attribution: "Made with Natural Earth" } },
-        layers: [{ id: "terrain", type: "raster", source: "terrain" }] };
+      style = { version: 8, sources: {
+          terrain: { type: "raster", tiles: ["/maps/tiles/natural-earth-ii/{z}/{x}/{y}.webp"], tileSize: 256, maxzoom: 6, attribution: "Made with Natural Earth" },
+          land: { type: "geojson", data: landTheatre } },
+        layers: [
+          { id: "sea", type: "background", paint: { "background-color": "#1595a3" } },
+          { id: "terrain", type: "raster", source: "terrain", paint: { "raster-opacity": 0.55 } },
+          { id: "land-base", type: "fill", source: "land", paint: { "fill-color": "#ecd9ae", "fill-opacity": 0.45 } },
+          { id: "coast-base", type: "line", source: "land", paint: { "line-color": "#0e7c86", "line-width": 1.2 } },
+        ] };
     }
     if (cancelled || !containerRef.current) return;
     maplibregl.setWorkerUrl(`/maps/vendor/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
@@ -66,7 +82,7 @@ export function AdminEasy({ data }: { data: VisitorData }) {
       attributionControl: { compact: true },
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
-    map.on("load", () => {
+    map.on("style.load", () => {
       map.addSource("border-draft", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "border-draft-fill", type: "fill", source: "border-draft",
         paint: { "fill-color": palette.emerald, "fill-opacity": 0.18 } });
