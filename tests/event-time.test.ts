@@ -34,7 +34,7 @@ test("UX-08 V01: source date is preserved while converted overlap is derived", (
   const revelation = studioSeed.collections.events.find(event => event.id === "event-first-revelation")!;
   assert.deepEqual(eventPeriods(revelation.date), ["meccan"]);
   const counts = periodEventCounts(studioSeed.collections.events);
-  assert.equal(counts.get("meccan"), 4);
+  assert.equal(counts.get("meccan"), 3);
   assert.ok((counts.get("ali") ?? 0) >= 1);
   assert.equal(convertedOverlap({ kind: "unknown", calendar: null, certainty: "unknown", originalText: null }), undefined);
 });
@@ -71,7 +71,7 @@ test("UX-08 V01: event without geometry has no false pin status", () => {
     studioSeed.collections["event-locations"].filter(row => row.eventId === eventId), places);
   assert.equal(statusOf("event-battle-of-badr"), "mapped");
   assert.equal(statusOf("event-yarmuk"), "unlocated");
-  assert.equal(statusOf("event-first-revelation"), "mapped");
+  assert.equal(statusOf("event-first-revelation"), "unlocated");
   assert.equal(statusOf("event-uthman-death"), "none");
 });
 

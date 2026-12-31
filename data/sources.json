@@ -298,37 +298,5 @@
     },
     "updatedAt": "2026-11-30T09:36:18.735Z",
     "url": "https://saudipedia.com/en/the-site-of-the-battle-of-badr"
-  },
-  {
-    "authors": [
-      "صفي الرحمن المباركفوري"
-    ],
-    "createdAt": "2026-12-31T00:00:00.000Z",
-    "editorialStatus": "draft",
-    "id": "al-raheeq-al-makhtum",
-    "kind": "book",
-    "revision": 1,
-    "rights": "إحالة وتلخيص؛ لا يعاد نشر نص الطبعة.",
-    "schemaVersion": 1,
-    "title": {
-      "ar": "الرحيق المختوم"
-    },
-    "updatedAt": "2026-12-31T00:00:00.000Z"
-  },
-  {
-    "authors": [
-      "ابن كثير"
-    ],
-    "createdAt": "2026-12-31T00:00:00.000Z",
-    "editorialStatus": "draft",
-    "id": "ibn-kathir-bidaya",
-    "kind": "book",
-    "revision": 1,
-    "rights": "إحالة وتلخيص؛ لا يعاد نشر نص الطبعة.",
-    "schemaVersion": 1,
-    "title": {
-      "ar": "البداية والنهاية لابن كثير"
-    },
-    "updatedAt": "2026-12-31T00:00:00.000Z"
   }
 ]

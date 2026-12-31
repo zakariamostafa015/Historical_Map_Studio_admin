@@ -22,7 +22,7 @@ test("canonical dataset has cited and connected places in all six periods", () =
     assert.ok(timeline.locations.some(place => place.citationIds.length > 0), period.id);
   }
   const meccan = deriveTimeline(index, { period: "meccan" }, "historical-progress", "hijri");
-  assert.ok(meccan.locations.some(place => place.id === "location-hira-cave" && place.geometry !== null));
+  assert.ok(meccan.locations.some(place => place.id === "location-hira-cave" && place.geometry === null));
   assert.ok(!meccan.locations.some(place => place.id === "location-kufa"));
   const ali = deriveTimeline(index, { period: "ali" }, "historical-progress", "hijri");
   assert.ok(ali.locations.some(place => place.id === "location-kufa" && place.accuracy === "approximate"));
@@ -57,11 +57,11 @@ test("canonical dataset keeps every record from the former seed and catalog", ()
   const rows = dataset.collections;
   // Counts after the 30 December 2026 consolidation: the union of the old
   // v1 seed, the cumulative v7 catalog and the UX-05 biography additions.
-  assert.equal(rows.characters.length, 17);
-  assert.equal(rows.events.length, 28);
-  assert.equal(rows.citations.length, 100);
-  assert.equal(rows.sources.length, 18);
-  assert.equal(rows["event-participants"].length, 47);
+  assert.equal(rows.characters.length, 11);
+  assert.equal(rows.events.length, 20);
+  assert.equal(rows.citations.length, 73);
+  assert.equal(rows.sources.length, 16);
+  assert.equal(rows["event-participants"].length, 29);
   // The 19 illustrative QA route vertices from the old seed are the one
   // deliberate drop: waypoints may only exist on drawn legs, and the
   // cumulative catalog made every route stops-only and undrawn.

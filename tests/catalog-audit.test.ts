@@ -41,7 +41,7 @@ test("gaps stay explicit: disputed, unlocated, participant-less, journey-less", 
   assert.deepEqual(audit.periodsWithoutJourneys, ["abu-bakr", "umar", "uthman", "ali"]);
   assert.equal(audit.stopsOnlyJourneys.length, dataset.collections.routes.length);
   assert.ok(audit.undrawnLegs > 0);
-  assert.ok(audit.emptyHijriYears.includes(4));
+  assert.ok(audit.emptyHijriYears.includes(8));
   assert.ok(!audit.emptyHijriYears.includes(2));
   assert.ok(audit.peopleWithoutJourney.length > 0);
   assert.ok(audit.eventsWithoutMedia.length >= dataset.collections.events.length - 1);

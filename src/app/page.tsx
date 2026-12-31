@@ -1,15 +1,10 @@
-import { Visitor } from "@/redesign/visitor";
-import { visitorData } from "@/redesign/dto";
+import { MapShell } from "@/public/map-shell";
+import { editorOrigin } from "@/services/studio/editor-origin";
+import { StudioShell } from "./studio-shell";
 import "maplibre-gl/dist/maplibre-gl.css";
+import "@/map/map-workspace.css";
 
 export default function MapPage() {
-  return (
-    <>
-      <a className="skip-link" href="#workspace">انتقل إلى المحتوى</a>
-      <main id="workspace" tabIndex={-1}>
-        <h1 className="family-sr-only">خريطة العهدين المكي والمدني</h1>
-        <Visitor data={visitorData()} />
-      </main>
-    </>
-  );
+  const localDemoOrigin = editorOrigin(process.env.NODE_ENV, process.env.STUDIO_LOCAL_EDITOR_PORT);
+  return <StudioShell current="map"><MapShell localDemoOrigin={localDemoOrigin} /></StudioShell>;
 }
