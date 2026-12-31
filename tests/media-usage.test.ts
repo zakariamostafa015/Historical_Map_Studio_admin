@@ -85,8 +85,8 @@ test("replacement impact lists dependent uses and lost rights before staging", (
 
 test("dashboard counts name the working scope and next task follows real state", () => {
   const counts = Object.fromEntries(dashboardCounts(studioSeed).map(row => [row.collection, row.count]));
-  assert.deepEqual(counts, { characters: 11, events: 20, locations: 19, regions: 2,
-    routes: 4, sources: 16, citations: 73, media: 1 });
+  assert.deepEqual(counts, { characters: 17, events: 28, locations: 24, regions: 2,
+    routes: 4, sources: 18, citations: 100, media: 1 });
   const base = { loadError: false, conflict: false, parkedEditors: 0, validationIssues: 0,
     pendingReviews: 0, unsavedChanges: false, savedUnpublished: 0, writable: true };
   assert.equal(studioNextTask(base), "browse-records");

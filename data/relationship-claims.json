@@ -61,5 +61,21 @@
     "schemaVersion": 1,
     "toPersonId": "hasan-ibn-ali",
     "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "sira-abyssinia"
+    ],
+    "confidence": "documented",
+    "createdAt": "2026-12-31T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "fromPersonId": "khadija-bint-khuwaylid",
+    "id": "khadija-ruqayya",
+    "kind": "parentage",
+    "parentRole": "mother",
+    "revision": 1,
+    "schemaVersion": 1,
+    "toPersonId": "ruqayya-bint-muhammad",
+    "updatedAt": "2026-12-31T00:00:00.000Z"
   }
 ]

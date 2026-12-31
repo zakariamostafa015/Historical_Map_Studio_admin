@@ -123,13 +123,13 @@ test("GIS evidence, location merges and route visibility preserve cited historic
 test("completeness derives sourced gaps from the canonical dataset", () => {
   const sample = structuredClone(studioSeed);
   assert.equal(sample.collections.routes.length, 4);
-  assert.equal(sample.collections.events.length, 20);
+  assert.equal(sample.collections.events.length, 28);
   assert.deepEqual(sample.collections["person-locations"].map(row => [row.id, row.date.kind]), [
     ["association-abu-bakr-medina", "unknown"], ["association-prophet-medina", "point"],
     ["asma-mecca", "point"], ["uthman-abyssinia", "range"], ["ali-kufa", "point"], ["umar-jerusalem", "range"],
   ]);
   const time = Date.parse("2026-11-30T12:00:00Z");
-  assert.equal(datasetCompleteness(sample, time).noRoutes.length, 7);
+  assert.equal(datasetCompleteness(sample, time).noRoutes.length, 13);
   const route = sample.collections.routes[0];
   const event = sample.collections.events.find(row => row.id === "event-hijrah-to-medina")!;
   assert.equal(route.date.kind, "point");

@@ -398,11 +398,22 @@
       "sira-hira"
     ],
     "confidence": "documented",
-    "coordinateProvenance": null,
+    "coordinateProvenance": {
+      "citationIds": [
+        "sira-hira"
+      ],
+      "description": "إحداثي تقريبي للموضع التاريخي على هذا المقياس، أُضيف في تعبئة بيانات إعادة التصميم ٢٠٢٦."
+    },
     "createdAt": "2026-12-29T00:00:00.000Z",
     "editorialStatus": "draft",
     "featureType": "cave",
-    "geometry": null,
+    "geometry": {
+      "coordinates": [
+        39.8597,
+        21.4578
+      ],
+      "type": "Point"
+    },
     "id": "location-hira-cave",
     "modernReference": null,
     "name": {
@@ -474,11 +485,22 @@
       "sira-trench"
     ],
     "confidence": "documented",
-    "coordinateProvenance": null,
+    "coordinateProvenance": {
+      "citationIds": [
+        "sira-trench"
+      ],
+      "description": "إحداثي تقريبي للموضع التاريخي على هذا المقياس، أُضيف في تعبئة بيانات إعادة التصميم ٢٠٢٦."
+    },
     "createdAt": "2026-12-29T00:00:00.000Z",
     "editorialStatus": "draft",
     "featureType": "battlefield",
-    "geometry": null,
+    "geometry": {
+      "coordinates": [
+        39.59,
+        24.49
+      ],
+      "type": "Point"
+    },
     "id": "location-trench",
     "modernReference": null,
     "name": {
@@ -510,11 +532,22 @@
       "sira-hudaybiyya"
     ],
     "confidence": "documented",
-    "coordinateProvenance": null,
+    "coordinateProvenance": {
+      "citationIds": [
+        "sira-hudaybiyya"
+      ],
+      "description": "إحداثي تقريبي للموضع التاريخي على هذا المقياس، أُضيف في تعبئة بيانات إعادة التصميم ٢٠٢٦."
+    },
     "createdAt": "2026-12-29T00:00:00.000Z",
     "editorialStatus": "draft",
     "featureType": "landmark",
-    "geometry": null,
+    "geometry": {
+      "coordinates": [
+        39.6,
+        21.45
+      ],
+      "type": "Point"
+    },
     "id": "location-hudaybiyya",
     "modernReference": null,
     "name": {
@@ -985,6 +1018,256 @@
       },
       "kind": "point",
       "originalText": null
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "raheeq-location-taif"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "raheeq-location-taif"
+      ],
+      "description": "إحداثي تقريبي للموضع التاريخي على هذا المقياس."
+    },
+    "createdAt": "2026-12-31T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        40.4158,
+        21.2703
+      ],
+      "type": "Point"
+    },
+    "id": "location-taif",
+    "modernReference": null,
+    "name": {
+      "ar": "الطائف"
+    },
+    "notes": {
+      "ar": "مدينة ثقيف؛ خرج إليها النبي ﷺ في السنة العاشرة من البعثة."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-31T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "raheeq-location-hunayn"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "raheeq-location-hunayn"
+      ],
+      "description": "إحداثي تقريبي للموضع التاريخي على هذا المقياس."
+    },
+    "createdAt": "2026-12-31T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "battlefield",
+    "geometry": {
+      "coordinates": [
+        40.0833,
+        21.4333
+      ],
+      "type": "Point"
+    },
+    "id": "location-hunayn",
+    "modernReference": null,
+    "name": {
+      "ar": "حنين"
+    },
+    "notes": {
+      "ar": "وادٍ قرب الطائف؛ وقعت فيه غزوة حنين سنة ٨ هـ."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-31T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "raheeq-location-tabuk"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "raheeq-location-tabuk"
+      ],
+      "description": "إحداثي تقريبي للموضع التاريخي على هذا المقياس."
+    },
+    "createdAt": "2026-12-31T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "settlement",
+    "geometry": {
+      "coordinates": [
+        36.5662,
+        28.3838
+      ],
+      "type": "Point"
+    },
+    "id": "location-tabuk",
+    "modernReference": null,
+    "name": {
+      "ar": "تبوك"
+    },
+    "notes": {
+      "ar": "منتهى غزوة تبوك سنة ٩ هـ."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-31T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "raheeq-location-mutah"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "raheeq-location-mutah"
+      ],
+      "description": "إحداثي تقريبي للموضع التاريخي على هذا المقياس."
+    },
+    "createdAt": "2026-12-31T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "battlefield",
+    "geometry": {
+      "coordinates": [
+        35.7,
+        31.0833
+      ],
+      "type": "Point"
+    },
+    "id": "location-mutah",
+    "modernReference": null,
+    "name": {
+      "ar": "مؤتة"
+    },
+    "notes": {
+      "ar": "موضع غزوة مؤتة سنة ٨ هـ في بلاد الشام."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-31T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "raheeq-location-aksum"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "raheeq-location-aksum"
+      ],
+      "description": "إحداثي تقريبي للموضع التاريخي على هذا المقياس."
+    },
+    "createdAt": "2026-12-31T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        38.7234,
+        14.1211
+      ],
+      "type": "Point"
+    },
+    "id": "location-aksum",
+    "modernReference": null,
+    "name": {
+      "ar": "أكسوم"
+    },
+    "notes": {
+      "ar": "عاصمة مملكة الحبشة؛ هاجر إليها المسلمون الأوائل."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": null,
+    "updatedAt": "2026-12-31T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
     }
   }
 ]
