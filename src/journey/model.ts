@@ -13,6 +13,8 @@ export interface JourneyCharacter {
   plateTitle: string;
   bio: string;
   color: string;
+  /** Historical photo when one exists; null = calligraphy name plate. */
+  image: { url: string; attribution: string; generated?: boolean } | null;
 }
 
 /** Split a full name into plate name + title (e.g. عمر / بن الخطاب). */
@@ -71,7 +73,7 @@ export interface JourneyEvent {
   placeId: string | null;
   participantIds: string[];
   sourceLabel: string;
-  image: { url: string; attribution: string } | null;
+  image: { url: string; attribution: string; generated?: boolean } | null;
 }
 
 export interface JourneyRelation {
@@ -117,9 +119,10 @@ export const PALETTE = {
 const CHARACTER_COLORS = ["#0e7a5f", "#e85d4a", "#147d9e", "#7a4fa3", "#c2457a", "#2e7d32", "#b3541e", "#38618c"];
 const FIXED_COLORS: Record<string, string> = {
   "prophet-muhammad": "#0e7a5f",
-  "abu-bakr-al-siddiq": "#e85d4a",
-  "umar-ibn-al-khattab": "#147d9e",
-  "ali-ibn-abi-talib": "#7a4fa3",
+  "abu-bakr-al-siddiq": "#147d9e",
+  "umar-ibn-al-khattab": "#c2452e",
+  "ali-ibn-abi-talib": "#3b4fa0",
+  "uthman-ibn-affan": "#0e7c86",
 };
 
 export function characterColor(id: string): string {
@@ -200,6 +203,7 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
       plateTitle: ar(c.plateTitle) || derived.plateTitle,
       bio: ar(c.biography),
       color: c.plateColor || characterColor(c.id),
+      image: c.profile?.image?.url ? { url: c.profile.image.url, attribution: c.profile.image.attribution ?? "", generated: !!c.profile.image.generated } : c.image?.url ? { url: c.image.url, attribution: c.image.attribution ?? "", generated: !!c.image.generated } : null,
     };
   });
 
@@ -500,35 +504,75 @@ export interface FamilyTree {
   spouses: JourneyCharacter[];
   siblings: JourneyCharacter[];
   children: JourneyCharacter[];
+  /** Relation label per person id, as shown on the tree plate chip. */
+  labels: Record<string, string>;
+  /** Which parent each grandparent belongs to (person id -> parent id). */
+  grandparentOf: Record<string, string>;
+  /** Father chain, e.g. محمد بن عبد الله بن عبد المطلب. */
+  nasab: string;
 }
 
 export function familyTree(data: JourneyData, characterId: string): FamilyTree | null {
   const byId = new Map(data.characters.map((c) => [c.id, c]));
   const character = byId.get(characterId);
   if (!character) return null;
+  const female = (c: JourneyCharacter) => / بنت /.test(c.name) || c.name.startsWith("فاطمة") || c.name.startsWith("خديجة") || c.name.startsWith("عائشة") || c.name.startsWith("حفصة") || c.name.startsWith("آمنة") || c.name.startsWith("رقية") || c.name.startsWith("أسماء") || c.name.startsWith("سمية") || c.name.startsWith("هند");
+  const labels: Record<string, string> = { [characterId]: "الشخصية" };
   const parents: JourneyCharacter[] = [];
   const spouses: JourneyCharacter[] = [];
   const children: JourneyCharacter[] = [];
   for (const rel of data.relations) {
     if (rel.kind === "parentage") {
-      if (rel.toId === characterId && byId.has(rel.fromId)) parents.push(byId.get(rel.fromId)!);
-      if (rel.fromId === characterId && byId.has(rel.toId)) children.push(byId.get(rel.toId)!);
+      if (rel.toId === characterId && byId.has(rel.fromId)) {
+        parents.push(byId.get(rel.fromId)!);
+        labels[rel.fromId] = rel.parentRole === "mother" ? "الأم" : "الأب";
+      }
+      if (rel.fromId === characterId && byId.has(rel.toId)) {
+        children.push(byId.get(rel.toId)!);
+        labels[rel.toId] = female(byId.get(rel.toId)!) ? "الابنة" : "الابن";
+      }
     } else if (rel.kind === "spouse") {
-      if (rel.fromId === characterId && byId.has(rel.toId)) spouses.push(byId.get(rel.toId)!);
-      if (rel.toId === characterId && byId.has(rel.fromId)) spouses.push(byId.get(rel.fromId)!);
+      const other = rel.fromId === characterId ? rel.toId : rel.toId === characterId ? rel.fromId : null;
+      if (other && byId.has(other) && !spouses.some((sp) => sp.id === other)) {
+        spouses.push(byId.get(other)!);
+        labels[other] = female(byId.get(other)!) ? "الزوجة" : "الزوج";
+      }
     }
   }
+  parents.sort((a, b) => (labels[a.id] === "الأب" ? 0 : 1) - (labels[b.id] === "الأب" ? 0 : 1));
   const grandparents: JourneyCharacter[] = [];
+  const grandparentOf: Record<string, string> = {};
   const siblings: JourneyCharacter[] = [];
   const parentIds = new Set(parents.map((p) => p.id));
   for (const rel of data.relations) {
     if (rel.kind !== "parentage") continue;
     if (parentIds.has(rel.toId) && byId.has(rel.fromId)
-      && !grandparents.some((g) => g.id === rel.fromId)) grandparents.push(byId.get(rel.fromId)!);
+      && !grandparents.some((g) => g.id === rel.fromId)) {
+      grandparents.push(byId.get(rel.fromId)!);
+      grandparentOf[rel.fromId] = rel.toId;
+      labels[rel.fromId] = rel.parentRole === "mother" ? "الجدة" : "الجد";
+    }
     if (parentIds.has(rel.fromId) && rel.toId !== characterId && byId.has(rel.toId)
-      && !siblings.some((s) => s.id === rel.toId)) siblings.push(byId.get(rel.toId)!);
+      && !siblings.some((s) => s.id === rel.toId)) {
+      siblings.push(byId.get(rel.toId)!);
+      labels[rel.toId] = female(byId.get(rel.toId)!) ? "الأخت" : "الأخ";
+    }
   }
-  return { character, grandparents, parents, spouses, siblings, children };
+  // Nasab: walk the father chain.
+  const chain = [character.plateName.replace(" ﷺ", "")];
+  let current = characterId;
+  for (let depth = 0; depth < 4; depth++) {
+    const father = data.relations.find(
+      (r) => r.kind === "parentage" && r.toId === current && r.parentRole === "father" && byId.has(r.fromId),
+    );
+    if (!father) break;
+    chain.push(byId.get(father.fromId)!.plateName);
+    current = father.fromId;
+  }
+  const nasab = chain.length > 1
+    ? chain.join(female(character) ? " بنت " : " بن ").replace(/ بنت ([^ ]+ بنت )/, " بنت $1")
+    : "";
+  return { character, grandparents, parents, spouses, siblings, children, labels, grandparentOf, nasab };
 }
 
 /** Zoom tiers for place labels: opening zoom stays uncrowded. */

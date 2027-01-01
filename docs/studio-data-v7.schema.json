@@ -1308,6 +1308,28 @@
                   },
                   "death": {
                     "$ref": "#/$defs/__schema43"
+                  },
+                  "image": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "attribution": {
+                        "maxLength": 500,
+                        "type": "string"
+                      },
+                      "generated": {
+                        "type": "boolean"
+                      },
+                      "url": {
+                        "maxLength": 2000,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "attribution"
+                    ],
+                    "type": "object"
                   }
                 },
                 "type": "object"

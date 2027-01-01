@@ -19,6 +19,13 @@ export const characterProfileSchema = z.strictObject({
   biography: z.strictObject({ ar: document, en: document.optional() }).optional(),
   birth: lifeDate.optional(),
   death: lifeDate.optional(),
+  // Historical photo when one exists; otherwise a generated calligraphy
+  // name plate (generated: true) — never an invented portrait.
+  image: z.strictObject({
+    url: z.string().min(1).max(2000),
+    attribution: z.string().max(500),
+    generated: z.boolean().optional(),
+  }).optional(),
 });
 
 export type CharacterProfileFields = z.infer<typeof characterProfileSchema>;

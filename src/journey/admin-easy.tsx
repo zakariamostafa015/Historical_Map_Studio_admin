@@ -71,6 +71,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const [charPlateTitle, setCharPlateTitle] = useState("");
   const [charColor, setCharColor] = useState(COLOR_SWATCHES[0]);
   const [charBio, setCharBio] = useState("");
+  const [charImageUrl, setCharImageUrl] = useState("");
+  const [charImageAttribution, setCharImageAttribution] = useState("");
   const [editingCharId, setEditingCharId] = useState("");
   const [relFrom, setRelFrom] = useState("");
   const [relTo, setRelTo] = useState("");
@@ -106,6 +108,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         id: String(p.id), name: String(p.name),
         plateName: String(p.plateName ?? p.name), plateTitle: String(p.plateTitle ?? ""),
         bio: String(p.bio ?? ""), color: String(p.color),
+        image: p.imageUrl ? { url: String(p.imageUrl), attribution: String(p.imageAttribution ?? "") } : null,
       });
     }
     return [...merged.values()];
@@ -235,9 +238,10 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const loadCharacterForEdit = (id: string) => {
     setEditingCharId(id);
     const existing = allCharacters.find((c) => c.id === id);
-    if (!existing) { setCharName(""); setCharPlateName(""); setCharPlateTitle(""); setCharBio(""); return; }
+    if (!existing) { setCharName(""); setCharPlateName(""); setCharPlateTitle(""); setCharBio(""); setCharImageUrl(""); setCharImageAttribution(""); return; }
     setCharName(existing.name); setCharPlateName(existing.plateName);
     setCharPlateTitle(existing.plateTitle); setCharColor(existing.color); setCharBio(existing.bio);
+    setCharImageUrl(existing.image?.url ?? ""); setCharImageAttribution(existing.image?.attribution ?? "");
   };
 
   const submitCharacter = () => {
@@ -249,9 +253,10 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         id: editingCharId || newId("character"), name: charName.trim(),
         plateName: charPlateName.trim() || charName.trim(), plateTitle: charPlateTitle.trim(),
         color: charColor, bio: charBio.trim(),
+        imageUrl: charImageUrl.trim(), imageAttribution: charImageAttribution.trim(),
       },
     }, editingCharId ? "أُضيف تعديل الشخصية إلى المقترحات — شاهده في المعاينة كزائر." : "أُضيفت الشخصية إلى المقترحات.");
-    setCharName(""); setCharPlateName(""); setCharPlateTitle(""); setCharBio(""); setEditingCharId("");
+    setCharName(""); setCharPlateName(""); setCharPlateTitle(""); setCharBio(""); setCharImageUrl(""); setCharImageAttribution(""); setEditingCharId("");
   };
 
   const submitRelation = () => {
@@ -543,6 +548,17 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 ))}
               </div>
             </fieldset>
+            <label>صورة تاريخية (اختياري — اتركها فاضية لو مفيش صورة، وهتظهر لوحة الاسم بالخط التاريخي بدلها)
+              <input dir="ltr" value={charImageUrl} onChange={(e) => setCharImageUrl(e.target.value)} placeholder="https://…" />
+            </label>
+            {charImageUrl.trim() && (
+              <label>مصدر الصورة وترخيصها
+                <input value={charImageAttribution} onChange={(e) => setCharImageAttribution(e.target.value)} placeholder="مثال: Wikimedia Commons · Public domain" />
+              </label>
+            )}
+            <p className="ja-hint">{charImageUrl.trim()
+              ? "المعاينة كزائر هتوري الصورة جوه لوحة الاسم والميدالية."
+              : "من غير صورة: لوحة الاسم بالخط التاريخي هي صورة الشخصية، زي ويكيبيديا."}</p>
             <label>نبذة
               <textarea value={charBio} onChange={(e) => setCharBio(e.target.value)} rows={3} />
             </label>

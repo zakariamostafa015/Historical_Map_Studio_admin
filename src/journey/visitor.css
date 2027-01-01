@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap");
 /* Visitor journey surface — luminous sand/turquoise/emerald/coral, no gold. */
 .jv-root {
   position: fixed;
@@ -271,3 +272,172 @@
   .jv-dot.is-current { transform: none; }
   .jv-place-label { transition: none; }
 }
+
+/* ===== Prototype-exact name plates, medallions and family tree ===== */
+.jv-topbar { align-items: flex-start; }
+.jv-characters-btn {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 0.55rem;
+  background: #0e7a5f; color: #ffffff; border: none; border-radius: 999px;
+  font: inherit; font-size: 1.05rem; font-weight: 700;
+  padding: 0.65rem 1.3rem; cursor: pointer; min-block-size: 3.1rem;
+  box-shadow: 0 4px 16px rgba(20, 60, 50, 0.35);
+}
+.jv-characters-count {
+  background: rgba(255,255,255,.28); border-radius: 999px;
+  inline-size: 1.7rem; block-size: 1.7rem; display: grid; place-items: center;
+  font-size: 0.95rem;
+}
+.jv-picker { max-block-size: 52dvh; overflow-y: auto; }
+.jv-picker-item { border: none; background: none; padding: 0; position: relative; opacity: .55; }
+.jv-picker-item.is-active { background: none; opacity: 1; }
+.jv-picker-check {
+  position: absolute; inset-block-start: -0.4rem; inset-inline-end: -0.4rem;
+  background: #0e7a5f; color: #fff; border-radius: 50%;
+  inline-size: 1.35rem; block-size: 1.35rem; display: grid; place-items: center;
+  font-size: 0.8rem; font-weight: 700; box-shadow: 0 2px 6px rgba(20,60,50,.35);
+}
+/* Rectangular calligraphy plate (prototype participant chip) */
+.jv-plate {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.14) 0 2px, transparent 2px 14px),
+    var(--char-color, #0e7a5f);
+  color: #ffffff; border-radius: 16px; padding: 0.55rem 1.1rem;
+  outline: 1.5px dashed rgba(255,255,255,.75); outline-offset: -6px;
+  box-shadow: 0 3px 10px rgba(20, 60, 50, 0.3);
+}
+.jv-plate-name {
+  font-family: "Aref Ruqaa", var(--font-plex-arabic), serif;
+  font-size: 1.12rem; font-weight: 700; line-height: 1.5; white-space: nowrap;
+}
+.jv-plate-diamond { font-size: 0.55rem; opacity: .9; }
+.jv-plate-photo {
+  inline-size: 2.2rem; block-size: 2.2rem; border-radius: 50%;
+  object-fit: cover; border: 2px solid rgba(255,255,255,.85); flex: none;
+}
+.jv-plate-btn { background: none; border: none; padding: 0; cursor: pointer; font: inherit; }
+.jv-plate-btn:focus-visible, .jv-characters-btn:focus-visible { outline: 3px solid #147d9e; outline-offset: 2px; }
+.jv-profile-head .jv-plate { padding: 0.6rem 1.6rem; }
+.jv-profile-head .jv-plate-name { font-size: 1.35rem; }
+/* 8-point star medallion (prototype), size proportional to zoom */
+.jv-medallion { filter: drop-shadow(0 3px 7px rgba(20, 60, 50, 0.45)); }
+.jv-medallion-star {
+  clip-path: polygon(50% 0, 61% 12%, 79% 6%, 79% 25%, 96% 21%, 88% 39%, 100% 50%, 88% 61%, 96% 79%, 79% 75%, 79% 94%, 61% 88%, 50% 100%, 39% 88%, 21% 94%, 21% 75%, 4% 79%, 12% 61%, 0 50%, 12% 39%, 4% 21%, 21% 25%, 21% 6%, 39% 12%);
+  background: #fff8ec; position: relative;
+}
+.jv-medallion-star::before {
+  content: ""; position: absolute; inset: 4.5%;
+  clip-path: polygon(50% 0, 61% 12%, 79% 6%, 79% 25%, 96% 21%, 88% 39%, 100% 50%, 88% 61%, 96% 79%, 79% 75%, 79% 94%, 61% 88%, 50% 100%, 39% 88%, 21% 94%, 21% 75%, 4% 79%, 12% 61%, 0 50%, 12% 39%, 4% 21%, 21% 25%, 21% 6%, 39% 12%);
+  background:
+    radial-gradient(circle, transparent 56%, rgba(255,248,236,.0) 57%),
+    var(--char-color, #0e7a5f);
+}
+.jv-medallion-star::after {
+  content: ""; position: absolute; inset: 11%; border-radius: 50%;
+  border: 1.5px dashed rgba(255,248,236,.85); pointer-events: none;
+}
+.jv-medallion-name, .jv-medallion-title { position: relative; z-index: 1; }
+.jv-medallion-name {
+  font-family: "Aref Ruqaa", var(--font-plex-arabic), serif; font-weight: 700;
+  font-size: calc(var(--medallion-size, 45px) * 0.34); line-height: 1.35;
+}
+.jv-medallion-title { font-size: calc(var(--medallion-size, 45px) * 0.2); line-height: 1.3; }
+.jv-medallion-star.has-photo .jv-medallion-photo {
+  position: absolute; inset: 9%; inline-size: 82%; block-size: 82%;
+  object-fit: cover; border-radius: 50%; z-index: 0;
+}
+.jv-medallion-star.has-photo .jv-medallion-name {
+  align-self: flex-end; margin-block-end: 6%;
+  background: rgba(20,60,50,.55); border-radius: 999px; padding: 0 0.4em;
+  font-size: calc(var(--medallion-size, 45px) * 0.24);
+}
+/* Profile sheet + tree (prototype) */
+.jv-sheet { background: #f8eed6; border-radius: 24px; max-block-size: 78dvh; }
+.jv-profile-head { margin: 0 0 0.6rem; }
+.jv-nasab { color: #5b6b63; margin: 0.2rem 0 0.4rem; line-height: 1.8; }
+.jv-tree-title {
+  display: flex; align-items: center; gap: 0.45rem;
+  color: #0e7a5f; font-family: "Aref Ruqaa", var(--font-plex-arabic), serif;
+  font-size: 1.3rem; margin: 0.9rem 0 0.15rem;
+}
+.jv-tree-hint { color: #5b6b63; font-size: 0.85rem; margin: 0 0 0.6rem; }
+.jv-tree-scroll { overflow-x: auto; overflow-y: hidden; padding-block-start: 0.7rem; }
+.jv-tree-node {
+  flex-direction: row; justify-content: center; gap: 0.4rem;
+  background: #fffaf0; border: 2px solid var(--char-color, #0e7a5f);
+  outline: 1.5px dashed var(--char-color, #0e7a5f); outline-offset: -6px;
+  border-radius: 16px; padding: 0.3rem 0.5rem;
+  box-shadow: 0 2px 8px rgba(20, 60, 50, 0.18);
+}
+.jv-tree-node.is-me {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.14) 0 2px, transparent 2px 14px),
+    var(--char-color, #0e7a5f);
+  outline-color: rgba(255,255,255,.75);
+}
+.jv-tree-name {
+  font-family: "Aref Ruqaa", var(--font-plex-arabic), serif;
+  font-size: 1.02rem; font-weight: 700; line-height: 1.45;
+  color: var(--char-color, #0e7a5f); white-space: nowrap;
+}
+.jv-tree-node.is-me .jv-tree-name { color: #ffffff; }
+.jv-tree-label {
+  position: absolute; inset-block-start: -0.62rem; inset-inline-start: 0.9rem;
+  background: var(--char-color, #0e7a5f); color: #ffffff;
+  font-size: 0.72rem; font-weight: 700; line-height: 1.5;
+  padding: 0.02rem 0.65rem; border-radius: 999px; white-space: nowrap;
+}
+.jv-tree-node .jv-plate-photo { inline-size: 1.9rem; block-size: 1.9rem; border-color: var(--char-color); }
+
+.jv-plate-generated { inline-size: 2.7rem; block-size: 2.7rem; flex: none; }
+.jv-profile-head .jv-plate-generated { inline-size: 3.4rem; block-size: 3.4rem; }
+.jv-medallion-generated { inline-size: 100%; block-size: 100%; display: block; }
+
+.jv-plate-more { --char-color: #147d9e; }
+.jv-participants-list { display: flex; flex-wrap: wrap; gap: 0.55rem; padding-block: 0.4rem 0.8rem; }
+
+/* Event card exactly as prototype */
+.jv-card { background: #fffaf0; border-block-start: 6px solid var(--event-color, #0e7a5f); border-radius: 24px; }
+.jv-card-body { padding: 0.9rem 1.1rem 0.2rem; max-block-size: 34dvh; }
+.jv-card-head { display: flex; align-items: center; gap: 0.7rem; }
+.jv-card-date {
+  background: #0e7a5f; color: #ffffff; font-weight: 700; font-size: 0.92rem;
+  padding: 0.3rem 1rem; border-radius: 999px; white-space: nowrap;
+}
+.jv-card-place { margin: 0; color: #21312b; font-weight: 700; font-size: 0.95rem; }
+.jv-card-type {
+  margin-inline-start: auto; border: 1.5px solid var(--event-color, #0e7a5f);
+  color: var(--event-color, #0e7a5f); border-radius: 999px;
+  padding: 0.12rem 0.8rem; font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+}
+.jv-card-title {
+  font-family: "Aref Ruqaa", var(--font-plex-arabic), serif;
+  font-size: 1.85rem; font-weight: 700; line-height: 1.55;
+  color: #0e7a5f; margin: 0.35rem 0 0.45rem;
+}
+.jv-card-pattern { block-size: 1.05rem; border-radius: 999px; margin-block-end: 0.55rem; }
+.jv-card-story { font-size: 1rem; line-height: 1.9; margin: 0.2rem 0 0.5rem; }
+.jv-card-people-label { color: #5b6b63; font-weight: 700; margin: 0.5rem 0 0.35rem; font-size: 0.92rem; }
+.jv-card-people { gap: 0.5rem; margin-block: 0 0.6rem; }
+.jv-card-source {
+  border-block-start: 1.5px dashed #d8c9a3; padding-block-start: 0.55rem;
+  font-size: 0.92rem; color: #21312b; margin: 0.2rem 0 0.5rem;
+}
+.jv-dots { padding-block-start: 0.55rem; }
+.jv-step-count { margin: 0.3rem 1rem 0; font-weight: 400; }
+
+.jv-sheet .jv-tree-title { color: #0e7a5f; }
+.jv-tree-name { font-size: 0.94rem; }
+.jv-card-body { max-block-size: 42dvh; }
+.jv-card-image img { max-block-size: 5.2rem; }
+
+.jv-tree-name { font-size: 0.86rem; }
+.jv-tree-node { padding-inline: 0.25rem; overflow: visible; }
+.jv-card-body { max-block-size: 44dvh; }
+.jv-tree-name { font-size: 0.82rem; white-space: normal; text-align: center; line-height: 1.35; }
+.jv-plate-generated { inline-size: 2rem; block-size: 2rem; }
+.jv-plate { padding: 0.45rem 0.85rem; gap: 0.35rem; }
+.jv-plate-name { font-size: 1.02rem; }
+.jv-profile-head .jv-plate-generated { inline-size: 2.6rem; block-size: 2.6rem; }
