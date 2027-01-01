@@ -8,8 +8,44 @@ export type Coord = [number, number];
 export interface JourneyCharacter {
   id: string;
   name: string;
+  /** Historical name-plate text (calligraphic medallion; never a face). */
+  plateName: string;
+  plateTitle: string;
   bio: string;
   color: string;
+}
+
+/** Split a full name into plate name + title (e.g. عمر / بن الخطاب). */
+const FIXED_PLATES: Record<string, [string, string]> = {
+  "prophet-muhammad": ["محمد ﷺ", "رسول الله"],
+  "abu-bakr-al-siddiq": ["أبو بكر", "الصديق"],
+  "umar-ibn-al-khattab": ["عمر", "بن الخطاب"],
+  "ali-ibn-abi-talib": ["علي", "بن أبي طالب"],
+  "uthman-ibn-affan": ["عثمان", "بن عفان"],
+};
+export function namePlate(id: string, name: string): { plateName: string; plateTitle: string } {
+  const fixed = FIXED_PLATES[id];
+  if (fixed) return { plateName: fixed[0], plateTitle: fixed[1] };
+  const match = name.match(/^(.*?)\s+(بن|بنت)\s+(.+)$/);
+  if (match) return { plateName: match[1], plateTitle: `${match[2]} ${match[3]}` };
+  const parts = name.split(/\s+/);
+  return parts.length > 1
+    ? { plateName: parts[0], plateTitle: parts.slice(1).join(" ") }
+    : { plateName: name, plateTitle: "" };
+}
+
+/** Medallion diameter (px) proportional to map zoom: compact name-only far
+ *  away (~41px), ~45 default, ~59 mid, max ~80 close with title shown. */
+export function medallionSizeAtZoom(zoom: number): number {
+  const stops: [number, number][] = [[3.2, 41], [4.35, 45], [6, 59], [8, 80]];
+  if (zoom <= stops[0][0]) return stops[0][1];
+  for (let i = 1; i < stops.length; i++) {
+    if (zoom <= stops[i][0]) {
+      const [z0, s0] = stops[i - 1]; const [z1, s1] = stops[i];
+      return Math.round(s0 + ((s1 - s0) * (zoom - z0)) / (z1 - z0));
+    }
+  }
+  return 80;
 }
 
 export interface JourneyPlace {
@@ -153,12 +189,19 @@ export function hijriMonthName(month: number): string {
 const ROLE_RANK: Record<string, number> = { destination: 0, site: 1, stop: 2, origin: 3, context: 4 };
 
 export function buildJourneyData(collections: Record<string, AnyRecord[]>): JourneyData {
-  const characters: JourneyCharacter[] = (collections.characters ?? []).map((c) => ({
-    id: c.id,
-    name: ar(c.name),
-    bio: ar(c.biography),
-    color: characterColor(c.id),
-  }));
+  const characters: JourneyCharacter[] = (collections.characters ?? []).map((c) => {
+    const name = ar(c.name);
+    const derived = namePlate(c.id, name);
+    return {
+      id: c.id,
+      name,
+      // Admin-authored plate text wins over the derived split.
+      plateName: ar(c.plateName) || derived.plateName,
+      plateTitle: ar(c.plateTitle) || derived.plateTitle,
+      bio: ar(c.biography),
+      color: c.plateColor || characterColor(c.id),
+    };
+  });
 
   const places: JourneyPlace[] = (collections.locations ?? []).map((l) => ({
     id: l.id,
@@ -452,8 +495,10 @@ export function eventsAtPlace(data: JourneyData, placeId: string): JourneyEvent[
 
 export interface FamilyTree {
   character: JourneyCharacter;
+  grandparents: JourneyCharacter[];
   parents: JourneyCharacter[];
   spouses: JourneyCharacter[];
+  siblings: JourneyCharacter[];
   children: JourneyCharacter[];
 }
 
@@ -473,7 +518,17 @@ export function familyTree(data: JourneyData, characterId: string): FamilyTree |
       if (rel.toId === characterId && byId.has(rel.fromId)) spouses.push(byId.get(rel.fromId)!);
     }
   }
-  return { character, parents, spouses, children };
+  const grandparents: JourneyCharacter[] = [];
+  const siblings: JourneyCharacter[] = [];
+  const parentIds = new Set(parents.map((p) => p.id));
+  for (const rel of data.relations) {
+    if (rel.kind !== "parentage") continue;
+    if (parentIds.has(rel.toId) && byId.has(rel.fromId)
+      && !grandparents.some((g) => g.id === rel.fromId)) grandparents.push(byId.get(rel.fromId)!);
+    if (parentIds.has(rel.fromId) && rel.toId !== characterId && byId.has(rel.toId)
+      && !siblings.some((s) => s.id === rel.toId)) siblings.push(byId.get(rel.toId)!);
+  }
+  return { character, grandparents, parents, spouses, siblings, children };
 }
 
 /** Zoom tiers for place labels: opening zoom stays uncrowded. */

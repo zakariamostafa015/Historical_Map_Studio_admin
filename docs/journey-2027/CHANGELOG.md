@@ -20,3 +20,6 @@
 
 ## Not touched
 - `data/*.json` (parallel task), API routes, old map/admin components.
+- 2027-01-01: name-plate medallions (zoom-proportional), branching family
+  tree, prototype dots + Next/play/Previous controls; admin plate editing
+  and father/mother relation role.

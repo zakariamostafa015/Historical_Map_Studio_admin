@@ -32,3 +32,21 @@
 
 ## Live verification 2027-01-01
 - Pushed 78cbfb5 (data) + 749394c (visitor+admin). Vercel deploy confirmed: live / contains رحلة عبر التاريخ/ولادة النبي/تشغيل الرحلة; live /admin contains إدارة الخريطة التاريخية/معاينة كزائر/إضافة مكان (HTTP 200 both). Sandbox Chromium cannot tunnel to live (ERR_TUNNEL_CONNECTION_FAILED, known); phone-width screenshots taken on identical local prod build. Owner phone check still needed for motion feel.
+
+## Name plates + family tree + dots/controls (2027-01-01, owner-approved prototype)
+- Character name-image medallions (calligraphic octagon plates, no faces) on
+  map markers, selected chips, picker, participant chips, profile header.
+  Plate name/title derived (عمر / بن الخطاب) or admin-authored; admin can
+  edit existing character plate text/title/color with visitor preview.
+- Medallion size proportional to zoom: 41px far (name only), 45 default,
+  59 mid, max 80 close with title fading in; 2x2 de-collision at same place.
+- Real branching family tree (SVG lines): grandparents -> parents ->
+  person + spouses -> children, siblings listed; tap node opens their tree.
+  Dedicated genealogy page deferred per owner.
+- Event dots wrap in rows inside card (prototype behavior), RTL start =
+  first stop, done dots emerald, current coral; counter «المحطة X من Y».
+  Controls like prototype: big emerald التالي, round coral play/pause,
+  outlined السابق (disabled at ends).
+- Verified local prod 390px: tree 9 nodes (عبد المطلب -> عبد الله/آمنة -> ...),
+  medallion 73px after zoom-in / 41px zoomed out, dots counter 27/54 and
+  54/54 with current dot matching. Lint/typecheck/159 tests/validate/build pass.

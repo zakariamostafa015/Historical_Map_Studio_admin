@@ -7,7 +7,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import {
   arcPoint, borderAt, buildTimeline, categoryMeta, characterPosition, DEFAULT_CHARACTER_IDS,
   eventsAtPlace, familyTree, footprintsAlong, JOURNEY_DURATION_MS, MAX_CHARACTERS,
-  placeLabelAtZoom, placeVisibleAtZoom, visiblePath,
+  medallionSizeAtZoom, placeLabelAtZoom, placeVisibleAtZoom, visiblePath,
+  type FamilyTree, type JourneyCharacter,
   type Coord, type JourneyData, type JourneyEvent,
 } from "./model";
 import { FOOTPRINT_LAYER, footprintImage, visitorStyle } from "./map-style";
@@ -20,6 +21,88 @@ type MarkerInstance = InstanceType<MapLibreModule["Marker"]>;
 const PLACE_GLYPH: Record<string, string> = {
   city: "⬢", settlement: "●", battlefield: "✦", mountain: "▲", cave: "◐", landmark: "◆", region: "◯",
 };
+
+
+/** Historical name plate: calligraphic medallion, never a face. */
+function NamePlate({ character, size = "chip" }: { character: JourneyCharacter; size?: "chip" | "tree" }) {
+  return (
+    <span className={`jv-plate jv-plate-${size}`} style={{ "--char-color": character.color } as React.CSSProperties} aria-hidden="true">
+      <span className="jv-plate-star">
+        <span className="jv-plate-name">{character.plateName}</span>
+        {size === "tree" && character.plateTitle && <span className="jv-plate-title">{character.plateTitle}</span>}
+      </span>
+    </span>
+  );
+}
+
+/** Real branching family tree: grandparents -> parents -> person + spouses
+ *  -> children, with SVG connector lines. Tap any node to open their tree. */
+function FamilyTreeDiagram({ tree, onSelect }: { tree: FamilyTree; onSelect: (id: string) => void }) {
+  const rows: { label: string; people: JourneyCharacter[]; center?: boolean }[] = [
+    { label: "الأجداد", people: tree.grandparents },
+    { label: "الوالدان", people: tree.parents },
+    { label: "", people: [tree.character, ...tree.spouses], center: true },
+    { label: "الأبناء", people: tree.children },
+  ].filter((row) => row.people.length > 0);
+  const NODE_W = 92, NODE_H = 104, ROW_H = 128;
+  const width = Math.max(320, ...rows.map((r) => r.people.length * NODE_W));
+  const height = rows.length * ROW_H;
+  const pos = new Map<string, { x: number; y: number }>();
+  rows.forEach((row, ri) => {
+    row.people.forEach((person, i) => {
+      pos.set(`${ri}:${person.id}`, {
+        x: width / 2 + (i - (row.people.length - 1) / 2) * NODE_W,
+        y: ri * ROW_H + NODE_H / 2,
+      });
+    });
+  });
+  const lines: { x1: number; y1: number; x2: number; y2: number; dashed?: boolean }[] = [];
+  const link = (a: { x: number; y: number } | undefined, b: { x: number; y: number } | undefined, dashed = false) => {
+    if (a && b) lines.push({ x1: a.x, y1: a.y + NODE_H / 2 - 6, x2: b.x, y2: b.y - NODE_H / 2 + 6, dashed });
+  };
+  const rowIndex = (label: string) => rows.findIndex((r) => r.label === label);
+  const centerRow = rows.findIndex((r) => r.center);
+  const me = pos.get(`${centerRow}:${tree.character.id}`);
+  // Grandparents descend to parents; parents descend to the person.
+  for (const gp of tree.grandparents) for (const par of tree.parents) link(pos.get(`${rowIndex("الأجداد")}:${gp.id}`), pos.get(`${rowIndex("الوالدان")}:${par.id}`));
+  for (const par of tree.parents) link(pos.get(`${rowIndex("الوالدان")}:${par.id}`), me);
+  // Spouses beside the person (horizontal), children branch below.
+  for (const spouse of tree.spouses) {
+    const sp = pos.get(`${centerRow}:${spouse.id}`);
+    if (me && sp) lines.push({ x1: me.x, y1: me.y, x2: sp.x, y2: sp.y, dashed: true });
+  }
+  for (const child of tree.children) link(me, pos.get(`${rowIndex("الأبناء")}:${child.id}`));
+  return (
+    <div className="jv-tree-scroll">
+      <div className="jv-tree" style={{ width, height }} role="tree" aria-label={`شجرة عائلة ${tree.character.name}`}>
+        <svg className="jv-tree-lines" width={width} height={height} aria-hidden="true">
+          {lines.map((l, i) => (
+            <path key={i} d={`M ${l.x1} ${l.y1} C ${l.x1} ${(l.y1 + l.y2) / 2}, ${l.x2} ${(l.y1 + l.y2) / 2}, ${l.x2} ${l.y2}`}
+              fill="none" stroke="#0e7a5f" strokeWidth="2" strokeDasharray={l.dashed ? "5 4" : undefined} opacity="0.65" />
+          ))}
+        </svg>
+        {rows.map((row, ri) => row.people.map((person) => {
+          const at = pos.get(`${ri}:${person.id}`)!;
+          const isMe = row.center && person.id === tree.character.id;
+          return (
+            <button key={`${ri}:${person.id}`} type="button" role="treeitem"
+              className={`jv-tree-node${isMe ? " is-me" : ""}`} aria-selected={isMe}
+              style={{ left: at.x - NODE_W / 2, top: at.y - NODE_H / 2, width: NODE_W }}
+              onClick={() => onSelect(person.id)} aria-label={`شجرة ${person.name}`}>
+              <NamePlate character={person} size="tree" />
+              <span className="jv-tree-name">{person.name}</span>
+            </button>
+          );
+        }))}
+      </div>
+      {tree.siblings.length > 0 && (
+        <p className="jv-tree-siblings">الإخوة: {tree.siblings.map((sib, i) => (
+          <span key={sib.id}>{i > 0 ? "، " : ""}<button type="button" className="jv-tree-sibling" onClick={() => onSelect(sib.id)}>{sib.name}</button></span>
+        ))}</p>
+      )}
+    </div>
+  );
+}
 
 export function JourneyVisitor({ data }: { data: JourneyData }) {
   const characterById = useMemo(() => new Map(data.characters.map((c) => [c.id, c])), [data]);
@@ -78,14 +161,22 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
     const groups: (typeof points)[] = [];
     for (const item of points) {
       const group = groups.find(
-        (g) => Math.hypot(g[0].point.x - item.point.x, g[0].point.y - item.point.y) < 70,
+        (g) => Math.hypot(g[0].point.x - item.point.x, g[0].point.y - item.point.y) < medallionSizeAtZoom(stateRef.current.zoom) + 30,
       );
       if (group) group.push(item);
       else groups.push([item]);
     }
+    const size = medallionSizeAtZoom(stateRef.current.zoom);
     for (const group of groups) {
+      const cols = group.length > 1 ? 2 : 1;
       group.forEach((item, index) => {
-        item.entry.marker.setOffset([(index - (group.length - 1) / 2) * 22, -48 - index * 36]);
+        const col = index % cols;
+        const row = Math.floor(index / cols);
+        const rows = Math.ceil(group.length / cols);
+        item.entry.marker.setOffset([
+          (col - (cols - 1) / 2) * (size + 6),
+          -(size / 2 + 14) - (rows - 1 - row) * (size + 6),
+        ]);
       });
     }
     for (const place of stateRef.current.data.places) {
@@ -276,10 +367,11 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
         el.style.setProperty("--char-color", character.color);
         el.style.setProperty("--slot", String(index));
         el.setAttribute("aria-label", `ملف ${character.name}`);
-        el.innerHTML = `<span class="jv-medallion-name"></span>`;
-        el.querySelector(".jv-medallion-name")!.textContent = character.name;
+        el.innerHTML = `<span class="jv-medallion-star"><span class="jv-medallion-name"></span><span class="jv-medallion-title"></span></span>`;
+        el.querySelector(".jv-medallion-name")!.textContent = character.plateName;
+        el.querySelector(".jv-medallion-title")!.textContent = character.plateTitle;
         el.addEventListener("click", () => setProfileId(id));
-        const marker = new maplibre.Marker({ element: el, offset: [0, -48] })
+        const marker = new maplibre.Marker({ element: el, offset: [0, -40] })
           .setLngLat([42.5, 24.5])
           .addTo(map);
         medallionsRef.current.set(id, { marker, el });
@@ -312,7 +404,7 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIndex, selectedIds, reducedMotion]);
 
-  useEffect(() => { paintPlaces(); }, [zoom, paintPlaces]);
+  useEffect(() => { paintPlaces(); decollide(); }, [zoom, paintPlaces, decollide]);
 
   // Autoplay: pause at each stop long enough to read, then move on.
   useEffect(() => {
@@ -360,7 +452,9 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
   const placeSheet = placeSheetId ? placeById.get(placeSheetId) : null;
 
   return (
-    <div className="jv-root" dir="rtl" onKeyDown={onKeyDown}>
+    <div className="jv-root" dir="rtl" onKeyDown={onKeyDown}
+      data-medallion-title={medallionSizeAtZoom(zoom) >= 59 ? "show" : "hide"}
+      style={{ "--medallion-size": `${medallionSizeAtZoom(zoom)}px` } as React.CSSProperties}>
       <div ref={containerRef} className="jv-map" role="application" aria-label="خريطة تاريخية تفاعلية" />
 
       <header className="jv-topbar">
@@ -375,7 +469,7 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
                 style={{ "--char-color": character.color } as React.CSSProperties}
                 onClick={() => setProfileId(id)}
               >
-                <span className="jv-chip-dot" aria-hidden="true" />
+                <NamePlate character={character} />
                 {character.name}
               </button>
             );
@@ -396,7 +490,7 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
                   style={{ "--char-color": character.color } as React.CSSProperties}
                   onClick={() => toggleCharacter(character.id)}
                 >
-                  <span className="jv-chip-dot" aria-hidden="true" />
+                  <NamePlate character={character} />
                   {character.name}
                   {active ? " ✓" : ""}
                 </button>
@@ -436,7 +530,7 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
                     style={{ "--char-color": character.color } as React.CSSProperties}
                     onClick={() => setProfileId(id)}
                   >
-                    <span className="jv-chip-dot" aria-hidden="true" />
+                    <NamePlate character={character} />
                     {character.name}
                   </button>
                 );
@@ -444,8 +538,20 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
             </div>
             {cardEvent.sourceLabel && <p className="jv-card-source">المصدر: {cardEvent.sourceLabel}</p>}
           </div>
+          <p className="jv-step-count">المحطة {timeline.length ? stepIndex + 1 : 0} من {timeline.length} — محطات أحداث فقط</p>
+          <div className="jv-dots" role="group" aria-label="أحداث الرحلة">
+            {timeline.map((entry, index) => (
+              <button
+                key={entry.event.id} type="button"
+                className={`jv-dot${index === stepIndex ? " is-current" : index < stepIndex ? " is-done" : ""}`}
+                aria-label={`${entry.event.title} — ${entry.event.dateLabel}`}
+                aria-current={index === stepIndex}
+                onClick={() => goTo(index)}
+              />
+            ))}
+          </div>
           <nav className="jv-controls" aria-label="التنقل بين الأحداث">
-            <button type="button" onClick={() => goTo(stepIndex - 1)} disabled={stepIndex <= 0} aria-label="الحدث السابق">السابق</button>
+            <button type="button" className="jv-next" onClick={() => goTo(stepIndex + 1)} disabled={stepIndex >= timeline.length - 1} aria-label="الحدث التالي">التالي</button>
             <button
               type="button" className="jv-play"
               onClick={() => {
@@ -454,22 +560,10 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
               }}
               aria-label={playing ? "إيقاف التشغيل التلقائي" : "تشغيل الرحلة تلقائيًا"}
             >
-              {playing ? "إيقاف" : "تشغيل الرحلة"}
+              {playing ? "❚❚" : "▶"}
             </button>
-            <button type="button" onClick={() => goTo(stepIndex + 1)} disabled={stepIndex >= timeline.length - 1} aria-label="الحدث التالي">التالي</button>
-            <span className="jv-step-count">{timeline.length ? stepIndex + 1 : 0} / {timeline.length}</span>
+            <button type="button" className="jv-prev" onClick={() => goTo(stepIndex - 1)} disabled={stepIndex <= 0} aria-label="الحدث السابق">السابق</button>
           </nav>
-          <div className="jv-dots" role="group" aria-label="أحداث الرحلة">
-            {timeline.map((entry, index) => (
-              <button
-                key={entry.event.id} type="button"
-                className={`jv-dot${index === stepIndex ? " is-current" : ""}`}
-                aria-label={`${entry.event.title} — ${entry.event.dateLabel}`}
-                aria-current={index === stepIndex}
-                onClick={() => goTo(index)}
-              />
-            ))}
-          </div>
         </section>
       )}
 
@@ -504,46 +598,16 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
         <section className="jv-sheet" aria-label={`ملف ${profile.character.name}`}>
           <button type="button" className="jv-sheet-close" onClick={() => setProfileId(null)} aria-label="إغلاق">✕</button>
           <h2>
-            <span className="jv-chip-dot" style={{ backgroundColor: profile.character.color }} aria-hidden="true" />
+            <NamePlate character={profile.character} size="tree" />
             {profile.character.name}
           </h2>
           {profile.character.bio && <p className="jv-sheet-notes">{profile.character.bio}</p>}
           <h3>شجرة العائلة</h3>
-          <div className="jv-family">
-            {profile.parents.length > 0 && (
-              <div className="jv-family-row">
-                <span className="jv-family-label">الوالدان</span>
-                {profile.parents.map((person) => (
-                  <button key={person.id} type="button" className="jv-chip" style={{ "--char-color": person.color } as React.CSSProperties} onClick={() => setProfileId(person.id)}>
-                    <span className="jv-chip-dot" aria-hidden="true" />{person.name}
-                  </button>
-                ))}
-              </div>
-            )}
-            {profile.spouses.length > 0 && (
-              <div className="jv-family-row">
-                <span className="jv-family-label">الزوج / الزوجة</span>
-                {profile.spouses.map((person) => (
-                  <button key={person.id} type="button" className="jv-chip" style={{ "--char-color": person.color } as React.CSSProperties} onClick={() => setProfileId(person.id)}>
-                    <span className="jv-chip-dot" aria-hidden="true" />{person.name}
-                  </button>
-                ))}
-              </div>
-            )}
-            {profile.children.length > 0 && (
-              <div className="jv-family-row">
-                <span className="jv-family-label">الأبناء</span>
-                {profile.children.map((person) => (
-                  <button key={person.id} type="button" className="jv-chip" style={{ "--char-color": person.color } as React.CSSProperties} onClick={() => setProfileId(person.id)}>
-                    <span className="jv-chip-dot" aria-hidden="true" />{person.name}
-                  </button>
-                ))}
-              </div>
-            )}
-            {!profile.parents.length && !profile.spouses.length && !profile.children.length && (
-              <p>لا علاقات عائلية مسجلة بعد لهذه الشخصية.</p>
-            )}
-          </div>
+          {(profile.grandparents.length || profile.parents.length || profile.spouses.length || profile.children.length) ? (
+            <FamilyTreeDiagram tree={profile} onSelect={setProfileId} />
+          ) : (
+            <p>لا علاقات عائلية مسجلة بعد لهذه الشخصية.</p>
+          )}
         </section>
       )}
     </div>

@@ -67,11 +67,15 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
 
   // Character / relation forms
   const [charName, setCharName] = useState("");
+  const [charPlateName, setCharPlateName] = useState("");
+  const [charPlateTitle, setCharPlateTitle] = useState("");
   const [charColor, setCharColor] = useState(COLOR_SWATCHES[0]);
   const [charBio, setCharBio] = useState("");
+  const [editingCharId, setEditingCharId] = useState("");
   const [relFrom, setRelFrom] = useState("");
   const [relTo, setRelTo] = useState("");
   const [relKind, setRelKind] = useState("parentage");
+  const [relParentRole, setRelParentRole] = useState("father");
 
   // Border form
   const [borderName, setBorderName] = useState("");
@@ -95,10 +99,17 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, proposals],
   );
-  const allCharacters = useMemo(
-    () => [...data.characters, ...proposedCharacters.map((p) => ({
-      id: String(p.id), name: String(p.name), bio: String(p.bio ?? ""), color: String(p.color),
-    }))],
+  const allCharacters = useMemo(() => {
+    const merged = new Map(data.characters.map((c) => [c.id, c]));
+    for (const p of proposedCharacters) {
+      merged.set(String(p.id), {
+        id: String(p.id), name: String(p.name),
+        plateName: String(p.plateName ?? p.name), plateTitle: String(p.plateTitle ?? ""),
+        bio: String(p.bio ?? ""), color: String(p.color),
+      });
+    }
+    return [...merged.values()];
+  },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, proposals],
   );
@@ -221,14 +232,26 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     setEventTitle(""); setEventStory(""); setEventParticipants([]);
   };
 
+  const loadCharacterForEdit = (id: string) => {
+    setEditingCharId(id);
+    const existing = allCharacters.find((c) => c.id === id);
+    if (!existing) { setCharName(""); setCharPlateName(""); setCharPlateTitle(""); setCharBio(""); return; }
+    setCharName(existing.name); setCharPlateName(existing.plateName);
+    setCharPlateTitle(existing.plateTitle); setCharColor(existing.color); setCharBio(existing.bio);
+  };
+
   const submitCharacter = () => {
     if (!charName.trim()) { setNotice("اكتب اسم الشخصية."); return; }
     addProposal({
       kind: "character",
-      summary: `شخصية: ${charName}`,
-      payload: { id: newId("character"), name: charName.trim(), color: charColor, bio: charBio.trim() },
-    }, "أُضيفت الشخصية إلى المقترحات.");
-    setCharName(""); setCharBio("");
+      summary: `${editingCharId ? "تعديل" : "شخصية"}: ${charName} (لوحة: ${charPlateName || charName}${charPlateTitle ? ` / ${charPlateTitle}` : ""})`,
+      payload: {
+        id: editingCharId || newId("character"), name: charName.trim(),
+        plateName: charPlateName.trim() || charName.trim(), plateTitle: charPlateTitle.trim(),
+        color: charColor, bio: charBio.trim(),
+      },
+    }, editingCharId ? "أُضيف تعديل الشخصية إلى المقترحات — شاهده في المعاينة كزائر." : "أُضيفت الشخصية إلى المقترحات.");
+    setCharName(""); setCharPlateName(""); setCharPlateTitle(""); setCharBio(""); setEditingCharId("");
   };
 
   const submitRelation = () => {
@@ -236,9 +259,9 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     const nameOf = (id: string) => allCharacters.find((c) => c.id === id)?.name ?? id;
     addProposal({
       kind: "relation",
-      summary: `علاقة: ${nameOf(relFrom)} ← ${nameOf(relTo)} (${relKind === "parentage" ? "أب/أم" : "زوج/زوجة"})`,
-      payload: { fromId: relFrom, toId: relTo, kind: relKind, parentRole: relKind === "parentage" ? "father" : null },
-    }, "أُضيفت العلاقة إلى المقترحات وستظهر في شجرة العائلة.");
+      summary: `علاقة: ${nameOf(relFrom)} ← ${nameOf(relTo)} (${relKind === "parentage" ? (relParentRole === "mother" ? "أم" : "أب") : "زوج/زوجة"})`,
+      payload: { fromId: relFrom, toId: relTo, kind: relKind, parentRole: relKind === "parentage" ? relParentRole : null },
+    }, "أُضيفت العلاقة إلى المقترحات وستظهر في شجرة العائلة المتفرعة — شاهدها في المعاينة كزائر.");
   };
 
   const submitBorder = () => {
@@ -488,10 +511,25 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
 
         {tab === "character" && (
           <form onSubmit={(e) => { e.preventDefault(); submitCharacter(); }}>
-            <h2>إضافة شخصية</h2>
-            <label>الاسم
+            <h2>{editingCharId ? "تعديل شخصية" : "إضافة شخصية"}</h2>
+            <label>تعديل شخصية موجودة (أو اتركها لإضافة جديدة)
+              <select value={editingCharId} onChange={(e) => loadCharacterForEdit(e.target.value)}>
+                <option value="">شخصية جديدة…</option>
+                {data.characters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </label>
+            <label>الاسم الكامل
               <input value={charName} onChange={(e) => setCharName(e.target.value)} required />
             </label>
+            <div className="ja-row">
+              <label>اسم لوحة الاسم التاريخية
+                <input value={charPlateName} onChange={(e) => setCharPlateName(e.target.value)} placeholder="مثال: عمر" />
+              </label>
+              <label>لقب اللوحة
+                <input value={charPlateTitle} onChange={(e) => setCharPlateTitle(e.target.value)} placeholder="مثال: بن الخطاب" />
+              </label>
+            </div>
+            <p className="ja-hint">اللوحة صورة اسم بخط تاريخي من غير وجه — تظهر على الخريطة وتكبر مع التكبير ويظهر اللقب عند الاقتراب.</p>
             <fieldset>
               <legend>لون الشخصية ومسارها</legend>
               <div className="ja-swatches">
@@ -508,7 +546,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             <label>نبذة
               <textarea value={charBio} onChange={(e) => setCharBio(e.target.value)} rows={3} />
             </label>
-            <button type="submit" className="ja-btn ja-btn-primary">إضافة الشخصية</button>
+            <button type="submit" className="ja-btn ja-btn-primary">{editingCharId ? "حفظ التعديل كمقترح" : "إضافة الشخصية"}</button>
             <p className="ja-hint">الشخصيات الحالية: {allCharacters.map((c) => c.name).join("، ")}</p>
           </form>
         )}
@@ -528,6 +566,14 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 <option value="spouse">زوج / زوجة</option>
               </select>
             </label>
+            {relKind === "parentage" && (
+              <label>دور الشخصية الأولى
+                <select value={relParentRole} onChange={(e) => setRelParentRole(e.target.value)}>
+                  <option value="father">أب</option>
+                  <option value="mother">أم</option>
+                </select>
+              </label>
+            )}
             <label>الشخصية الثانية
               <select value={relTo} onChange={(e) => setRelTo(e.target.value)} required>
                 <option value="">اختر…</option>

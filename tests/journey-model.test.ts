@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   buildJourneyData, buildTimeline, characterStops, footprintsAlong,
-  journeyBetween, visiblePath, type JourneyData,
+  familyTree, journeyBetween, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
 } from "../src/journey/model";
 
 function fixture(): JourneyData {
@@ -91,4 +91,32 @@ test("footprints are many, small, alternating, and progress-gated", () => {
   assert.ok(full.length >= 20, `expected many footprints, got ${full.length}`);
   assert.ok(half.length < full.length);
   assert.deepEqual(full.slice(0, 4).map((f) => f.side), [1, -1, 1, -1]);
+});
+
+test("name plates and zoom-proportional medallion size", () => {
+  assert.deepEqual(namePlate("umar-ibn-al-khattab", "عمر بن الخطاب"), { plateName: "عمر", plateTitle: "بن الخطاب" });
+  assert.deepEqual(namePlate("x", "خديجة بنت خويلد"), { plateName: "خديجة", plateTitle: "بنت خويلد" });
+  assert.equal(medallionSizeAtZoom(3.2), 41);
+  assert.equal(medallionSizeAtZoom(4.35), 45);
+  assert.equal(medallionSizeAtZoom(6), 59);
+  assert.equal(medallionSizeAtZoom(10), 80);
+  assert.ok(medallionSizeAtZoom(5) > 45 && medallionSizeAtZoom(5) < 59);
+  const data = buildJourneyData({
+    characters: ["gp", "dad", "mom", "me", "wife", "kid", "bro"].map((id) => ({ id, name: { ar: id }, biography: { ar: "" } })),
+    locations: [], events: [], "event-participants": [], "event-locations": [],
+    sources: [], citations: [], media: [], regions: [],
+    "relationship-claims": [
+      { fromPersonId: "gp", toPersonId: "dad", kind: "parentage", parentRole: "father" },
+      { fromPersonId: "dad", toPersonId: "me", kind: "parentage", parentRole: "father" },
+      { fromPersonId: "mom", toPersonId: "me", kind: "parentage", parentRole: "mother" },
+      { fromPersonId: "dad", toPersonId: "bro", kind: "parentage", parentRole: "father" },
+      { fromPersonId: "me", toPersonId: "wife", kind: "spouse" },
+      { fromPersonId: "me", toPersonId: "kid", kind: "parentage", parentRole: "father" },
+    ],
+  });
+  const tree = familyTree(data, "me")!;
+  assert.deepEqual(tree.grandparents.map((c) => c.id), ["gp"]);
+  assert.deepEqual(tree.parents.map((c) => c.id), ["dad", "mom"]);
+  assert.deepEqual(tree.siblings.map((c) => c.id), ["bro"]);
+  assert.deepEqual(tree.children.map((c) => c.id), ["kid"]);
 });

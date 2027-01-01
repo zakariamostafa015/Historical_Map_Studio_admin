@@ -111,29 +111,60 @@
   white-space: nowrap; pointer-events: none;
 }
 
-/* Name medallions — no faces. */
+/* Historical name plates — calligraphic medallions, no faces. Size is
+   proportional to zoom via --medallion-size (41 far -> 80 close). */
 .jv-medallion {
-  border: 3px solid var(--char-color);
-  background: #fff8ec;
-  color: #21312b;
-  border-radius: 999px;
-  padding: 0.3rem 0.75rem;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 3px 12px rgba(20, 60, 50, 0.4);
-  white-space: nowrap;
+  inline-size: var(--medallion-size, 45px);
+  block-size: var(--medallion-size, 45px);
+  padding: 0; border: none; background: none; cursor: pointer; font: inherit;
+  transition: inline-size 0.25s ease, block-size 0.25s ease;
 }
-.jv-medallion::after {
-  content: "";
-  position: absolute;
-  inset-block-end: -9px;
-  inset-inline-start: 50%;
-  transform: translateX(50%);
-  border: 5px solid transparent;
-  border-block-start-color: var(--char-color);
+.jv-medallion-star, .jv-plate-star {
+  inline-size: 100%; block-size: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0; text-align: center; color: #ffffff; font-weight: 700;
+  background:
+    radial-gradient(circle, transparent 58%, rgba(255,248,236,.9) 59%, transparent 62%),
+    var(--char-color, #0e7a5f);
+  clip-path: polygon(50% 0, 71% 8%, 92% 29%, 100% 50%, 92% 71%, 71% 92%, 50% 100%, 29% 92%, 8% 71%, 0 50%, 8% 29%, 29% 8%);
+  filter: drop-shadow(0 3px 8px rgba(20, 60, 50, 0.45));
 }
+.jv-medallion-name {
+  font-size: calc(var(--medallion-size, 45px) * 0.3);
+  line-height: 1.15; padding-inline: 12%;
+  text-shadow: 0 1px 3px rgba(0,0,0,.35);
+}
+.jv-medallion-title {
+  font-size: calc(var(--medallion-size, 45px) * 0.17);
+  line-height: 1.2; opacity: 0; max-block-size: 0; overflow: hidden;
+  transition: opacity 0.25s ease;
+}
+.jv-root[data-medallion-title="show"] .jv-medallion-title { opacity: .95; max-block-size: 2em; }
+
+/* Name plates inside chips / picker / participants */
+.jv-plate { display: inline-block; flex: none; }
+.jv-plate-chip { inline-size: 2rem; block-size: 2rem; }
+.jv-plate-chip .jv-plate-name { font-size: 0.52rem; line-height: 1.1; padding-inline: 14%; }
+.jv-plate-tree { inline-size: 4.2rem; block-size: 4.2rem; }
+.jv-plate-tree .jv-plate-name { font-size: 0.95rem; line-height: 1.15; padding-inline: 12%; }
+.jv-plate-tree .jv-plate-title { font-size: 0.58rem; line-height: 1.2; opacity: .95; }
+
+/* Branching family tree */
+.jv-tree-scroll { overflow-x: auto; padding-block-end: 0.3rem; }
+.jv-tree { position: relative; margin-inline: auto; }
+.jv-tree-lines { position: absolute; inset: 0; }
+.jv-tree-node {
+  position: absolute; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; cursor: pointer; font: inherit; padding: 2px;
+}
+.jv-tree-node.is-me .jv-plate-tree { filter: drop-shadow(0 0 0.45rem rgba(232, 93, 74, 0.8)); }
+.jv-tree-name { font-size: 0.72rem; font-weight: 700; color: #21312b; line-height: 1.25; text-align: center; }
+.jv-tree-siblings { font-size: 0.85rem; margin: 0.3rem 0 0; }
+.jv-tree-sibling {
+  font: inherit; font-weight: 700; color: #147d9e; background: none; border: none;
+  cursor: pointer; padding: 0.15rem 0.2rem; text-decoration: underline;
+}
+.jv-tree-node:focus-visible, .jv-tree-sibling:focus-visible { outline: 3px solid #147d9e; outline-offset: 2px; }
 
 /* Dynamic event card */
 .jv-card {
@@ -173,25 +204,37 @@
 .jv-card-story { margin: 0.35rem 0; line-height: 1.75; font-size: 0.95rem; }
 .jv-card-people { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-block: 0.5rem; }
 .jv-card-source { margin: 0.2rem 0 0.4rem; font-size: 0.78rem; color: #5b6b63; }
-.jv-controls {
-  display: flex; align-items: center; gap: 0.5rem;
-  padding: 0.45rem 1rem 0.2rem;
+.jv-step-count { text-align: center; font-size: 0.82rem; color: #5b6b63; font-weight: 700; margin: 0.35rem 1rem 0; }
+.jv-dots {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.32rem; padding: 0.45rem 1rem 0.1rem;
 }
-.jv-controls button {
-  font: inherit; font-weight: 700; cursor: pointer;
-  border: 2px solid #0e7a5f; background: #ffffff; color: #0e7a5f;
-  border-radius: 999px; padding: 0.4rem 1rem; min-block-size: 2.6rem;
-}
-.jv-controls button:disabled { opacity: 0.35; cursor: default; }
-.jv-controls .jv-play { background: #0e7a5f; color: #ffffff; flex: 1; }
-.jv-step-count { font-size: 0.82rem; color: #5b6b63; font-weight: 700; }
-.jv-dots { display: flex; flex-wrap: nowrap; gap: 0.3rem; padding: 0.4rem 1rem 0.7rem; overflow-x: auto; scrollbar-width: none; }
 .jv-dot {
   flex: none;
-  inline-size: 0.65rem; block-size: 0.65rem; border-radius: 50%;
-  border: 2px solid #0e7a5f; background: transparent; cursor: pointer; padding: 0;
+  inline-size: 0.55rem; block-size: 0.55rem; border-radius: 50%;
+  border: none; background: #d8c9a3; cursor: pointer; padding: 0;
 }
-.jv-dot.is-current { background: #e85d4a; border-color: #e85d4a; transform: scale(1.35); }
+.jv-dot.is-done { background: #0e7a5f; }
+.jv-dot.is-current { background: #e85d4a; transform: scale(1.45); box-shadow: 0 0 0 3px rgba(232,93,74,.3); }
+.jv-controls {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.55rem 1rem 0.85rem;
+}
+.jv-controls button { font: inherit; font-weight: 700; cursor: pointer; min-block-size: 3.1rem; }
+.jv-controls .jv-next {
+  flex: 1; border: none; background: #0e7a5f; color: #ffffff;
+  border-radius: 999px; font-size: 1.05rem; padding: 0.6rem 1rem;
+}
+.jv-controls .jv-prev {
+  flex: 1; border: 2px solid #0e7a5f; background: #ffffff; color: #0e7a5f;
+  border-radius: 999px; font-size: 1.05rem; padding: 0.6rem 1rem;
+}
+.jv-controls button:disabled { opacity: 0.35; cursor: default; }
+.jv-controls .jv-play {
+  flex: none; inline-size: 3.4rem; block-size: 3.4rem; border-radius: 50%;
+  border: none; background: #e85d4a; color: #ffffff; font-size: 1.15rem;
+  display: grid; place-items: center; box-shadow: 0 4px 14px rgba(232,93,74,.45);
+}
 
 /* Sheets: place events, character profile + genealogy */
 .jv-sheet {
@@ -219,9 +262,6 @@
   padding: 0.6rem 0.8rem; min-block-size: 2.8rem;
 }
 .jv-place-event-date { color: #e85d4a; font-weight: 700; white-space: nowrap; font-size: 0.85rem; }
-.jv-family { display: grid; gap: 0.55rem; }
-.jv-family-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-.jv-family-label { font-weight: 700; color: #5b6b63; font-size: 0.85rem; min-inline-size: 5.5rem; }
 
 @media (min-width: 760px) {
   .jv-card { inset-inline-start: auto; inset-inline-end: 1rem; inline-size: 26rem; }
