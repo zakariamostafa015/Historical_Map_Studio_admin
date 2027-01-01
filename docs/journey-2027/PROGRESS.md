@@ -29,3 +29,6 @@
 - Not verified: live site (no push in this task), OSM tile rendering and
   Nominatim search on a real network, animation judged in motion on a
   real phone, event image loading (Wikimedia blocked in sandbox).
+
+## Live verification 2027-01-01
+- Pushed 78cbfb5 (data) + 749394c (visitor+admin). Vercel deploy confirmed: live / contains رحلة عبر التاريخ/ولادة النبي/تشغيل الرحلة; live /admin contains إدارة الخريطة التاريخية/معاينة كزائر/إضافة مكان (HTTP 200 both). Sandbox Chromium cannot tunnel to live (ERR_TUNNEL_CONNECTION_FAILED, known); phone-width screenshots taken on identical local prod build. Owner phone check still needed for motion feel.
