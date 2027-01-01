@@ -1,0 +1,492 @@
+// Journey model (2027 redesign): a character EVENT timeline, not a calendar.
+// Time only exists where an event exists — empty months/years never appear.
+// Pure functions over a small DTO so the server component owns data loading
+// (via the existing seed/service layer) and React never imports data/*.json.
+
+export type Coord = [number, number];
+
+export interface JourneyCharacter {
+  id: string;
+  name: string;
+  bio: string;
+  color: string;
+}
+
+export interface JourneyPlace {
+  id: string;
+  name: string;
+  kind: string; // city | settlement | battlefield | mountain | cave | landmark | region
+  coord: Coord | null;
+  notes: string;
+  eventCount: number;
+}
+
+export interface JourneyEvent {
+  id: string;
+  title: string;
+  story: string;
+  category: string;
+  dateLabel: string;
+  /** Fractional CE year used only for ordering; never shown as a calendar. */
+  sortKey: number;
+  approximate: boolean;
+  placeIds: string[];
+  /** Primary place (destination first) — where participants end up. */
+  placeId: string | null;
+  participantIds: string[];
+  sourceLabel: string;
+  image: { url: string; attribution: string } | null;
+}
+
+export interface JourneyRelation {
+  fromId: string;
+  toId: string;
+  kind: string; // parentage | spouse | ...
+  parentRole: string | null;
+}
+
+export interface JourneyBorder {
+  id: string;
+  name: string;
+  theme: string;
+  /** Inclusive CE-year window in which this snapshot is shown. */
+  fromKey: number;
+  toKey: number;
+  polygon: Coord[];
+  illustrative: boolean;
+}
+
+export interface JourneyData {
+  characters: JourneyCharacter[];
+  places: JourneyPlace[];
+  events: JourneyEvent[];
+  relations: JourneyRelation[];
+  borders: JourneyBorder[];
+}
+
+/** Luminous palette: sand land, turquoise sea, emerald + coral. No gold. */
+export const PALETTE = {
+  land: "#f2d492",
+  landEdge: "#d9a75f",
+  sea: "#2fb3a6",
+  seaDeep: "#1d8f96",
+  emerald: "#0e7a5f",
+  coral: "#e85d4a",
+  ink: "#21312b",
+  paper: "#fff8ec",
+} as const;
+
+/** Character colors: rich, harmonious, never gold/pale. Assigned by id hash
+ *  unless the character is one of the four defaults with a fixed color. */
+const CHARACTER_COLORS = ["#0e7a5f", "#e85d4a", "#147d9e", "#7a4fa3", "#c2457a", "#2e7d32", "#b3541e", "#38618c"];
+const FIXED_COLORS: Record<string, string> = {
+  "prophet-muhammad": "#0e7a5f",
+  "abu-bakr-al-siddiq": "#e85d4a",
+  "umar-ibn-al-khattab": "#147d9e",
+  "ali-ibn-abi-talib": "#7a4fa3",
+};
+
+export function characterColor(id: string): string {
+  if (FIXED_COLORS[id]) return FIXED_COLORS[id];
+  let hash = 0;
+  for (const ch of id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return CHARACTER_COLORS[hash % CHARACTER_COLORS.length];
+}
+
+export const DEFAULT_CHARACTER_IDS = [
+  "prophet-muhammad",
+  "abu-bakr-al-siddiq",
+  "umar-ibn-al-khattab",
+  "ali-ibn-abi-talib",
+];
+export const MAX_CHARACTERS = 4;
+
+/** Event-type strip colors + Arabic labels for the dynamic card. */
+export const CATEGORY_META: Record<string, { label: string; color: string; pattern: string }> = {
+  battle: { label: "غزوة / معركة", color: "#e85d4a", pattern: "stripes" },
+  migration: { label: "هجرة / رحلة", color: "#147d9e", pattern: "waves" },
+  religious: { label: "حدث ديني", color: "#0e7a5f", pattern: "arches" },
+  political: { label: "حدث سياسي", color: "#7a4fa3", pattern: "diamonds" },
+  death: { label: "وفاة", color: "#5b6b63", pattern: "dots" },
+  other: { label: "حدث", color: "#b3541e", pattern: "grid" },
+};
+export function categoryMeta(category: string) {
+  return CATEGORY_META[category] ?? CATEGORY_META.other;
+}
+
+// ---------------------------------------------------------------------------
+// Building the DTO from the canonical dataset collections (structural input,
+// so tests can pass synthetic fixtures and the server passes studioSeed).
+// ---------------------------------------------------------------------------
+
+type AnyRecord = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+function ar(value: AnyRecord | undefined): string {
+  return value?.ar ?? value?.en ?? "";
+}
+
+/** Convert a historical date to a fractional CE ordering key + Arabic label. */
+export function dateKeyAndLabel(date: AnyRecord | undefined): { sortKey: number; label: string; approximate: boolean } {
+  if (!date) return { sortKey: 0, label: "تاريخ غير مؤكد", approximate: true };
+  const point = date.kind === "range" ? date.start : date.date;
+  const year: number = point?.year ?? 0;
+  const month: number = point?.month ?? 1;
+  const approximate = date.certainty !== "stated";
+  if (date.calendar === "hijri") {
+    // 1 AH began July 622 CE; a Hijri year ≈ 0.9702 solar years.
+    const sortKey = 622.5 + (year - 1) * 0.9702 + ((month - 1) / 12) * 0.9702;
+    const label = point?.precision === "month" || point?.month
+      ? `${hijriMonthName(month)} ${year} هـ`
+      : `${year} هـ`;
+    return { sortKey, label: approximate ? `نحو ${label}` : label, approximate };
+  }
+  const sortKey = year + (month - 1) / 12;
+  const label = `${year} م`;
+  return { sortKey, label: approximate ? `نحو ${label}` : label, approximate };
+}
+
+const HIJRI_MONTHS = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+export function hijriMonthName(month: number): string {
+  return HIJRI_MONTHS[Math.min(12, Math.max(1, month)) - 1];
+}
+
+const ROLE_RANK: Record<string, number> = { destination: 0, site: 1, stop: 2, origin: 3, context: 4 };
+
+export function buildJourneyData(collections: Record<string, AnyRecord[]>): JourneyData {
+  const characters: JourneyCharacter[] = (collections.characters ?? []).map((c) => ({
+    id: c.id,
+    name: ar(c.name),
+    bio: ar(c.biography),
+    color: characterColor(c.id),
+  }));
+
+  const places: JourneyPlace[] = (collections.locations ?? []).map((l) => ({
+    id: l.id,
+    name: ar(l.name),
+    kind: l.featureType ?? "landmark",
+    coord: l.geometry?.type === "Point" ? (l.geometry.coordinates as Coord) : null,
+    notes: ar(l.notes),
+    eventCount: 0,
+  }));
+  const placeById = new Map(places.map((p) => [p.id, p]));
+
+  const sourceById = new Map((collections.sources ?? []).map((s) => [s.id, ar(s.title)]));
+  const citationSource = new Map((collections.citations ?? []).map((c) => [c.id, sourceById.get(c.sourceId) ?? ""]));
+  const mediaById = new Map((collections.media ?? []).map((m) => [m.id, m]));
+
+  const participantsByEvent = new Map<string, string[]>();
+  for (const p of collections["event-participants"] ?? []) {
+    const list = participantsByEvent.get(p.eventId) ?? [];
+    list.push(p.personId);
+    participantsByEvent.set(p.eventId, list);
+  }
+  const locationsByEvent = new Map<string, AnyRecord[]>();
+  for (const l of collections["event-locations"] ?? []) {
+    const list = locationsByEvent.get(l.eventId) ?? [];
+    list.push(l);
+    locationsByEvent.set(l.eventId, list);
+  }
+
+  for (const link of collections["event-locations"] ?? []) {
+    const place = placeById.get(link.locationId);
+    if (place) place.eventCount += 1;
+  }
+
+  const events: JourneyEvent[] = (collections.events ?? []).map((e) => {
+    const { sortKey, label, approximate } = dateKeyAndLabel(e.date);
+    const links = [...(locationsByEvent.get(e.id) ?? [])].sort(
+      (a, b) => (ROLE_RANK[a.role] ?? 9) - (ROLE_RANK[b.role] ?? 9),
+    );
+    const placeIds = links.map((l) => l.locationId).filter((id) => placeById.has(id));
+    const primary = placeIds.find((id) => placeById.get(id)?.coord) ?? placeIds[0] ?? null;
+    const sourceLabel = (e.citationIds ?? []).map((id: string) => citationSource.get(id)).find(Boolean) ?? "";
+    const media = (e.mediaIds ?? []).map((id: string) => mediaById.get(id)).find((m: AnyRecord) => m?.url);
+    return {
+      id: e.id,
+      title: ar(e.title),
+      story: ar(e.summary),
+      category: e.category ?? "other",
+      dateLabel: label,
+      sortKey,
+      approximate,
+      placeIds,
+      placeId: primary,
+      participantIds: participantsByEvent.get(e.id) ?? [],
+      sourceLabel,
+      image: media ? { url: media.url, attribution: media.attribution ?? ar(media.title) } : null,
+    };
+  }).sort((a, b) => a.sortKey - b.sortKey || a.id.localeCompare(b.id));
+
+  const relations: JourneyRelation[] = (collections["relationship-claims"] ?? []).map((r) => ({
+    fromId: r.fromPersonId,
+    toId: r.toPersonId,
+    kind: r.kind,
+    parentRole: r.parentRole ?? null,
+  }));
+
+  // Historical borders: real region geometry when the dataset has it;
+  // otherwise clearly-labelled illustrative snapshots so the visitor sees
+  // borders change with time until the admin draws sourced polygons.
+  const borders: JourneyBorder[] = [];
+  for (const region of collections.regions ?? []) {
+    const ring = region.geometry?.type === "Polygon" ? region.geometry.coordinates?.[0] : null;
+    if (!ring?.length) continue;
+    const from = dateKeyAndLabel(region.validDuring).sortKey;
+    const end = region.validDuring?.kind === "range"
+      ? dateKeyAndLabel({ ...region.validDuring, kind: "point", date: region.validDuring.end }).sortKey
+      : from + 50;
+    borders.push({
+      id: region.id, name: ar(region.name), theme: "emerald",
+      fromKey: from, toKey: end, polygon: ring as Coord[], illustrative: false,
+    });
+  }
+  if (!borders.length) borders.push(...ILLUSTRATIVE_BORDERS);
+
+  return { characters, places, events, relations, borders };
+}
+
+/** Coarse, explicitly approximate snapshots (labelled «حدود تقريبية» in UI).
+ *  Replaced automatically once admin-authored region geometry exists. */
+export const ILLUSTRATIVE_BORDERS: JourneyBorder[] = [
+  {
+    id: "snapshot-hijaz-early", name: "الحجاز (حدود تقريبية)", theme: "emerald",
+    fromKey: 0, toKey: 622.5, illustrative: true,
+    polygon: [[35.5, 28.5], [39, 29.5], [42.5, 27], [43.5, 23], [42, 19], [39.5, 18.5], [37, 21], [35.8, 24.5], [35.5, 28.5]],
+  },
+  {
+    id: "snapshot-medina-state", name: "دولة المدينة (حدود تقريبية)", theme: "emerald",
+    fromKey: 622.5, toKey: 632.5, illustrative: true,
+    polygon: [[34.8, 29.8], [39.5, 30.5], [44, 28.5], [47.5, 26], [50, 24], [48, 20], [44, 16.5], [40, 15], [37.5, 18], [36, 22], [34.8, 26], [34.8, 29.8]],
+  },
+  {
+    id: "snapshot-rashidun", name: "الخلافة الراشدة (حدود تقريبية)", theme: "emerald",
+    fromKey: 632.5, toKey: 700, illustrative: true,
+    polygon: [[29, 33.5], [33, 36.5], [38, 37.5], [44, 38], [48.5, 34], [51, 29], [54, 26], [52, 21], [48, 17], [43, 13.5], [39, 15], [36.5, 19], [33, 24], [30, 29], [29, 33.5]],
+  },
+];
+
+export function borderAt(borders: JourneyBorder[], sortKey: number): JourneyBorder | null {
+  return borders.find((b) => sortKey >= b.fromKey && sortKey < b.toKey) ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// Stops & the shared event timeline
+// ---------------------------------------------------------------------------
+
+export interface Stop {
+  placeId: string | null;
+  placeName: string;
+  coord: Coord | null;
+  eventIds: string[];
+  sortKey: number;
+}
+
+/** A character's stops, derived from events they take part in.
+ *  Consecutive events at the same place merge into one stop (no journey). */
+export function characterStops(data: JourneyData, characterId: string): Stop[] {
+  const placeById = new Map(data.places.map((p) => [p.id, p]));
+  const stops: Stop[] = [];
+  for (const event of data.events) {
+    if (!event.participantIds.includes(characterId)) continue;
+    const place = event.placeId ? placeById.get(event.placeId) : undefined;
+    const last = stops[stops.length - 1];
+    if (last && last.placeId && last.placeId === event.placeId) {
+      last.eventIds.push(event.id);
+      continue;
+    }
+    stops.push({
+      placeId: event.placeId,
+      placeName: place?.name ?? "مكان غير محدد",
+      coord: place?.coord ?? null,
+      eventIds: [event.id],
+      sortKey: event.sortKey,
+    });
+  }
+  return stops;
+}
+
+export interface TimelineStep {
+  event: JourneyEvent;
+  /** Stops each selected character occupies AT this step (after arriving). */
+  stopIndexByCharacter: Record<string, number>;
+}
+
+/** Shared timeline for the selected characters: one step per event that
+ *  involves at least one of them. Months/years with no event do not exist. */
+export function buildTimeline(data: JourneyData, characterIds: string[]): TimelineStep[] {
+  const stopsByCharacter = new Map(characterIds.map((id) => [id, characterStops(data, id)]));
+  const steps: TimelineStep[] = [];
+  for (const event of data.events) {
+    if (!event.participantIds.some((id) => characterIds.includes(id))) continue;
+    const stopIndexByCharacter: Record<string, number> = {};
+    for (const id of characterIds) {
+      const stops = stopsByCharacter.get(id) ?? [];
+      let index = -1;
+      stops.forEach((stop, i) => { if (stop.sortKey <= event.sortKey) index = i; });
+      stopIndexByCharacter[id] = index;
+    }
+    steps.push({ event, stopIndexByCharacter });
+  }
+  return steps;
+}
+
+// ---------------------------------------------------------------------------
+// One-path state machine.
+// Each character shows AT MOST one path: the segment into their current
+// stop. It appears when that journey starts, stays after arrival, and is
+// erased the moment the next journey starts. Future segments never exist
+// in the output, and same-place moves produce no path at all.
+// ---------------------------------------------------------------------------
+
+export interface PathSegment {
+  characterId: string;
+  from: Coord;
+  to: Coord;
+  fromName: string;
+  toName: string;
+}
+
+export function visiblePath(
+  data: JourneyData,
+  characterId: string,
+  step: TimelineStep | null,
+): PathSegment | null {
+  if (!step) return null;
+  const stops = characterStops(data, characterId);
+  const index = step.stopIndexByCharacter[characterId] ?? -1;
+  if (index <= 0) return null; // first stop: nowhere travelled from yet
+  const current = stops[index];
+  const previous = stops[index - 1];
+  if (!current.coord || !previous.coord) return null;
+  if (current.placeId && current.placeId === previous.placeId) return null;
+  if (current.coord[0] === previous.coord[0] && current.coord[1] === previous.coord[1]) return null;
+  return {
+    characterId,
+    from: previous.coord,
+    to: current.coord,
+    fromName: previous.placeName,
+    toName: current.placeName,
+  };
+}
+
+/** Where a character stands at a step (their current stop coordinate). */
+export function characterPosition(
+  data: JourneyData,
+  characterId: string,
+  step: TimelineStep | null,
+): { coord: Coord; placeName: string } | null {
+  if (!step) return null;
+  const stops = characterStops(data, characterId);
+  const index = step.stopIndexByCharacter[characterId] ?? -1;
+  // Walk back to the nearest stop with a known coordinate.
+  for (let i = index; i >= 0; i--) {
+    if (stops[i].coord) return { coord: stops[i].coord!, placeName: stops[i].placeName };
+  }
+  return null;
+}
+
+/** Does moving from step A to step B start a new journey for this character? */
+export function journeyBetween(
+  data: JourneyData,
+  characterId: string,
+  from: TimelineStep | null,
+  to: TimelineStep | null,
+): PathSegment | null {
+  if (!to) return null;
+  const before = from?.stopIndexByCharacter[characterId] ?? -1;
+  const after = to.stopIndexByCharacter[characterId] ?? -1;
+  if (after <= before) return null; // no new stop → no journey
+  return visiblePath(data, characterId, to);
+}
+
+// ---------------------------------------------------------------------------
+// Footprint geometry: many small alternating footprints along a gentle arc.
+// ---------------------------------------------------------------------------
+
+export interface Footprint { coord: Coord; bearing: number; side: 1 | -1 }
+
+export function arcPoint(from: Coord, to: Coord, t: number): Coord {
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const dist = Math.hypot(dx, dy) || 1;
+  // Gentle bow perpendicular to travel, capped so long journeys stay sane.
+  const bow = Math.min(dist * 0.16, 2.2);
+  const cx = (from[0] + to[0]) / 2 + (-dy / dist) * bow;
+  const cy = (from[1] + to[1]) / 2 + (dx / dist) * bow;
+  const u = 1 - t;
+  return [u * u * from[0] + 2 * u * t * cx + t * t * to[0], u * u * from[1] + 2 * u * t * cy + t * t * to[1]];
+}
+
+export function footprintsAlong(from: Coord, to: Coord, progress: number): Footprint[] {
+  const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const total = Math.max(8, Math.min(64, Math.round(dist * 9)));
+  const shown = Math.floor(total * Math.min(1, Math.max(0, progress)));
+  const prints: Footprint[] = [];
+  for (let i = 0; i < shown; i++) {
+    const t = (i + 0.5) / total;
+    const here = arcPoint(from, to, t);
+    const ahead = arcPoint(from, to, Math.min(1, t + 0.02));
+    const bearing = (Math.atan2(ahead[0] - here[0], ahead[1] - here[1]) * 180) / Math.PI;
+    const side = i % 2 === 0 ? 1 : -1;
+    const rad = (bearing * Math.PI) / 180;
+    const offset = 0.045;
+    prints.push({
+      coord: [here[0] + Math.cos(rad) * offset * side, here[1] - Math.sin(rad) * offset * side],
+      bearing,
+      side: side as 1 | -1,
+    });
+  }
+  return prints;
+}
+
+/** Every journey takes the same time, however far it is. */
+export const JOURNEY_DURATION_MS = 2600;
+
+// ---------------------------------------------------------------------------
+// Place events + genealogy
+// ---------------------------------------------------------------------------
+
+export function eventsAtPlace(data: JourneyData, placeId: string): JourneyEvent[] {
+  return data.events.filter((e) => e.placeIds.includes(placeId));
+}
+
+export interface FamilyTree {
+  character: JourneyCharacter;
+  parents: JourneyCharacter[];
+  spouses: JourneyCharacter[];
+  children: JourneyCharacter[];
+}
+
+export function familyTree(data: JourneyData, characterId: string): FamilyTree | null {
+  const byId = new Map(data.characters.map((c) => [c.id, c]));
+  const character = byId.get(characterId);
+  if (!character) return null;
+  const parents: JourneyCharacter[] = [];
+  const spouses: JourneyCharacter[] = [];
+  const children: JourneyCharacter[] = [];
+  for (const rel of data.relations) {
+    if (rel.kind === "parentage") {
+      if (rel.toId === characterId && byId.has(rel.fromId)) parents.push(byId.get(rel.fromId)!);
+      if (rel.fromId === characterId && byId.has(rel.toId)) children.push(byId.get(rel.toId)!);
+    } else if (rel.kind === "spouse") {
+      if (rel.fromId === characterId && byId.has(rel.toId)) spouses.push(byId.get(rel.toId)!);
+      if (rel.toId === characterId && byId.has(rel.fromId)) spouses.push(byId.get(rel.fromId)!);
+    }
+  }
+  return { character, parents, spouses, children };
+}
+
+/** Zoom tiers for place labels: opening zoom stays uncrowded. */
+export function placeVisibleAtZoom(kind: string, zoom: number): boolean {
+  if (kind === "city") return zoom >= 3.5;
+  if (kind === "region") return zoom >= 4.5;
+  if (kind === "settlement" || kind === "battlefield") return zoom >= 5.8;
+  return zoom >= 7; // mountain, cave, landmark
+}
+export function placeLabelAtZoom(kind: string, zoom: number, eventCount = 0): boolean {
+  if (eventCount >= 10) return zoom >= 4.2; // Mecca / Medina anchor the opening view
+  if (kind === "city") return zoom >= 5.6;
+  if (kind === "region") return zoom >= 5.4;
+  if (kind === "settlement" || kind === "battlefield") return zoom >= 6.6;
+  return zoom >= 7.8;
+}

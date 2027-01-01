@@ -1,10 +1,10 @@
-import { MapShell } from "@/public/map-shell";
-import { editorOrigin } from "@/services/studio/editor-origin";
-import { StudioShell } from "./studio-shell";
+import { JourneyVisitor } from "@/journey/visitor";
+import { journeyData } from "@/journey/server-data";
 import "maplibre-gl/dist/maplibre-gl.css";
-import "@/map/map-workspace.css";
 
+// 2027 journey redesign (owner-approved prototype): the visitor surface is
+// now the character event-timeline map. The previous map-shell code is
+// retained in src/public + src/map (not deleted) — see docs/journey-2027/.
 export default function MapPage() {
-  const localDemoOrigin = editorOrigin(process.env.NODE_ENV, process.env.STUDIO_LOCAL_EDITOR_PORT);
-  return <StudioShell current="map"><MapShell localDemoOrigin={localDemoOrigin} /></StudioShell>;
+  return <JourneyVisitor data={journeyData()} />;
 }

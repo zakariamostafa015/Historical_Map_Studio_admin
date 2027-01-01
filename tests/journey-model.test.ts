@@ -1,0 +1,94 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  buildJourneyData, buildTimeline, characterStops, footprintsAlong,
+  journeyBetween, visiblePath, type JourneyData,
+} from "../src/journey/model";
+
+function fixture(): JourneyData {
+  return buildJourneyData({
+    characters: [
+      { id: "a", name: { ar: "أ" }, biography: { ar: "" } },
+      { id: "b", name: { ar: "ب" }, biography: { ar: "" } },
+    ],
+    locations: [
+      { id: "mecca", name: { ar: "مكة" }, featureType: "city", geometry: { type: "Point", coordinates: [39.8, 21.4] } },
+      { id: "medina", name: { ar: "المدينة" }, featureType: "city", geometry: { type: "Point", coordinates: [39.6, 24.5] } },
+      { id: "badr", name: { ar: "بدر" }, featureType: "battlefield", geometry: { type: "Point", coordinates: [38.8, 23.8] } },
+    ],
+    events: [
+      { id: "e1", title: { ar: "في مكة" }, summary: { ar: "" }, category: "religious", citationIds: [], mediaIds: [], date: { kind: "point", calendar: "gregorian", certainty: "approximate", date: { precision: "year", year: 610 } } },
+      { id: "e2", title: { ar: "الهجرة" }, summary: { ar: "" }, category: "migration", citationIds: [], mediaIds: [], date: { kind: "point", calendar: "hijri", certainty: "stated", date: { precision: "year", year: 1 } } },
+      { id: "e3", title: { ar: "حدث آخر في المدينة" }, summary: { ar: "" }, category: "political", citationIds: [], mediaIds: [], date: { kind: "point", calendar: "hijri", certainty: "stated", date: { precision: "year", year: 1, month: 6 } } },
+      { id: "e4", title: { ar: "بدر" }, summary: { ar: "" }, category: "battle", citationIds: [], mediaIds: [], date: { kind: "point", calendar: "hijri", certainty: "stated", date: { precision: "year", year: 2 } } },
+      { id: "e5", title: { ar: "عودة للمدينة" }, summary: { ar: "" }, category: "other", citationIds: [], mediaIds: [], date: { kind: "point", calendar: "hijri", certainty: "stated", date: { precision: "year", year: 9 } } },
+    ],
+    "event-participants": [
+      { eventId: "e1", personId: "a" }, { eventId: "e2", personId: "a" },
+      { eventId: "e3", personId: "a" }, { eventId: "e4", personId: "a" },
+      { eventId: "e5", personId: "a" }, { eventId: "e4", personId: "b" },
+    ],
+    "event-locations": [
+      { eventId: "e1", locationId: "mecca", role: "site" },
+      { eventId: "e2", locationId: "mecca", role: "origin" },
+      { eventId: "e2", locationId: "medina", role: "destination" },
+      { eventId: "e3", locationId: "medina", role: "site" },
+      { eventId: "e4", locationId: "badr", role: "site" },
+      { eventId: "e5", locationId: "medina", role: "destination" },
+    ],
+    sources: [], citations: [], media: [], regions: [], "relationship-claims": [],
+  });
+}
+
+test("stops merge consecutive same-place events and use the destination", () => {
+  const data = fixture();
+  const stops = characterStops(data, "a");
+  assert.deepEqual(stops.map((s) => s.placeId), ["mecca", "medina", "badr", "medina"]);
+  assert.deepEqual(stops[1].eventIds, ["e2", "e3"]); // merged, no journey between them
+});
+
+test("timeline has one step per event — empty months/years do not exist", () => {
+  const data = fixture();
+  const timeline = buildTimeline(data, ["a", "b"]);
+  assert.deepEqual(timeline.map((s) => s.event.id), ["e1", "e2", "e3", "e4", "e5"]);
+  // The 7 empty Hijri years between e4 (2H) and e5 (9H) produce no steps.
+  assert.equal(timeline.length, 5);
+  // A character alone only sees their own events.
+  assert.deepEqual(buildTimeline(data, ["b"]).map((s) => s.event.id), ["e4"]);
+});
+
+test("one-path state machine: only the current segment, future never visible", () => {
+  const data = fixture();
+  const timeline = buildTimeline(data, ["a"]);
+  // First stop: no path (nothing travelled yet), future paths hidden.
+  assert.equal(visiblePath(data, "a", timeline[0]), null);
+  // Arrival in Medina: path Mecca→Medina visible and stays after arrival.
+  const hijrah = visiblePath(data, "a", timeline[1]);
+  assert.deepEqual([hijrah?.fromName, hijrah?.toName], ["مكة", "المدينة"]);
+  assert.deepEqual(visiblePath(data, "a", timeline[2]), hijrah); // same-place event keeps it
+  // Next journey erases the previous path; only Medina→Badr exists now.
+  const badr = visiblePath(data, "a", timeline[3]);
+  assert.deepEqual([badr?.fromName, badr?.toName], ["المدينة", "بدر"]);
+  // And the following journey replaces it again — never two paths at once.
+  const back = visiblePath(data, "a", timeline[4]);
+  assert.deepEqual([back?.fromName, back?.toName], ["بدر", "المدينة"]);
+});
+
+test("same-place events start no journey", () => {
+  const data = fixture();
+  const timeline = buildTimeline(data, ["a"]);
+  assert.equal(journeyBetween(data, "a", timeline[1], timeline[2]), null);
+  assert.ok(journeyBetween(data, "a", timeline[2], timeline[3]));
+  assert.equal(journeyBetween(data, "a", timeline[3], timeline[2]), null); // backwards: no journey
+});
+
+test("footprints are many, small, alternating, and progress-gated", () => {
+  const from: [number, number] = [39.8, 21.4];
+  const to: [number, number] = [39.6, 24.5];
+  assert.equal(footprintsAlong(from, to, 0).length, 0);
+  const half = footprintsAlong(from, to, 0.5);
+  const full = footprintsAlong(from, to, 1);
+  assert.ok(full.length >= 20, `expected many footprints, got ${full.length}`);
+  assert.ok(half.length < full.length);
+  assert.deepEqual(full.slice(0, 4).map((f) => f.side), [1, -1, 1, -1]);
+});

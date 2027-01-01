@@ -1,0 +1,22 @@
+# Changelog — journey redesign 2027
+
+## Added
+- `src/journey/model.ts`, `server-data.ts`, `map-style.ts`, `land.json`,
+  `visitor.tsx`, `visitor.css`, `admin-easy.tsx`, `admin-easy.css`.
+- `tests/journey-model.test.ts` (stops merged, empty months absent,
+  one-path state machine, future hidden, same-place no journey, footprints).
+- `docs/journey-2027/` (this folder).
+
+## Changed
+- `src/app/page.tsx` — renders the new journey visitor instead of
+  `StudioShell + MapShell`.
+- `src/app/admin/page.tsx` — renders the simplified admin with the old
+  admin inside «الأدوات المتقدمة».
+
+## Removed from surface (code retained, not deleted)
+- Visitor: masthead/atlas/comparison/studio shell, calendar timeline,
+  route layers, search/filter panels of the old map-shell.
+- Admin landing: the old workbench is no longer the first screen.
+
+## Not touched
+- `data/*.json` (parallel task), API routes, old map/admin components.
