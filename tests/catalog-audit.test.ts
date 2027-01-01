@@ -41,10 +41,15 @@ test("gaps stay explicit: disputed, unlocated, participant-less, journey-less", 
   assert.deepEqual(audit.periodsWithoutJourneys, ["abu-bakr", "umar", "uthman", "ali"]);
   assert.equal(audit.stopsOnlyJourneys.length, dataset.collections.routes.length);
   assert.ok(audit.undrawnLegs > 0);
-  assert.ok(audit.emptyHijriYears.includes(8));
+  // 8 AH is now covered (Mu'tah, the Conquest, Hunayn, Taif); the first
+  // still-empty Hijri year is 26, after the retained post-11 AH records.
+  assert.ok(!audit.emptyHijriYears.includes(8));
+  assert.ok(audit.emptyHijriYears.includes(26));
   assert.ok(!audit.emptyHijriYears.includes(2));
   assert.ok(audit.peopleWithoutJourney.length > 0);
-  assert.ok(audit.eventsWithoutMedia.length >= dataset.collections.events.length - 1);
+  // Every event now carries media: Badr its modern photo, the rest an
+  // honestly labelled public-domain pattern placeholder.
+  assert.equal(audit.eventsWithoutMedia.length, 0);
 });
 
 test("evidence audit distinguishes precise locators, licenses and private labels", () => {

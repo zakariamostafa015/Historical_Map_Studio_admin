@@ -50,18 +50,21 @@ test("canonical dataset preserves the v7 contract and safe v6 read projection", 
   const withoutPermission = structuredClone(dataset);
   withoutPermission.collections.media[0].allowPublicLink = false;
   assert.equal(projectHome(withoutPermission).items.find(item => item.id === "badr-view")?.artwork.media, undefined);
-  assert.equal(publicDataset(withoutPermission, 7).collections.media.length, 0);
+  // The Badr photo is withheld; the 10 honestly labelled public-domain
+  // pattern placeholders remain public.
+  assert.equal(publicDataset(withoutPermission, 7).collections.media.length, 10);
 });
 
 test("canonical dataset keeps every record from the former seed and catalog", () => {
   const rows = dataset.collections;
-  // Counts after the 30 December 2026 consolidation: the union of the old
-  // v1 seed, the cumulative v7 catalog and the UX-05 biography additions.
-  assert.equal(rows.characters.length, 11);
-  assert.equal(rows.events.length, 20);
-  assert.equal(rows.citations.length, 73);
-  assert.equal(rows.sources.length, 16);
-  assert.equal(rows["event-participants"].length, 29);
+  // Counts after the 1 January 2027 Meccan/Medinan enrichment
+  // (scripts/enrich-canonical-data.py) on top of the 30 December 2026
+  // consolidation; every former record is preserved with its stable ID.
+  assert.equal(rows.characters.length, 40);
+  assert.equal(rows.events.length, 59);
+  assert.equal(rows.citations.length, 347);
+  assert.equal(rows.sources.length, 19);
+  assert.equal(rows["event-participants"].length, 202);
   // The 19 illustrative QA route vertices from the old seed are the one
   // deliberate drop: waypoints may only exist on drawn legs, and the
   // cumulative catalog made every route stops-only and undrawn.

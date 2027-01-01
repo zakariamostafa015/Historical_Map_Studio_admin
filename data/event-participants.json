@@ -412,5 +412,2427 @@
     "role": "combatant",
     "schemaVersion": 1,
     "updatedAt": "2026-11-30T09:36:18.735Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-birth-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-birth-of-prophet",
+    "id": "enrich-ep-event-birth-of-prophet-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-birth-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-birth-of-prophet",
+    "id": "enrich-ep-event-birth-of-prophet-aminah-bint-wahb",
+    "personId": "aminah-bint-wahb",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-birth-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-birth-of-prophet",
+    "id": "enrich-ep-event-birth-of-prophet-abd-al-muttalib-ibn-hashim",
+    "personId": "abd-al-muttalib-ibn-hashim",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-khadija-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-khadija",
+    "id": "enrich-ep-event-marriage-khadija-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-khadija-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-khadija",
+    "id": "enrich-ep-event-marriage-khadija-khadija-bint-khuwaylid",
+    "personId": "khadija-bint-khuwaylid",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-secret-call",
+    "id": "enrich-ep-event-secret-call-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-secret-call",
+    "id": "enrich-ep-event-secret-call-khadija-bint-khuwaylid",
+    "personId": "khadija-bint-khuwaylid",
+    "revision": 1,
+    "role": "support",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-secret-call",
+    "id": "enrich-ep-event-secret-call-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-secret-call",
+    "id": "enrich-ep-event-secret-call-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-secret-call",
+    "id": "enrich-ep-event-secret-call-zayd-ibn-harithah",
+    "personId": "zayd-ibn-harithah",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-secret-call",
+    "id": "enrich-ep-event-secret-call-bilal-ibn-rabah",
+    "personId": "bilal-ibn-rabah",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-public-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-public-call",
+    "id": "enrich-ep-event-public-call-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-public-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-public-call",
+    "id": "enrich-ep-event-public-call-abu-talib-ibn-abd-al-muttalib",
+    "personId": "abu-talib-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "support",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-public-call-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-public-call",
+    "id": "enrich-ep-event-public-call-khadija-bint-khuwaylid",
+    "personId": "khadija-bint-khuwaylid",
+    "revision": 1,
+    "role": "support",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-persecution-early-muslims-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-persecution-early-muslims",
+    "id": "enrich-ep-event-persecution-early-muslims-bilal-ibn-rabah",
+    "personId": "bilal-ibn-rabah",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-persecution-early-muslims-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-persecution-early-muslims",
+    "id": "enrich-ep-event-persecution-early-muslims-ammar-ibn-yasir",
+    "personId": "ammar-ibn-yasir",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-persecution-early-muslims-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-persecution-early-muslims",
+    "id": "enrich-ep-event-persecution-early-muslims-sumayyah-bint-khayyat",
+    "personId": "sumayyah-bint-khayyat",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-persecution-early-muslims-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-persecution-early-muslims",
+    "id": "enrich-ep-event-persecution-early-muslims-yasir-ibn-amir",
+    "personId": "yasir-ibn-amir",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-persecution-early-muslims-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-persecution-early-muslims",
+    "id": "enrich-ep-event-persecution-early-muslims-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "support",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-abyssinia-second-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-abyssinia-second",
+    "id": "enrich-ep-event-abyssinia-second-jafar-ibn-abi-talib",
+    "personId": "jafar-ibn-abi-talib",
+    "revision": 1,
+    "role": "traveler",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-abyssinia-second-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-abyssinia-second",
+    "id": "enrich-ep-event-abyssinia-second-al-najashi-ashamah",
+    "personId": "al-najashi-ashamah",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-abyssinia-second-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-abyssinia-second",
+    "id": "enrich-ep-event-abyssinia-second-al-zubayr-ibn-al-awwam",
+    "personId": "al-zubayr-ibn-al-awwam",
+    "revision": 1,
+    "role": "traveler",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-abyssinia-second-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-abyssinia-second",
+    "id": "enrich-ep-event-abyssinia-second-abd-al-rahman-ibn-awf",
+    "personId": "abd-al-rahman-ibn-awf",
+    "revision": 1,
+    "role": "traveler",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-islam-hamzah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-islam-hamzah",
+    "id": "enrich-ep-event-islam-hamzah-hamzah-ibn-abd-al-muttalib",
+    "personId": "hamzah-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-islam-hamzah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-islam-hamzah",
+    "id": "enrich-ep-event-islam-hamzah-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-islam-umar-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-islam-umar",
+    "id": "enrich-ep-event-islam-umar-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-islam-umar-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-islam-umar",
+    "id": "enrich-ep-event-islam-umar-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-boycott-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-boycott",
+    "id": "enrich-ep-event-boycott-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-boycott-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-boycott",
+    "id": "enrich-ep-event-boycott-abu-talib-ibn-abd-al-muttalib",
+    "personId": "abu-talib-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "support",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-boycott-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-boycott",
+    "id": "enrich-ep-event-boycott-khadija-bint-khuwaylid",
+    "personId": "khadija-bint-khuwaylid",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-boycott-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-boycott",
+    "id": "enrich-ep-event-boycott-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-year-of-sorrow-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-year-of-sorrow",
+    "id": "enrich-ep-event-year-of-sorrow-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-year-of-sorrow-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-year-of-sorrow",
+    "id": "enrich-ep-event-year-of-sorrow-khadija-bint-khuwaylid",
+    "personId": "khadija-bint-khuwaylid",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-year-of-sorrow-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-year-of-sorrow",
+    "id": "enrich-ep-event-year-of-sorrow-abu-talib-ibn-abd-al-muttalib",
+    "personId": "abu-talib-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-journey-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-journey",
+    "id": "enrich-ep-event-taif-journey-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "traveler",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-journey-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-journey",
+    "id": "enrich-ep-event-taif-journey-zayd-ibn-harithah",
+    "personId": "zayd-ibn-harithah",
+    "revision": 1,
+    "role": "travel-companion",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-isra-miraj-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-isra-miraj",
+    "id": "enrich-ep-event-isra-miraj-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-first-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-first",
+    "id": "enrich-ep-event-aqaba-first-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-first-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-first",
+    "id": "enrich-ep-event-aqaba-first-musab-ibn-umayr",
+    "personId": "musab-ibn-umayr",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-musab-in-medina-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-musab-in-medina",
+    "id": "enrich-ep-event-musab-in-medina-musab-ibn-umayr",
+    "personId": "musab-ibn-umayr",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-musab-in-medina-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-musab-in-medina",
+    "id": "enrich-ep-event-musab-in-medina-saad-ibn-muadh",
+    "personId": "saad-ibn-muadh",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-musab-in-medina-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-musab-in-medina",
+    "id": "enrich-ep-event-musab-in-medina-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-second-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-second",
+    "id": "enrich-ep-event-aqaba-second-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-second-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-second",
+    "id": "enrich-ep-event-aqaba-second-al-abbas-ibn-abd-al-muttalib",
+    "personId": "al-abbas-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "witness",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-second-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-second",
+    "id": "enrich-ep-event-aqaba-second-saad-ibn-ubada",
+    "personId": "saad-ibn-ubada",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-second-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-second",
+    "id": "enrich-ep-event-aqaba-second-musab-ibn-umayr",
+    "personId": "musab-ibn-umayr",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-prophets-mosque-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-prophets-mosque",
+    "id": "enrich-ep-event-prophets-mosque-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-prophets-mosque-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-prophets-mosque",
+    "id": "enrich-ep-event-prophets-mosque-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-prophets-mosque-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-prophets-mosque",
+    "id": "enrich-ep-event-prophets-mosque-ammar-ibn-yasir",
+    "personId": "ammar-ibn-yasir",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-prophets-mosque-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-prophets-mosque",
+    "id": "enrich-ep-event-prophets-mosque-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-muakhah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-muakhah",
+    "id": "enrich-ep-event-muakhah-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-muakhah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-muakhah",
+    "id": "enrich-ep-event-muakhah-abd-al-rahman-ibn-awf",
+    "personId": "abd-al-rahman-ibn-awf",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-muakhah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-muakhah",
+    "id": "enrich-ep-event-muakhah-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-muakhah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-muakhah",
+    "id": "enrich-ep-event-muakhah-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-muakhah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-muakhah",
+    "id": "enrich-ep-event-muakhah-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-first-adhan-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-first-adhan",
+    "id": "enrich-ep-event-first-adhan-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-first-adhan-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-first-adhan",
+    "id": "enrich-ep-event-first-adhan-bilal-ibn-rabah",
+    "personId": "bilal-ibn-rabah",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-aisha-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-aisha",
+    "id": "enrich-ep-event-marriage-aisha-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-aisha-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-aisha",
+    "id": "enrich-ep-event-marriage-aisha-aisha-bint-abi-bakr",
+    "personId": "aisha-bint-abi-bakr",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-aisha-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-aisha",
+    "id": "enrich-ep-event-marriage-aisha-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-fatimah-ali-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-fatimah-ali",
+    "id": "enrich-ep-event-marriage-fatimah-ali-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-fatimah-ali-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-fatimah-ali",
+    "id": "enrich-ep-event-marriage-fatimah-ali-fatimah-bint-muhammad",
+    "personId": "fatimah-bint-muhammad",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-fatimah-ali-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-fatimah-ali",
+    "id": "enrich-ep-event-marriage-fatimah-ali-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-qibla-change-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-qibla-change",
+    "id": "enrich-ep-event-qibla-change-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-qibla-change-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-qibla-change",
+    "id": "enrich-ep-event-qibla-change-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-qibla-change-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-qibla-change",
+    "id": "enrich-ep-event-qibla-change-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qaynuqa-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qaynuqa",
+    "id": "enrich-ep-event-banu-qaynuqa-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qaynuqa-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qaynuqa",
+    "id": "enrich-ep-event-banu-qaynuqa-hamzah-ibn-abd-al-muttalib",
+    "personId": "hamzah-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-hafsa-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-hafsa",
+    "id": "enrich-ep-event-marriage-hafsa-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-hafsa-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-hafsa",
+    "id": "enrich-ep-event-marriage-hafsa-hafsa-bint-umar",
+    "personId": "hafsa-bint-umar",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-hafsa-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-hafsa",
+    "id": "enrich-ep-event-marriage-hafsa-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hamra-al-asad-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hamra-al-asad",
+    "id": "enrich-ep-event-hamra-al-asad-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hamra-al-asad-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hamra-al-asad",
+    "id": "enrich-ep-event-hamra-al-asad-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hamra-al-asad-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hamra-al-asad",
+    "id": "enrich-ep-event-hamra-al-asad-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hamra-al-asad-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hamra-al-asad",
+    "id": "enrich-ep-event-hamra-al-asad-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-raji-bir-mauna-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-raji-bir-mauna",
+    "id": "enrich-ep-event-raji-bir-mauna-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-raji-bir-mauna-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-raji-bir-mauna",
+    "id": "enrich-ep-event-raji-bir-mauna-khubayb-ibn-adi",
+    "personId": "khubayb-ibn-adi",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-nadir-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-nadir",
+    "id": "enrich-ep-event-banu-nadir-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-nadir-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-nadir",
+    "id": "enrich-ep-event-banu-nadir-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-nadir-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-nadir",
+    "id": "enrich-ep-event-banu-nadir-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-nadir-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-nadir",
+    "id": "enrich-ep-event-banu-nadir-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qurayza-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qurayza",
+    "id": "enrich-ep-event-banu-qurayza-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qurayza-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qurayza",
+    "id": "enrich-ep-event-banu-qurayza-saad-ibn-muadh",
+    "personId": "saad-ibn-muadh",
+    "revision": 1,
+    "role": "negotiator",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qurayza-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qurayza",
+    "id": "enrich-ep-event-banu-qurayza-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qurayza-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qurayza",
+    "id": "enrich-ep-event-banu-qurayza-al-zubayr-ibn-al-awwam",
+    "personId": "al-zubayr-ibn-al-awwam",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-saad-ibn-muadh-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-saad-ibn-muadh",
+    "id": "enrich-ep-event-death-saad-ibn-muadh-saad-ibn-muadh",
+    "personId": "saad-ibn-muadh",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-saad-ibn-muadh-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-saad-ibn-muadh",
+    "id": "enrich-ep-event-death-saad-ibn-muadh-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-letters-to-kings-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-letters-to-kings",
+    "id": "enrich-ep-event-letters-to-kings-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-letters-to-kings-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-letters-to-kings",
+    "id": "enrich-ep-event-letters-to-kings-al-najashi-ashamah",
+    "personId": "al-najashi-ashamah",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-mutah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-mutah",
+    "id": "enrich-ep-event-mutah-zayd-ibn-harithah",
+    "personId": "zayd-ibn-harithah",
+    "revision": 1,
+    "role": "commander",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-mutah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-mutah",
+    "id": "enrich-ep-event-mutah-jafar-ibn-abi-talib",
+    "personId": "jafar-ibn-abi-talib",
+    "revision": 1,
+    "role": "commander",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-mutah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-mutah",
+    "id": "enrich-ep-event-mutah-khalid-ibn-al-walid",
+    "personId": "khalid-ibn-al-walid",
+    "revision": 1,
+    "role": "commander",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-mutah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-mutah",
+    "id": "enrich-ep-event-mutah-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-khalid-ibn-al-walid",
+    "personId": "khalid-ibn-al-walid",
+    "revision": 1,
+    "role": "commander",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-al-abbas-ibn-abd-al-muttalib",
+    "personId": "al-abbas-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "negotiator",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-abu-sufyan-ibn-harb",
+    "personId": "abu-sufyan-ibn-harb",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-bilal-ibn-rabah",
+    "personId": "bilal-ibn-rabah",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-ep-event-conquest-makkah-hind-bint-utbah",
+    "personId": "hind-bint-utbah",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hunayn-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hunayn",
+    "id": "enrich-ep-event-hunayn-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hunayn-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hunayn",
+    "id": "enrich-ep-event-hunayn-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hunayn-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hunayn",
+    "id": "enrich-ep-event-hunayn-al-abbas-ibn-abd-al-muttalib",
+    "personId": "al-abbas-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hunayn-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hunayn",
+    "id": "enrich-ep-event-hunayn-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hunayn-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hunayn",
+    "id": "enrich-ep-event-hunayn-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-siege-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-siege",
+    "id": "enrich-ep-event-taif-siege-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-siege-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-siege",
+    "id": "enrich-ep-event-taif-siege-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-siege-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-siege",
+    "id": "enrich-ep-event-taif-siege-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-tabuk",
+    "id": "enrich-ep-event-tabuk-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-tabuk",
+    "id": "enrich-ep-event-tabuk-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-tabuk",
+    "id": "enrich-ep-event-tabuk-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-tabuk",
+    "id": "enrich-ep-event-tabuk-uthman-ibn-affan",
+    "personId": "uthman-ibn-affan",
+    "revision": 1,
+    "role": "support",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-delegations-year-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-delegations-year",
+    "id": "enrich-ep-event-delegations-year-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-delegations-year-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-delegations-year",
+    "id": "enrich-ep-event-delegations-year-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-delegations-year-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-delegations-year",
+    "id": "enrich-ep-event-delegations-year-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-delegations-year-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-delegations-year",
+    "id": "enrich-ep-event-delegations-year-muadh-ibn-jabal",
+    "personId": "muadh-ibn-jabal",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hajj-abu-bakr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hajj-abu-bakr",
+    "id": "enrich-ep-event-hajj-abu-bakr-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hajj-abu-bakr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hajj-abu-bakr",
+    "id": "enrich-ep-event-hajj-abu-bakr-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hajj-abu-bakr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hajj-abu-bakr",
+    "id": "enrich-ep-event-hajj-abu-bakr-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-ep-event-farewell-hajj-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "leader",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-ep-event-farewell-hajj-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-ep-event-farewell-hajj-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-ep-event-farewell-hajj-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-ep-event-farewell-hajj-aisha-bint-abi-bakr",
+    "personId": "aisha-bint-abi-bakr",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-ep-event-farewell-hajj-bilal-ibn-rabah",
+    "personId": "bilal-ibn-rabah",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-ep-event-farewell-hajj-fatimah-bint-muhammad",
+    "personId": "fatimah-bint-muhammad",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-of-prophet",
+    "id": "enrich-ep-event-death-of-prophet-prophet-muhammad",
+    "personId": "prophet-muhammad",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-of-prophet",
+    "id": "enrich-ep-event-death-of-prophet-aisha-bint-abi-bakr",
+    "personId": "aisha-bint-abi-bakr",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-of-prophet",
+    "id": "enrich-ep-event-death-of-prophet-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-of-prophet",
+    "id": "enrich-ep-event-death-of-prophet-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-of-prophet",
+    "id": "enrich-ep-event-death-of-prophet-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-of-prophet",
+    "id": "enrich-ep-event-death-of-prophet-fatimah-bint-muhammad",
+    "personId": "fatimah-bint-muhammad",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-fatimah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-fatimah",
+    "id": "enrich-ep-event-death-fatimah-fatimah-bint-muhammad",
+    "personId": "fatimah-bint-muhammad",
+    "revision": 1,
+    "role": "subject",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-fatimah-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-fatimah",
+    "id": "enrich-ep-event-death-fatimah-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-first-revelation-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-first-revelation",
+    "id": "enrich-ep-event-first-revelation-waraqah-ibn-nawfal",
+    "personId": "waraqah-ibn-nawfal",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-abyssinia-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-abyssinia",
+    "id": "enrich-ep-event-abyssinia-al-najashi-ashamah",
+    "personId": "al-najashi-ashamah",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hijrah-to-medina-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hijrah-to-medina",
+    "id": "enrich-ep-event-hijrah-to-medina-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "support",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-hamzah-ibn-abd-al-muttalib",
+    "personId": "hamzah-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-al-zubayr-ibn-al-awwam",
+    "personId": "al-zubayr-ibn-al-awwam",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-bilal-ibn-rabah",
+    "personId": "bilal-ibn-rabah",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-abd-al-rahman-ibn-awf",
+    "personId": "abd-al-rahman-ibn-awf",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-saad-ibn-muadh",
+    "personId": "saad-ibn-muadh",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-badr-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-badr",
+    "id": "enrich-ep-event-battle-of-badr-musab-ibn-umayr",
+    "personId": "musab-ibn-umayr",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-hamzah-ibn-abd-al-muttalib",
+    "personId": "hamzah-ibn-abd-al-muttalib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-talhah-ibn-ubaydullah",
+    "personId": "talhah-ibn-ubaydullah",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-al-zubayr-ibn-al-awwam",
+    "personId": "al-zubayr-ibn-al-awwam",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-musab-ibn-umayr",
+    "personId": "musab-ibn-umayr",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-saad-ibn-muadh",
+    "personId": "saad-ibn-muadh",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-hind-bint-utbah",
+    "personId": "hind-bint-utbah",
+    "revision": 1,
+    "role": "associated",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-battle-of-uhud-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-battle-of-uhud",
+    "id": "enrich-ep-event-battle-of-uhud-abu-sufyan-ibn-harb",
+    "personId": "abu-sufyan-ibn-harb",
+    "revision": 1,
+    "role": "commander",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-trench-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-trench",
+    "id": "enrich-ep-event-trench-salman-al-farisi",
+    "personId": "salman-al-farisi",
+    "revision": 1,
+    "role": "support",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-trench-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-trench",
+    "id": "enrich-ep-event-trench-saad-ibn-muadh",
+    "personId": "saad-ibn-muadh",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-trench-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-trench",
+    "id": "enrich-ep-event-trench-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-trench-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-trench",
+    "id": "enrich-ep-event-trench-al-zubayr-ibn-al-awwam",
+    "personId": "al-zubayr-ibn-al-awwam",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-trench-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-trench",
+    "id": "enrich-ep-event-trench-talhah-ibn-ubaydullah",
+    "personId": "talhah-ibn-ubaydullah",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-trench-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-trench",
+    "id": "enrich-ep-event-trench-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-trench-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-trench",
+    "id": "enrich-ep-event-trench-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "combatant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hudaybiyya-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hudaybiyya",
+    "id": "enrich-ep-event-hudaybiyya-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hudaybiyya-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hudaybiyya",
+    "id": "enrich-ep-event-hudaybiyya-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hudaybiyya-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hudaybiyya",
+    "id": "enrich-ep-event-hudaybiyya-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "scribe",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hudaybiyya-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hudaybiyya",
+    "id": "enrich-ep-event-hudaybiyya-uthman-ibn-affan",
+    "personId": "uthman-ibn-affan",
+    "revision": 1,
+    "role": "negotiator",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-khaybar-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-khaybar",
+    "id": "enrich-ep-event-khaybar-ali-ibn-abi-talib",
+    "personId": "ali-ibn-abi-talib",
+    "revision": 1,
+    "role": "commander",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-khaybar-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-khaybar",
+    "id": "enrich-ep-event-khaybar-abu-bakr-al-siddiq",
+    "personId": "abu-bakr-al-siddiq",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-khaybar-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-khaybar",
+    "id": "enrich-ep-event-khaybar-umar-ibn-al-khattab",
+    "personId": "umar-ibn-al-khattab",
+    "revision": 1,
+    "role": "participant",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-letters-to-kings-raheeq"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-letters-to-kings",
+    "id": "enrich-ep-event-letters-to-kings-zayd-ibn-thabit",
+    "personId": "zayd-ibn-thabit",
+    "revision": 1,
+    "role": "scribe",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   }
 ]

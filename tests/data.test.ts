@@ -92,7 +92,7 @@ test("canonical data and generated contracts agree with the verified Phase 02 ma
     assert.equal(map.maxZoom, existing.maxzoom);
     if (map.mode === "historical") assert.equal(map.nativeDetailZoom, terrainDetailZoom);
   }
-  assert.equal(studioSeed.collections.locations.length, 19);
+  assert.equal(studioSeed.collections.locations.length, 37);
 });
 
 test("data files reject unexpected entries, missing files and malformed JSON", (t) => {

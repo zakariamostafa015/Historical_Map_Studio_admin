@@ -1273,5 +1273,4389 @@
     "schemaVersion": 1,
     "sourceId": "pcgn-saudi-arabia-2024",
     "updatedAt": "2026-11-25T00:00:00Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر حمزة بن عبد المطلب في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-hamzah-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر حمزة بن عبد المطلب في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة حمزة بن عبد المطلب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-hamzah-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة حمزة بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر جعفر بن أبي طالب في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-jafar-ibn-abi-talib",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر جعفر بن أبي طالب في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة جعفر بن أبي طالب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-jafar-ibn-abi-talib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة جعفر بن أبي طالب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر زيد بن حارثة في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-zayd-ibn-harithah",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر زيد بن حارثة في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة زيد بن حارثة في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-zayd-ibn-harithah",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة زيد بن حارثة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر بلال بن رباح في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-bilal-ibn-rabah",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر بلال بن رباح في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة بلال بن رباح في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-bilal-ibn-rabah",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة بلال بن رباح"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر مصعب بن عمير في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-musab-ibn-umayr",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر مصعب بن عمير في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة مصعب بن عمير في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-musab-ibn-umayr",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة مصعب بن عمير"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر سلمان الفارسي في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-salman-al-farisi",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر سلمان الفارسي في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة سلمان الفارسي في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-salman-al-farisi",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة سلمان الفارسي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر خالد بن الوليد في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-khalid-ibn-al-walid",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر خالد بن الوليد في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة خالد بن الوليد في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-khalid-ibn-al-walid",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة خالد بن الوليد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر فاطمة بنت محمد ﷺ في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-fatimah-bint-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر فاطمة بنت محمد ﷺ في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة فاطمة بنت محمد ﷺ في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-fatimah-bint-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة فاطمة بنت محمد ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر عائشة بنت أبي بكر في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-aisha-bint-abi-bakr",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عائشة بنت أبي بكر في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة عائشة بنت أبي بكر في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-aisha-bint-abi-bakr",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة عائشة بنت أبي بكر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر حفصة بنت عمر في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-hafsa-bint-umar",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر حفصة بنت عمر في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة حفصة بنت عمر في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-hafsa-bint-umar",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة حفصة بنت عمر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر زيد بن ثابت في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-zayd-ibn-thabit",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر زيد بن ثابت في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة زيد بن ثابت في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-zayd-ibn-thabit",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة زيد بن ثابت"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر معاذ بن جبل في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-muadh-ibn-jabal",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر معاذ بن جبل في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة معاذ بن جبل في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-muadh-ibn-jabal",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة معاذ بن جبل"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر سعد بن معاذ في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-saad-ibn-muadh",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر سعد بن معاذ في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة سعد بن معاذ في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-saad-ibn-muadh",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة سعد بن معاذ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر طلحة بن عبيد الله في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-talhah-ibn-ubaydullah",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر طلحة بن عبيد الله في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة طلحة بن عبيد الله في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-talhah-ibn-ubaydullah",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة طلحة بن عبيد الله"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر الزبير بن العوام في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-al-zubayr-ibn-al-awwam",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر الزبير بن العوام في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة الزبير بن العوام في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-al-zubayr-ibn-al-awwam",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة الزبير بن العوام"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر عبد الرحمن بن عوف في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-abd-al-rahman-ibn-awf",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عبد الرحمن بن عوف في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة عبد الرحمن بن عوف في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-abd-al-rahman-ibn-awf",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة عبد الرحمن بن عوف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر عمار بن ياسر في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-ammar-ibn-yasir",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عمار بن ياسر في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة عمار بن ياسر في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-ammar-ibn-yasir",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة عمار بن ياسر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر سمية بنت خياط في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-sumayyah-bint-khayyat",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر سمية بنت خياط في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة سمية بنت خياط في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-sumayyah-bint-khayyat",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة سمية بنت خياط"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر ياسر بن عامر في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-yasir-ibn-amir",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر ياسر بن عامر في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة ياسر بن عامر في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-yasir-ibn-amir",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة ياسر بن عامر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر ورقة بن نوفل في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-waraqah-ibn-nawfal",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر ورقة بن نوفل في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة ورقة بن نوفل في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-waraqah-ibn-nawfal",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة ورقة بن نوفل"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر أبو طالب بن عبد المطلب في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-abu-talib-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر أبو طالب بن عبد المطلب في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة أبو طالب بن عبد المطلب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-abu-talib-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة أبو طالب بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر عبد المطلب بن هاشم في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-abd-al-muttalib-ibn-hashim",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عبد المطلب بن هاشم في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة عبد المطلب بن هاشم في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-abd-al-muttalib-ibn-hashim",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة عبد المطلب بن هاشم"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر آمنة بنت وهب في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-aminah-bint-wahb",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر آمنة بنت وهب في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة آمنة بنت وهب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-aminah-bint-wahb",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة آمنة بنت وهب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر عبد الله بن عبد المطلب في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-abdullah-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عبد الله بن عبد المطلب في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة عبد الله بن عبد المطلب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-abdullah-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة عبد الله بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر العباس بن عبد المطلب في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-al-abbas-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر العباس بن عبد المطلب في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة العباس بن عبد المطلب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-al-abbas-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة العباس بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر هند بنت عتبة في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-hind-bint-utbah",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر هند بنت عتبة في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة هند بنت عتبة في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-hind-bint-utbah",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة هند بنت عتبة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر النجاشي أصحمة في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-al-najashi-ashamah",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر النجاشي أصحمة في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة النجاشي أصحمة في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-al-najashi-ashamah",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة النجاشي أصحمة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر أبو سفيان بن حرب في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-abu-sufyan-ibn-harb",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر أبو سفيان بن حرب في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة أبو سفيان بن حرب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-abu-sufyan-ibn-harb",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة أبو سفيان بن حرب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر خبيب بن عدي في سياق أحداث السيرة وتراجم أصحابها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-char-khubayb-ibn-adi",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر خبيب بن عدي في العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة خبيب بن عدي في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-khubayb-ibn-adi",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة خبيب بن عدي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة النبي محمد ﷺ في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-prophet-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة النبي محمد ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة خديجة بنت خويلد في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-khadija-bint-khuwaylid",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة خديجة بنت خويلد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة رقية بنت محمد في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-ruqayya-bint-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة رقية بنت محمد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة عمر بن الخطاب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-umar-ibn-al-khattab",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة عمر بن الخطاب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة عثمان بن عفان في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-uthman-ibn-affan",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة عثمان بن عفان"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة علي بن أبي طالب في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-ali-ibn-abi-talib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة علي بن أبي طالب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة الحسن بن علي في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-hasan-ibn-ali",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة الحسن بن علي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة أسماء بنت أبي بكر في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-asma-bint-abi-bakr",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة أسماء بنت أبي بكر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة سعد بن عبادة في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-saad-ibn-ubada",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة سعد بن عبادة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وفاة عمرو بن العاص في حوادث السنة المذكورة أو تراجمها."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-death-amr-ibn-al-as",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: حوادث ووفيات سنة وفاة عمرو بن العاص"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر الطائف في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-taif",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر الطائف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع الطائف؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-taif",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Taif (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر حنين في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-hunayn",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر حنين"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع حنين؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-hunayn",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Hunayn (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر تبوك في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-tabuk",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر تبوك"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع تبوك؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-tabuk",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Tabuk (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر مؤتة في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-mutah",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر مؤتة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع مؤتة؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-mutah",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Mu'tah (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر أكسوم في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-aksum",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر أكسوم"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع أكسوم؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-aksum",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Aksum (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر عرفات في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-arafat",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عرفات"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع عرفات؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-arafat",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Arafat (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر منى في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-mina",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر منى"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع منى؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-mina",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Mina (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر العقبة بمنى في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-aqaba-mina",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر العقبة بمنى"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع العقبة بمنى؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-aqaba-mina",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Aqaba at Mina (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر ديار بني قريظة في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-banu-qurayza",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر ديار بني قريظة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع ديار بني قريظة؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-banu-qurayza",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Banu Qurayza area (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر وادي القرى في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-wadi-al-qura",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر وادي القرى"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع وادي القرى؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-wadi-al-qura",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Wadi al-Qura (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر دومة الجندل في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-dumat-al-jandal",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر دومة الجندل"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع دومة الجندل؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-dumat-al-jandal",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Dumat al-Jandal (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر حمراء الأسد في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-hamra-al-asad",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر حمراء الأسد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع حمراء الأسد؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-hamra-al-asad",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Hamra al-Asad (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر بئر معونة في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-bir-mauna",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر بئر معونة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع بئر معونة؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-bir-mauna",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Bir Ma'una (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر الرجيع في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-raji",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر الرجيع"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع الرجيع؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-raji",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Al-Raji' (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر الصفا في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-safa",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر الصفا"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع الصفا؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-safa",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Al-Safa (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر دار الأرقم في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-dar-al-arqam",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر دار الأرقم"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع دار الأرقم؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-dar-al-arqam",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Dar al-Arqam (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر شِعب أبي طالب في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-shib-abi-talib",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر شِعب أبي طالب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع شِعب أبي طالب؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-shib-abi-talib",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Shi'b Abi Talib (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ذكر المسجد النبوي في أخبار السيرة في العهدين المكي والمدني."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-place-location-prophets-mosque",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر المسجد النبوي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "إحداثي مرجعي حديث تقريبي لموضع المسجد النبوي؛ ليس تحديدًا قطعيًا للموضع التاريخي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-anchor-location-prophets-mosque",
+    "locator": {
+      "kind": "section",
+      "value": "مرجع جغرافي حديث: Prophet's Mosque (إحداثي تقريبي)"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "gazetteer-geonames",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «ولادة»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-birth",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «وفاة»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-death",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «هجرة»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-migration",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «معركة»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-battle",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «فتح»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-conquest",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «حج»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-pilgrimage",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «زواج»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-marriage",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «سياسي»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-political",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «ديني»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-religious",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زخرفة هندسية نائبة لأحداث «أخرى»؛ بلاط إسلامي في الملك العام، ليست صورة للحدث ولا لموضعه."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-media-pattern-other",
+    "locator": {
+      "kind": "section",
+      "value": "Wikimedia Commons: File:Geometric tiles.jpg (public domain)"
+    },
+    "revision": 2,
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «ولادة النبي ﷺ» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-birth-of-prophet-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل ولادة النبي ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «ولادة النبي ﷺ» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-birth-of-prophet-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب ولادة النبي ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «زواج النبي ﷺ من خديجة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-marriage-khadija-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل زواج النبي ﷺ من خديجة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «زواج النبي ﷺ من خديجة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-marriage-khadija-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب زواج النبي ﷺ من خديجة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «الدعوة السرية» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-secret-call-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل الدعوة السرية"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «الدعوة السرية» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-secret-call-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب الدعوة السرية"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «الجهر بالدعوة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-public-call-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل الجهر بالدعوة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «الجهر بالدعوة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-public-call-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب الجهر بالدعوة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «تعذيب المستضعفين في مكة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-persecution-early-muslims-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل تعذيب المستضعفين في مكة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «تعذيب المستضعفين في مكة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-persecution-early-muslims-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب تعذيب المستضعفين في مكة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «الهجرة الثانية إلى الحبشة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-abyssinia-second-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل الهجرة الثانية إلى الحبشة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «الهجرة الثانية إلى الحبشة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-abyssinia-second-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب الهجرة الثانية إلى الحبشة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «إسلام حمزة بن عبد المطلب» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-islam-hamzah-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل إسلام حمزة بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «إسلام حمزة بن عبد المطلب» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-islam-hamzah-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب إسلام حمزة بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «إسلام عمر بن الخطاب» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-islam-umar-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل إسلام عمر بن الخطاب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «إسلام عمر بن الخطاب» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-islam-umar-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب إسلام عمر بن الخطاب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «مقاطعة قريش لبني هاشم» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-boycott-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل مقاطعة قريش لبني هاشم"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «مقاطعة قريش لبني هاشم» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-boycott-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب مقاطعة قريش لبني هاشم"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «عام الحزن: وفاة خديجة وأبي طالب» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-year-of-sorrow-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل عام الحزن: وفاة خديجة وأبي طالب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «عام الحزن: وفاة خديجة وأبي طالب» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-year-of-sorrow-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب عام الحزن: وفاة خديجة وأبي طالب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «رحلة النبي ﷺ إلى الطائف» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-taif-journey-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل رحلة النبي ﷺ إلى الطائف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «رحلة النبي ﷺ إلى الطائف» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-taif-journey-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب رحلة النبي ﷺ إلى الطائف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «الإسراء والمعراج» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-isra-miraj-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل الإسراء والمعراج"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «الإسراء والمعراج» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-isra-miraj-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب الإسراء والمعراج"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «بيعة العقبة الأولى» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-aqaba-first-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل بيعة العقبة الأولى"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «بيعة العقبة الأولى» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-aqaba-first-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب بيعة العقبة الأولى"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «مصعب بن عمير في المدينة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-musab-in-medina-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل مصعب بن عمير في المدينة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «مصعب بن عمير في المدينة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-musab-in-medina-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب مصعب بن عمير في المدينة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «بيعة العقبة الثانية» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-aqaba-second-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل بيعة العقبة الثانية"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «بيعة العقبة الثانية» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-aqaba-second-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب بيعة العقبة الثانية"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «بناء المسجد النبوي» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-prophets-mosque-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل بناء المسجد النبوي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «بناء المسجد النبوي» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-prophets-mosque-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب بناء المسجد النبوي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «المؤاخاة بين المهاجرين والأنصار» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-muakhah-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل المؤاخاة بين المهاجرين والأنصار"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «المؤاخاة بين المهاجرين والأنصار» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-muakhah-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب المؤاخاة بين المهاجرين والأنصار"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «بدء الأذان» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-first-adhan-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل بدء الأذان"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «بدء الأذان» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-first-adhan-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب بدء الأذان"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «زواج النبي ﷺ من عائشة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-marriage-aisha-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل زواج النبي ﷺ من عائشة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «زواج النبي ﷺ من عائشة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-marriage-aisha-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب زواج النبي ﷺ من عائشة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «زواج علي من فاطمة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-marriage-fatimah-ali-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل زواج علي من فاطمة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «زواج علي من فاطمة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-marriage-fatimah-ali-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب زواج علي من فاطمة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «تحويل القبلة إلى الكعبة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-qibla-change-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل تحويل القبلة إلى الكعبة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «تحويل القبلة إلى الكعبة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-qibla-change-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب تحويل القبلة إلى الكعبة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة بني قينقاع» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-banu-qaynuqa-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة بني قينقاع"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «غزوة بني قينقاع» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-banu-qaynuqa-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب غزوة بني قينقاع"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «زواج النبي ﷺ من حفصة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-marriage-hafsa-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل زواج النبي ﷺ من حفصة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «زواج النبي ﷺ من حفصة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-marriage-hafsa-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب زواج النبي ﷺ من حفصة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة حمراء الأسد» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-hamra-al-asad-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة حمراء الأسد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «غزوة حمراء الأسد» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-hamra-al-asad-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب غزوة حمراء الأسد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «سرية الرجيع وبئر معونة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-raji-bir-mauna-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل سرية الرجيع وبئر معونة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «سرية الرجيع وبئر معونة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-raji-bir-mauna-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب سرية الرجيع وبئر معونة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة بني النضير» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-banu-nadir-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة بني النضير"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «غزوة بني النضير» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-banu-nadir-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب غزوة بني النضير"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة بني قريظة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-banu-qurayza-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة بني قريظة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «غزوة بني قريظة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-banu-qurayza-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب غزوة بني قريظة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «وفاة سعد بن معاذ» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-death-saad-ibn-muadh-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل وفاة سعد بن معاذ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «وفاة سعد بن معاذ» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-death-saad-ibn-muadh-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب وفاة سعد بن معاذ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «كتب النبي ﷺ إلى الملوك» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-letters-to-kings-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل كتب النبي ﷺ إلى الملوك"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «كتب النبي ﷺ إلى الملوك» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-letters-to-kings-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب كتب النبي ﷺ إلى الملوك"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة مؤتة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-mutah-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة مؤتة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «غزوة مؤتة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-mutah-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب غزوة مؤتة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «فتح مكة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-conquest-makkah-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل فتح مكة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «فتح مكة» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-conquest-makkah-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب فتح مكة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة حنين» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-hunayn-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة حنين"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «غزوة حنين» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-hunayn-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب غزوة حنين"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «حصار الطائف» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-taif-siege-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل حصار الطائف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «حصار الطائف» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-taif-siege-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب حصار الطائف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة تبوك» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-tabuk-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة تبوك"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «غزوة تبوك» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-tabuk-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب غزوة تبوك"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «عام الوفود» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-delegations-year-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل عام الوفود"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «عام الوفود» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-delegations-year-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب عام الوفود"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «حج أبي بكر بالناس» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-hajj-abu-bakr-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل حج أبي بكر بالناس"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «حج أبي بكر بالناس» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-hajj-abu-bakr-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب حج أبي بكر بالناس"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «حجة الوداع» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-farewell-hajj-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل حجة الوداع"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «حجة الوداع» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-farewell-hajj-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب حجة الوداع"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «وفاة النبي ﷺ» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-death-of-prophet-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل وفاة النبي ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «وفاة النبي ﷺ» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-death-of-prophet-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب وفاة النبي ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «وفاة فاطمة بنت محمد ﷺ» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-death-fatimah-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل وفاة فاطمة بنت محمد ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "رواية خبر «وفاة فاطمة بنت محمد ﷺ» في السيرة النبوية."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-death-fatimah-sira",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: باب وفاة فاطمة بنت محمد ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «بدء الوحي في حراء» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-first-revelation-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل بدء الوحي في حراء"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «الهجرة الأولى إلى الحبشة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-abyssinia-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل الهجرة الأولى إلى الحبشة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «الهجرة إلى المدينة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-hijrah-to-medina-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل الهجرة إلى المدينة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة بدر» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-battle-of-badr-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة بدر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة أحد» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-battle-of-uhud-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة أحد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «غزوة الخندق» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-trench-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل غزوة الخندق"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «صلح الحديبية» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-hudaybiyya-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل صلح الحديبية"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «المسير إلى خيبر» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-khaybar-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل المسير إلى خيبر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خبر «اجتماع السقيفة» في سياق أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-event-event-saqifa-raheeq",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: فصل اجتماع السقيفة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "عبد الله بن عبد المطلب والد النبي محمد ﷺ."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abdullah-ibn-abd-al-muttalib-prophet-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب النبي محمد ﷺ وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "آمنة بنت وهب والدة النبي محمد ﷺ."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-aminah-bint-wahb-prophet-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب النبي محمد ﷺ وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "عبد المطلب بن هاشم والد عبد الله بن عبد المطلب."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abd-al-muttalib-ibn-hashim-abdullah-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب عبد الله بن عبد المطلب وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "عبد المطلب بن هاشم والد أبو طالب بن عبد المطلب."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abd-al-muttalib-ibn-hashim-abu-talib-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب أبو طالب بن عبد المطلب وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "عبد المطلب بن هاشم والد حمزة بن عبد المطلب."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abd-al-muttalib-ibn-hashim-hamzah-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب حمزة بن عبد المطلب وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "عبد المطلب بن هاشم والد العباس بن عبد المطلب."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abd-al-muttalib-ibn-hashim-al-abbas-ibn-abd-al-muttalib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب العباس بن عبد المطلب وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "أبو طالب بن عبد المطلب والد علي بن أبي طالب."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abu-talib-ibn-abd-al-muttalib-ali-ibn-abi-talib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب علي بن أبي طالب وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "أبو طالب بن عبد المطلب والد جعفر بن أبي طالب."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abu-talib-ibn-abd-al-muttalib-jafar-ibn-abi-talib",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب جعفر بن أبي طالب وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "النبي محمد ﷺ والد فاطمة بنت محمد ﷺ."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-prophet-muhammad-fatimah-bint-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب فاطمة بنت محمد ﷺ وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خديجة بنت خويلد والدة فاطمة بنت محمد ﷺ."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-khadija-bint-khuwaylid-fatimah-bint-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب فاطمة بنت محمد ﷺ وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "خديجة بنت خويلد والدة رقية بنت محمد."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-khadija-bint-khuwaylid-ruqayya-bint-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب رقية بنت محمد وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "فاطمة بنت محمد ﷺ والدة الحسن بن علي."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-fatimah-bint-muhammad-hasan-ibn-ali",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب الحسن بن علي وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "أبو بكر الصديق والد عائشة بنت أبي بكر."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abu-bakr-al-siddiq-aisha-bint-abi-bakr",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب عائشة بنت أبي بكر وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "عمر بن الخطاب والد حفصة بنت عمر."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-umar-ibn-al-khattab-hafsa-bint-umar",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب حفصة بنت عمر وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "ياسر بن عامر والد عمار بن ياسر."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-yasir-ibn-amir-ammar-ibn-yasir",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب عمار بن ياسر وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "سمية بنت خياط والدة عمار بن ياسر."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-sumayyah-bint-khayyat-ammar-ibn-yasir",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب عمار بن ياسر وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زواج النبي محمد ﷺ من خديجة بنت خويلد."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-prophet-muhammad-khadija-bint-khuwaylid",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب خديجة بنت خويلد وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زواج النبي محمد ﷺ من عائشة بنت أبي بكر."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-prophet-muhammad-aisha-bint-abi-bakr",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب عائشة بنت أبي بكر وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زواج النبي محمد ﷺ من حفصة بنت عمر."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-prophet-muhammad-hafsa-bint-umar",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب حفصة بنت عمر وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زواج علي بن أبي طالب من فاطمة بنت محمد ﷺ."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-ali-ibn-abi-talib-fatimah-bint-muhammad",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب فاطمة بنت محمد ﷺ وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زواج الزبير بن العوام من أسماء بنت أبي بكر."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-al-zubayr-ibn-al-awwam-asma-bint-abi-bakr",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب أسماء بنت أبي بكر وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "زواج أبو سفيان بن حرب من هند بنت عتبة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-relcit-abu-sufyan-ibn-harb-hind-bint-utbah",
+    "locator": {
+      "kind": "section",
+      "value": "البداية والنهاية: نسب هند بنت عتبة وترجمته"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-kathir-al-bidaya",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود بلال بن رباح في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-bilal-ibn-rabah-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر بلال بن رباح"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود سلمان الفارسي في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-salman-al-farisi-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر سلمان الفارسي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود جعفر بن أبي طالب في أكسوم في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-jafar-ibn-abi-talib-location-aksum",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر جعفر بن أبي طالب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود النجاشي أصحمة في أكسوم في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-al-najashi-ashamah-location-aksum",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر النجاشي أصحمة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود خالد بن الوليد في مكة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-khalid-ibn-al-walid-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر خالد بن الوليد"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود فاطمة بنت محمد ﷺ في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-fatimah-bint-muhammad-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر فاطمة بنت محمد ﷺ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود عائشة بنت أبي بكر في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-aisha-bint-abi-bakr-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عائشة بنت أبي بكر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود حمزة بن عبد المطلب في مكة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-hamzah-ibn-abd-al-muttalib-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر حمزة بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود مصعب بن عمير في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-musab-ibn-umayr-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر مصعب بن عمير"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود زيد بن ثابت في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-zayd-ibn-thabit-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر زيد بن ثابت"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود معاذ بن جبل في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-muadh-ibn-jabal-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر معاذ بن جبل"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود سعد بن معاذ في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-saad-ibn-muadh-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر سعد بن معاذ"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود طلحة بن عبيد الله في مكة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-talhah-ibn-ubaydullah-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر طلحة بن عبيد الله"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود الزبير بن العوام في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-al-zubayr-ibn-al-awwam-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر الزبير بن العوام"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود عبد الرحمن بن عوف في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-abd-al-rahman-ibn-awf-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عبد الرحمن بن عوف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود عمار بن ياسر في مكة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-ammar-ibn-yasir-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر عمار بن ياسر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود هند بنت عتبة في مكة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-hind-bint-utbah-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر هند بنت عتبة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود أبو طالب بن عبد المطلب في مكة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-abu-talib-ibn-abd-al-muttalib-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر أبو طالب بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود ورقة بن نوفل في مكة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-waraqah-ibn-nawfal-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر ورقة بن نوفل"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود العباس بن عبد المطلب في مكة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-al-abbas-ibn-abd-al-muttalib-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر العباس بن عبد المطلب"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود زيد بن حارثة في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-zayd-ibn-harithah-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر زيد بن حارثة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "وجود حفصة بنت عمر في المدينة المنورة في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-pp-hafsa-bint-umar-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: مواضع ذكر حفصة بنت عمر"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «مقاطعة قريش لبني هاشم» ثم «عام الحزن: وفاة خديجة وأبي طالب» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-boycott-event-year-of-sorrow",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «عام الحزن: وفاة خديجة وأبي طالب» ثم «رحلة النبي ﷺ إلى الطائف» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-year-of-sorrow-event-taif-journey",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «الإسراء والمعراج» ثم «بيعة العقبة الأولى» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-isra-miraj-event-aqaba-first",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «بيعة العقبة الأولى» ثم «مصعب بن عمير في المدينة» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-aqaba-first-event-musab-in-medina",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «بيعة العقبة الثانية» ثم «الهجرة إلى المدينة» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-aqaba-second-event-hijrah-to-medina",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «الهجرة إلى المدينة» ثم «بناء المسجد النبوي» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-hijrah-to-medina-event-prophets-mosque",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «بناء المسجد النبوي» ثم «المؤاخاة بين المهاجرين والأنصار» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-prophets-mosque-event-muakhah",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «غزوة أحد» ثم «غزوة حمراء الأسد» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-battle-of-uhud-event-hamra-al-asad",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «غزوة الخندق» ثم «غزوة بني قريظة» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-trench-event-banu-qurayza",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «غزوة بني قريظة» ثم «وفاة سعد بن معاذ» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-banu-qurayza-event-death-saad-ibn-muadh",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «صلح الحديبية» ثم «كتب النبي ﷺ إلى الملوك» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-hudaybiyya-event-letters-to-kings",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «فتح مكة» ثم «غزوة حنين» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-conquest-makkah-event-hunayn",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «غزوة حنين» ثم «حصار الطائف» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-hunayn-event-taif-siege",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «غزوة تبوك» ثم «عام الوفود» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-tabuk-event-delegations-year",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «عام الوفود» ثم «حج أبي بكر بالناس» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-delegations-year-event-hajj-abu-bakr",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «حج أبي بكر بالناس» ثم «حجة الوداع» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-hajj-abu-bakr-event-farewell-hajj",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «حجة الوداع» ثم «وفاة النبي ﷺ» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-farewell-hajj-event-death-of-prophet",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «وفاة النبي ﷺ» ثم «اجتماع السقيفة» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-death-of-prophet-event-saqifa",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «وفاة النبي ﷺ» ثم «وفاة فاطمة بنت محمد ﷺ» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-death-of-prophet-event-death-fatimah",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «الدعوة السرية» ثم «الجهر بالدعوة» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-secret-call-event-public-call",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «الجهر بالدعوة» ثم «تعذيب المستضعفين في مكة» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-public-call-event-persecution-early-muslims",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسلسل «الهجرة الأولى إلى الحبشة» ثم «الهجرة الثانية إلى الحبشة» في أحداث السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-chain-event-abyssinia-event-abyssinia-second",
+    "locator": {
+      "kind": "section",
+      "value": "الرحيق المختوم: ترتيب أحداث العهدين المكي والمدني"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "al-raheeq-al-makhtum",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسمية مكة «بكة» في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-name-location-9fb27e92-5c3d-488d-abcb-07659de04ecc-0",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: أسماء مكة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسمية مكة «أم القرى» في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-name-location-9fb27e92-5c3d-488d-abcb-07659de04ecc-1",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: أسماء مكة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسمية الطائف «وجّ» في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-name-location-taif-2",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: أسماء الطائف"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسمية أكسوم «الحبشة» في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-name-location-aksum-3",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: أسماء أكسوم"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسمية المسجد النبوي «مسجد رسول الله ﷺ» في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-name-location-prophets-mosque-4",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: أسماء المسجد النبوي"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسمية المدينة المنورة «طيبة» في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-name-location-8e326210-17cd-4e88-9053-dae50aad6497-5",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: أسماء المدينة المنورة"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "claim": {
+      "ar": "تسمية العقبة بمنى «عقبة منى» في أخبار السيرة."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "enrich-name-location-aqaba-mina-6",
+    "locator": {
+      "kind": "section",
+      "value": "سيرة ابن هشام: أسماء العقبة بمنى"
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceId": "ibn-hisham-saqqa-1955",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   }
 ]

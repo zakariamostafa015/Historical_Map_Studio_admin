@@ -123,13 +123,17 @@ test("GIS evidence, location merges and route visibility preserve cited historic
 test("completeness derives sourced gaps from the canonical dataset", () => {
   const sample = structuredClone(studioSeed);
   assert.equal(sample.collections.routes.length, 4);
-  assert.equal(sample.collections.events.length, 20);
-  assert.deepEqual(sample.collections["person-locations"].map(row => [row.id, row.date.kind]), [
+  assert.equal(sample.collections.events.length, 59);
+  // The six pre-enrichment associations keep their order; the 2027-01-01
+  // enrichment appended 22 more attested-presence rows.
+  assert.deepEqual(sample.collections["person-locations"].slice(0, 6).map(row => [row.id, row.date.kind]), [
     ["association-abu-bakr-medina", "unknown"], ["association-prophet-medina", "point"],
     ["asma-mecca", "point"], ["uthman-abyssinia", "range"], ["ali-kufa", "point"], ["umar-jerusalem", "range"],
   ]);
+  assert.equal(sample.collections["person-locations"].length, 28);
   const time = Date.parse("2026-11-30T12:00:00Z");
-  assert.equal(datasetCompleteness(sample, time).noRoutes.length, 7);
+  // 40 characters, 4 of whom have journeys.
+  assert.equal(datasetCompleteness(sample, time).noRoutes.length, 36);
   const route = sample.collections.routes[0];
   const event = sample.collections.events.find(row => row.id === "event-hijrah-to-medina")!;
   assert.equal(route.date.kind, "point");

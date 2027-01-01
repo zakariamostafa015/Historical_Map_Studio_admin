@@ -986,5 +986,1193 @@
       "kind": "point",
       "originalText": null
     }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-taif"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-taif"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        40.4158,
+        21.2703
+      ],
+      "type": "Point"
+    },
+    "id": "location-taif",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          40.4158,
+          21.2703
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-taif"
+      ],
+      "name": {
+        "ar": "الطائف",
+        "en": "Taif"
+      }
+    },
+    "name": {
+      "ar": "الطائف",
+      "en": "Taif"
+    },
+    "notes": {
+      "ar": "مدينة ثقيف جنوب شرقي مكة؛ خرج إليها النبي ﷺ بعد عام الحزن، وحاصرها بعد حنين."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 8000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "disputed",
+    "citationIds": [
+      "enrich-place-location-hunayn"
+    ],
+    "confidence": "disputed",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-hunayn"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "battlefield",
+    "geometry": {
+      "coordinates": [
+        40.05,
+        21.45
+      ],
+      "type": "Point"
+    },
+    "id": "location-hunayn",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          40.05,
+          21.45
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-hunayn"
+      ],
+      "name": {
+        "ar": "حنين",
+        "en": "Hunayn"
+      }
+    },
+    "name": {
+      "ar": "حنين",
+      "en": "Hunayn"
+    },
+    "notes": {
+      "ar": "وادٍ بين مكة والطائف على المشهور؛ الموضع الدقيق للوقعة مختلف فيه، والعلامة تقريبية."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 30000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-tabuk"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-tabuk"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "settlement",
+    "geometry": {
+      "coordinates": [
+        36.57,
+        28.383
+      ],
+      "type": "Point"
+    },
+    "id": "location-tabuk",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          36.57,
+          28.383
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-tabuk"
+      ],
+      "name": {
+        "ar": "تبوك",
+        "en": "Tabuk"
+      }
+    },
+    "name": {
+      "ar": "تبوك",
+      "en": "Tabuk"
+    },
+    "notes": {
+      "ar": "موضع شمالي الحجاز على طريق الشام؛ بلغه النبي ﷺ في غزوة العسرة سنة تسع."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 15000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-mutah"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-mutah"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "battlefield",
+    "geometry": {
+      "coordinates": [
+        35.7,
+        31.03
+      ],
+      "type": "Point"
+    },
+    "id": "location-mutah",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          35.7,
+          31.03
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-mutah"
+      ],
+      "name": {
+        "ar": "مؤتة",
+        "en": "Mu'tah"
+      }
+    },
+    "name": {
+      "ar": "مؤتة",
+      "en": "Mu'tah"
+    },
+    "notes": {
+      "ar": "قرية بأرض البلقاء قرب الكرك اليوم؛ استشهد فيها أمراء سرية سنة ثمان."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 15000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-aksum"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-aksum"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "city",
+    "geometry": {
+      "coordinates": [
+        38.72,
+        14.13
+      ],
+      "type": "Point"
+    },
+    "id": "location-aksum",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          38.72,
+          14.13
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-aksum"
+      ],
+      "name": {
+        "ar": "أكسوم",
+        "en": "Aksum"
+      }
+    },
+    "name": {
+      "ar": "أكسوم",
+      "en": "Aksum"
+    },
+    "notes": {
+      "ar": "عاصمة مملكة الحبشة في زمن النجاشي على المشهور؛ إليها هاجر المسلمون الأوائل."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 20000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-arafat"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-arafat"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": {
+      "coordinates": [
+        39.984,
+        21.354
+      ],
+      "type": "Point"
+    },
+    "id": "location-arafat",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.984,
+          21.354
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-arafat"
+      ],
+      "name": {
+        "ar": "عرفات",
+        "en": "Arafat"
+      }
+    },
+    "name": {
+      "ar": "عرفات",
+      "en": "Arafat"
+    },
+    "notes": {
+      "ar": "المشعر الذي وقف به النبي ﷺ في حجة الوداع وخطب الناس."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 5000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-mina"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-mina"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": {
+      "coordinates": [
+        39.893,
+        21.413
+      ],
+      "type": "Point"
+    },
+    "id": "location-mina",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.893,
+          21.413
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-mina"
+      ],
+      "name": {
+        "ar": "منى",
+        "en": "Mina"
+      }
+    },
+    "name": {
+      "ar": "منى",
+      "en": "Mina"
+    },
+    "notes": {
+      "ar": "مشعر قرب مكة؛ نزل به النبي ﷺ في حجة الوداع ورمى الجمار."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 4000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-aqaba-mina"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-aqaba-mina"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": {
+      "coordinates": [
+        39.87,
+        21.42
+      ],
+      "type": "Point"
+    },
+    "id": "location-aqaba-mina",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.87,
+          21.42
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-aqaba-mina"
+      ],
+      "name": {
+        "ar": "العقبة بمنى",
+        "en": "Aqaba at Mina"
+      }
+    },
+    "name": {
+      "ar": "العقبة بمنى",
+      "en": "Aqaba at Mina"
+    },
+    "notes": {
+      "ar": "موضع بيعة العقبة الأولى والثانية بين النبي ﷺ وأهل يثرب في موسم الحج."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 3000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-banu-qurayza"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-banu-qurayza"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "settlement",
+    "geometry": {
+      "coordinates": [
+        39.65,
+        24.42
+      ],
+      "type": "Point"
+    },
+    "id": "location-banu-qurayza",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.65,
+          24.42
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-banu-qurayza"
+      ],
+      "name": {
+        "ar": "ديار بني قريظة",
+        "en": "Banu Qurayza area"
+      }
+    },
+    "name": {
+      "ar": "ديار بني قريظة",
+      "en": "Banu Qurayza area"
+    },
+    "notes": {
+      "ar": "منازل بني قريظة في عالية المدينة جنوب شرقيها؛ العلامة تقريبية على هذا المقياس."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 6000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-wadi-al-qura"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-wadi-al-qura"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "settlement",
+    "geometry": {
+      "coordinates": [
+        37.92,
+        26.61
+      ],
+      "type": "Point"
+    },
+    "id": "location-wadi-al-qura",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          37.92,
+          26.61
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-wadi-al-qura"
+      ],
+      "name": {
+        "ar": "وادي القرى",
+        "en": "Wadi al-Qura"
+      }
+    },
+    "name": {
+      "ar": "وادي القرى",
+      "en": "Wadi al-Qura"
+    },
+    "notes": {
+      "ar": "وادٍ شمال المدينة على طريق الشام، قرب العلا اليوم؛ مر به النبي ﷺ في طريقه إلى تبوك وخيبر."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 20000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-dumat-al-jandal"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-dumat-al-jandal"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "settlement",
+    "geometry": {
+      "coordinates": [
+        39.87,
+        29.81
+      ],
+      "type": "Point"
+    },
+    "id": "location-dumat-al-jandal",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.87,
+          29.81
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-dumat-al-jandal"
+      ],
+      "name": {
+        "ar": "دومة الجندل",
+        "en": "Dumat al-Jandal"
+      }
+    },
+    "name": {
+      "ar": "دومة الجندل",
+      "en": "Dumat al-Jandal"
+    },
+    "notes": {
+      "ar": "موضع شمالي الجزيرة على أطراف الشام؛ بعث إليه النبي ﷺ خالد بن الوليد بعد تبوك."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 15000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-hamra-al-asad"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-hamra-al-asad"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "battlefield",
+    "geometry": {
+      "coordinates": [
+        39.62,
+        24.35
+      ],
+      "type": "Point"
+    },
+    "id": "location-hamra-al-asad",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.62,
+          24.35
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-hamra-al-asad"
+      ],
+      "name": {
+        "ar": "حمراء الأسد",
+        "en": "Hamra al-Asad"
+      }
+    },
+    "name": {
+      "ar": "حمراء الأسد",
+      "en": "Hamra al-Asad"
+    },
+    "notes": {
+      "ar": "موضع جنوب المدينة خرج إليه النبي ﷺ في أثر قريش بعد أحد."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 10000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "disputed",
+    "citationIds": [
+      "enrich-place-location-bir-mauna"
+    ],
+    "confidence": "disputed",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-bir-mauna"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": {
+      "coordinates": [
+        39.9,
+        24.2
+      ],
+      "type": "Point"
+    },
+    "id": "location-bir-mauna",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.9,
+          24.2
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-bir-mauna"
+      ],
+      "name": {
+        "ar": "بئر معونة",
+        "en": "Bir Ma'una"
+      }
+    },
+    "name": {
+      "ar": "بئر معونة",
+      "en": "Bir Ma'una"
+    },
+    "notes": {
+      "ar": "موضع بين مكة والمدينة في أرض بني سليم على المشهور؛ تحديد البئر مختلف فيه والعلامة تقريبية جدًا."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 50000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "disputed",
+    "citationIds": [
+      "enrich-place-location-raji"
+    ],
+    "confidence": "disputed",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-raji"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": {
+      "coordinates": [
+        39.95,
+        21.6
+      ],
+      "type": "Point"
+    },
+    "id": "location-raji",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.95,
+          21.6
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-raji"
+      ],
+      "name": {
+        "ar": "الرجيع",
+        "en": "Al-Raji'"
+      }
+    },
+    "name": {
+      "ar": "الرجيع",
+      "en": "Al-Raji'"
+    },
+    "notes": {
+      "ar": "ماء لهذيل بناحية الحجاز قرب مكة على المشهور؛ تحديد الموضع مختلف فيه والعلامة تقريبية جدًا."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 50000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-safa"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-safa"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": {
+      "coordinates": [
+        39.827,
+        21.423
+      ],
+      "type": "Point"
+    },
+    "id": "location-safa",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.827,
+          21.423
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-safa"
+      ],
+      "name": {
+        "ar": "الصفا",
+        "en": "Al-Safa"
+      }
+    },
+    "name": {
+      "ar": "الصفا",
+      "en": "Al-Safa"
+    },
+    "notes": {
+      "ar": "المشعر عند المسجد الحرام؛ صعده النبي ﷺ ودعا قريشًا جهرًا في أول الدعوة العلنية."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 1000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-dar-al-arqam"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-dar-al-arqam"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": {
+      "coordinates": [
+        39.83,
+        21.424
+      ],
+      "type": "Point"
+    },
+    "id": "location-dar-al-arqam",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.83,
+          21.424
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-dar-al-arqam"
+      ],
+      "name": {
+        "ar": "دار الأرقم",
+        "en": "Dar al-Arqam"
+      }
+    },
+    "name": {
+      "ar": "دار الأرقم",
+      "en": "Dar al-Arqam"
+    },
+    "notes": {
+      "ar": "دار عند الصفا كان النبي ﷺ يجتمع فيها بأصحابه سرًا في أول الدعوة؛ موضعها تقريبي."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 1500,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-shib-abi-talib"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-shib-abi-talib"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "landmark",
+    "geometry": {
+      "coordinates": [
+        39.833,
+        21.425
+      ],
+      "type": "Point"
+    },
+    "id": "location-shib-abi-talib",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.833,
+          21.425
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-shib-abi-talib"
+      ],
+      "name": {
+        "ar": "شِعب أبي طالب",
+        "en": "Shi'b Abi Talib"
+      }
+    },
+    "name": {
+      "ar": "شِعب أبي طالب",
+      "en": "Shi'b Abi Talib"
+    },
+    "notes": {
+      "ar": "الشعب الذي حُصر فيه بنو هاشم وبنو المطلب زمن مقاطعة قريش؛ موضعه تقريبي."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 2000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
+  },
+  {
+    "accuracy": "approximate",
+    "citationIds": [
+      "enrich-place-location-prophets-mosque"
+    ],
+    "confidence": "approximate",
+    "coordinateProvenance": {
+      "citationIds": [
+        "enrich-anchor-location-prophets-mosque"
+      ],
+      "description": "إحداثي مرجعي حديث تقريبي لعرض الموضع على الخريطة؛ الموضع التاريخي الدقيق غير مؤكد على هذا المقياس."
+    },
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "featureType": "mosque",
+    "geometry": {
+      "coordinates": [
+        39.611,
+        24.467
+      ],
+      "type": "Point"
+    },
+    "id": "location-prophets-mosque",
+    "modernReference": {
+      "centroid": {
+        "coordinates": [
+          39.611,
+          24.467
+        ],
+        "type": "Point"
+      },
+      "citationIds": [
+        "enrich-anchor-location-prophets-mosque"
+      ],
+      "name": {
+        "ar": "المسجد النبوي",
+        "en": "Prophet's Mosque"
+      }
+    },
+    "name": {
+      "ar": "المسجد النبوي",
+      "en": "Prophet's Mosque"
+    },
+    "notes": {
+      "ar": "مسجد النبي ﷺ بالمدينة؛ بناه عند قدومه مهاجرًا، وفيه كانت حجر أزواجه."
+    },
+    "revision": 1,
+    "schemaVersion": 1,
+    "uncertaintyArea": null,
+    "uncertaintyRadiusMeters": 1000,
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "validDuring": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    }
   }
 ]

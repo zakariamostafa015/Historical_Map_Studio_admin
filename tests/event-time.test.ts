@@ -34,7 +34,7 @@ test("UX-08 V01: source date is preserved while converted overlap is derived", (
   const revelation = studioSeed.collections.events.find(event => event.id === "event-first-revelation")!;
   assert.deepEqual(eventPeriods(revelation.date), ["meccan"]);
   const counts = periodEventCounts(studioSeed.collections.events);
-  assert.equal(counts.get("meccan"), 3);
+  assert.equal(counts.get("meccan"), 19);
   assert.ok((counts.get("ali") ?? 0) >= 1);
   assert.equal(convertedOverlap({ kind: "unknown", calendar: null, certainty: "unknown", originalText: null }), undefined);
 });

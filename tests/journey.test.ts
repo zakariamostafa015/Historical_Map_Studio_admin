@@ -22,8 +22,12 @@ test("the canonical Hijrah journeys are stops-only with cited stops and undrawn 
   assert.deepEqual(plan.tracks.map(track => track.route.id),
     ["journey-ruqayya-bint-muhammad-abyssinia", "journey-uthman-ibn-affan-abyssinia",
       "journey-abu-bakr-hijrah", "journey-prophet-hijrah"]);
+  // Year 1 AH now also surfaces the enriched Aqaba/Mus'ab/adhan/mosque/
+  // mu'akhah events alongside the Abyssinia range and the Hijrah.
   assert.deepEqual(plan.events.map(entry => entry.record.id),
-    ["event-abyssinia", "event-hijrah-to-medina"]);
+    ["event-abyssinia", "event-musab-in-medina", "event-aqaba-second",
+      "event-first-adhan", "event-hijrah-to-medina", "event-muakhah",
+      "event-prophets-mosque"]);
   // Two route links plus two documented stop-event links.
   assert.equal(index.links.routesByEvent.get("event-hijrah-to-medina")?.length, 4);
   assert.ok(plan.routes.every(route => route.interpretation === "stops-only" && !route.allowAnimation));

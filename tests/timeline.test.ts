@@ -89,12 +89,16 @@ test("region periods remain a year snapshot in the canonical dataset", () => {
   const seed = timelineIndex(studioSeed.collections);
   const overview = deriveTimeline(seed, {}, "historical-progress", "hijri");
   assert.deepEqual(overview.regions.map(entry => entry.record.id), ["hijaz", "region-sham"]);
-  assert.equal(overview.events.length, 20);
+  assert.equal(overview.events.length, 59);
   assert.equal(overview.undatedEvents.length, 0);
-  assert.deepEqual(timelineBounds(seed.dates, "hijri"), { first: -13, last: 40 });
+  // First bound reaches the Prophet's birth (c. 570 CE) after enrichment.
+  assert.deepEqual(timelineBounds(seed.dates, "hijri"), { first: -55, last: 40 });
   const snapshot = deriveTimeline(seed, { year: hijri(1) }, "year-snapshot", "hijri");
-  assert.deepEqual(snapshot.events.map(entry => entry.record.id), ["event-abyssinia", "event-hijrah-to-medina"]);
-  assert.deepEqual([snapshot.routes.length, snapshot.locations.length, snapshot.regions.length], [4, 5, 1]);
+  assert.deepEqual(snapshot.events.map(entry => entry.record.id),
+    ["event-abyssinia", "event-musab-in-medina", "event-aqaba-second",
+      "event-first-adhan", "event-hijrah-to-medina", "event-muakhah",
+      "event-prophets-mosque"]);
+  assert.deepEqual([snapshot.routes.length, snapshot.locations.length, snapshot.regions.length], [4, 23, 1]);
   assert.equal(snapshot.undatedRegions.length, 0);
   assert.deepEqual(timelineBounds(timelineIndex(mapOnlySeed.collections).dates, "hijri"), { first: -13, last: 23 });
 });

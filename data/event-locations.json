@@ -379,5 +379,1055 @@
     "role": "site",
     "schemaVersion": 1,
     "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-birth-of-prophet-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-birth-of-prophet",
+    "id": "enrich-el-event-birth-of-prophet-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-khadija-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-khadija",
+    "id": "enrich-el-event-marriage-khadija-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-secret-call",
+    "id": "enrich-el-event-secret-call-location-dar-al-arqam",
+    "locationId": "location-dar-al-arqam",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-secret-call",
+    "id": "enrich-el-event-secret-call-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "context",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-public-call-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-public-call",
+    "id": "enrich-el-event-public-call-location-safa",
+    "locationId": "location-safa",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-public-call-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-public-call",
+    "id": "enrich-el-event-public-call-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "context",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-persecution-early-muslims-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-persecution-early-muslims",
+    "id": "enrich-el-event-persecution-early-muslims-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-abyssinia-second-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-abyssinia-second",
+    "id": "enrich-el-event-abyssinia-second-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-abyssinia-second-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-abyssinia-second",
+    "id": "enrich-el-event-abyssinia-second-location-aksum",
+    "locationId": "location-aksum",
+    "revision": 1,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-abyssinia-second-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-abyssinia-second",
+    "id": "enrich-el-event-abyssinia-second-location-abyssinia",
+    "locationId": "location-abyssinia",
+    "revision": 1,
+    "role": "context",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-islam-hamzah-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-islam-hamzah",
+    "id": "enrich-el-event-islam-hamzah-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-islam-umar-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-islam-umar",
+    "id": "enrich-el-event-islam-umar-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-boycott-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-boycott",
+    "id": "enrich-el-event-boycott-location-shib-abi-talib",
+    "locationId": "location-shib-abi-talib",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-boycott-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-boycott",
+    "id": "enrich-el-event-boycott-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "context",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-year-of-sorrow-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-year-of-sorrow",
+    "id": "enrich-el-event-year-of-sorrow-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-journey-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-journey",
+    "id": "enrich-el-event-taif-journey-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-journey-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-journey",
+    "id": "enrich-el-event-taif-journey-location-taif",
+    "locationId": "location-taif",
+    "revision": 1,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-isra-miraj-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-isra-miraj",
+    "id": "enrich-el-event-isra-miraj-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-isra-miraj-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-isra-miraj",
+    "id": "enrich-el-event-isra-miraj-location-jerusalem",
+    "locationId": "location-jerusalem",
+    "revision": 1,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-first-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-first",
+    "id": "enrich-el-event-aqaba-first-location-aqaba-mina",
+    "locationId": "location-aqaba-mina",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-first-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-first",
+    "id": "enrich-el-event-aqaba-first-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "associated-site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-musab-in-medina-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-musab-in-medina",
+    "id": "enrich-el-event-musab-in-medina-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-second-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-second",
+    "id": "enrich-el-event-aqaba-second-location-aqaba-mina",
+    "locationId": "location-aqaba-mina",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-aqaba-second-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-aqaba-second",
+    "id": "enrich-el-event-aqaba-second-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "associated-site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-prophets-mosque-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-prophets-mosque",
+    "id": "enrich-el-event-prophets-mosque-location-prophets-mosque",
+    "locationId": "location-prophets-mosque",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-prophets-mosque-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-prophets-mosque",
+    "id": "enrich-el-event-prophets-mosque-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "context",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-muakhah-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-muakhah",
+    "id": "enrich-el-event-muakhah-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-first-adhan-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-first-adhan",
+    "id": "enrich-el-event-first-adhan-location-prophets-mosque",
+    "locationId": "location-prophets-mosque",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-first-adhan-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-first-adhan",
+    "id": "enrich-el-event-first-adhan-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "context",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-aisha-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-aisha",
+    "id": "enrich-el-event-marriage-aisha-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-fatimah-ali-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-fatimah-ali",
+    "id": "enrich-el-event-marriage-fatimah-ali-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-qibla-change-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-qibla-change",
+    "id": "enrich-el-event-qibla-change-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-qibla-change-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-qibla-change",
+    "id": "enrich-el-event-qibla-change-location-jerusalem",
+    "locationId": "location-jerusalem",
+    "revision": 1,
+    "role": "context",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-qibla-change-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-qibla-change",
+    "id": "enrich-el-event-qibla-change-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "associated-site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qaynuqa-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qaynuqa",
+    "id": "enrich-el-event-banu-qaynuqa-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-marriage-hafsa-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-marriage-hafsa",
+    "id": "enrich-el-event-marriage-hafsa-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hamra-al-asad-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hamra-al-asad",
+    "id": "enrich-el-event-hamra-al-asad-location-hamra-al-asad",
+    "locationId": "location-hamra-al-asad",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hamra-al-asad-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hamra-al-asad",
+    "id": "enrich-el-event-hamra-al-asad-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-raji-bir-mauna-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-raji-bir-mauna",
+    "id": "enrich-el-event-raji-bir-mauna-location-raji",
+    "locationId": "location-raji",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-raji-bir-mauna-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-raji-bir-mauna",
+    "id": "enrich-el-event-raji-bir-mauna-location-bir-mauna",
+    "locationId": "location-bir-mauna",
+    "revision": 1,
+    "role": "associated-site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-raji-bir-mauna-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-raji-bir-mauna",
+    "id": "enrich-el-event-raji-bir-mauna-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-nadir-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-nadir",
+    "id": "enrich-el-event-banu-nadir-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qurayza-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qurayza",
+    "id": "enrich-el-event-banu-qurayza-location-banu-qurayza",
+    "locationId": "location-banu-qurayza",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-banu-qurayza-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-banu-qurayza",
+    "id": "enrich-el-event-banu-qurayza-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "context",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-saad-ibn-muadh-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-saad-ibn-muadh",
+    "id": "enrich-el-event-death-saad-ibn-muadh-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-letters-to-kings-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-letters-to-kings",
+    "id": "enrich-el-event-letters-to-kings-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-letters-to-kings-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-letters-to-kings",
+    "id": "enrich-el-event-letters-to-kings-location-aksum",
+    "locationId": "location-aksum",
+    "revision": 1,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-mutah-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-mutah",
+    "id": "enrich-el-event-mutah-location-mutah",
+    "locationId": "location-mutah",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-mutah-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-mutah",
+    "id": "enrich-el-event-mutah-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-el-event-conquest-makkah-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-conquest-makkah",
+    "id": "enrich-el-event-conquest-makkah-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hunayn-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hunayn",
+    "id": "enrich-el-event-hunayn-location-hunayn",
+    "locationId": "location-hunayn",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hunayn-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hunayn",
+    "id": "enrich-el-event-hunayn-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-siege-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-siege",
+    "id": "enrich-el-event-taif-siege-location-taif",
+    "locationId": "location-taif",
+    "revision": 1,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-taif-siege-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-taif-siege",
+    "id": "enrich-el-event-taif-siege-location-hunayn",
+    "locationId": "location-hunayn",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-tabuk",
+    "id": "enrich-el-event-tabuk-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-tabuk",
+    "id": "enrich-el-event-tabuk-location-tabuk",
+    "locationId": "location-tabuk",
+    "revision": 1,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-tabuk",
+    "id": "enrich-el-event-tabuk-location-wadi-al-qura",
+    "locationId": "location-wadi-al-qura",
+    "revision": 1,
+    "role": "stop",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-tabuk",
+    "id": "enrich-el-event-tabuk-location-dumat-al-jandal",
+    "locationId": "location-dumat-al-jandal",
+    "revision": 1,
+    "role": "associated-site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-delegations-year-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-delegations-year",
+    "id": "enrich-el-event-delegations-year-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hajj-abu-bakr-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hajj-abu-bakr",
+    "id": "enrich-el-event-hajj-abu-bakr-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hajj-abu-bakr-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hajj-abu-bakr",
+    "id": "enrich-el-event-hajj-abu-bakr-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "destination",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-hajj-abu-bakr-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-hajj-abu-bakr",
+    "id": "enrich-el-event-hajj-abu-bakr-location-mina",
+    "locationId": "location-mina",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-el-event-farewell-hajj-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "origin",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-el-event-farewell-hajj-location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "locationId": "location-9fb27e92-5c3d-488d-abcb-07659de04ecc",
+    "revision": 1,
+    "role": "stop",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-el-event-farewell-hajj-location-arafat",
+    "locationId": "location-arafat",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-farewell-hajj",
+    "id": "enrich-el-event-farewell-hajj-location-mina",
+    "locationId": "location-mina",
+    "revision": 1,
+    "role": "associated-site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-of-prophet",
+    "id": "enrich-el-event-death-of-prophet-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-of-prophet",
+    "id": "enrich-el-event-death-of-prophet-location-prophets-mosque",
+    "locationId": "location-prophets-mosque",
+    "revision": 1,
+    "role": "associated-site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "citationIds": [
+      "enrich-event-event-death-fatimah-raheeq"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "eventId": "event-death-fatimah",
+    "id": "enrich-el-event-death-fatimah-location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "locationId": "location-8e326210-17cd-4e88-9053-dae50aad6497",
+    "revision": 1,
+    "role": "site",
+    "schemaVersion": 1,
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   }
 ]

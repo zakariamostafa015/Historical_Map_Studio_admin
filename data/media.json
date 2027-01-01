@@ -27,5 +27,225 @@
     },
     "updatedAt": "2026-12-29T00:00:00.000Z",
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/General_view_of_the_battlefield_and_burial_ground_of_Badr%2C_Saudi_Arabia%2C_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_%284%29.jpg/500px-General_view_of_the_battlefield_and_burial_ground_of_Badr%2C_Saudi_Arabia%2C_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_%284%29.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-birth"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-birth",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — ولادة (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — birth (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-death"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-death",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — وفاة (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — death (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-migration"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-migration",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — هجرة (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — migration (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-battle"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-battle",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — معركة (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — battle (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-conquest"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-conquest",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — فتح (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — conquest (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-pilgrimage"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-pilgrimage",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — حج (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — pilgrimage (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-marriage"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-marriage",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — زواج (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — marriage (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-political"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-political",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — سياسي (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — political (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-religious"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-religious",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — ديني (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — religious (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
+  },
+  {
+    "allowPublicLink": true,
+    "attribution": "بلاط هندسي إسلامي (أناضولي) · HajjiBaba · Wikimedia Commons · Public domain",
+    "citationIds": [
+      "enrich-media-pattern-other"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "media-pattern-other",
+    "kind": "image",
+    "restrictions": "زخرفة نائبة للتصميم فقط؛ ليست صورة للحدث ولا لموضعه، وتُستبدل برسوم أصلية عند التصميم.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "sourceId": "studio-pattern-placeholders",
+    "title": {
+      "ar": "زخرفة نائبة — أخرى (ليست صورة تاريخية)",
+      "en": "Pattern placeholder — other (not a historical photo)"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Geometric_tiles.jpg/960px-Geometric_tiles.jpg"
   }
 ]

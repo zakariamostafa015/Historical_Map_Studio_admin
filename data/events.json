@@ -5,7 +5,8 @@
       "quran-badr",
       "sira-badr",
       "evidence-badr-chronology",
-      "evidence-prophet-badr"
+      "evidence-prophet-badr",
+      "enrich-event-event-battle-of-badr-raheeq"
     ],
     "confidence": "documented",
     "createdAt": "2026-11-30T09:36:18.735Z",
@@ -27,29 +28,31 @@
     "regionIds": [
       "hijaz"
     ],
-    "revision": 49,
+    "revision": 50,
     "schemaVersion": 1,
     "summary": {
-      "ar": "تذكر الآية بدرًا بالاسم، وتورد السيرة خبر الغزوة."
+      "ar": "خرج المسلمون لاعتراض عير قريش فوجدوا جيشها عند بدر، فالتقى الفريقان في رمضان من السنة الثانية. نصر الله المسلمين وهم قلة، وقُتل من قريش سبعون وأُسر سبعون. ذُكرت بدر بالاسم في القرآن وسماها يوم الفرقان."
     },
     "summaryCitationIds": [
       "quran-badr",
       "sira-badr",
       "evidence-badr-chronology",
-      "evidence-prophet-badr"
+      "evidence-prophet-badr",
+      "enrich-event-event-battle-of-badr-raheeq"
     ],
     "title": {
       "ar": "غزوة بدر",
       "en": "Battle of Badr"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "battle",
     "citationIds": [
       "sira-uhud",
       "evidence-uhud-chronology",
-      "evidence-prophet-uhud"
+      "evidence-prophet-uhud",
+      "enrich-event-event-battle-of-uhud-raheeq"
     ],
     "confidence": "documented",
     "createdAt": "2026-11-30T09:36:18.735Z",
@@ -65,21 +68,25 @@
     },
     "editorialStatus": "draft",
     "id": "event-battle-of-uhud",
-    "revision": 49,
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "revision": 51,
     "schemaVersion": 1,
     "summary": {
-      "ar": "يورد ابن هشام خبر خروج النبي ﷺ إلى أحد في سياق الغزوة."
+      "ar": "خرجت قريش تطلب ثأر بدر، فالتقى الجيشان عند جبل أحد في السنة الثالثة. انتصر المسلمون أولًا ثم انقلب الأمر بعد نزول الرماة عن الجبل، واستشهد حمزة ومصعب وسبعون من الصحابة. ثبت النبي ﷺ وجرح يومها."
     },
     "summaryCitationIds": [
       "sira-uhud",
       "evidence-uhud-chronology",
-      "evidence-prophet-uhud"
+      "evidence-prophet-uhud",
+      "enrich-event-event-battle-of-uhud-raheeq"
     ],
     "title": {
       "ar": "غزوة أحد",
       "en": "Battle of Uhud"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "migration",
@@ -92,7 +99,8 @@
       "evidence-hijrah-chronology",
       "evidence-hijrah-quba-arrival",
       "evidence-prophet-medina-arrival",
-      "evidence-asma-provisions"
+      "evidence-asma-provisions",
+      "enrich-event-event-hijrah-to-medina-raheeq"
     ],
     "confidence": "documented",
     "createdAt": "2026-11-30T09:36:18.735Z",
@@ -108,13 +116,16 @@
     },
     "editorialStatus": "draft",
     "id": "event-hijrah-to-medina",
+    "mediaIds": [
+      "media-pattern-migration"
+    ],
     "regionIds": [
       "hijaz"
     ],
-    "revision": 49,
+    "revision": 51,
     "schemaVersion": 1,
     "summary": {
-      "ar": "تسمي السيرة غار ثور ثم قباء، وتذكر خروج النبي ﷺ بعد ذلك إلى المدينة."
+      "ar": "خرج النبي ﷺ وأبو بكر من مكة سرًا واختبآ في غار ثور، وبقي علي في فراش النبي ﷺ يرد الأمانات. وصلا قباء ثم المدينة فاستقبلهما أهلها بالفرح. بدأ بذلك العهد المدني وبناء الجماعة."
     },
     "summaryCitationIds": [
       "sira-thawr",
@@ -125,18 +136,20 @@
       "evidence-hijrah-chronology",
       "evidence-hijrah-quba-arrival",
       "evidence-prophet-medina-arrival",
-      "evidence-asma-provisions"
+      "evidence-asma-provisions",
+      "enrich-event-event-hijrah-to-medina-raheeq"
     ],
     "title": {
       "ar": "الهجرة إلى المدينة",
       "en": "Hijrah to Medina"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "religious",
     "citationIds": [
-      "sira-hira"
+      "sira-hira",
+      "enrich-event-event-first-revelation-raheeq"
     ],
     "confidence": "approximate",
     "createdAt": "2026-12-29T00:00:00.000Z",
@@ -152,23 +165,28 @@
     },
     "editorialStatus": "draft",
     "id": "event-first-revelation",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "revision": 3,
     "schemaVersion": 1,
     "summary": {
-      "ar": "ينقل ابن هشام خبر بدء الوحي بحراء ورجوع النبي ﷺ إلى خديجة. سنة ٦١٠م إطار تقريبي للعرض."
+      "ar": "كان النبي ﷺ يتحنث في غار حراء، فنزل عليه الوحي بأول سورة العلق وهو في الأربعين. رجع إلى خديجة يرجف فؤاده فثبّتته، وذهبت به إلى ورقة بن نوفل فصدّق الخبر. سنة ٦١٠م إطار تقريبي للعرض."
     },
     "summaryCitationIds": [
-      "sira-hira"
+      "sira-hira",
+      "enrich-event-event-first-revelation-raheeq"
     ],
     "title": {
       "ar": "بدء الوحي في حراء"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "migration",
     "citationIds": [
-      "sira-abyssinia"
+      "sira-abyssinia",
+      "enrich-event-event-abyssinia-raheeq"
     ],
     "confidence": "approximate",
     "createdAt": "2026-12-29T00:00:00.000Z",
@@ -188,23 +206,28 @@
     },
     "editorialStatus": "draft",
     "id": "event-abyssinia",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-migration"
+    ],
+    "revision": 3,
     "schemaVersion": 1,
     "summary": {
-      "ar": "تسمي السيرة أرض الحبشة وجهة للمهاجرين وتذكر عثمان ورقية في الخبر. التاريخ هنا نطاق الفترة."
+      "ar": "أذن النبي ﷺ لأصحابه بالهجرة إلى الحبشة فرارًا من أذى قريش، فخرج عثمان بن عفان ورقية بنت النبي ﷺ في أول فريق. آواهم النجاشي وأكرمهم وردّ رسل قريش خائبين. التاريخ هنا نطاق الفترة كلها."
     },
     "summaryCitationIds": [
-      "sira-abyssinia"
+      "sira-abyssinia",
+      "enrich-event-event-abyssinia-raheeq"
     ],
     "title": {
       "ar": "الهجرة الأولى إلى الحبشة"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "battle",
     "citationIds": [
-      "sira-trench"
+      "sira-trench",
+      "enrich-event-event-trench-raheeq"
     ],
     "confidence": "documented",
     "createdAt": "2026-12-29T00:00:00.000Z",
@@ -221,26 +244,31 @@
     },
     "editorialStatus": "draft",
     "id": "event-trench",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
     "regionIds": [
       "hijaz"
     ],
-    "revision": 1,
+    "revision": 3,
     "schemaVersion": 1,
     "summary": {
-      "ar": "يروي ابن هشام خبر حفر الخندق عند المدينة في شوال سنة خمس."
+      "ar": "تحزبت قريش وغطفان وبنو النضير لحصار المدينة في السنة الخامسة، فأشار سلمان الفارسي بحفر خندق حولها. حاصر الأحزاب المدينة أسابيع ثم فرّق الله جمعهم بالريح والخلف. نقض بنو قريظة العهد أثناء الحصار فاشتد الخطر."
     },
     "summaryCitationIds": [
-      "sira-trench"
+      "sira-trench",
+      "enrich-event-event-trench-raheeq"
     ],
     "title": {
       "ar": "غزوة الخندق"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "political",
     "citationIds": [
-      "sira-hudaybiyya"
+      "sira-hudaybiyya",
+      "enrich-event-event-hudaybiyya-raheeq"
     ],
     "confidence": "documented",
     "createdAt": "2026-12-29T00:00:00.000Z",
@@ -256,23 +284,28 @@
     },
     "editorialStatus": "draft",
     "id": "event-hudaybiyya",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "revision": 3,
     "schemaVersion": 1,
     "summary": {
-      "ar": "تورد السيرة خبر الحديبية أواخر السنة السادسة."
+      "ar": "خرج النبي ﷺ معتمرًا في السنة السادسة فصدّته قريش عند الحديبية، وبعث عثمان بن عفان سفيرًا إلى مكة. بايع الصحابة النبي ﷺ بيعة الرضوان، ثم وقع الصلح على هدنة عشر سنين. سماه الله فتحًا مبينًا لما ترتب عليه من انتشار الدعوة."
     },
     "summaryCitationIds": [
-      "sira-hudaybiyya"
+      "sira-hudaybiyya",
+      "enrich-event-event-hudaybiyya-raheeq"
     ],
     "title": {
       "ar": "صلح الحديبية"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "other",
     "citationIds": [
-      "sira-khaybar"
+      "sira-khaybar",
+      "enrich-event-event-khaybar-raheeq"
     ],
     "confidence": "documented",
     "createdAt": "2026-12-29T00:00:00.000Z",
@@ -289,23 +322,28 @@
     },
     "editorialStatus": "draft",
     "id": "event-khaybar",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-other"
+    ],
+    "revision": 3,
     "schemaVersion": 1,
     "summary": {
-      "ar": "يورد ابن هشام المسير إلى خيبر في المحرم."
+      "ar": "سار النبي ﷺ إلى خيبر في السنة السابعة بعد الحديبية، فحاصر حصونها وفتحها حصنًا حصنًا. برز علي بن أبي طالب يوم خيبر وأعطاه النبي ﷺ الراية. صالح أهلها على أن يعملوا في الأرض بشطر ما يخرج منها."
     },
     "summaryCitationIds": [
-      "sira-khaybar"
+      "sira-khaybar",
+      "enrich-event-event-khaybar-raheeq"
     ],
     "title": {
       "ar": "المسير إلى خيبر"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "political",
     "citationIds": [
-      "tabari-saqifa"
+      "tabari-saqifa",
+      "enrich-event-event-saqifa-raheeq"
     ],
     "confidence": "documented",
     "createdAt": "2026-12-29T00:00:00.000Z",
@@ -321,18 +359,22 @@
     },
     "editorialStatus": "draft",
     "id": "event-saqifa",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "revision": 3,
     "schemaVersion": 1,
     "summary": {
-      "ar": "ينقل الطبري خبر اجتماع الأنصار ومجيء أبي بكر وعمر."
+      "ar": "توفي النبي ﷺ فاجتمع الأنصار في سقيفة بني ساعدة يتشاورون في الأمر، فجاء أبو بكر وعمر وأبو عبيدة. انتهى الاجتماع ببيعة أبي بكر بالخلافة. ينقل الطبري تفاصيل الحوار بين المهاجرين والأنصار."
     },
     "summaryCitationIds": [
-      "tabari-saqifa"
+      "tabari-saqifa",
+      "enrich-event-event-saqifa-raheeq"
     ],
     "title": {
       "ar": "اجتماع السقيفة"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "political",
@@ -357,7 +399,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-yamama-orders",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "يروي الطبري أخبار توجيهات أبي بكر في سياق اليمامة."
@@ -368,7 +413,7 @@
     "title": {
       "ar": "خبر التوجيه إلى اليمامة"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "political",
@@ -393,10 +438,13 @@
     },
     "editorialStatus": "draft",
     "id": "event-jerusalem-accord",
+    "mediaIds": [
+      "media-pattern-political"
+    ],
     "regionIds": [
       "region-sham"
     ],
-    "revision": 1,
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "تورد حوليات الطبري خبر الصلح مع أهل إيلياء في عهد عمر."
@@ -407,7 +455,7 @@
     "title": {
       "ar": "الصلح مع أهل إيلياء"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "battle",
@@ -432,10 +480,13 @@
     },
     "editorialStatus": "draft",
     "id": "event-yarmuk",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
     "regionIds": [
       "region-sham"
     ],
-    "revision": 1,
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "تورد حوليات الطبري خبر اليرموك، ويظل تثبيت التأريخ ضمن فترة الانتقال قيد التحقق."
@@ -446,7 +497,7 @@
     "title": {
       "ar": "وقعة اليرموك"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "other",
@@ -471,7 +522,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-qadisiyya-context",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-other"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "يورد الطبري خبر التهيؤ للقادسية في سياق أخبار عمر."
@@ -482,7 +536,7 @@
     "title": {
       "ar": "التهيؤ للقادسية"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "other",
@@ -503,7 +557,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-kufa-founding",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-other"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "يورد الطبري رواية سيف عن اختطاط الكوفة ضمن أخبار سنة سبع عشرة."
@@ -514,7 +571,7 @@
     "title": {
       "ar": "خبر اختطاط الكوفة"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "political",
@@ -535,7 +592,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-alexandria-accounts",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "يورد الطبري خبر الإسكندرية في حوادث سنة خمس وعشرين ويذكر من خالف في تأريخه."
@@ -546,7 +606,7 @@
     "title": {
       "ar": "خبر الإسكندرية في سنة خمس وعشرين"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "political",
@@ -567,7 +627,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-uthman-siege",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "ترد أخبار الصلاة في مسجد النبي ﷺ في باب حصار عثمان."
@@ -578,7 +641,7 @@
     "title": {
       "ar": "حصار عثمان"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "death",
@@ -603,7 +666,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-uthman-death",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-death"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "ينقل الطبري روايات مختلفة تؤرخ مقتل عثمان في ٣٥ أو ٣٦هـ."
@@ -614,7 +680,7 @@
     "title": {
       "ar": "مقتل عثمان بن عفان"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "other",
@@ -635,7 +701,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-basra-approach",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-other"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "يفرد الطبري بابًا لمسير علي نحو البصرة ضمن أخبار سنة ست وثلاثين."
@@ -646,7 +715,7 @@
     "title": {
       "ar": "مسير علي نحو البصرة"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "political",
@@ -667,7 +736,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-kufa-mission",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "يورد الطبري خبر بعث علي ابنه الحسن وعمار بن ياسر إلى أهل الكوفة."
@@ -678,7 +750,7 @@
     "title": {
       "ar": "بعث الحسن وعمار إلى الكوفة"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   },
   {
     "category": "death",
@@ -699,7 +771,10 @@
     },
     "editorialStatus": "draft",
     "id": "event-ali-death",
-    "revision": 1,
+    "mediaIds": [
+      "media-pattern-death"
+    ],
+    "revision": 2,
     "schemaVersion": 1,
     "summary": {
       "ar": "يورد الطبري مقتل علي في أخبار سنة أربعين، ويسمي الكوفة في إحدى الروايات. اختلفت الأخبار في اليوم والشهر."
@@ -710,6 +785,1641 @@
     "title": {
       "ar": "مقتل علي بن أبي طالب"
     },
-    "updatedAt": "2026-12-29T00:00:00.000Z"
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "birth",
+    "citationIds": [
+      "enrich-event-event-birth-of-prophet-raheeq",
+      "enrich-event-event-birth-of-prophet-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 571
+      },
+      "kind": "range",
+      "originalText": "عام الفيل تقريبًا",
+      "start": {
+        "precision": "year",
+        "year": 570
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-birth-of-prophet",
+    "mediaIds": [
+      "media-pattern-birth"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "وُلد النبي ﷺ بمكة في عام الفيل على المشهور، وقد توفي أبوه عبد الله قبل ولادته. كفلته أمه آمنة ثم جده عبد المطلب. السنة تقريبية، فتُعرض بنطاق لا بيوم محدد."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-birth-of-prophet-raheeq",
+      "enrich-event-event-birth-of-prophet-sira"
+    ],
+    "title": {
+      "ar": "ولادة النبي ﷺ",
+      "en": "Birth of the Prophet"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "marriage",
+    "citationIds": [
+      "enrich-event-event-marriage-khadija-raheeq",
+      "enrich-event-event-marriage-khadija-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 596
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 595
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-marriage-khadija",
+    "mediaIds": [
+      "media-pattern-marriage"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "تزوج النبي ﷺ خديجة بنت خويلد بمكة قبل البعثة بسنوات، وكانت أول من آمن به بعد نزول الوحي. وقفت معه بمالها ونفسها في أشد أيام الدعوة. تاريخ الزواج تقريبي."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-marriage-khadija-raheeq",
+      "enrich-event-event-marriage-khadija-sira"
+    ],
+    "title": {
+      "ar": "زواج النبي ﷺ من خديجة",
+      "en": "Marriage to Khadija"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-secret-call-raheeq",
+      "enrich-event-event-secret-call-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 613
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 610
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-secret-call",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بدأ النبي ﷺ دعوته سرًا في مكة، فآمن به خديجة وأبو بكر وعلي وزيد بن حارثة وبلال وغيرهم من السابقين. كان يجتمع بأصحابه في دار الأرقم عند الصفا. استمرت هذه المرحلة نحو ثلاث سنوات."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-secret-call-raheeq",
+      "enrich-event-event-secret-call-sira"
+    ],
+    "title": {
+      "ar": "الدعوة السرية",
+      "en": "The Secret Call"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-public-call-raheeq",
+      "enrich-event-event-public-call-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 614
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 613
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-public-call",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "أُمر النبي ﷺ أن يصدع بالدعوة، فصعد الصفا ودعا قريشًا إلى التوحيد. اشتد أذى قريش له ولأصحابه بعد الجهر. كان أبو طالب يحوطه ويدفع عنه."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-public-call-raheeq",
+      "enrich-event-event-public-call-sira"
+    ],
+    "title": {
+      "ar": "الجهر بالدعوة",
+      "en": "The Public Call"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "other",
+    "citationIds": [
+      "enrich-event-event-persecution-early-muslims-raheeq",
+      "enrich-event-event-persecution-early-muslims-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 616
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 613
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-persecution-early-muslims",
+    "mediaIds": [
+      "media-pattern-other"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "عذّبت قريش المستضعفين من المسلمين في مكة، ومنهم بلال وعمار وأبواه ياسر وسمية. ثبتوا على دينهم رغم الأذى، واشترى أبو بكر بلالًا فأعتقه. قُتلت سمية فكانت أول شهيدة في الإسلام."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-persecution-early-muslims-raheeq",
+      "enrich-event-event-persecution-early-muslims-sira"
+    ],
+    "title": {
+      "ar": "تعذيب المستضعفين في مكة",
+      "en": "Persecution of Early Muslims"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "migration",
+    "citationIds": [
+      "enrich-event-event-abyssinia-second-raheeq",
+      "enrich-event-event-abyssinia-second-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 616
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-abyssinia-second",
+    "mediaIds": [
+      "media-pattern-migration"
+    ],
+    "regionIds": [],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "خرج فريق أكبر من المسلمين إلى الحبشة فرارًا من أذى قريش، وفيهم جعفر بن أبي طالب. تكلم جعفر بين يدي النجاشي فأبى أن يسلمهم لقريش. أقاموا عنده في أمان سنوات."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-abyssinia-second-raheeq",
+      "enrich-event-event-abyssinia-second-sira"
+    ],
+    "title": {
+      "ar": "الهجرة الثانية إلى الحبشة",
+      "en": "Second Migration to Abyssinia"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-islam-hamzah-raheeq",
+      "enrich-event-event-islam-hamzah-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 616
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-islam-hamzah",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "أسلم حمزة بن عبد المطلب عم النبي ﷺ بعد أن آذى أبو جهل النبي ﷺ عند الصفا. قوي بإسلامه جانب المسلمين في مكة. كان حمزة من أشد قريش بأسًا."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-islam-hamzah-raheeq",
+      "enrich-event-event-islam-hamzah-sira"
+    ],
+    "title": {
+      "ar": "إسلام حمزة بن عبد المطلب",
+      "en": "Hamzah Embraces Islam"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-islam-umar-raheeq",
+      "enrich-event-event-islam-umar-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 616
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-islam-umar",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "أسلم عمر بن الخطاب في السنة السادسة من البعثة على المشهور، بعد أن سمع آيات من سورة طه. عزّ بإسلامه المسلمون وخرجوا يصلون عند الكعبة جهرًا. كان إسلامه فتحًا للدعوة في مكة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-islam-umar-raheeq",
+      "enrich-event-event-islam-umar-sira"
+    ],
+    "title": {
+      "ar": "إسلام عمر بن الخطاب",
+      "en": "Umar Embraces Islam"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "enrich-event-event-boycott-raheeq",
+      "enrich-event-event-boycott-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 619
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 616
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-boycott",
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "تعاهدت قريش على مقاطعة بني هاشم وبني المطلب فلا يبايعوهم ولا يناكحوهم حتى يسلموا النبي ﷺ. حُصروا في شِعب أبي طالب نحو ثلاث سنوات واشتد بهم الجوع. انتهت المقاطعة بنقض الصحيفة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-boycott-raheeq",
+      "enrich-event-event-boycott-sira"
+    ],
+    "title": {
+      "ar": "مقاطعة قريش لبني هاشم",
+      "en": "The Boycott of Banu Hashim"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "death",
+    "citationIds": [
+      "enrich-event-event-year-of-sorrow-raheeq",
+      "enrich-event-event-year-of-sorrow-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 619
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-year-of-sorrow",
+    "mediaIds": [
+      "media-pattern-death"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "توفي أبو طالب عم النبي ﷺ ثم خديجة زوجته في عام واحد بعد الخروج من الشِّعب. فقد النبي ﷺ بموتهما النصير في الخارج والمواسي في البيت. سُمي ذلك العام عام الحزن."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-year-of-sorrow-raheeq",
+      "enrich-event-event-year-of-sorrow-sira"
+    ],
+    "title": {
+      "ar": "عام الحزن: وفاة خديجة وأبي طالب",
+      "en": "Year of Sorrow"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "migration",
+    "citationIds": [
+      "enrich-event-event-taif-journey-raheeq",
+      "enrich-event-event-taif-journey-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 620
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 619
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-taif-journey",
+    "mediaIds": [
+      "media-pattern-migration"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "خرج النبي ﷺ إلى الطائف يدعو ثقيفًا بعد وفاة أبي طالب وخديجة، ومعه زيد بن حارثة. ردّوه ردًا قبيحًا وأغروا به سفهاءهم فرجع إلى مكة. دعا عندها دعاءه المشهور بالشكوى إلى الله."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-taif-journey-raheeq",
+      "enrich-event-event-taif-journey-sira"
+    ],
+    "title": {
+      "ar": "رحلة النبي ﷺ إلى الطائف",
+      "en": "Journey to Taif"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-isra-miraj-raheeq",
+      "enrich-event-event-isra-miraj-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "disputed",
+      "end": {
+        "precision": "year",
+        "year": 621
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 620
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-isra-miraj",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "أُسري بالنبي ﷺ ليلًا من المسجد الحرام إلى المسجد الأقصى، ثم عُرج به إلى السماوات. فُرضت الصلوات الخمس في تلك الليلة. اختلف أهل السيرة في تحديد سنتها فتُعرض بنطاق تقريبي."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-isra-miraj-raheeq",
+      "enrich-event-event-isra-miraj-sira"
+    ],
+    "title": {
+      "ar": "الإسراء والمعراج",
+      "en": "Isra and Mi'raj"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "enrich-event-event-aqaba-first-raheeq",
+      "enrich-event-event-aqaba-first-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 621
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-aqaba-first",
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بايع اثنا عشر رجلًا من أهل يثرب النبي ﷺ عند العقبة بمنى على الإسلام وترك المعاصي. بعث معهم مصعب بن عمير يعلّمهم القرآن ويدعو أهل المدينة. كانت هذه البيعة بابًا لانتشار الإسلام في يثرب."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-aqaba-first-raheeq",
+      "enrich-event-event-aqaba-first-sira"
+    ],
+    "title": {
+      "ar": "بيعة العقبة الأولى",
+      "en": "First Aqaba Pledge"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-musab-in-medina-raheeq",
+      "enrich-event-event-musab-in-medina-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 622
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 621
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-musab-in-medina",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "أقام مصعب بن عمير في المدينة يقرئ أهلها القرآن ويدعوهم إلى الإسلام. أسلم على يديه سعد بن معاذ سيد الأوس فأسلم قومه. مهّد ذلك لهجرة النبي ﷺ إلى المدينة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-musab-in-medina-raheeq",
+      "enrich-event-event-musab-in-medina-sira"
+    ],
+    "title": {
+      "ar": "مصعب بن عمير في المدينة",
+      "en": "Mus'ab in Medina"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "enrich-event-event-aqaba-second-raheeq",
+      "enrich-event-event-aqaba-second-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 622
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-aqaba-second",
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بايع ثلاثة وسبعون رجلًا وامرأتان من أهل يثرب النبي ﷺ عند العقبة على نصرته وحمايته. حضر العباس بن عبد المطلب البيعة يستوثق لابن أخيه. أذن النبي ﷺ بعدها لأصحابه بالهجرة إلى المدينة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-aqaba-second-raheeq",
+      "enrich-event-event-aqaba-second-sira"
+    ],
+    "title": {
+      "ar": "بيعة العقبة الثانية",
+      "en": "Second Aqaba Pledge"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-prophets-mosque-raheeq",
+      "enrich-event-event-prophets-mosque-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-prophets-mosque",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "نزل النبي ﷺ عند أخواله بني النجار واشترى أرض المسجد وبناه باللبن وجريد النخل. عمل فيه بنفسه مع أصحابه، ومنهم علي وعمار. صار المسجد مركز الجماعة في المدينة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-prophets-mosque-raheeq",
+      "enrich-event-event-prophets-mosque-sira"
+    ],
+    "title": {
+      "ar": "بناء المسجد النبوي",
+      "en": "Building the Prophet's Mosque"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "enrich-event-event-muakhah-raheeq",
+      "enrich-event-event-muakhah-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-muakhah",
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "آخى النبي ﷺ بين المهاجرين والأنصار في المدينة، فاقتسموا الدور والأموال. آخى بين عبد الرحمن بن عوف وسعد بن الربيع، وبين علي ونفسه على المشهور. قامت بذلك وحدة الجماعة الأولى."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-muakhah-raheeq",
+      "enrich-event-event-muakhah-sira"
+    ],
+    "title": {
+      "ar": "المؤاخاة بين المهاجرين والأنصار",
+      "en": "Brotherhood of Muhajirun and Ansar"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-first-adhan-raheeq",
+      "enrich-event-event-first-adhan-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 2
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 1
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-first-adhan",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "شُرع الأذان نداءً للصلاة في المدينة، وكان بلال بن رباح أول من أذّن للنبي ﷺ. صار الأذان علامة الجماعة ومواقيتها. تحديد السنة تقريبي بين الأولى والثانية."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-first-adhan-raheeq",
+      "enrich-event-event-first-adhan-sira"
+    ],
+    "title": {
+      "ar": "بدء الأذان",
+      "en": "Beginning of the Adhan"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "marriage",
+    "citationIds": [
+      "enrich-event-event-marriage-aisha-raheeq",
+      "enrich-event-event-marriage-aisha-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 2
+      },
+      "kind": "point",
+      "originalText": "العقد قبل الهجرة والبناء بالمدينة"
+    },
+    "editorialStatus": "draft",
+    "id": "event-marriage-aisha",
+    "mediaIds": [
+      "media-pattern-marriage"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "عقد النبي ﷺ على عائشة بنت أبي بكر بمكة، وبنى بها في المدينة في السنة الثانية على المشهور. روت عنه بعد ذلك كثيرًا من أخبار بيته. الشهر مختلف فيه فتُعرض السنة تقريبًا."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-marriage-aisha-raheeq",
+      "enrich-event-event-marriage-aisha-sira"
+    ],
+    "title": {
+      "ar": "زواج النبي ﷺ من عائشة",
+      "en": "Marriage to Aisha"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "marriage",
+    "citationIds": [
+      "enrich-event-event-marriage-fatimah-ali-raheeq",
+      "enrich-event-event-marriage-fatimah-ali-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 2
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-marriage-fatimah-ali",
+    "mediaIds": [
+      "media-pattern-marriage"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "تزوج علي بن أبي طالب فاطمة بنت النبي ﷺ في المدينة بعد بدر على المشهور. كان صداقها درع علي الحطمية. وُلد لهما الحسن والحسين."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-marriage-fatimah-ali-raheeq",
+      "enrich-event-event-marriage-fatimah-ali-sira"
+    ],
+    "title": {
+      "ar": "زواج علي من فاطمة",
+      "en": "Marriage of Ali and Fatimah"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "religious",
+    "citationIds": [
+      "enrich-event-event-qibla-change-raheeq",
+      "enrich-event-event-qibla-change-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 2
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-qibla-change",
+    "mediaIds": [
+      "media-pattern-religious"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "كان المسلمون يصلون إلى بيت المقدس، ثم نزل الأمر بالتوجه إلى الكعبة في السنة الثانية. تحوّل النبي ﷺ وأصحابه في الصلاة إلى المسجد الحرام. ميّز ذلك جماعة المدينة بقبلتها."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-qibla-change-raheeq",
+      "enrich-event-event-qibla-change-sira"
+    ],
+    "title": {
+      "ar": "تحويل القبلة إلى الكعبة",
+      "en": "Change of Qibla"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-banu-qaynuqa-raheeq",
+      "enrich-event-event-banu-qaynuqa-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 2
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-banu-qaynuqa",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بعد بدر نقض بنو قينقاع العهد وآذوا المسلمين في سوقهم، فحاصرهم النبي ﷺ حتى نزلوا على حكمه. أُجلوا عن المدينة إلى أذرعات بالشام. حمل حمزة لواء المسلمين في هذه الغزوة على المشهور."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-banu-qaynuqa-raheeq",
+      "enrich-event-event-banu-qaynuqa-sira"
+    ],
+    "title": {
+      "ar": "غزوة بني قينقاع",
+      "en": "Banu Qaynuqa Campaign"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "marriage",
+    "citationIds": [
+      "enrich-event-event-marriage-hafsa-raheeq",
+      "enrich-event-event-marriage-hafsa-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 3
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-marriage-hafsa",
+    "mediaIds": [
+      "media-pattern-marriage"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "تزوج النبي ﷺ حفصة بنت عمر بن الخطاب في المدينة بعد وفاة زوجها خنيس بن حذافة. كانت حفصة من المهاجرات إلى المدينة. حفظت عندها صحف القرآن بعد جمعه في عهد أبي بكر."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-marriage-hafsa-raheeq",
+      "enrich-event-event-marriage-hafsa-sira"
+    ],
+    "title": {
+      "ar": "زواج النبي ﷺ من حفصة",
+      "en": "Marriage to Hafsa"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-hamra-al-asad-raheeq",
+      "enrich-event-event-hamra-al-asad-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 3
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-hamra-al-asad",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "خرج النبي ﷺ في أثر قريش بعد أحد إلى حمراء الأسد جنوب المدينة رغم جراح أصحابه. أقام ثلاثة أيام ثم رجع، فكفّت قريش عن العودة. أظهر الخروج قوة المسلمين بعد المصاب."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-hamra-al-asad-raheeq",
+      "enrich-event-event-hamra-al-asad-sira"
+    ],
+    "title": {
+      "ar": "غزوة حمراء الأسد",
+      "en": "Hamra al-Asad Campaign"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-raji-bir-mauna-raheeq",
+      "enrich-event-event-raji-bir-mauna-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 4
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-raji-bir-mauna",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "في السنة الرابعة غُدر ببعثتين من القرّاء: واحدة عند الرجيع في أرض هذيل أُسر فيها خبيب بن عدي، وأخرى عند بئر معونة قُتل فيها أكثر أصحابها. حزن النبي ﷺ لذلك وقنت يدعو على القاتلين شهرًا. موضعا الوقعتين تقريبيان ومختلف في تحديدهما."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-raji-bir-mauna-raheeq",
+      "enrich-event-event-raji-bir-mauna-sira"
+    ],
+    "title": {
+      "ar": "سرية الرجيع وبئر معونة",
+      "en": "Al-Raji' and Bir Ma'una"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-banu-nadir-raheeq",
+      "enrich-event-event-banu-nadir-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 4
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-banu-nadir",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "همّ بنو النضير بقتل النبي ﷺ عند زيارته لهم، فأمرهم بالجلاء ثم حاصرهم حتى خرجوا من المدينة. نزلت فيهم سورة الحشر. حمل علي بن أبي طالب لواء المسلمين في الحصار على المشهور."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-banu-nadir-raheeq",
+      "enrich-event-event-banu-nadir-sira"
+    ],
+    "title": {
+      "ar": "غزوة بني النضير",
+      "en": "Banu Nadir Campaign"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-banu-qurayza-raheeq",
+      "enrich-event-event-banu-qurayza-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 5
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-banu-qurayza",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بعد انصراف الأحزاب سار النبي ﷺ إلى بني قريظة الذين نقضوا العهد زمن الخندق، فحاصرهم حتى نزلوا على حكم سعد بن معاذ. حكم سعد فيهم بما وافق حكم الله على ما أخبر به النبي ﷺ. كانت آخر حصون اليهود حول المدينة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-banu-qurayza-raheeq",
+      "enrich-event-event-banu-qurayza-sira"
+    ],
+    "title": {
+      "ar": "غزوة بني قريظة",
+      "en": "Banu Qurayza Campaign"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "death",
+    "citationIds": [
+      "enrich-event-event-death-saad-ibn-muadh-raheeq",
+      "enrich-event-event-death-saad-ibn-muadh-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 5
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-death-saad-ibn-muadh",
+    "mediaIds": [
+      "media-pattern-death"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "توفي سعد بن معاذ سيد الأوس من جرح أصابه يوم الخندق، بعد حكمه في بني قريظة بقليل. قال النبي ﷺ إن عرش الرحمن اهتز لموته. دُفن بالبقيع في المدينة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-death-saad-ibn-muadh-raheeq",
+      "enrich-event-event-death-saad-ibn-muadh-sira"
+    ],
+    "title": {
+      "ar": "وفاة سعد بن معاذ",
+      "en": "Death of Sa'd ibn Mu'adh"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "enrich-event-event-letters-to-kings-raheeq",
+      "enrich-event-event-letters-to-kings-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "end": {
+        "precision": "year",
+        "year": 7
+      },
+      "kind": "range",
+      "originalText": null,
+      "start": {
+        "precision": "year",
+        "year": 6
+      }
+    },
+    "editorialStatus": "draft",
+    "id": "event-letters-to-kings",
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "regionIds": [],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بعد الحديبية كتب النبي ﷺ إلى ملوك الأرض يدعوهم إلى الإسلام: هرقل وكسرى والنجاشي والمقوقس وغيرهم. حمل الرسل كتبه إلى الشام وفارس والحبشة ومصر. بدأت بذلك دعوة الإسلام خارج الجزيرة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-letters-to-kings-raheeq",
+      "enrich-event-event-letters-to-kings-sira"
+    ],
+    "title": {
+      "ar": "كتب النبي ﷺ إلى الملوك",
+      "en": "Letters to the Kings"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-mutah-raheeq",
+      "enrich-event-event-mutah-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 8
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-mutah",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بعث النبي ﷺ جيشًا إلى مؤتة بأرض البلقاء، فاستشهد أمراؤه زيد بن حارثة وجعفر بن أبي طالب وعبد الله بن رواحة. أخذ الراية خالد بن الوليد فانحاز بالجيش ورجع به إلى المدينة. سمّى النبي ﷺ خالدًا يومها سيفًا من سيوف الله."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-mutah-raheeq",
+      "enrich-event-event-mutah-sira"
+    ],
+    "title": {
+      "ar": "غزوة مؤتة",
+      "en": "Battle of Mu'tah"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "conquest",
+    "citationIds": [
+      "enrich-event-event-conquest-makkah-raheeq",
+      "enrich-event-event-conquest-makkah-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 8
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-conquest-makkah",
+    "mediaIds": [
+      "media-pattern-conquest"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "نقضت قريش صلح الحديبية، فسار النبي ﷺ إلى مكة في عشرة آلاف فدخلها دون قتال كبير. عفا عن أهلها وقال: اذهبوا فأنتم الطلقاء، وطهّر الكعبة من الأصنام. أذّن بلال فوق الكعبة، وأسلم أبو سفيان وهند بنت عتبة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-conquest-makkah-raheeq",
+      "enrich-event-event-conquest-makkah-sira"
+    ],
+    "title": {
+      "ar": "فتح مكة",
+      "en": "Conquest of Makkah"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-hunayn-raheeq",
+      "enrich-event-event-hunayn-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 8
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-hunayn",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بعد فتح مكة جمعت هوازن وثقيف لقتال المسلمين في وادي حنين، فانهزم المسلمون أول الأمر لكثرتهم ثم ثبت النبي ﷺ ونادى أصحابه فرجعوا. انتهت الوقعة بنصر المسلمين وغنائم كبيرة. ثبت مع النبي ﷺ يومها العباس وعلي وأبو بكر وعمر وغيرهم."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-hunayn-raheeq",
+      "enrich-event-event-hunayn-sira"
+    ],
+    "title": {
+      "ar": "غزوة حنين",
+      "en": "Battle of Hunayn"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-taif-siege-raheeq",
+      "enrich-event-event-taif-siege-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 8
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-taif-siege",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بعد حنين سار النبي ﷺ إلى الطائف فحاصر ثقيفًا في حصنها أيامًا ثم انصرف عنها. دعا لثقيف بالهداية فأسلمت بعد ذلك. قسّم غنائم حنين بالجعرانة في رجوعه."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-taif-siege-raheeq",
+      "enrich-event-event-taif-siege-sira"
+    ],
+    "title": {
+      "ar": "حصار الطائف",
+      "en": "Siege of Taif"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "battle",
+    "citationIds": [
+      "enrich-event-event-tabuk-raheeq",
+      "enrich-event-event-tabuk-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 9
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-tabuk",
+    "mediaIds": [
+      "media-pattern-battle"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "خرج النبي ﷺ إلى تبوك في حر شديد وبُعد شقة لملاقاة الروم، وسُمي جيشه جيش العسرة. جهّز عثمان بن عفان كثيرًا من الجيش بماله، وتخلف المنافقون وثلاثة من الصادقين تاب الله عليهم. أقام بتبوك أيامًا وصالح أهل أيلة ودومة الجندل ثم رجع."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-tabuk-raheeq",
+      "enrich-event-event-tabuk-sira"
+    ],
+    "title": {
+      "ar": "غزوة تبوك",
+      "en": "Tabuk Expedition"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "political",
+    "citationIds": [
+      "enrich-event-event-delegations-year-raheeq",
+      "enrich-event-event-delegations-year-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 9
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-delegations-year",
+    "mediaIds": [
+      "media-pattern-political"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "بعد فتح مكة وتبوك أقبلت وفود قبائل العرب إلى المدينة مسلمة مبايعة، فسُميت السنة التاسعة عام الوفود. كان النبي ﷺ يستقبلهم ويعلّمهم ويكتب لهم ويبعث معهم من يفقههم. بعث معاذ بن جبل إلى اليمن في هذه الفترة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-delegations-year-raheeq",
+      "enrich-event-event-delegations-year-sira"
+    ],
+    "title": {
+      "ar": "عام الوفود",
+      "en": "Year of Delegations"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "pilgrimage",
+    "citationIds": [
+      "enrich-event-event-hajj-abu-bakr-raheeq",
+      "enrich-event-event-hajj-abu-bakr-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 9
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-hajj-abu-bakr",
+    "mediaIds": [
+      "media-pattern-pilgrimage"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "أمّر النبي ﷺ أبا بكر على الحج في السنة التاسعة، ثم أتبعه عليًا بسورة براءة ليقرأها على الناس بمنى. نُبذت عهود المشركين بعد ذلك العام. كان ذلك تمهيدًا لحجة الوداع في السنة التالية."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-hajj-abu-bakr-raheeq",
+      "enrich-event-event-hajj-abu-bakr-sira"
+    ],
+    "title": {
+      "ar": "حج أبي بكر بالناس",
+      "en": "Abu Bakr Leads the Hajj"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "pilgrimage",
+    "citationIds": [
+      "enrich-event-event-farewell-hajj-raheeq",
+      "enrich-event-event-farewell-hajj-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 10
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-farewell-hajj",
+    "mediaIds": [
+      "media-pattern-pilgrimage"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "حج النبي ﷺ بالناس حجة الوداع في السنة العاشرة، وخطبهم بعرفات خطبته الجامعة. بيّن حرمة الدماء والأموال وحقوق النساء، وأشهد الناس أنه بلّغ الرسالة. نزل يوم عرفة قوله تعالى: اليوم أكملت لكم دينكم."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-farewell-hajj-raheeq",
+      "enrich-event-event-farewell-hajj-sira"
+    ],
+    "title": {
+      "ar": "حجة الوداع",
+      "en": "Farewell Hajj"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "death",
+    "citationIds": [
+      "enrich-event-event-death-of-prophet-raheeq",
+      "enrich-event-event-death-of-prophet-sira"
+    ],
+    "confidence": "documented",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 11
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-death-of-prophet",
+    "mediaIds": [
+      "media-pattern-death"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "مرض النبي ﷺ في المدينة بعد حجة الوداع، وتوفي في بيت عائشة في السنة الحادية عشرة للهجرة. دُفن في حجرته حيث قبض. ثبت أبو بكر الناس وذكّرهم أن محمدًا قد مات وأن الله حي لا يموت."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-death-of-prophet-raheeq",
+      "enrich-event-event-death-of-prophet-sira"
+    ],
+    "title": {
+      "ar": "وفاة النبي ﷺ",
+      "en": "Death of the Prophet"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "category": "death",
+    "citationIds": [
+      "enrich-event-event-death-fatimah-raheeq",
+      "enrich-event-event-death-fatimah-sira"
+    ],
+    "confidence": "approximate",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "date": {
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 11
+      },
+      "kind": "point",
+      "originalText": null
+    },
+    "editorialStatus": "draft",
+    "id": "event-death-fatimah",
+    "mediaIds": [
+      "media-pattern-death"
+    ],
+    "regionIds": [
+      "hijaz"
+    ],
+    "revision": 1,
+    "schemaVersion": 1,
+    "summary": {
+      "ar": "توفيت فاطمة بنت النبي ﷺ بعد أبيها بأشهر في السنة الحادية عشرة على المشهور. كانت أول أهله لحوقًا به كما أخبرها في مرضه. دُفنت بالبقيع في المدينة."
+    },
+    "summaryCitationIds": [
+      "enrich-event-event-death-fatimah-raheeq",
+      "enrich-event-event-death-fatimah-sira"
+    ],
+    "title": {
+      "ar": "وفاة فاطمة بنت محمد ﷺ",
+      "en": "Death of Fatimah"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
   }
 ]

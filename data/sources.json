@@ -298,5 +298,61 @@
     },
     "updatedAt": "2026-11-30T09:36:18.735Z",
     "url": "https://saudipedia.com/en/the-site-of-the-battle-of-badr"
+  },
+  {
+    "authors": [
+      "صفي الرحمن المباركفوري"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "edition": "بحث في السيرة النبوية؛ يُحال إلى أبوابه وفصوله دون أرقام صفحات طبعة بعينها.",
+    "editorialStatus": "draft",
+    "id": "al-raheeq-al-makhtum",
+    "kind": "book",
+    "revision": 1,
+    "rights": "إحالة وتلخيص؛ لا يعاد نشر نص الكتاب.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "الرحيق المختوم",
+      "en": "Al-Raheeq Al-Makhtum"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "authors": [
+      "إسماعيل بن عمر بن كثير"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "edition": "يُحال إلى حوادث السنة وتراجم الوفيات دون أرقام صفحات طبعة بعينها.",
+    "editorialStatus": "draft",
+    "id": "ibn-kathir-al-bidaya",
+    "kind": "book",
+    "revision": 1,
+    "rights": "إحالة وتلخيص؛ لا يعاد نشر نص الطبعة.",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "البداية والنهاية",
+      "en": "Al-Bidaya wa al-Nihaya"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "attribution": "HajjiBaba · Wikimedia Commons · Public domain",
+    "authors": [
+      "HajjiBaba (Wikimedia Commons)"
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "editorialStatus": "draft",
+    "id": "studio-pattern-placeholders",
+    "kind": "website",
+    "notes": "Islamic (Anatolian) geometric tiles, Museum für Kunst und Gewerbe, Hamburg. Used only as an honestly labelled design pattern placeholder.",
+    "revision": 2,
+    "rights": "Public domain (PD-Art; photographer released the photo worldwide).",
+    "schemaVersion": 1,
+    "title": {
+      "ar": "بلاط هندسي إسلامي — ويكيميديا كومنز",
+      "en": "Geometric tiles — Wikimedia Commons"
+    },
+    "updatedAt": "2027-01-01T00:00:00.000Z",
+    "url": "https://commons.wikimedia.org/wiki/File:Geometric_tiles.jpg"
   }
 ]

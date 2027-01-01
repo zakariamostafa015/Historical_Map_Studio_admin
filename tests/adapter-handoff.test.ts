@@ -200,7 +200,7 @@ test("UX-14: the same visitor and editor tasks match across both adapters", asyn
   }
   assert.deepEqual(traces[1], traces[0]);
   const [trace] = traces;
-  assert.deepEqual(trace.counts, { characters: 11, events: 20, locations: 19, citations: 73, sources: 16 });
+  assert.deepEqual(trace.counts, { characters: 40, events: 59, locations: 37, citations: 347, sources: 19 });
   assert.ok(trace.malformedEditCode, "malformed edit must be rejected");
   assert.equal(trace.staleEditCode, "stale_workspace");
   assert.ok(trace.publishBeforeApprovalCode, "release must be denied before approval");
