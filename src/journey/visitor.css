@@ -441,3 +441,9 @@
 .jv-plate { padding: 0.45rem 0.85rem; gap: 0.35rem; }
 .jv-plate-name { font-size: 1.02rem; }
 .jv-profile-head .jv-plate-generated { inline-size: 2.6rem; block-size: 2.6rem; }
+
+/* Card fixes: participant plates fully visible on arrival, no cut-off row */
+.jv-card-body { max-block-size: 50dvh; scroll-padding-block-end: 0.6rem; overscroll-behavior: contain; }
+.jv-card-image img { max-block-size: 3.8rem; }
+.jv-card-people { padding-block-end: 0.15rem; }
+@media (min-width: 760px) { .jv-card-body { max-block-size: 52dvh; } }

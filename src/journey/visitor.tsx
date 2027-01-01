@@ -166,9 +166,16 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
   const [zoom, setZoom] = useState(4.35);
   const [mapReady, setMapReady] = useState(false);
 
+  const cardBodyRef = useRef<HTMLDivElement>(null);
   const step = timeline[Math.min(stepIndex, Math.max(0, timeline.length - 1))] ?? null;
   const cardEvent: JourneyEvent | null =
     data.events.find((e) => e.id === cardEventId) ?? step?.event ?? null;
+
+  // Each event starts at the top of its card — never inherit the previous
+  // event's scroll position (headline must be visible on arrival).
+  useEffect(() => {
+    if (cardBodyRef.current) cardBodyRef.current.scrollTop = 0;
+  }, [cardEvent?.id]);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapInstance | null>(null);
@@ -539,7 +546,7 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
       {cardEvent && meta && (
         <section className="jv-card" aria-live="polite" aria-label="الحدث الحالي"
           style={{ "--event-color": meta.color } as React.CSSProperties}>
-          <div className="jv-card-body">
+          <div className="jv-card-body" ref={cardBodyRef}>
             <div className="jv-card-head">
               <span className="jv-card-date">{cardEvent.dateLabel}</span>
               <span className="jv-card-place">
