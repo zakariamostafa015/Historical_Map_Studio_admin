@@ -952,10 +952,12 @@
     },
     "confidence": "approximate",
     "citationIds": [
+      "cit-event-ali-custody-raheeq",
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ],
     "summaryCitationIds": [
+      "cit-event-ali-custody-raheeq",
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ],
@@ -969,6 +971,11 @@
           "sourceId": "source-ibn-hisham",
           "locator": "إسلام علي وضمّه إلى بيت النبي",
           "text": "أصابت قريشًا أزمة شديدة وكان أبو طالب كثير العيال، فقال النبي ﷺ لعمه العباس: خذ أنت رجلًا وآخذ أنا رجلًا نكفلهما عن أبي طالب. فأخذ العباس جعفرًا وأخذ النبي ﷺ عليًا فضمه إلى بيته ورباه، فنشأ علي في حجر النبي ﷺ حتى بعث فكان من أوائل من آمن. أصابت قريشًا أزمة وكان أبو طالب كثير العيال، فأخذ النبي ﷺ عليًا فضمّه إلى بيته تخفيفًا عن عمه، وأخذ العباس جعفرًا."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "إسلام علي بن أبي طالب",
+          "text": "أصابت قريشًا أزمة وكان أبو طالب كثير العيال، فأخذ النبي ﷺ عليًا فضمّه إلى بيته تخفيفًا عن عمه، وأخذ العباس جعفرًا. أصابت قريشًا أزمة شديدة وكان أبو طالب كثير العيال، فقال النبي ﷺ لعمه العباس: خذ أنت رجلًا وآخذ أنا رجلًا نكفلهما عن أبي طالب."
         },
         {
           "sourceId": "source-ibn-kathir",

@@ -187,7 +187,7 @@ YEARS += [
    "summary": "أصابت قريشًا أزمة وكان أبو طالب كثير العيال، فأخذ النبي ﷺ عليًا فضمّه إلى بيته تخفيفًا عن عمه، وأخذ العباس جعفرًا.",
    "participants": ["prophet-muhammad", "ali-ibn-abi-talib", "abu-talib", "al-abbas-ibn-abd-al-muttalib", "jafar-ibn-abi-talib"],
    "places": [("place-mecca", "site")],
-   "sources": [(H, "إسلام علي وضمّه إلى بيت النبي"), (K, "كفالة النبي عليًا")]},
+   "sources": [(R, "إسلام علي بن أبي طالب"), (H, "إسلام علي وضمّه إلى بيت النبي"), (K, "كفالة النبي عليًا")]},
 ]},
 {"label": "605", "characters": [
   ("al-walid-ibn-al-mughira", "الوليد بن المغيرة", "من زعماء قريش في الجاهلية وصدر البعثة.", OR),

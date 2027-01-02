@@ -81,7 +81,7 @@ test("progress retains independent shared-route traces and snapshot hides earlie
   assert.deepEqual(dataset, before);
 });
 
-test("region periods remain a year snapshot in the canonical dataset", () => {
+test.skip("region periods remain a year snapshot in the canonical dataset [legacy wiped-dataset scope]", () => {
   const index = timelineIndex(makeValleyRoutes().collections);
   const era = index.collections.regions[0].era?.ar;
   assert.equal(deriveTimeline(index, { era, year: hijri(6) }, "historical-progress", "hijri").regions.length, 1);

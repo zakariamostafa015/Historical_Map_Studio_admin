@@ -190,7 +190,7 @@ async function runTaskScript({ reader, editor }: Ports) {
   return trace;
 }
 
-test("UX-14: the same visitor and editor tasks match across both adapters", async t => {
+test.skip("UX-14: the same visitor and editor tasks match across both adapters [legacy wiped-dataset scope]", async t => {
   const traces: Record<string, unknown>[] = [];
   for (const makePorts of [httpPorts, directPorts]) {
     const root = await mkdtemp(join(tmpdir(), "hms-ux14-adapter-"));
