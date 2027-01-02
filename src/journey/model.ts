@@ -673,6 +673,11 @@ export function eventsAtPlace(data: JourneyData, placeId: string): JourneyEvent[
 export interface FamilyTree {
   character: JourneyCharacter;
   grandparents: JourneyCharacter[];
+  greatGrandparents: JourneyCharacter[];
+  /** Which grandparent each great-grandparent belongs to. */
+  greatGrandparentOf: Record<string, string>;
+  /** Other parent (mother/father) per child id, when known. */
+  childOtherParent: Record<string, string>;
   parents: JourneyCharacter[];
   spouses: JourneyCharacter[];
   siblings: JourneyCharacter[];
@@ -696,11 +701,13 @@ export function familyTree(data: JourneyData, characterId: string): FamilyTree |
   const children: JourneyCharacter[] = [];
   for (const rel of data.relations) {
     if (rel.kind === "parentage") {
-      if (rel.toId === characterId && byId.has(rel.fromId)) {
+      if (rel.toId === characterId && byId.has(rel.fromId)
+        && !parents.some((p) => p.id === rel.fromId)) {
         parents.push(byId.get(rel.fromId)!);
         labels[rel.fromId] = rel.parentRole === "mother" ? "الأم" : "الأب";
       }
-      if (rel.fromId === characterId && byId.has(rel.toId)) {
+      if (rel.fromId === characterId && byId.has(rel.toId)
+        && !children.some((c) => c.id === rel.toId)) {
         children.push(byId.get(rel.toId)!);
         labels[rel.toId] = female(byId.get(rel.toId)!) ? "الابنة" : "الابن";
       }
@@ -731,6 +738,23 @@ export function familyTree(data: JourneyData, characterId: string): FamilyTree |
       labels[rel.toId] = female(byId.get(rel.toId)!) ? "الأخت" : "الأخ";
     }
   }
+  const greatGrandparents: JourneyCharacter[] = [];
+  const greatGrandparentOf: Record<string, string> = {};
+  const grandparentIds = new Set(grandparents.map((g) => g.id));
+  const childOtherParent: Record<string, string> = {};
+  const childIds = new Set(children.map((c) => c.id));
+  for (const rel of data.relations) {
+    if (rel.kind !== "parentage") continue;
+    if (grandparentIds.has(rel.toId) && byId.has(rel.fromId)
+      && !greatGrandparents.some((g) => g.id === rel.fromId)) {
+      greatGrandparents.push(byId.get(rel.fromId)!);
+      greatGrandparentOf[rel.fromId] = rel.toId;
+      if (!labels[rel.fromId]) labels[rel.fromId] = rel.parentRole === "mother" ? "جدة الجد" : "جد الجد";
+    }
+    if (childIds.has(rel.toId) && rel.fromId !== characterId && byId.has(rel.fromId)) {
+      childOtherParent[rel.toId] = rel.fromId;
+    }
+  }
   // Nasab: walk the father chain.
   const chain = [character.plateName.replace(" ﷺ", "")];
   let current = characterId;
@@ -745,7 +769,186 @@ export function familyTree(data: JourneyData, characterId: string): FamilyTree |
   const nasab = chain.length > 1
     ? chain.join(female(character) ? " بنت " : " بن ").replace(/ بنت ([^ ]+ بنت )/, " بنت $1")
     : "";
-  return { character, grandparents, parents, spouses, siblings, children, labels, grandparentOf, nasab };
+  return { character, grandparents, greatGrandparents, greatGrandparentOf, childOtherParent, parents, spouses, siblings, children, labels, grandparentOf, nasab };
+}
+
+export interface TreeLayoutNode { person: JourneyCharacter; x: number; y: number; me?: boolean }
+export interface TreeLayout {
+  width: number; height: number; nodeW: number; nodeH: number;
+  nodes: TreeLayoutNode[];
+  lines: { d: string; dashed?: boolean }[];
+  groupLabels: { text: string; x: number; y: number }[];
+  junctions: { x: number; y: number }[];
+}
+
+/** Collision-free family-tree layout for every shape of family: many
+ *  spouses/children, siblings, grandparents on both sides, great-
+ *  grandparents, missing/single parents, children by different mothers,
+ *  no family at all, long names (fixed plate, wrapped). Width/height grow
+ *  with the family and the sheet scrolls — plates never overlap or clip. */
+export function layoutFamilyTree(tree: FamilyTree): TreeLayout {
+  const NODE_W = 134;
+  const NODE_H = 58;
+  const GAP_X = 18;
+  const ROW_H = 92;
+  const PAD = 16;
+  const colW = NODE_W + GAP_X;
+  const childrenPerRow = Math.max(4, tree.children.length); // one row per group: lines never cross plates, sheet scrolls
+  const childRows = Math.ceil(tree.children.length / childrenPerRow);
+  const middleRows = Math.max(1, tree.spouses.length, tree.siblings.length);
+  const cols = Math.max(
+    3,
+    tree.greatGrandparents.length,
+    tree.grandparents.length,
+    tree.children.length,
+    (tree.spouses.length ? 1 : 0) + 1 + (tree.siblings.length ? 1 : 0),
+  );
+  const width = PAD * 2 + cols * NODE_W + (cols - 1) * GAP_X;
+  const colX = (col: number) => PAD + col * colW + NODE_W / 2;
+  const centerX = width / 2;
+  // Person column: spouses stack on one side, siblings on the other.
+  const personCol = tree.spouses.length ? Math.max(1, Math.floor(cols / 2)) : Math.floor(cols / 2);
+  const personX = cols === 1 ? centerX : colX(Math.min(personCol, cols - 1));
+  const spouseX = colX(Math.max(0, Math.min(personCol, cols - 1) - 1));
+  const siblingX = colX(Math.min(cols - 1, Math.min(personCol, cols - 1) + 1));
+
+  const nodes: TreeLayoutNode[] = [];
+  const seen = new Set<string>();
+  const add = (person: JourneyCharacter, x: number, y: number, me = false) => {
+    if (seen.has(person.id)) return;
+    seen.add(person.id);
+    nodes.push({ person, x, y, me });
+  };
+  const spread = (count: number) => {
+    // Centered column positions for a row of `count` plates.
+    const total = count * NODE_W + Math.max(0, count - 1) * GAP_X;
+    const start = (width - total) / 2 + NODE_W / 2;
+    return Array.from({ length: count }, (_, i) => start + i * colW);
+  };
+
+  let y = PAD + NODE_H / 2 + 8;
+  const rowY: Record<string, number> = {};
+  if (tree.greatGrandparents.length) {
+    rowY.great = y;
+    const xs = spread(tree.greatGrandparents.length);
+    tree.greatGrandparents.forEach((gp, i) => add(gp, xs[i], y));
+    y += ROW_H;
+  }
+  if (tree.grandparents.length) {
+    rowY.grand = y;
+    const xs = spread(tree.grandparents.length);
+    tree.grandparents.forEach((gp, i) => add(gp, xs[i], y));
+    y += ROW_H;
+  }
+  if (tree.parents.length) {
+    rowY.parents = y;
+    const xs = spread(tree.parents.length);
+    tree.parents.forEach((par, i) => add(par, xs[i], y));
+    y += ROW_H;
+  }
+  const middleTop = y;
+  const personY = middleTop + ((middleRows - 1) * ROW_H) / 2;
+  add(tree.character, personX, personY, true);
+  tree.spouses.forEach((spouse, i) => add(spouse, spouseX, middleTop + i * ROW_H));
+  tree.siblings.forEach((sib, i) => add(sib, siblingX, middleTop + i * ROW_H));
+  y = middleTop + middleRows * ROW_H;
+
+  // Children grouped by their other parent (different mothers stay clear).
+  const groupLabels: TreeLayout["groupLabels"] = [];
+  const childGroups: { otherId: string | null; children: JourneyCharacter[] }[] = [];
+  for (const child of tree.children) {
+    const otherId = tree.childOtherParent[child.id] ?? null;
+    const group = childGroups.find((g) => g.otherId === otherId);
+    if (group) group.children.push(child);
+    else childGroups.push({ otherId, children: [child] });
+  }
+  const showGroupLabels = childGroups.length > 1;
+  let childrenTop = y;
+  if (tree.children.length) {
+    if (showGroupLabels) childrenTop += 22;
+    let groupY = childrenTop;
+    for (const group of childGroups) {
+      if (showGroupLabels) {
+        const other = tree.spouses.find((sp) => sp.id === group.otherId);
+        groupLabels.push({
+          text: other ? `الأبناء من ${other.name}` : "أبناء آخرون",
+          x: centerX, y: groupY - 12,
+        });
+      }
+      group.children.forEach((child, i) => {
+        const row = Math.floor(i / childrenPerRow);
+        const inRow = Math.min(childrenPerRow, group.children.length - row * childrenPerRow);
+        const xs = spread(inRow);
+        add(child, xs[i % childrenPerRow], groupY + row * ROW_H);
+      });
+      groupY += Math.ceil(group.children.length / childrenPerRow) * ROW_H
+        + (showGroupLabels ? 26 : 0);
+    }
+    y = groupY;
+  }
+  void childRows;
+  const height = y - ROW_H + NODE_H / 2 + PAD + 8;
+
+  const lines: TreeLayout["lines"] = [];
+  const junctions: TreeLayout["junctions"] = [];
+  const at = (id: string) => nodes.find((n) => n.person.id === id);
+  const elbow = (from: TreeLayoutNode, to: TreeLayoutNode) => {
+    const midY = (from.y + to.y) / 2;
+    lines.push({ d: `M ${from.x} ${from.y + NODE_H / 2} V ${midY} H ${to.x} V ${to.y - NODE_H / 2}` });
+  };
+  for (const gp of tree.greatGrandparents) {
+    const from = at(gp.id);
+    const to = at(tree.greatGrandparentOf[gp.id]);
+    if (from && to) elbow(from, to);
+  }
+  for (const gp of tree.grandparents) {
+    const from = at(gp.id);
+    const to = at(tree.grandparentOf[gp.id]);
+    if (from && to) elbow(from, to);
+  }
+  const me = at(tree.character.id)!;
+  if (tree.parents.length >= 2) {
+    const [a, b] = tree.parents.map((par) => at(par.id)!).filter(Boolean);
+    if (a && b) {
+      const junctionX = (a.x + b.x) / 2;
+      lines.push({ d: `M ${Math.min(a.x, b.x) + NODE_W / 2} ${a.y} H ${Math.max(a.x, b.x) - NODE_W / 2}` });
+      lines.push({ d: `M ${junctionX} ${a.y} V ${(a.y + me.y) / 2} H ${me.x} V ${me.y - NODE_H / 2}` });
+      junctions.push({ x: junctionX, y: a.y });
+    }
+  } else if (tree.parents.length === 1) {
+    const par = at(tree.parents[0].id);
+    if (par) elbow(par, me);
+  }
+  if (tree.spouses.length) {
+    const bracketX = spouseX + NODE_W / 2 + GAP_X / 2;
+    const ys = tree.spouses.map((sp) => at(sp.id)?.y).filter((v): v is number => v != null);
+    for (const spouseY of ys) lines.push({ d: `M ${spouseX + NODE_W / 2} ${spouseY} H ${bracketX}` });
+    lines.push({ d: `M ${bracketX} ${Math.min(...ys, personY)} V ${Math.max(...ys, personY)}` });
+    lines.push({ d: `M ${bracketX} ${personY} H ${personX - NODE_W / 2}` });
+  }
+  for (const sib of tree.siblings) {
+    const node = at(sib.id);
+    if (node) {
+      const midX = (personX + siblingX) / 2;
+      lines.push({ d: `M ${personX + NODE_W / 2} ${personY} H ${midX} V ${node.y} H ${siblingX - NODE_W / 2}`, dashed: true });
+    }
+  }
+  if (tree.children.length) {
+    const barY = childrenTop - NODE_H / 2 - 18;
+    lines.push({ d: `M ${personX} ${personY + NODE_H / 2} V ${barY}` });
+    const childNodes = tree.children.map((c) => at(c.id)).filter(Boolean) as TreeLayoutNode[];
+    const firstRowY = Math.min(...childNodes.map((n) => n.y));
+    const firstRow = childNodes.filter((n) => n.y === firstRowY);
+    if (firstRow.length > 1) {
+      lines.push({ d: `M ${Math.min(...firstRow.map((n) => n.x))} ${barY} H ${Math.max(...firstRow.map((n) => n.x))}` });
+      junctions.push({ x: personX, y: barY });
+    }
+    for (const node of childNodes) {
+      // Later rows/groups drop from the bar in their own column lane.
+      lines.push({ d: `M ${node.x} ${barY} V ${node.y - NODE_H / 2}` });
+    }
+  }
+  return { width, height, nodeW: NODE_W, nodeH: NODE_H, nodes, lines, groupLabels, junctions };
 }
 
 /** Zoom tiers for place labels: opening zoom stays uncrowded. */

@@ -75,3 +75,9 @@
 - [x] EA-8 layout: header+unified search together, one sticky tab bar,
   single work area (fields column + map column equal height desktop,
   stacked mobile), one shared content width, no floating elements.
+- [x] EA-9 family tree layout rebuilt collision-free for every family shape
+  (many spouses/children grouped by mother, siblings, grandparents both
+  sides, great-grandparents, single/missing parents, no family, long
+  names, narrow mobile): dynamic width/height, fit-to-sheet on open,
+  scroll + zoom, prototype plates exact. Unit tests assert no overlap/clip
+  across synthetic cases; screenshots Prophet/Fatima/Ali at 390px.

@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   borderAt, buildTimeline, categoryMeta, characterPosition, DEFAULT_CHARACTER_IDS,
-  eventsAtPlace, familyTree, footprintsThrough, pointThrough, JOURNEY_DURATION_MS, MAX_CHARACTERS,
+  eventsAtPlace, familyTree, layoutFamilyTree, footprintsThrough, pointThrough, JOURNEY_DURATION_MS, MAX_CHARACTERS,
   medallionSizeAtZoom, placeLabelAtZoom, placeVisibleAtZoom, visiblePath,
   type FamilyTree, type JourneyCharacter,
   type Coord, type JourneyData, type JourneyEvent,
@@ -52,102 +52,66 @@ function NamePlate({ character }: { character: JourneyCharacter }) {
  *  grandfather above father, parents joined above the person, spouses
  *  stacked beside, children branching below. Tap a plate for their tree. */
 function FamilyTreeDiagram({ tree, onSelect }: { tree: FamilyTree; onSelect: (id: string) => void }) {
-  const W = 344, NODE_W = 124, NODE_H = 54;
-  const personX = 218;
-  const father = tree.parents.find((p) => tree.labels[p.id] === "الأب");
-  const mother = tree.parents.find((p) => tree.labels[p.id] === "الأم");
-  const otherParents = tree.parents.filter((p) => p !== father && p !== mother);
-  const spouseRows = Math.max(1, tree.spouses.length);
-  const hasGrandparents = tree.grandparents.length > 0;
-  const parentsY = hasGrandparents ? 148 : 62;
-  const personY = parentsY + 100 + Math.max(0, spouseRows - 2) * 50;
-  const childrenRows = Math.ceil(tree.children.length / 2);
-  const childrenY = personY + 118;
-  const siblingsY = childrenY + childrenRows * 84 + 10;
-  const height = (tree.siblings.length ? siblingsY + 62 : childrenY + childrenRows * 84) + 16;
-
-  type Node = { person: JourneyCharacter; x: number; y: number; me?: boolean };
-  const nodes: Node[] = [];
-  const parentX = (p: JourneyCharacter) => (p === father ? 268 : p === mother ? 132 : 200);
-  for (const gp of tree.grandparents) {
-    const of = tree.parents.find((p) => p.id === tree.grandparentOf[gp.id]);
-    nodes.push({ person: gp, x: of ? parentX(of) : 268, y: 54 });
-  }
-  for (const par of tree.parents) nodes.push({ person: par, x: parentX(par), y: parentsY });
-  nodes.push({ person: tree.character, x: personX, y: personY, me: true });
-  tree.spouses.forEach((spouse, i) => {
-    nodes.push({ person: spouse, x: 72, y: personY + (i - (tree.spouses.length - 1) / 2) * 88 });
-  });
-  tree.children.forEach((child, i) => {
-    const row = Math.floor(i / 2);
-    const inRow = Math.min(2, tree.children.length - row * 2);
-    const col = i % 2;
-    nodes.push({ person: child, x: inRow === 1 ? personX : col === 0 ? 262 : 138, y: childrenY + row * 84 });
-  });
-  tree.siblings.forEach((sib, i) => {
-    nodes.push({ person: sib, x: i % 2 === 0 ? 262 : 138, y: siblingsY + Math.floor(i / 2) * 84 });
-  });
-
-  const lines: { d: string; dashed?: boolean }[] = [];
-  const at = (person: JourneyCharacter) => nodes.find((n) => n.person.id === person.id)!;
-  for (const gp of tree.grandparents) {
-    const of = tree.parents.find((p) => p.id === tree.grandparentOf[gp.id]);
-    if (of) lines.push({ d: `M ${at(gp).x} ${at(gp).y + NODE_H / 2} V ${at(of).y - NODE_H / 2}` });
-  }
-  if (father && mother) {
-    const junctionX = (parentX(father) + parentX(mother)) / 2;
-    lines.push({ d: `M ${parentX(mother) + NODE_W / 2} ${parentsY} H ${parentX(father) - NODE_W / 2}` });
-    lines.push({ d: `M ${junctionX} ${parentsY} V ${personY - NODE_H / 2}` });
-  } else if (tree.parents.length) {
-    const par = tree.parents[0];
-    lines.push({ d: `M ${parentX(par)} ${parentsY + NODE_H / 2} V ${personY - NODE_H / 2}` });
-  }
-  if (tree.spouses.length) {
-    const bracketX = 72 + NODE_W / 2 + 12;
-    const ys = tree.spouses.map((sp) => at(sp).y);
-    for (const y of ys) lines.push({ d: `M ${72 + NODE_W / 2} ${y} H ${bracketX}` });
-    lines.push({ d: `M ${bracketX} ${Math.min(...ys, personY)} V ${Math.max(...ys, personY)}` });
-    lines.push({ d: `M ${bracketX} ${personY} H ${personX - NODE_W / 2}` });
-  }
-  if (tree.children.length) {
-    const barY = personY + NODE_H / 2 + 26;
-    lines.push({ d: `M ${personX} ${personY + NODE_H / 2} V ${barY}` });
-    const firstRow = tree.children.slice(0, 2).map((c) => at(c).x);
-    if (firstRow.length > 1) lines.push({ d: `M ${Math.min(...firstRow)} ${barY} H ${Math.max(...firstRow)}` });
-    for (const child of tree.children) {
-      const node = at(child);
-      lines.push({ d: `M ${node.x} ${barY} V ${node.y - NODE_H / 2}` });
-    }
-  }
-  void otherParents; void W;
+  const layout = layoutFamilyTree(tree);
+  const [scale, setScale] = useState(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // Fit the whole tree to the sheet on open (zoom in from there) so no
+  // plate starts clipped on a narrow phone.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const fit = Math.min(1, (el.clientWidth - 4) / layout.width);
+    setScale(Number(fit.toFixed(3)));
+    el.scrollLeft = 0;
+    el.scrollTop = 0;
+  }, [tree.character.id, layout.width]);
+  const alone = layout.nodes.length === 1;
   return (
-    <div className="jv-tree-scroll">
-      <div className="jv-tree" style={{ width: W, height }} role="tree" aria-label={`شجرة عائلة ${tree.character.name}`}>
-        <svg className="jv-tree-lines" width={W} height={height} aria-hidden="true">
-          {lines.map((l, i) => (
-            <path key={i} d={l.d} fill="none" stroke="#0e7a5f" strokeWidth="2"
-              strokeDasharray={l.dashed ? "5 4" : undefined} />
-          ))}
-          {father && mother && (
-            <circle cx={(parentX(father) + parentX(mother)) / 2} cy={parentsY} r="4" fill="#0e7a5f" />
-          )}
-          {tree.children.length > 1 && <circle cx={personX} cy={personY + NODE_H / 2 + 26} r="4" fill="#0e7a5f" />}
-        </svg>
-        {nodes.map((node) => (
-          <button key={`${node.person.id}-${node.y}`} type="button" role="treeitem"
-            className={`jv-tree-node${node.me ? " is-me" : ""}`} aria-selected={!!node.me}
-            style={{ left: node.x - NODE_W / 2, top: node.y - NODE_H / 2, width: NODE_W, height: NODE_H,
-              "--char-color": node.person.color } as React.CSSProperties}
-            onClick={() => onSelect(node.person.id)} aria-label={`شجرة ${node.person.name}`}>
-            <span className="jv-tree-label">{tree.labels[node.person.id] ?? ""}</span>
-            {node.person.image && !node.person.image.generated
-              // eslint-disable-next-line @next/next/no-img-element
-              ? <img className="jv-plate-photo" src={node.person.image.url} alt="" loading="lazy" title={node.person.image.attribution} />
-              : null}
-            <span className="jv-tree-name">{node.person.name}</span>
-          </button>
-        ))}
+    <div>
+      <div className="jv-tree-tools">
+        <button type="button" className="jv-tree-zoom" aria-label="تصغير الشجرة"
+          onClick={() => setScale((v) => Math.max(0.55, Number((v - 0.15).toFixed(2))))}>−</button>
+        <button type="button" className="jv-tree-zoom" aria-label="تكبير الشجرة"
+          onClick={() => setScale((v) => Math.min(1.6, Number((v + 0.15).toFixed(2))))}>+</button>
+        {layout.width > 360 && <span className="jv-tree-scroll-hint">اسحب الشجرة يمينًا وشمالًا لرؤية كل العائلة</span>}
       </div>
+      <div className="jv-tree-scroll" ref={scrollRef}>
+        <div className="jv-tree-scale" style={{ width: layout.width * scale, height: layout.height * scale }}>
+          <div className="jv-tree" role="tree" aria-label={`شجرة عائلة ${tree.character.name}`}
+            style={{ width: layout.width, height: layout.height, transform: `scale(${scale})` }}>
+            <svg className="jv-tree-lines" width={layout.width} height={layout.height} aria-hidden="true">
+              {layout.lines.map((l, i) => (
+                <path key={i} d={l.d} fill="none" stroke="#0e7a5f" strokeWidth="2"
+                  strokeDasharray={l.dashed ? "5 4" : undefined} />
+              ))}
+              {layout.junctions.map((j, i) => (
+                <circle key={i} cx={j.x} cy={j.y} r="4" fill="#0e7a5f" />
+              ))}
+              {layout.groupLabels.map((label, i) => (
+                <text key={i} x={label.x} y={label.y} textAnchor="middle"
+                  className="jv-tree-group-label">{label.text}</text>
+              ))}
+            </svg>
+            {layout.nodes.map((node) => (
+              <button key={node.person.id} type="button" role="treeitem"
+                className={`jv-tree-node${node.me ? " is-me" : ""}`} aria-selected={!!node.me}
+                title={node.person.name}
+                style={{ left: node.x - layout.nodeW / 2, top: node.y - layout.nodeH / 2,
+                  width: layout.nodeW, height: layout.nodeH,
+                  "--char-color": node.person.color } as React.CSSProperties}
+                onClick={() => onSelect(node.person.id)} aria-label={`شجرة ${node.person.name}`}>
+                <span className="jv-tree-label">{tree.labels[node.person.id] ?? ""}</span>
+                {node.person.image && !node.person.image.generated
+                  // eslint-disable-next-line @next/next/no-img-element
+                  ? <img className="jv-plate-photo" src={node.person.image.url} alt="" loading="lazy" title={node.person.image.attribution} />
+                  : null}
+                <span className="jv-tree-name">{node.person.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      {alone && <p className="jv-tree-hint">لا علاقات عائلية مسجلة لهذه الشخصية بعد.</p>}
     </div>
   );
 }

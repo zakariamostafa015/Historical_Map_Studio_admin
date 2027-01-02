@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   buildJourneyData, buildTimeline, characterStops, footprintsAlong,
-  familyTree, footprintsThrough, pointThrough, journeyBetween, journeyForEvent, pathHandles, pathPolyline, statusLabel, waypointInsertIndex, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
+  familyTree, layoutFamilyTree, footprintsThrough, pointThrough, journeyBetween, journeyForEvent, pathHandles, pathPolyline, statusLabel, waypointInsertIndex, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
 } from "../src/journey/model";
 import { parseProposalsFile, proposalsToDraftPatch } from "../src/journey/proposals";
 
@@ -185,4 +185,59 @@ test("path editor edits the existing generated journey, not a new one", () => {
   // A click near the second leg inserts there, keeping waypoint order.
   assert.equal(waypointInsertIndex(points, [40.2, 24]), 1);
   assert.equal(waypointInsertIndex(points, [40.4, 22.2]), 0);
+});
+
+test("family tree layout never overlaps, every family shape", () => {
+  const mk = (ids: string[], rels: [string, string, string, string?][]) => buildJourneyData({
+    characters: ids.map((id) => ({ id, name: { ar: id === "me" ? "شخصية باسم طويل جدًا بن فلان بن فلان" : id }, biography: { ar: "" } })),
+    locations: [], events: [], "event-participants": [], "event-locations": [],
+    sources: [], citations: [], media: [], regions: [],
+    "relationship-claims": rels.map(([fromPersonId, toPersonId, kind, parentRole]) =>
+      ({ fromPersonId, toPersonId, kind, parentRole })),
+  });
+  const check = (data: ReturnType<typeof mk>, label: string) => {
+    const layout = layoutFamilyTree(familyTree(data, "me")!);
+    for (const node of layout.nodes) {
+      assert.ok(node.x - layout.nodeW / 2 >= 0 && node.x + layout.nodeW / 2 <= layout.width,
+        `${label}: ${node.person.id} clipped horizontally`);
+      assert.ok(node.y - layout.nodeH / 2 >= 0 && node.y + layout.nodeH / 2 <= layout.height,
+        `${label}: ${node.person.id} clipped vertically`);
+    }
+    for (let i = 0; i < layout.nodes.length; i++) {
+      for (let j = i + 1; j < layout.nodes.length; j++) {
+        const a = layout.nodes[i]; const b = layout.nodes[j];
+        const overlap = Math.abs(a.x - b.x) < layout.nodeW && Math.abs(a.y - b.y) < layout.nodeH;
+        assert.ok(!overlap, `${label}: ${a.person.id} overlaps ${b.person.id}`);
+      }
+    }
+    return layout;
+  };
+  // No family at all.
+  assert.equal(check(mk(["me"], []), "alone").nodes.length, 1);
+  // Single parent, missing other parent.
+  check(mk(["me", "dad"], [["dad", "me", "parentage", "father"]]), "single parent");
+  // Grandparents both sides + great-grandparents (deep ancestry).
+  check(mk(
+    ["me", "dad", "mom", "pgf", "pgm", "mgf", "mgm", "ggf", "ggm"],
+    [["dad", "me", "parentage", "father"], ["mom", "me", "parentage", "mother"],
+     ["pgf", "dad", "parentage", "father"], ["pgm", "dad", "parentage", "mother"],
+     ["mgf", "mom", "parentage", "father"], ["mgm", "mom", "parentage", "mother"],
+     ["ggf", "pgf", "parentage", "father"], ["ggm", "pgf", "parentage", "mother"]],
+  ), "deep ancestry");
+  // Many spouses, many children by different mothers, siblings.
+  const wives = ["w1", "w2", "w3", "w4"];
+  const kids = Array.from({ length: 9 }, (_, i) => `k${i}`);
+  const sibs = ["s1", "s2", "s3"];
+  const layout = check(mk(
+    ["me", "dad", "mom", ...wives, ...kids, ...sibs],
+    [["dad", "me", "parentage", "father"], ["mom", "me", "parentage", "mother"],
+     ...sibs.map((s): [string, string, string, string] => ["dad", s, "parentage", "father"]),
+     ...wives.map((w): [string, string, string] => ["me", w, "spouse"]),
+     ...kids.flatMap((k, i): [string, string, string, string][] => [
+       ["me", k, "parentage", "father"],
+       [wives[i % wives.length], k, "parentage", "mother"],
+     ])],
+  ), "many spouses/children/siblings");
+  assert.equal(layout.groupLabels.length, 4); // children grouped by mother
+  assert.ok(layout.width > 900); // grows + scrolls instead of overlapping
 });
