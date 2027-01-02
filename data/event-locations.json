@@ -762,5 +762,39 @@
       "cit-event-tribes-offer-ibn-hisham",
       "cit-event-tribes-offer-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-aqaba-1-place-aqaba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-aqaba-1",
+    "locationId": "place-aqaba",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-aqaba-1-raheeq",
+      "cit-event-aqaba-1-ibn-hisham",
+      "cit-event-aqaba-1-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-aqaba-1-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-aqaba-1",
+    "locationId": "place-yathrib",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-aqaba-1-raheeq",
+      "cit-event-aqaba-1-ibn-hisham",
+      "cit-event-aqaba-1-ibn-kathir"
+    ]
   }
 ]
