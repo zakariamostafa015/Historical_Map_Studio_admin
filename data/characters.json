@@ -174,5 +174,27 @@
     "citationIds": [
       "cit-event-nursing-raheeq"
     ]
+  },
+  {
+    "id": "umm-ayman",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أم أيمن بركة الحبشية"
+    },
+    "color": "#7a4fa3",
+    "aliases": [],
+    "biography": {
+      "ar": "حاضنة النبي ﷺ، عادت به من الأبواء بعد وفاة أمه."
+    },
+    "biographyCitationIds": [
+      "cit-event-amina-death-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-amina-death-raheeq"
+    ]
   }
 ]

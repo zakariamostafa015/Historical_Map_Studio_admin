@@ -245,5 +245,50 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-amina-death",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "رحلة يثرب ووفاة آمنة بالأبواء"
+    },
+    "summary": {
+      "ar": "خرجت آمنة بابنها ﷺ إلى يثرب لزيارة أخوال جده من بني عدي بن النجار، وفي عودتها ماتت بالأبواء، فعاد به إلى مكة مع أم أيمن وكفله جده عبد المطلب. عمره نحو ست سنوات."
+    },
+    "category": "death",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 576
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-amina-death-raheeq",
+      "cit-event-amina-death-ibn-hisham",
+      "cit-event-amina-death-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-amina-death-raheeq",
+      "cit-event-amina-death-ibn-hisham",
+      "cit-event-amina-death-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الضحى: 6",
+          "text": "أَلَمْ يَجِدْكَ يَتِيمًا فَآوَى"
+        }
+      ]
+    }
   }
 ]

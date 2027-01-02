@@ -222,5 +222,69 @@
       "cit-event-chest-opening-ibn-hisham",
       "cit-event-chest-opening-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-amina-death-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-amina-death",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-amina-death-raheeq",
+      "cit-event-amina-death-ibn-hisham",
+      "cit-event-amina-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-amina-death-amina-bint-wahb",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-amina-death",
+    "personId": "amina-bint-wahb",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-amina-death-raheeq",
+      "cit-event-amina-death-ibn-hisham",
+      "cit-event-amina-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-amina-death-umm-ayman",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-amina-death",
+    "personId": "umm-ayman",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-amina-death-raheeq",
+      "cit-event-amina-death-ibn-hisham",
+      "cit-event-amina-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-amina-death-abd-al-muttalib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-amina-death",
+    "personId": "abd-al-muttalib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-amina-death-raheeq",
+      "cit-event-amina-death-ibn-hisham",
+      "cit-event-amina-death-ibn-kathir"
+    ]
   }
 ]

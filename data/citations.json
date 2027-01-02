@@ -270,5 +270,53 @@
       "kind": "section",
       "value": "شق صدره في صغره"
     }
+  },
+  {
+    "id": "cit-event-amina-death-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "رحلة يثرب ووفاة آمنة بالأبواء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إلى أمه الحنون، إلى جده العطوف"
+    }
+  },
+  {
+    "id": "cit-event-amina-death-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "رحلة يثرب ووفاة آمنة بالأبواء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "وفاة آمنة وكفالة عبد المطلب"
+    }
+  },
+  {
+    "id": "cit-event-amina-death-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "رحلة يثرب ووفاة آمنة بالأبواء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "وفاة آمنة وكفالة جده"
+    }
   }
 ]
