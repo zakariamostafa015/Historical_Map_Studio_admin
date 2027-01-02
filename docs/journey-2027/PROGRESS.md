@@ -70,5 +70,8 @@
   numbered waypoints drag live / tap deletes, undo + reset to saved, map
   click inserts into nearest leg, visitor preview opens at that event with
   unsaved waypoints applied live.
-- [ ] EA-8 easy-admin layout organization (header+search, fixed tab bar,
+- [x] EA-8 easy-admin layout organization
   fields/map columns equal height).
+- [x] EA-8 layout: header+unified search together, one sticky tab bar,
+  single work area (fields column + map column equal height desktop,
+  stacked mobile), one shared content width, no floating elements.

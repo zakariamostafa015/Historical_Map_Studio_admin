@@ -147,3 +147,46 @@
 .ja-path-handle:active, .ja-waypoint:active { cursor: grabbing; }
 .ja-waypoint { touch-action: none; }
 .ja-journey-summary { background: #eaf6f0; border: 2px solid #0e7a5f; border-radius: 12px; padding: 0.55rem 0.8rem; margin: 0; line-height: 1.7; }
+
+/* EA-8 layout organization: one column width, header+search, fixed tab bar,
+   one work area with fields and map columns the same height. */
+.ja-root { padding-inline: 1rem; }
+.ja-header, .ja-tabs, .ja-layout, .ja-advanced {
+  max-inline-size: 90rem; margin-inline: auto; padding-inline: 0;
+}
+.ja-header { padding-block: 1rem 0.6rem; }
+.ja-unified { max-inline-size: none; margin: 0.8rem 0 0; padding: 0; }
+.ja-tabs {
+  position: sticky; top: 0; z-index: 20;
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+  background: #fdf3dd; padding-block: 0.6rem; margin-block-start: 0.4rem;
+  border-block-end: 2px solid #e7ddc4;
+}
+.ja-tabs::-webkit-scrollbar { display: none; }
+.ja-tabs button { flex: 0 0 auto; }
+.ja-layout { padding-inline: 0; margin-block-start: 1rem; align-items: stretch; }
+.ja-map-column { display: flex; flex-direction: column; gap: 0.5rem; min-inline-size: 0; }
+.ja-map { flex: 1; inline-size: 100%; margin-inline: 0; max-inline-size: none; }
+.ja-map-hint { max-inline-size: none; margin: 0; padding-inline: 0; }
+.ja-notice { max-inline-size: none; margin: 0; }
+.ja-panel { margin: 0; max-inline-size: none; min-inline-size: 0; }
+.ja-advanced { padding-inline: 0; }
+@media (min-width: 64rem) {
+  .ja-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .ja-map-column { position: sticky; top: 4.2rem; block-size: calc(100dvh - 5.4rem); }
+  .ja-map { block-size: auto; min-block-size: 0; }
+  .ja-panel { min-block-size: calc(100dvh - 5.4rem); }
+}
+@media (max-width: 63.99rem) {
+  .ja-map { block-size: 42dvh; flex: none; }
+  .ja-header-actions .ja-btn { flex: 1; justify-content: center; }
+}
+.ja-root { overflow-x: clip; box-sizing: border-box; }
+.ja-root *, .ja-root *::before, .ja-root *::after { box-sizing: border-box; }
+.ja-layout { grid-template-columns: minmax(0, 1fr); }
+.ja-panel, .ja-map-column, .ja-header, .ja-tabs { min-inline-size: 0; }
+.ja-panel input, .ja-panel select, .ja-panel textarea { min-inline-size: 0; }
+@media (max-width: 63.99rem) {
+  .ja-root { padding-inline: 0.6rem; }
+  .ja-header h1 { font-size: 1.25rem; }
+}

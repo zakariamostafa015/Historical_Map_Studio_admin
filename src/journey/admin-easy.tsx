@@ -817,8 +817,6 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           </button>
           <Link className="ja-btn" href="/">صفحة الزائر</Link>
         </div>
-      </header>
-
       <div className="ja-unified">
         <label>بحث موحد في كل حاجة
           <input value={unifiedQuery} onChange={(e) => setUnifiedQuery(e.target.value)}
@@ -845,6 +843,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           </ul>
         )}
       </div>
+
+      </header>
 
       <nav className="ja-tabs" aria-label="أقسام الإدارة">
         {tabs.map((entry) => (
