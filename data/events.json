@@ -1213,5 +1213,93 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-isra",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "الإسراء والمعراج"
+    },
+    "summary": {
+      "ar": "أُسري بالنبي ﷺ ليلًا من المسجد الحرام إلى المسجد الأقصى فصلى بالأنبياء إمامًا، ثم عُرج به إلى السماوات وفُرضت الصلوات الخمس. تاريخه مختلف فيه والمشهور قبل الهجرة بسنة أو نحوها."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 620
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-isra-raheeq",
+      "cit-event-isra-ibn-hisham",
+      "cit-event-isra-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-isra-raheeq",
+      "cit-event-isra-ibn-hisham",
+      "cit-event-isra-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الإسراء: 1",
+          "text": "سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ"
+        }
+      ],
+      "hadith": [
+        {
+          "reference": "صحيح البخاري ومسلم، الإسراء",
+          "text": "فُرضت عليّ الصلاة خمسين صلاة، فما زلت أراجع ربي حتى جعلها خمسًا"
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-tribes-offer",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "عرض النبي ﷺ نفسه على القبائل"
+    },
+    "summary": {
+      "ar": "بعد الطائف صار النبي ﷺ يعرض نفسه على قبائل العرب في المواسم يدعوهم إلى الله ويطلب النصرة، فصدته أكثر القبائل حتى لقي نفرًا من الخزرج عند العقبة فأسلموا."
+    },
+    "category": "political",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 620
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-tribes-offer-raheeq",
+      "cit-event-tribes-offer-ibn-hisham",
+      "cit-event-tribes-offer-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-tribes-offer-raheeq",
+      "cit-event-tribes-offer-ibn-hisham",
+      "cit-event-tribes-offer-ibn-kathir"
+    ],
+    "mediaIds": []
   }
 ]

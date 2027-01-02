@@ -711,5 +711,56 @@
       "cit-event-taif-ibn-hisham",
       "cit-event-taif-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-isra-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-isra",
+    "locationId": "place-mecca",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-isra-raheeq",
+      "cit-event-isra-ibn-hisham",
+      "cit-event-isra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-isra-place-jerusalem",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-isra",
+    "locationId": "place-jerusalem",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-isra-raheeq",
+      "cit-event-isra-ibn-hisham",
+      "cit-event-isra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-tribes-offer-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-tribes-offer",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-tribes-offer-raheeq",
+      "cit-event-tribes-offer-ibn-hisham",
+      "cit-event-tribes-offer-ibn-kathir"
+    ]
   }
 ]

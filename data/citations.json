@@ -1310,5 +1310,101 @@
       "kind": "section",
       "value": "رحلة الطائف"
     }
+  },
+  {
+    "id": "cit-event-isra-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الإسراء والمعراج"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الإسراء والمعراج"
+    }
+  },
+  {
+    "id": "cit-event-isra-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "الإسراء والمعراج"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الإسراء والمعراج"
+    }
+  },
+  {
+    "id": "cit-event-isra-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "الإسراء والمعراج"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الإسراء والمعراج"
+    }
+  },
+  {
+    "id": "cit-event-tribes-offer-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "عرض النبي ﷺ نفسه على القبائل"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عرض الإسلام على القبائل"
+    }
+  },
+  {
+    "id": "cit-event-tribes-offer-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "عرض النبي ﷺ نفسه على القبائل"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عرض نفسه على القبائل"
+    }
+  },
+  {
+    "id": "cit-event-tribes-offer-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "عرض النبي ﷺ نفسه على القبائل"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عرضه على القبائل"
+    }
   }
 ]
