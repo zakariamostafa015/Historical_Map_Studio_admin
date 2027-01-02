@@ -1166,5 +1166,53 @@
       "kind": "section",
       "value": "إسلام حمزة وعمر"
     }
+  },
+  {
+    "id": "cit-event-boycott-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "مقاطعة بني هاشم في شعب أبي طالب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "المقاطعة العامة"
+    }
+  },
+  {
+    "id": "cit-event-boycott-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "مقاطعة بني هاشم في شعب أبي طالب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "صحيفة المقاطعة وحصر بني هاشم"
+    }
+  },
+  {
+    "id": "cit-event-boycott-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "مقاطعة بني هاشم في شعب أبي طالب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "المقاطعة في الشعب"
+    }
   }
 ]

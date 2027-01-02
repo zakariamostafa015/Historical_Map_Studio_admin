@@ -1209,5 +1209,53 @@
       "cit-event-hamza-umar-islam-ibn-hisham",
       "cit-event-hamza-umar-islam-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-boycott-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-boycott",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-boycott-raheeq",
+      "cit-event-boycott-ibn-hisham",
+      "cit-event-boycott-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-boycott-abu-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-boycott",
+    "personId": "abu-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-boycott-raheeq",
+      "cit-event-boycott-ibn-hisham",
+      "cit-event-boycott-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-boycott-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-boycott",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-boycott-raheeq",
+      "cit-event-boycott-ibn-hisham",
+      "cit-event-boycott-ibn-kathir"
+    ]
   }
 ]
