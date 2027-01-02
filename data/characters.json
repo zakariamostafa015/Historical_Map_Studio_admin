@@ -328,5 +328,203 @@
     "citationIds": [
       "cit-event-khadija-marriage-raheeq"
     ]
+  },
+  {
+    "id": "al-qasim-ibn-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "القاسم بن محمد"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "ابن النبي ﷺ الأكبر من خديجة، به كان يكنى أبا القاسم، مات صغيرًا."
+    },
+    "biographyCitationIds": [
+      "cit-event-children-khadija-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ]
+  },
+  {
+    "id": "zaynab-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "زينب بنت محمد ﷺ"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "كبرى بنات النبي ﷺ من خديجة."
+    },
+    "biographyCitationIds": [
+      "cit-event-children-khadija-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ]
+  },
+  {
+    "id": "ruqayya-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "رقية بنت محمد ﷺ"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "ابنة النبي ﷺ من خديجة، زوج عثمان بن عفان."
+    },
+    "biographyCitationIds": [
+      "cit-event-children-khadija-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ]
+  },
+  {
+    "id": "umm-kulthum-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أم كلثوم بنت محمد ﷺ"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "ابنة النبي ﷺ من خديجة، زوج عثمان بعد رقية."
+    },
+    "biographyCitationIds": [
+      "cit-event-children-khadija-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ]
+  },
+  {
+    "id": "fatima-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "فاطمة بنت محمد ﷺ"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "ابنة النبي ﷺ من خديجة، زوج علي بن أبي طالب وأم الحسن والحسين."
+    },
+    "biographyCitationIds": [
+      "cit-event-children-khadija-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ]
+  },
+  {
+    "id": "zayd-ibn-haritha",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "زيد بن حارثة"
+    },
+    "color": "#147d9e",
+    "aliases": [],
+    "biography": {
+      "ar": "مولى النبي ﷺ وحبّه، من أوائل المسلمين وقادة السرايا."
+    },
+    "biographyCitationIds": [
+      "cit-event-zayd-adoption-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-zayd-adoption-raheeq"
+    ]
+  },
+  {
+    "id": "ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "علي بن أبي طالب"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "ابن عم النبي ﷺ وصهره، كفله في بيته صغيرًا ومن أوائل المسلمين."
+    },
+    "biographyCitationIds": [
+      "cit-event-ali-custody-ibn-hisham"
+    ],
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham"
+    ]
+  },
+  {
+    "id": "jafar-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "جعفر بن أبي طالب"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "ابن عم النبي ﷺ، أمير مهاجرة الحبشة وشهيد مؤتة."
+    },
+    "biographyCitationIds": [
+      "cit-event-ali-custody-ibn-hisham"
+    ],
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham"
+    ]
+  },
+  {
+    "id": "al-abbas-ibn-abd-al-muttalib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "العباس بن عبد المطلب"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "عم النبي ﷺ، كفل جعفرًا في صغره."
+    },
+    "biographyCitationIds": [
+      "cit-event-ali-custody-ibn-hisham"
+    ],
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham"
+    ]
   }
 ]

@@ -574,5 +574,240 @@
       "cit-event-khadija-marriage-ibn-hisham",
       "cit-event-khadija-marriage-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-children-khadija-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-children-khadija",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq",
+      "cit-event-children-khadija-ibn-hisham",
+      "cit-event-children-khadija-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-children-khadija-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-children-khadija",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq",
+      "cit-event-children-khadija-ibn-hisham",
+      "cit-event-children-khadija-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-children-khadija-al-qasim-ibn-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-children-khadija",
+    "personId": "al-qasim-ibn-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq",
+      "cit-event-children-khadija-ibn-hisham",
+      "cit-event-children-khadija-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-children-khadija-zaynab-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-children-khadija",
+    "personId": "zaynab-bint-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq",
+      "cit-event-children-khadija-ibn-hisham",
+      "cit-event-children-khadija-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-children-khadija-ruqayya-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-children-khadija",
+    "personId": "ruqayya-bint-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq",
+      "cit-event-children-khadija-ibn-hisham",
+      "cit-event-children-khadija-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-children-khadija-umm-kulthum-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-children-khadija",
+    "personId": "umm-kulthum-bint-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq",
+      "cit-event-children-khadija-ibn-hisham",
+      "cit-event-children-khadija-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-children-khadija-fatima-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-children-khadija",
+    "personId": "fatima-bint-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq",
+      "cit-event-children-khadija-ibn-hisham",
+      "cit-event-children-khadija-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-zayd-adoption-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-zayd-adoption",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-zayd-adoption-raheeq",
+      "cit-event-zayd-adoption-ibn-hisham",
+      "cit-event-zayd-adoption-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-zayd-adoption-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-zayd-adoption",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-zayd-adoption-raheeq",
+      "cit-event-zayd-adoption-ibn-hisham",
+      "cit-event-zayd-adoption-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-zayd-adoption-zayd-ibn-haritha",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-zayd-adoption",
+    "personId": "zayd-ibn-haritha",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-zayd-adoption-raheeq",
+      "cit-event-zayd-adoption-ibn-hisham",
+      "cit-event-zayd-adoption-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-ali-custody-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ali-custody",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham",
+      "cit-event-ali-custody-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-ali-custody-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ali-custody",
+    "personId": "ali-ibn-abi-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham",
+      "cit-event-ali-custody-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-ali-custody-abu-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ali-custody",
+    "personId": "abu-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham",
+      "cit-event-ali-custody-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-ali-custody-al-abbas-ibn-abd-al-muttalib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ali-custody",
+    "personId": "al-abbas-ibn-abd-al-muttalib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham",
+      "cit-event-ali-custody-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-ali-custody-jafar-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ali-custody",
+    "personId": "jafar-ibn-abi-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham",
+      "cit-event-ali-custody-ibn-kathir"
+    ]
   }
 ]

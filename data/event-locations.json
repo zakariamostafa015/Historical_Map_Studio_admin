@@ -338,5 +338,55 @@
       "cit-event-khadija-marriage-ibn-hisham",
       "cit-event-khadija-marriage-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-children-khadija-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-children-khadija",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq",
+      "cit-event-children-khadija-ibn-hisham",
+      "cit-event-children-khadija-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-zayd-adoption-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-zayd-adoption",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-zayd-adoption-raheeq",
+      "cit-event-zayd-adoption-ibn-hisham",
+      "cit-event-zayd-adoption-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-ali-custody-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ali-custody",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham",
+      "cit-event-ali-custody-ibn-kathir"
+    ]
   }
 ]
