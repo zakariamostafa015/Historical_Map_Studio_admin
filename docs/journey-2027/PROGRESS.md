@@ -57,5 +57,5 @@
 - [x] EA-2 wizard + citation picker + edit existing + status + warnings
 - [x] EA-3 proposals review/import into advanced admin
 - [x] EA-4 editable journey waypoints
-- [ ] EA-5 media library, alt names, unified search, place icons
+- [x] EA-5 media library, alt names, unified search, place icons
 - [ ] Live test /admin + visitor after final push

@@ -21,6 +21,10 @@ type MarkerInstance = InstanceType<MapLibreModule["Marker"]>;
 const PLACE_GLYPH: Record<string, string> = {
   city: "⬢", settlement: "●", battlefield: "✦", mountain: "▲", cave: "◐", landmark: "◆", region: "◯",
 };
+/** Admin-chosen distinct place icons (Makkah/Madinah stand out). */
+const PLACE_ICON_GLYPH: Record<string, string> = {
+  kaaba: "۞", mosque: "☾", mountain: "▲", cave: "◐", battle: "✦", star: "★", well: "◎",
+};
 
 
 /** Historical name plate exactly as the approved prototype: a coloured
@@ -320,6 +324,13 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
       entry.el.style.display = placeVisibleAtZoom(place.kind, z) ? "" : "none";
       const label = entry.el.querySelector<HTMLElement>(".jv-place-label");
       if (label) label.style.display = placeLabelAtZoom(place.kind, z, place.eventCount) ? "" : "none";
+      const dot = entry.el.querySelector<HTMLElement>(".jv-place-dot");
+      if (dot && place.icon && place.icon !== "none") {
+        const size = Math.round(Math.min(34, Math.max(22, 16 + z * 2.2)));
+        dot.style.inlineSize = `${size}px`;
+        dot.style.blockSize = `${size}px`;
+        dot.style.fontSize = `${Math.round(size * 0.55)}px`;
+      }
     }
   }, []);
 
@@ -361,9 +372,9 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
         if (!place.coord) continue;
         const el = document.createElement("button");
         el.type = "button";
-        el.className = "jv-place";
+        el.className = place.icon && place.icon !== "none" ? "jv-place has-icon" : "jv-place";
         el.setAttribute("aria-label", `أحداث ${place.name}`);
-        el.innerHTML = `<span class="jv-place-dot" aria-hidden="true">${PLACE_GLYPH[place.kind] ?? "●"}</span><span class="jv-place-label"></span>`;
+        el.innerHTML = `<span class="jv-place-dot" aria-hidden="true">${PLACE_ICON_GLYPH[place.icon] ?? PLACE_GLYPH[place.kind] ?? "●"}</span><span class="jv-place-label"></span>`;
         el.querySelector(".jv-place-label")!.textContent = place.name;
         el.addEventListener("click", () => setPlaceSheetId(place.id));
         const marker = new maplibre.Marker({ element: el }).setLngLat(place.coord).addTo(map);
@@ -623,6 +634,9 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
         <section className="jv-sheet" aria-label={`أحداث ${placeSheet.name}`}>
           <button type="button" className="jv-sheet-close" onClick={() => setPlaceSheetId(null)} aria-label="إغلاق">✕</button>
           <h2>{placeSheet.name}</h2>
+          {placeSheet.alternativeNames.length > 0 && (
+            <p className="jv-sheet-notes">يُعرف أيضًا بـ: {placeSheet.alternativeNames.join("، ")}</p>
+          )}
           {placeSheet.notes && <p className="jv-sheet-notes">{placeSheet.notes}</p>}
           <ol className="jv-place-events">
             {eventsAtPlace(data, placeSheet.id).map((event) => (

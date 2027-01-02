@@ -28,3 +28,4 @@
 - 2027-01-02 EA-2: wizard categories, citation picker, edit existing, status badges, warnings, unified search, journey/media tabs.
 - 2027-01-02 EA-3: proposals send-for-review + advanced import as in-review draft patch; 162 tests.
 - 2027-01-02 EA-4: editable journey waypoints; visitor footprints/medallion follow them.
+- 2027-01-02 EA-5: media library, alternative names, unified search, zoom-aware place icons (Makkah/Madinah).

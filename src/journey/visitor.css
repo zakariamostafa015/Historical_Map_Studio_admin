@@ -447,3 +447,8 @@
 .jv-card-image img { max-block-size: 3.8rem; }
 .jv-card-people { padding-block-end: 0.15rem; }
 @media (min-width: 760px) { .jv-card-body { max-block-size: 52dvh; } }
+
+.jv-place.has-icon .jv-place-dot {
+  background: #0e7a5f; color: #fff8ec; border-color: #fff8ec;
+  box-shadow: 0 2px 10px rgba(14, 122, 95, 0.55);
+}
