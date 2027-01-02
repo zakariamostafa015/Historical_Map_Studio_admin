@@ -1646,5 +1646,197 @@
       "kind": "section",
       "value": "الأذان"
     }
+  },
+  {
+    "id": "cit-event-qibla-fasting-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "تحويل القبلة وفرض صيام رمضان وزكاة الفطر"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تحويل القبلة وفرض الصيام"
+    }
+  },
+  {
+    "id": "cit-event-qibla-fasting-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "تحويل القبلة وفرض صيام رمضان وزكاة الفطر"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تحويل القبلة وفرض رمضان"
+    }
+  },
+  {
+    "id": "cit-event-qibla-fasting-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "تحويل القبلة وفرض صيام رمضان وزكاة الفطر"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تحويل القبلة"
+    }
+  },
+  {
+    "id": "cit-event-nakhla-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "سرية عبد الله بن جحش إلى نخلة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "سرية عبد الله بن جحش"
+    }
+  },
+  {
+    "id": "cit-event-nakhla-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "سرية عبد الله بن جحش إلى نخلة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "سرية نخلة"
+    }
+  },
+  {
+    "id": "cit-event-nakhla-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "سرية عبد الله بن جحش إلى نخلة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "سرية نخلة"
+    }
+  },
+  {
+    "id": "cit-event-badr-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة بدر الكبرى"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بدر الكبرى"
+    }
+  },
+  {
+    "id": "cit-event-badr-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "غزوة بدر الكبرى"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بدر الكبرى"
+    }
+  },
+  {
+    "id": "cit-event-badr-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "غزوة بدر الكبرى"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بدر"
+    }
+  },
+  {
+    "id": "cit-event-qaynuqa-ali-fatima-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة بني قينقاع وزواج علي بفاطمة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بني قينقاع"
+    }
+  },
+  {
+    "id": "cit-event-qaynuqa-ali-fatima-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "غزوة بني قينقاع وزواج علي بفاطمة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بني قينقاع وزواج علي فاطمة"
+    }
+  },
+  {
+    "id": "cit-event-qaynuqa-ali-fatima-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "غزوة بني قينقاع وزواج علي بفاطمة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بني قينقاع"
+    }
   }
 ]

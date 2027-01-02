@@ -856,5 +856,71 @@
     "citationIds": [
       "cit-event-hijra-raheeq"
     ]
+  },
+  {
+    "id": "abu-jahl",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أبو جهل بن هشام"
+    },
+    "color": "#b3541e",
+    "aliases": [],
+    "biography": {
+      "ar": "عمرو بن هشام المخزومي، فرعون هذه الأمة وقتل يوم بدر."
+    },
+    "biographyCitationIds": [
+      "cit-event-badr-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-badr-raheeq"
+    ]
+  },
+  {
+    "id": "abdullah-ibn-ubayy",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عبد الله بن أبي بن سلول"
+    },
+    "color": "#b3541e",
+    "aliases": [],
+    "biography": {
+      "ar": "رأس المنافقين بالمدينة."
+    },
+    "biographyCitationIds": [
+      "cit-event-qaynuqa-ali-fatima-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-qaynuqa-ali-fatima-raheeq"
+    ]
+  },
+  {
+    "id": "abdullah-ibn-jahsh",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عبد الله بن جحش"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "قائد سرية نخلة، استشهد يوم أحد."
+    },
+    "biographyCitationIds": [
+      "cit-event-nakhla-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-nakhla-raheeq"
+    ]
   }
 ]

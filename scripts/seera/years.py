@@ -419,6 +419,7 @@ YEARS += [
 {"label": "2AH", "characters": [
   ("abu-jahl", "أبو جهل بن هشام", "عمرو بن هشام المخزومي، فرعون هذه الأمة وقتل يوم بدر.", OR),
   ("abdullah-ibn-ubayy", "عبد الله بن أبي بن سلول", "رأس المنافقين بالمدينة.", OR),
+  ("abdullah-ibn-jahsh", "عبد الله بن جحش", "قائد سرية نخلة، استشهد يوم أحد.", GR),
   ("fatima-bint-muhammad", "فاطمة بنت محمد ﷺ", "ابنة النبي ﷺ من خديجة، زوج علي وأم الحسن والحسين.", PK),
  ], "places": [
   ("place-badr", "بدر", "battlefield", [38.791, 23.733], "ماء بين مكة والمدينة وقعت عنده غزوة بدر الكبرى."),
@@ -433,9 +434,9 @@ YEARS += [
    "sources": [(R, "تحويل القبلة وفرض الصيام"), (H, "تحويل القبلة وفرض رمضان"), (K, "تحويل القبلة")]},
   {"id": "event-nakhla", "title": "سرية عبد الله بن جحش إلى نخلة", "year": 2, "month": 7, "calendar": "hijri", "category": "expedition",
    "summary": "بعث النبي ﷺ عبد الله بن جحش في سرية ترصد عير قريش عند نخلة، فقتلوا عمرو بن الحضرمي في آخر رجب فعظم ذلك على النبي ﷺ حتى نزلت آية القتال في الشهر الحرام. النبي ﷺ لم يخرج معهم.",
-   "participants": ["prophet-muhammad"],
+   "participants": ["prophet-muhammad", "abdullah-ibn-jahsh"],
    "places": [("place-yathrib", "origin"), ("place-nakhla", "destination")],
-   "travelers": [],
+   "travelers": ["abdullah-ibn-jahsh"],
    "verses": [("سورة البقرة: 217", "يَسْأَلُونَكَ عَنِ الشَّهْرِ الْحَرَامِ قِتَالٍ فِيهِ ۖ قُلْ قِتَالٌ فِيهِ كَبِيرٌ")],
    "sources": [(R, "سرية عبد الله بن جحش"), (H, "سرية نخلة"), (K, "سرية نخلة")]},
   {"id": "event-badr", "title": "غزوة بدر الكبرى", "year": 2, "month": 9, "calendar": "hijri", "approx": False, "category": "battle",

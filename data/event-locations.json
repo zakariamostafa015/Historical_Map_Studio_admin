@@ -932,5 +932,124 @@
       "cit-event-adhan-aisha-marriage-ibn-hisham",
       "cit-event-adhan-aisha-marriage-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-qibla-fasting-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-qibla-fasting",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-qibla-fasting-raheeq",
+      "cit-event-qibla-fasting-ibn-hisham",
+      "cit-event-qibla-fasting-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-qibla-fasting-place-kaaba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-qibla-fasting",
+    "locationId": "place-kaaba",
+    "role": "context",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-qibla-fasting-raheeq",
+      "cit-event-qibla-fasting-ibn-hisham",
+      "cit-event-qibla-fasting-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-nakhla-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-nakhla",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-nakhla-raheeq",
+      "cit-event-nakhla-ibn-hisham",
+      "cit-event-nakhla-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-nakhla-place-nakhla",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-nakhla",
+    "locationId": "place-nakhla",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-nakhla-raheeq",
+      "cit-event-nakhla-ibn-hisham",
+      "cit-event-nakhla-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-badr-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-badr",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-badr-raheeq",
+      "cit-event-badr-ibn-hisham",
+      "cit-event-badr-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-badr-place-badr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-badr",
+    "locationId": "place-badr",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-badr-raheeq",
+      "cit-event-badr-ibn-hisham",
+      "cit-event-badr-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-qaynuqa-ali-fatima-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-qaynuqa-ali-fatima",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-qaynuqa-ali-fatima-raheeq",
+      "cit-event-qaynuqa-ali-fatima-ibn-hisham",
+      "cit-event-qaynuqa-ali-fatima-ibn-kathir"
+    ]
   }
 ]

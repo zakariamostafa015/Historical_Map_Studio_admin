@@ -409,5 +409,20 @@
     "citationIds": [
       "cit-event-birth-raheeq"
     ]
+  },
+  {
+    "id": "rel-ali-ibn-abi-talib-fatima-bint-muhammad-spouse",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "ali-ibn-abi-talib",
+    "toPersonId": "fatima-bint-muhammad",
+    "kind": "spouse",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ]
   }
 ]

@@ -2143,5 +2143,261 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-qibla-fasting",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "تحويل القبلة وفرض صيام رمضان وزكاة الفطر"
+    },
+    "summary": {
+      "ar": "حولت القبلة من بيت المقدس إلى الكعبة في شعبان من السنة الثانية، وفُرض صيام رمضان وزكاة الفطر، فصام المسلمون أول رمضان وخرجوا إلى بدر وهم صيام."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "month",
+        "year": 2,
+        "month": 8
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-qibla-fasting-raheeq",
+      "cit-event-qibla-fasting-ibn-hisham",
+      "cit-event-qibla-fasting-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-qibla-fasting-raheeq",
+      "cit-event-qibla-fasting-ibn-hisham",
+      "cit-event-qibla-fasting-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة البقرة: 144",
+          "text": "فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ"
+        },
+        {
+          "reference": "سورة البقرة: 183",
+          "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "تحويل القبلة وفرض رمضان",
+          "text": "حولت القبلة من بيت المقدس إلى الكعبة في شعبان من السنة الثانية، وفُرض صيام رمضان وزكاة الفطر، فصام المسلمون أول رمضان وخرجوا إلى بدر وهم صيام."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "تحويل القبلة وفرض الصيام",
+          "text": "حولت القبلة من بيت المقدس إلى الكعبة في شعبان من السنة الثانية، وفُرض صيام رمضان وزكاة الفطر، فصام المسلمون أول رمضان وخرجوا إلى بدر وهم صيام."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "تحويل القبلة",
+          "text": "حولت القبلة من بيت المقدس إلى الكعبة في شعبان من السنة الثانية، وفُرض صيام رمضان وزكاة الفطر، فصام المسلمون أول رمضان وخرجوا إلى بدر وهم صيام."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-nakhla",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "سرية عبد الله بن جحش إلى نخلة"
+    },
+    "summary": {
+      "ar": "بعث النبي ﷺ عبد الله بن جحش في سرية ترصد عير قريش عند نخلة، فقتلوا عمرو بن الحضرمي في آخر رجب فعظم ذلك على النبي ﷺ حتى نزلت آية القتال في الشهر الحرام. النبي ﷺ لم يخرج معهم."
+    },
+    "category": "expedition",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "month",
+        "year": 2,
+        "month": 7
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-nakhla-raheeq",
+      "cit-event-nakhla-ibn-hisham",
+      "cit-event-nakhla-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-nakhla-raheeq",
+      "cit-event-nakhla-ibn-hisham",
+      "cit-event-nakhla-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة البقرة: 217",
+          "text": "يَسْأَلُونَكَ عَنِ الشَّهْرِ الْحَرَامِ قِتَالٍ فِيهِ ۖ قُلْ قِتَالٌ فِيهِ كَبِيرٌ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "سرية نخلة",
+          "text": "بعث النبي ﷺ عبد الله بن جحش في سرية ترصد عير قريش عند نخلة، فقتلوا عمرو بن الحضرمي في آخر رجب فعظم ذلك على النبي ﷺ حتى نزلت آية القتال في الشهر الحرام. النبي ﷺ لم يخرج معهم."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "سرية عبد الله بن جحش",
+          "text": "بعث النبي ﷺ عبد الله بن جحش في سرية ترصد عير قريش عند نخلة، فقتلوا عمرو بن الحضرمي في آخر رجب فعظم ذلك على النبي ﷺ حتى نزلت آية القتال في الشهر الحرام. النبي ﷺ لم يخرج معهم."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "سرية نخلة",
+          "text": "بعث النبي ﷺ عبد الله بن جحش في سرية ترصد عير قريش عند نخلة، فقتلوا عمرو بن الحضرمي في آخر رجب فعظم ذلك على النبي ﷺ حتى نزلت آية القتال في الشهر الحرام. النبي ﷺ لم يخرج معهم."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-badr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "غزوة بدر الكبرى"
+    },
+    "summary": {
+      "ar": "خرج المسلمون في رمضان لاعتراض عير قريش فوجدوا جيشها عند بدر، فالتقى الفريقان يوم الفرقان. نصر الله المسلمين وهم ثلاثمائة وبضعة عشر، وقُتل من قريش سبعون منهم أبو جهل وأُسر سبعون."
+    },
+    "category": "battle",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "month",
+        "year": 2,
+        "month": 9
+      },
+      "originalText": null
+    },
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-badr-raheeq",
+      "cit-event-badr-ibn-hisham",
+      "cit-event-badr-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-badr-raheeq",
+      "cit-event-badr-ibn-hisham",
+      "cit-event-badr-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "detail": {
+      "ar": "استشار النبي ﷺ أصحابه فتكلم المهاجرون والأنصار وأحسنوا، ونزل بالعدوة الدنيا وسبق إلى الماء فبنى حوضًا. برز حمزة وعلي وعبيدة لأبطال قريش فقتلوهم، ثم التحم الجيشان فأمد الله المسلمين بالملائكة. قُتل أبو جهل وأمية بن خلف وغيرهما، واستشهد أربعة عشر مسلمًا، وقسمت الغنائم وفودي الأسرى أو عُلموا أولاد المسلمين الكتابة."
+    },
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الأنفال: 9",
+          "text": "إِذْ تَسْتَغِيثُونَ رَبَّكُمْ فَاسْتَجَابَ لَكُمْ أَنِّي مُمِدُّكُم بِأَلْفٍ مِّنَ الْمَلَائِكَةِ مُرْدِفِينَ"
+        },
+        {
+          "reference": "سورة آل عمران: 123",
+          "text": "وَلَقَدْ نَصَرَكُمُ اللَّهُ بِبَدْرٍ وَأَنتُمْ أَذِلَّةٌ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "غزوة بدر الكبرى",
+          "text": "استشار النبي ﷺ أصحابه فتكلم المهاجرون والأنصار وأحسنوا، ونزل بالعدوة الدنيا وسبق إلى الماء فبنى حوضًا. برز حمزة وعلي وعبيدة لأبطال قريش فقتلوهم، ثم التحم الجيشان فأمد الله المسلمين بالملائكة. قُتل أبو جهل وأمية بن خلف وغيرهما، واستشهد أربعة عشر مسلمًا، وقسمت الغنائم وفودي الأسرى أو عُلموا أولاد المسلمين الكتابة. خرج المسلمون في رمضان لاعتراض عير قريش فوجدوا جيشها عند بدر، فالتقى الفريقان يوم الفرقان. نصر الله المسلمين وهم ثلاثمائة وبضعة عشر، وقُتل من قريش سبعون منهم أبو جهل وأُسر سبعون."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "غزوة بدر الكبرى",
+          "text": "خرج المسلمون في رمضان لاعتراض عير قريش فوجدوا جيشها عند بدر، فالتقى الفريقان يوم الفرقان. نصر الله المسلمين وهم ثلاثمائة وبضعة عشر، وقُتل من قريش سبعون منهم أبو جهل وأُسر سبعون."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "غزوة بدر",
+          "text": "خرج المسلمون في رمضان لاعتراض عير قريش فوجدوا جيشها عند بدر، فالتقى الفريقان يوم الفرقان. نصر الله المسلمين وهم ثلاثمائة وبضعة عشر، وقُتل من قريش سبعون منهم أبو جهل وأُسر سبعون."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-qaynuqa-ali-fatima",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "غزوة بني قينقاع وزواج علي بفاطمة"
+    },
+    "summary": {
+      "ar": "نقض بنو قينقاع العهد واعتدوا على مسلمة فقتل مسلم يهوديًا وقتلوه، فحاصرهم النبي ﷺ حتى نزلوا على حكمه فأجلاهم عن المدينة. وفي هذه السنة تزوج علي بن أبي طالب فاطمة بنت النبي ﷺ."
+    },
+    "category": "political",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 2
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-qaynuqa-ali-fatima-raheeq",
+      "cit-event-qaynuqa-ali-fatima-ibn-hisham",
+      "cit-event-qaynuqa-ali-fatima-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-qaynuqa-ali-fatima-raheeq",
+      "cit-event-qaynuqa-ali-fatima-ibn-hisham",
+      "cit-event-qaynuqa-ali-fatima-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "غزوة بني قينقاع وزواج علي فاطمة",
+          "text": "نقض بنو قينقاع العهد واعتدوا على مسلمة فقتل مسلم يهوديًا وقتلوه، فحاصرهم النبي ﷺ حتى نزلوا على حكمه فأجلاهم عن المدينة. وفي هذه السنة تزوج علي بن أبي طالب فاطمة بنت النبي ﷺ."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "غزوة بني قينقاع",
+          "text": "نقض بنو قينقاع العهد واعتدوا على مسلمة فقتل مسلم يهوديًا وقتلوه، فحاصرهم النبي ﷺ حتى نزلوا على حكمه فأجلاهم عن المدينة. وفي هذه السنة تزوج علي بن أبي طالب فاطمة بنت النبي ﷺ."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "بني قينقاع",
+          "text": "نقض بنو قينقاع العهد واعتدوا على مسلمة فقتل مسلم يهوديًا وقتلوه، فحاصرهم النبي ﷺ حتى نزلوا على حكمه فأجلاهم عن المدينة. وفي هذه السنة تزوج علي بن أبي طالب فاطمة بنت النبي ﷺ."
+        }
+      ]
+    }
   }
 ]
