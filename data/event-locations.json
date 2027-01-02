@@ -1442,5 +1442,124 @@
       "cit-event-abyssinia-return-ibn-hisham",
       "cit-event-abyssinia-return-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-mutah-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mutah",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-mutah-raheeq",
+      "cit-event-mutah-ibn-hisham",
+      "cit-event-mutah-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-mutah-place-mutah",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mutah",
+    "locationId": "place-mutah",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-mutah-raheeq",
+      "cit-event-mutah-ibn-hisham",
+      "cit-event-mutah-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-conquest-mecca-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-conquest-mecca",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-conquest-mecca-raheeq",
+      "cit-event-conquest-mecca-ibn-hisham",
+      "cit-event-conquest-mecca-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-conquest-mecca-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-conquest-mecca",
+    "locationId": "place-mecca",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-conquest-mecca-raheeq",
+      "cit-event-conquest-mecca-ibn-hisham",
+      "cit-event-conquest-mecca-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-conquest-mecca-place-kaaba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-conquest-mecca",
+    "locationId": "place-kaaba",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-conquest-mecca-raheeq",
+      "cit-event-conquest-mecca-ibn-hisham",
+      "cit-event-conquest-mecca-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hunayn-taif-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hunayn-taif",
+    "locationId": "place-mecca",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hunayn-taif-raheeq",
+      "cit-event-hunayn-taif-ibn-hisham",
+      "cit-event-hunayn-taif-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hunayn-taif-place-taif",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hunayn-taif",
+    "locationId": "place-taif",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hunayn-taif-raheeq",
+      "cit-event-hunayn-taif-ibn-hisham",
+      "cit-event-hunayn-taif-ibn-kathir"
+    ]
   }
 ]

@@ -1274,5 +1274,49 @@
     "citationIds": [
       "cit-event-umrat-al-qada-raheeq"
     ]
+  },
+  {
+    "id": "abdullah-ibn-rawaha",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عبد الله بن رواحة"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "شاعر النبي ﷺ وأحد قادة مؤتة الثلاثة الشهداء."
+    },
+    "biographyCitationIds": [
+      "cit-event-umrat-al-qada-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-umrat-al-qada-raheeq"
+    ]
+  },
+  {
+    "id": "hassan-ibn-thabit",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "حسان بن ثابت"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "شاعر النبي ﷺ، دافع عن الإسلام بشعره."
+    },
+    "biographyCitationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ]
   }
 ]
