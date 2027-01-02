@@ -2702,5 +2702,259 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-muraysi-ifk",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "غزوة بني المصطلق وحادثة الإفك"
+    },
+    "summary": {
+      "ar": "غزا النبي ﷺ بني المصطلق عند المريسيع فانتصر وأسرهم ثم تزوج جويرية بنت الحارث فأعتق المسلمون قومها. وفي العودة وقعت حادثة الإفك في عائشة فبرأها الله بآيات من سورة النور."
+    },
+    "category": "battle",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "month",
+        "year": 5,
+        "month": 8
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-muraysi-ifk-raheeq",
+      "cit-event-muraysi-ifk-ibn-hisham",
+      "cit-event-muraysi-ifk-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-muraysi-ifk-raheeq",
+      "cit-event-muraysi-ifk-ibn-hisham",
+      "cit-event-muraysi-ifk-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة النور: 11",
+          "text": "إِنَّ الَّذِينَ جَاءُوا بِالْإِفْكِ عُصْبَةٌ مِّنكُمْ ۖ لَا تَحْسَبُوهُ شَرًّا لَّكُم ۖ بَلْ هُوَ خَيْرٌ لَّكُمْ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "غزوة بني المصطلق وحديث الإفك",
+          "text": "غزا النبي ﷺ بني المصطلق عند المريسيع فانتصر وأسرهم ثم تزوج جويرية بنت الحارث فأعتق المسلمون قومها. وفي العودة وقعت حادثة الإفك في عائشة فبرأها الله بآيات من سورة النور."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "غزوة بني المصطلق وحادثة الإفك",
+          "text": "غزا النبي ﷺ بني المصطلق عند المريسيع فانتصر وأسرهم ثم تزوج جويرية بنت الحارث فأعتق المسلمون قومها. وفي العودة وقعت حادثة الإفك في عائشة فبرأها الله بآيات من سورة النور."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "بني المصطلق والإفك",
+          "text": "غزا النبي ﷺ بني المصطلق عند المريسيع فانتصر وأسرهم ثم تزوج جويرية بنت الحارث فأعتق المسلمون قومها. وفي العودة وقعت حادثة الإفك في عائشة فبرأها الله بآيات من سورة النور."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-trench",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "غزوة الخندق (الأحزاب)"
+    },
+    "summary": {
+      "ar": "تحزبت قريش وغطفان ويهود بني النضير لاستئصال المسلمين، فحفر المسلمون خندقًا شمال المدينة بإشارة سلمان الفارسي، وحاصرهم الأحزاب نحو شهر في برد وجوع حتى أرسل الله الريح وفرق جمعهم."
+    },
+    "category": "battle",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "month",
+        "year": 5,
+        "month": 10
+      },
+      "originalText": null
+    },
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-trench-raheeq",
+      "cit-event-trench-ibn-hisham",
+      "cit-event-trench-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-trench-raheeq",
+      "cit-event-trench-ibn-hisham",
+      "cit-event-trench-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "detail": {
+      "ar": "شارك النبي ﷺ في حفر الخندق وحمل التراب وربط الحجر على بطنه من الجوع. نقض بنو قريظة العهد من داخل المدينة فاشتد الخطب، وقتل علي بن أبي طالب عمرو بن ود العامري حين اقتحم الخندق. فرق نعيم بن مسعود بين الأحزاب وبني قريظة، وأرسل الله ريحًا قلبت قدورهم وخيامهم فرحلوا ليلًا."
+    },
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الأحزاب: 9",
+          "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ إِذْ جَاءَتْكُمْ جُنُودٌ فَأَرْسَلْنَا عَلَيْهِمْ رِيحًا وَجُنُودًا لَّمْ تَرَوْهَا"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "غزوة الخندق",
+          "text": "شارك النبي ﷺ في حفر الخندق وحمل التراب وربط الحجر على بطنه من الجوع. نقض بنو قريظة العهد من داخل المدينة فاشتد الخطب، وقتل علي بن أبي طالب عمرو بن ود العامري حين اقتحم الخندق. فرق نعيم بن مسعود بين الأحزاب وبني قريظة، وأرسل الله ريحًا قلبت قدورهم وخيامهم فرحلوا ليلًا. تحزبت قريش وغطفان ويهود بني النضير لاستئصال المسلمين، فحفر المسلمون خندقًا شمال المدينة بإشارة سلمان الفارسي، وحاصرهم الأحزاب نحو شهر في برد وجوع حتى أرسل الله الريح وفرق جمعهم."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "غزوة الأحزاب",
+          "text": "تحزبت قريش وغطفان ويهود بني النضير لاستئصال المسلمين، فحفر المسلمون خندقًا شمال المدينة بإشارة سلمان الفارسي، وحاصرهم الأحزاب نحو شهر في برد وجوع حتى أرسل الله الريح وفرق جمعهم."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "غزوة الخندق",
+          "text": "تحزبت قريش وغطفان ويهود بني النضير لاستئصال المسلمين، فحفر المسلمون خندقًا شمال المدينة بإشارة سلمان الفارسي، وحاصرهم الأحزاب نحو شهر في برد وجوع حتى أرسل الله الريح وفرق جمعهم."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-banu-qurayza",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "غزوة بني قريظة وحكم سعد بن معاذ"
+    },
+    "summary": {
+      "ar": "بعد رحيل الأحزاب حاصر النبي ﷺ بني قريظة لنقضهم العهد، فنزلوا على حكم سعد بن معاذ فحكم بقتل المقاتلة وسبي الذرية، ثم مات سعد من جرحه في الخندق."
+    },
+    "category": "battle",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "month",
+        "year": 5,
+        "month": 11
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-banu-qurayza-raheeq",
+      "cit-event-banu-qurayza-ibn-hisham",
+      "cit-event-banu-qurayza-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-banu-qurayza-raheeq",
+      "cit-event-banu-qurayza-ibn-hisham",
+      "cit-event-banu-qurayza-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الأحزاب: 26",
+          "text": "وَأَنزَلَ الَّذِينَ ظَاهَرُوهُم مِّنْ أَهْلِ الْكِتَابِ مِن صَيَاصِيهِمْ وَقَذَفَ فِي قُلُوبِهِمُ الرُّعْبَ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "غزوة بني قريظة",
+          "text": "بعد رحيل الأحزاب حاصر النبي ﷺ بني قريظة لنقضهم العهد، فنزلوا على حكم سعد بن معاذ فحكم بقتل المقاتلة وسبي الذرية، ثم مات سعد من جرحه في الخندق."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "غزوة بني قريظة",
+          "text": "بعد رحيل الأحزاب حاصر النبي ﷺ بني قريظة لنقضهم العهد، فنزلوا على حكم سعد بن معاذ فحكم بقتل المقاتلة وسبي الذرية، ثم مات سعد من جرحه في الخندق."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "بني قريظة",
+          "text": "بعد رحيل الأحزاب حاصر النبي ﷺ بني قريظة لنقضهم العهد، فنزلوا على حكم سعد بن معاذ فحكم بقتل المقاتلة وسبي الذرية، ثم مات سعد من جرحه في الخندق."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-zaynab-jahsh",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "زواج النبي ﷺ زينب بنت جحش وإبطال التبني"
+    },
+    "summary": {
+      "ar": "تزوج النبي ﷺ زينب بنت جحش بعد طلاقها من زيد بن حارثة، فأبطل الله بذلك حكم التبني الذي كان يجعل المتبنى كالابن في تحريم زوجته، ونزلت آيات سورة الأحزاب."
+    },
+    "category": "marriage",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 5
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-zaynab-jahsh-raheeq",
+      "cit-event-zaynab-jahsh-ibn-hisham",
+      "cit-event-zaynab-jahsh-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-zaynab-jahsh-raheeq",
+      "cit-event-zaynab-jahsh-ibn-hisham",
+      "cit-event-zaynab-jahsh-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الأحزاب: 37",
+          "text": "فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا زَوَّجْنَاكَهَا لِكَيْ لَا يَكُونَ عَلَى الْمُؤْمِنِينَ حَرَجٌ فِي أَزْوَاجِ أَدْعِيَائِهِمْ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "زواج زينب وإبطال التبني",
+          "text": "تزوج النبي ﷺ زينب بنت جحش بعد طلاقها من زيد بن حارثة، فأبطل الله بذلك حكم التبني الذي كان يجعل المتبنى كالابن في تحريم زوجته، ونزلت آيات سورة الأحزاب."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "زواج زينب بنت جحش",
+          "text": "تزوج النبي ﷺ زينب بنت جحش بعد طلاقها من زيد بن حارثة، فأبطل الله بذلك حكم التبني الذي كان يجعل المتبنى كالابن في تحريم زوجته، ونزلت آيات سورة الأحزاب."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "زواج زينب",
+          "text": "تزوج النبي ﷺ زينب بنت جحش بعد طلاقها من زيد بن حارثة، فأبطل الله بذلك حكم التبني الذي كان يجعل المتبنى كالابن في تحريم زوجته، ونزلت آيات سورة الأحزاب."
+        }
+      ]
+    }
   }
 ]

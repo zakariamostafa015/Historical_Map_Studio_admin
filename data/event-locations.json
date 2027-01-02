@@ -1187,5 +1187,107 @@
       "cit-event-husayn-umm-salama-ibn-hisham",
       "cit-event-husayn-umm-salama-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-muraysi-ifk-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-muraysi-ifk",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-muraysi-ifk-raheeq",
+      "cit-event-muraysi-ifk-ibn-hisham",
+      "cit-event-muraysi-ifk-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-muraysi-ifk-place-muraysi",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-muraysi-ifk",
+    "locationId": "place-muraysi",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-muraysi-ifk-raheeq",
+      "cit-event-muraysi-ifk-ibn-hisham",
+      "cit-event-muraysi-ifk-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-trench-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-trench",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-trench-raheeq",
+      "cit-event-trench-ibn-hisham",
+      "cit-event-trench-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-trench-place-trench",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-trench",
+    "locationId": "place-trench",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-trench-raheeq",
+      "cit-event-trench-ibn-hisham",
+      "cit-event-trench-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-banu-qurayza-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-banu-qurayza",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-banu-qurayza-raheeq",
+      "cit-event-banu-qurayza-ibn-hisham",
+      "cit-event-banu-qurayza-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-zaynab-jahsh-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-zaynab-jahsh",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-zaynab-jahsh-raheeq",
+      "cit-event-zaynab-jahsh-ibn-hisham",
+      "cit-event-zaynab-jahsh-ibn-kathir"
+    ]
   }
 ]

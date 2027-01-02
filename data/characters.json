@@ -785,10 +785,10 @@
       "ar": "صحابي فارسي طلب الحق حتى أسلم، صاحب فكرة الخندق."
     },
     "biographyCitationIds": [
-      "cit-event-elephant-raheeq"
+      "cit-event-trench-raheeq"
     ],
     "citationIds": [
-      "cit-event-elephant-raheeq"
+      "cit-event-trench-raheeq"
     ]
   },
   {
@@ -1119,6 +1119,50 @@
     ],
     "citationIds": [
       "cit-event-raji-mauna-raheeq"
+    ]
+  },
+  {
+    "id": "zaynab-bint-jahsh",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "زينب بنت جحش"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "أم المؤمنين، زوج النبي ﷺ التي زوجها الله من فوق سبع سماوات."
+    },
+    "biographyCitationIds": [
+      "cit-event-zaynab-jahsh-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-zaynab-jahsh-raheeq"
+    ]
+  },
+  {
+    "id": "juwayriya-bint-al-harith",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "جويرية بنت الحارث"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "أم المؤمنين من بني المصطلق، كان زواجها سبب عتق قومها."
+    },
+    "biographyCitationIds": [
+      "cit-event-muraysi-ifk-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-muraysi-ifk-raheeq"
     ]
   }
 ]

@@ -2078,5 +2078,197 @@
       "kind": "section",
       "value": "أحداث السنة الرابعة"
     }
+  },
+  {
+    "id": "cit-event-muraysi-ifk-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة بني المصطلق وحادثة الإفك"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بني المصطلق وحادثة الإفك"
+    }
+  },
+  {
+    "id": "cit-event-muraysi-ifk-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "غزوة بني المصطلق وحادثة الإفك"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بني المصطلق وحديث الإفك"
+    }
+  },
+  {
+    "id": "cit-event-muraysi-ifk-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "غزوة بني المصطلق وحادثة الإفك"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بني المصطلق والإفك"
+    }
+  },
+  {
+    "id": "cit-event-trench-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة الخندق (الأحزاب)"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة الأحزاب"
+    }
+  },
+  {
+    "id": "cit-event-trench-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "غزوة الخندق (الأحزاب)"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة الخندق"
+    }
+  },
+  {
+    "id": "cit-event-trench-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "غزوة الخندق (الأحزاب)"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة الخندق"
+    }
+  },
+  {
+    "id": "cit-event-banu-qurayza-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة بني قريظة وحكم سعد بن معاذ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بني قريظة"
+    }
+  },
+  {
+    "id": "cit-event-banu-qurayza-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "غزوة بني قريظة وحكم سعد بن معاذ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بني قريظة"
+    }
+  },
+  {
+    "id": "cit-event-banu-qurayza-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "غزوة بني قريظة وحكم سعد بن معاذ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بني قريظة"
+    }
+  },
+  {
+    "id": "cit-event-zaynab-jahsh-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "زواج النبي ﷺ زينب بنت جحش وإبطال التبني"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواج زينب بنت جحش"
+    }
+  },
+  {
+    "id": "cit-event-zaynab-jahsh-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "زواج النبي ﷺ زينب بنت جحش وإبطال التبني"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواج زينب وإبطال التبني"
+    }
+  },
+  {
+    "id": "cit-event-zaynab-jahsh-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "زواج النبي ﷺ زينب بنت جحش وإبطال التبني"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواج زينب"
+    }
   }
 ]
