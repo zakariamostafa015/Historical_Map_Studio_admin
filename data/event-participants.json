@@ -1417,5 +1417,37 @@
       "cit-event-aqaba-1-ibn-hisham",
       "cit-event-aqaba-1-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-aqaba-2-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-aqaba-2",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-aqaba-2-raheeq",
+      "cit-event-aqaba-2-ibn-hisham",
+      "cit-event-aqaba-2-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-aqaba-2-al-abbas-ibn-abd-al-muttalib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-aqaba-2",
+    "personId": "al-abbas-ibn-abd-al-muttalib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-aqaba-2-raheeq",
+      "cit-event-aqaba-2-ibn-hisham",
+      "cit-event-aqaba-2-ibn-kathir"
+    ]
   }
 ]

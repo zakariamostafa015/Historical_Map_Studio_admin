@@ -1454,5 +1454,53 @@
       "kind": "section",
       "value": "بيعة العقبة الأولى"
     }
+  },
+  {
+    "id": "cit-event-aqaba-2-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "بيعة العقبة الثانية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بيعة العقبة الثانية"
+    }
+  },
+  {
+    "id": "cit-event-aqaba-2-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "بيعة العقبة الثانية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بيعة العقبة الثانية"
+    }
+  },
+  {
+    "id": "cit-event-aqaba-2-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "بيعة العقبة الثانية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بيعة العقبة الثانية"
+    }
   }
 ]
