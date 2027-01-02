@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import Link from "next/link";
 import {
   categoryMeta, CATEGORY_META, characterColor, dateKeyAndLabel, dragBendPoint,
-  journeyForEvent, pathMidpoint, PLACE_ICONS, splitPathAt, statusLabel,
+  eventsAtPlace, journeyForEvent, pathMidpoint, PLACE_ICONS, splitPathAt, statusLabel,
   type Coord, type JourneyBorder, type JourneyData,
 } from "./model";
 import { adminStyle, type AdminMapMode } from "./map-style";
@@ -170,6 +170,12 @@ const PLACE_KINDS: Record<string, string> = {
   city: "مدينة", settlement: "بلدة", battlefield: "ميدان معركة", mountain: "جبل",
   cave: "غار", landmark: "معلم", region: "إقليم",
 };
+const PLACE_GLYPH: Record<string, string> = {
+  city: "⬢", settlement: "●", battlefield: "✦", mountain: "▲", cave: "◐", landmark: "◆", region: "◯",
+};
+const PLACE_ICON_GLYPH: Record<string, string> = {
+  kaaba: "۞", mosque: "☾", mountain: "▲", cave: "◐", battle: "✦", star: "★", well: "◎",
+};
 const COLOR_SWATCHES = ["#0e7a5f", "#e85d4a", "#147d9e", "#7a4fa3", "#c2457a", "#2e7d32", "#b3541e", "#38618c"];
 
 let proposalCounter = 0;
@@ -223,6 +229,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const [searchText, setSearchText] = useState("");
   const [searchResults, setSearchResults] = useState<{ name: string; coord: Coord }[]>([]);
   const [searchState, setSearchState] = useState("");
+  const [placeCardOpen, setPlaceCardOpen] = useState(false);
 
   // Event form
   const [eventTitle, setEventTitle] = useState("");
@@ -495,6 +502,37 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     return () => { cancelled = true; };
   }, [waypoints, journey, pushWaypointHistory, tab]);
 
+  // Selected place on the map: icon + name label; tap opens its card.
+  const placeMarkerRef = useRef<{ remove: () => void } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const maplibre = await import("maplibre-gl");
+      if (cancelled || !mapRef.current) return;
+      placeMarkerRef.current?.remove();
+      placeMarkerRef.current = null;
+      if (tab !== "place" || !placeCoord) return;
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "ja-place-marker";
+      const glyph = document.createElement("span");
+      glyph.className = "ja-place-glyph";
+      glyph.textContent = PLACE_ICON_GLYPH[placeIcon] ?? PLACE_GLYPH[placeKind] ?? "●";
+      const label = document.createElement("span");
+      label.className = "ja-place-label";
+      label.textContent = placeName.trim() || "مكان جديد";
+      el.append(glyph, label);
+      el.setAttribute("aria-label", `${label.textContent} — دوس لعرض أهم أحداثه`);
+      el.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setPlaceCardOpen((open) => !open);
+      });
+      placeMarkerRef.current = new maplibre.Marker({ element: el, anchor: "bottom" })
+        .setLngLat(placeCoord).addTo(mapRef.current);
+    })();
+    return () => { cancelled = true; };
+  }, [tab, placeCoord, placeName, placeKind, placeIcon]);
+
   const searchPlace = async () => {
     if (!searchText.trim()) return;
     setSearchState("جارٍ البحث…");
@@ -546,7 +584,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     setPlaceName(existing.name); setPlaceKind(existing.kind); setPlaceCoord(existing.coord);
     setPlaceNotes(existing.notes); setPlaceCitations(existing.citationIds);
     setPlaceAltNames(existing.alternativeNames.join("، ")); setPlaceIcon(existing.icon);
-    if (existing.coord) mapRef.current?.flyTo({ center: existing.coord, zoom: 7 });
+    setPlaceCardOpen(false);
+    if (existing.coord) mapRef.current?.flyTo({ center: existing.coord, zoom: 8 });
   };
   const submitPlace = () => {
     if (!placeName.trim() || !placeCoord) { setNotice("اكتب اسم المكان وحدّد موضعه بالبحث أو النقر على الخريطة."); return; }
@@ -937,8 +976,35 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           className={mapMode === "drawn" ? "is-active" : ""}
           onClick={() => switchMapMode("drawn")}>خريطة مرسومة</button>
       </div>
+      <div className="ja-map-wrap">
       <div ref={containerRef} className="ja-map" role="application"
         aria-label={mapMode === "real" ? "خريطة مرجعية حديثة للإدارة" : "خريطة مرسومة بدون أسماء حديثة"} />
+      {tab === "place" && placeCardOpen && placeCoord && (
+        <div className="ja-place-card" role="dialog" aria-label={`أهم أحداث ${placeName || "المكان"}`}>
+          <button type="button" className="ja-place-card-close" aria-label="إغلاق الكارت"
+            onClick={() => setPlaceCardOpen(false)}>✕</button>
+          <strong>
+            <span aria-hidden="true">{PLACE_ICON_GLYPH[placeIcon] ?? PLACE_GLYPH[placeKind] ?? "●"}</span>{" "}
+            {placeName.trim() || "مكان جديد"}
+          </strong>
+          <small>{PLACE_KINDS[placeKind]}{placeIcon !== "none" ? ` · أيقونة: ${PLACE_ICONS[placeIcon]}` : ""}</small>
+          {editingPlaceId && eventsAtPlace(data, editingPlaceId).length ? (
+            <>
+              <p>أهم الأحداث هنا:</p>
+              <ol>
+                {[...eventsAtPlace(data, editingPlaceId)]
+                  .sort((a, b) => a.sortKey - b.sortKey).slice(0, 5)
+                  .map((event) => (
+                    <li key={event.id}>{event.title} <small>— {event.dateLabel}</small></li>
+                  ))}
+              </ol>
+            </>
+          ) : (
+            <p>{editingPlaceId ? "لا أحداث مسجلة في المكان ده بعد." : "مكان جديد — الأحداث هتظهر هنا بعد ما تتربط بيه."}</p>
+          )}
+        </div>
+      )}
+      </div>
       <p className="ja-map-hint">
         {tab === "border"
           ? "انقر على الخريطة لإضافة نقاط حدود المنطقة، ثم أكمل البيانات."

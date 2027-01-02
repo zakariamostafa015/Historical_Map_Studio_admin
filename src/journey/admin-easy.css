@@ -201,3 +201,13 @@
 
 .ja-bend-handle { inline-size: 2.1rem; block-size: 2.1rem; border-radius: 50%; border: 3px solid #fff; background: #0e7a5f; color: #fff; font-weight: 900; font-size: 1.05rem; line-height: 1; cursor: grab; box-shadow: 0 2px 8px rgba(20,60,50,.45); touch-action: none; }
 .ja-bend-handle:active { cursor: grabbing; }
+
+.ja-map-wrap { position: relative; display: flex; flex-direction: column; }
+.ja-place-marker { display: inline-flex; align-items: center; gap: 0.35rem; font: inherit; font-weight: 800; cursor: pointer; background: #fff8ec; color: #21312b; border: 2px solid #0e7a5f; border-radius: 999px; padding: 0.2rem 0.7rem 0.2rem 0.45rem; box-shadow: 0 3px 10px rgba(20,60,50,.4); }
+.ja-place-glyph { display: inline-grid; place-items: center; inline-size: 1.7rem; block-size: 1.7rem; border-radius: 50%; background: #0e7a5f; color: #fff; font-size: 1rem; }
+.ja-place-card { position: absolute; inset-block-end: 0.7rem; inset-inline-start: 0.7rem; z-index: 5; max-inline-size: min(20rem, calc(100% - 1.4rem)); background: #fff8ec; border: 2px solid #0e7a5f; border-radius: 16px; padding: 0.7rem 0.9rem; box-shadow: 0 8px 24px rgba(20,60,50,.35); display: grid; gap: 0.25rem; }
+.ja-place-card strong { color: #0e7a5f; font-size: 1.05rem; }
+.ja-place-card p { margin: 0.2rem 0 0; font-weight: 700; }
+.ja-place-card ol { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.2rem; }
+.ja-place-card small { color: #5b6b63; }
+.ja-place-card-close { position: absolute; inset-block-start: 0.4rem; inset-inline-end: 0.4rem; inline-size: 2rem; block-size: 2rem; border-radius: 50%; border: 2px solid #e85d4a; background: #fff; color: #e85d4a; font-weight: 900; cursor: pointer; }

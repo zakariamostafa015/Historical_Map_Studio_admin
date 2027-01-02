@@ -101,3 +101,6 @@
 - [x] EA-13 wizard steps functional in every tab: each step renders only
       its fields, next gated on required fields with a plain message,
       back/step-jump preserves values, submit only on the last step.
+- [x] EA-14 selected place on admin map: icon + name label marker, map
+      zooms to it on selection, tap opens a small card with its top
+      events (chronological), kind and icon.
