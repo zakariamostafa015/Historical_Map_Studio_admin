@@ -211,3 +211,12 @@
 .ja-place-card ol { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.2rem; }
 .ja-place-card small { color: #5b6b63; }
 .ja-place-card-close { position: absolute; inset-block-start: 0.4rem; inset-inline-end: 0.4rem; inline-size: 2rem; block-size: 2rem; border-radius: 50%; border: 2px solid #e85d4a; background: #fff; color: #e85d4a; font-weight: 900; cursor: pointer; }
+
+.ja-journey-cards { display: grid; gap: 0.5rem; max-block-size: 24rem; overflow: auto; padding-inline-end: 0.2rem; }
+.ja-journey-card { font: inherit; text-align: start; cursor: pointer; display: grid; gap: 0.15rem; background: #fff; border: 2px solid #cfe3da; border-radius: 14px; padding: 0.6rem 0.85rem; color: #21312b; }
+.ja-journey-card strong { color: #0e7a5f; font-size: 1rem; }
+.ja-journey-card span { font-weight: 600; font-size: 0.9rem; }
+.ja-journey-card small { color: #5b6b63; }
+.ja-journey-card:hover { border-color: #0e7a5f; }
+.ja-journey-card.is-selected { border-color: #e85d4a; background: #fdf0ec; box-shadow: 0 3px 12px rgba(232,93,74,.25); }
+.ja-journey-card:focus-visible { outline: 3px solid #147d9e; outline-offset: 2px; }

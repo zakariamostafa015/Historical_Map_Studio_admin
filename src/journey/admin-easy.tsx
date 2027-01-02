@@ -210,6 +210,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const [borderCitations, setBorderCitations] = useState<string[]>([]);
   const [editingBorderId, setEditingBorderId] = useState("");
   const [journeyEventId, setJourneyEventId] = useState("");
+  const [journeyQuery, setJourneyQuery] = useState("");
   const [waypoints, setWaypoints] = useState<Coord[]>([]);
   const [waypointHistory, setWaypointHistory] = useState<Coord[][]>([]);
   const waypointsRef = useRef<Coord[]>([]);
@@ -1374,19 +1375,48 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
               والنقط المرقمة تتحرك بحرية ودوسة عليها تحذفها. لو عايز نقطة
               زيادة تقسم المسار، دوس مرتين على المسار أو استخدم الزر تحت.
             </p>
-            <label>السفرية (حدث الوصول اللي عايز تعدل مسارها)
-              <select value={journeyEventId} onChange={(e) => selectJourneyEvent(e.target.value)}>
-                <option value="">اختر سفرية…</option>
-                {journeyEvents.map(({ event, segment }) => (
-                  <option key={event.id} value={event.id}>
-                    {segment.fromName} ← {segment.toName} · {event.title} — {event.dateLabel}
-                  </option>
-                ))}
-              </select>
+            <label>ابحث عن السفرية باسم الحدث
+              <input value={journeyQuery} onChange={(e) => setJourneyQuery(e.target.value)}
+                placeholder="مثال: غزوة تبوك أو عام الحزن" />
             </label>
+            <div className="ja-journey-cards" role="listbox" aria-label="اختر السفرية اللي هتعدل مسارها">
+              {journeyEvents
+                .map(({ event, segment }) => {
+                  const traveler = allCharacters.find((c) => c.id === segment.characterId)?.name ?? "";
+                  const others = event.participantIds
+                    .filter((id) => id !== segment.characterId)
+                    .map((id) => allCharacters.find((c) => c.id === id)?.name ?? id);
+                  return { event, segment, traveler, others };
+                })
+                .filter(({ event, segment, traveler, others }) => {
+                  const q = journeyQuery.trim();
+                  return !q || `${event.title} ${traveler} ${others.join(" ")} ${segment.fromName} ${segment.toName} ${event.dateLabel}`.includes(q);
+                })
+                .map(({ event, segment, traveler, others }) => (
+                  <button key={event.id} type="button" role="option"
+                    aria-selected={journeyEventId === event.id}
+                    className={`ja-journey-card${journeyEventId === event.id ? " is-selected" : ""}`}
+                    onClick={() => selectJourneyEvent(event.id)}>
+                    <strong>{event.title}</strong>
+                    <span>
+                      المسافر {traveler}
+                      {others.length ? ` · المشاركون: ${others.slice(0, 3).join("، ")}${others.length > 3 ? ` و${others.length - 3} غيرهم` : ""}` : ""}
+                    </span>
+                    <span>من {segment.fromName} إلى {segment.toName} · {event.dateLabel}</span>
+                    <small>{journeyEventId === event.id
+                      ? "دي السفرية المختارة — مسارها ظاهر على الخريطة"
+                      : `دوس عشان تعدل مسار ${traveler} في السفرية دي`}</small>
+                  </button>
+                ))}
+              {journeyEvents.length > 0 && journeyQuery.trim() &&
+                !journeyEvents.some(({ event }) => event.title.includes(journeyQuery.trim())) && (
+                <p className="ja-hint">لا سفرية مطابقة — جرّب اسم حدث تاني.</p>
+              )}
+            </div>
             {journey ? (
               <p className="ja-journey-summary">
-                المسار الحالي: من <strong>{journey.fromName}</strong> إلى{" "}
+                هتعدل مسار <strong>{allCharacters.find((c) => c.id === journey.characterId)?.name}</strong>:
+                من <strong>{journey.fromName}</strong> إلى{" "}
                 <strong>{journey.toName}</strong>
                 {waypoints.length
                   ? ` عبر ${waypoints.length} نقطة وسيطة`

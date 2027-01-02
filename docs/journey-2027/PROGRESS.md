@@ -104,3 +104,6 @@
 - [x] EA-14 selected place on admin map: icon + name label marker, map
       zooms to it on selection, tap opens a small card with its top
       events (chronological), kind and icon.
+- [x] EA-15 journey picker: searchable cards titled by event name with
+      traveler + participants, from → to and date (e.g. عام الحزن:
+      المسافر النبي ﷺ، من الطائف إلى مكة) — no dropdown lines.

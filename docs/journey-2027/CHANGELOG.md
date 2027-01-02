@@ -41,3 +41,4 @@
 - 2027-01-02 EA-12: per-tab map overlay isolation with state restore.
 - 2027-01-02 EA-13: functional per-step wizard fields in all admin tabs.
 - 2027-01-02 EA-14: place marker with icon/name and top-events card.
+- 2027-01-02 EA-15: searchable journey cards by event/traveler/route/date.
