@@ -746,6 +746,7 @@
     "personId": "prophet-muhammad",
     "role": "participant",
     "citationIds": [
+      "cit-event-ali-custody-raheeq",
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ]
@@ -761,6 +762,7 @@
     "personId": "ali-ibn-abi-talib",
     "role": "participant",
     "citationIds": [
+      "cit-event-ali-custody-raheeq",
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ]
@@ -776,6 +778,7 @@
     "personId": "abu-talib",
     "role": "participant",
     "citationIds": [
+      "cit-event-ali-custody-raheeq",
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ]
@@ -791,6 +794,7 @@
     "personId": "al-abbas-ibn-abd-al-muttalib",
     "role": "participant",
     "citationIds": [
+      "cit-event-ali-custody-raheeq",
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ]
@@ -806,6 +810,7 @@
     "personId": "jafar-ibn-abi-talib",
     "role": "participant",
     "citationIds": [
+      "cit-event-ali-custody-raheeq",
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ]
@@ -2123,6 +2128,22 @@
     ]
   },
   {
+    "id": "part-event-kab-ibn-ashraf-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kab-ibn-ashraf",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-kab-ibn-ashraf-raheeq",
+      "cit-event-kab-ibn-ashraf-ibn-hisham",
+      "cit-event-kab-ibn-ashraf-ibn-kathir"
+    ]
+  },
+  {
     "id": "part-event-raji-mauna-prophet-muhammad",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -3304,6 +3325,38 @@
       "cit-event-abu-bakr-hajj-raheeq",
       "cit-event-abu-bakr-hajj-ibn-hisham",
       "cit-event-abu-bakr-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-masjid-dirar-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-masjid-dirar",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-masjid-dirar-raheeq",
+      "cit-event-masjid-dirar-ibn-hisham",
+      "cit-event-masjid-dirar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-masjid-dirar-abdullah-ibn-ubayy",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-masjid-dirar",
+    "personId": "abdullah-ibn-ubayy",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-masjid-dirar-raheeq",
+      "cit-event-masjid-dirar-ibn-hisham",
+      "cit-event-masjid-dirar-ibn-kathir"
     ]
   },
   {

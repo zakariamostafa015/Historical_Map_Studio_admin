@@ -55,7 +55,7 @@ def main():
             events[e["id"]] = (y, e)
     # citations: one per event per source with locator
     for eid, (y, e) in events.items():
-        for sid, loc in e.get("sources", []):
+        for sid, loc in sorted(e.get("sources", []), key=lambda x: ["source-ibn-hisham","source-raheeq","source-ibn-kathir"].index(x[0]) if x[0] in ("source-ibn-hisham","source-raheeq","source-ibn-kathir") else 9):
             cid = f"cit-{eid}-{sid.replace('source-','')}"
             citations[cid] = {**base(cid), "sourceId": sid,
                 "claim": ar(e["title"]), "locator": {"kind": "section", "value": loc}}

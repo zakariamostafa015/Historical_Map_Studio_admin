@@ -385,6 +385,7 @@
     "role": "site",
     "confidence": "approximate",
     "citationIds": [
+      "cit-event-ali-custody-raheeq",
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ]
@@ -1121,6 +1122,23 @@
     ]
   },
   {
+    "id": "loc-event-kab-ibn-ashraf-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kab-ibn-ashraf",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-kab-ibn-ashraf-raheeq",
+      "cit-event-kab-ibn-ashraf-ibn-hisham",
+      "cit-event-kab-ibn-ashraf-ibn-kathir"
+    ]
+  },
+  {
     "id": "loc-event-raji-mauna-place-yathrib",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1645,6 +1663,23 @@
       "cit-event-abu-bakr-hajj-raheeq",
       "cit-event-abu-bakr-hajj-ibn-hisham",
       "cit-event-abu-bakr-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-masjid-dirar-place-quba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-masjid-dirar",
+    "locationId": "place-quba",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-masjid-dirar-raheeq",
+      "cit-event-masjid-dirar-ibn-hisham",
+      "cit-event-masjid-dirar-ibn-kathir"
     ]
   },
   {

@@ -32,22 +32,6 @@
     }
   },
   {
-    "id": "cit-event-elephant-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "حادثة الفيل"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "حادثة الفيل"
-    }
-  },
-  {
     "id": "cit-event-elephant-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -61,6 +45,22 @@
     "locator": {
       "kind": "section",
       "value": "قصة أصحاب الفيل"
+    }
+  },
+  {
+    "id": "cit-event-elephant-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "حادثة الفيل"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حادثة الفيل"
     }
   },
   {
@@ -80,22 +80,6 @@
     }
   },
   {
-    "id": "cit-event-abdullah-death-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "وفاة عبد الله بن عبد المطلب"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "نسب النبي ﷺ وأسرته"
-    }
-  },
-  {
     "id": "cit-event-abdullah-death-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -109,6 +93,22 @@
     "locator": {
       "kind": "section",
       "value": "تزويج عبد الله آمنة ووفاته"
+    }
+  },
+  {
+    "id": "cit-event-abdullah-death-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "وفاة عبد الله بن عبد المطلب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "نسب النبي ﷺ وأسرته"
     }
   },
   {
@@ -128,22 +128,6 @@
     }
   },
   {
-    "id": "cit-event-birth-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "مولد النبي محمد ﷺ"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "المولد"
-    }
-  },
-  {
     "id": "cit-event-birth-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -157,6 +141,22 @@
     "locator": {
       "kind": "section",
       "value": "مولد رسول الله ﷺ"
+    }
+  },
+  {
+    "id": "cit-event-birth-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "مولد النبي محمد ﷺ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "المولد"
     }
   },
   {
@@ -176,22 +176,6 @@
     }
   },
   {
-    "id": "cit-event-nursing-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "الرضاعة عند ثويبة ثم حليمة السعدية"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "في بني سعد"
-    }
-  },
-  {
     "id": "cit-event-nursing-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -205,6 +189,22 @@
     "locator": {
       "kind": "section",
       "value": "رضاعة رسول الله ﷺ وحديث حليمة"
+    }
+  },
+  {
+    "id": "cit-event-nursing-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الرضاعة عند ثويبة ثم حليمة السعدية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "في بني سعد"
     }
   },
   {
@@ -224,22 +224,6 @@
     }
   },
   {
-    "id": "cit-event-chest-opening-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "شق الصدر في بني سعد"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "شق الصدر"
-    }
-  },
-  {
     "id": "cit-event-chest-opening-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -253,6 +237,22 @@
     "locator": {
       "kind": "section",
       "value": "حديث حليمة وشق الصدر"
+    }
+  },
+  {
+    "id": "cit-event-chest-opening-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "شق الصدر في بني سعد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "شق الصدر"
     }
   },
   {
@@ -272,22 +272,6 @@
     }
   },
   {
-    "id": "cit-event-amina-death-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "رحلة يثرب ووفاة آمنة بالأبواء"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "إلى أمه الحنون، إلى جده العطوف"
-    }
-  },
-  {
     "id": "cit-event-amina-death-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -301,6 +285,22 @@
     "locator": {
       "kind": "section",
       "value": "وفاة آمنة وكفالة عبد المطلب"
+    }
+  },
+  {
+    "id": "cit-event-amina-death-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "رحلة يثرب ووفاة آمنة بالأبواء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إلى أمه الحنون، إلى جده العطوف"
     }
   },
   {
@@ -320,22 +320,6 @@
     }
   },
   {
-    "id": "cit-event-abd-al-muttalib-death-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "وفاة عبد المطلب وكفالة أبي طالب"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "إلى عمه الشفيق"
-    }
-  },
-  {
     "id": "cit-event-abd-al-muttalib-death-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -349,6 +333,22 @@
     "locator": {
       "kind": "section",
       "value": "وفاة عبد المطلب وكفالة أبي طالب"
+    }
+  },
+  {
+    "id": "cit-event-abd-al-muttalib-death-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "وفاة عبد المطلب وكفالة أبي طالب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إلى عمه الشفيق"
     }
   },
   {
@@ -368,22 +368,6 @@
     }
   },
   {
-    "id": "cit-event-bahira-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "رحلة الشام الأولى ولقاء بحيرا الراهب"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "بحيرا الراهب"
-    }
-  },
-  {
     "id": "cit-event-bahira-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -397,6 +381,22 @@
     "locator": {
       "kind": "section",
       "value": "خروج أبي طالب إلى الشام وقصة بحيرا"
+    }
+  },
+  {
+    "id": "cit-event-bahira-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "رحلة الشام الأولى ولقاء بحيرا الراهب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بحيرا الراهب"
     }
   },
   {
@@ -416,13 +416,13 @@
     }
   },
   {
-    "id": "cit-event-fijar-raheeq",
+    "id": "cit-event-fijar-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "حرب الفجار"
     },
@@ -432,13 +432,13 @@
     }
   },
   {
-    "id": "cit-event-fijar-ibn-hisham",
+    "id": "cit-event-fijar-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "حرب الفجار"
     },
@@ -464,13 +464,13 @@
     }
   },
   {
-    "id": "cit-event-fudul-raheeq",
+    "id": "cit-event-fudul-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "حلف الفضول"
     },
@@ -480,13 +480,13 @@
     }
   },
   {
-    "id": "cit-event-fudul-ibn-hisham",
+    "id": "cit-event-fudul-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "حلف الفضول"
     },
@@ -512,22 +512,6 @@
     }
   },
   {
-    "id": "cit-event-shepherd-trade-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "رعي الغنم والتجارة ولقب الأمين"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "السيرة الإجمالية قبل النبوة"
-    }
-  },
-  {
     "id": "cit-event-shepherd-trade-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -541,6 +525,22 @@
     "locator": {
       "kind": "section",
       "value": "نشأته وشبابه وتجارته"
+    }
+  },
+  {
+    "id": "cit-event-shepherd-trade-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "رعي الغنم والتجارة ولقب الأمين"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "السيرة الإجمالية قبل النبوة"
     }
   },
   {
@@ -560,22 +560,6 @@
     }
   },
   {
-    "id": "cit-event-khadija-trade-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "الخروج في تجارة خديجة إلى الشام"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "زواجه بخديجة"
-    }
-  },
-  {
     "id": "cit-event-khadija-trade-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -589,6 +573,22 @@
     "locator": {
       "kind": "section",
       "value": "تزويج رسول الله خديجة"
+    }
+  },
+  {
+    "id": "cit-event-khadija-trade-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الخروج في تجارة خديجة إلى الشام"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواجه بخديجة"
     }
   },
   {
@@ -608,22 +608,6 @@
     }
   },
   {
-    "id": "cit-event-khadija-marriage-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "الزواج من خديجة بنت خويلد"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "زواجه بخديجة"
-    }
-  },
-  {
     "id": "cit-event-khadija-marriage-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -637,6 +621,22 @@
     "locator": {
       "kind": "section",
       "value": "تزويج رسول الله خديجة"
+    }
+  },
+  {
+    "id": "cit-event-khadija-marriage-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الزواج من خديجة بنت خويلد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواجه بخديجة"
     }
   },
   {
@@ -656,22 +656,6 @@
     }
   },
   {
-    "id": "cit-event-children-khadija-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "أولاد النبي ﷺ من خديجة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "زواجه بخديجة"
-    }
-  },
-  {
     "id": "cit-event-children-khadija-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -685,6 +669,22 @@
     "locator": {
       "kind": "section",
       "value": "أولاد رسول الله من خديجة"
+    }
+  },
+  {
+    "id": "cit-event-children-khadija-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "أولاد النبي ﷺ من خديجة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواجه بخديجة"
     }
   },
   {
@@ -704,22 +704,6 @@
     }
   },
   {
-    "id": "cit-event-zayd-adoption-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "قدوم زيد بن حارثة وتبنّيه قبل البعثة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "السيرة الإجمالية قبل النبوة"
-    }
-  },
-  {
     "id": "cit-event-zayd-adoption-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -733,6 +717,22 @@
     "locator": {
       "kind": "section",
       "value": "قصة زيد بن حارثة"
+    }
+  },
+  {
+    "id": "cit-event-zayd-adoption-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "قدوم زيد بن حارثة وتبنّيه قبل البعثة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "السيرة الإجمالية قبل النبوة"
     }
   },
   {
@@ -752,22 +752,6 @@
     }
   },
   {
-    "id": "cit-event-ali-custody-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "كفالة علي بن أبي طالب في بيت النبي ﷺ"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "إسلام علي بن أبي طالب"
-    }
-  },
-  {
     "id": "cit-event-ali-custody-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -781,6 +765,22 @@
     "locator": {
       "kind": "section",
       "value": "إسلام علي وضمّه إلى بيت النبي"
+    }
+  },
+  {
+    "id": "cit-event-ali-custody-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "كفالة علي بن أبي طالب في بيت النبي ﷺ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إسلام علي بن أبي طالب"
     }
   },
   {
@@ -800,22 +800,6 @@
     }
   },
   {
-    "id": "cit-event-kaaba-rebuild-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "إعادة بناء الكعبة والتحكيم في الحجر الأسود"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "بناء الكعبة وقضية التحكيم"
-    }
-  },
-  {
     "id": "cit-event-kaaba-rebuild-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -829,6 +813,22 @@
     "locator": {
       "kind": "section",
       "value": "بنيان الكعبة ووضع الحجر الأسود"
+    }
+  },
+  {
+    "id": "cit-event-kaaba-rebuild-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "إعادة بناء الكعبة والتحكيم في الحجر الأسود"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بناء الكعبة وقضية التحكيم"
     }
   },
   {
@@ -848,22 +848,6 @@
     }
   },
   {
-    "id": "cit-event-hira-retreat-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "حب الخلوة والتحنث في غار حراء"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "في غار حراء"
-    }
-  },
-  {
     "id": "cit-event-hira-retreat-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -877,6 +861,22 @@
     "locator": {
       "kind": "section",
       "value": "ابتداء تنزيل القرآن"
+    }
+  },
+  {
+    "id": "cit-event-hira-retreat-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "حب الخلوة والتحنث في غار حراء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "في غار حراء"
     }
   },
   {
@@ -896,22 +896,6 @@
     }
   },
   {
-    "id": "cit-event-first-revelation-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "بدء الوحي في غار حراء"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "في غار حراء، جبريل ينزل بالوحي"
-    }
-  },
-  {
     "id": "cit-event-first-revelation-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -925,6 +909,22 @@
     "locator": {
       "kind": "section",
       "value": "ابتداء تنزيل القرآن"
+    }
+  },
+  {
+    "id": "cit-event-first-revelation-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "بدء الوحي في غار حراء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "في غار حراء، جبريل ينزل بالوحي"
     }
   },
   {
@@ -944,22 +944,6 @@
     }
   },
   {
-    "id": "cit-event-first-believers-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "أوائل المسلمين والدعوة السرية"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "أوائل المسلمين، الدعوة السرية"
-    }
-  },
-  {
     "id": "cit-event-first-believers-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -973,6 +957,22 @@
     "locator": {
       "kind": "section",
       "value": "إسلام خديجة وعلي وزيد وأبي بكر"
+    }
+  },
+  {
+    "id": "cit-event-first-believers-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "أوائل المسلمين والدعوة السرية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "أوائل المسلمين، الدعوة السرية"
     }
   },
   {
@@ -992,22 +992,6 @@
     }
   },
   {
-    "id": "cit-event-public-call-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "الجهر بالدعوة على الصفا"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "الجهر بالدعوة"
-    }
-  },
-  {
     "id": "cit-event-public-call-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1021,6 +1005,22 @@
     "locator": {
       "kind": "section",
       "value": "الجهر بالدعوة وعداوة قريش"
+    }
+  },
+  {
+    "id": "cit-event-public-call-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الجهر بالدعوة على الصفا"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الجهر بالدعوة"
     }
   },
   {
@@ -1040,22 +1040,6 @@
     }
   },
   {
-    "id": "cit-event-persecution-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "اضطهاد قريش للمستضعفين"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "اضطهاد قريش للمسلمين"
-    }
-  },
-  {
     "id": "cit-event-persecution-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1069,6 +1053,22 @@
     "locator": {
       "kind": "section",
       "value": "تعذيب المستضعفين"
+    }
+  },
+  {
+    "id": "cit-event-persecution-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "اضطهاد قريش للمستضعفين"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "اضطهاد قريش للمسلمين"
     }
   },
   {
@@ -1088,22 +1088,6 @@
     }
   },
   {
-    "id": "cit-event-abyssinia-1-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "الهجرة الأولى إلى الحبشة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "الهجرة الأولى إلى الحبشة"
-    }
-  },
-  {
     "id": "cit-event-abyssinia-1-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1117,6 +1101,22 @@
     "locator": {
       "kind": "section",
       "value": "الهجرة إلى الحبشة"
+    }
+  },
+  {
+    "id": "cit-event-abyssinia-1-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الهجرة الأولى إلى الحبشة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الهجرة الأولى إلى الحبشة"
     }
   },
   {
@@ -1136,22 +1136,6 @@
     }
   },
   {
-    "id": "cit-event-hamza-umar-islam-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "إسلام حمزة وعمر بن الخطاب"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "إسلام حمزة، إسلام عمر"
-    }
-  },
-  {
     "id": "cit-event-hamza-umar-islam-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1165,6 +1149,22 @@
     "locator": {
       "kind": "section",
       "value": "إسلام حمزة وعمر"
+    }
+  },
+  {
+    "id": "cit-event-hamza-umar-islam-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "إسلام حمزة وعمر بن الخطاب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إسلام حمزة، إسلام عمر"
     }
   },
   {
@@ -1184,22 +1184,6 @@
     }
   },
   {
-    "id": "cit-event-boycott-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "مقاطعة بني هاشم في شعب أبي طالب"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "المقاطعة العامة"
-    }
-  },
-  {
     "id": "cit-event-boycott-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1213,6 +1197,22 @@
     "locator": {
       "kind": "section",
       "value": "صحيفة المقاطعة وحصر بني هاشم"
+    }
+  },
+  {
+    "id": "cit-event-boycott-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "مقاطعة بني هاشم في شعب أبي طالب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "المقاطعة العامة"
     }
   },
   {
@@ -1232,22 +1232,6 @@
     }
   },
   {
-    "id": "cit-event-year-of-sorrow-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "عام الحزن: وفاة أبي طالب وخديجة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "عام الحزن"
-    }
-  },
-  {
     "id": "cit-event-year-of-sorrow-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1261,6 +1245,22 @@
     "locator": {
       "kind": "section",
       "value": "وفاة أبي طالب وخديجة"
+    }
+  },
+  {
+    "id": "cit-event-year-of-sorrow-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "عام الحزن: وفاة أبي طالب وخديجة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عام الحزن"
     }
   },
   {
@@ -1280,22 +1280,6 @@
     }
   },
   {
-    "id": "cit-event-taif-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "رحلة النبي ﷺ إلى الطائف"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "الرسول في الطائف"
-    }
-  },
-  {
     "id": "cit-event-taif-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1309,6 +1293,22 @@
     "locator": {
       "kind": "section",
       "value": "خروجه إلى الطائف"
+    }
+  },
+  {
+    "id": "cit-event-taif-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "رحلة النبي ﷺ إلى الطائف"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الرسول في الطائف"
     }
   },
   {
@@ -1328,13 +1328,13 @@
     }
   },
   {
-    "id": "cit-event-isra-raheeq",
+    "id": "cit-event-isra-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "الإسراء والمعراج"
     },
@@ -1344,13 +1344,13 @@
     }
   },
   {
-    "id": "cit-event-isra-ibn-hisham",
+    "id": "cit-event-isra-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "الإسراء والمعراج"
     },
@@ -1376,22 +1376,6 @@
     }
   },
   {
-    "id": "cit-event-tribes-offer-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "عرض النبي ﷺ نفسه على القبائل"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "عرض الإسلام على القبائل"
-    }
-  },
-  {
     "id": "cit-event-tribes-offer-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1405,6 +1389,22 @@
     "locator": {
       "kind": "section",
       "value": "عرض نفسه على القبائل"
+    }
+  },
+  {
+    "id": "cit-event-tribes-offer-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "عرض النبي ﷺ نفسه على القبائل"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عرض الإسلام على القبائل"
     }
   },
   {
@@ -1424,22 +1424,6 @@
     }
   },
   {
-    "id": "cit-event-aqaba-1-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "بيعة العقبة الأولى"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "بيعة العقبة الأولى"
-    }
-  },
-  {
     "id": "cit-event-aqaba-1-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1453,6 +1437,22 @@
     "locator": {
       "kind": "section",
       "value": "بيعة العقبة الأولى ومصعب بن عمير"
+    }
+  },
+  {
+    "id": "cit-event-aqaba-1-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "بيعة العقبة الأولى"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بيعة العقبة الأولى"
     }
   },
   {
@@ -1472,13 +1472,13 @@
     }
   },
   {
-    "id": "cit-event-aqaba-2-raheeq",
+    "id": "cit-event-aqaba-2-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "بيعة العقبة الثانية"
     },
@@ -1488,13 +1488,13 @@
     }
   },
   {
-    "id": "cit-event-aqaba-2-ibn-hisham",
+    "id": "cit-event-aqaba-2-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "بيعة العقبة الثانية"
     },
@@ -1520,22 +1520,6 @@
     }
   },
   {
-    "id": "cit-event-hijra-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "الهجرة النبوية إلى المدينة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "الهجرة النبوية"
-    }
-  },
-  {
     "id": "cit-event-hijra-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1549,6 +1533,22 @@
     "locator": {
       "kind": "section",
       "value": "هجرة رسول الله إلى المدينة"
+    }
+  },
+  {
+    "id": "cit-event-hijra-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الهجرة النبوية إلى المدينة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الهجرة النبوية"
     }
   },
   {
@@ -1568,22 +1568,6 @@
     }
   },
   {
-    "id": "cit-event-mosque-brotherhood-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "بناء المسجد النبوي والمؤاخاة وصحيفة المدينة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "بناء المسجد، المؤاخاة، ميثاق المدينة"
-    }
-  },
-  {
     "id": "cit-event-mosque-brotherhood-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1597,6 +1581,22 @@
     "locator": {
       "kind": "section",
       "value": "بناء المسجد والمؤاخاة والصحيفة"
+    }
+  },
+  {
+    "id": "cit-event-mosque-brotherhood-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "بناء المسجد النبوي والمؤاخاة وصحيفة المدينة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بناء المسجد، المؤاخاة، ميثاق المدينة"
     }
   },
   {
@@ -1616,22 +1616,6 @@
     }
   },
   {
-    "id": "cit-event-adhan-aisha-marriage-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "تشريع الأذان وبناء النبي ﷺ بعائشة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "تشريع الأذان"
-    }
-  },
-  {
     "id": "cit-event-adhan-aisha-marriage-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1645,6 +1629,22 @@
     "locator": {
       "kind": "section",
       "value": "الأذان وبناء النبي بعائشة"
+    }
+  },
+  {
+    "id": "cit-event-adhan-aisha-marriage-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "تشريع الأذان وبناء النبي ﷺ بعائشة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تشريع الأذان"
     }
   },
   {
@@ -1664,22 +1664,6 @@
     }
   },
   {
-    "id": "cit-event-qibla-fasting-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "تحويل القبلة وفرض صيام رمضان وزكاة الفطر"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "تحويل القبلة وفرض الصيام"
-    }
-  },
-  {
     "id": "cit-event-qibla-fasting-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1693,6 +1677,22 @@
     "locator": {
       "kind": "section",
       "value": "تحويل القبلة وفرض رمضان"
+    }
+  },
+  {
+    "id": "cit-event-qibla-fasting-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "تحويل القبلة وفرض صيام رمضان وزكاة الفطر"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تحويل القبلة وفرض الصيام"
     }
   },
   {
@@ -1712,22 +1712,6 @@
     }
   },
   {
-    "id": "cit-event-nakhla-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "سرية عبد الله بن جحش إلى نخلة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "سرية عبد الله بن جحش"
-    }
-  },
-  {
     "id": "cit-event-nakhla-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1741,6 +1725,22 @@
     "locator": {
       "kind": "section",
       "value": "سرية نخلة"
+    }
+  },
+  {
+    "id": "cit-event-nakhla-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "سرية عبد الله بن جحش إلى نخلة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "سرية عبد الله بن جحش"
     }
   },
   {
@@ -1760,13 +1760,13 @@
     }
   },
   {
-    "id": "cit-event-badr-raheeq",
+    "id": "cit-event-badr-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "غزوة بدر الكبرى"
     },
@@ -1776,13 +1776,13 @@
     }
   },
   {
-    "id": "cit-event-badr-ibn-hisham",
+    "id": "cit-event-badr-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "غزوة بدر الكبرى"
     },
@@ -1808,22 +1808,6 @@
     }
   },
   {
-    "id": "cit-event-qaynuqa-ali-fatima-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "غزوة بني قينقاع وزواج علي بفاطمة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "غزوة بني قينقاع"
-    }
-  },
-  {
     "id": "cit-event-qaynuqa-ali-fatima-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1837,6 +1821,22 @@
     "locator": {
       "kind": "section",
       "value": "غزوة بني قينقاع وزواج علي فاطمة"
+    }
+  },
+  {
+    "id": "cit-event-qaynuqa-ali-fatima-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة بني قينقاع وزواج علي بفاطمة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بني قينقاع"
     }
   },
   {
@@ -1856,13 +1856,13 @@
     }
   },
   {
-    "id": "cit-event-uhud-raheeq",
+    "id": "cit-event-uhud-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "غزوة أحد"
     },
@@ -1872,13 +1872,13 @@
     }
   },
   {
-    "id": "cit-event-uhud-ibn-hisham",
+    "id": "cit-event-uhud-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "غزوة أحد"
     },
@@ -1904,22 +1904,6 @@
     }
   },
   {
-    "id": "cit-event-hamra-al-asad-hasan-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "غزوة حمراء الأسد ومولد الحسن وزواج النبي ﷺ حفصة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "غزوة حمراء الأسد"
-    }
-  },
-  {
     "id": "cit-event-hamra-al-asad-hasan-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -1933,6 +1917,22 @@
     "locator": {
       "kind": "section",
       "value": "حمراء الأسد"
+    }
+  },
+  {
+    "id": "cit-event-hamra-al-asad-hasan-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة حمراء الأسد ومولد الحسن وزواج النبي ﷺ حفصة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة حمراء الأسد"
     }
   },
   {
@@ -1952,7 +1952,23 @@
     }
   },
   {
-    "id": "cit-event-raji-mauna-raheeq",
+    "id": "cit-event-kab-ibn-ashraf-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "قتل كعب بن الأشرف"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "قتل كعب بن الأشرف"
+    }
+  },
+  {
+    "id": "cit-event-kab-ibn-ashraf-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
@@ -1960,11 +1976,27 @@
     "editorialStatus": "published",
     "sourceId": "source-raheeq",
     "claim": {
-      "ar": "يوم الرجيع وبئر معونة"
+      "ar": "قتل كعب بن الأشرف"
     },
     "locator": {
       "kind": "section",
-      "value": "يوم الرجيع وبئر معونة"
+      "value": "قتل كعب بن الأشرف"
+    }
+  },
+  {
+    "id": "cit-event-kab-ibn-ashraf-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "قتل كعب بن الأشرف"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "كعب بن الأشرف"
     }
   },
   {
@@ -1975,6 +2007,22 @@
     "revision": 1,
     "editorialStatus": "published",
     "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "يوم الرجيع وبئر معونة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "يوم الرجيع وبئر معونة"
+    }
+  },
+  {
+    "id": "cit-event-raji-mauna-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "يوم الرجيع وبئر معونة"
     },
@@ -2000,13 +2048,13 @@
     }
   },
   {
-    "id": "cit-event-banu-nadir-raheeq",
+    "id": "cit-event-banu-nadir-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "غزوة بني النضير"
     },
@@ -2016,13 +2064,13 @@
     }
   },
   {
-    "id": "cit-event-banu-nadir-ibn-hisham",
+    "id": "cit-event-banu-nadir-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "غزوة بني النضير"
     },
@@ -2048,22 +2096,6 @@
     }
   },
   {
-    "id": "cit-event-husayn-umm-salama-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "مولد الحسين وزواج النبي ﷺ أم سلمة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "أحداث السنة الرابعة"
-    }
-  },
-  {
     "id": "cit-event-husayn-umm-salama-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2077,6 +2109,22 @@
     "locator": {
       "kind": "section",
       "value": "مولد الحسين وزواج أم سلمة"
+    }
+  },
+  {
+    "id": "cit-event-husayn-umm-salama-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "مولد الحسين وزواج النبي ﷺ أم سلمة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "أحداث السنة الرابعة"
     }
   },
   {
@@ -2096,22 +2144,6 @@
     }
   },
   {
-    "id": "cit-event-muraysi-ifk-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "غزوة بني المصطلق وحادثة الإفك"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "غزوة بني المصطلق وحادثة الإفك"
-    }
-  },
-  {
     "id": "cit-event-muraysi-ifk-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2125,6 +2157,22 @@
     "locator": {
       "kind": "section",
       "value": "غزوة بني المصطلق وحديث الإفك"
+    }
+  },
+  {
+    "id": "cit-event-muraysi-ifk-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة بني المصطلق وحادثة الإفك"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة بني المصطلق وحادثة الإفك"
     }
   },
   {
@@ -2144,22 +2192,6 @@
     }
   },
   {
-    "id": "cit-event-trench-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "غزوة الخندق (الأحزاب)"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "غزوة الأحزاب"
-    }
-  },
-  {
     "id": "cit-event-trench-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2173,6 +2205,22 @@
     "locator": {
       "kind": "section",
       "value": "غزوة الخندق"
+    }
+  },
+  {
+    "id": "cit-event-trench-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة الخندق (الأحزاب)"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة الأحزاب"
     }
   },
   {
@@ -2192,13 +2240,13 @@
     }
   },
   {
-    "id": "cit-event-banu-qurayza-raheeq",
+    "id": "cit-event-banu-qurayza-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "غزوة بني قريظة وحكم سعد بن معاذ"
     },
@@ -2208,13 +2256,13 @@
     }
   },
   {
-    "id": "cit-event-banu-qurayza-ibn-hisham",
+    "id": "cit-event-banu-qurayza-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "غزوة بني قريظة وحكم سعد بن معاذ"
     },
@@ -2240,22 +2288,6 @@
     }
   },
   {
-    "id": "cit-event-zaynab-jahsh-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "زواج النبي ﷺ زينب بنت جحش وإبطال التبني"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "زواج زينب بنت جحش"
-    }
-  },
-  {
     "id": "cit-event-zaynab-jahsh-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2269,6 +2301,22 @@
     "locator": {
       "kind": "section",
       "value": "زواج زينب وإبطال التبني"
+    }
+  },
+  {
+    "id": "cit-event-zaynab-jahsh-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "زواج النبي ﷺ زينب بنت جحش وإبطال التبني"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواج زينب بنت جحش"
     }
   },
   {
@@ -2288,22 +2336,6 @@
     }
   },
   {
-    "id": "cit-event-hudaybiyya-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "صلح الحديبية وبيعة الرضوان"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "صلح الحديبية"
-    }
-  },
-  {
     "id": "cit-event-hudaybiyya-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2317,6 +2349,22 @@
     "locator": {
       "kind": "section",
       "value": "صلح الحديبية وبيعة الرضوان"
+    }
+  },
+  {
+    "id": "cit-event-hudaybiyya-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "صلح الحديبية وبيعة الرضوان"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "صلح الحديبية"
     }
   },
   {
@@ -2336,22 +2384,6 @@
     }
   },
   {
-    "id": "cit-event-kings-letters-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "كتب النبي ﷺ إلى الملوك"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "مراسلة الملوك"
-    }
-  },
-  {
     "id": "cit-event-kings-letters-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2365,6 +2397,22 @@
     "locator": {
       "kind": "section",
       "value": "كتب النبي إلى الملوك"
+    }
+  },
+  {
+    "id": "cit-event-kings-letters-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "كتب النبي ﷺ إلى الملوك"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "مراسلة الملوك"
     }
   },
   {
@@ -2384,13 +2432,13 @@
     }
   },
   {
-    "id": "cit-event-khaybar-raheeq",
+    "id": "cit-event-khaybar-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "غزوة خيبر"
     },
@@ -2400,13 +2448,13 @@
     }
   },
   {
-    "id": "cit-event-khaybar-ibn-hisham",
+    "id": "cit-event-khaybar-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "غزوة خيبر"
     },
@@ -2432,13 +2480,13 @@
     }
   },
   {
-    "id": "cit-event-umrat-al-qada-raheeq",
+    "id": "cit-event-umrat-al-qada-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "عمرة القضاء"
     },
@@ -2448,13 +2496,13 @@
     }
   },
   {
-    "id": "cit-event-umrat-al-qada-ibn-hisham",
+    "id": "cit-event-umrat-al-qada-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "عمرة القضاء"
     },
@@ -2480,22 +2528,6 @@
     }
   },
   {
-    "id": "cit-event-abyssinia-return-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "عودة مهاجرة الحبشة وإسلام عمرو بن العاص وخالد بن الوليد"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "قدوم جعفر وإسلام خالد وعمرو"
-    }
-  },
-  {
     "id": "cit-event-abyssinia-return-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2509,6 +2541,22 @@
     "locator": {
       "kind": "section",
       "value": "قدوم مهاجرة الحبشة"
+    }
+  },
+  {
+    "id": "cit-event-abyssinia-return-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "عودة مهاجرة الحبشة وإسلام عمرو بن العاص وخالد بن الوليد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "قدوم جعفر وإسلام خالد وعمرو"
     }
   },
   {
@@ -2528,13 +2576,13 @@
     }
   },
   {
-    "id": "cit-event-mutah-raheeq",
+    "id": "cit-event-mutah-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "غزوة مؤتة"
     },
@@ -2544,13 +2592,13 @@
     }
   },
   {
-    "id": "cit-event-mutah-ibn-hisham",
+    "id": "cit-event-mutah-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "غزوة مؤتة"
     },
@@ -2576,13 +2624,13 @@
     }
   },
   {
-    "id": "cit-event-conquest-mecca-raheeq",
+    "id": "cit-event-conquest-mecca-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "فتح مكة"
     },
@@ -2592,13 +2640,13 @@
     }
   },
   {
-    "id": "cit-event-conquest-mecca-ibn-hisham",
+    "id": "cit-event-conquest-mecca-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "فتح مكة"
     },
@@ -2624,22 +2672,6 @@
     }
   },
   {
-    "id": "cit-event-hunayn-taif-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "غزوة حنين وحصار الطائف"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "غزوة حنين والطائف"
-    }
-  },
-  {
     "id": "cit-event-hunayn-taif-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2653,6 +2685,22 @@
     "locator": {
       "kind": "section",
       "value": "غزوة حنين وحصار الطائف"
+    }
+  },
+  {
+    "id": "cit-event-hunayn-taif-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة حنين وحصار الطائف"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة حنين والطائف"
     }
   },
   {
@@ -2672,13 +2720,13 @@
     }
   },
   {
-    "id": "cit-event-tabuk-raheeq",
+    "id": "cit-event-tabuk-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "غزوة تبوك (العسرة)"
     },
@@ -2688,13 +2736,13 @@
     }
   },
   {
-    "id": "cit-event-tabuk-ibn-hisham",
+    "id": "cit-event-tabuk-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "غزوة تبوك (العسرة)"
     },
@@ -2720,22 +2768,6 @@
     }
   },
   {
-    "id": "cit-event-delegations-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "عام الوفود وإسلام ثقيف"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "عام الوفود"
-    }
-  },
-  {
     "id": "cit-event-delegations-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2749,6 +2781,22 @@
     "locator": {
       "kind": "section",
       "value": "قدوم وفود العرب"
+    }
+  },
+  {
+    "id": "cit-event-delegations-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "عام الوفود وإسلام ثقيف"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عام الوفود"
     }
   },
   {
@@ -2768,22 +2816,6 @@
     }
   },
   {
-    "id": "cit-event-abu-bakr-hajj-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "حج أبي بكر بالناس ونزول براءة"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "حج أبي بكر"
-    }
-  },
-  {
     "id": "cit-event-abu-bakr-hajj-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2797,6 +2829,22 @@
     "locator": {
       "kind": "section",
       "value": "حجة أبي بكر وبراءة"
+    }
+  },
+  {
+    "id": "cit-event-abu-bakr-hajj-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "حج أبي بكر بالناس ونزول براءة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حج أبي بكر"
     }
   },
   {
@@ -2816,7 +2864,23 @@
     }
   },
   {
-    "id": "cit-event-yemen-muadh-ali-raheeq",
+    "id": "cit-event-masjid-dirar-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "هدم مسجد الضرار"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "مسجد الضرار"
+    }
+  },
+  {
+    "id": "cit-event-masjid-dirar-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
@@ -2824,11 +2888,27 @@
     "editorialStatus": "published",
     "sourceId": "source-raheeq",
     "claim": {
-      "ar": "بعث معاذ وعلي إلى اليمن وإسلام همدان"
+      "ar": "هدم مسجد الضرار"
     },
     "locator": {
       "kind": "section",
-      "value": "بعث معاذ وعلي إلى اليمن"
+      "value": "مسجد الضرار"
+    }
+  },
+  {
+    "id": "cit-event-masjid-dirar-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "هدم مسجد الضرار"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "مسجد الضرار"
     }
   },
   {
@@ -2839,6 +2919,22 @@
     "revision": 1,
     "editorialStatus": "published",
     "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "بعث معاذ وعلي إلى اليمن وإسلام همدان"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بعث معاذ وعلي إلى اليمن"
+    }
+  },
+  {
+    "id": "cit-event-yemen-muadh-ali-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "بعث معاذ وعلي إلى اليمن وإسلام همدان"
     },
@@ -2864,22 +2960,6 @@
     }
   },
   {
-    "id": "cit-event-ibrahim-death-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "وفاة إبراهيم بن النبي ﷺ وكسوف الشمس"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "وفاة إبراهيم"
-    }
-  },
-  {
     "id": "cit-event-ibrahim-death-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2893,6 +2973,22 @@
     "locator": {
       "kind": "section",
       "value": "وفاة إبراهيم وكسوف الشمس"
+    }
+  },
+  {
+    "id": "cit-event-ibrahim-death-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "وفاة إبراهيم بن النبي ﷺ وكسوف الشمس"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "وفاة إبراهيم"
     }
   },
   {
@@ -2912,13 +3008,13 @@
     }
   },
   {
-    "id": "cit-event-farewell-hajj-raheeq",
+    "id": "cit-event-farewell-hajj-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-raheeq",
+    "sourceId": "source-ibn-hisham",
     "claim": {
       "ar": "حجة الوداع وخطبة عرفة"
     },
@@ -2928,13 +3024,13 @@
     }
   },
   {
-    "id": "cit-event-farewell-hajj-ibn-hisham",
+    "id": "cit-event-farewell-hajj-raheeq",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
     "updatedAt": "2027-01-02T00:00:00.000Z",
     "revision": 1,
     "editorialStatus": "published",
-    "sourceId": "source-ibn-hisham",
+    "sourceId": "source-raheeq",
     "claim": {
       "ar": "حجة الوداع وخطبة عرفة"
     },
@@ -2960,22 +3056,6 @@
     }
   },
   {
-    "id": "cit-event-usama-army-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "تجهيز جيش أسامة بن زيد"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "جيش أسامة"
-    }
-  },
-  {
     "id": "cit-event-usama-army-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -2989,6 +3069,22 @@
     "locator": {
       "kind": "section",
       "value": "بعث أسامة بن زيد"
+    }
+  },
+  {
+    "id": "cit-event-usama-army-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "تجهيز جيش أسامة بن زيد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "جيش أسامة"
     }
   },
   {
@@ -3008,22 +3104,6 @@
     }
   },
   {
-    "id": "cit-event-prophet-death-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "وفاة النبي محمد ﷺ"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "وفاة النبي ﷺ"
-    }
-  },
-  {
     "id": "cit-event-prophet-death-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -3037,6 +3117,22 @@
     "locator": {
       "kind": "section",
       "value": "وفاة رسول الله ﷺ"
+    }
+  },
+  {
+    "id": "cit-event-prophet-death-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "وفاة النبي محمد ﷺ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "وفاة النبي ﷺ"
     }
   },
   {
@@ -3056,22 +3152,6 @@
     }
   },
   {
-    "id": "cit-event-saqifa-raheeq",
-    "schemaVersion": 1,
-    "createdAt": "2027-01-02T00:00:00.000Z",
-    "updatedAt": "2027-01-02T00:00:00.000Z",
-    "revision": 1,
-    "editorialStatus": "published",
-    "sourceId": "source-raheeq",
-    "claim": {
-      "ar": "اجتماع السقيفة وبيعة أبي بكر الصديق"
-    },
-    "locator": {
-      "kind": "section",
-      "value": "بيعة أبي بكر"
-    }
-  },
-  {
     "id": "cit-event-saqifa-ibn-hisham",
     "schemaVersion": 1,
     "createdAt": "2027-01-02T00:00:00.000Z",
@@ -3085,6 +3165,22 @@
     "locator": {
       "kind": "section",
       "value": "اجتماع السقيفة وبيعة أبي بكر"
+    }
+  },
+  {
+    "id": "cit-event-saqifa-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "اجتماع السقيفة وبيعة أبي بكر الصديق"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بيعة أبي بكر"
     }
   },
   {
