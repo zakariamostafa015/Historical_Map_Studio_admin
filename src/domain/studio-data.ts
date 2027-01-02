@@ -80,6 +80,11 @@ const v1RecordSchemas = {
     summaryCitationIds: ids.optional(), detailCitationIds: ids.optional(),
     narrative: z.array(z.strictObject({ id: stableId, heading: localized.optional(), body: localized,
       citationIds: ids })).optional(),
+    readings: z.strictObject({
+      verses: z.array(z.strictObject({ reference: text, text })).optional(),
+      hadith: z.array(z.strictObject({ reference: text, text })).optional(),
+      sourceTexts: z.array(z.strictObject({ sourceId: stableId, locator: text, text })).optional(),
+    }).optional(),
   }),
   "event-participants": z.strictObject({ ...metadata, ...evidence, eventId: stableId, personId: stableId, role: stableId }),
   "event-locations": z.strictObject({ ...metadata, ...historical, eventId: stableId, locationId: stableId, role: stableId }),

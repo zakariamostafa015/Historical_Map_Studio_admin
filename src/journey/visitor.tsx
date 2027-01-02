@@ -134,6 +134,8 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
   const [profileId, setProfileId] = useState<string | null>(null);
   const [placeSheetId, setPlaceSheetId] = useState<string | null>(null);
   const [participantsOpen, setParticipantsOpen] = useState(false);
+  const [detailOpen, setDetailOpen] = useState(false);
+  const [sourceTab, setSourceTab] = useState(0);
   const [cardEventId, setCardEventId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(4.35);
   const [mapReady, setMapReady] = useState(false);
@@ -483,7 +485,7 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
       event.preventDefault();
       setPlaying((p) => !p);
     }
-    if (event.key === "Escape") { setProfileId(null); setPlaceSheetId(null); setPickerOpen(false); setParticipantsOpen(false); }
+    if (event.key === "Escape") { setProfileId(null); setPlaceSheetId(null); setPickerOpen(false); setParticipantsOpen(false); setDetailOpen(false); }
   };
 
   const meta = cardEvent ? categoryMeta(cardEvent.category) : null;
@@ -568,6 +570,11 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
               )}
             </div>
             {cardEvent.sourceLabel && <p className="jv-card-source">المصدر: <strong>{cardEvent.sourceLabel}</strong></p>}
+            <button type="button" className="jv-detail-btn" onClick={() => { setSourceTab(0); setDetailOpen(true); }}
+              aria-haspopup="dialog">
+              <span aria-hidden="true">📖</span> اقرأ تفاصيل الحدث والمصادر
+              <span className="jv-detail-hint">دوس هنا للقراءة الكاملة</span>
+            </button>
           </div>
           <div className="jv-dots" role="group" aria-label="أحداث الرحلة">
             {timeline.map((entry, index) => (
@@ -595,6 +602,58 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
             </button>
             <button type="button" className="jv-prev" onClick={() => goTo(stepIndex - 1)} disabled={stepIndex <= 0} aria-label="الحدث السابق">السابق</button>
           </nav>
+        </section>
+      )}
+
+      {detailOpen && cardEvent && (
+        <section className="jv-sheet jv-detail" role="dialog" aria-label={`تفاصيل ${cardEvent.title}`}>
+          <button type="button" className="jv-sheet-close" onClick={() => setDetailOpen(false)} aria-label="إغلاق">✕</button>
+          <p className="jv-detail-meta">{cardEvent.dateLabel} · {cardEvent.placeId ? placeById.get(cardEvent.placeId)?.name : ""}</p>
+          <h2>{cardEvent.title}</h2>
+          <p className="jv-sheet-notes">{cardEvent.detail || cardEvent.story}</p>
+          {cardEvent.verses.length > 0 && (
+            <div className="jv-quran">
+              <h3>۞ من القرآن الكريم</h3>
+              {cardEvent.verses.map((v, i) => (
+                <blockquote key={i}><p>﴿{v.text}﴾</p><cite>{v.reference}</cite></blockquote>
+              ))}
+            </div>
+          )}
+          {cardEvent.hadith.length > 0 && (
+            <div className="jv-hadith">
+              <h3>☾ من الحديث والسنة</h3>
+              {cardEvent.hadith.map((h, i) => (
+                <blockquote key={i}><p>«{h.text}»</p><cite>{h.reference}</cite></blockquote>
+              ))}
+            </div>
+          )}
+          {cardEvent.sourceTexts.length > 0 && (
+            <div className="jv-source-read">
+              <h3>اقرأ من المصدر</h3>
+              {cardEvent.sourceTexts.length > 1 && (
+                <div className="jv-source-tabs" role="tablist" aria-label="اختر المصدر">
+                  {cardEvent.sourceTexts.map((t, i) => (
+                    <button key={t.sourceId + i} type="button" role="tab" aria-selected={sourceTab === i}
+                      className={sourceTab === i ? "is-active" : ""} onClick={() => setSourceTab(i)}>
+                      {t.sourceTitle}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {cardEvent.sourceTexts[Math.min(sourceTab, cardEvent.sourceTexts.length - 1)] && (
+                <article>
+                  <p className="jv-source-locator">
+                    {cardEvent.sourceTexts[Math.min(sourceTab, cardEvent.sourceTexts.length - 1)].sourceTitle}
+                    {" — "}{cardEvent.sourceTexts[Math.min(sourceTab, cardEvent.sourceTexts.length - 1)].locator}
+                  </p>
+                  <p className="jv-sheet-notes">{cardEvent.sourceTexts[Math.min(sourceTab, cardEvent.sourceTexts.length - 1)].text}</p>
+                </article>
+              )}
+            </div>
+          )}
+          {!cardEvent.verses.length && !cardEvent.hadith.length && !cardEvent.sourceTexts.length && (
+            <p className="jv-sheet-notes">المصدر: <strong>{cardEvent.sourceLabel || "قيد التوثيق"}</strong></p>
+          )}
         </section>
       )}
 

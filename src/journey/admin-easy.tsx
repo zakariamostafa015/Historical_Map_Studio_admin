@@ -235,6 +235,10 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   // Event form
   const [eventTitle, setEventTitle] = useState("");
   const [eventStory, setEventStory] = useState("");
+  const [eventDetail, setEventDetail] = useState("");
+  const [eventVerses, setEventVerses] = useState("");
+  const [eventHadith, setEventHadith] = useState("");
+  const [eventSourceTexts, setEventSourceTexts] = useState("");
   const [eventCategory, setEventCategory] = useState("other");
   const [eventCalendar, setEventCalendar] = useState<"hijri" | "gregorian">("hijri");
   const [eventYear, setEventYear] = useState("1");
@@ -631,6 +635,10 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     const existing = data.events.find((e) => e.id === id);
     if (!existing) { setEventTitle(""); setEventStory(""); setEventCitations([]); setEventParticipants([]); return; }
     setEventTitle(existing.title); setEventStory(existing.story);
+    setEventDetail(existing.detail);
+    setEventVerses(existing.verses.map((v) => `${v.reference} | ${v.text}`).join("\n"));
+    setEventHadith(existing.hadith.map((h) => `${h.reference} | ${h.text}`).join("\n"));
+    setEventSourceTexts(existing.sourceTexts.map((t) => `${t.sourceId} | ${t.locator} | ${t.text}`).join("\n"));
     setEventCategory(existing.category); setEventPlaceId(existing.placeId ?? "");
     setEventParticipants(existing.participantIds); setEventCitations(existing.citationIds);
     setEventMediaId(existing.mediaIds[0] ?? "");
@@ -667,6 +675,16 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         imageUrl: media?.url ?? (eventVisual === "image" ? eventImageUrl.trim() : ""),
         imageAttribution: media?.attribution ?? "",
         pattern: categoryMeta(eventCategory).pattern,
+        detail: eventDetail.trim(),
+        readings: {
+          verses: eventVerses.split("\n").map((l) => l.split("|").map((x) => x.trim()))
+            .filter((a) => a.length >= 2 && a[0] && a[1]).map(([reference, ...rest]) => ({ reference, text: rest.join(" | ") })),
+          hadith: eventHadith.split("\n").map((l) => l.split("|").map((x) => x.trim()))
+            .filter((a) => a.length >= 2 && a[0] && a[1]).map(([reference, ...rest]) => ({ reference, text: rest.join(" | ") })),
+          sourceTexts: eventSourceTexts.split("\n").map((l) => l.split("|").map((x) => x.trim()))
+            .filter((a) => a.length >= 3 && a[0] && a[2])
+            .map(([sourceId, locator, ...rest]) => ({ sourceId, locator, text: rest.join(" | ") })),
+        },
       },
     }, "أُضيف الحدث إلى المقترحات. محطات الشخصيات تُشتق منه تلقائيًا.");
     setEventTitle(""); setEventStory(""); setEventParticipants([]); setEventCitations([]); setEditingEventId("");
@@ -840,6 +858,11 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           image: p.imageUrl ? { url: String(p.imageUrl), attribution: "" } : null,
           status: "draft", citationIds: (p.citationIds as string[]) ?? [],
           mediaIds: (p.mediaIds as string[]) ?? [], waypoints: [],
+          detail: String(p.detail ?? ""),
+          verses: ((p.readings as { verses?: { reference: string; text: string }[] } | undefined)?.verses) ?? [],
+          hadith: ((p.readings as { hadith?: { reference: string; text: string }[] } | undefined)?.hadith) ?? [],
+          sourceTexts: (((p.readings as { sourceTexts?: { sourceId: string; locator: string; text: string }[] } | undefined)?.sourceTexts) ?? [])
+            .map((t) => ({ ...t, sourceTitle: data.sources.find((src) => src.id === t.sourceId)?.title ?? t.sourceId })),
         };
         if (existingIndex >= 0) events[existingIndex] = { ...events[existingIndex], ...record };
         else events.push(record);
@@ -1204,6 +1227,21 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 <input dir="ltr" value={eventImageUrl} onChange={(e) => setEventImageUrl(e.target.value)} placeholder="https://…" />
               </label>
             )}
+            <label>تفاصيل الحدث الكاملة (تظهر عند دوس الزائر على الكارت)
+              <textarea value={eventDetail} onChange={(e) => setEventDetail(e.target.value)} rows={4} />
+            </label>
+            <label>آيات قرآنية (كل آية سطر: المرجع | نص الآية)
+              <textarea value={eventVerses} onChange={(e) => setEventVerses(e.target.value)} rows={3}
+                placeholder="سورة الفيل: 1 | أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ" />
+            </label>
+            <label>أحاديث (كل حديث سطر: المرجع | النص)
+              <textarea value={eventHadith} onChange={(e) => setEventHadith(e.target.value)} rows={3} />
+            </label>
+            <label>نصوص المصادر للقراءة (كل مصدر سطر: معرف المصدر | الموضع | النص)
+              <textarea value={eventSourceTexts} onChange={(e) => setEventSourceTexts(e.target.value)} rows={4}
+                placeholder="source-raheeq | باب المولد | نص القراءة…" />
+            </label>
+            <p className="ja-hint">معرفات المصادر: {previewData.sources.map((src) => src.id).join("، ")}</p>
             <WarningList warnings={eventWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
             </>)}
             <StepNav step={step} total={3} onBack={() => setStep(step - 1)} onNext={goNext}

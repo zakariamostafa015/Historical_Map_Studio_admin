@@ -66,7 +66,8 @@ export function proposalsToDraftPatch(proposals: EasyProposal[], now = new Date(
         collections.events.push({
           ...base, id: p.id, title: ar(p.title), summary: ar(p.story),
           category: p.category, date: p.date, citationIds: p.citationIds ?? [],
-          mediaIds: p.mediaIds ?? [],
+          mediaIds: p.mediaIds ?? [], detail: p.detail ? ar(p.detail) : undefined,
+          readings: p.readings ?? undefined,
         });
         if (p.placeId) {
           collections["event-locations"].push({

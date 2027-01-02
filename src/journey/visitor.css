@@ -473,3 +473,18 @@
 }
 .jv-tree-scroll { direction: ltr; }
 .jv-tree { direction: rtl; }
+
+.jv-detail-btn{display:flex;align-items:center;gap:.45rem;width:100%;margin:.55rem 0 .2rem;padding:.65rem .8rem;border:2px solid #0e7a5f;border-radius:14px;background:#e9f6ef;color:#0b5c48;font:inherit;font-weight:700;cursor:pointer}
+.jv-detail-btn:hover{background:#d7efe2}.jv-detail-btn:focus-visible{outline:3px solid #e85d4a;outline-offset:2px}
+.jv-detail-hint{margin-inline-start:auto;font-size:.72rem;font-weight:400;color:#5b6b63}
+.jv-detail{max-block-size:86dvh;overflow:auto}.jv-detail-meta{color:#5b6b63;font-size:.8rem;margin:0}
+.jv-quran{margin:.8rem 0;padding:.8rem 1rem;border:2px solid #0e7a5f;border-radius:16px;background:linear-gradient(160deg,#eefaf2,#fff8ec)}
+.jv-quran h3{color:#0b5c48!important;text-align:center}
+.jv-quran blockquote{margin:.5rem 0;text-align:center}.jv-quran blockquote p{font-size:1.15rem;line-height:2;color:#123c30}
+.jv-quran cite,.jv-hadith cite{font-size:.78rem;color:#5b6b63;font-style:normal}
+.jv-hadith{margin:.8rem 0;padding:.8rem 1rem;border:2px solid #147d9e;border-radius:16px;background:linear-gradient(160deg,#eaf4fa,#fff8ec)}
+.jv-hadith h3{color:#0f5d78!important}.jv-hadith blockquote{margin:.5rem 0}.jv-hadith blockquote p{line-height:1.9;color:#173a47}
+.jv-source-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+.jv-source-tabs button{padding:.4rem .7rem;border:1.5px solid #0e7a5f;border-radius:999px;background:#fff8ec;font:inherit;cursor:pointer}
+.jv-source-tabs button.is-active{background:#0e7a5f;color:#fff;font-weight:700}
+.jv-source-locator{font-weight:700;color:#0b5c48}

@@ -104,6 +104,10 @@ export interface JourneyEvent {
   mediaIds: string[];
   /** Admin-edited journey waypoints into this event's place (avoid sea). */
   waypoints: Coord[];
+  detail: string;
+  verses: { reference: string; text: string }[];
+  hadith: { reference: string; text: string }[];
+  sourceTexts: { sourceId: string; sourceTitle: string; locator: string; text: string }[];
 }
 
 export interface JourneyRelation {
@@ -186,6 +190,14 @@ export const CATEGORY_META: Record<string, { label: string; color: string; patte
   political: { label: "حدث سياسي", color: "#7a4fa3", pattern: "diamonds" },
   death: { label: "وفاة", color: "#5b6b63", pattern: "dots" },
   other: { label: "حدث", color: "#b3541e", pattern: "grid" },
+  birth: { label: "ميلاد", color: "#2e7d32", pattern: "arches" },
+  marriage: { label: "زواج", color: "#c2457a", pattern: "diamonds" },
+  revelation: { label: "وحي", color: "#0e7a5f", pattern: "arches" },
+  treaty: { label: "صلح / عهد", color: "#147d9e", pattern: "waves" },
+  delegation: { label: "وفد", color: "#7a4fa3", pattern: "diamonds" },
+  expedition: { label: "سرية", color: "#d96c2c", pattern: "stripes" },
+  pilgrimage: { label: "حج / عمرة", color: "#0e7c86", pattern: "arches" },
+  personal: { label: "حدث شخصي", color: "#38618c", pattern: "dots" },
 };
 export function categoryMeta(category: string) {
   return CATEGORY_META[category] ?? CATEGORY_META.other;
@@ -316,6 +328,13 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
       citationIds: e.citationIds ?? [],
       mediaIds: e.mediaIds ?? [],
       waypoints: (e.journeyWaypoints ?? []) as Coord[],
+      detail: ar(e.detail),
+      verses: e.readings?.verses ?? [],
+      hadith: e.readings?.hadith ?? [],
+      sourceTexts: (e.readings?.sourceTexts ?? []).map((t: AnyRecord) => ({
+        sourceId: t.sourceId, sourceTitle: sourceById.get(t.sourceId) ?? t.sourceId,
+        locator: t.locator ?? "", text: t.text ?? "",
+      })),
     };
   }).sort((a, b) => a.sortKey - b.sortKey || a.id.localeCompare(b.id));
 
