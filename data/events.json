@@ -290,5 +290,42 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-abd-al-muttalib-death",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "وفاة عبد المطلب وكفالة أبي طالب"
+    },
+    "summary": {
+      "ar": "مات عبد المطلب بعد أن أوصى أبا طالب بكفالة حفيده ﷺ، فضمّه أبو طالب إلى أولاده وقدّمه عليهم وظل يحميه ويدافع عنه عقودًا. عمره نحو ثماني سنوات."
+    },
+    "category": "death",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 578
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abd-al-muttalib-death-raheeq",
+      "cit-event-abd-al-muttalib-death-ibn-hisham",
+      "cit-event-abd-al-muttalib-death-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-abd-al-muttalib-death-raheeq",
+      "cit-event-abd-al-muttalib-death-ibn-hisham",
+      "cit-event-abd-al-muttalib-death-ibn-kathir"
+    ],
+    "mediaIds": []
   }
 ]
