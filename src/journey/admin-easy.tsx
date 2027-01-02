@@ -314,24 +314,26 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     const map = mapRef.current;
     const source = map?.getSource("draft") as { setData: (d: unknown) => void } | undefined;
     if (!source) return;
-    const features: unknown[] = borderPoints.map((coord) => ({
+    // Tab isolation: each tab paints ONLY its own overlay. State is kept,
+    // so returning to a tab restores its overlay exactly as left.
+    const features: unknown[] = tab === "border" ? borderPoints.map((coord) => ({
       type: "Feature", properties: {}, geometry: { type: "Point", coordinates: coord },
-    }));
-    if (borderPoints.length >= 3) {
+    })) : [];
+    if (tab === "border" && borderPoints.length >= 3) {
       features.push({
         type: "Feature", properties: {},
         geometry: { type: "Polygon", coordinates: [[...borderPoints, borderPoints[0]]] },
       });
-    } else if (borderPoints.length === 2) {
+    } else if (tab === "border" && borderPoints.length === 2) {
       features.push({
         type: "Feature", properties: {},
         geometry: { type: "LineString", coordinates: borderPoints },
       });
     }
-    if (placeCoord) {
+    if (tab === "place" && placeCoord) {
       features.push({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: placeCoord } });
     }
-    const segment = journeyForEvent(data, journeyEventId);
+    const segment = tab === "journey" ? journeyForEvent(data, journeyEventId) : null;
     if (segment) {
       // Draw the existing generated path itself (arc per leg, as footprints walk).
       features.push({ type: "Feature", properties: { kind: "path" },
@@ -343,7 +345,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         geometry: { type: "Point", coordinates: segment.to } });
     }
     source.setData({ type: "FeatureCollection", features });
-  }, [borderPoints, placeCoord, waypoints, journeyEventId, data]);
+  }, [borderPoints, placeCoord, waypoints, journeyEventId, data, tab]);
 
   useEffect(() => { paintDraft(); }, [paintDraft]);
 
@@ -378,7 +380,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         else if (tabRef.current === "journey") {
           // Single click never splits the path; double-click does.
         }
-        else setPlaceCoord(coord);
+        else if (tabRef.current === "place") setPlaceCoord(coord);
       });
     })();
     return () => {
@@ -404,8 +406,10 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     let cancelled = false;
     (async () => {
       const maplibre = await import("maplibre-gl");
-      if (cancelled || !mapRef.current || !journey) return;
+      if (cancelled || !mapRef.current) return;
       waypointMarkersRef.current.forEach((m) => m.remove());
+      waypointMarkersRef.current = [];
+      if (tab !== "journey" || !journey) return;
       const map = mapRef.current;
       // Manual pointer drag (window listeners) so live updates while dragging
       // never lose the drag when markers re-render; map pan pauses meanwhile.
@@ -473,7 +477,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       waypointMarkersRef.current = markers;
     })();
     return () => { cancelled = true; };
-  }, [waypoints, journey, pushWaypointHistory]);
+  }, [waypoints, journey, pushWaypointHistory, tab]);
 
   const searchPlace = async () => {
     if (!searchText.trim()) return;

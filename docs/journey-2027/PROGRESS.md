@@ -95,3 +95,6 @@
       (no per-leg "+" handles, no split/curves, straight editor line);
       split only on double-click or «إضافة نقطة تقسيم» button; numbered
       waypoints drag freely, tap deletes.
+- [x] EA-12 tab isolation: path/border/place overlays paint only on their
+      own tab and markers are removed on leaving; state preserved, so
+      returning restores the overlay exactly as left.
