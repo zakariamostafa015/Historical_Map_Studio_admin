@@ -13,6 +13,7 @@ import {
 } from "./model";
 import { adminStyle } from "./map-style";
 import { JourneyVisitor } from "./visitor";
+import { parseProposalsFile, proposalsToDraftPatch, type DraftPatch } from "./proposals";
 import "./admin-easy.css";
 
 type MapLibreModule = typeof import("maplibre-gl", { with: { "resolution-mode": "import" } });
@@ -162,6 +163,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [importedPatch, setImportedPatch] = useState<DraftPatch | null>(null);
+  const [importError, setImportError] = useState("");
   const [notice, setNotice] = useState("");
   const [step, setStep] = useState(0);
   const [ackWarnings, setAckWarnings] = useState(false);
@@ -1205,7 +1208,58 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         >
           الأدوات المتقدمة {advancedOpen ? "▾" : "◂"}
         </button>
-        {advancedOpen && <div className="ja-advanced-body">{advanced}</div>}
+        {advancedOpen && (
+          <div className="ja-advanced-body">
+            <section className="ja-panel" aria-label="استيراد مقترحات الأدمن المبسط">
+              <h2>استيراد مقترحات الأدمن المبسط للمراجعة</h2>
+              <p className="ja-hint">
+                ارفع ملف المقترحات JSON، هيتحول لسجلات مسودة «قيد المراجعة»
+                جاهزة للاعتماد هنا. النشر النهائي صلاحية منفصلة، ومفيش حفظ
+                مباشر على السايت في الإنتاج.
+              </p>
+              <label>ملف المقترحات
+                <input type="file" accept="application/json" onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  try {
+                    const proposals = parseProposalsFile(await file.text());
+                    setImportedPatch(proposalsToDraftPatch(proposals));
+                    setImportError("");
+                  } catch (error) {
+                    setImportedPatch(null);
+                    setImportError(error instanceof Error ? error.message : "ملف غير صالح.");
+                  }
+                }} />
+              </label>
+              {importError && <p className="ja-warnings" role="alert">{importError}</p>}
+              {importedPatch && (
+                <div>
+                  <p><strong>{importedPatch.summaries.length} مقترح</strong> جاهز كمسودة قيد المراجعة:</p>
+                  <ul>
+                    {importedPatch.summaries.map((summary, index) => <li key={index}>{summary}</li>)}
+                  </ul>
+                  <p className="ja-hint">
+                    سجلات: {Object.entries(importedPatch.collections)
+                      .filter(([, rows]) => rows.length)
+                      .map(([name, rows]) => `${name} (${rows.length})`).join("، ")}
+                    {importedPatch.journeyWaypoints.length
+                      ? `، تعديلات مسار (${importedPatch.journeyWaypoints.length})` : ""}
+                  </p>
+                  <button type="button" className="ja-btn ja-btn-primary" onClick={() => {
+                    const blob = new Blob([JSON.stringify(importedPatch, null, 2)], { type: "application/json" });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = "easy-admin-draft-patch.json";
+                    link.click();
+                    URL.revokeObjectURL(url);
+                  }}>تنزيل المسودة للاعتماد</button>
+                </div>
+              )}
+            </section>
+            {advanced}
+          </div>
+        )}
       </section>
 
       {previewOpen && (

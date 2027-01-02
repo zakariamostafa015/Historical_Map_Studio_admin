@@ -4,6 +4,7 @@ import {
   buildJourneyData, buildTimeline, characterStops, footprintsAlong,
   familyTree, footprintsThrough, journeyBetween, statusLabel, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
 } from "../src/journey/model";
+import { parseProposalsFile, proposalsToDraftPatch } from "../src/journey/proposals";
 
 function fixture(): JourneyData {
   return buildJourneyData({
@@ -145,4 +146,20 @@ test("EA-1 footprints follow admin waypoints", () => {
   assert.ok(prints.length > 10);
   assert.ok(prints.some((f) => f.coord[0] > 40)); // bows inland via waypoint, not straight over sea
   assert.equal(footprintsThrough([[0, 0], [1, 1]], 0).length, 0);
+});
+
+test("EA-3 proposals import as in-review draft records", () => {
+  const proposals = parseProposalsFile(JSON.stringify({ proposals: [
+    { kind: "event", summary: "حدث", payload: { id: "e9", title: "حدث جديد", story: "", category: "other", date: {}, placeId: "mecca", participantIds: ["a"], citationIds: ["c1"] } },
+    { kind: "journey", summary: "مسار", payload: { eventId: "e9", waypoints: [[40, 23]] } },
+    { kind: "citation", summary: "استشهاد", payload: { id: "c9", sourceId: "s1", locator: "ص ١", claim: "ادعاء" } },
+  ] }));
+  const patch = proposalsToDraftPatch(proposals, new Date("2027-01-02T00:00:00Z"));
+  assert.equal(patch.editorialStatus, "in-review");
+  assert.equal(patch.collections.events[0].editorialStatus, "in-review");
+  assert.deepEqual(patch.collections.events[0].citationIds, ["c1"]);
+  assert.equal(patch.collections["event-participants"].length, 1);
+  assert.equal(patch.journeyWaypoints[0].eventId, "e9");
+  assert.throws(() => parseProposalsFile("{}"));
+  assert.throws(() => parseProposalsFile(JSON.stringify({ proposals: [{ kind: "hack", payload: {} }] })));
 });

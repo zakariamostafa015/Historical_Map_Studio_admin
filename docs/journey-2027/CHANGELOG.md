@@ -26,3 +26,4 @@
 - 2027-01-02 EA-0: easy-admin completion plan (phases EA-1..EA-5).
 - 2027-01-02 EA-1: DTO sources/citations/media/status/alt-names/icon/waypoints; 161 tests.
 - 2027-01-02 EA-2: wizard categories, citation picker, edit existing, status badges, warnings, unified search, journey/media tabs.
+- 2027-01-02 EA-3: proposals send-for-review + advanced import as in-review draft patch; 162 tests.
