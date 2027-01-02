@@ -1502,5 +1502,149 @@
       "kind": "section",
       "value": "بيعة العقبة الثانية"
     }
+  },
+  {
+    "id": "cit-event-hijra-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الهجرة النبوية إلى المدينة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الهجرة النبوية"
+    }
+  },
+  {
+    "id": "cit-event-hijra-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "الهجرة النبوية إلى المدينة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "هجرة رسول الله إلى المدينة"
+    }
+  },
+  {
+    "id": "cit-event-hijra-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "الهجرة النبوية إلى المدينة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الهجرة النبوية"
+    }
+  },
+  {
+    "id": "cit-event-mosque-brotherhood-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "بناء المسجد النبوي والمؤاخاة وصحيفة المدينة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بناء المسجد، المؤاخاة، ميثاق المدينة"
+    }
+  },
+  {
+    "id": "cit-event-mosque-brotherhood-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "بناء المسجد النبوي والمؤاخاة وصحيفة المدينة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بناء المسجد والمؤاخاة والصحيفة"
+    }
+  },
+  {
+    "id": "cit-event-mosque-brotherhood-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "بناء المسجد النبوي والمؤاخاة وصحيفة المدينة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بناء المسجد والمؤاخاة"
+    }
+  },
+  {
+    "id": "cit-event-adhan-aisha-marriage-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "تشريع الأذان وبناء النبي ﷺ بعائشة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تشريع الأذان"
+    }
+  },
+  {
+    "id": "cit-event-adhan-aisha-marriage-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "تشريع الأذان وبناء النبي ﷺ بعائشة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الأذان وبناء النبي بعائشة"
+    }
+  },
+  {
+    "id": "cit-event-adhan-aisha-marriage-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "تشريع الأذان وبناء النبي ﷺ بعائشة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الأذان"
+    }
   }
 ]

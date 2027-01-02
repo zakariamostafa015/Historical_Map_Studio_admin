@@ -724,5 +724,137 @@
     "citationIds": [
       "cit-event-aqaba-1-raheeq"
     ]
+  },
+  {
+    "id": "aisha-bint-abi-bakr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عائشة بنت أبي بكر"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "أم المؤمنين، زوج النبي ﷺ وأفقه نساء الأمة."
+    },
+    "biographyCitationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq"
+    ]
+  },
+  {
+    "id": "asma-bint-abi-bakr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أسماء بنت أبي بكر"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "ذات النطاقين، حملت الطعام إلى النبي ﷺ وأبيها في الغار."
+    },
+    "biographyCitationIds": [
+      "cit-event-hijra-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-hijra-raheeq"
+    ]
+  },
+  {
+    "id": "salman-al-farisi",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "سلمان الفارسي"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "صحابي فارسي طلب الحق حتى أسلم، صاحب فكرة الخندق."
+    },
+    "biographyCitationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ]
+  },
+  {
+    "id": "abdullah-ibn-salam",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عبد الله بن سلام"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "حبر يهود بني قينقاع الذي أسلم عند قدوم النبي ﷺ المدينة."
+    },
+    "biographyCitationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ]
+  },
+  {
+    "id": "saad-ibn-muadh",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "سعد بن معاذ"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "سيد الأوس، اهتز عرش الرحمن لموته بعد بني قريظة."
+    },
+    "biographyCitationIds": [
+      "cit-event-mosque-brotherhood-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq"
+    ]
+  },
+  {
+    "id": "abu-ayyub-al-ansari",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أبو أيوب الأنصاري"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "نزل النبي ﷺ في داره أول قدومه المدينة."
+    },
+    "biographyCitationIds": [
+      "cit-event-hijra-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-hijra-raheeq"
+    ]
   }
 ]

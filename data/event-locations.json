@@ -813,5 +813,124 @@
       "cit-event-aqaba-2-ibn-hisham",
       "cit-event-aqaba-2-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-hijra-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "locationId": "place-mecca",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hijra-place-thawr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "locationId": "place-thawr",
+    "role": "stop",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hijra-place-quba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "locationId": "place-quba",
+    "role": "stop",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hijra-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "locationId": "place-yathrib",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-mosque-brotherhood-place-prophet-mosque",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mosque-brotherhood",
+    "locationId": "place-prophet-mosque",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-mosque-brotherhood-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mosque-brotherhood",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-adhan-aisha-marriage-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-adhan-aisha-marriage",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq",
+      "cit-event-adhan-aisha-marriage-ibn-hisham",
+      "cit-event-adhan-aisha-marriage-ibn-kathir"
+    ]
   }
 ]

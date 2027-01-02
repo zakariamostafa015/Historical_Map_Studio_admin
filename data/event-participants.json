@@ -1449,5 +1449,229 @@
       "cit-event-aqaba-2-ibn-hisham",
       "cit-event-aqaba-2-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-hijra-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "personId": "prophet-muhammad",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hijra-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hijra-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "personId": "ali-ibn-abi-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hijra-asma-bint-abi-bakr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "personId": "asma-bint-abi-bakr",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hijra-abu-ayyub-al-ansari",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hijra",
+    "personId": "abu-ayyub-al-ansari",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-mosque-brotherhood-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mosque-brotherhood",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-mosque-brotherhood-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mosque-brotherhood",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-mosque-brotherhood-umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mosque-brotherhood",
+    "personId": "umar-ibn-al-khattab",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-mosque-brotherhood-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mosque-brotherhood",
+    "personId": "ali-ibn-abi-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-mosque-brotherhood-saad-ibn-muadh",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-mosque-brotherhood",
+    "personId": "saad-ibn-muadh",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-adhan-aisha-marriage-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-adhan-aisha-marriage",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq",
+      "cit-event-adhan-aisha-marriage-ibn-hisham",
+      "cit-event-adhan-aisha-marriage-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-adhan-aisha-marriage-bilal-ibn-rabah",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-adhan-aisha-marriage",
+    "personId": "bilal-ibn-rabah",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq",
+      "cit-event-adhan-aisha-marriage-ibn-hisham",
+      "cit-event-adhan-aisha-marriage-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-adhan-aisha-marriage-aisha-bint-abi-bakr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-adhan-aisha-marriage",
+    "personId": "aisha-bint-abi-bakr",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq",
+      "cit-event-adhan-aisha-marriage-ibn-hisham",
+      "cit-event-adhan-aisha-marriage-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-adhan-aisha-marriage-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-adhan-aisha-marriage",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq",
+      "cit-event-adhan-aisha-marriage-ibn-hisham",
+      "cit-event-adhan-aisha-marriage-ibn-kathir"
+    ]
   }
 ]

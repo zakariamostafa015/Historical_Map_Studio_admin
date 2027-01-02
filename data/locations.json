@@ -748,5 +748,155 @@
       },
       "originalText": null
     }
+  },
+  {
+    "id": "place-thawr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "غار ثور"
+    },
+    "featureType": "cave",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        39.85,
+        21.377
+      ]
+    },
+    "modernReference": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-hijra-raheeq"
+      ]
+    },
+    "accuracy": "approximate",
+    "uncertaintyRadiusMeters": null,
+    "uncertaintyArea": null,
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hijra-raheeq"
+    ],
+    "notes": {
+      "ar": "غار جنوب مكة اختبأ فيه النبي ﷺ وأبو بكر ثلاث ليال في الهجرة."
+    },
+    "validDuring": {
+      "kind": "range",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "start": {
+        "precision": "year",
+        "year": 570
+      },
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "originalText": null
+    }
+  },
+  {
+    "id": "place-quba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "قباء"
+    },
+    "featureType": "settlement",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        39.617,
+        24.439
+      ]
+    },
+    "modernReference": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-hijra-raheeq"
+      ]
+    },
+    "accuracy": "approximate",
+    "uncertaintyRadiusMeters": null,
+    "uncertaintyArea": null,
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hijra-raheeq"
+    ],
+    "notes": {
+      "ar": "قرية جنوب المدينة أسس فيها أول مسجد في الإسلام."
+    },
+    "validDuring": {
+      "kind": "range",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "start": {
+        "precision": "year",
+        "year": 570
+      },
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "originalText": null
+    }
+  },
+  {
+    "id": "place-prophet-mosque",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "المسجد النبوي"
+    },
+    "featureType": "landmark",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        39.612,
+        24.468
+      ]
+    },
+    "modernReference": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-mosque-brotherhood-raheeq"
+      ]
+    },
+    "accuracy": "approximate",
+    "uncertaintyRadiusMeters": null,
+    "uncertaintyArea": null,
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq"
+    ],
+    "notes": {
+      "ar": "مسجد النبي ﷺ بالمدينة، مركز الدولة والمجتمع."
+    },
+    "validDuring": {
+      "kind": "range",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "start": {
+        "precision": "year",
+        "year": 570
+      },
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "originalText": null
+    }
   }
 ]

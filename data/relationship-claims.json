@@ -362,5 +362,52 @@
     "citationIds": [
       "cit-event-children-khadija-raheeq"
     ]
+  },
+  {
+    "id": "rel-abu-bakr-al-siddiq-aisha-bint-abi-bakr-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "abu-bakr-al-siddiq",
+    "toPersonId": "aisha-bint-abi-bakr",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-first-believers-raheeq"
+    ],
+    "parentRole": "father"
+  },
+  {
+    "id": "rel-abu-bakr-al-siddiq-asma-bint-abi-bakr-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "abu-bakr-al-siddiq",
+    "toPersonId": "asma-bint-abi-bakr",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-first-believers-raheeq"
+    ],
+    "parentRole": "father"
+  },
+  {
+    "id": "rel-prophet-muhammad-aisha-bint-abi-bakr-spouse",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "prophet-muhammad",
+    "toPersonId": "aisha-bint-abi-bakr",
+    "kind": "spouse",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-birth-raheeq"
+    ]
   }
 ]

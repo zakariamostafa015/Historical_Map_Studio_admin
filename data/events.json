@@ -1953,5 +1953,195 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-hijra",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "الهجرة النبوية إلى المدينة"
+    },
+    "summary": {
+      "ar": "خرج النبي ﷺ مع أبي بكر من مكة ليلًا واختبآ في غار ثور ثلاث ليال، ثم سلكا طريق الساحل حتى وصلا قباء فأسس مسجدها، ثم دخل المدينة فاستقبله أهلها بالفرح ونزل عند أبي أيوب الأنصاري."
+    },
+    "category": "migration",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "stated",
+      "date": {
+        "precision": "month",
+        "year": 1,
+        "month": 3
+      },
+      "originalText": null
+    },
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-hijra-raheeq",
+      "cit-event-hijra-ibn-hisham",
+      "cit-event-hijra-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "detail": {
+      "ar": "اجتمعت قريش في دار الندوة على قتله ﷺ فأخبره جبريل، وخرج من بينهم ونام علي في فراشه يرد الأمانات. لحق سراقة بن مالك بهما في الطريق فساخت قوائم فرسه فطلب الأمان. وصل قباء في ربيع الأول فأقام أيامًا وأسس مسجد قباء، ثم دخل المدينة يوم الجمعة وصلى أول جمعة في بني سالم، ونزل عند أبي أيوب حتى بني المسجد والحجرات."
+    },
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة التوبة: 40",
+          "text": "إِذْ هُمَا فِي الْغَارِ إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا"
+        }
+      ],
+      "poetry": [
+        {
+          "reference": "نشيد استقبال أهل المدينة كما يروى في السيرة",
+          "text": "طلع البدر علينا\\nمن ثنيات الوداع"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "هجرة رسول الله إلى المدينة",
+          "text": "اجتمعت قريش في دار الندوة على قتله ﷺ فأخبره جبريل، وخرج من بينهم ونام علي في فراشه يرد الأمانات. لحق سراقة بن مالك بهما في الطريق فساخت قوائم فرسه فطلب الأمان. وصل قباء في ربيع الأول فأقام أيامًا وأسس مسجد قباء، ثم دخل المدينة يوم الجمعة وصلى أول جمعة في بني سالم، ونزل عند أبي أيوب حتى بني المسجد والحجرات. خرج النبي ﷺ مع أبي بكر من مكة ليلًا واختبآ في غار ثور ثلاث ليال، ثم سلكا طريق الساحل حتى وصلا قباء فأسس مسجدها، ثم دخل المدينة فاستقبله أهلها بالفرح ونزل عند أبي أيوب الأنصاري."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "الهجرة النبوية",
+          "text": "خرج النبي ﷺ مع أبي بكر من مكة ليلًا واختبآ في غار ثور ثلاث ليال، ثم سلكا طريق الساحل حتى وصلا قباء فأسس مسجدها، ثم دخل المدينة فاستقبله أهلها بالفرح ونزل عند أبي أيوب الأنصاري."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "الهجرة النبوية",
+          "text": "خرج النبي ﷺ مع أبي بكر من مكة ليلًا واختبآ في غار ثور ثلاث ليال، ثم سلكا طريق الساحل حتى وصلا قباء فأسس مسجدها، ثم دخل المدينة فاستقبله أهلها بالفرح ونزل عند أبي أيوب الأنصاري."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-mosque-brotherhood",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "بناء المسجد النبوي والمؤاخاة وصحيفة المدينة"
+    },
+    "summary": {
+      "ar": "بنى النبي ﷺ مسجده في مربد لغلامين يتيمين اشتراه، وآخى بين المهاجرين والأنصار، وكتب صحيفة المدينة تنظم العلاقة بين المسلمين واليهود وسائر أهلها أمة واحدة."
+    },
+    "category": "political",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-mosque-brotherhood-raheeq",
+      "cit-event-mosque-brotherhood-ibn-hisham",
+      "cit-event-mosque-brotherhood-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة التوبة: 108",
+          "text": "لَمَسْجِدٌ أُسِّسَ عَلَى التَّقْوَىٰ مِنْ أَوَّلِ يَوْمٍ أَحَقُّ أَن تَقُومَ فِيهِ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "بناء المسجد والمؤاخاة والصحيفة",
+          "text": "بنى النبي ﷺ مسجده في مربد لغلامين يتيمين اشتراه، وآخى بين المهاجرين والأنصار، وكتب صحيفة المدينة تنظم العلاقة بين المسلمين واليهود وسائر أهلها أمة واحدة."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "بناء المسجد، المؤاخاة، ميثاق المدينة",
+          "text": "بنى النبي ﷺ مسجده في مربد لغلامين يتيمين اشتراه، وآخى بين المهاجرين والأنصار، وكتب صحيفة المدينة تنظم العلاقة بين المسلمين واليهود وسائر أهلها أمة واحدة."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "بناء المسجد والمؤاخاة",
+          "text": "بنى النبي ﷺ مسجده في مربد لغلامين يتيمين اشتراه، وآخى بين المهاجرين والأنصار، وكتب صحيفة المدينة تنظم العلاقة بين المسلمين واليهود وسائر أهلها أمة واحدة."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-adhan-aisha-marriage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "تشريع الأذان وبناء النبي ﷺ بعائشة"
+    },
+    "summary": {
+      "ar": "رأى عبد الله بن زيد الأذان في المنام فأقره النبي ﷺ وأمر بلالًا أن يؤذن به. وبنى النبي ﷺ بعائشة بنت أبي بكر في شوال من السنة الأولى على المشهور."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 1
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq",
+      "cit-event-adhan-aisha-marriage-ibn-hisham",
+      "cit-event-adhan-aisha-marriage-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-adhan-aisha-marriage-raheeq",
+      "cit-event-adhan-aisha-marriage-ibn-hisham",
+      "cit-event-adhan-aisha-marriage-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "الأذان وبناء النبي بعائشة",
+          "text": "رأى عبد الله بن زيد الأذان في المنام فأقره النبي ﷺ وأمر بلالًا أن يؤذن به. وبنى النبي ﷺ بعائشة بنت أبي بكر في شوال من السنة الأولى على المشهور."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "تشريع الأذان",
+          "text": "رأى عبد الله بن زيد الأذان في المنام فأقره النبي ﷺ وأمر بلالًا أن يؤذن به. وبنى النبي ﷺ بعائشة بنت أبي بكر في شوال من السنة الأولى على المشهور."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "الأذان",
+          "text": "رأى عبد الله بن زيد الأذان في المنام فأقره النبي ﷺ وأمر بلالًا أن يؤذن به. وبنى النبي ﷺ بعائشة بنت أبي بكر في شوال من السنة الأولى على المشهور."
+        }
+      ]
+    }
   }
 ]
