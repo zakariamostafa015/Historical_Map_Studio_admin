@@ -498,5 +498,105 @@
       },
       "originalText": null
     }
+  },
+  {
+    "id": "place-safa",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "جبل الصفا"
+    },
+    "featureType": "mountain",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        39.827,
+        21.423
+      ]
+    },
+    "modernReference": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-public-call-raheeq"
+      ]
+    },
+    "accuracy": "approximate",
+    "uncertaintyRadiusMeters": null,
+    "uncertaintyArea": null,
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-public-call-raheeq"
+    ],
+    "notes": {
+      "ar": "جبل بمكة عند المسجد الحرام، نادى النبي ﷺ قريشًا من عليه."
+    },
+    "validDuring": {
+      "kind": "range",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "start": {
+        "precision": "year",
+        "year": 570
+      },
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "originalText": null
+    }
+  },
+  {
+    "id": "place-dar-al-arqam",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "دار الأرقم بن أبي الأرقم"
+    },
+    "featureType": "landmark",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        39.826,
+        21.424
+      ]
+    },
+    "modernReference": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-persecution-raheeq"
+      ]
+    },
+    "accuracy": "approximate",
+    "uncertaintyRadiusMeters": null,
+    "uncertaintyArea": null,
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-persecution-raheeq"
+    ],
+    "notes": {
+      "ar": "دار عند الصفا اتخذها النبي ﷺ مركزًا للدعوة السرية. الموضع تقريبي."
+    },
+    "validDuring": {
+      "kind": "range",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "start": {
+        "precision": "year",
+        "year": 570
+      },
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "originalText": null
+    }
   }
 ]

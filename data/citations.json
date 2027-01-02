@@ -974,5 +974,101 @@
       "kind": "section",
       "value": "أوائل من أسلم"
     }
+  },
+  {
+    "id": "cit-event-public-call-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الجهر بالدعوة على الصفا"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الجهر بالدعوة"
+    }
+  },
+  {
+    "id": "cit-event-public-call-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "الجهر بالدعوة على الصفا"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الجهر بالدعوة وعداوة قريش"
+    }
+  },
+  {
+    "id": "cit-event-public-call-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "الجهر بالدعوة على الصفا"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الأمر بالجهر بالدعوة"
+    }
+  },
+  {
+    "id": "cit-event-persecution-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "اضطهاد قريش للمستضعفين"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "اضطهاد قريش للمسلمين"
+    }
+  },
+  {
+    "id": "cit-event-persecution-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "اضطهاد قريش للمستضعفين"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تعذيب المستضعفين"
+    }
+  },
+  {
+    "id": "cit-event-persecution-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "اضطهاد قريش للمستضعفين"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "أذى قريش للمسلمين"
+    }
   }
 ]
