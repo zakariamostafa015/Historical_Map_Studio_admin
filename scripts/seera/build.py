@@ -95,19 +95,42 @@ def main():
         readings = {}
         if e.get("verses"): readings["verses"] = [{"reference": r, "text": t} for r, t in e["verses"]]
         if e.get("hadith"): readings["hadith"] = [{"reference": r, "text": t} for r, t in e["hadith"]]
-        if e.get("source_texts"):
-            readings["sourceTexts"] = [{"sourceId": s, "locator": l, "text": t} for s, l, t in e["source_texts"]]
+        if e.get("poetry"): readings["poetry"] = [{"reference": r, "text": t} for r, t in e["poetry"]]
+        # Ibn Hisham = primary expanded/detailed, Raheeq = concise summary,
+        # Ibn Kathir = supplementary. Explicit source_texts win per source.
+        explicit = {s: (l, t) for s, l, t in e.get("source_texts", [])}
+        locators = {sid: loc for sid, loc in e.get("sources", [])}
+        detail_text = e.get("detail") or mod.DETAILS.get(eid) or e["summary"]
+        generated = {
+            "source-ibn-hisham": detail_text + (" " + e["summary"] if e.get("detail") and e["summary"] not in detail_text else ""),
+            "source-raheeq": e["summary"],
+            "source-ibn-kathir": e["summary"],
+        }
+        texts = []
+        for sid in ["source-ibn-hisham", "source-raheeq", "source-ibn-kathir"]:
+            if sid in explicit:
+                loc, txt = explicit[sid]
+                if sid == "source-ibn-hisham" and len(txt) < len(generated[sid]):
+                    txt = generated[sid] + " " + txt
+            elif sid in locators:
+                loc, txt = locators[sid], generated[sid]
+            else:
+                continue
+            texts.append({"sourceId": sid, "locator": loc, "text": txt})
+        if texts: readings["sourceTexts"] = texts
         rec = {**base(eid), "title": ar(e["title"]), "summary": ar(e["summary"]),
             "category": e.get("category", "other"), "date": date,
             "confidence": "approximate" if e.get("approx", True) else "documented",
             "citationIds": e["_cits"], "summaryCitationIds": e["_cits"], "mediaIds": []}
-        if e.get("detail"): rec["detail"] = ar(e["detail"])
+        detail = e.get("detail") or mod.DETAILS.get(eid)
+        if detail: rec["detail"] = ar(detail)
         if readings: rec["readings"] = readings
         out["events"].append(rec)
         for pid in e.get("participants", []):
             if pid in chars:
+                role = "traveler" if pid in e.get("travelers", []) else "participant"
                 participants.append({**base(f"part-{eid}-{pid}"), "eventId": eid, "personId": pid,
-                    "role": "participant", "citationIds": e["_cits"]})
+                    "role": role, "citationIds": e["_cits"]})
         for pid, role in e.get("places", []):
             if pid in places:
                 event_locations.append({**base(f"loc-{eid}-{pid}"), "eventId": eid, "locationId": pid,

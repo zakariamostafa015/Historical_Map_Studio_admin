@@ -488,3 +488,9 @@
 .jv-source-tabs button{padding:.4rem .7rem;border:1.5px solid #0e7a5f;border-radius:999px;background:#fff8ec;font:inherit;cursor:pointer}
 .jv-source-tabs button.is-active{background:#0e7a5f;color:#fff;font-weight:700}
 .jv-source-locator{font-weight:700;color:#0b5c48}
+
+.jv-poetry{margin:.8rem 0;padding:.8rem 1rem;border:2px solid #c2457a;border-radius:16px;background:linear-gradient(160deg,#fdf0f5,#fff8ec);text-align:center}
+.jv-poetry h3{color:#9c2f5e!important}.jv-poetry blockquote{margin:.5rem 0}
+.jv-verse-line{margin:.15rem 0;font-size:1.05rem;line-height:1.9;color:#5c1f3a;font-style:italic}
+.jv-poetry cite{font-size:.78rem;color:#5b6b63;font-style:normal}
+.jv-source-hint{font-size:.8rem;color:#5b6b63;margin:.2rem 0}

@@ -97,6 +97,8 @@ export interface JourneyEvent {
   /** Primary place (destination first) — where participants end up. */
   placeId: string | null;
   participantIds: string[];
+  /** Only actual travelers move; order-givers/stayers never travel. */
+  travelerIds: string[];
   sourceLabel: string;
   image: { url: string; attribution: string; generated?: boolean } | null;
   status: string;
@@ -107,6 +109,7 @@ export interface JourneyEvent {
   detail: string;
   verses: { reference: string; text: string }[];
   hadith: { reference: string; text: string }[];
+  poetry: { reference: string; text: string }[];
   sourceTexts: { sourceId: string; sourceTitle: string; locator: string; text: string }[];
 }
 
@@ -285,10 +288,16 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
   const mediaById = new Map((collections.media ?? []).map((m) => [m.id, m]));
 
   const participantsByEvent = new Map<string, string[]>();
+  const travelersByEvent = new Map<string, string[]>();
   for (const p of collections["event-participants"] ?? []) {
     const list = participantsByEvent.get(p.eventId) ?? [];
     list.push(p.personId);
     participantsByEvent.set(p.eventId, list);
+    if (p.role === "traveler") {
+      const t = travelersByEvent.get(p.eventId) ?? [];
+      t.push(p.personId);
+      travelersByEvent.set(p.eventId, t);
+    }
   }
   const locationsByEvent = new Map<string, AnyRecord[]>();
   for (const l of collections["event-locations"] ?? []) {
@@ -322,6 +331,7 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
       placeIds,
       placeId: primary,
       participantIds: participantsByEvent.get(e.id) ?? [],
+      travelerIds: travelersByEvent.get(e.id) ?? [],
       sourceLabel,
       image: media ? { url: media.url, attribution: media.attribution ?? ar(media.title) } : null,
       status: e.editorialStatus ?? "draft",
@@ -331,6 +341,7 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
       detail: ar(e.detail),
       verses: e.readings?.verses ?? [],
       hadith: e.readings?.hadith ?? [],
+      poetry: e.readings?.poetry ?? [],
       sourceTexts: (e.readings?.sourceTexts ?? []).map((t: AnyRecord) => ({
         sourceId: t.sourceId, sourceTitle: sourceById.get(t.sourceId) ?? t.sourceId,
         locator: t.locator ?? "", text: t.text ?? "",
@@ -424,6 +435,9 @@ export function characterStops(data: JourneyData, characterId: string): Stop[] {
   const stops: Stop[] = [];
   for (const event of data.events) {
     if (!event.participantIds.includes(characterId)) continue;
+    // Accuracy: an order-giver or stayer does not travel. When travelers
+    // are specified, only they gain a stop at this event's place.
+    if (event.travelerIds.length && !event.travelerIds.includes(characterId)) continue;
     const place = event.placeId ? placeById.get(event.placeId) : undefined;
     const last = stops[stops.length - 1];
     if (last && last.placeId && last.placeId === event.placeId) {

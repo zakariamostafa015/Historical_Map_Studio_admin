@@ -1775,6 +1775,25 @@
                     },
                     "type": "array"
                   },
+                  "poetry": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "reference": {
+                          "$ref": "#/$defs/__schema5"
+                        },
+                        "text": {
+                          "$ref": "#/$defs/__schema5"
+                        }
+                      },
+                      "required": [
+                        "reference",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
                   "sourceTexts": {
                     "items": {
                       "additionalProperties": false,

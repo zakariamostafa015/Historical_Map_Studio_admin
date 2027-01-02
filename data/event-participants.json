@@ -120,7 +120,7 @@
     "editorialStatus": "published",
     "eventId": "event-nursing",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-nursing-raheeq",
       "cit-event-nursing-ibn-hisham",
@@ -200,7 +200,7 @@
     "editorialStatus": "published",
     "eventId": "event-chest-opening",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-chest-opening-raheeq",
       "cit-event-chest-opening-ibn-hisham",
@@ -232,7 +232,7 @@
     "editorialStatus": "published",
     "eventId": "event-amina-death",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-amina-death-raheeq",
       "cit-event-amina-death-ibn-hisham",
@@ -264,7 +264,7 @@
     "editorialStatus": "published",
     "eventId": "event-amina-death",
     "personId": "umm-ayman",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-amina-death-raheeq",
       "cit-event-amina-death-ibn-hisham",
@@ -344,7 +344,7 @@
     "editorialStatus": "published",
     "eventId": "event-bahira",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-bahira-raheeq",
       "cit-event-bahira-ibn-hisham",
@@ -360,7 +360,7 @@
     "editorialStatus": "published",
     "eventId": "event-bahira",
     "personId": "abu-talib",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-bahira-raheeq",
       "cit-event-bahira-ibn-hisham",
@@ -472,7 +472,7 @@
     "editorialStatus": "published",
     "eventId": "event-khadija-trade",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-khadija-trade-raheeq",
       "cit-event-khadija-trade-ibn-hisham",
@@ -504,7 +504,7 @@
     "editorialStatus": "published",
     "eventId": "event-khadija-trade",
     "personId": "maysara",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-khadija-trade-raheeq",
       "cit-event-khadija-trade-ibn-hisham",
@@ -851,7 +851,7 @@
     "editorialStatus": "published",
     "eventId": "event-hira-retreat",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-hira-retreat-raheeq",
       "cit-event-hira-retreat-ibn-hisham",
@@ -883,7 +883,7 @@
     "editorialStatus": "published",
     "eventId": "event-first-revelation",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-first-revelation-raheeq",
       "cit-event-first-revelation-ibn-hisham",
@@ -1107,7 +1107,7 @@
     "editorialStatus": "published",
     "eventId": "event-abyssinia-1",
     "personId": "uthman-ibn-affan",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-abyssinia-1-raheeq",
       "cit-event-abyssinia-1-ibn-hisham",
@@ -1123,7 +1123,7 @@
     "editorialStatus": "published",
     "eventId": "event-abyssinia-1",
     "personId": "ruqayya-bint-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-abyssinia-1-raheeq",
       "cit-event-abyssinia-1-ibn-hisham",
@@ -1139,7 +1139,7 @@
     "editorialStatus": "published",
     "eventId": "event-abyssinia-1",
     "personId": "jafar-ibn-abi-talib",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-abyssinia-1-raheeq",
       "cit-event-abyssinia-1-ibn-hisham",
@@ -1315,7 +1315,7 @@
     "editorialStatus": "published",
     "eventId": "event-taif",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-taif-raheeq",
       "cit-event-taif-ibn-hisham",
@@ -1331,7 +1331,7 @@
     "editorialStatus": "published",
     "eventId": "event-taif",
     "personId": "zayd-ibn-haritha",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-taif-raheeq",
       "cit-event-taif-ibn-hisham",
@@ -1347,7 +1347,7 @@
     "editorialStatus": "published",
     "eventId": "event-isra",
     "personId": "prophet-muhammad",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-isra-raheeq",
       "cit-event-isra-ibn-hisham",
@@ -1411,7 +1411,7 @@
     "editorialStatus": "published",
     "eventId": "event-aqaba-1",
     "personId": "musab-ibn-umayr",
-    "role": "participant",
+    "role": "traveler",
     "citationIds": [
       "cit-event-aqaba-1-raheeq",
       "cit-event-aqaba-1-ibn-hisham",

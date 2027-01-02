@@ -238,6 +238,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const [eventDetail, setEventDetail] = useState("");
   const [eventVerses, setEventVerses] = useState("");
   const [eventHadith, setEventHadith] = useState("");
+  const [eventPoetry, setEventPoetry] = useState("");
   const [eventSourceTexts, setEventSourceTexts] = useState("");
   const [eventCategory, setEventCategory] = useState("other");
   const [eventCalendar, setEventCalendar] = useState<"hijri" | "gregorian">("hijri");
@@ -638,6 +639,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     setEventDetail(existing.detail);
     setEventVerses(existing.verses.map((v) => `${v.reference} | ${v.text}`).join("\n"));
     setEventHadith(existing.hadith.map((h) => `${h.reference} | ${h.text}`).join("\n"));
+    setEventPoetry(existing.poetry.map((poem) => `${poem.reference} | ${poem.text.replace(/\n/g, " / ")}`).join("\n"));
     setEventSourceTexts(existing.sourceTexts.map((t) => `${t.sourceId} | ${t.locator} | ${t.text}`).join("\n"));
     setEventCategory(existing.category); setEventPlaceId(existing.placeId ?? "");
     setEventParticipants(existing.participantIds); setEventCitations(existing.citationIds);
@@ -681,6 +683,9 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             .filter((a) => a.length >= 2 && a[0] && a[1]).map(([reference, ...rest]) => ({ reference, text: rest.join(" | ") })),
           hadith: eventHadith.split("\n").map((l) => l.split("|").map((x) => x.trim()))
             .filter((a) => a.length >= 2 && a[0] && a[1]).map(([reference, ...rest]) => ({ reference, text: rest.join(" | ") })),
+          poetry: eventPoetry.split("\n").map((l) => l.split("|").map((x) => x.trim()))
+            .filter((a) => a.length >= 2 && a[0] && a[1])
+            .map(([reference, ...rest]) => ({ reference, text: rest.join(" | ").split("/").map((x) => x.trim()).join("\n") })),
           sourceTexts: eventSourceTexts.split("\n").map((l) => l.split("|").map((x) => x.trim()))
             .filter((a) => a.length >= 3 && a[0] && a[2])
             .map(([sourceId, locator, ...rest]) => ({ sourceId, locator, text: rest.join(" | ") })),
@@ -853,7 +858,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           category: String(p.category), dateLabel: String(p.dateLabel),
           sortKey: Number(p.sortKey), approximate: true,
           placeIds: [String(p.placeId)], placeId: String(p.placeId),
-          participantIds: p.participantIds as string[],
+          participantIds: p.participantIds as string[], travelerIds: (p.travelerIds as string[]) ?? [],
           sourceLabel: String(p.sourceLabel ?? ""),
           image: p.imageUrl ? { url: String(p.imageUrl), attribution: "" } : null,
           status: "draft", citationIds: (p.citationIds as string[]) ?? [],
@@ -861,6 +866,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           detail: String(p.detail ?? ""),
           verses: ((p.readings as { verses?: { reference: string; text: string }[] } | undefined)?.verses) ?? [],
           hadith: ((p.readings as { hadith?: { reference: string; text: string }[] } | undefined)?.hadith) ?? [],
+          poetry: ((p.readings as { poetry?: { reference: string; text: string }[] } | undefined)?.poetry) ?? [],
           sourceTexts: (((p.readings as { sourceTexts?: { sourceId: string; locator: string; text: string }[] } | undefined)?.sourceTexts) ?? [])
             .map((t) => ({ ...t, sourceTitle: data.sources.find((src) => src.id === t.sourceId)?.title ?? t.sourceId })),
         };
@@ -1237,7 +1243,10 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             <label>أحاديث (كل حديث سطر: المرجع | النص)
               <textarea value={eventHadith} onChange={(e) => setEventHadith(e.target.value)} rows={3} />
             </label>
-            <label>نصوص المصادر للقراءة (كل مصدر سطر: معرف المصدر | الموضع | النص)
+            <label>شعر (كل قصيدة سطر: القائل/المناسبة | الأبيات مفصولة بـ /)
+              <textarea value={eventPoetry} onChange={(e) => setEventPoetry(e.target.value)} rows={3} />
+            </label>
+            <label>نصوص المصادر للقراءة (ابن هشام موسّع مفصّل، الرحيق مختصر) (كل مصدر سطر: معرف المصدر | الموضع | النص)
               <textarea value={eventSourceTexts} onChange={(e) => setEventSourceTexts(e.target.value)} rows={4}
                 placeholder="source-raheeq | باب المولد | نص القراءة…" />
             </label>

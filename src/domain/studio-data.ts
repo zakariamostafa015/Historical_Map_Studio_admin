@@ -83,6 +83,7 @@ const v1RecordSchemas = {
     readings: z.strictObject({
       verses: z.array(z.strictObject({ reference: text, text })).optional(),
       hadith: z.array(z.strictObject({ reference: text, text })).optional(),
+      poetry: z.array(z.strictObject({ reference: text, text })).optional(),
       sourceTexts: z.array(z.strictObject({ sourceId: stableId, locator: text, text })).optional(),
     }).optional(),
   }),

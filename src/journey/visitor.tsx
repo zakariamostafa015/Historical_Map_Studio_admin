@@ -627,15 +627,26 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
               ))}
             </div>
           )}
+          {cardEvent.poetry.length > 0 && (
+            <div className="jv-poetry">
+              <h3>✒ من الشعر</h3>
+              {cardEvent.poetry.map((poem, i) => (
+                <blockquote key={i}>
+                  {poem.text.split("\n").map((line, j) => <p key={j} className="jv-verse-line">{line}</p>)}
+                  <cite>{poem.reference}</cite>
+                </blockquote>
+              ))}
+            </div>
+          )}
           {cardEvent.sourceTexts.length > 0 && (
             <div className="jv-source-read">
-              <h3>اقرأ من المصدر</h3>
+              <h3>اقرأ من المصدر</h3><p className="jv-source-hint">ابن هشام هو المصدر الأساسي الموسّع المفصّل، والرحيق المختوم مختصر، وابن كثير تكميلي.</p>
               {cardEvent.sourceTexts.length > 1 && (
                 <div className="jv-source-tabs" role="tablist" aria-label="اختر المصدر">
                   {cardEvent.sourceTexts.map((t, i) => (
                     <button key={t.sourceId + i} type="button" role="tab" aria-selected={sourceTab === i}
                       className={sourceTab === i ? "is-active" : ""} onClick={() => setSourceTab(i)}>
-                      {t.sourceTitle}
+                      {t.sourceTitle} {t.sourceId === "source-ibn-hisham" ? "· موسّع مفصّل" : t.sourceId === "source-raheeq" ? "· مختصر" : "· تكميلي"}
                     </button>
                   ))}
                 </div>
@@ -651,7 +662,7 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
               )}
             </div>
           )}
-          {!cardEvent.verses.length && !cardEvent.hadith.length && !cardEvent.sourceTexts.length && (
+          {!cardEvent.verses.length && !cardEvent.hadith.length && !cardEvent.poetry.length && !cardEvent.sourceTexts.length && (
             <p className="jv-sheet-notes">المصدر: <strong>{cardEvent.sourceLabel || "قيد التوثيق"}</strong></p>
           )}
         </section>
