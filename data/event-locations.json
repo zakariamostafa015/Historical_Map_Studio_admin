@@ -236,5 +236,107 @@
       "cit-event-bahira-ibn-hisham",
       "cit-event-bahira-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-fijar-place-ukaz",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-fijar",
+    "locationId": "place-ukaz",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-fijar-raheeq",
+      "cit-event-fijar-ibn-hisham",
+      "cit-event-fijar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-fudul-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-fudul",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-fudul-raheeq",
+      "cit-event-fudul-ibn-hisham",
+      "cit-event-fudul-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-shepherd-trade-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-shepherd-trade",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-shepherd-trade-raheeq",
+      "cit-event-shepherd-trade-ibn-hisham",
+      "cit-event-shepherd-trade-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-khadija-trade-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-trade",
+    "locationId": "place-mecca",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-khadija-trade-raheeq",
+      "cit-event-khadija-trade-ibn-hisham",
+      "cit-event-khadija-trade-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-khadija-trade-place-busra",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-trade",
+    "locationId": "place-busra",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-khadija-trade-raheeq",
+      "cit-event-khadija-trade-ibn-hisham",
+      "cit-event-khadija-trade-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-khadija-marriage-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-marriage",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-khadija-marriage-raheeq",
+      "cit-event-khadija-marriage-ibn-hisham",
+      "cit-event-khadija-marriage-ibn-kathir"
+    ]
   }
 ]

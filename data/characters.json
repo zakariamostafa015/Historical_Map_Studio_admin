@@ -240,5 +240,93 @@
     "citationIds": [
       "cit-event-bahira-raheeq"
     ]
+  },
+  {
+    "id": "abdullah-ibn-judan",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عبد الله بن جدعان التيمي"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "سيد من قريش عُقد حلف الفضول في داره."
+    },
+    "biographyCitationIds": [
+      "cit-event-fudul-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-fudul-raheeq"
+    ]
+  },
+  {
+    "id": "khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "خديجة بنت خويلد"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "أم المؤمنين، أول زوجات النبي ﷺ وأول من آمن به، من بني أسد بن عبد العزى."
+    },
+    "biographyCitationIds": [
+      "cit-event-khadija-trade-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-khadija-trade-raheeq"
+    ]
+  },
+  {
+    "id": "maysara",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "ميسرة"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "غلام خديجة الذي صحب النبي ﷺ في تجارتها إلى الشام."
+    },
+    "biographyCitationIds": [
+      "cit-event-khadija-trade-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-khadija-trade-raheeq"
+    ]
+  },
+  {
+    "id": "waraqa-ibn-nawfal",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "ورقة بن نوفل"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "ابن عم خديجة، كان على دين النصرانية وقرأ الكتب."
+    },
+    "biographyCitationIds": [
+      "cit-event-khadija-marriage-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-khadija-marriage-raheeq"
+    ]
   }
 ]

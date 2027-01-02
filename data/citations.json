@@ -414,5 +414,245 @@
       "kind": "section",
       "value": "سفره مع عمه إلى الشام وقصة بحيرا"
     }
+  },
+  {
+    "id": "cit-event-fijar-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "حرب الفجار"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حرب الفجار"
+    }
+  },
+  {
+    "id": "cit-event-fijar-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "حرب الفجار"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حرب الفجار"
+    }
+  },
+  {
+    "id": "cit-event-fijar-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "حرب الفجار"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حرب الفجار وحضوره إياها"
+    }
+  },
+  {
+    "id": "cit-event-fudul-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "حلف الفضول"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حلف الفضول"
+    }
+  },
+  {
+    "id": "cit-event-fudul-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "حلف الفضول"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حلف الفضول"
+    }
+  },
+  {
+    "id": "cit-event-fudul-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "حلف الفضول"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حلف الفضول"
+    }
+  },
+  {
+    "id": "cit-event-shepherd-trade-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "رعي الغنم والتجارة ولقب الأمين"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "السيرة الإجمالية قبل النبوة"
+    }
+  },
+  {
+    "id": "cit-event-shepherd-trade-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "رعي الغنم والتجارة ولقب الأمين"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "نشأته وشبابه وتجارته"
+    }
+  },
+  {
+    "id": "cit-event-shepherd-trade-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "رعي الغنم والتجارة ولقب الأمين"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "نشأته وعصمته واشتغاله بالتجارة"
+    }
+  },
+  {
+    "id": "cit-event-khadija-trade-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الخروج في تجارة خديجة إلى الشام"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواجه بخديجة"
+    }
+  },
+  {
+    "id": "cit-event-khadija-trade-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "الخروج في تجارة خديجة إلى الشام"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تزويج رسول الله خديجة"
+    }
+  },
+  {
+    "id": "cit-event-khadija-trade-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "الخروج في تجارة خديجة إلى الشام"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "خروجه بمال خديجة وتزويجه إياها"
+    }
+  },
+  {
+    "id": "cit-event-khadija-marriage-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الزواج من خديجة بنت خويلد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "زواجه بخديجة"
+    }
+  },
+  {
+    "id": "cit-event-khadija-marriage-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "الزواج من خديجة بنت خويلد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تزويج رسول الله خديجة"
+    }
+  },
+  {
+    "id": "cit-event-khadija-marriage-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "الزواج من خديجة بنت خويلد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تزويجه خديجة"
+    }
   }
 ]

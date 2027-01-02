@@ -382,5 +382,197 @@
       "cit-event-bahira-ibn-hisham",
       "cit-event-bahira-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-fijar-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-fijar",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-fijar-raheeq",
+      "cit-event-fijar-ibn-hisham",
+      "cit-event-fijar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-fijar-abu-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-fijar",
+    "personId": "abu-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-fijar-raheeq",
+      "cit-event-fijar-ibn-hisham",
+      "cit-event-fijar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-fudul-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-fudul",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-fudul-raheeq",
+      "cit-event-fudul-ibn-hisham",
+      "cit-event-fudul-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-fudul-abdullah-ibn-judan",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-fudul",
+    "personId": "abdullah-ibn-judan",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-fudul-raheeq",
+      "cit-event-fudul-ibn-hisham",
+      "cit-event-fudul-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-shepherd-trade-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-shepherd-trade",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-shepherd-trade-raheeq",
+      "cit-event-shepherd-trade-ibn-hisham",
+      "cit-event-shepherd-trade-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khadija-trade-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-trade",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-khadija-trade-raheeq",
+      "cit-event-khadija-trade-ibn-hisham",
+      "cit-event-khadija-trade-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khadija-trade-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-trade",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-khadija-trade-raheeq",
+      "cit-event-khadija-trade-ibn-hisham",
+      "cit-event-khadija-trade-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khadija-trade-maysara",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-trade",
+    "personId": "maysara",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-khadija-trade-raheeq",
+      "cit-event-khadija-trade-ibn-hisham",
+      "cit-event-khadija-trade-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khadija-marriage-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-marriage",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-khadija-marriage-raheeq",
+      "cit-event-khadija-marriage-ibn-hisham",
+      "cit-event-khadija-marriage-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khadija-marriage-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-marriage",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-khadija-marriage-raheeq",
+      "cit-event-khadija-marriage-ibn-hisham",
+      "cit-event-khadija-marriage-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khadija-marriage-waraqa-ibn-nawfal",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-marriage",
+    "personId": "waraqa-ibn-nawfal",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-khadija-marriage-raheeq",
+      "cit-event-khadija-marriage-ibn-hisham",
+      "cit-event-khadija-marriage-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khadija-marriage-abu-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khadija-marriage",
+    "personId": "abu-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-khadija-marriage-raheeq",
+      "cit-event-khadija-marriage-ibn-hisham",
+      "cit-event-khadija-marriage-ibn-kathir"
+    ]
   }
 ]

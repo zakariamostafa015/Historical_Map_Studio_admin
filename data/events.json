@@ -364,5 +364,206 @@
       "cit-event-bahira-ibn-kathir"
     ],
     "mediaIds": []
+  },
+  {
+    "id": "event-fijar",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "حرب الفجار"
+    },
+    "summary": {
+      "ar": "نشبت الحرب بين قريش وكنانة وقيس عيلان بعد قتل في شهر حرام فسميت الفجار. حضرها النبي ﷺ مع أعمامه وكان ينبل عليهم، ولم يثبت أنه قاتل بنفسه. تاريخها وعمره فيها مختلف فيه."
+    },
+    "category": "battle",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 590
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-fijar-raheeq",
+      "cit-event-fijar-ibn-hisham",
+      "cit-event-fijar-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-fijar-raheeq",
+      "cit-event-fijar-ibn-hisham",
+      "cit-event-fijar-ibn-kathir"
+    ],
+    "mediaIds": []
+  },
+  {
+    "id": "event-fudul",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "حلف الفضول"
+    },
+    "summary": {
+      "ar": "تعاقدت بطون من قريش في دار عبد الله بن جدعان على ألا يجدوا بمكة مظلومًا إلا قاموا معه حتى يردوا حقه. شهده النبي ﷺ قبل البعثة وأثنى عليه بعدها."
+    },
+    "category": "treaty",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 590
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-fudul-raheeq",
+      "cit-event-fudul-ibn-hisham",
+      "cit-event-fudul-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-fudul-raheeq",
+      "cit-event-fudul-ibn-hisham",
+      "cit-event-fudul-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "hadith": [
+        {
+          "reference": "مسند أحمد",
+          "text": "لقد شهدت في دار عبد الله بن جدعان حلفًا ما أحب أن لي به حمر النعم، ولو أُدعى به في الإسلام لأجبت"
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-shepherd-trade",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "رعي الغنم والتجارة ولقب الأمين"
+    },
+    "summary": {
+      "ar": "رعى ﷺ الغنم لأهل مكة في شبابه ثم عمل بالتجارة، وعُرف بالصدق والأمانة حتى لقّبه قومه الأمين، ولم يشهد مجالس لهو الجاهلية ولا عبد الأصنام."
+    },
+    "category": "personal",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 595
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-shepherd-trade-raheeq",
+      "cit-event-shepherd-trade-ibn-hisham",
+      "cit-event-shepherd-trade-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-shepherd-trade-raheeq",
+      "cit-event-shepherd-trade-ibn-hisham",
+      "cit-event-shepherd-trade-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "hadith": [
+        {
+          "reference": "صحيح البخاري",
+          "text": "ما بعث الله نبيًا إلا رعى الغنم"
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-khadija-trade",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "الخروج في تجارة خديجة إلى الشام"
+    },
+    "summary": {
+      "ar": "عرضت خديجة على النبي ﷺ أن يخرج بمالها إلى الشام لما بلغها من صدقه وأمانته، فخرج مع غلامها ميسرة وعاد بربح كبير وأخبرها ميسرة بما رأى من أخلاقه وبركته."
+    },
+    "category": "migration",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 595
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-khadija-trade-raheeq",
+      "cit-event-khadija-trade-ibn-hisham",
+      "cit-event-khadija-trade-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-khadija-trade-raheeq",
+      "cit-event-khadija-trade-ibn-hisham",
+      "cit-event-khadija-trade-ibn-kathir"
+    ],
+    "mediaIds": []
+  },
+  {
+    "id": "event-khadija-marriage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "الزواج من خديجة بنت خويلد"
+    },
+    "summary": {
+      "ar": "تزوج النبي ﷺ خديجة وهو ابن خمس وعشرين على المشهور، ولم يتزوج عليها حتى ماتت، وكل أولاده منها إلا إبراهيم."
+    },
+    "category": "marriage",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 595
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-khadija-marriage-raheeq",
+      "cit-event-khadija-marriage-ibn-hisham",
+      "cit-event-khadija-marriage-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-khadija-marriage-raheeq",
+      "cit-event-khadija-marriage-ibn-hisham",
+      "cit-event-khadija-marriage-ibn-kathir"
+    ],
+    "mediaIds": []
   }
 ]
