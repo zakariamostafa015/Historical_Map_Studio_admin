@@ -54,13 +54,18 @@ for e in events:
     if texts and texts[0]["sourceId"] != "source-ibn-hisham":
         errors.append(f"{eid}: Ibn Hisham must be primary/first source text")
     h = next((t for t in texts if t["sourceId"] == "source-ibn-hisham"), None)
-    if h and len(h["text"]) < 300:
-        errors.append(f"{eid}: Ibn Hisham detail too short ({len(h['text'])} chars, need full narrative >=300)")
+    if h and len(h["text"]) < 1200:
+        errors.append(f"{eid}: Ibn Hisham detail too short ({len(h['text'])} chars, need detailed summary >=1200)")
     r = next((t for t in texts if t["sourceId"] == "source-raheeq"), None)
-    if r and len(r["text"]) < 180:
-        errors.append(f"{eid}: Raheeq text too short ({len(r['text'])} chars, need real details >=180)")
+    if r and len(r["text"]) < 650:
+        errors.append(f"{eid}: Raheeq text too short ({len(r['text'])} chars, need detailed summary >=650)")
     if h and r and len(h["text"]) <= len(r["text"]):
         errors.append(f"{eid}: Ibn Hisham must be more detailed than Raheeq")
+    k = next((t for t in texts if t["sourceId"] == "source-ibn-kathir"), None)
+    if not k or len(k["text"]) < 850:
+        errors.append(f"{eid}: Ibn Kathir detail too short ({len(k['text']) if k else 0} chars, need >=850)")
+    if len(texts) != 3:
+        errors.append(f"{eid}: must have exactly 3 source texts, got {len(texts)}")
     if not e.get("citationIds"):
         errors.append(f"{eid}: no citations")
 for r in rels:
