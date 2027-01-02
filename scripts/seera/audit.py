@@ -54,8 +54,13 @@ for e in events:
     if texts and texts[0]["sourceId"] != "source-ibn-hisham":
         errors.append(f"{eid}: Ibn Hisham must be primary/first source text")
     h = next((t for t in texts if t["sourceId"] == "source-ibn-hisham"), None)
-    if h and len(h["text"]) < len(e["summary"]["ar"]):
-        errors.append(f"{eid}: Ibn Hisham text shorter than summary (must be expanded)")
+    if h and len(h["text"]) < 300:
+        errors.append(f"{eid}: Ibn Hisham detail too short ({len(h['text'])} chars, need full narrative >=300)")
+    r = next((t for t in texts if t["sourceId"] == "source-raheeq"), None)
+    if r and len(r["text"]) < 180:
+        errors.append(f"{eid}: Raheeq text too short ({len(r['text'])} chars, need real details >=180)")
+    if h and r and len(h["text"]) <= len(r["text"]):
+        errors.append(f"{eid}: Ibn Hisham must be more detailed than Raheeq")
     if not e.get("citationIds"):
         errors.append(f"{eid}: no citations")
 for r in rels:

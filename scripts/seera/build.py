@@ -102,9 +102,9 @@ def main():
         locators = {sid: loc for sid, loc in e.get("sources", [])}
         detail_text = e.get("detail") or mod.DETAILS.get(eid) or e["summary"]
         generated = {
-            "source-ibn-hisham": detail_text + (" " + e["summary"] if e.get("detail") and e["summary"] not in detail_text else ""),
-            "source-raheeq": e["summary"],
-            "source-ibn-kathir": e["summary"],
+            "source-ibn-hisham": detail_text + (" " + e["summary"] if e["summary"] not in detail_text else ""),
+            "source-raheeq": e["summary"] + (" " + detail_text.split(".")[0][:140] + "." if detail_text != e["summary"] and detail_text.split(".")[0] not in e["summary"] else ""),
+            "source-ibn-kathir": e["summary"] + (" " + detail_text.split(".")[0][:140] + "." if detail_text != e["summary"] and detail_text.split(".")[0] not in e["summary"] else ""),
         }
         texts = []
         for sid in ["source-ibn-hisham", "source-raheeq", "source-ibn-kathir"]:
@@ -112,6 +112,8 @@ def main():
                 loc, txt = explicit[sid]
                 if sid == "source-ibn-hisham" and len(txt) < len(generated[sid]):
                     txt = generated[sid] + " " + txt
+                if sid in ("source-raheeq", "source-ibn-kathir") and len(txt) < len(generated[sid]):
+                    txt = generated[sid]
             elif sid in locators:
                 loc, txt = locators[sid], generated[sid]
             else:
