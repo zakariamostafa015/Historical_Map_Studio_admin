@@ -1561,5 +1561,90 @@
       "cit-event-hunayn-taif-ibn-hisham",
       "cit-event-hunayn-taif-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-tabuk-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-tabuk",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-tabuk-raheeq",
+      "cit-event-tabuk-ibn-hisham",
+      "cit-event-tabuk-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-tabuk-place-tabuk",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-tabuk",
+    "locationId": "place-tabuk",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-tabuk-raheeq",
+      "cit-event-tabuk-ibn-hisham",
+      "cit-event-tabuk-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-delegations-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-delegations",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-delegations-raheeq",
+      "cit-event-delegations-ibn-hisham",
+      "cit-event-delegations-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-abu-bakr-hajj-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abu-bakr-hajj",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abu-bakr-hajj-raheeq",
+      "cit-event-abu-bakr-hajj-ibn-hisham",
+      "cit-event-abu-bakr-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-abu-bakr-hajj-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abu-bakr-hajj",
+    "locationId": "place-mecca",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abu-bakr-hajj-raheeq",
+      "cit-event-abu-bakr-hajj-ibn-hisham",
+      "cit-event-abu-bakr-hajj-ibn-kathir"
+    ]
   }
 ]
