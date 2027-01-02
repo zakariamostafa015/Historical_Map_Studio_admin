@@ -54,7 +54,7 @@
 ## Easy-admin completion 2027-01-02
 - [x] EA-0 plan/progress/changelog
 - [x] EA-1 model DTO (sources/citations/media/status/alt-names/icon/waypoints)
-- [ ] EA-2 wizard + citation picker + edit existing + status + warnings
+- [x] EA-2 wizard + citation picker + edit existing + status + warnings
 - [ ] EA-3 proposals review/import into advanced admin
 - [ ] EA-4 editable journey waypoints
 - [ ] EA-5 media library, alt names, unified search, place icons

@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
-  categoryMeta, CATEGORY_META, characterColor, dateKeyAndLabel,
+  categoryMeta, CATEGORY_META, characterColor, dateKeyAndLabel, PLACE_ICONS, statusLabel,
   type Coord, type JourneyBorder, type JourneyData,
 } from "./model";
 import { adminStyle } from "./map-style";
@@ -18,12 +18,134 @@ import "./admin-easy.css";
 type MapLibreModule = typeof import("maplibre-gl", { with: { "resolution-mode": "import" } });
 type MapInstance = InstanceType<MapLibreModule["Map"]>;
 
-type Tab = "place" | "event" | "character" | "relation" | "border" | "proposals";
+type Tab = "place" | "event" | "character" | "relation" | "border" | "journey" | "media" | "proposals";
 
 interface Proposal {
-  kind: Tab;
+  kind: Tab | "citation";
   summary: string;
   payload: Record<string, unknown>;
+  status: "draft" | "in-review";
+}
+
+export function StatusBadge({ status }: { status: string }) {
+  return <span className={`ja-status ja-status-${status}`}>{statusLabel(status)}</span>;
+}
+
+/** Choose citations from the EXISTING sources — never type a source name.
+ *  A missing citation is created with 3 fields: source, locator, claim. */
+export function CitationPicker({ data, value, onChange, onNewCitation }: {
+  data: JourneyData; value: string[]; onChange: (ids: string[]) => void;
+  onNewCitation: (citation: { id: string; sourceId: string; locator: string; claim: string }) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [sourceId, setSourceId] = useState("");
+  const [locator, setLocator] = useState("");
+  const [claim, setClaim] = useState("");
+  const [showNew, setShowNew] = useState(false);
+  const results = data.citations.filter((c) =>
+    !query.trim() || `${c.sourceTitle} ${c.claim} ${c.locator}`.includes(query.trim())).slice(0, 30);
+  const selected = data.citations.filter((c) => value.includes(c.id));
+  return (
+    <fieldset className="ja-citations">
+      <legend>المصدر والاستشهاد (اختر من الموجود)</legend>
+      {selected.length > 0 && (
+        <ul className="ja-selected-citations">
+          {selected.map((c) => (
+            <li key={c.id}>
+              <span>{c.sourceTitle}{c.locator ? ` — ${c.locator}` : ""}</span>
+              <button type="button" className="ja-btn ja-btn-small"
+                onClick={() => onChange(value.filter((id) => id !== c.id))}>إزالة</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <label>ابحث في المصادر والاستشهادات
+        <input value={query} onChange={(e) => setQuery(e.target.value)}
+          placeholder="مثال: الرحيق المختوم أو بدر" />
+      </label>
+      <div className="ja-citation-results">
+        {results.map((c) => (
+          <label key={c.id} className="ja-check ja-citation-row">
+            <input type="checkbox" checked={value.includes(c.id)}
+              onChange={(e) => onChange(e.target.checked ? [...value, c.id] : value.filter((id) => id !== c.id))} />
+            <span><strong>{c.sourceTitle}</strong>{c.locator ? ` — ${c.locator}` : ""}
+              <small>{c.claim}</small></span>
+            <StatusBadge status={c.status} />
+          </label>
+        ))}
+        {results.length === 0 && <p className="ja-hint">لا استشهاد مطابق — أنشئ واحدًا جديدًا بالأسفل.</p>}
+      </div>
+      <button type="button" className="ja-btn" onClick={() => setShowNew((v) => !v)}>
+        {showNew ? "إخفاء الاستشهاد الجديد" : "استشهاد جديد غير موجود"}
+      </button>
+      {showNew && (
+        <div className="ja-new-citation">
+          <label>المصدر
+            <select value={sourceId} onChange={(e) => setSourceId(e.target.value)}>
+              <option value="">اختر مصدرًا موجودًا…</option>
+              {data.sources.map((src) => <option key={src.id} value={src.id}>{src.title}</option>)}
+            </select>
+          </label>
+          <label>الصفحة أو القسم
+            <input value={locator} onChange={(e) => setLocator(e.target.value)} placeholder="مثال: ص ٢١٤ أو باب الهجرة" />
+          </label>
+          <label>نص الادعاء
+            <input value={claim} onChange={(e) => setClaim(e.target.value)} placeholder="ماذا يقول المصدر هنا؟" />
+          </label>
+          <button type="button" className="ja-btn ja-btn-primary" disabled={!sourceId || !claim.trim()}
+            onClick={() => {
+              const id = newId("citation");
+              onNewCitation({ id, sourceId, locator: locator.trim(), claim: claim.trim() });
+              onChange([...value, id]);
+              setLocator(""); setClaim(""); setShowNew(false);
+            }}>إضافة الاستشهاد واختياره</button>
+        </div>
+      )}
+    </fieldset>
+  );
+}
+
+/** Wizard category steps: finish one category, move to the next. */
+export function WizardSteps({ steps, step, onStep }: {
+  steps: string[]; step: number; onStep: (step: number) => void;
+}) {
+  return (
+    <div className="ja-wizard" aria-label="خطوات الإدخال">
+      <ol>
+        {steps.map((label, index) => (
+          <li key={label}>
+            <button type="button" aria-current={index === step ? "step" : undefined}
+              className={index === step ? "is-active" : index < step ? "is-done" : ""}
+              onClick={() => onStep(index)}>
+              {index + 1}. {label}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="ja-progress" role="progressbar" aria-valuenow={step + 1}
+        aria-valuemin={1} aria-valuemax={steps.length}>
+        <span style={{ inlineSize: `${((step + 1) / steps.length) * 100}%` }} />
+      </div>
+      <p className="ja-hint">الخطوة {step + 1} من {steps.length}: {steps[step]}</p>
+    </div>
+  );
+}
+
+export function WarningList({ warnings, acknowledged, onAcknowledge }: {
+  warnings: string[]; acknowledged: boolean; onAcknowledge: (v: boolean) => void;
+}) {
+  if (!warnings.length) return null;
+  return (
+    <div className="ja-warnings" role="alert">
+      <strong>تنبيه قبل الحفظ:</strong>
+      <ul>{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
+      <label className="ja-check">
+        <input type="checkbox" checked={acknowledged}
+          onChange={(e) => onAcknowledge(e.target.checked)} />
+        فهمت، احفظ رغم التنبيه
+      </label>
+    </div>
+  );
 }
 
 const PLACE_KINDS: Record<string, string> = {
@@ -41,6 +163,28 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const [previewOpen, setPreviewOpen] = useState(false);
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [notice, setNotice] = useState("");
+  const [step, setStep] = useState(0);
+  const [ackWarnings, setAckWarnings] = useState(false);
+  const [unifiedQuery, setUnifiedQuery] = useState("");
+  const [placeCitations, setPlaceCitations] = useState<string[]>([]);
+  const [placeAltNames, setPlaceAltNames] = useState("");
+  const [placeIcon, setPlaceIcon] = useState("none");
+  const [editingPlaceId, setEditingPlaceId] = useState("");
+  const [eventCitations, setEventCitations] = useState<string[]>([]);
+  const [eventMediaId, setEventMediaId] = useState("");
+  const [editingEventId, setEditingEventId] = useState("");
+  const [charCitations, setCharCitations] = useState<string[]>([]);
+  const [relCitations, setRelCitations] = useState<string[]>([]);
+  const [editingRelationId, setEditingRelationId] = useState("");
+  const [borderCitations, setBorderCitations] = useState<string[]>([]);
+  const [editingBorderId, setEditingBorderId] = useState("");
+  const [journeyEventId, setJourneyEventId] = useState("");
+  const [waypoints, setWaypoints] = useState<Coord[]>([]);
+  const [mediaTitle, setMediaTitle] = useState("");
+  const [mediaUrl, setMediaUrl] = useState("");
+  const [mediaAttribution, setMediaAttribution] = useState("");
+  const [mediaRights, setMediaRights] = useState("");
+  const [editingMediaId, setEditingMediaId] = useState("");
 
   // Place form
   const [placeName, setPlaceName] = useState("");
@@ -61,7 +205,6 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const [eventApprox, setEventApprox] = useState(false);
   const [eventPlaceId, setEventPlaceId] = useState("");
   const [eventParticipants, setEventParticipants] = useState<string[]>([]);
-  const [eventSource, setEventSource] = useState("");
   const [eventVisual, setEventVisual] = useState<"pattern" | "image">("pattern");
   const [eventImageUrl, setEventImageUrl] = useState("");
 
@@ -96,7 +239,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const allPlaces = useMemo(
     () => [...data.places, ...proposedPlaces.map((p) => ({
       id: String(p.id), name: String(p.name), kind: String(p.kind),
-      coord: (p.coord as Coord | null) ?? null, notes: String(p.notes ?? ""), eventCount: 0, status: "draft", citationIds: [], alternativeNames: [], icon: "none",
+      coord: (p.coord as Coord | null) ?? null, notes: String(p.notes ?? ""), eventCount: 0, status: "draft", citationIds: (p.citationIds as string[]) ?? [], alternativeNames: (p.alternativeNames as string[]) ?? [], icon: String(p.icon ?? "none"),
     }))],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, proposals],
@@ -109,7 +252,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         plateName: String(p.plateName ?? p.name), plateTitle: String(p.plateTitle ?? ""),
         bio: String(p.bio ?? ""), color: String(p.color),
         image: p.imageUrl ? { url: String(p.imageUrl), attribution: String(p.imageAttribution ?? "") } : null,
-        status: "draft", citationIds: [],
+        status: "draft", citationIds: (p.citationIds as string[]) ?? [],
       });
     }
     return [...merged.values()];
@@ -139,8 +282,17 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     if (placeCoord) {
       features.push({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: placeCoord } });
     }
+    for (const coord of waypoints) {
+      features.push({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: coord } });
+    }
+    const journeyEvent = data.events.find((e) => e.id === journeyEventId);
+    const dest = journeyEvent?.placeId ? data.places.find((pl) => pl.id === journeyEvent.placeId)?.coord : null;
+    if (waypoints.length && dest) {
+      features.push({ type: "Feature", properties: {},
+        geometry: { type: "LineString", coordinates: [...waypoints, dest] } });
+    }
     source.setData({ type: "FeatureCollection", features });
-  }, [borderPoints, placeCoord]);
+  }, [borderPoints, placeCoord, waypoints, journeyEventId, data]);
 
   useEffect(() => { paintDraft(); }, [paintDraft]);
 
@@ -163,6 +315,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       map.on("click", (event) => {
         const coord: Coord = [Number(event.lngLat.lng.toFixed(5)), Number(event.lngLat.lat.toFixed(5))];
         if (tabRef.current === "border") setBorderPoints((points) => [...points, coord]);
+        else if (tabRef.current === "journey") setWaypoints((points) => [...points, coord]);
         else setPlaceCoord(coord);
       });
     })();
@@ -173,6 +326,32 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const waypointMarkersRef = useRef<{ remove: () => void }[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const maplibre = await import("maplibre-gl");
+      if (cancelled || !mapRef.current) return;
+      waypointMarkersRef.current.forEach((m) => m.remove());
+      waypointMarkersRef.current = waypoints.map((coord, index) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "ja-waypoint";
+        el.textContent = String(index + 1);
+        el.setAttribute("aria-label", `نقطة وسيطة ${index + 1} — اسحبها لتعديل المسار`);
+        const marker = new maplibre.Marker({ element: el, draggable: true })
+          .setLngLat(coord).addTo(mapRef.current!);
+        marker.on("dragend", () => {
+          const ll = marker.getLngLat();
+          setWaypoints((points) => points.map((pt, i) =>
+            i === index ? [Number(ll.lng.toFixed(5)), Number(ll.lat.toFixed(5))] as Coord : pt));
+        });
+        return marker;
+      });
+    })();
+    return () => { cancelled = true; };
+  }, [waypoints]);
 
   const searchPlace = async () => {
     if (!searchText.trim()) return;
@@ -193,26 +372,81 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     }
   };
 
-  const addProposal = (proposal: Proposal, message: string) => {
-    setProposals((current) => [...current, proposal]);
+  const addProposal = (proposal: Omit<Proposal, "status">, message: string) => {
+    setProposals((current) => [...current, { ...proposal, status: "draft" }]);
     setNotice(message);
+    setAckWarnings(false);
+    setStep(0);
   };
 
+  const addNewCitation = (citation: { id: string; sourceId: string; locator: string; claim: string }) => {
+    const source = data.sources.find((src) => src.id === citation.sourceId);
+    setProposals((current) => [...current, {
+      kind: "citation" as const, status: "draft" as const,
+      summary: `استشهاد جديد: ${source?.title ?? ""} — ${citation.claim}`,
+      payload: { ...citation },
+    }]);
+    setNotice("أُضيف الاستشهاد الجديد إلى المقترحات واختير للسجل الحالي.");
+  };
+
+  const warningsFor = (checks: [boolean, string][]): string[] =>
+    checks.filter(([bad]) => bad).map(([, message]) => message);
+  const blockedByWarnings = (warnings: string[]) => warnings.length > 0 && !ackWarnings;
+
+  const placeWarnings = warningsFor([
+    [placeCitations.length === 0, "المكان من غير مصدر أو استشهاد."],
+    [!placeCoord, "موضع المكان غير محدد على الخريطة."],
+  ]);
+  const loadPlaceForEdit = (id: string) => {
+    setEditingPlaceId(id);
+    const existing = allPlaces.find((pl) => pl.id === id);
+    if (!existing) { setPlaceName(""); setPlaceCoord(null); setPlaceNotes(""); setPlaceCitations([]); setPlaceAltNames(""); setPlaceIcon("none"); return; }
+    setPlaceName(existing.name); setPlaceKind(existing.kind); setPlaceCoord(existing.coord);
+    setPlaceNotes(existing.notes); setPlaceCitations(existing.citationIds);
+    setPlaceAltNames(existing.alternativeNames.join("، ")); setPlaceIcon(existing.icon);
+    if (existing.coord) mapRef.current?.flyTo({ center: existing.coord, zoom: 7 });
+  };
   const submitPlace = () => {
     if (!placeName.trim() || !placeCoord) { setNotice("اكتب اسم المكان وحدّد موضعه بالبحث أو النقر على الخريطة."); return; }
+    if (blockedByWarnings(placeWarnings)) { setNotice("راجع التنبيهات قبل الحفظ."); return; }
     addProposal({
       kind: "place",
-      summary: `مكان: ${placeName} (${PLACE_KINDS[placeKind]})`,
-      payload: { id: newId("place"), name: placeName.trim(), kind: placeKind, coord: placeCoord, notes: placeNotes.trim() },
+      summary: `${editingPlaceId ? "تعديل مكان" : "مكان"}: ${placeName} (${PLACE_KINDS[placeKind]})`,
+      payload: {
+        id: editingPlaceId || newId("place"), name: placeName.trim(), kind: placeKind,
+        coord: placeCoord, notes: placeNotes.trim(), citationIds: placeCitations,
+        alternativeNames: placeAltNames.split(/[،,]/).map((n) => n.trim()).filter(Boolean),
+        icon: placeIcon,
+      },
     }, "أُضيف المكان إلى المقترحات. سيظهر في المعاينة فورًا.");
-    setPlaceName(""); setPlaceNotes(""); setPlaceCoord(null);
+    setPlaceName(""); setPlaceNotes(""); setPlaceCoord(null); setPlaceCitations([]);
+    setPlaceAltNames(""); setPlaceIcon("none"); setEditingPlaceId("");
   };
 
+  const eventWarnings = warningsFor([
+    [eventCitations.length === 0, "الحدث من غير مصدر أو استشهاد."],
+    [!eventPlaceId, "الحدث من غير مكان."],
+    [eventApprox && !eventMonth, "تاريخ تقريبي من غير شهر — سيظهر للزائر بـ«نحو»."],
+    [eventParticipants.length === 0, "الحدث من غير مشاركين، فلن يظهر في رحلة أي شخصية."],
+  ]);
+  const loadEventForEdit = (id: string) => {
+    setEditingEventId(id);
+    const existing = data.events.find((e) => e.id === id);
+    if (!existing) { setEventTitle(""); setEventStory(""); setEventCitations([]); setEventParticipants([]); return; }
+    setEventTitle(existing.title); setEventStory(existing.story);
+    setEventCategory(existing.category); setEventPlaceId(existing.placeId ?? "");
+    setEventParticipants(existing.participantIds); setEventCitations(existing.citationIds);
+    setEventMediaId(existing.mediaIds[0] ?? "");
+    setEventVisual(existing.image ? "image" : "pattern");
+    setEventImageUrl(existing.image?.url ?? "");
+    setEventApprox(existing.approximate);
+  };
   const submitEvent = () => {
     const year = Number(eventYear);
     if (!eventTitle.trim() || !eventPlaceId || !Number.isFinite(year)) {
       setNotice("اكتب عنوان الحدث واختر مكانه وسنته."); return;
     }
+    if (blockedByWarnings(eventWarnings)) { setNotice("راجع التنبيهات قبل الحفظ."); return; }
     const month = eventMonth ? Number(eventMonth) : undefined;
     const date = {
       kind: "point", calendar: eventCalendar,
@@ -220,20 +454,25 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       date: month ? { precision: "month", year, month } : { precision: "year", year },
     };
     const { sortKey, label } = dateKeyAndLabel(date);
+    const media = data.media.find((m) => m.id === eventMediaId);
+    const firstCitation = data.citations.find((c) => eventCitations.includes(c.id));
     addProposal({
       kind: "event",
-      summary: `حدث: ${eventTitle} — ${label}`,
+      summary: `${editingEventId ? "تعديل حدث" : "حدث"}: ${eventTitle} — ${label}`,
       payload: {
-        id: newId("event"), title: eventTitle.trim(), story: eventStory.trim(),
+        id: editingEventId || newId("event"), title: eventTitle.trim(), story: eventStory.trim(),
         category: eventCategory, date, sortKey, dateLabel: label,
         placeId: eventPlaceId, participantIds: eventParticipants,
-        sourceLabel: eventSource.trim(),
-        visual: eventVisual,
-        imageUrl: eventVisual === "image" ? eventImageUrl.trim() : "",
+        citationIds: eventCitations,
+        sourceLabel: firstCitation?.sourceTitle ?? "",
+        mediaIds: eventMediaId ? [eventMediaId] : [],
+        visual: media || eventVisual === "image" ? "image" : "pattern",
+        imageUrl: media?.url ?? (eventVisual === "image" ? eventImageUrl.trim() : ""),
+        imageAttribution: media?.attribution ?? "",
         pattern: categoryMeta(eventCategory).pattern,
       },
     }, "أُضيف الحدث إلى المقترحات. محطات الشخصيات تُشتق منه تلقائيًا.");
-    setEventTitle(""); setEventStory(""); setEventParticipants([]);
+    setEventTitle(""); setEventStory(""); setEventParticipants([]); setEventCitations([]); setEditingEventId("");
   };
 
   const loadCharacterForEdit = (id: string) => {
@@ -242,10 +481,12 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     if (!existing) { setCharName(""); setCharPlateName(""); setCharPlateTitle(""); setCharBio(""); setCharImageUrl(""); setCharImageAttribution(""); return; }
     setCharName(existing.name); setCharPlateName(existing.plateName);
     setCharPlateTitle(existing.plateTitle); setCharColor(existing.color); setCharBio(existing.bio);
-    setCharImageUrl(existing.image?.url ?? ""); setCharImageAttribution(existing.image?.attribution ?? "");
+    setCharImageUrl(existing.image?.url ?? ""); setCharImageAttribution(existing.image?.attribution ?? ""); setCharCitations(existing.citationIds);
   };
 
+  const charWarnings = warningsFor([[charCitations.length === 0, "الشخصية من غير مصدر أو استشهاد."]]);
   const submitCharacter = () => {
+    if (blockedByWarnings(charWarnings)) { setNotice("راجع التنبيهات قبل الحفظ."); return; }
     if (!charName.trim()) { setNotice("اكتب اسم الشخصية."); return; }
     addProposal({
       kind: "character",
@@ -255,22 +496,47 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         plateName: charPlateName.trim() || charName.trim(), plateTitle: charPlateTitle.trim(),
         color: charColor, bio: charBio.trim(),
         imageUrl: charImageUrl.trim(), imageAttribution: charImageAttribution.trim(),
+        citationIds: charCitations,
       },
     }, editingCharId ? "أُضيف تعديل الشخصية إلى المقترحات — شاهده في المعاينة كزائر." : "أُضيفت الشخصية إلى المقترحات.");
     setCharName(""); setCharPlateName(""); setCharPlateTitle(""); setCharBio(""); setCharImageUrl(""); setCharImageAttribution(""); setEditingCharId("");
   };
 
+  const relWarnings = warningsFor([[relCitations.length === 0, "علاقة النسب من غير مصدر أو استشهاد."]]);
+  const loadRelationForEdit = (id: string) => {
+    setEditingRelationId(id);
+    const existing = data.relations.find((r) => r.id === id);
+    if (!existing) { setRelFrom(""); setRelTo(""); setRelCitations([]); return; }
+    setRelFrom(existing.fromId); setRelTo(existing.toId); setRelKind(existing.kind);
+    setRelParentRole(existing.parentRole ?? "father"); setRelCitations(existing.citationIds);
+  };
   const submitRelation = () => {
     if (!relFrom || !relTo || relFrom === relTo) { setNotice("اختر شخصيتين مختلفتين."); return; }
+    if (blockedByWarnings(relWarnings)) { setNotice("راجع التنبيهات قبل الحفظ."); return; }
     const nameOf = (id: string) => allCharacters.find((c) => c.id === id)?.name ?? id;
     addProposal({
       kind: "relation",
-      summary: `علاقة: ${nameOf(relFrom)} ← ${nameOf(relTo)} (${relKind === "parentage" ? (relParentRole === "mother" ? "أم" : "أب") : "زوج/زوجة"})`,
-      payload: { fromId: relFrom, toId: relTo, kind: relKind, parentRole: relKind === "parentage" ? relParentRole : null },
+      summary: `${editingRelationId ? "تعديل علاقة" : "علاقة"}: ${nameOf(relFrom)} ← ${nameOf(relTo)} (${relKind === "parentage" ? (relParentRole === "mother" ? "أم" : "أب") : "زوج/زوجة"})`,
+      payload: {
+        id: editingRelationId || newId("relation"),
+        fromId: relFrom, toId: relTo, kind: relKind,
+        parentRole: relKind === "parentage" ? relParentRole : null,
+        citationIds: relCitations,
+      },
     }, "أُضيفت العلاقة إلى المقترحات وستظهر في شجرة العائلة المتفرعة — شاهدها في المعاينة كزائر.");
+    setEditingRelationId(""); setRelCitations([]);
   };
 
+  const borderWarnings = warningsFor([[borderCitations.length === 0, "الحدود من غير مصدر أو استشهاد."]]);
+  const loadBorderForEdit = (id: string) => {
+    setEditingBorderId(id);
+    const existing = data.borders.find((b) => b.id === id);
+    if (!existing) { setBorderName(""); setBorderPoints([]); setBorderCitations([]); setEditingBorderId(""); setBorderCitations([]); return; }
+    setBorderName(existing.name); setBorderTheme(existing.theme);
+    setBorderPoints(existing.polygon.slice(0, -1)); setBorderCitations(existing.citationIds);
+  };
   const submitBorder = () => {
+    if (blockedByWarnings(borderWarnings)) { setNotice("راجع التنبيهات قبل الحفظ."); return; }
     if (!borderName.trim() || borderPoints.length < 3) {
       setNotice("اكتب اسم المنطقة وانقر ثلاث نقاط على الأقل على الخريطة لرسم حدودها."); return;
     }
@@ -280,11 +546,51 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       kind: "border",
       summary: `حدود: ${borderName} (${borderFromYear}–${borderToYear} هـ)`,
       payload: {
-        id: newId("border"), name: borderName.trim(), theme: borderTheme,
-        fromKey, toKey, polygon: [...borderPoints, borderPoints[0]],
+        id: editingBorderId || newId("border"), name: borderName.trim(), theme: borderTheme,
+        fromKey, toKey, polygon: [...borderPoints, borderPoints[0]], citationIds: borderCitations,
       },
     }, "أُضيفت الحدود إلى المقترحات وستتغير مع زمن الأحداث في المعاينة.");
-    setBorderName(""); setBorderPoints([]);
+    setBorderName(""); setBorderPoints([]); setBorderCitations([]); setEditingBorderId("");
+  };
+
+  const submitJourney = () => {
+    const event = data.events.find((e) => e.id === journeyEventId);
+    if (!event) { setNotice("اختر حدث الوصول أولًا."); return; }
+    addProposal({
+      kind: "journey",
+      summary: `مسار: ${event.title} (${waypoints.length} نقطة وسيطة)`,
+      payload: { eventId: event.id, waypoints },
+    }, "أُضيف تعديل المسار إلى المقترحات — آثار الرجلين للزائر هتمشي على النقط دي.");
+  };
+
+  const mediaWarnings = warningsFor([
+    [!mediaAttribution.trim(), "الصورة من غير مصدر أو إسناد."],
+    [!mediaRights.trim(), "الصورة من غير ترخيص."],
+  ]);
+  const loadMediaForEdit = (id: string) => {
+    setEditingMediaId(id);
+    const existing = data.media.find((m) => m.id === id);
+    if (!existing) { setMediaTitle(""); setMediaUrl(""); setMediaAttribution(""); setMediaRights(""); return; }
+    setMediaTitle(existing.title); setMediaUrl(existing.url);
+    setMediaAttribution(existing.attribution); setMediaRights(existing.rights);
+  };
+  const submitMedia = () => {
+    if (!mediaTitle.trim() || !mediaUrl.trim()) { setNotice("اكتب عنوان الصورة ورابطها."); return; }
+    if (blockedByWarnings(mediaWarnings)) { setNotice("راجع التنبيهات قبل الحفظ."); return; }
+    addProposal({
+      kind: "media",
+      summary: `${editingMediaId ? "تعديل صورة" : "صورة"}: ${mediaTitle}`,
+      payload: {
+        id: editingMediaId || newId("media"), title: mediaTitle.trim(), url: mediaUrl.trim(),
+        attribution: mediaAttribution.trim(), rights: mediaRights.trim(),
+      },
+    }, "أُضيفت الصورة إلى مكتبة الوسائط كمقترح، وتقدر تختارها في الحدث.");
+    setMediaTitle(""); setMediaUrl(""); setMediaAttribution(""); setMediaRights(""); setEditingMediaId("");
+  };
+
+  const sendForReview = () => {
+    setProposals((current) => current.map((proposal) => ({ ...proposal, status: "in-review" })));
+    setNotice("أُرسلت المقترحات للمراجعة. النشر النهائي صلاحية منفصلة في الأدوات المتقدمة.");
   };
 
   const downloadProposals = () => {
@@ -304,10 +610,30 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     const events = [...data.events];
     const relations = [...data.relations];
     const borders: JourneyBorder[] = [];
+    const citations = [...data.citations];
+    const media = [...data.media];
     for (const proposal of proposals) {
       const p = proposal.payload;
+      if (proposal.kind === "citation") {
+        citations.push({
+          id: String(p.id), sourceId: String(p.sourceId),
+          sourceTitle: data.sources.find((src) => src.id === p.sourceId)?.title ?? "",
+          locator: String(p.locator ?? ""), claim: String(p.claim ?? ""), status: "draft",
+        });
+      }
+      if (proposal.kind === "media") {
+        media.push({
+          id: String(p.id), title: String(p.title), url: String(p.url),
+          attribution: String(p.attribution ?? ""), rights: String(p.rights ?? ""), status: "draft",
+        });
+      }
+      if (proposal.kind === "journey") {
+        const index = events.findIndex((e) => e.id === p.eventId);
+        if (index >= 0) events[index] = { ...events[index], waypoints: p.waypoints as Coord[] };
+      }
       if (proposal.kind === "event") {
-        events.push({
+        const existingIndex = events.findIndex((e) => e.id === p.id);
+        const record = {
           id: String(p.id), title: String(p.title), story: String(p.story),
           category: String(p.category), dateLabel: String(p.dateLabel),
           sortKey: Number(p.sortKey), approximate: true,
@@ -315,8 +641,11 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           participantIds: p.participantIds as string[],
           sourceLabel: String(p.sourceLabel ?? ""),
           image: p.imageUrl ? { url: String(p.imageUrl), attribution: "" } : null,
-          status: "draft", citationIds: [], mediaIds: [], waypoints: [],
-        });
+          status: "draft", citationIds: (p.citationIds as string[]) ?? [],
+          mediaIds: (p.mediaIds as string[]) ?? [], waypoints: [],
+        };
+        if (existingIndex >= 0) events[existingIndex] = { ...events[existingIndex], ...record };
+        else events.push(record);
       }
       if (proposal.kind === "relation") {
         relations.push({
@@ -342,6 +671,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       events,
       relations,
       borders: borders.length ? borders : data.borders,
+      citations, media,
     };
   }, [data, proposals, allCharacters, allPlaces]);
 
@@ -351,6 +681,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     { id: "character", label: "شخصية" },
     { id: "relation", label: "نسب" },
     { id: "border", label: "حدود" },
+    { id: "journey", label: "مسار رحلة" },
+    { id: "media", label: "صور ووسائط" },
     { id: "proposals", label: `المقترحات (${proposals.length})` },
   ];
 
@@ -370,11 +702,42 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         </div>
       </header>
 
+      <div className="ja-unified">
+        <label>بحث موحد في كل حاجة
+          <input value={unifiedQuery} onChange={(e) => setUnifiedQuery(e.target.value)}
+            placeholder="ابحث عن مكان أو حدث أو شخصية أو صورة…" />
+        </label>
+        {unifiedQuery.trim() && (
+          <ul className="ja-results">
+            {allPlaces.filter((pl) => `${pl.name} ${pl.alternativeNames.join(" ")}`.includes(unifiedQuery.trim())).slice(0, 5).map((pl) => (
+              <li key={pl.id}><button type="button" onClick={() => { setTab("place"); setStep(0); loadPlaceForEdit(pl.id); }}>
+                مكان: {pl.name} <StatusBadge status={pl.status} /></button></li>
+            ))}
+            {data.events.filter((e) => e.title.includes(unifiedQuery.trim())).slice(0, 5).map((e) => (
+              <li key={e.id}><button type="button" onClick={() => { setTab("event"); setStep(0); loadEventForEdit(e.id); }}>
+                حدث: {e.title} <StatusBadge status={e.status} /></button></li>
+            ))}
+            {allCharacters.filter((c) => c.name.includes(unifiedQuery.trim())).slice(0, 5).map((c) => (
+              <li key={c.id}><button type="button" onClick={() => { setTab("character"); setStep(0); loadCharacterForEdit(c.id); }}>
+                شخصية: {c.name} <StatusBadge status={c.status} /></button></li>
+            ))}
+            {data.media.filter((m) => m.title.includes(unifiedQuery.trim())).slice(0, 5).map((m) => (
+              <li key={m.id}><button type="button" onClick={() => { setTab("media"); setStep(0); loadMediaForEdit(m.id); }}>
+                صورة: {m.title} <StatusBadge status={m.status} /></button></li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="ja-layout">
+      <div className="ja-map-column">
       <div ref={containerRef} className="ja-map" role="application" aria-label="خريطة مرجعية حديثة للإدارة" />
       <p className="ja-map-hint">
         {tab === "border"
-          ? "انقر على الخريطة لإضافة نقاط حدود المنطقة، ثم أكمل البيانات بالأسفل."
-          : "ابحث عن مكان باسمه الحديث أو انقر على الخريطة — تُملأ الإحداثيات تلقائيًا."}
+          ? "انقر على الخريطة لإضافة نقاط حدود المنطقة، ثم أكمل البيانات."
+          : tab === "journey"
+            ? "انقر على الخريطة لإضافة نقطة وسيطة، واسحب أي نقطة مرقمة لتعديل المسار بعيدًا عن البحر."
+            : "ابحث عن مكان باسمه الحديث أو انقر على الخريطة — تُملأ الإحداثيات تلقائيًا."}
       </p>
 
       <nav className="ja-tabs" aria-label="أقسام الإدارة">
@@ -382,7 +745,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           <button
             key={entry.id} type="button" aria-pressed={tab === entry.id}
             className={tab === entry.id ? "is-active" : ""}
-            onClick={() => setTab(entry.id)}
+            onClick={() => { setTab(entry.id); setStep(0); setAckWarnings(false); }}
           >
             {entry.label}
           </button>
@@ -390,11 +753,19 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       </nav>
 
       {notice && <p className="ja-notice" role="status">{notice}</p>}
+      </div>
 
       <section className="ja-panel">
         {tab === "place" && (
           <form onSubmit={(e) => { e.preventDefault(); submitPlace(); }}>
-            <h2>إضافة مكان</h2>
+            <h2>{editingPlaceId ? "تعديل مكان" : "إضافة مكان"}</h2>
+            <WizardSteps steps={["المكان والموضع", "الأسماء والأيقونة", "المصدر والحفظ"]} step={step} onStep={setStep} />
+            <label>تعديل مكان موجود (أو اتركه لإضافة جديد)
+              <select value={editingPlaceId} onChange={(e) => loadPlaceForEdit(e.target.value)}>
+                <option value="">مكان جديد…</option>
+                {allPlaces.map((pl) => <option key={pl.id} value={pl.id}>{pl.name} — {statusLabel(pl.status)}</option>)}
+              </select>
+            </label>
             <label>ابحث بالاسم الحديث
               <span className="ja-inline">
                 <input value={searchText} onChange={(e) => setSearchText(e.target.value)} placeholder="مثال: المدينة المنورة" />
@@ -438,13 +809,38 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             <label>ملاحظة للزائر (اختياري)
               <textarea value={placeNotes} onChange={(e) => setPlaceNotes(e.target.value)} rows={2} />
             </label>
-            <button type="submit" className="ja-btn ja-btn-primary">إضافة المكان</button>
+            <label>أسماء بديلة (تاريخية أو حديثة، افصل بفاصلة)
+              <input value={placeAltNames} onChange={(e) => setPlaceAltNames(e.target.value)}
+                placeholder="مثال: يثرب، طيبة" />
+            </label>
+            <label>أيقونة مميزة على خريطة الزائر
+              <select value={placeIcon} onChange={(e) => setPlaceIcon(e.target.value)}>
+                {Object.entries(PLACE_ICONS).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
+              </select>
+            </label>
+            <CitationPicker data={previewData} value={placeCitations}
+              onChange={setPlaceCitations} onNewCitation={addNewCitation} />
+            <WarningList warnings={placeWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
+            <div className="ja-row">
+              {step > 0 && <button type="button" className="ja-btn" onClick={() => setStep(step - 1)}>السابق</button>}
+              {step < 2 && <button type="button" className="ja-btn" onClick={() => setStep(step + 1)}>التالي</button>}
+              <button type="submit" className="ja-btn ja-btn-primary">{editingPlaceId ? "حفظ التعديل كمقترح" : "إضافة المكان"}</button>
+            </div>
           </form>
         )}
 
         {tab === "event" && (
           <form onSubmit={(e) => { e.preventDefault(); submitEvent(); }}>
-            <h2>إضافة حدث</h2>
+            <h2>{editingEventId ? "تعديل حدث" : "إضافة حدث"}</h2>
+            <WizardSteps steps={["الحدث وتاريخه", "المكان والمشاركون", "الصورة والمصدر والحفظ"]} step={step} onStep={setStep} />
+            <label>تعديل حدث موجود (أو اتركه لإضافة جديد)
+              <select value={editingEventId} onChange={(e) => loadEventForEdit(e.target.value)}>
+                <option value="">حدث جديد…</option>
+                {data.events.map((e) => <option key={e.id} value={e.id}>{e.title} — {statusLabel(e.status)}</option>)}
+              </select>
+            </label>
             <p className="ja-hint">محطات الشخصيات ومساراتها تُشتق تلقائيًا من الأحداث والمشاركين — لا ترسم مسارًا بيدك.</p>
             <label>عنوان الحدث
               <input value={eventTitle} onChange={(e) => setEventTitle(e.target.value)} required />
@@ -501,9 +897,16 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 ))}
               </div>
             </fieldset>
-            <label>المصدر
-              <input value={eventSource} onChange={(e) => setEventSource(e.target.value)} placeholder="مثال: السيرة النبوية لابن هشام" />
+            <label>صورة من مكتبة الوسائط (اختياري)
+              <select value={eventMediaId} onChange={(e) => setEventMediaId(e.target.value)}>
+                <option value="">بدون صورة من المكتبة…</option>
+                {previewData.media.map((m) => (
+                  <option key={m.id} value={m.id}>{m.title} — {m.rights || "بدون ترخيص مذكور"}</option>
+                ))}
+              </select>
             </label>
+            <CitationPicker data={previewData} value={eventCitations}
+              onChange={setEventCitations} onNewCitation={addNewCitation} />
             <label>شكل بطاقة الحدث
               <select value={eventVisual} onChange={(e) => setEventVisual(e.target.value as "pattern" | "image")}>
                 <option value="pattern">زخرفة حسب نوع الحدث</option>
@@ -515,13 +918,19 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 <input dir="ltr" value={eventImageUrl} onChange={(e) => setEventImageUrl(e.target.value)} placeholder="https://…" />
               </label>
             )}
-            <button type="submit" className="ja-btn ja-btn-primary">إضافة الحدث</button>
+            <WarningList warnings={eventWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
+            <div className="ja-row">
+              {step > 0 && <button type="button" className="ja-btn" onClick={() => setStep(step - 1)}>السابق</button>}
+              {step < 2 && <button type="button" className="ja-btn" onClick={() => setStep(step + 1)}>التالي</button>}
+              <button type="submit" className="ja-btn ja-btn-primary">{editingEventId ? "حفظ التعديل كمقترح" : "إضافة الحدث"}</button>
+            </div>
           </form>
         )}
 
         {tab === "character" && (
           <form onSubmit={(e) => { e.preventDefault(); submitCharacter(); }}>
             <h2>{editingCharId ? "تعديل شخصية" : "إضافة شخصية"}</h2>
+            <WizardSteps steps={["الاسم واللوحة", "الصورة والنبذة", "المصدر والحفظ"]} step={step} onStep={setStep} />
             <label>تعديل شخصية موجودة (أو اتركها لإضافة جديدة)
               <select value={editingCharId} onChange={(e) => loadCharacterForEdit(e.target.value)}>
                 <option value="">شخصية جديدة…</option>
@@ -567,14 +976,32 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             <label>نبذة
               <textarea value={charBio} onChange={(e) => setCharBio(e.target.value)} rows={3} />
             </label>
-            <button type="submit" className="ja-btn ja-btn-primary">{editingCharId ? "حفظ التعديل كمقترح" : "إضافة الشخصية"}</button>
+            <CitationPicker data={previewData} value={charCitations}
+              onChange={setCharCitations} onNewCitation={addNewCitation} />
+            <WarningList warnings={charWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
+            <div className="ja-row">
+              {step > 0 && <button type="button" className="ja-btn" onClick={() => setStep(step - 1)}>السابق</button>}
+              {step < 2 && <button type="button" className="ja-btn" onClick={() => setStep(step + 1)}>التالي</button>}
+              <button type="submit" className="ja-btn ja-btn-primary">{editingCharId ? "حفظ التعديل كمقترح" : "إضافة الشخصية"}</button>
+            </div>
             <p className="ja-hint">الشخصيات الحالية: {allCharacters.map((c) => c.name).join("، ")}</p>
           </form>
         )}
 
         {tab === "relation" && (
           <form onSubmit={(e) => { e.preventDefault(); submitRelation(); }}>
-            <h2>إضافة علاقة نسب</h2>
+            <h2>{editingRelationId ? "تعديل علاقة نسب" : "إضافة علاقة نسب"}</h2>
+            <WizardSteps steps={["الشخصيتان والعلاقة", "المصدر والحفظ"]} step={step} onStep={setStep} />
+            <label>تعديل علاقة موجودة (أو اتركها لإضافة جديدة)
+              <select value={editingRelationId} onChange={(e) => loadRelationForEdit(e.target.value)}>
+                <option value="">علاقة جديدة…</option>
+                {data.relations.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {allCharacters.find((c) => c.id === r.fromId)?.name} ← {allCharacters.find((c) => c.id === r.toId)?.name} — {statusLabel(r.status)}
+                  </option>
+                ))}
+              </select>
+            </label>
             <label>الشخصية الأولى
               <select value={relFrom} onChange={(e) => setRelFrom(e.target.value)} required>
                 <option value="">اختر…</option>
@@ -601,13 +1028,23 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 {allCharacters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </label>
-            <button type="submit" className="ja-btn ja-btn-primary">إضافة العلاقة</button>
+            <CitationPicker data={previewData} value={relCitations}
+              onChange={setRelCitations} onNewCitation={addNewCitation} />
+            <WarningList warnings={relWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
+            <button type="submit" className="ja-btn ja-btn-primary">{editingRelationId ? "حفظ التعديل كمقترح" : "إضافة العلاقة"}</button>
           </form>
         )}
 
         {tab === "border" && (
           <form onSubmit={(e) => { e.preventDefault(); submitBorder(); }}>
-            <h2>رسم حدود تاريخية تقريبية</h2>
+            <h2>{editingBorderId ? "تعديل حدود تاريخية" : "رسم حدود تاريخية تقريبية"}</h2>
+            <WizardSteps steps={["رسم النقاط", "الاسم والفترة", "المصدر والحفظ"]} step={step} onStep={setStep} />
+            <label>تعديل حدود موجودة (أو اتركها لرسم جديدة)
+              <select value={editingBorderId} onChange={(e) => loadBorderForEdit(e.target.value)}>
+                <option value="">حدود جديدة…</option>
+                {data.borders.map((b) => <option key={b.id} value={b.id}>{b.name} — {statusLabel(b.status)}</option>)}
+              </select>
+            </label>
             <p className="ja-hint">انقر على الخريطة لإضافة نقاط الحدود. النقاط حتى الآن: {borderPoints.length}</p>
             <div className="ja-row">
               <button type="button" className="ja-btn" onClick={() => setBorderPoints((points) => points.slice(0, -1))} disabled={!borderPoints.length}>
@@ -635,7 +1072,91 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 <input inputMode="numeric" value={borderToYear} onChange={(e) => setBorderToYear(e.target.value)} />
               </label>
             </div>
-            <button type="submit" className="ja-btn ja-btn-primary">إضافة الحدود</button>
+            <CitationPicker data={previewData} value={borderCitations}
+              onChange={setBorderCitations} onNewCitation={addNewCitation} />
+            <WarningList warnings={borderWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
+            <button type="submit" className="ja-btn ja-btn-primary">{editingBorderId ? "حفظ التعديل كمقترح" : "إضافة الحدود"}</button>
+          </form>
+        )}
+
+        {tab === "journey" && (
+          <form onSubmit={(e) => { e.preventDefault(); submitJourney(); }}>
+            <h2>تعديل مسار رحلة</h2>
+            <WizardSteps steps={["اختر حدث الوصول", "النقط الوسيطة على الخريطة", "الحفظ والمعاينة"]} step={step} onStep={setStep} />
+            <p className="ja-hint">
+              المسار الافتراضي خط منحني بين مكانين وساعات بيروح على البحر.
+              انقر على الخريطة لإضافة نقطة وسيطة، واسحب أي نقطة مرقمة،
+              وآثار الرجلين للزائر هتمشي على النقط دي بالترتيب.
+            </p>
+            <label>حدث الوصول (السفرية اللي عايز تعدل مسارها)
+              <select value={journeyEventId} onChange={(e) => {
+                setJourneyEventId(e.target.value);
+                const event = data.events.find((ev) => ev.id === e.target.value);
+                setWaypoints(event?.waypoints ?? []);
+              }}>
+                <option value="">اختر حدثًا…</option>
+                {data.events.map((e) => <option key={e.id} value={e.id}>{e.title} — {e.dateLabel}</option>)}
+              </select>
+            </label>
+            <p className="ja-hint">النقط الوسيطة حتى الآن: {waypoints.length}</p>
+            {waypoints.length > 0 && (
+              <ol className="ja-waypoint-list">
+                {waypoints.map((coord, index) => (
+                  <li key={index}>
+                    <span>نقطة {index + 1}: {coord[1].toFixed(3)} شمالًا، {coord[0].toFixed(3)} شرقًا</span>
+                    <button type="button" className="ja-btn ja-btn-small"
+                      onClick={() => setWaypoints((points) => points.filter((_, i) => i !== index))}>
+                      حذف
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <div className="ja-row">
+              <button type="button" className="ja-btn" onClick={() => setWaypoints((points) => points.slice(0, -1))}
+                disabled={!waypoints.length}>تراجع عن آخر نقطة</button>
+              <button type="button" className="ja-btn" onClick={() => setPreviewOpen(true)}>معاينة كزائر</button>
+              <button type="submit" className="ja-btn ja-btn-primary">حفظ تعديل المسار كمقترح</button>
+            </div>
+          </form>
+        )}
+
+        {tab === "media" && (
+          <form onSubmit={(e) => { e.preventDefault(); submitMedia(); }}>
+            <h2>{editingMediaId ? "تعديل صورة" : "إضافة صورة لمكتبة الوسائط"}</h2>
+            <WizardSteps steps={["الصورة", "المصدر والترخيص", "الحفظ"]} step={step} onStep={setStep} />
+            <label>تعديل صورة موجودة (أو اتركها لإضافة جديدة)
+              <select value={editingMediaId} onChange={(e) => loadMediaForEdit(e.target.value)}>
+                <option value="">صورة جديدة…</option>
+                {previewData.media.map((m) => <option key={m.id} value={m.id}>{m.title} — {statusLabel(m.status)}</option>)}
+              </select>
+            </label>
+            <div className="ja-media-grid">
+              {previewData.media.slice(0, 12).map((m) => (
+                <button key={m.id} type="button" className="ja-media-card" onClick={() => loadMediaForEdit(m.id)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.url} alt={m.title} loading="lazy" />
+                  <span>{m.title}</span>
+                  <small>{m.rights}</small>
+                </button>
+              ))}
+            </div>
+            <label>عنوان الصورة
+              <input value={mediaTitle} onChange={(e) => setMediaTitle(e.target.value)} required />
+            </label>
+            <label>رابط الصورة
+              <input dir="ltr" value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} placeholder="https://…" required />
+            </label>
+            <label>المصدر والإسناد
+              <input value={mediaAttribution} onChange={(e) => setMediaAttribution(e.target.value)}
+                placeholder="مثال: Wikimedia Commons · اسم المصور" />
+            </label>
+            <label>الترخيص
+              <input value={mediaRights} onChange={(e) => setMediaRights(e.target.value)}
+                placeholder="مثال: Public domain أو CC BY 4.0" />
+            </label>
+            <WarningList warnings={mediaWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
+            <button type="submit" className="ja-btn ja-btn-primary">{editingMediaId ? "حفظ التعديل كمقترح" : "إضافة الصورة"}</button>
           </form>
         )}
 
@@ -650,7 +1171,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             <ul className="ja-proposals">
               {proposals.map((proposal, index) => (
                 <li key={index}>
-                  <span>{proposal.summary}</span>
+                  <span>{proposal.summary} <StatusBadge status={proposal.status} /></span>
                   <button
                     type="button" className="ja-btn"
                     onClick={() => setProposals((current) => current.filter((_, i) => i !== index))}
@@ -660,12 +1181,22 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 </li>
               ))}
             </ul>
-            <button type="button" className="ja-btn ja-btn-primary" onClick={downloadProposals} disabled={!proposals.length}>
-              تنزيل المقترحات JSON
-            </button>
+            <div className="ja-row">
+              <button type="button" className="ja-btn ja-btn-primary" onClick={sendForReview} disabled={!proposals.length}>
+                إرسال للمراجعة
+              </button>
+              <button type="button" className="ja-btn" onClick={downloadProposals} disabled={!proposals.length}>
+                تنزيل المقترحات JSON
+              </button>
+            </div>
+            <p className="ja-hint">
+              الإرسال للمراجعة بيعلّم المقترحات «قيد المراجعة». الاستيراد والاعتماد
+              بيتموا في الأدوات المتقدمة بالأسفل، والنشر النهائي صلاحية منفصلة.
+            </p>
           </div>
         )}
       </section>
+      </div>
 
       <section className="ja-advanced">
         <button
