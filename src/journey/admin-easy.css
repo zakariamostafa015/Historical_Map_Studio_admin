@@ -142,3 +142,8 @@
 .ja-media-card { font: inherit; text-align: start; cursor: pointer; background: #fff; border: 2px solid #cfe3da; border-radius: 14px; padding: 0.4rem; display: grid; gap: 0.25rem; }
 .ja-media-card img { inline-size: 100%; block-size: 5.5rem; object-fit: cover; border-radius: 10px; background: #e7ddc4; }
 .ja-media-card small { color: #5b6b63; }
+
+.ja-path-handle { inline-size: 1.7rem; block-size: 1.7rem; border-radius: 50%; border: 3px solid #0e7a5f; background: #fff; color: #0e7a5f; font-weight: 900; font-size: 1rem; line-height: 1; cursor: grab; box-shadow: 0 2px 8px rgba(20,60,50,.4); touch-action: none; }
+.ja-path-handle:active, .ja-waypoint:active { cursor: grabbing; }
+.ja-waypoint { touch-action: none; }
+.ja-journey-summary { background: #eaf6f0; border: 2px solid #0e7a5f; border-radius: 12px; padding: 0.55rem 0.8rem; margin: 0; line-height: 1.7; }

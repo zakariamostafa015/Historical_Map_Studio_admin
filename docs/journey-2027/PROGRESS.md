@@ -62,3 +62,13 @@
 - [x] Live test 2027-01-02: /admin 200 with بحث موحد/مسار رحلة/صور ووسائط,
       visitor 200; local prod screenshots ea-admin-desktop/ea-admin-390/
       ea-visitor-390 (headless tiles/WebGL blocked in sandbox, layout verified).
+
+## Path editor + admin layout 2027-01-02
+- [x] EA-7 path editor edits the EXISTING auto-generated journey: selecting
+  an arrival event fits the map to the journey, draws the current path with
+  start/end markers, draggable "+" handles ON the path create waypoints,
+  numbered waypoints drag live / tap deletes, undo + reset to saved, map
+  click inserts into nearest leg, visitor preview opens at that event with
+  unsaved waypoints applied live.
+- [ ] EA-8 easy-admin layout organization (header+search, fixed tab bar,
+  fields/map columns equal height).

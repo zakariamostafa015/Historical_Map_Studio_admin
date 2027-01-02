@@ -152,7 +152,7 @@ function FamilyTreeDiagram({ tree, onSelect }: { tree: FamilyTree; onSelect: (id
   );
 }
 
-export function JourneyVisitor({ data }: { data: JourneyData }) {
+export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; initialEventId?: string }) {
   const characterById = useMemo(() => new Map(data.characters.map((c) => [c.id, c])), [data]);
   const placeById = useMemo(() => new Map(data.places.map((p) => [p.id, p])), [data]);
   const [selectedIds, setSelectedIds] = useState<string[]>(() => {
@@ -160,7 +160,11 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
     return defaults.length ? defaults : data.characters.slice(0, MAX_CHARACTERS).map((c) => c.id);
   });
   const timeline = useMemo(() => buildTimeline(data, selectedIds), [data, selectedIds]);
-  const [stepIndex, setStepIndex] = useState(0);
+  const [stepIndex, setStepIndex] = useState(() => {
+    if (!initialEventId) return 0;
+    const index = timeline.findIndex((step) => step.event.id === initialEventId);
+    return index >= 0 ? index : 0;
+  });
   const [playing, setPlaying] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [profileId, setProfileId] = useState<string | null>(null);

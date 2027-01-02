@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   buildJourneyData, buildTimeline, characterStops, footprintsAlong,
-  familyTree, footprintsThrough, pointThrough, journeyBetween, statusLabel, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
+  familyTree, footprintsThrough, pointThrough, journeyBetween, journeyForEvent, pathHandles, pathPolyline, statusLabel, waypointInsertIndex, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
 } from "../src/journey/model";
 import { parseProposalsFile, proposalsToDraftPatch } from "../src/journey/proposals";
 
@@ -168,4 +168,21 @@ test("EA-4 medallion point follows waypoints", () => {
   const mid = pointThrough([[39.8, 21.4], [40.5, 23], [39.6, 24.5]], 0.5);
   assert.ok(mid[0] > 40);
   assert.deepEqual(pointThrough([[0, 0], [2, 0]], 1), [2, 0]);
+});
+
+test("path editor edits the existing generated journey, not a new one", () => {
+  const data = fixture();
+  const hijrah = journeyForEvent(data, "e2");
+  assert.deepEqual([hijrah?.fromName, hijrah?.toName], ["مكة", "المدينة"]);
+  assert.equal(journeyForEvent(data, "e1"), null); // first stop: no path
+  assert.equal(journeyForEvent(data, "e3"), null); // same place: no path to edit
+  const points: [number, number][] = [hijrah!.from, [41, 23], hijrah!.to];
+  const line = pathPolyline(points);
+  assert.deepEqual(line[0], hijrah!.from);
+  assert.deepEqual(line[line.length - 1], hijrah!.to);
+  assert.ok(line.some((c) => Math.abs(c[0] - 41) < 0.01 && Math.abs(c[1] - 23) < 0.01));
+  assert.equal(pathHandles(points).length, 2); // one handle per leg, on the path
+  // A click near the second leg inserts there, keeping waypoint order.
+  assert.equal(waypointInsertIndex(points, [40.2, 24]), 1);
+  assert.equal(waypointInsertIndex(points, [40.4, 22.2]), 0);
 });

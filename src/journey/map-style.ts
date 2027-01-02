@@ -72,14 +72,20 @@ export function adminStyle(): StyleSpec {
       },
       {
         id: "draft-line", type: "line", source: "draft",
-        paint: { "line-color": PALETTE.coral, "line-width": 2.5 },
+        paint: {
+          "line-color": ["match", ["get", "kind"], "path", PALETTE.emerald, PALETTE.coral],
+          "line-width": ["match", ["get", "kind"], "path", 4, 2.5],
+          "line-opacity": 0.95,
+        },
       },
       {
         id: "draft-points", type: "circle", source: "draft",
         filter: ["==", ["geometry-type"], "Point"],
         paint: {
-          "circle-radius": 6, "circle-color": PALETTE.coral,
-          "circle-stroke-color": "#ffffff", "circle-stroke-width": 2,
+          "circle-radius": ["match", ["get", "kind"], ["start", "end"], 9, 6],
+          "circle-color": ["match", ["get", "kind"],
+            "start", PALETTE.emerald, "end", PALETTE.coral, PALETTE.coral],
+          "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5,
         },
       },
     ],

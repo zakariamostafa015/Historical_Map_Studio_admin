@@ -29,3 +29,9 @@
 - 2027-01-02 EA-3: proposals send-for-review + advanced import as in-review draft patch; 162 tests.
 - 2027-01-02 EA-4: editable journey waypoints; visitor footprints/medallion follow them.
 - 2027-01-02 EA-5: media library, alternative names, unified search, zoom-aware place icons (Makkah/Madinah).
+
+## EA-7 existing-path editor (2027-01-02)
+- Journey tab lists only real journeys (from → to); same-place events have
+  no path to edit. Existing path drawn as visitor footprints walk it.
+- Handles on the path, live drag, tap-delete, undo, reset; waypoints still
+  saved as proposal, visitor footprint follows them.

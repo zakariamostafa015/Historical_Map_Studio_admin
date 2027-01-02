@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
-  categoryMeta, CATEGORY_META, characterColor, dateKeyAndLabel, PLACE_ICONS, statusLabel,
+  categoryMeta, CATEGORY_META, characterColor, dateKeyAndLabel, journeyForEvent,
+  pathHandles, pathPolyline, PLACE_ICONS, statusLabel, waypointInsertIndex,
   type Coord, type JourneyBorder, type JourneyData,
 } from "./model";
 import { adminStyle } from "./map-style";
@@ -183,6 +184,10 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const [editingBorderId, setEditingBorderId] = useState("");
   const [journeyEventId, setJourneyEventId] = useState("");
   const [waypoints, setWaypoints] = useState<Coord[]>([]);
+  const [waypointHistory, setWaypointHistory] = useState<Coord[][]>([]);
+  const waypointsRef = useRef<Coord[]>([]);
+  useEffect(() => { waypointsRef.current = waypoints; });
+  const journeyRef = useRef<ReturnType<typeof journeyForEvent>>(null);
   const [mediaTitle, setMediaTitle] = useState("");
   const [mediaUrl, setMediaUrl] = useState("");
   const [mediaAttribution, setMediaAttribution] = useState("");
@@ -264,6 +269,42 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     [data, proposals],
   );
 
+  // The EXISTING auto-generated journey being edited (never a new path).
+  const journey = useMemo(() => journeyForEvent(data, journeyEventId), [data, journeyEventId]);
+  useEffect(() => { journeyRef.current = journey; });
+  const journeyEvents = useMemo(
+    () => data.events.flatMap((event) => {
+      const segment = journeyForEvent(data, event.id);
+      return segment ? [{ event, segment }] : [];
+    }),
+    [data],
+  );
+  const pushWaypointHistory = useCallback(() => {
+    setWaypointHistory((history) => [...history.slice(-29), waypointsRef.current]);
+  }, []);
+  const undoWaypoints = () => {
+    setWaypointHistory((history) => {
+      const previous = history[history.length - 1];
+      if (previous) setWaypoints(previous);
+      return history.slice(0, -1);
+    });
+  };
+  const selectJourneyEvent = (eventId: string) => {
+    setJourneyEventId(eventId);
+    const segment = journeyForEvent(data, eventId);
+    setWaypoints(segment?.waypoints ?? []);
+    setWaypointHistory([]);
+    if (segment && mapRef.current) {
+      const points = [segment.from, ...(segment.waypoints ?? []), segment.to];
+      const lngs = points.map((c) => c[0]);
+      const lats = points.map((c) => c[1]);
+      mapRef.current.fitBounds(
+        [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
+        { padding: 70, maxZoom: 8, duration: 700 },
+      );
+    }
+  };
+
   const paintDraft = useCallback(() => {
     const map = mapRef.current;
     const source = map?.getSource("draft") as { setData: (d: unknown) => void } | undefined;
@@ -285,14 +326,16 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     if (placeCoord) {
       features.push({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: placeCoord } });
     }
-    for (const coord of waypoints) {
-      features.push({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: coord } });
-    }
-    const journeyEvent = data.events.find((e) => e.id === journeyEventId);
-    const dest = journeyEvent?.placeId ? data.places.find((pl) => pl.id === journeyEvent.placeId)?.coord : null;
-    if (waypoints.length && dest) {
-      features.push({ type: "Feature", properties: {},
-        geometry: { type: "LineString", coordinates: [...waypoints, dest] } });
+    const segment = journeyForEvent(data, journeyEventId);
+    if (segment) {
+      // Draw the existing generated path itself (arc per leg, as footprints walk).
+      features.push({ type: "Feature", properties: { kind: "path" },
+        geometry: { type: "LineString",
+          coordinates: pathPolyline([segment.from, ...waypoints, segment.to]) } });
+      features.push({ type: "Feature", properties: { kind: "start" },
+        geometry: { type: "Point", coordinates: segment.from } });
+      features.push({ type: "Feature", properties: { kind: "end" },
+        geometry: { type: "Point", coordinates: segment.to } });
     }
     source.setData({ type: "FeatureCollection", features });
   }, [borderPoints, placeCoord, waypoints, journeyEventId, data]);
@@ -318,7 +361,16 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       map.on("click", (event) => {
         const coord: Coord = [Number(event.lngLat.lng.toFixed(5)), Number(event.lngLat.lat.toFixed(5))];
         if (tabRef.current === "border") setBorderPoints((points) => [...points, coord]);
-        else if (tabRef.current === "journey") setWaypoints((points) => [...points, coord]);
+        else if (tabRef.current === "journey") {
+          const segment = journeyRef.current;
+          if (segment) {
+            pushWaypointHistory();
+            setWaypoints((points) => {
+              const index = waypointInsertIndex([segment.from, ...points, segment.to], coord);
+              return [...points.slice(0, index), coord, ...points.slice(index)];
+            });
+          }
+        }
         else setPlaceCoord(coord);
       });
     })();
@@ -335,26 +387,83 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     let cancelled = false;
     (async () => {
       const maplibre = await import("maplibre-gl");
-      if (cancelled || !mapRef.current) return;
+      if (cancelled || !mapRef.current || !journey) return;
       waypointMarkersRef.current.forEach((m) => m.remove());
-      waypointMarkersRef.current = waypoints.map((coord, index) => {
+      const map = mapRef.current;
+      // Manual pointer drag (window listeners) so live updates while dragging
+      // never lose the drag when markers re-render; map pan pauses meanwhile.
+      const attachDrag = (
+        el: HTMLButtonElement,
+        onStart: () => void,
+        onMove: (coord: Coord) => void,
+        onTap?: () => void,
+      ) => {
+        el.addEventListener("pointerdown", (down) => {
+          down.preventDefault();
+          down.stopPropagation();
+          const startX = down.clientX;
+          const startY = down.clientY;
+          let moved = false;
+          onStart();
+          map.dragPan.disable();
+          const move = (event: PointerEvent) => {
+            if (Math.hypot(event.clientX - startX, event.clientY - startY) > 4) moved = true;
+            if (!moved) return;
+            const rect = map.getCanvas().getBoundingClientRect();
+            const ll = map.unproject([event.clientX - rect.left, event.clientY - rect.top]);
+            onMove([Number(ll.lng.toFixed(5)), Number(ll.lat.toFixed(5))]);
+          };
+          const up = () => {
+            window.removeEventListener("pointermove", move);
+            window.removeEventListener("pointerup", up);
+            map.dragPan.enable();
+            if (!moved && onTap) onTap();
+          };
+          window.addEventListener("pointermove", move);
+          window.addEventListener("pointerup", up);
+        });
+      };
+      const markers: { remove: () => void }[] = [];
+      // Numbered waypoints: drag to move (live), tap to delete.
+      waypoints.forEach((coord, index) => {
         const el = document.createElement("button");
         el.type = "button";
         el.className = "ja-waypoint";
         el.textContent = String(index + 1);
-        el.setAttribute("aria-label", `نقطة وسيطة ${index + 1} — اسحبها لتعديل المسار`);
-        const marker = new maplibre.Marker({ element: el, draggable: true })
-          .setLngLat(coord).addTo(mapRef.current!);
-        marker.on("dragend", () => {
-          const ll = marker.getLngLat();
-          setWaypoints((points) => points.map((pt, i) =>
-            i === index ? [Number(ll.lng.toFixed(5)), Number(ll.lat.toFixed(5))] as Coord : pt));
-        });
-        return marker;
+        el.setAttribute("aria-label",
+          `نقطة وسيطة ${index + 1} — اسحبها لتعديل المسار، أو دوسة لحذفها`);
+        attachDrag(el, pushWaypointHistory,
+          (next) => setWaypoints((points) =>
+            points.map((pt, i) => (i === index ? next : pt))),
+          () => setWaypoints((points) => points.filter((_, i) => i !== index)));
+        markers.push(new maplibre.Marker({ element: el }).setLngLat(coord).addTo(map));
       });
+      // Handles ON the existing path: drag one to create a waypoint there.
+      const points = [journey.from, ...waypoints, journey.to];
+      pathHandles(points).forEach((coord, legIndex) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "ja-path-handle";
+        el.textContent = "+";
+        el.setAttribute("aria-label", "اسحب لتعديل المسار من هنا");
+        let inserted = false;
+        attachDrag(el, () => { pushWaypointHistory(); inserted = false; },
+          (next) => {
+            if (!inserted) {
+              inserted = true;
+              setWaypoints((current) =>
+                [...current.slice(0, legIndex), next, ...current.slice(legIndex)]);
+            } else {
+              setWaypoints((current) =>
+                current.map((pt, i) => (i === legIndex ? next : pt)));
+            }
+          });
+        markers.push(new maplibre.Marker({ element: el }).setLngLat(coord).addTo(map));
+      });
+      waypointMarkersRef.current = markers;
     })();
     return () => { cancelled = true; };
-  }, [waypoints]);
+  }, [waypoints, journey, pushWaypointHistory]);
 
   const searchPlace = async () => {
     if (!searchText.trim()) return;
@@ -666,6 +775,11 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         });
       }
     }
+    // Live visitor preview while dragging: unsaved waypoints already apply.
+    if (journeyEventId) {
+      const index = events.findIndex((e) => e.id === journeyEventId);
+      if (index >= 0) events[index] = { ...events[index], waypoints };
+    }
     events.sort((a, b) => a.sortKey - b.sortKey);
     return {
       ...data,
@@ -676,7 +790,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       borders: borders.length ? borders : data.borders,
       citations, media,
     };
-  }, [data, proposals, allCharacters, allPlaces]);
+  }, [data, proposals, allCharacters, allPlaces, journeyEventId, waypoints]);
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "place", label: "مكان" },
@@ -751,7 +865,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         {tab === "border"
           ? "انقر على الخريطة لإضافة نقاط حدود المنطقة، ثم أكمل البيانات."
           : tab === "journey"
-            ? "انقر على الخريطة لإضافة نقطة وسيطة، واسحب أي نقطة مرقمة لتعديل المسار بعيدًا عن البحر."
+            ? "المسار الموجود مرسوم قدامك: اسحب مقبض «+» على المسار نفسه لتعديله، والنقط المرقمة تتحرك بالسحب وتتحذف بدوسة."
             : "ابحث عن مكان باسمه الحديث أو انقر على الخريطة — تُملأ الإحداثيات تلقائيًا."}
       </p>
 
@@ -1085,31 +1199,43 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
 
         {tab === "journey" && (
           <form onSubmit={(e) => { e.preventDefault(); submitJourney(); }}>
-            <h2>تعديل مسار رحلة</h2>
-            <WizardSteps steps={["اختر حدث الوصول", "النقط الوسيطة على الخريطة", "الحفظ والمعاينة"]} step={step} onStep={setStep} />
+            <h2>تعديل مسار رحلة موجود</h2>
+            <WizardSteps steps={["اختر السفرية", "عدّل المسار على الخريطة", "الحفظ والمعاينة"]} step={step} onStep={setStep} />
             <p className="ja-hint">
-              المسار الافتراضي خط منحني بين مكانين وساعات بيروح على البحر.
-              انقر على الخريطة لإضافة نقطة وسيطة، واسحب أي نقطة مرقمة،
-              وآثار الرجلين للزائر هتمشي على النقط دي بالترتيب.
+              المسار ده معمول أصلًا تلقائيًا بين مكانين، وانت بتعدل عليه مش بتعمل واحد جديد.
+              اختر السفرية فالخريطة تقرب عليها ويظهر المسار، واسحب أي مقبض «+» على المسار
+              نفسه عشان تعدل شكله بعيد عن البحر، واسحب النقط المرقمة لتحريكها ودوسة عليها تحذفها.
             </p>
-            <label>حدث الوصول (السفرية اللي عايز تعدل مسارها)
-              <select value={journeyEventId} onChange={(e) => {
-                setJourneyEventId(e.target.value);
-                const event = data.events.find((ev) => ev.id === e.target.value);
-                setWaypoints(event?.waypoints ?? []);
-              }}>
-                <option value="">اختر حدثًا…</option>
-                {data.events.map((e) => <option key={e.id} value={e.id}>{e.title} — {e.dateLabel}</option>)}
+            <label>السفرية (حدث الوصول اللي عايز تعدل مسارها)
+              <select value={journeyEventId} onChange={(e) => selectJourneyEvent(e.target.value)}>
+                <option value="">اختر سفرية…</option>
+                {journeyEvents.map(({ event, segment }) => (
+                  <option key={event.id} value={event.id}>
+                    {segment.fromName} ← {segment.toName} · {event.title} — {event.dateLabel}
+                  </option>
+                ))}
               </select>
             </label>
-            <p className="ja-hint">النقط الوسيطة حتى الآن: {waypoints.length}</p>
+            {journey ? (
+              <p className="ja-journey-summary">
+                المسار الحالي: من <strong>{journey.fromName}</strong> إلى{" "}
+                <strong>{journey.toName}</strong>
+                {waypoints.length
+                  ? ` عبر ${waypoints.length} نقطة وسيطة`
+                  : " من غير نقط وسيطة (الشكل التلقائي)"}
+                . النقطة الخضراء البداية والحمراء الوصول.
+              </p>
+            ) : (
+              <p className="ja-hint">اختر سفرية عشان يظهر مسارها على الخريطة وتعدل عليه.</p>
+            )}
             {waypoints.length > 0 && (
               <ol className="ja-waypoint-list">
                 {waypoints.map((coord, index) => (
                   <li key={index}>
                     <span>نقطة {index + 1}: {coord[1].toFixed(3)} شمالًا، {coord[0].toFixed(3)} شرقًا</span>
                     <button type="button" className="ja-btn ja-btn-small"
-                      onClick={() => setWaypoints((points) => points.filter((_, i) => i !== index))}>
+                      onClick={() => { pushWaypointHistory();
+                        setWaypoints((points) => points.filter((_, i) => i !== index)); }}>
                       حذف
                     </button>
                   </li>
@@ -1117,10 +1243,16 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
               </ol>
             )}
             <div className="ja-row">
-              <button type="button" className="ja-btn" onClick={() => setWaypoints((points) => points.slice(0, -1))}
-                disabled={!waypoints.length}>تراجع عن آخر نقطة</button>
-              <button type="button" className="ja-btn" onClick={() => setPreviewOpen(true)}>معاينة كزائر</button>
-              <button type="submit" className="ja-btn ja-btn-primary">حفظ تعديل المسار كمقترح</button>
+              <button type="button" className="ja-btn" onClick={undoWaypoints}
+                disabled={!waypointHistory.length}>تراجع</button>
+              <button type="button" className="ja-btn"
+                onClick={() => { pushWaypointHistory(); setWaypoints(journey?.waypoints ?? []); }}
+                disabled={!journey}>رجوع للمسار المحفوظ</button>
+              <button type="button" className="ja-btn" onClick={() => setPreviewOpen(true)}
+                disabled={!journey}>معاينة كزائر</button>
+              <button type="submit" className="ja-btn ja-btn-primary" disabled={!journey}>
+                حفظ تعديل المسار كمقترح
+              </button>
             </div>
           </form>
         )}
@@ -1268,7 +1400,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           <button type="button" className="ja-preview-close" onClick={() => setPreviewOpen(false)}>
             إغلاق المعاينة ✕
           </button>
-          <JourneyVisitor data={previewData} />
+          <JourneyVisitor data={previewData} initialEventId={tab === "journey" ? journeyEventId : undefined} />
         </div>
       )}
     </div>

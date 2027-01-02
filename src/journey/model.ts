@@ -489,6 +489,72 @@ export function visiblePath(
   };
 }
 
+/** The EXISTING auto-generated journey into an arrival event, for the
+ *  admin path editor: first participant who actually travelled into this
+ *  event's place from a different previous stop. Null when nobody travelled
+ *  (same-place event — there is no path to edit). */
+export function journeyForEvent(data: JourneyData, eventId: string): PathSegment | null {
+  const event = data.events.find((e) => e.id === eventId);
+  if (!event) return null;
+  for (const characterId of event.participantIds) {
+    const stops = characterStops(data, characterId);
+    const index = stops.findIndex((stop) => stop.eventIds[0] === eventId);
+    if (index <= 0) continue; // only the arrival event owns the path
+    const current = stops[index];
+    const previous = stops[index - 1];
+    if (!current.coord || !previous.coord) continue;
+    if (current.placeId && current.placeId === previous.placeId) continue;
+    if (current.coord[0] === previous.coord[0] && current.coord[1] === previous.coord[1]) continue;
+    return {
+      characterId, from: previous.coord, to: current.coord,
+      fromName: previous.placeName, toName: current.placeName,
+      waypoints: event.waypoints ?? [],
+    };
+  }
+  return null;
+}
+
+/** Sampled polyline of the visitor path through [from, ...waypoints, to]
+ *  (gentle arc per leg, exactly what footprints walk), for drawing the
+ *  existing path in the admin editor. */
+export function pathPolyline(points: Coord[], samplesPerLeg = 24): Coord[] {
+  if (points.length < 2) return [...points];
+  const line: Coord[] = [];
+  for (let leg = 1; leg < points.length; leg++) {
+    for (let i = leg === 1 ? 0 : 1; i <= samplesPerLeg; i++) {
+      line.push(arcPoint(points[leg - 1], points[leg], i / samplesPerLeg));
+    }
+  }
+  return line;
+}
+
+/** Draggable handle position on each leg of the existing path (arc midpoint). */
+export function pathHandles(points: Coord[]): Coord[] {
+  const handles: Coord[] = [];
+  for (let leg = 1; leg < points.length; leg++) {
+    handles.push(arcPoint(points[leg - 1], points[leg], 0.5));
+  }
+  return handles;
+}
+
+/** Index in waypoints where a clicked coord belongs (nearest leg), so a
+ *  map click edits the existing path in order instead of appending. */
+export function waypointInsertIndex(points: Coord[], coord: Coord): number {
+  let bestLeg = 1;
+  let bestDistance = Infinity;
+  for (let leg = 1; leg < points.length; leg++) {
+    const a = points[leg - 1];
+    const b = points[leg];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const lengthSq = dx * dx + dy * dy || 1;
+    const t = Math.min(1, Math.max(0, ((coord[0] - a[0]) * dx + (coord[1] - a[1]) * dy) / lengthSq));
+    const distance = Math.hypot(coord[0] - (a[0] + t * dx), coord[1] - (a[1] + t * dy));
+    if (distance < bestDistance) { bestDistance = distance; bestLeg = leg; }
+  }
+  return bestLeg - 1;
+}
+
 /** Where a character stands at a step (their current stop coordinate). */
 export function characterPosition(
   data: JourneyData,
