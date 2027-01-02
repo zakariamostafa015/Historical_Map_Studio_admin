@@ -723,5 +723,50 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-hira-retreat",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "حب الخلوة والتحنث في غار حراء"
+    },
+    "summary": {
+      "ar": "حُبّب إليه ﷺ الخلاء قبل البعثة، فكان يخلو بغار حراء الليالي ذوات العدد يتحنث ويتفكر، ثم يرجع إلى خديجة فيتزود لمثلها، وكانت الرؤيا الصالحة تأتيه مثل فلق الصبح."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 610
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hira-retreat-raheeq",
+      "cit-event-hira-retreat-ibn-hisham",
+      "cit-event-hira-retreat-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-hira-retreat-raheeq",
+      "cit-event-hira-retreat-ibn-hisham",
+      "cit-event-hira-retreat-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "hadith": [
+        {
+          "reference": "صحيح البخاري، بدء الوحي",
+          "text": "حُبّب إليه الخلاء، وكان يخلو بغار حراء فيتحنث فيه الليالي ذوات العدد"
+        }
+      ]
+    }
   }
 ]

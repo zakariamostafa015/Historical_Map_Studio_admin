@@ -841,5 +841,37 @@
       "cit-event-kaaba-rebuild-ibn-hisham",
       "cit-event-kaaba-rebuild-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-hira-retreat-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hira-retreat",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-hira-retreat-raheeq",
+      "cit-event-hira-retreat-ibn-hisham",
+      "cit-event-hira-retreat-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hira-retreat-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hira-retreat",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-hira-retreat-raheeq",
+      "cit-event-hira-retreat-ibn-hisham",
+      "cit-event-hira-retreat-ibn-kathir"
+    ]
   }
 ]
