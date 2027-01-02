@@ -318,21 +318,36 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       return history.slice(0, -1);
     });
   };
+  const fitJourneyToMap = useCallback((
+    segment: NonNullable<ReturnType<typeof journeyForEvent>>,
+    currentWaypoints: Coord[],
+  ) => {
+    if (!mapRef.current) return;
+    const points = [segment.from, ...currentWaypoints, segment.to];
+    const lngs = points.map((c) => c[0]);
+    const lats = points.map((c) => c[1]);
+    mapRef.current.fitBounds(
+      [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
+      { padding: 70, maxZoom: 8, duration: 700 },
+    );
+  }, []);
   const selectJourneyEvent = (eventId: string) => {
     setJourneyEventId(eventId);
     const segment = journeyForEvent(data, eventId);
     setWaypoints(segment?.waypoints ?? []);
     setWaypointHistory([]);
-    if (segment && mapRef.current) {
-      const points = [segment.from, ...(segment.waypoints ?? []), segment.to];
-      const lngs = points.map((c) => c[0]);
-      const lats = points.map((c) => c[1]);
-      mapRef.current.fitBounds(
-        [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
-        { padding: 70, maxZoom: 8, duration: 700 },
-      );
-    }
+    if (segment) fitJourneyToMap(segment, segment.waypoints ?? []);
   };
+  // Returning to the journey tab restores the overlay as left; refit too,
+  // because another tab may have moved the map and left the path off-screen.
+  const prevTabRef = useRef(tab);
+  useEffect(() => {
+    const previous = prevTabRef.current;
+    prevTabRef.current = tab;
+    if (tab === "journey" && previous !== "journey" && journey) {
+      fitJourneyToMap(journey, waypointsRef.current);
+    }
+  }, [tab, journey, fitJourneyToMap]);
 
   const paintDraft = useCallback(() => {
     const map = mapRef.current;
