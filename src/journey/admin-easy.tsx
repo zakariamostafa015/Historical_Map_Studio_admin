@@ -732,17 +732,6 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         )}
       </div>
 
-      <div className="ja-layout">
-      <div className="ja-map-column">
-      <div ref={containerRef} className="ja-map" role="application" aria-label="خريطة مرجعية حديثة للإدارة" />
-      <p className="ja-map-hint">
-        {tab === "border"
-          ? "انقر على الخريطة لإضافة نقاط حدود المنطقة، ثم أكمل البيانات."
-          : tab === "journey"
-            ? "انقر على الخريطة لإضافة نقطة وسيطة، واسحب أي نقطة مرقمة لتعديل المسار بعيدًا عن البحر."
-            : "ابحث عن مكان باسمه الحديث أو انقر على الخريطة — تُملأ الإحداثيات تلقائيًا."}
-      </p>
-
       <nav className="ja-tabs" aria-label="أقسام الإدارة">
         {tabs.map((entry) => (
           <button
@@ -754,6 +743,18 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           </button>
         ))}
       </nav>
+
+      <div className="ja-layout">
+      <div className="ja-map-column">
+      <div ref={containerRef} className="ja-map" role="application" aria-label="خريطة مرجعية حديثة للإدارة" />
+      <p className="ja-map-hint">
+        {tab === "border"
+          ? "انقر على الخريطة لإضافة نقاط حدود المنطقة، ثم أكمل البيانات."
+          : tab === "journey"
+            ? "انقر على الخريطة لإضافة نقطة وسيطة، واسحب أي نقطة مرقمة لتعديل المسار بعيدًا عن البحر."
+            : "ابحث عن مكان باسمه الحديث أو انقر على الخريطة — تُملأ الإحداثيات تلقائيًا."}
+      </p>
+
 
       {notice && <p className="ja-notice" role="status">{notice}</p>}
       </div>

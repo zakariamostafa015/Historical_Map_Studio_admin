@@ -58,4 +58,7 @@
 - [x] EA-3 proposals review/import into advanced admin
 - [x] EA-4 editable journey waypoints
 - [x] EA-5 media library, alt names, unified search, place icons
-- [ ] Live test /admin + visitor after final push
+- [x] Live test /admin + visitor after final push
+- [x] Live test 2027-01-02: /admin 200 with بحث موحد/مسار رحلة/صور ووسائط,
+      visitor 200; local prod screenshots ea-admin-desktop/ea-admin-390/
+      ea-visitor-390 (headless tiles/WebGL blocked in sandbox, layout verified).
