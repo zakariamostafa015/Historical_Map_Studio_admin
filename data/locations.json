@@ -421,7 +421,7 @@
     "coordinateProvenance": {
       "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
       "citationIds": [
-        "cit-event-elephant-raheeq"
+        "cit-event-taif-raheeq"
       ]
     },
     "accuracy": "approximate",
@@ -429,7 +429,7 @@
     "uncertaintyArea": null,
     "confidence": "approximate",
     "citationIds": [
-      "cit-event-elephant-raheeq"
+      "cit-event-taif-raheeq"
     ],
     "notes": {
       "ar": "مدينة ثقيف الجبلية شرق مكة."

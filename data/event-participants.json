@@ -1257,5 +1257,85 @@
       "cit-event-boycott-ibn-hisham",
       "cit-event-boycott-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-year-of-sorrow-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-year-of-sorrow",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-year-of-sorrow-raheeq",
+      "cit-event-year-of-sorrow-ibn-hisham",
+      "cit-event-year-of-sorrow-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-year-of-sorrow-abu-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-year-of-sorrow",
+    "personId": "abu-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-year-of-sorrow-raheeq",
+      "cit-event-year-of-sorrow-ibn-hisham",
+      "cit-event-year-of-sorrow-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-year-of-sorrow-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-year-of-sorrow",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-year-of-sorrow-raheeq",
+      "cit-event-year-of-sorrow-ibn-hisham",
+      "cit-event-year-of-sorrow-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-taif-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-taif",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-taif-raheeq",
+      "cit-event-taif-ibn-hisham",
+      "cit-event-taif-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-taif-zayd-ibn-haritha",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-taif",
+    "personId": "zayd-ibn-haritha",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-taif-raheeq",
+      "cit-event-taif-ibn-hisham",
+      "cit-event-taif-ibn-kathir"
+    ]
   }
 ]

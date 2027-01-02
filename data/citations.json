@@ -1214,5 +1214,101 @@
       "kind": "section",
       "value": "المقاطعة في الشعب"
     }
+  },
+  {
+    "id": "cit-event-year-of-sorrow-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "عام الحزن: وفاة أبي طالب وخديجة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عام الحزن"
+    }
+  },
+  {
+    "id": "cit-event-year-of-sorrow-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "عام الحزن: وفاة أبي طالب وخديجة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "وفاة أبي طالب وخديجة"
+    }
+  },
+  {
+    "id": "cit-event-year-of-sorrow-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "عام الحزن: وفاة أبي طالب وخديجة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "وفاة أبي طالب وخديجة"
+    }
+  },
+  {
+    "id": "cit-event-taif-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "رحلة النبي ﷺ إلى الطائف"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الرسول في الطائف"
+    }
+  },
+  {
+    "id": "cit-event-taif-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "رحلة النبي ﷺ إلى الطائف"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "خروجه إلى الطائف"
+    }
+  },
+  {
+    "id": "cit-event-taif-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "رحلة النبي ﷺ إلى الطائف"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "رحلة الطائف"
+    }
   }
 ]
