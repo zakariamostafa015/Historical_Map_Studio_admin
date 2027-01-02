@@ -1,1 +1,178 @@
-[]
+[
+  {
+    "id": "prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "النبي محمد ﷺ"
+    },
+    "color": "#0e7a5f",
+    "aliases": [],
+    "biography": {
+      "ar": "محمد بن عبد الله بن عبد المطلب الهاشمي القرشي، رسول الله ﷺ وخاتم النبيين."
+    },
+    "biographyCitationIds": [
+      "cit-event-birth-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-birth-raheeq"
+    ]
+  },
+  {
+    "id": "abdullah-ibn-abd-al-muttalib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عبد الله بن عبد المطلب"
+    },
+    "color": "#147d9e",
+    "aliases": [],
+    "biography": {
+      "ar": "والد النبي ﷺ، مات بيثرب وهو حمل في بطن أمه على المشهور."
+    },
+    "biographyCitationIds": [
+      "cit-event-abdullah-death-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-abdullah-death-raheeq"
+    ]
+  },
+  {
+    "id": "amina-bint-wahb",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "آمنة بنت وهب"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "والدة النبي ﷺ، من بني زهرة من قريش."
+    },
+    "biographyCitationIds": [
+      "cit-event-abdullah-death-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-abdullah-death-raheeq"
+    ]
+  },
+  {
+    "id": "abd-al-muttalib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عبد المطلب بن هاشم"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "جد النبي ﷺ وكافله، سيد قريش وصاحب السقاية."
+    },
+    "biographyCitationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ]
+  },
+  {
+    "id": "abraha",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أبرهة الحبشي"
+    },
+    "color": "#b3541e",
+    "aliases": [],
+    "biography": {
+      "ar": "والي اليمن من قبل الحبشة، صاحب حادثة الفيل."
+    },
+    "biographyCitationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ]
+  },
+  {
+    "id": "thuwayba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "ثويبة"
+    },
+    "color": "#7a4fa3",
+    "aliases": [],
+    "biography": {
+      "ar": "مولاة أبي لهب، أول من أرضع النبي ﷺ أيامًا."
+    },
+    "biographyCitationIds": [
+      "cit-event-nursing-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-nursing-raheeq"
+    ]
+  },
+  {
+    "id": "halima-al-sadiyya",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "حليمة السعدية"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "مرضعة النبي ﷺ في بادية بني سعد."
+    },
+    "biographyCitationIds": [
+      "cit-event-nursing-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-nursing-raheeq"
+    ]
+  },
+  {
+    "id": "al-harith-ibn-abd-al-uzza",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "الحارث بن عبد العزى"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "زوج حليمة السعدية، أبو النبي ﷺ من الرضاعة."
+    },
+    "biographyCitationIds": [
+      "cit-event-nursing-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-nursing-raheeq"
+    ]
+  }
+]

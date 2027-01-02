@@ -30,5 +30,197 @@
       "kind": "section",
       "value": "OSM Standard"
     }
+  },
+  {
+    "id": "cit-event-elephant-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "حادثة الفيل"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "حادثة الفيل"
+    }
+  },
+  {
+    "id": "cit-event-elephant-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "حادثة الفيل"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "قصة أصحاب الفيل"
+    }
+  },
+  {
+    "id": "cit-event-elephant-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "حادثة الفيل"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "قصة أصحاب الفيل"
+    }
+  },
+  {
+    "id": "cit-event-abdullah-death-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "وفاة عبد الله بن عبد المطلب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "نسب النبي ﷺ وأسرته"
+    }
+  },
+  {
+    "id": "cit-event-abdullah-death-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "وفاة عبد الله بن عبد المطلب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "تزويج عبد الله آمنة ووفاته"
+    }
+  },
+  {
+    "id": "cit-event-abdullah-death-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "وفاة عبد الله بن عبد المطلب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "وفاة عبد الله ومولد النبي ﷺ"
+    }
+  },
+  {
+    "id": "cit-event-birth-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "مولد النبي محمد ﷺ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "المولد"
+    }
+  },
+  {
+    "id": "cit-event-birth-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "مولد النبي محمد ﷺ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "مولد رسول الله ﷺ"
+    }
+  },
+  {
+    "id": "cit-event-birth-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "مولد النبي محمد ﷺ"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "باب ذكر مولد رسول الله ﷺ"
+    }
+  },
+  {
+    "id": "cit-event-nursing-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الرضاعة عند ثويبة ثم حليمة السعدية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "في بني سعد"
+    }
+  },
+  {
+    "id": "cit-event-nursing-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "الرضاعة عند ثويبة ثم حليمة السعدية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "رضاعة رسول الله ﷺ وحديث حليمة"
+    }
+  },
+  {
+    "id": "cit-event-nursing-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "الرضاعة عند ثويبة ثم حليمة السعدية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "رضاعه ونشأته في بني سعد"
+    }
   }
 ]

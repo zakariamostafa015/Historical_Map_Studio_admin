@@ -1,1 +1,204 @@
-[]
+[
+  {
+    "id": "event-elephant",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "حادثة الفيل"
+    },
+    "summary": {
+      "ar": "سار أبرهة من اليمن بجيش فيه فيل قاصدًا هدم الكعبة، فلم تستطع قريش مواجهته، فأهلك الله جيشه كما في سورة الفيل، وصار العام معروفًا بعام الفيل."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 570
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-elephant-raheeq",
+      "cit-event-elephant-ibn-hisham",
+      "cit-event-elephant-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-elephant-raheeq",
+      "cit-event-elephant-ibn-hisham",
+      "cit-event-elephant-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "detail": {
+      "ar": "بنى أبرهة كنيسة بصنعاء ليصرف إليها حج العرب، فلما لم يقبلوا سار إلى مكة. خرج عبد المطلب إليه يطلب إبله وقال: أنا رب الإبل وللبيت رب يحميه. فلما تقدم الجيش حبس الله الفيل وأرسل عليهم طيرًا أبابيل ترميهم بحجارة من سجيل فجعلهم كعصف مأكول."
+    },
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الفيل: 1-5",
+          "text": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ۝ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ ۝ فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-raheeq",
+          "locator": "حادثة الفيل",
+          "text": "يروي الرحيق المختوم مسير أبرهة لهدم الكعبة وحبس الفيل وهلاك الجيش بالطير الأبابيل، ويجعلها إرهاصًا لمولد النبي ﷺ في عامها."
+        },
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "قصة أصحاب الفيل",
+          "text": "يورد ابن هشام خبر أبرهة وكنيسة القليس ومسيره إلى مكة وحوار عبد المطلب معه وهلاك الجيش."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-abdullah-death",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "وفاة عبد الله بن عبد المطلب"
+    },
+    "summary": {
+      "ar": "خرج عبد الله في تجارة إلى الشام، وفي عودته مرض ومات بيثرب عند أخوال أبيه من بني عدي بن النجار، فوُلد النبي ﷺ يتيم الأب على القول الأشهر."
+    },
+    "category": "death",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 570
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abdullah-death-raheeq",
+      "cit-event-abdullah-death-ibn-hisham",
+      "cit-event-abdullah-death-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-abdullah-death-raheeq",
+      "cit-event-abdullah-death-ibn-hisham",
+      "cit-event-abdullah-death-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الضحى: 6",
+          "text": "أَلَمْ يَجِدْكَ يَتِيمًا فَآوَى"
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-birth",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "مولد النبي محمد ﷺ"
+    },
+    "summary": {
+      "ar": "وُلد محمد بن عبد الله ﷺ يتيم الأب في عام الفيل بمكة، وسمّاه جده عبد المطلب محمدًا. أمه آمنة من بني زهرة وأبوه عبد الله من بني هاشم."
+    },
+    "category": "birth",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 570
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-birth-raheeq",
+      "cit-event-birth-ibn-hisham",
+      "cit-event-birth-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-birth-raheeq",
+      "cit-event-birth-ibn-hisham",
+      "cit-event-birth-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "detail": {
+      "ar": "وُلد ﷺ يوم الاثنين في ربيع الأول على المشهور، واختلف في اليوم فقيل التاسع وقيل الثاني عشر. حمله جده عبد المطلب ودخل به الكعبة وسمّاه محمدًا."
+    },
+    "readings": {
+      "hadith": [
+        {
+          "reference": "صحيح مسلم، صوم الاثنين",
+          "text": "ذاك يوم وُلدت فيه، ويوم بُعثت أو أُنزل عليّ فيه"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-raheeq",
+          "locator": "المولد وأربعون عامًا قبل النبوة",
+          "text": "يذكر الرحيق مولده ﷺ في عام الفيل يتيم الأب وتسمية جده له محمدًا."
+        },
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "مولد رسول الله ﷺ",
+          "text": "يورد ابن هشام خبر مولده ﷺ وحمل عبد المطلب له إلى الكعبة وتسميته محمدًا."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-nursing",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "الرضاعة عند ثويبة ثم حليمة السعدية"
+    },
+    "summary": {
+      "ar": "أرضعته ثويبة أيامًا، ثم أخذته حليمة السعدية إلى بادية بني سعد على عادة أشراف مكة، فبقي عندها نحو سنتين ثم طلبت إبقاءه لما رأت من بركته."
+    },
+    "category": "personal",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 570
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-nursing-raheeq",
+      "cit-event-nursing-ibn-hisham",
+      "cit-event-nursing-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-nursing-raheeq",
+      "cit-event-nursing-ibn-hisham",
+      "cit-event-nursing-ibn-kathir"
+    ],
+    "mediaIds": []
+  }
+]
