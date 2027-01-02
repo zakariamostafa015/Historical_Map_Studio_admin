@@ -575,5 +575,73 @@
       "cit-event-persecution-ibn-hisham",
       "cit-event-persecution-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-abyssinia-1-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abyssinia-1",
+    "locationId": "place-mecca",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abyssinia-1-raheeq",
+      "cit-event-abyssinia-1-ibn-hisham",
+      "cit-event-abyssinia-1-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-abyssinia-1-place-abyssinia",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abyssinia-1",
+    "locationId": "place-abyssinia",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abyssinia-1-raheeq",
+      "cit-event-abyssinia-1-ibn-hisham",
+      "cit-event-abyssinia-1-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hamza-umar-islam-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hamza-umar-islam",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hamza-umar-islam-raheeq",
+      "cit-event-hamza-umar-islam-ibn-hisham",
+      "cit-event-hamza-umar-islam-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hamza-umar-islam-place-dar-al-arqam",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hamza-umar-islam",
+    "locationId": "place-dar-al-arqam",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hamza-umar-islam-raheeq",
+      "cit-event-hamza-umar-islam-ibn-hisham",
+      "cit-event-hamza-umar-islam-ibn-kathir"
+    ]
   }
 ]

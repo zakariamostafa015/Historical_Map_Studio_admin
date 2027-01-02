@@ -331,5 +331,36 @@
       "cit-event-elephant-raheeq"
     ],
     "parentRole": "father"
+  },
+  {
+    "id": "rel-abd-al-muttalib-hamza-ibn-abd-al-muttalib-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "abd-al-muttalib",
+    "toPersonId": "hamza-ibn-abd-al-muttalib",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "parentRole": "father"
+  },
+  {
+    "id": "rel-uthman-ibn-affan-ruqayya-bint-muhammad-spouse",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "uthman-ibn-affan",
+    "toPersonId": "ruqayya-bint-muhammad",
+    "kind": "spouse",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ]
   }
 ]

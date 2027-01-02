@@ -614,5 +614,93 @@
     "citationIds": [
       "cit-event-public-call-raheeq"
     ]
+  },
+  {
+    "id": "uthman-ibn-affan",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عثمان بن عفان"
+    },
+    "color": "#147d9e",
+    "aliases": [],
+    "biography": {
+      "ar": "ذو النورين، زوج رقية ثم أم كلثوم، ثالث الخلفاء الراشدين."
+    },
+    "biographyCitationIds": [
+      "cit-event-abyssinia-1-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-abyssinia-1-raheeq"
+    ]
+  },
+  {
+    "id": "al-najashi",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "النجاشي أصحمة"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "ملك الحبشة الذي آوى مهاجرة المسلمين وأسلم."
+    },
+    "biographyCitationIds": [
+      "cit-event-abyssinia-1-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-abyssinia-1-raheeq"
+    ]
+  },
+  {
+    "id": "hamza-ibn-abd-al-muttalib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "حمزة بن عبد المطلب"
+    },
+    "color": "#e85d4a",
+    "aliases": [],
+    "biography": {
+      "ar": "عم النبي ﷺ وأخوه من الرضاعة، سيد الشهداء."
+    },
+    "biographyCitationIds": [
+      "cit-event-hamza-umar-islam-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-hamza-umar-islam-raheeq"
+    ]
+  },
+  {
+    "id": "umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "عمر بن الخطاب"
+    },
+    "color": "#e85d4a",
+    "aliases": [],
+    "biography": {
+      "ar": "الفاروق، ثاني الخلفاء الراشدين، أعز الله الإسلام بإسلامه."
+    },
+    "biographyCitationIds": [
+      "cit-event-hamza-umar-islam-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-hamza-umar-islam-raheeq"
+    ]
   }
 ]

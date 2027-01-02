@@ -598,5 +598,55 @@
       },
       "originalText": null
     }
+  },
+  {
+    "id": "place-abyssinia",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "الحبشة (أكسوم)"
+    },
+    "featureType": "city",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        38.724,
+        14.121
+      ]
+    },
+    "modernReference": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-abyssinia-1-raheeq"
+      ]
+    },
+    "accuracy": "approximate",
+    "uncertaintyRadiusMeters": null,
+    "uncertaintyArea": null,
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abyssinia-1-raheeq"
+    ],
+    "notes": {
+      "ar": "مملكة النجاشي، هاجر إليها المسلمون فرارًا من أذى قريش."
+    },
+    "validDuring": {
+      "kind": "range",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "start": {
+        "precision": "year",
+        "year": 570
+      },
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "originalText": null
+    }
   }
 ]

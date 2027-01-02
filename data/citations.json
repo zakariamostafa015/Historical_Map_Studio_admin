@@ -1070,5 +1070,101 @@
       "kind": "section",
       "value": "أذى قريش للمسلمين"
     }
+  },
+  {
+    "id": "cit-event-abyssinia-1-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "الهجرة الأولى إلى الحبشة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الهجرة الأولى إلى الحبشة"
+    }
+  },
+  {
+    "id": "cit-event-abyssinia-1-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "الهجرة الأولى إلى الحبشة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الهجرة إلى الحبشة"
+    }
+  },
+  {
+    "id": "cit-event-abyssinia-1-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "الهجرة الأولى إلى الحبشة"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "الهجرة إلى الحبشة"
+    }
+  },
+  {
+    "id": "cit-event-hamza-umar-islam-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "إسلام حمزة وعمر بن الخطاب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إسلام حمزة، إسلام عمر"
+    }
+  },
+  {
+    "id": "cit-event-hamza-umar-islam-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "إسلام حمزة وعمر بن الخطاب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إسلام حمزة وعمر"
+    }
+  },
+  {
+    "id": "cit-event-hamza-umar-islam-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "إسلام حمزة وعمر بن الخطاب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إسلام حمزة وعمر"
+    }
   }
 ]

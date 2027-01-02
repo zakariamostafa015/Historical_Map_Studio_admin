@@ -973,5 +973,102 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-abyssinia-1",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "الهجرة الأولى إلى الحبشة"
+    },
+    "summary": {
+      "ar": "أذن النبي ﷺ لأصحابه بالهجرة إلى الحبشة فإن بها ملكًا لا يظلم عنده أحد، فخرج أحد عشر رجلًا وأربع نسوة منهم عثمان ورقية، ثم لحق بهم آخرون حتى بلغوا نحو ثمانين."
+    },
+    "category": "migration",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 615
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abyssinia-1-raheeq",
+      "cit-event-abyssinia-1-ibn-hisham",
+      "cit-event-abyssinia-1-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-abyssinia-1-raheeq",
+      "cit-event-abyssinia-1-ibn-hisham",
+      "cit-event-abyssinia-1-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الزمر: 10",
+          "text": "لِلَّذِينَ أَحْسَنُوا فِي هَٰذِهِ الدُّنْيَا حَسَنَةٌ ۗ وَأَرْضُ اللَّهِ وَاسِعَةٌ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-raheeq",
+          "locator": "الهجرة الأولى إلى الحبشة",
+          "text": "يروي الرحيق خروج المهاجرين الأوائل وإقامتهم عند النجاشي ومحاولة قريش ردهم وخطبة جعفر أمام الملك وقراءته صدر سورة مريم."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-hamza-umar-islam",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "إسلام حمزة وعمر بن الخطاب"
+    },
+    "summary": {
+      "ar": "أسلم حمزة بن عبد المطلب فاعتز المسلمون به، ثم أسلم عمر بن الخطاب بدعاء النبي ﷺ فخرج المسلمون يطوفون بالكعبة ظاهرين، وسمي عمر الفاروق."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 616
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hamza-umar-islam-raheeq",
+      "cit-event-hamza-umar-islam-ibn-hisham",
+      "cit-event-hamza-umar-islam-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-hamza-umar-islam-raheeq",
+      "cit-event-hamza-umar-islam-ibn-hisham",
+      "cit-event-hamza-umar-islam-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "hadith": [
+        {
+          "reference": "سنن الترمذي",
+          "text": "اللهم أعز الإسلام بأحب هذين الرجلين إليك: بأبي جهل أو بعمر بن الخطاب"
+        }
+      ]
+    }
   }
 ]
