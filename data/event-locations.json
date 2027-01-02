@@ -388,5 +388,39 @@
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-kaaba-rebuild-place-kaaba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kaaba-rebuild",
+    "locationId": "place-kaaba",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-kaaba-rebuild-raheeq",
+      "cit-event-kaaba-rebuild-ibn-hisham",
+      "cit-event-kaaba-rebuild-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-kaaba-rebuild-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kaaba-rebuild",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-kaaba-rebuild-raheeq",
+      "cit-event-kaaba-rebuild-ibn-hisham",
+      "cit-event-kaaba-rebuild-ibn-kathir"
+    ]
   }
 ]

@@ -71,7 +71,7 @@
     "coordinateProvenance": {
       "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
       "citationIds": [
-        "cit-event-elephant-raheeq"
+        "cit-event-kaaba-rebuild-raheeq"
       ]
     },
     "accuracy": "approximate",
@@ -79,7 +79,7 @@
     "uncertaintyArea": null,
     "confidence": "approximate",
     "citationIds": [
-      "cit-event-elephant-raheeq"
+      "cit-event-kaaba-rebuild-raheeq"
     ],
     "notes": {
       "ar": "بيت الله الحرام بمكة."

@@ -674,5 +674,54 @@
       "cit-event-ali-custody-ibn-kathir"
     ],
     "mediaIds": []
+  },
+  {
+    "id": "event-kaaba-rebuild",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "إعادة بناء الكعبة والتحكيم في الحجر الأسود"
+    },
+    "summary": {
+      "ar": "أعادت قريش بناء الكعبة بعد تصدعها، وتنازعت البطون شرف وضع الحجر الأسود حتى كادوا يقتتلون، ثم رضوا بأول داخل فكان محمدًا ﷺ، فوضع الحجر في ثوب وأمر كل قبيلة أن تأخذ بطرف ثم وضعه بيده."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 605
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-kaaba-rebuild-raheeq",
+      "cit-event-kaaba-rebuild-ibn-hisham",
+      "cit-event-kaaba-rebuild-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-kaaba-rebuild-raheeq",
+      "cit-event-kaaba-rebuild-ibn-hisham",
+      "cit-event-kaaba-rebuild-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "detail": {
+      "ar": "رفعوا جدران الكعبة وسقّفوها وأخرجوا الحِجر منها لقلة النفقة الحلال، وهو ما يفسر بناءها الحالي. وكان عمره ﷺ نحو خمس وثلاثين سنة، ورضيته قريش حكمًا لما عرفوا من أمانته ولقبه الأمين."
+    },
+    "readings": {
+      "sourceTexts": [
+        {
+          "sourceId": "source-raheeq",
+          "locator": "بناء الكعبة وقضية التحكيم",
+          "text": "يروي الرحيق تنازع بطون قريش على وضع الحجر ورضاهم بتحكيم النبي ﷺ وحلّه بثوب أخذت كل قبيلة بطرف منه."
+        }
+      ]
+    }
   }
 ]

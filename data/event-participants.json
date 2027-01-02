@@ -809,5 +809,37 @@
       "cit-event-ali-custody-ibn-hisham",
       "cit-event-ali-custody-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-kaaba-rebuild-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kaaba-rebuild",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-kaaba-rebuild-raheeq",
+      "cit-event-kaaba-rebuild-ibn-hisham",
+      "cit-event-kaaba-rebuild-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-kaaba-rebuild-al-walid-ibn-al-mughira",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kaaba-rebuild",
+    "personId": "al-walid-ibn-al-mughira",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-kaaba-rebuild-raheeq",
+      "cit-event-kaaba-rebuild-ibn-hisham",
+      "cit-event-kaaba-rebuild-ibn-kathir"
+    ]
   }
 ]

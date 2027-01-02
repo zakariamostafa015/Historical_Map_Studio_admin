@@ -526,5 +526,27 @@
     "citationIds": [
       "cit-event-ali-custody-ibn-hisham"
     ]
+  },
+  {
+    "id": "al-walid-ibn-al-mughira",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "الوليد بن المغيرة"
+    },
+    "color": "#b3541e",
+    "aliases": [],
+    "biography": {
+      "ar": "من زعماء قريش في الجاهلية وصدر البعثة."
+    },
+    "biographyCitationIds": [
+      "cit-event-kaaba-rebuild-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-kaaba-rebuild-raheeq"
+    ]
   }
 ]
