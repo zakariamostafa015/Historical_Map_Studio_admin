@@ -1340,5 +1340,107 @@
       "cit-event-kings-letters-ibn-hisham",
       "cit-event-kings-letters-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-khaybar-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khaybar",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-khaybar-raheeq",
+      "cit-event-khaybar-ibn-hisham",
+      "cit-event-khaybar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-khaybar-place-khaybar",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khaybar",
+    "locationId": "place-khaybar",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-khaybar-raheeq",
+      "cit-event-khaybar-ibn-hisham",
+      "cit-event-khaybar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-umrat-al-qada-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-umrat-al-qada",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-umrat-al-qada-raheeq",
+      "cit-event-umrat-al-qada-ibn-hisham",
+      "cit-event-umrat-al-qada-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-umrat-al-qada-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-umrat-al-qada",
+    "locationId": "place-mecca",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-umrat-al-qada-raheeq",
+      "cit-event-umrat-al-qada-ibn-hisham",
+      "cit-event-umrat-al-qada-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-abyssinia-return-place-abyssinia",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abyssinia-return",
+    "locationId": "place-abyssinia",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abyssinia-return-raheeq",
+      "cit-event-abyssinia-return-ibn-hisham",
+      "cit-event-abyssinia-return-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-abyssinia-return-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abyssinia-return",
+    "locationId": "place-yathrib",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-abyssinia-return-raheeq",
+      "cit-event-abyssinia-return-ibn-hisham",
+      "cit-event-abyssinia-return-ibn-kathir"
+    ]
   }
 ]

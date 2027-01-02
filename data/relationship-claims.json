@@ -610,5 +610,35 @@
       "cit-event-uhud-raheeq"
     ],
     "parentRole": "father"
+  },
+  {
+    "id": "rel-prophet-muhammad-safiyya-bint-huyayy-spouse",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "prophet-muhammad",
+    "toPersonId": "safiyya-bint-huyayy",
+    "kind": "spouse",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-birth-raheeq"
+    ]
+  },
+  {
+    "id": "rel-prophet-muhammad-maymuna-bint-al-harith-spouse",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "prophet-muhammad",
+    "toPersonId": "maymuna-bint-al-harith",
+    "kind": "spouse",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-birth-raheeq"
+    ]
   }
 ]

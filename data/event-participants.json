@@ -2681,5 +2681,165 @@
       "cit-event-kings-letters-ibn-hisham",
       "cit-event-kings-letters-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-khaybar-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khaybar",
+    "personId": "prophet-muhammad",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-khaybar-raheeq",
+      "cit-event-khaybar-ibn-hisham",
+      "cit-event-khaybar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khaybar-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khaybar",
+    "personId": "ali-ibn-abi-talib",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-khaybar-raheeq",
+      "cit-event-khaybar-ibn-hisham",
+      "cit-event-khaybar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khaybar-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khaybar",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-khaybar-raheeq",
+      "cit-event-khaybar-ibn-hisham",
+      "cit-event-khaybar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khaybar-umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khaybar",
+    "personId": "umar-ibn-al-khattab",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-khaybar-raheeq",
+      "cit-event-khaybar-ibn-hisham",
+      "cit-event-khaybar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-khaybar-safiyya-bint-huyayy",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-khaybar",
+    "personId": "safiyya-bint-huyayy",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-khaybar-raheeq",
+      "cit-event-khaybar-ibn-hisham",
+      "cit-event-khaybar-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-umrat-al-qada-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-umrat-al-qada",
+    "personId": "prophet-muhammad",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-umrat-al-qada-raheeq",
+      "cit-event-umrat-al-qada-ibn-hisham",
+      "cit-event-umrat-al-qada-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-umrat-al-qada-maymuna-bint-al-harith",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-umrat-al-qada",
+    "personId": "maymuna-bint-al-harith",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-umrat-al-qada-raheeq",
+      "cit-event-umrat-al-qada-ibn-hisham",
+      "cit-event-umrat-al-qada-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-abyssinia-return-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abyssinia-return",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-abyssinia-return-raheeq",
+      "cit-event-abyssinia-return-ibn-hisham",
+      "cit-event-abyssinia-return-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-abyssinia-return-jafar-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abyssinia-return",
+    "personId": "jafar-ibn-abi-talib",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-abyssinia-return-raheeq",
+      "cit-event-abyssinia-return-ibn-hisham",
+      "cit-event-abyssinia-return-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-abyssinia-return-khalid-ibn-al-walid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-abyssinia-return",
+    "personId": "khalid-ibn-al-walid",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-abyssinia-return-raheeq",
+      "cit-event-abyssinia-return-ibn-hisham",
+      "cit-event-abyssinia-return-ibn-kathir"
+    ]
   }
 ]

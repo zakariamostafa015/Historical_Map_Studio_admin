@@ -2366,5 +2366,149 @@
       "kind": "section",
       "value": "كتب الملوك"
     }
+  },
+  {
+    "id": "cit-event-khaybar-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "غزوة خيبر"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة خيبر"
+    }
+  },
+  {
+    "id": "cit-event-khaybar-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "غزوة خيبر"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة خيبر"
+    }
+  },
+  {
+    "id": "cit-event-khaybar-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "غزوة خيبر"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "غزوة خيبر"
+    }
+  },
+  {
+    "id": "cit-event-umrat-al-qada-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "عمرة القضاء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عمرة القضاء"
+    }
+  },
+  {
+    "id": "cit-event-umrat-al-qada-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "عمرة القضاء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عمرة القضاء"
+    }
+  },
+  {
+    "id": "cit-event-umrat-al-qada-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "عمرة القضاء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "عمرة القضاء"
+    }
+  },
+  {
+    "id": "cit-event-abyssinia-return-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "عودة مهاجرة الحبشة وإسلام عمرو بن العاص وخالد بن الوليد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "قدوم جعفر وإسلام خالد وعمرو"
+    }
+  },
+  {
+    "id": "cit-event-abyssinia-return-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "عودة مهاجرة الحبشة وإسلام عمرو بن العاص وخالد بن الوليد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "قدوم مهاجرة الحبشة"
+    }
+  },
+  {
+    "id": "cit-event-abyssinia-return-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "عودة مهاجرة الحبشة وإسلام عمرو بن العاص وخالد بن الوليد"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "قدوم جعفر"
+    }
   }
 ]
