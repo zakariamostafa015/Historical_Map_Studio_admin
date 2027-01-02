@@ -136,6 +136,7 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
   const [participantsOpen, setParticipantsOpen] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
   const [sourceTab, setSourceTab] = useState(0);
+  const [detailExpanded, setDetailExpanded] = useState(false);
   const [cardEventId, setCardEventId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(4.35);
   const [mapReady, setMapReady] = useState(false);
@@ -606,8 +607,13 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
       )}
 
       {detailOpen && cardEvent && (
-        <section className="jv-sheet jv-detail" role="dialog" aria-label={`تفاصيل ${cardEvent.title}`}>
+        <section className={`jv-sheet jv-detail${detailExpanded ? " is-expanded" : ""}`} role="dialog" aria-label={`تفاصيل ${cardEvent.title}`}>
           <button type="button" className="jv-sheet-close" onClick={() => setDetailOpen(false)} aria-label="إغلاق">✕</button>
+          <button type="button" className="jv-detail-expand" aria-expanded={detailExpanded}
+            onClick={() => setDetailExpanded((v) => !v)}>
+            {detailExpanded ? "تصغير والخريطة تبان" : "تكبير للقراءة"}
+          </button>
+          <span className="jv-detail-grab" aria-hidden="true" />
           <p className="jv-detail-meta">{cardEvent.dateLabel} · {cardEvent.placeId ? placeById.get(cardEvent.placeId)?.name : ""}</p>
           <h2>{cardEvent.title}</h2>
           <p className="jv-sheet-notes">{cardEvent.detail || cardEvent.story}</p>

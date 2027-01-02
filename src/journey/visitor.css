@@ -494,3 +494,15 @@
 .jv-verse-line{margin:.15rem 0;font-size:1.05rem;line-height:1.9;color:#5c1f3a;font-style:italic}
 .jv-poetry cite{font-size:.78rem;color:#5b6b63;font-style:normal}
 .jv-source-hint{font-size:.8rem;color:#5b6b63;margin:.2rem 0}
+
+/* Full-detail panel: wide bottom card on desktop; partial bottom sheet on
+   phone so the map stays visible above, expandable for reading. */
+.jv-detail{max-block-size:52dvh;overflow-y:auto}
+.jv-detail.is-expanded{max-block-size:88dvh}
+.jv-detail-grab{display:block;width:3rem;height:.3rem;border-radius:999px;background:#c9b995;margin:0 auto .5rem}
+.jv-detail-expand{position:absolute;inset-block-start:.6rem;inset-inline-start:.6rem;padding:.35rem .7rem;border:1.5px solid #0e7a5f;border-radius:999px;background:#fff;font:inherit;font-size:.78rem;font-weight:700;color:#0b5c48;cursor:pointer}
+@media (min-width:760px){
+  .jv-detail{inset-inline:1rem;inline-size:auto;max-inline-size:72rem;margin-inline:auto;max-block-size:62dvh;padding:1.4rem 2rem}
+  .jv-detail.is-expanded{max-block-size:86dvh}
+  .jv-detail .jv-sheet-notes{font-size:1.02rem;line-height:1.95}
+}
