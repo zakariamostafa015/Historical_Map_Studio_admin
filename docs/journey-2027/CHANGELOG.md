@@ -24,3 +24,4 @@
   tree, prototype dots + Next/play/Previous controls; admin plate editing
   and father/mother relation role.
 - 2027-01-02 EA-0: easy-admin completion plan (phases EA-1..EA-5).
+- 2027-01-02 EA-1: DTO sources/citations/media/status/alt-names/icon/waypoints; 161 tests.

@@ -15,6 +15,8 @@ export interface JourneyCharacter {
   color: string;
   /** Historical photo when one exists; null = calligraphy name plate. */
   image: { url: string; attribution: string; generated?: boolean } | null;
+  status: string;
+  citationIds: string[];
 }
 
 /** Split a full name into plate name + title (e.g. عمر / بن الخطاب). */
@@ -53,11 +55,34 @@ export function medallionSizeAtZoom(zoom: number): number {
 export interface JourneyPlace {
   id: string;
   name: string;
-  kind: string; // city | settlement | battlefield | mountain | cave | landmark | region
+  kind: string;
   coord: Coord | null;
   notes: string;
   eventCount: number;
+  status: string;
+  citationIds: string[];
+  alternativeNames: string[];
+  /** Distinct visitor icon key (kaaba|mosque|mountain|cave|battle|star|none). */
+  icon: string;
 }
+
+export interface JourneySource { id: string; title: string; status: string }
+export interface JourneyCitation {
+  id: string; sourceId: string; sourceTitle: string;
+  locator: string; claim: string; status: string;
+}
+export interface JourneyMedia {
+  id: string; title: string; url: string; attribution: string; rights: string; status: string;
+}
+export const PLACE_ICONS: Record<string, string> = {
+  none: "بدون أيقونة", kaaba: "الكعبة", mosque: "مسجد", mountain: "جبل",
+  cave: "غار", battle: "معركة", star: "نجمة", well: "بئر",
+};
+export const STATUS_LABELS: Record<string, string> = {
+  draft: "مسودة", "in-review": "قيد المراجعة", approved: "معتمد",
+  published: "منشور", rejected: "مرفوض",
+};
+export function statusLabel(status: string): string { return STATUS_LABELS[status] ?? status; }
 
 export interface JourneyEvent {
   id: string;
@@ -74,13 +99,21 @@ export interface JourneyEvent {
   participantIds: string[];
   sourceLabel: string;
   image: { url: string; attribution: string; generated?: boolean } | null;
+  status: string;
+  citationIds: string[];
+  mediaIds: string[];
+  /** Admin-edited journey waypoints into this event's place (avoid sea). */
+  waypoints: Coord[];
 }
 
 export interface JourneyRelation {
+  id: string;
   fromId: string;
   toId: string;
-  kind: string; // parentage | spouse | ...
+  kind: string;
   parentRole: string | null;
+  status: string;
+  citationIds: string[];
 }
 
 export interface JourneyBorder {
@@ -92,6 +125,8 @@ export interface JourneyBorder {
   toKey: number;
   polygon: Coord[];
   illustrative: boolean;
+  status: string;
+  citationIds: string[];
 }
 
 export interface JourneyData {
@@ -100,6 +135,9 @@ export interface JourneyData {
   events: JourneyEvent[];
   relations: JourneyRelation[];
   borders: JourneyBorder[];
+  sources: JourneySource[];
+  citations: JourneyCitation[];
+  media: JourneyMedia[];
 }
 
 /** Luminous palette: sand land, turquoise sea, emerald + coral. No gold. */
@@ -204,9 +242,17 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
       bio: ar(c.biography),
       color: c.plateColor || characterColor(c.id),
       image: c.profile?.image?.url ? { url: c.profile.image.url, attribution: c.profile.image.attribution ?? "", generated: !!c.profile.image.generated } : c.image?.url ? { url: c.image.url, attribution: c.image.attribution ?? "", generated: !!c.image.generated } : null,
+      status: c.editorialStatus ?? "draft",
+      citationIds: c.citationIds ?? c.biographyCitationIds ?? [],
     };
   });
 
+  const altNames = new Map<string, string[]>();
+  for (const n of collections["location-names"] ?? []) {
+    const list = altNames.get(n.locationId) ?? [];
+    if (n.name) list.push(n.name);
+    altNames.set(n.locationId, list);
+  }
   const places: JourneyPlace[] = (collections.locations ?? []).map((l) => ({
     id: l.id,
     name: ar(l.name),
@@ -214,6 +260,11 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
     coord: l.geometry?.type === "Point" ? (l.geometry.coordinates as Coord) : null,
     notes: ar(l.notes),
     eventCount: 0,
+    status: l.editorialStatus ?? "draft",
+    citationIds: l.citationIds ?? [],
+    alternativeNames: [...(altNames.get(l.id) ?? []), ...((l.alternateNames ?? []).map((a: AnyRecord) => ar(a)).filter(Boolean))],
+    icon: l.icon ?? (l.id.includes("mecca") || ar(l.name) === "مكة" || ar(l.name) === "مكة المكرمة" ? "kaaba"
+      : ar(l.name) === "المدينة المنورة" ? "mosque" : "none"),
   }));
   const placeById = new Map(places.map((p) => [p.id, p]));
 
@@ -261,14 +312,21 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
       participantIds: participantsByEvent.get(e.id) ?? [],
       sourceLabel,
       image: media ? { url: media.url, attribution: media.attribution ?? ar(media.title) } : null,
+      status: e.editorialStatus ?? "draft",
+      citationIds: e.citationIds ?? [],
+      mediaIds: e.mediaIds ?? [],
+      waypoints: (e.journeyWaypoints ?? []) as Coord[],
     };
   }).sort((a, b) => a.sortKey - b.sortKey || a.id.localeCompare(b.id));
 
   const relations: JourneyRelation[] = (collections["relationship-claims"] ?? []).map((r) => ({
+    id: r.id ?? `${r.fromPersonId}-${r.toPersonId}-${r.kind}`,
     fromId: r.fromPersonId,
     toId: r.toPersonId,
     kind: r.kind,
     parentRole: r.parentRole ?? null,
+    status: r.editorialStatus ?? "draft",
+    citationIds: r.citationIds ?? [],
   }));
 
   // Historical borders: real region geometry when the dataset has it;
@@ -285,11 +343,23 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
     borders.push({
       id: region.id, name: ar(region.name), theme: "emerald",
       fromKey: from, toKey: end, polygon: ring as Coord[], illustrative: false,
+      status: region.editorialStatus ?? "draft", citationIds: region.citationIds ?? [],
     });
   }
   if (!borders.length) borders.push(...ILLUSTRATIVE_BORDERS);
 
-  return { characters, places, events, relations, borders };
+  const sources: JourneySource[] = (collections.sources ?? []).map((src) => ({
+    id: src.id, title: ar(src.title), status: src.editorialStatus ?? "draft",
+  }));
+  const citations: JourneyCitation[] = (collections.citations ?? []).map((c) => ({
+    id: c.id, sourceId: c.sourceId, sourceTitle: sourceById.get(c.sourceId) ?? "",
+    locator: c.locator?.value ?? "", claim: ar(c.claim), status: c.editorialStatus ?? "draft",
+  }));
+  const media: JourneyMedia[] = (collections.media ?? []).filter((m) => m.url).map((m) => ({
+    id: m.id, title: ar(m.title), url: m.url, attribution: m.attribution ?? "",
+    rights: m.rights ?? "", status: m.editorialStatus ?? "draft",
+  }));
+  return { characters, places, events, relations, borders, sources, citations, media };
 }
 
 /** Coarse, explicitly approximate snapshots (labelled «حدود تقريبية» in UI).
@@ -297,17 +367,17 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
 export const ILLUSTRATIVE_BORDERS: JourneyBorder[] = [
   {
     id: "snapshot-hijaz-early", name: "الحجاز (حدود تقريبية)", theme: "emerald",
-    fromKey: 0, toKey: 622.5, illustrative: true,
+    fromKey: 0, toKey: 622.5, illustrative: true, status: "draft", citationIds: [],
     polygon: [[35.5, 28.5], [39, 29.5], [42.5, 27], [43.5, 23], [42, 19], [39.5, 18.5], [37, 21], [35.8, 24.5], [35.5, 28.5]],
   },
   {
     id: "snapshot-medina-state", name: "دولة المدينة (حدود تقريبية)", theme: "emerald",
-    fromKey: 622.5, toKey: 632.5, illustrative: true,
+    fromKey: 622.5, toKey: 632.5, illustrative: true, status: "draft", citationIds: [],
     polygon: [[34.8, 29.8], [39.5, 30.5], [44, 28.5], [47.5, 26], [50, 24], [48, 20], [44, 16.5], [40, 15], [37.5, 18], [36, 22], [34.8, 26], [34.8, 29.8]],
   },
   {
     id: "snapshot-rashidun", name: "الخلافة الراشدة (حدود تقريبية)", theme: "emerald",
-    fromKey: 632.5, toKey: 700, illustrative: true,
+    fromKey: 632.5, toKey: 700, illustrative: true, status: "draft", citationIds: [],
     polygon: [[29, 33.5], [33, 36.5], [38, 37.5], [44, 38], [48.5, 34], [51, 29], [54, 26], [52, 21], [48, 17], [43, 13.5], [39, 15], [36.5, 19], [33, 24], [30, 29], [29, 33.5]],
   },
 ];
@@ -391,6 +461,7 @@ export interface PathSegment {
   to: Coord;
   fromName: string;
   toName: string;
+  waypoints: Coord[];
 }
 
 export function visiblePath(
@@ -407,12 +478,14 @@ export function visiblePath(
   if (!current.coord || !previous.coord) return null;
   if (current.placeId && current.placeId === previous.placeId) return null;
   if (current.coord[0] === previous.coord[0] && current.coord[1] === previous.coord[1]) return null;
+  const arrival = data.events.find((e) => current.eventIds.includes(e.id));
   return {
     characterId,
     from: previous.coord,
     to: current.coord,
     fromName: previous.placeName,
     toName: current.placeName,
+    waypoints: arrival?.waypoints ?? [],
   };
 }
 
@@ -462,6 +535,28 @@ export function arcPoint(from: Coord, to: Coord, t: number): Coord {
   const cy = (from[1] + to[1]) / 2 + (dx / dist) * bow;
   const u = 1 - t;
   return [u * u * from[0] + 2 * u * t * cx + t * t * to[0], u * u * from[1] + 2 * u * t * cy + t * t * to[1]];
+}
+
+/** Footprints through admin waypoints (polyline of gentle arcs), so an
+ *  edited route can avoid the sea instead of bowing across it. */
+export function footprintsThrough(points: Coord[], progress: number): Footprint[] {
+  if (points.length < 2) return [];
+  const legs: { from: Coord; to: Coord; length: number }[] = [];
+  let totalLength = 0;
+  for (let i = 1; i < points.length; i++) {
+    const length = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+    legs.push({ from: points[i - 1], to: points[i], length });
+    totalLength += length;
+  }
+  const prints: Footprint[] = [];
+  for (const leg of legs) {
+    const share = totalLength ? leg.length / totalLength : 0;
+    const legProgress = Math.min(1, Math.max(0, (progress - prints.length / 999) / (share || 1)));
+    void legProgress;
+    prints.push(...footprintsAlong(leg.from, leg.to, 1).map((f) => f));
+  }
+  const shown = Math.floor(prints.length * Math.min(1, Math.max(0, progress)));
+  return prints.slice(0, shown);
 }
 
 export function footprintsAlong(from: Coord, to: Coord, progress: number): Footprint[] {

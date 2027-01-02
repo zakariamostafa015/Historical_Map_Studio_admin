@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   buildJourneyData, buildTimeline, characterStops, footprintsAlong,
-  familyTree, journeyBetween, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
+  familyTree, footprintsThrough, journeyBetween, statusLabel, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
 } from "../src/journey/model";
 
 function fixture(): JourneyData {
@@ -119,4 +119,30 @@ test("name plates and zoom-proportional medallion size", () => {
   assert.deepEqual(tree.parents.map((c) => c.id), ["dad", "mom"]);
   assert.deepEqual(tree.siblings.map((c) => c.id), ["bro"]);
   assert.deepEqual(tree.children.map((c) => c.id), ["kid"]);
+});
+
+test("EA-1 DTO carries sources, citations, media, status, alt names, icon", () => {
+  const data = buildJourneyData({
+    characters: [], events: [], regions: [], "relationship-claims": [],
+    "event-participants": [], "event-locations": [],
+    locations: [{ id: "medina", name: { ar: "المدينة المنورة" }, featureType: "city", editorialStatus: "approved", citationIds: ["c1"], geometry: { type: "Point", coordinates: [39.6, 24.5] } }],
+    "location-names": [{ locationId: "medina", name: "يثرب" }],
+    sources: [{ id: "s1", title: { ar: "الرحيق المختوم" }, editorialStatus: "published" }],
+    citations: [{ id: "c1", sourceId: "s1", claim: { ar: "ادعاء" }, locator: { value: "ص ١٠" }, editorialStatus: "approved" }],
+    media: [{ id: "m1", title: { ar: "صورة" }, url: "https://x/y.jpg", attribution: "أ", rights: "CC0" }],
+  });
+  assert.equal(data.sources[0].title, "الرحيق المختوم");
+  assert.equal(data.citations[0].sourceTitle, "الرحيق المختوم");
+  assert.equal(data.citations[0].locator, "ص ١٠");
+  assert.equal(data.media[0].rights, "CC0");
+  assert.deepEqual(data.places[0].alternativeNames, ["يثرب"]);
+  assert.equal(data.places[0].icon, "mosque");
+  assert.equal(statusLabel("in-review"), "قيد المراجعة");
+});
+
+test("EA-1 footprints follow admin waypoints", () => {
+  const prints = footprintsThrough([[39.8, 21.4], [40.5, 23], [39.6, 24.5]], 1);
+  assert.ok(prints.length > 10);
+  assert.ok(prints.some((f) => f.coord[0] > 40)); // bows inland via waypoint, not straight over sea
+  assert.equal(footprintsThrough([[0, 0], [1, 1]], 0).length, 0);
 });

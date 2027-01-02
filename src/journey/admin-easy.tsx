@@ -96,7 +96,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
   const allPlaces = useMemo(
     () => [...data.places, ...proposedPlaces.map((p) => ({
       id: String(p.id), name: String(p.name), kind: String(p.kind),
-      coord: (p.coord as Coord | null) ?? null, notes: String(p.notes ?? ""), eventCount: 0,
+      coord: (p.coord as Coord | null) ?? null, notes: String(p.notes ?? ""), eventCount: 0, status: "draft", citationIds: [], alternativeNames: [], icon: "none",
     }))],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, proposals],
@@ -109,6 +109,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         plateName: String(p.plateName ?? p.name), plateTitle: String(p.plateTitle ?? ""),
         bio: String(p.bio ?? ""), color: String(p.color),
         image: p.imageUrl ? { url: String(p.imageUrl), attribution: String(p.imageAttribution ?? "") } : null,
+        status: "draft", citationIds: [],
       });
     }
     return [...merged.values()];
@@ -314,24 +315,28 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           participantIds: p.participantIds as string[],
           sourceLabel: String(p.sourceLabel ?? ""),
           image: p.imageUrl ? { url: String(p.imageUrl), attribution: "" } : null,
+          status: "draft", citationIds: [], mediaIds: [], waypoints: [],
         });
       }
       if (proposal.kind === "relation") {
         relations.push({
+          id: `proposal-${p.fromId}-${p.toId}`,
           fromId: String(p.fromId), toId: String(p.toId),
           kind: String(p.kind), parentRole: (p.parentRole as string | null) ?? null,
+          status: "draft", citationIds: [],
         });
       }
       if (proposal.kind === "border") {
         borders.push({
           id: String(p.id), name: String(p.name), theme: String(p.theme),
           fromKey: Number(p.fromKey), toKey: Number(p.toKey),
-          polygon: p.polygon as Coord[], illustrative: false,
+          polygon: p.polygon as Coord[], illustrative: false, status: "draft", citationIds: [],
         });
       }
     }
     events.sort((a, b) => a.sortKey - b.sortKey);
     return {
+      ...data,
       characters: allCharacters,
       places: allPlaces,
       events,
