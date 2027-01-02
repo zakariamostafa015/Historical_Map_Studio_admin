@@ -98,3 +98,6 @@
 - [x] EA-12 tab isolation: path/border/place overlays paint only on their
       own tab and markers are removed on leaving; state preserved, so
       returning restores the overlay exactly as left.
+- [x] EA-13 wizard steps functional in every tab: each step renders only
+      its fields, next gated on required fields with a plain message,
+      back/step-jump preserves values, submit only on the last step.

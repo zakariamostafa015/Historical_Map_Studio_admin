@@ -150,6 +150,22 @@ export function WarningList({ warnings, acknowledged, onAcknowledge }: {
   );
 }
 
+/** Wizard navigation: back preserves everything (state lives in the
+ *  parent), next only after the step's required fields, submit last. */
+export function StepNav({ step, total, onBack, onNext, submitLabel, submitDisabled }: {
+  step: number; total: number; onBack: () => void; onNext: () => void;
+  submitLabel: string; submitDisabled?: boolean;
+}) {
+  return (
+    <div className="ja-row ja-step-nav">
+      {step > 0 && <button type="button" className="ja-btn" onClick={onBack}>السابق</button>}
+      {step < total - 1
+        ? <button type="button" className="ja-btn ja-btn-primary" onClick={onNext}>التالي</button>
+        : <button type="submit" className="ja-btn ja-btn-primary" disabled={submitDisabled}>{submitLabel}</button>}
+    </div>
+  );
+}
+
 const PLACE_KINDS: Record<string, string> = {
   city: "مدينة", settlement: "بلدة", battlefield: "ميدان معركة", mountain: "جبل",
   cave: "غار", landmark: "معلم", region: "إقليم",
@@ -806,6 +822,45 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     };
   }, [data, proposals, allCharacters, allPlaces, journeyEventId, waypoints]);
 
+  // Each wizard step shows ONLY its fields; next is gated on its required
+  // fields, back always works and preserves entered values.
+  const stepError = (forTab: Tab, forStep: number): string => {
+    if (forTab === "place" && forStep === 0) {
+      if (!placeName.trim()) return "اكتب اسم المكان الأول.";
+      if (!placeCoord) return "حدّد موضع المكان بالبحث أو النقر على الخريطة.";
+    }
+    if (forTab === "event" && forStep === 0) {
+      if (!eventTitle.trim()) return "اكتب عنوان الحدث الأول.";
+      if (!Number.isFinite(Number(eventYear)) || !eventYear.trim()) return "اكتب سنة الحدث.";
+    }
+    if (forTab === "event" && forStep === 1 && !eventPlaceId) return "اختر مكان الحدث.";
+    if (forTab === "character" && forStep === 0 && !charName.trim()) return "اكتب اسم الشخصية الأول.";
+    if (forTab === "relation" && forStep === 0 && (!relFrom || !relTo || relFrom === relTo))
+      return "اختر شخصيتين مختلفتين.";
+    if (forTab === "border" && forStep === 0 && borderPoints.length < 3)
+      return "انقر ثلاث نقاط على الأقل على الخريطة لرسم الحدود.";
+    if (forTab === "border" && forStep === 1 && !borderName.trim()) return "اكتب اسم المنطقة.";
+    if (forTab === "journey" && forStep === 0 && !journeyEventId) return "اختر السفرية الأول.";
+    if (forTab === "media" && forStep === 0 && (!mediaTitle.trim() || !mediaUrl.trim()))
+      return "اكتب عنوان الصورة ورابطها.";
+    return "";
+  };
+  const goNext = () => {
+    const error = stepError(tab, step);
+    if (error) { setNotice(error); return; }
+    setNotice("");
+    setStep(step + 1);
+  };
+  const goStep = (target: number) => {
+    if (target <= step) { setStep(target); return; }
+    for (let i = step; i < target; i++) {
+      const error = stepError(tab, i);
+      if (error) { setNotice(error); setStep(i); return; }
+    }
+    setNotice("");
+    setStep(target);
+  };
+
   const tabs: { id: Tab; label: string }[] = [
     { id: "place", label: "مكان" },
     { id: "event", label: "حدث" },
@@ -900,7 +955,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         {tab === "place" && (
           <form onSubmit={(e) => { e.preventDefault(); submitPlace(); }}>
             <h2>{editingPlaceId ? "تعديل مكان" : "إضافة مكان"}</h2>
-            <WizardSteps steps={["المكان والموضع", "الأسماء والأيقونة", "المصدر والحفظ"]} step={step} onStep={setStep} />
+            <WizardSteps steps={["المكان والموضع", "الأسماء والأيقونة", "المصدر والحفظ"]} step={step} onStep={goStep} />
+            {step === 0 && (<>
             <label>تعديل مكان موجود (أو اتركه لإضافة جديد)
               <select value={editingPlaceId} onChange={(e) => loadPlaceForEdit(e.target.value)}>
                 <option value="">مكان جديد…</option>
@@ -947,6 +1003,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 ? `الموضع المحدد: ${placeCoord[1].toFixed(4)} شمالًا، ${placeCoord[0].toFixed(4)} شرقًا`
                 : "لم يُحدد الموضع بعد — ابحث أو انقر على الخريطة."}
             </p>
+            </>)}
+            {step === 1 && (<>
             <label>ملاحظة للزائر (اختياري)
               <textarea value={placeNotes} onChange={(e) => setPlaceNotes(e.target.value)} rows={2} />
             </label>
@@ -961,21 +1019,22 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 ))}
               </select>
             </label>
+            </>)}
+            {step === 2 && (<>
             <CitationPicker data={previewData} value={placeCitations}
               onChange={setPlaceCitations} onNewCitation={addNewCitation} />
             <WarningList warnings={placeWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
-            <div className="ja-row">
-              {step > 0 && <button type="button" className="ja-btn" onClick={() => setStep(step - 1)}>السابق</button>}
-              {step < 2 && <button type="button" className="ja-btn" onClick={() => setStep(step + 1)}>التالي</button>}
-              <button type="submit" className="ja-btn ja-btn-primary">{editingPlaceId ? "حفظ التعديل كمقترح" : "إضافة المكان"}</button>
-            </div>
+            </>)}
+            <StepNav step={step} total={3} onBack={() => setStep(step - 1)} onNext={goNext}
+              submitLabel={editingPlaceId ? "حفظ التعديل كمقترح" : "إضافة المكان"} />
           </form>
         )}
 
         {tab === "event" && (
           <form onSubmit={(e) => { e.preventDefault(); submitEvent(); }}>
             <h2>{editingEventId ? "تعديل حدث" : "إضافة حدث"}</h2>
-            <WizardSteps steps={["الحدث وتاريخه", "المكان والمشاركون", "الصورة والمصدر والحفظ"]} step={step} onStep={setStep} />
+            <WizardSteps steps={["الحدث وتاريخه", "المكان والمشاركون", "الصورة والمصدر والحفظ"]} step={step} onStep={goStep} />
+            {step === 0 && (<>
             <label>تعديل حدث موجود (أو اتركه لإضافة جديد)
               <select value={editingEventId} onChange={(e) => loadEventForEdit(e.target.value)}>
                 <option value="">حدث جديد…</option>
@@ -1014,6 +1073,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 تاريخ تقريبي
               </label>
             </div>
+            </>)}
+            {step === 1 && (<>
             <label>مكان الحدث
               <select value={eventPlaceId} onChange={(e) => setEventPlaceId(e.target.value)} required>
                 <option value="">اختر مكانًا…</option>
@@ -1038,6 +1099,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 ))}
               </div>
             </fieldset>
+            </>)}
+            {step === 2 && (<>
             <label>صورة من مكتبة الوسائط (اختياري)
               <select value={eventMediaId} onChange={(e) => setEventMediaId(e.target.value)}>
                 <option value="">بدون صورة من المكتبة…</option>
@@ -1060,18 +1123,17 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
               </label>
             )}
             <WarningList warnings={eventWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
-            <div className="ja-row">
-              {step > 0 && <button type="button" className="ja-btn" onClick={() => setStep(step - 1)}>السابق</button>}
-              {step < 2 && <button type="button" className="ja-btn" onClick={() => setStep(step + 1)}>التالي</button>}
-              <button type="submit" className="ja-btn ja-btn-primary">{editingEventId ? "حفظ التعديل كمقترح" : "إضافة الحدث"}</button>
-            </div>
+            </>)}
+            <StepNav step={step} total={3} onBack={() => setStep(step - 1)} onNext={goNext}
+              submitLabel={editingEventId ? "حفظ التعديل كمقترح" : "إضافة الحدث"} />
           </form>
         )}
 
         {tab === "character" && (
           <form onSubmit={(e) => { e.preventDefault(); submitCharacter(); }}>
             <h2>{editingCharId ? "تعديل شخصية" : "إضافة شخصية"}</h2>
-            <WizardSteps steps={["الاسم واللوحة", "الصورة والنبذة", "المصدر والحفظ"]} step={step} onStep={setStep} />
+            <WizardSteps steps={["الاسم واللوحة", "الصورة والنبذة", "المصدر والحفظ"]} step={step} onStep={goStep} />
+            {step === 0 && (<>
             <label>تعديل شخصية موجودة (أو اتركها لإضافة جديدة)
               <select value={editingCharId} onChange={(e) => loadCharacterForEdit(e.target.value)}>
                 <option value="">شخصية جديدة…</option>
@@ -1103,6 +1165,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 ))}
               </div>
             </fieldset>
+            </>)}
+            {step === 1 && (<>
             <label>صورة تاريخية (اختياري — اتركها فاضية لو مفيش صورة، وهتظهر لوحة الاسم بالخط التاريخي بدلها)
               <input dir="ltr" value={charImageUrl} onChange={(e) => setCharImageUrl(e.target.value)} placeholder="https://…" />
             </label>
@@ -1117,22 +1181,23 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             <label>نبذة
               <textarea value={charBio} onChange={(e) => setCharBio(e.target.value)} rows={3} />
             </label>
+            </>)}
+            {step === 2 && (<>
             <CitationPicker data={previewData} value={charCitations}
               onChange={setCharCitations} onNewCitation={addNewCitation} />
             <WarningList warnings={charWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
-            <div className="ja-row">
-              {step > 0 && <button type="button" className="ja-btn" onClick={() => setStep(step - 1)}>السابق</button>}
-              {step < 2 && <button type="button" className="ja-btn" onClick={() => setStep(step + 1)}>التالي</button>}
-              <button type="submit" className="ja-btn ja-btn-primary">{editingCharId ? "حفظ التعديل كمقترح" : "إضافة الشخصية"}</button>
-            </div>
             <p className="ja-hint">الشخصيات الحالية: {allCharacters.map((c) => c.name).join("، ")}</p>
+            </>)}
+            <StepNav step={step} total={3} onBack={() => setStep(step - 1)} onNext={goNext}
+              submitLabel={editingCharId ? "حفظ التعديل كمقترح" : "إضافة الشخصية"} />
           </form>
         )}
 
         {tab === "relation" && (
           <form onSubmit={(e) => { e.preventDefault(); submitRelation(); }}>
             <h2>{editingRelationId ? "تعديل علاقة نسب" : "إضافة علاقة نسب"}</h2>
-            <WizardSteps steps={["الشخصيتان والعلاقة", "المصدر والحفظ"]} step={step} onStep={setStep} />
+            <WizardSteps steps={["الشخصيتان والعلاقة", "المصدر والحفظ"]} step={step} onStep={goStep} />
+            {step === 0 && (<>
             <label>تعديل علاقة موجودة (أو اتركها لإضافة جديدة)
               <select value={editingRelationId} onChange={(e) => loadRelationForEdit(e.target.value)}>
                 <option value="">علاقة جديدة…</option>
@@ -1169,17 +1234,22 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 {allCharacters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </label>
+            </>)}
+            {step === 1 && (<>
             <CitationPicker data={previewData} value={relCitations}
               onChange={setRelCitations} onNewCitation={addNewCitation} />
             <WarningList warnings={relWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
-            <button type="submit" className="ja-btn ja-btn-primary">{editingRelationId ? "حفظ التعديل كمقترح" : "إضافة العلاقة"}</button>
+            </>)}
+            <StepNav step={step} total={2} onBack={() => setStep(step - 1)} onNext={goNext}
+              submitLabel={editingRelationId ? "حفظ التعديل كمقترح" : "إضافة العلاقة"} />
           </form>
         )}
 
         {tab === "border" && (
           <form onSubmit={(e) => { e.preventDefault(); submitBorder(); }}>
             <h2>{editingBorderId ? "تعديل حدود تاريخية" : "رسم حدود تاريخية تقريبية"}</h2>
-            <WizardSteps steps={["رسم النقاط", "الاسم والفترة", "المصدر والحفظ"]} step={step} onStep={setStep} />
+            <WizardSteps steps={["رسم النقاط", "الاسم والفترة", "المصدر والحفظ"]} step={step} onStep={goStep} />
+            {step === 0 && (<>
             <label>تعديل حدود موجودة (أو اتركها لرسم جديدة)
               <select value={editingBorderId} onChange={(e) => loadBorderForEdit(e.target.value)}>
                 <option value="">حدود جديدة…</option>
@@ -1195,6 +1265,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 مسح الكل
               </button>
             </div>
+            </>)}
+            {step === 1 && (<>
             <label>اسم المنطقة
               <input value={borderName} onChange={(e) => setBorderName(e.target.value)} required />
             </label>
@@ -1213,17 +1285,22 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 <input inputMode="numeric" value={borderToYear} onChange={(e) => setBorderToYear(e.target.value)} />
               </label>
             </div>
+            </>)}
+            {step === 2 && (<>
             <CitationPicker data={previewData} value={borderCitations}
               onChange={setBorderCitations} onNewCitation={addNewCitation} />
             <WarningList warnings={borderWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
-            <button type="submit" className="ja-btn ja-btn-primary">{editingBorderId ? "حفظ التعديل كمقترح" : "إضافة الحدود"}</button>
+            </>)}
+            <StepNav step={step} total={3} onBack={() => setStep(step - 1)} onNext={goNext}
+              submitLabel={editingBorderId ? "حفظ التعديل كمقترح" : "إضافة الحدود"} />
           </form>
         )}
 
         {tab === "journey" && (
           <form onSubmit={(e) => { e.preventDefault(); submitJourney(); }}>
             <h2>تعديل مسار رحلة موجود</h2>
-            <WizardSteps steps={["اختر السفرية", "عدّل المسار على الخريطة", "الحفظ والمعاينة"]} step={step} onStep={setStep} />
+            <WizardSteps steps={["اختر السفرية", "عدّل المسار على الخريطة", "الحفظ والمعاينة"]} step={step} onStep={goStep} />
+            {step === 0 && (<>
             <p className="ja-hint">
               المسار ده معمول أصلًا تلقائيًا بين مكانين، وانت بتعدل عليه مش بتعمل واحد جديد.
               اختر السفرية فالخريطة تقرب عليها ويظهر المسار. اسحب نقطة النص
@@ -1253,7 +1330,15 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             ) : (
               <p className="ja-hint">اختر سفرية عشان يظهر مسارها على الخريطة وتعدل عليه.</p>
             )}
-            {waypoints.length > 0 && (
+            </>)}
+            {step >= 1 && journey && (
+              <p className="ja-journey-summary">
+                بتعدل مسار <strong>{journey.fromName} ← {journey.toName}</strong>
+                {waypoints.length ? ` عبر ${waypoints.length} نقطة وسيطة` : " من غير نقط وسيطة"}.
+                اسحب نقطة النص أو النقط المرقمة على الخريطة.
+              </p>
+            )}
+            {step === 1 && waypoints.length > 0 && (
               <ol className="ja-waypoint-list">
                 {waypoints.map((coord, index) => (
                   <li key={index}>
@@ -1267,6 +1352,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                 ))}
               </ol>
             )}
+            {step === 1 && (
             <div className="ja-row">
               <button type="button" className="ja-btn" onClick={undoWaypoints}
                 disabled={!waypointHistory.length}>تراجع</button>
@@ -1286,19 +1372,24 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
                   setWaypoints((current) => splitPathAt(journey.from, current, journey.to,
                     pathMidpoint(points[leg - 1], points[leg])));
                 }}>إضافة نقطة تقسيم</button>
-              <button type="button" className="ja-btn" onClick={() => setPreviewOpen(true)}
-                disabled={!journey}>معاينة كزائر</button>
-              <button type="submit" className="ja-btn ja-btn-primary" disabled={!journey}>
-                حفظ تعديل المسار كمقترح
-              </button>
             </div>
+            )}
+            {step === 2 && (
+              <div className="ja-row">
+                <button type="button" className="ja-btn" onClick={() => setPreviewOpen(true)}
+                  disabled={!journey}>معاينة كزائر قبل الحفظ</button>
+              </div>
+            )}
+            <StepNav step={step} total={3} onBack={() => setStep(step - 1)} onNext={goNext}
+              submitLabel="حفظ تعديل المسار كمقترح" submitDisabled={!journey} />
           </form>
         )}
 
         {tab === "media" && (
           <form onSubmit={(e) => { e.preventDefault(); submitMedia(); }}>
             <h2>{editingMediaId ? "تعديل صورة" : "إضافة صورة لمكتبة الوسائط"}</h2>
-            <WizardSteps steps={["الصورة", "المصدر والترخيص", "الحفظ"]} step={step} onStep={setStep} />
+            <WizardSteps steps={["الصورة", "المصدر والترخيص", "الحفظ"]} step={step} onStep={goStep} />
+            {step === 0 && (<>
             <label>تعديل صورة موجودة (أو اتركها لإضافة جديدة)
               <select value={editingMediaId} onChange={(e) => loadMediaForEdit(e.target.value)}>
                 <option value="">صورة جديدة…</option>
@@ -1321,6 +1412,8 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             <label>رابط الصورة
               <input dir="ltr" value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} placeholder="https://…" required />
             </label>
+            </>)}
+            {step === 1 && (<>
             <label>المصدر والإسناد
               <input value={mediaAttribution} onChange={(e) => setMediaAttribution(e.target.value)}
                 placeholder="مثال: Wikimedia Commons · اسم المصور" />
@@ -1329,8 +1422,15 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
               <input value={mediaRights} onChange={(e) => setMediaRights(e.target.value)}
                 placeholder="مثال: Public domain أو CC BY 4.0" />
             </label>
+            </>)}
+            {step === 2 && (<>
+            <p className="ja-journey-summary">
+              {mediaTitle || "صورة"} — {mediaAttribution || "من غير إسناد"} · {mediaRights || "من غير ترخيص مذكور"}
+            </p>
             <WarningList warnings={mediaWarnings} acknowledged={ackWarnings} onAcknowledge={setAckWarnings} />
-            <button type="submit" className="ja-btn ja-btn-primary">{editingMediaId ? "حفظ التعديل كمقترح" : "إضافة الصورة"}</button>
+            </>)}
+            <StepNav step={step} total={3} onBack={() => setStep(step - 1)} onNext={goNext}
+              submitLabel={editingMediaId ? "حفظ التعديل كمقترح" : "إضافة الصورة"} />
           </form>
         )}
 
