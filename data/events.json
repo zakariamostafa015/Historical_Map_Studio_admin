@@ -327,5 +327,42 @@
       "cit-event-abd-al-muttalib-death-ibn-kathir"
     ],
     "mediaIds": []
+  },
+  {
+    "id": "event-bahira",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "رحلة الشام الأولى ولقاء بحيرا الراهب"
+    },
+    "summary": {
+      "ar": "خرج أبو طالب في تجارة إلى الشام واصطحب ابن أخيه ﷺ حتى بلغوا بصرى، فعرفه الراهب بحيرا بعلامات النبوة ونصح عمه أن يرده إلى مكة خوفًا عليه ففعل. عمره نحو اثنتي عشرة سنة."
+    },
+    "category": "migration",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 582
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-bahira-raheeq",
+      "cit-event-bahira-ibn-hisham",
+      "cit-event-bahira-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-bahira-raheeq",
+      "cit-event-bahira-ibn-hisham",
+      "cit-event-bahira-ibn-kathir"
+    ],
+    "mediaIds": []
   }
 ]

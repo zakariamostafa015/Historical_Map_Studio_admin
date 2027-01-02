@@ -334,5 +334,53 @@
       "cit-event-abd-al-muttalib-death-ibn-hisham",
       "cit-event-abd-al-muttalib-death-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-bahira-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-bahira",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-bahira-raheeq",
+      "cit-event-bahira-ibn-hisham",
+      "cit-event-bahira-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-bahira-abu-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-bahira",
+    "personId": "abu-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-bahira-raheeq",
+      "cit-event-bahira-ibn-hisham",
+      "cit-event-bahira-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-bahira-bahira",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-bahira",
+    "personId": "bahira",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-bahira-raheeq",
+      "cit-event-bahira-ibn-hisham",
+      "cit-event-bahira-ibn-kathir"
+    ]
   }
 ]

@@ -218,5 +218,27 @@
     "citationIds": [
       "cit-event-abd-al-muttalib-death-raheeq"
     ]
+  },
+  {
+    "id": "bahira",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "بحيرا الراهب"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "راهب بصرى في قصة رحلة الشام الأولى."
+    },
+    "biographyCitationIds": [
+      "cit-event-bahira-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-bahira-raheeq"
+    ]
   }
 ]

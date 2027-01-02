@@ -298,5 +298,55 @@
       },
       "originalText": null
     }
+  },
+  {
+    "id": "place-busra",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "بُصرى الشام"
+    },
+    "featureType": "city",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        36.481,
+        32.511
+      ]
+    },
+    "modernReference": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-bahira-raheeq"
+      ]
+    },
+    "accuracy": "approximate",
+    "uncertaintyRadiusMeters": null,
+    "uncertaintyArea": null,
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-bahira-raheeq"
+    ],
+    "notes": {
+      "ar": "مدينة في حوران بالشام، لقي فيها بحيرا الراهب النبي ﷺ صغيرًا."
+    },
+    "validDuring": {
+      "kind": "range",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "start": {
+        "precision": "year",
+        "year": 570
+      },
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "originalText": null
+    }
   }
 ]

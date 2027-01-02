@@ -366,5 +366,53 @@
       "kind": "section",
       "value": "وفاة عبد المطلب وكفالة أبي طالب"
     }
+  },
+  {
+    "id": "cit-event-bahira-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "رحلة الشام الأولى ولقاء بحيرا الراهب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بحيرا الراهب"
+    }
+  },
+  {
+    "id": "cit-event-bahira-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "رحلة الشام الأولى ولقاء بحيرا الراهب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "خروج أبي طالب إلى الشام وقصة بحيرا"
+    }
+  },
+  {
+    "id": "cit-event-bahira-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "رحلة الشام الأولى ولقاء بحيرا الراهب"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "سفره مع عمه إلى الشام وقصة بحيرا"
+    }
   }
 ]
