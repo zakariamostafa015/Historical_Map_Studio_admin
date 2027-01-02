@@ -198,3 +198,6 @@
 }
 .ja-map-mode button.is-active { background: #0e7a5f; border-color: #0e7a5f; color: #ffffff; }
 .ja-map-mode button:focus-visible { outline: 3px solid #147d9e; outline-offset: 2px; }
+
+.ja-bend-handle { inline-size: 2.1rem; block-size: 2.1rem; border-radius: 50%; border: 3px solid #fff; background: #0e7a5f; color: #fff; font-weight: 900; font-size: 1.05rem; line-height: 1; cursor: grab; box-shadow: 0 2px 8px rgba(20,60,50,.45); touch-action: none; }
+.ja-bend-handle:active { cursor: grabbing; }

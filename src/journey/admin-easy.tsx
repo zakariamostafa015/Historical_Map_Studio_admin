@@ -8,8 +8,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
-  categoryMeta, CATEGORY_META, characterColor, dateKeyAndLabel, journeyForEvent,
-  pathHandles, pathPolyline, PLACE_ICONS, statusLabel, waypointInsertIndex,
+  categoryMeta, CATEGORY_META, characterColor, dateKeyAndLabel, dragBendPoint,
+  journeyForEvent, pathMidpoint, PLACE_ICONS, splitPathAt, statusLabel,
   type Coord, type JourneyBorder, type JourneyData,
 } from "./model";
 import { adminStyle, type AdminMapMode } from "./map-style";
@@ -336,7 +336,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       // Draw the existing generated path itself (arc per leg, as footprints walk).
       features.push({ type: "Feature", properties: { kind: "path" },
         geometry: { type: "LineString",
-          coordinates: pathPolyline([segment.from, ...waypoints, segment.to]) } });
+          coordinates: [segment.from, ...waypoints, segment.to] } });
       features.push({ type: "Feature", properties: { kind: "start" },
         geometry: { type: "Point", coordinates: segment.from } });
       features.push({ type: "Feature", properties: { kind: "end" },
@@ -363,18 +363,20 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       mapRef.current = map;
       map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-left");
       map.on("load", () => paintDraft());
+      map.doubleClickZoom.disable();
+      map.on("dblclick", (event) => {
+        if (tabRef.current !== "journey") return;
+        const segment = journeyRef.current;
+        if (!segment) return;
+        const coord: Coord = [Number(event.lngLat.lng.toFixed(5)), Number(event.lngLat.lat.toFixed(5))];
+        pushWaypointHistory();
+        setWaypoints((points) => splitPathAt(segment.from, points, segment.to, coord));
+      });
       map.on("click", (event) => {
         const coord: Coord = [Number(event.lngLat.lng.toFixed(5)), Number(event.lngLat.lat.toFixed(5))];
         if (tabRef.current === "border") setBorderPoints((points) => [...points, coord]);
         else if (tabRef.current === "journey") {
-          const segment = journeyRef.current;
-          if (segment) {
-            pushWaypointHistory();
-            setWaypoints((points) => {
-              const index = waypointInsertIndex([segment.from, ...points, segment.to], coord);
-              return [...points.slice(0, index), coord, ...points.slice(index)];
-            });
-          }
+          // Single click never splits the path; double-click does.
         }
         else setPlaceCoord(coord);
       });
@@ -453,28 +455,21 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           () => setWaypoints((points) => points.filter((_, i) => i !== index)));
         markers.push(new maplibre.Marker({ element: el }).setLngLat(coord).addTo(map));
       });
-      // Handles ON the existing path: drag one to create a waypoint there.
-      const points = [journey.from, ...waypoints, journey.to];
-      pathHandles(points).forEach((coord, legIndex) => {
+      // ONE bend handle at the path midpoint when there are no waypoints
+      // yet: dragging it moves that single point (it becomes waypoint 1).
+      // No per-leg "+" handles — they split the path into curves. Adding
+      // another point is explicit: double-click the path, or the button.
+      if (!waypoints.length) {
         const el = document.createElement("button");
         el.type = "button";
-        el.className = "ja-path-handle";
-        el.textContent = "+";
-        el.setAttribute("aria-label", "اسحب لتعديل المسار من هنا");
-        let inserted = false;
-        attachDrag(el, () => { pushWaypointHistory(); inserted = false; },
-          (next) => {
-            if (!inserted) {
-              inserted = true;
-              setWaypoints((current) =>
-                [...current.slice(0, legIndex), next, ...current.slice(legIndex)]);
-            } else {
-              setWaypoints((current) =>
-                current.map((pt, i) => (i === legIndex ? next : pt)));
-            }
-          });
-        markers.push(new maplibre.Marker({ element: el }).setLngLat(coord).addTo(map));
-      });
+        el.className = "ja-bend-handle";
+        el.textContent = "↔";
+        el.setAttribute("aria-label", "نقطة نص المسار — اسحبها يمين أو شمال لتعديل المسار");
+        attachDrag(el, pushWaypointHistory,
+          (next) => setWaypoints((points) => dragBendPoint(points, next)));
+        markers.push(new maplibre.Marker({ element: el })
+          .setLngLat(pathMidpoint(journey.from, journey.to)).addTo(map));
+      }
       waypointMarkersRef.current = markers;
     })();
     return () => { cancelled = true; };
@@ -889,7 +884,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
         {tab === "border"
           ? "انقر على الخريطة لإضافة نقاط حدود المنطقة، ثم أكمل البيانات."
           : tab === "journey"
-            ? "المسار الموجود مرسوم قدامك: اسحب مقبض «+» على المسار نفسه لتعديله، والنقط المرقمة تتحرك بالسحب وتتحذف بدوسة."
+            ? "اسحب نقطة نص المسار يمين أو شمال فتتحرك هي بس من غير ما يتقسم. عايز نقطة زيادة؟ دوس مرتين على المسار."
             : "ابحث عن مكان باسمه الحديث أو انقر على الخريطة — تُملأ الإحداثيات تلقائيًا."}
       </p>
 
@@ -1227,8 +1222,10 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
             <WizardSteps steps={["اختر السفرية", "عدّل المسار على الخريطة", "الحفظ والمعاينة"]} step={step} onStep={setStep} />
             <p className="ja-hint">
               المسار ده معمول أصلًا تلقائيًا بين مكانين، وانت بتعدل عليه مش بتعمل واحد جديد.
-              اختر السفرية فالخريطة تقرب عليها ويظهر المسار، واسحب أي مقبض «+» على المسار
-              نفسه عشان تعدل شكله بعيد عن البحر، واسحب النقط المرقمة لتحريكها ودوسة عليها تحذفها.
+              اختر السفرية فالخريطة تقرب عليها ويظهر المسار. اسحب نقطة النص
+              فتتحرك هي بس يمين أو شمال من غير ما المسار يتقسم منحنيين،
+              والنقط المرقمة تتحرك بحرية ودوسة عليها تحذفها. لو عايز نقطة
+              زيادة تقسم المسار، دوس مرتين على المسار أو استخدم الزر تحت.
             </p>
             <label>السفرية (حدث الوصول اللي عايز تعدل مسارها)
               <select value={journeyEventId} onChange={(e) => selectJourneyEvent(e.target.value)}>
@@ -1272,6 +1269,19 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
               <button type="button" className="ja-btn"
                 onClick={() => { pushWaypointHistory(); setWaypoints(journey?.waypoints ?? []); }}
                 disabled={!journey}>رجوع للمسار المحفوظ</button>
+              <button type="button" className="ja-btn" disabled={!journey}
+                onClick={() => {
+                  if (!journey) return;
+                  pushWaypointHistory();
+                  const points = [journey.from, ...waypoints, journey.to];
+                  let leg = 1; let best = -1;
+                  for (let i = 1; i < points.length; i++) {
+                    const d = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+                    if (d > best) { best = d; leg = i; }
+                  }
+                  setWaypoints((current) => splitPathAt(journey.from, current, journey.to,
+                    pathMidpoint(points[leg - 1], points[leg])));
+                }}>إضافة نقطة تقسيم</button>
               <button type="button" className="ja-btn" onClick={() => setPreviewOpen(true)}
                 disabled={!journey}>معاينة كزائر</button>
               <button type="submit" className="ja-btn ja-btn-primary" disabled={!journey}>

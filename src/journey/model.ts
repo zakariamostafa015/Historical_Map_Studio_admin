@@ -537,6 +537,27 @@ export function pathHandles(points: Coord[]): Coord[] {
   return handles;
 }
 
+/** Straight midpoint of a path leg — the single bend handle. Dragging it
+ *  moves ONE point only; it never splits the path or adds handles. */
+export function pathMidpoint(a: Coord, b: Coord): Coord {
+  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+}
+
+/** Dragging the bend handle: with no waypoints it becomes the single
+ *  waypoint; with waypoints it moves the middle one only. The waypoint
+ *  count never changes — splitting is a separate explicit action. */
+export function dragBendPoint(waypoints: Coord[], coord: Coord): Coord[] {
+  if (!waypoints.length) return [coord];
+  const middle = Math.floor((waypoints.length - 1) / 2);
+  return waypoints.map((pt, i) => (i === middle ? coord : pt));
+}
+
+/** Explicit split: insert a new waypoint at coord, in path order. */
+export function splitPathAt(from: Coord, waypoints: Coord[], to: Coord, coord: Coord): Coord[] {
+  const index = waypointInsertIndex([from, ...waypoints, to], coord);
+  return [...waypoints.slice(0, index), coord, ...waypoints.slice(index)];
+}
+
 /** Index in waypoints where a clicked coord belongs (nearest leg), so a
  *  map click edits the existing path in order instead of appending. */
 export function waypointInsertIndex(points: Coord[], coord: Coord): number {

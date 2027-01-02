@@ -36,3 +36,5 @@
 - Handles on the path, live drag, tap-delete, undo, reset; waypoints still
   saved as proposal, visitor footprint follows them.
 - 2027-01-02 EA-10: admin map bounded side column fix + real/drawn map toggle.
+- 2027-01-02 EA-11: midpoint bend drag moves one point only; explicit
+  double-click/button split; straight-line path editor.

@@ -89,3 +89,9 @@
       «خريطة مرسومة» (visitor sand/turquoise, no modern names), session-
       persisted, applies to place/event/path/borders maps; draft layers in
       both modes. All EA features kept.
+
+## EA-11..15 admin usability (2027-01-02, owner-approved phases)
+- [x] EA-11 path drag: one midpoint bend handle moves that point only
+      (no per-leg "+" handles, no split/curves, straight editor line);
+      split only on double-click or «إضافة نقطة تقسيم» button; numbered
+      waypoints drag freely, tap deletes.

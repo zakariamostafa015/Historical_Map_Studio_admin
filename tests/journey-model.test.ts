@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   buildJourneyData, buildTimeline, characterStops, footprintsAlong,
-  familyTree, layoutFamilyTree, footprintsThrough, pointThrough, journeyBetween, journeyForEvent, pathHandles, pathPolyline, statusLabel, waypointInsertIndex, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
+  familyTree, layoutFamilyTree, footprintsThrough, pointThrough, journeyBetween, journeyForEvent, dragBendPoint, pathHandles, pathMidpoint, pathPolyline, splitPathAt, statusLabel, waypointInsertIndex, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
 } from "../src/journey/model";
 import { parseProposalsFile, proposalsToDraftPatch } from "../src/journey/proposals";
 
@@ -240,4 +240,20 @@ test("family tree layout never overlaps, every family shape", () => {
   ), "many spouses/children/siblings");
   assert.equal(layout.groupLabels.length, 4); // children grouped by mother
   assert.ok(layout.width > 900); // grows + scrolls instead of overlapping
+});
+
+test("EA-11 bend drag moves one point only; split is explicit", () => {
+  // No waypoints: dragging the midpoint creates exactly one point.
+  assert.deepEqual(dragBendPoint([], [41, 23]), [[41, 23]]);
+  // Existing waypoints: count never changes, only the middle moves.
+  const before: [number, number][] = [[40, 22], [41, 23], [40, 24]];
+  const after = dragBendPoint(before, [42, 23]);
+  assert.equal(after.length, 3);
+  assert.deepEqual(after[1], [42, 23]);
+  assert.deepEqual([after[0], after[2]], [before[0], before[2]]);
+  assert.deepEqual(pathMidpoint([40, 20], [42, 24]), [41, 22]);
+  // Explicit split inserts one more, in order.
+  const split = splitPathAt([39, 21], [[41, 23]], [39, 25], [40.2, 24]);
+  assert.equal(split.length, 2);
+  assert.deepEqual(split[1], [40.2, 24]);
 });
