@@ -12,7 +12,7 @@ import {
   pathHandles, pathPolyline, PLACE_ICONS, statusLabel, waypointInsertIndex,
   type Coord, type JourneyBorder, type JourneyData,
 } from "./model";
-import { adminStyle } from "./map-style";
+import { adminStyle, type AdminMapMode } from "./map-style";
 import { JourneyVisitor } from "./visitor";
 import { parseProposalsFile, proposalsToDraftPatch, type DraftPatch } from "./proposals";
 import "./admin-easy.css";
@@ -161,6 +161,11 @@ const newId = (prefix: string) => `${prefix}-proposal-${Date.now()}-${proposalCo
 
 export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: ReactNode }) {
   const [tab, setTab] = useState<Tab>("place");
+  const [mapMode, setMapMode] = useState<AdminMapMode>(() =>
+    typeof window !== "undefined" && window.sessionStorage.getItem("ja-map-mode") === "drawn"
+      ? "drawn" : "real");
+  const mapModeRef = useRef(mapMode);
+  useEffect(() => { mapModeRef.current = mapMode; });
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [advancedOpen, setAdvancedOpen] = useState(false);
@@ -350,7 +355,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
       maplibre.setWorkerUrl(`/maps/vendor/maplibre-gl-worker.mjs?v=${maplibre.getVersion()}`);
       const map = new maplibre.Map({
         container: containerRef.current,
-        style: adminStyle() as never,
+        style: adminStyle(mapModeRef.current) as never,
         center: [42.5, 24.5],
         zoom: 4.6,
         attributionControl: { compact: true },
@@ -381,6 +386,16 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const switchMapMode = (mode: AdminMapMode) => {
+    setMapMode(mode);
+    window.sessionStorage.setItem("ja-map-mode", mode);
+    const map = mapRef.current;
+    if (map) {
+      map.setStyle(adminStyle(mode) as never);
+      map.once("style.load", () => { paintDraft(); map.resize(); });
+    }
+  };
 
   const waypointMarkersRef = useRef<{ remove: () => void }[]>([]);
   useEffect(() => {
@@ -860,7 +875,16 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
 
       <div className="ja-layout">
       <div className="ja-map-column">
-      <div ref={containerRef} className="ja-map" role="application" aria-label="خريطة مرجعية حديثة للإدارة" />
+      <div className="ja-map-mode" role="group" aria-label="نوع الخريطة">
+        <button type="button" aria-pressed={mapMode === "real"}
+          className={mapMode === "real" ? "is-active" : ""}
+          onClick={() => switchMapMode("real")}>خريطة حقيقية بالمعالم</button>
+        <button type="button" aria-pressed={mapMode === "drawn"}
+          className={mapMode === "drawn" ? "is-active" : ""}
+          onClick={() => switchMapMode("drawn")}>خريطة مرسومة</button>
+      </div>
+      <div ref={containerRef} className="ja-map" role="application"
+        aria-label={mapMode === "real" ? "خريطة مرجعية حديثة للإدارة" : "خريطة مرسومة بدون أسماء حديثة"} />
       <p className="ja-map-hint">
         {tab === "border"
           ? "انقر على الخريطة لإضافة نقاط حدود المنطقة، ثم أكمل البيانات."

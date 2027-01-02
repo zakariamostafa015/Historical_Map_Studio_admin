@@ -81,3 +81,11 @@
   names, narrow mobile): dynamic width/height, fit-to-sheet on open,
   scroll + zoom, prototype plates exact. Unit tests assert no overlap/clip
   across synthetic cases; screenshots Prophet/Fatima/Ali at 390px.
+
+## EA-10 admin map layout + real/drawn toggle 2027-01-02
+- [x] Map back in bounded side column (desktop), stacked bounded mobile;
+      never full-width/covering fields (stray 1-column override removed).
+- [x] Toggle «خريطة حقيقية بالمعالم» (OSM modern, admin-only) vs
+      «خريطة مرسومة» (visitor sand/turquoise, no modern names), session-
+      persisted, applies to place/event/path/borders maps; draft layers in
+      both modes. All EA features kept.

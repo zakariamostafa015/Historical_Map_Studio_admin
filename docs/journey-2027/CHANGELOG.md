@@ -35,3 +35,4 @@
   no path to edit. Existing path drawn as visitor footprints walk it.
 - Handles on the path, live drag, tap-delete, undo, reset; waypoints still
   saved as proposal, visitor footprint follows them.
+- 2027-01-02 EA-10: admin map bounded side column fix + real/drawn map toggle.

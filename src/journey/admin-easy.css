@@ -172,21 +172,29 @@
 .ja-panel { margin: 0; max-inline-size: none; min-inline-size: 0; }
 .ja-advanced { padding-inline: 0; }
 @media (min-width: 64rem) {
-  .ja-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .ja-map-column { position: sticky; top: 4.2rem; block-size: calc(100dvh - 5.4rem); }
-  .ja-map { block-size: auto; min-block-size: 0; }
-  .ja-panel { min-block-size: calc(100dvh - 5.4rem); }
+  /* Map stays in its side column with a bounded height; it never takes
+     the whole width or covers the fields/content below it. */
+  .ja-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+  .ja-map-column { position: sticky; top: 4.2rem; }
+  .ja-map { block-size: min(58dvh, 34rem); min-block-size: 20rem; flex: none; }
+  .ja-panel { min-block-size: 0; }
 }
 @media (max-width: 63.99rem) {
-  .ja-map { block-size: 42dvh; flex: none; }
+  .ja-layout { grid-template-columns: minmax(0, 1fr); }
+  .ja-map { block-size: min(40dvh, 22rem); min-block-size: 15rem; flex: none; }
   .ja-header-actions .ja-btn { flex: 1; justify-content: center; }
-}
-.ja-root { overflow-x: clip; box-sizing: border-box; }
-.ja-root *, .ja-root *::before, .ja-root *::after { box-sizing: border-box; }
-.ja-layout { grid-template-columns: minmax(0, 1fr); }
-.ja-panel, .ja-map-column, .ja-header, .ja-tabs { min-inline-size: 0; }
-.ja-panel input, .ja-panel select, .ja-panel textarea { min-inline-size: 0; }
-@media (max-width: 63.99rem) {
   .ja-root { padding-inline: 0.6rem; }
   .ja-header h1 { font-size: 1.25rem; }
 }
+.ja-root { overflow-x: clip; box-sizing: border-box; }
+.ja-root *, .ja-root *::before, .ja-root *::after { box-sizing: border-box; }
+.ja-panel, .ja-map-column, .ja-header, .ja-tabs { min-inline-size: 0; }
+.ja-panel input, .ja-panel select, .ja-panel textarea { min-inline-size: 0; }
+.ja-map-mode { display: flex; gap: 0.4rem; }
+.ja-map-mode button {
+  font: inherit; font-weight: 700; cursor: pointer; flex: 1;
+  border: 2px solid #cfe3da; background: #ffffff; color: #21312b;
+  border-radius: 999px; padding: 0.4rem 0.8rem; min-block-size: 2.6rem;
+}
+.ja-map-mode button.is-active { background: #0e7a5f; border-color: #0e7a5f; color: #ffffff; }
+.ja-map-mode button:focus-visible { outline: 3px solid #147d9e; outline-offset: 2px; }

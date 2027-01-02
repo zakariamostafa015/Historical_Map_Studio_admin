@@ -50,14 +50,23 @@ export function visitorStyle(): StyleSpec {
   };
 }
 
-export function adminStyle(): StyleSpec {
+export type AdminMapMode = "real" | "drawn";
+
+/** real = OSM modern names/landmarks (admin-only reference);
+ *  drawn = visitor-style sand/turquoise, no modern names. Draft/border
+ *  layers exist in both so place/path/border editing works either way. */
+export function adminStyle(mode: AdminMapMode = "real"): StyleSpec {
+  const real = mode === "real";
   return {
     version: 8,
-    sources: baseSources(true),
+    sources: baseSources(real),
     layers: [
       { id: "sea", type: "background", paint: { "background-color": PALETTE.sea } },
       { id: "land", type: "fill", source: "land", paint: { "fill-color": PALETTE.land } },
-      { id: "osm", type: "raster", source: "osm", paint: { "raster-opacity": 0.92 } },
+      ...(real
+        ? [{ id: "osm", type: "raster", source: "osm", paint: { "raster-opacity": 0.92 } }]
+        : [{ id: "coast", type: "line", source: "land",
+             paint: { "line-color": PALETTE.landEdge, "line-width": 1.6 } }]),
       {
         id: "border-fill", type: "fill", source: "border",
         paint: { "fill-color": PALETTE.emerald, "fill-opacity": 0.15 },
