@@ -78,7 +78,7 @@ def main():
         cits = cit_for(lambda e, pid=pid: pid in [x[0] for x in e.get("places", [])])
         out["locations"].append({**base(pid), "name": ar(name), "featureType": kind,
             "geometry": {"type": "Point", "coordinates": coord} if coord else None,
-            "modernReference": None, "coordinateProvenance": None,
+            "modernReference": None, "coordinateProvenance": {"description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.", "citationIds": cits},
             "accuracy": "approximate", "uncertaintyRadiusMeters": None, "uncertaintyArea": None,
             "confidence": "approximate", "citationIds": cits, "notes": ar(notes),
             "validDuring": {"kind": "range", "calendar": "gregorian", "certainty": "approximate",

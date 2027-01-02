@@ -18,7 +18,12 @@
       ]
     },
     "modernReference": null,
-    "coordinateProvenance": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-elephant-raheeq"
+      ]
+    },
     "accuracy": "approximate",
     "uncertaintyRadiusMeters": null,
     "uncertaintyArea": null,
@@ -63,7 +68,12 @@
       ]
     },
     "modernReference": null,
-    "coordinateProvenance": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-elephant-raheeq"
+      ]
+    },
     "accuracy": "approximate",
     "uncertaintyRadiusMeters": null,
     "uncertaintyArea": null,
@@ -108,7 +118,12 @@
       ]
     },
     "modernReference": null,
-    "coordinateProvenance": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-abdullah-death-raheeq"
+      ]
+    },
     "accuracy": "approximate",
     "uncertaintyRadiusMeters": null,
     "uncertaintyArea": null,
@@ -153,7 +168,12 @@
       ]
     },
     "modernReference": null,
-    "coordinateProvenance": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-elephant-raheeq"
+      ]
+    },
     "accuracy": "approximate",
     "uncertaintyRadiusMeters": null,
     "uncertaintyArea": null,
@@ -198,7 +218,12 @@
       ]
     },
     "modernReference": null,
-    "coordinateProvenance": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-nursing-raheeq"
+      ]
+    },
     "accuracy": "approximate",
     "uncertaintyRadiusMeters": null,
     "uncertaintyArea": null,
