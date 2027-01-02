@@ -2537,5 +2537,149 @@
       "cit-event-zaynab-jahsh-ibn-hisham",
       "cit-event-zaynab-jahsh-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-hudaybiyya-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "personId": "prophet-muhammad",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hudaybiyya-uthman-ibn-affan",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "personId": "uthman-ibn-affan",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hudaybiyya-umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "personId": "umar-ibn-al-khattab",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hudaybiyya-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hudaybiyya-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "personId": "ali-ibn-abi-talib",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hudaybiyya-suhayl-ibn-amr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "personId": "suhayl-ibn-amr",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-hudaybiyya-umm-salama",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "personId": "umm-salama",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-kings-letters-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kings-letters",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-kings-letters-raheeq",
+      "cit-event-kings-letters-ibn-hisham",
+      "cit-event-kings-letters-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-kings-letters-al-najashi",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kings-letters",
+    "personId": "al-najashi",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-kings-letters-raheeq",
+      "cit-event-kings-letters-ibn-hisham",
+      "cit-event-kings-letters-ibn-kathir"
+    ]
   }
 ]

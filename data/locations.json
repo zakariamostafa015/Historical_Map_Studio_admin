@@ -1198,5 +1198,55 @@
       },
       "originalText": null
     }
+  },
+  {
+    "id": "place-hudaybiyya",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "الحديبية"
+    },
+    "featureType": "landmark",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        39.624,
+        21.443
+      ]
+    },
+    "modernReference": null,
+    "coordinateProvenance": {
+      "description": "إحداثي مرجعي حديث تقريبي لموضع المكان التاريخي على هذا المقياس.",
+      "citationIds": [
+        "cit-event-hudaybiyya-raheeq"
+      ]
+    },
+    "accuracy": "approximate",
+    "uncertaintyRadiusMeters": null,
+    "uncertaintyArea": null,
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq"
+    ],
+    "notes": {
+      "ar": "موضع غرب مكة وقع فيه صلح الحديبية وبيعة الرضوان. تقريبي."
+    },
+    "validDuring": {
+      "kind": "range",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "start": {
+        "precision": "year",
+        "year": 570
+      },
+      "end": {
+        "precision": "year",
+        "year": 632
+      },
+      "originalText": null
+    }
   }
 ]

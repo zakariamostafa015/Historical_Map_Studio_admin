@@ -1164,5 +1164,49 @@
     "citationIds": [
       "cit-event-muraysi-ifk-raheeq"
     ]
+  },
+  {
+    "id": "suhayl-ibn-amr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "سهيل بن عمرو"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "خطيب قريش ومفاوضها في صلح الحديبية، أسلم بعد الفتح."
+    },
+    "biographyCitationIds": [
+      "cit-event-hudaybiyya-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq"
+    ]
+  },
+  {
+    "id": "umm-habiba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أم حبيبة رملة بنت أبي سفيان"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "أم المؤمنين، هاجرت إلى الحبشة وتزوجها النبي ﷺ وهي هناك."
+    },
+    "biographyCitationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ]
   }
 ]

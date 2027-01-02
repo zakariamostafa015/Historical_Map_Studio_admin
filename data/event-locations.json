@@ -1289,5 +1289,56 @@
       "cit-event-zaynab-jahsh-ibn-hisham",
       "cit-event-zaynab-jahsh-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-hudaybiyya-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hudaybiyya-place-hudaybiyya",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hudaybiyya",
+    "locationId": "place-hudaybiyya",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hudaybiyya-raheeq",
+      "cit-event-hudaybiyya-ibn-hisham",
+      "cit-event-hudaybiyya-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-kings-letters-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-kings-letters",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-kings-letters-raheeq",
+      "cit-event-kings-letters-ibn-hisham",
+      "cit-event-kings-letters-ibn-kathir"
+    ]
   }
 ]
