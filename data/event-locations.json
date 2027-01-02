@@ -100,5 +100,39 @@
       "cit-event-nursing-ibn-hisham",
       "cit-event-nursing-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-chest-opening-place-bani-sad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-chest-opening",
+    "locationId": "place-bani-sad",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-chest-opening-raheeq",
+      "cit-event-chest-opening-ibn-hisham",
+      "cit-event-chest-opening-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-chest-opening-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-chest-opening",
+    "locationId": "place-mecca",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-chest-opening-raheeq",
+      "cit-event-chest-opening-ibn-hisham",
+      "cit-event-chest-opening-ibn-kathir"
+    ]
   }
 ]

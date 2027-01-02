@@ -190,5 +190,37 @@
       "cit-event-nursing-ibn-hisham",
       "cit-event-nursing-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-chest-opening-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-chest-opening",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-chest-opening-raheeq",
+      "cit-event-chest-opening-ibn-hisham",
+      "cit-event-chest-opening-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-chest-opening-halima-al-sadiyya",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-chest-opening",
+    "personId": "halima-al-sadiyya",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-chest-opening-raheeq",
+      "cit-event-chest-opening-ibn-hisham",
+      "cit-event-chest-opening-ibn-kathir"
+    ]
   }
 ]

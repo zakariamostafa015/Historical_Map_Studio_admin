@@ -200,5 +200,50 @@
       "cit-event-nursing-ibn-kathir"
     ],
     "mediaIds": []
+  },
+  {
+    "id": "event-chest-opening",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "شق الصدر في بني سعد"
+    },
+    "summary": {
+      "ar": "تروي السيرة أن ملكين شقّا صدره ﷺ وهو يلعب مع الغلمان واستخرجا علقة وغسلا قلبه، فخافت حليمة عليه فردّته إلى أمه بمكة. عمره حينها نحو أربع سنوات على المشهور."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 574
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-chest-opening-raheeq",
+      "cit-event-chest-opening-ibn-hisham",
+      "cit-event-chest-opening-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-chest-opening-raheeq",
+      "cit-event-chest-opening-ibn-hisham",
+      "cit-event-chest-opening-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الشرح: 1",
+          "text": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ"
+        }
+      ]
+    }
   }
 ]
