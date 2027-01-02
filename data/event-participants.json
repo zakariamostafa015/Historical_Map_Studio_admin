@@ -3497,5 +3497,213 @@
       "cit-event-farewell-hajj-ibn-hisham",
       "cit-event-farewell-hajj-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-usama-army-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-usama-army",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-usama-army-raheeq",
+      "cit-event-usama-army-ibn-hisham",
+      "cit-event-usama-army-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-usama-army-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-usama-army",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-usama-army-raheeq",
+      "cit-event-usama-army-ibn-hisham",
+      "cit-event-usama-army-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-usama-army-umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-usama-army",
+    "personId": "umar-ibn-al-khattab",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-usama-army-raheeq",
+      "cit-event-usama-army-ibn-hisham",
+      "cit-event-usama-army-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-prophet-death-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-prophet-death-aisha-bint-abi-bakr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "personId": "aisha-bint-abi-bakr",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-prophet-death-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-prophet-death-umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "personId": "umar-ibn-al-khattab",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-prophet-death-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "personId": "ali-ibn-abi-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-prophet-death-fatima-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "personId": "fatima-bint-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-prophet-death-al-abbas-ibn-abd-al-muttalib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "personId": "al-abbas-ibn-abd-al-muttalib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-saqifa-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-saqifa",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-saqifa-raheeq",
+      "cit-event-saqifa-ibn-hisham",
+      "cit-event-saqifa-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-saqifa-umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-saqifa",
+    "personId": "umar-ibn-al-khattab",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-saqifa-raheeq",
+      "cit-event-saqifa-ibn-hisham",
+      "cit-event-saqifa-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-saqifa-saad-ibn-muadh",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-saqifa",
+    "personId": "saad-ibn-muadh",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-saqifa-raheeq",
+      "cit-event-saqifa-ibn-hisham",
+      "cit-event-saqifa-ibn-kathir"
+    ]
   }
 ]

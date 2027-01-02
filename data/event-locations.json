@@ -1714,5 +1714,73 @@
       "cit-event-farewell-hajj-ibn-hisham",
       "cit-event-farewell-hajj-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-usama-army-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-usama-army",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-usama-army-raheeq",
+      "cit-event-usama-army-ibn-hisham",
+      "cit-event-usama-army-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-prophet-death-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-prophet-death-place-prophet-mosque",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-prophet-death",
+    "locationId": "place-prophet-mosque",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-prophet-death-raheeq",
+      "cit-event-prophet-death-ibn-hisham",
+      "cit-event-prophet-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-saqifa-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-saqifa",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-saqifa-raheeq",
+      "cit-event-saqifa-ibn-hisham",
+      "cit-event-saqifa-ibn-kathir"
+    ]
   }
 ]
