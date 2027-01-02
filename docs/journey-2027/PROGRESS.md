@@ -50,3 +50,12 @@
 - Verified local prod 390px: tree 9 nodes (عبد المطلب -> عبد الله/آمنة -> ...),
   medallion 73px after zoom-in / 41px zoomed out, dots counter 27/54 and
   54/54 with current dot matching. Lint/typecheck/159 tests/validate/build pass.
+
+## Easy-admin completion 2027-01-02
+- [x] EA-0 plan/progress/changelog
+- [ ] EA-1 model DTO (sources/citations/media/status/alt-names/icon/waypoints)
+- [ ] EA-2 wizard + citation picker + edit existing + status + warnings
+- [ ] EA-3 proposals review/import into advanced admin
+- [ ] EA-4 editable journey waypoints
+- [ ] EA-5 media library, alt names, unified search, place icons
+- [ ] Live test /admin + visitor after final push

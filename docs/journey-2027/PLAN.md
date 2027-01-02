@@ -46,3 +46,21 @@ reachable under «الأدوات المتقدمة».
 - `src/journey/visitor.tsx` + `visitor.css`, `admin-easy.tsx` + css,
   `map-style.ts`. `src/app/page.tsx` renders the new visitor;
   `src/app/admin/page.tsx` renders the simplified admin.
+
+## Easy-admin completion (owner-approved 2027-01-02, phased commits)
+Non-technical data-entry admin, wizard categories step-by-step with
+progress, map + visitor preview beside fields on desktop (use white space).
+- EA-0: this plan/progress/changelog.
+- EA-1: model DTO — sources, citations, media library, record status,
+  citation links, place alternative names + icon, journey waypoints.
+- EA-2: easy admin wizard + citation picker (existing sources, new
+  citation = source/locator/claim) + edit existing in every tab +
+  status badges + pre-save warnings.
+- EA-3: proposals send-for-review + import into advanced admin as draft.
+- EA-4: editable journey waypoints (drag/add/remove on admin map, live
+  preview; visitor footprints follow waypoints, avoid sea).
+- EA-5: media library picker/add (source+license), place alternative
+  names, unified search, place icon picker (zoom-aware visitor icon).
+Advanced admin stays for technical work and final publish (separate
+permission). Visitor design = approved prototype, unchanged except
+place icons and waypoint paths.

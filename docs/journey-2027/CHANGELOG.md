@@ -23,3 +23,4 @@
 - 2027-01-01: name-plate medallions (zoom-proportional), branching family
   tree, prototype dots + Next/play/Previous controls; admin plate editing
   and father/mother relation role.
+- 2027-01-02 EA-0: easy-admin completion plan (phases EA-1..EA-5).
