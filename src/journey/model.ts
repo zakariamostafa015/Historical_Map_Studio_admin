@@ -100,6 +100,7 @@ export interface JourneyEvent {
   /** Only actual travelers move; order-givers/stayers never travel. */
   travelerIds: string[];
   sourceLabel: string;
+  sourceLabels: string[];
   image: { url: string; attribution: string; generated?: boolean } | null;
   status: string;
   citationIds: string[];
@@ -284,7 +285,7 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
   const placeById = new Map(places.map((p) => [p.id, p]));
 
   const sourceById = new Map((collections.sources ?? []).map((s) => [s.id, ar(s.title)]));
-  const citationSource = new Map((collections.citations ?? []).map((c) => [c.id, sourceById.get(c.sourceId) ?? ""]));
+  const citationSourceId = new Map((collections.citations ?? []).map((c) => [c.id, c.sourceId as string]));
   const mediaById = new Map((collections.media ?? []).map((m) => [m.id, m]));
 
   const participantsByEvent = new Map<string, string[]>();
@@ -318,7 +319,11 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
     );
     const placeIds = links.map((l) => l.locationId).filter((id) => placeById.has(id));
     const primary = placeIds.find((id) => placeById.get(id)?.coord) ?? placeIds[0] ?? null;
-    const sourceLabel = (e.citationIds ?? []).map((id: string) => citationSource.get(id)).find(Boolean) ?? "";
+    const ORDER = ["source-ibn-hisham", "source-raheeq", "source-ibn-kathir"];
+    const cited = [...new Set((e.citationIds ?? []).map((id: string) => citationSourceId.get(id)).filter(Boolean))] as string[];
+    cited.sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+    const sourceLabels = cited.map((id) => sourceById.get(id) ?? id);
+    const sourceLabel = sourceLabels[0] ?? "";
     const media = (e.mediaIds ?? []).map((id: string) => mediaById.get(id)).find((m: AnyRecord) => m?.url);
     return {
       id: e.id,
@@ -333,6 +338,7 @@ export function buildJourneyData(collections: Record<string, AnyRecord[]>): Jour
       participantIds: participantsByEvent.get(e.id) ?? [],
       travelerIds: travelersByEvent.get(e.id) ?? [],
       sourceLabel,
+      sourceLabels,
       image: media ? { url: media.url, attribution: media.attribution ?? ar(media.title) } : null,
       status: e.editorialStatus ?? "draft",
       citationIds: e.citationIds ?? [],

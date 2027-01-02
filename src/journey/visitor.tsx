@@ -137,6 +137,7 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
   const [detailOpen, setDetailOpen] = useState(false);
   const [sourceTab, setSourceTab] = useState(0);
   const [detailExpanded, setDetailExpanded] = useState(false);
+  const [sourcesOpenFor, setSourcesOpenFor] = useState<string | null>(null);
   const [cardEventId, setCardEventId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(4.35);
   const [mapReady, setMapReady] = useState(false);
@@ -570,7 +571,16 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
                 </button>
               )}
             </div>
-            {cardEvent.sourceLabel && <p className="jv-card-source">المصدر: <strong>{cardEvent.sourceLabel}</strong></p>}
+            {cardEvent.sourceLabels.length > 0 && (
+              <p className="jv-card-source">المصادر: {(sourcesOpenFor === cardEvent.id ? cardEvent.sourceLabels : cardEvent.sourceLabels.slice(0, 3)).map((label) => (
+                <strong key={label} className="jv-source-chip">{label}</strong>
+              ))}{cardEvent.sourceLabels.length > 3 && (
+                <button type="button" className="jv-source-more" aria-expanded={sourcesOpenFor === cardEvent.id}
+                  onClick={() => setSourcesOpenFor((v) => v === cardEvent.id ? null : cardEvent.id)}>
+                  {sourcesOpenFor === cardEvent.id ? "إخفاء" : `+${(cardEvent.sourceLabels.length - 3).toLocaleString("ar-EG")} أكتر`}
+                </button>
+              )}</p>
+            )}
             <button type="button" className="jv-detail-btn" onClick={() => { setSourceTab(0); setDetailOpen(true); }}
               aria-haspopup="dialog">
               <span aria-hidden="true">📖</span> اقرأ تفاصيل الحدث والمصادر
@@ -610,8 +620,14 @@ export function JourneyVisitor({ data, initialEventId }: { data: JourneyData; in
         <section className={`jv-sheet jv-detail${detailExpanded ? " is-expanded" : ""}`} role="dialog" aria-label={`تفاصيل ${cardEvent.title}`}>
           <button type="button" className="jv-sheet-close" onClick={() => setDetailOpen(false)} aria-label="إغلاق">✕</button>
           <button type="button" className="jv-detail-expand" aria-expanded={detailExpanded}
+            aria-label={detailExpanded ? "تصغير كارت التفاصيل وإظهار الخريطة" : "تكبير كارت التفاصيل للقراءة"}
+            title={detailExpanded ? "تصغير" : "تكبير للقراءة"}
             onClick={() => setDetailExpanded((v) => !v)}>
-            {detailExpanded ? "تصغير والخريطة تبان" : "تكبير للقراءة"}
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              {detailExpanded
+                ? <><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></>
+                : <><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></>}
+            </svg>
           </button>
           <span className="jv-detail-grab" aria-hidden="true" />
           <p className="jv-detail-meta">{cardEvent.dateLabel} · {cardEvent.placeId ? placeById.get(cardEvent.placeId)?.name : ""}</p>

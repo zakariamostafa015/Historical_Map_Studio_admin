@@ -860,6 +860,7 @@ export function AdminEasy({ data, advanced }: { data: JourneyData; advanced: Rea
           placeIds: [String(p.placeId)], placeId: String(p.placeId),
           participantIds: p.participantIds as string[], travelerIds: (p.travelerIds as string[]) ?? [],
           sourceLabel: String(p.sourceLabel ?? ""),
+          sourceLabels: Array.isArray(p.sourceLabels) ? p.sourceLabels.map(String) : (p.sourceLabel ? [String(p.sourceLabel)] : []),
           image: p.imageUrl ? { url: String(p.imageUrl), attribution: "" } : null,
           status: "draft", citationIds: (p.citationIds as string[]) ?? [],
           mediaIds: (p.mediaIds as string[]) ?? [], waypoints: [],
