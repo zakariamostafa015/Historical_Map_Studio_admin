@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   buildJourneyData, buildTimeline, characterStops, footprintsAlong,
-  familyTree, footprintsThrough, journeyBetween, statusLabel, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
+  familyTree, footprintsThrough, pointThrough, journeyBetween, statusLabel, medallionSizeAtZoom, namePlate, visiblePath, type JourneyData,
 } from "../src/journey/model";
 import { parseProposalsFile, proposalsToDraftPatch } from "../src/journey/proposals";
 
@@ -162,4 +162,10 @@ test("EA-3 proposals import as in-review draft records", () => {
   assert.equal(patch.journeyWaypoints[0].eventId, "e9");
   assert.throws(() => parseProposalsFile("{}"));
   assert.throws(() => parseProposalsFile(JSON.stringify({ proposals: [{ kind: "hack", payload: {} }] })));
+});
+
+test("EA-4 medallion point follows waypoints", () => {
+  const mid = pointThrough([[39.8, 21.4], [40.5, 23], [39.6, 24.5]], 0.5);
+  assert.ok(mid[0] > 40);
+  assert.deepEqual(pointThrough([[0, 0], [2, 0]], 1), [2, 0]);
 });

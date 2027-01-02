@@ -56,6 +56,6 @@
 - [x] EA-1 model DTO (sources/citations/media/status/alt-names/icon/waypoints)
 - [x] EA-2 wizard + citation picker + edit existing + status + warnings
 - [x] EA-3 proposals review/import into advanced admin
-- [ ] EA-4 editable journey waypoints
+- [x] EA-4 editable journey waypoints
 - [ ] EA-5 media library, alt names, unified search, place icons
 - [ ] Live test /admin + visitor after final push

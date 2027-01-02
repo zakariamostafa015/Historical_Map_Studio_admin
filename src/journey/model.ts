@@ -548,15 +548,27 @@ export function footprintsThrough(points: Coord[], progress: number): Footprint[
     legs.push({ from: points[i - 1], to: points[i], length });
     totalLength += length;
   }
+  void totalLength;
   const prints: Footprint[] = [];
-  for (const leg of legs) {
-    const share = totalLength ? leg.length / totalLength : 0;
-    const legProgress = Math.min(1, Math.max(0, (progress - prints.length / 999) / (share || 1)));
-    void legProgress;
-    prints.push(...footprintsAlong(leg.from, leg.to, 1).map((f) => f));
-  }
+  for (const leg of legs) prints.push(...footprintsAlong(leg.from, leg.to, 1));
   const shown = Math.floor(prints.length * Math.min(1, Math.max(0, progress)));
   return prints.slice(0, shown);
+}
+
+/** Point at progress t along [from, ...waypoints, to] (arc per leg). */
+export function pointThrough(points: Coord[], t: number): Coord {
+  if (points.length < 2) return points[0] ?? [0, 0];
+  const legs = points.slice(1).map((to, i) => ({
+    from: points[i], to,
+    length: Math.hypot(to[0] - points[i][0], to[1] - points[i][1]),
+  }));
+  const total = legs.reduce((sum, leg) => sum + leg.length, 0) || 1;
+  let remaining = Math.min(1, Math.max(0, t)) * total;
+  for (const leg of legs) {
+    if (remaining <= leg.length) return arcPoint(leg.from, leg.to, leg.length ? remaining / leg.length : 1);
+    remaining -= leg.length;
+  }
+  return points[points.length - 1];
 }
 
 export function footprintsAlong(from: Coord, to: Coord, progress: number): Footprint[] {

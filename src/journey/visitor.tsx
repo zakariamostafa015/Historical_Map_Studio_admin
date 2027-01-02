@@ -5,8 +5,8 @@
 // no future paths. Local land base only — never blank.
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
-  arcPoint, borderAt, buildTimeline, categoryMeta, characterPosition, DEFAULT_CHARACTER_IDS,
-  eventsAtPlace, familyTree, footprintsAlong, JOURNEY_DURATION_MS, MAX_CHARACTERS,
+  borderAt, buildTimeline, categoryMeta, characterPosition, DEFAULT_CHARACTER_IDS,
+  eventsAtPlace, familyTree, footprintsThrough, pointThrough, JOURNEY_DURATION_MS, MAX_CHARACTERS,
   medallionSizeAtZoom, placeLabelAtZoom, placeVisibleAtZoom, visiblePath,
   type FamilyTree, type JourneyCharacter,
   type Coord, type JourneyData, type JourneyEvent,
@@ -256,7 +256,7 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
       const path = visiblePath(d, id, currentStep);
       const character = d.characters.find((c) => c.id === id);
       if (path && character) {
-        for (const print of footprintsAlong(path.from, path.to, progress)) {
+        for (const print of footprintsThrough([path.from, ...path.waypoints, path.to], progress)) {
           features.push({
             type: "Feature",
             properties: { bearing: print.bearing, color: character.color },
@@ -273,7 +273,7 @@ export function JourneyVisitor({ data }: { data: JourneyData }) {
         } else {
           medallion.el.style.display = "";
           const coord: Coord = path && progress < 1
-            ? arcPoint(path.from, path.to, progress)
+            ? pointThrough([path.from, ...path.waypoints, path.to], progress)
             : position.coord;
           medallionCoordsRef.current.set(id, coord);
           medallion.marker.setLngLat(coord);
