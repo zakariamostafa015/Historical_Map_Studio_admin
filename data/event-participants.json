@@ -3305,5 +3305,197 @@
       "cit-event-abu-bakr-hajj-ibn-hisham",
       "cit-event-abu-bakr-hajj-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-yemen-muadh-ali-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-yemen-muadh-ali",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-yemen-muadh-ali-raheeq",
+      "cit-event-yemen-muadh-ali-ibn-hisham",
+      "cit-event-yemen-muadh-ali-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-yemen-muadh-ali-muadh-ibn-jabal",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-yemen-muadh-ali",
+    "personId": "muadh-ibn-jabal",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-yemen-muadh-ali-raheeq",
+      "cit-event-yemen-muadh-ali-ibn-hisham",
+      "cit-event-yemen-muadh-ali-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-yemen-muadh-ali-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-yemen-muadh-ali",
+    "personId": "ali-ibn-abi-talib",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-yemen-muadh-ali-raheeq",
+      "cit-event-yemen-muadh-ali-ibn-hisham",
+      "cit-event-yemen-muadh-ali-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-ibrahim-death-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ibrahim-death",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-ibrahim-death-raheeq",
+      "cit-event-ibrahim-death-ibn-hisham",
+      "cit-event-ibrahim-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-ibrahim-death-maria-al-qibtiyya",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ibrahim-death",
+    "personId": "maria-al-qibtiyya",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-ibrahim-death-raheeq",
+      "cit-event-ibrahim-death-ibn-hisham",
+      "cit-event-ibrahim-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-ibrahim-death-ibrahim-ibn-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ibrahim-death",
+    "personId": "ibrahim-ibn-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-ibrahim-death-raheeq",
+      "cit-event-ibrahim-death-ibn-hisham",
+      "cit-event-ibrahim-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-farewell-hajj-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-farewell-hajj",
+    "personId": "prophet-muhammad",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-farewell-hajj-raheeq",
+      "cit-event-farewell-hajj-ibn-hisham",
+      "cit-event-farewell-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-farewell-hajj-aisha-bint-abi-bakr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-farewell-hajj",
+    "personId": "aisha-bint-abi-bakr",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-farewell-hajj-raheeq",
+      "cit-event-farewell-hajj-ibn-hisham",
+      "cit-event-farewell-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-farewell-hajj-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-farewell-hajj",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-farewell-hajj-raheeq",
+      "cit-event-farewell-hajj-ibn-hisham",
+      "cit-event-farewell-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-farewell-hajj-umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-farewell-hajj",
+    "personId": "umar-ibn-al-khattab",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-farewell-hajj-raheeq",
+      "cit-event-farewell-hajj-ibn-hisham",
+      "cit-event-farewell-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-farewell-hajj-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-farewell-hajj",
+    "personId": "ali-ibn-abi-talib",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-farewell-hajj-raheeq",
+      "cit-event-farewell-hajj-ibn-hisham",
+      "cit-event-farewell-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-farewell-hajj-fatima-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-farewell-hajj",
+    "personId": "fatima-bint-muhammad",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-farewell-hajj-raheeq",
+      "cit-event-farewell-hajj-ibn-hisham",
+      "cit-event-farewell-hajj-ibn-kathir"
+    ]
   }
 ]

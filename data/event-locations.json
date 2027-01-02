@@ -1646,5 +1646,73 @@
       "cit-event-abu-bakr-hajj-ibn-hisham",
       "cit-event-abu-bakr-hajj-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-yemen-muadh-ali-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-yemen-muadh-ali",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-yemen-muadh-ali-raheeq",
+      "cit-event-yemen-muadh-ali-ibn-hisham",
+      "cit-event-yemen-muadh-ali-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-ibrahim-death-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-ibrahim-death",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-ibrahim-death-raheeq",
+      "cit-event-ibrahim-death-ibn-hisham",
+      "cit-event-ibrahim-death-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-farewell-hajj-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-farewell-hajj",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-farewell-hajj-raheeq",
+      "cit-event-farewell-hajj-ibn-hisham",
+      "cit-event-farewell-hajj-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-farewell-hajj-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-farewell-hajj",
+    "locationId": "place-mecca",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-farewell-hajj-raheeq",
+      "cit-event-farewell-hajj-ibn-hisham",
+      "cit-event-farewell-hajj-ibn-kathir"
+    ]
   }
 ]

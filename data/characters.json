@@ -1225,10 +1225,10 @@
       "ar": "أم إبراهيم ابن النبي ﷺ، أهداها المقوقس من مصر."
     },
     "biographyCitationIds": [
-      "cit-event-elephant-raheeq"
+      "cit-event-ibrahim-death-raheeq"
     ],
     "citationIds": [
-      "cit-event-elephant-raheeq"
+      "cit-event-ibrahim-death-raheeq"
     ]
   },
   {
@@ -1317,6 +1317,50 @@
     ],
     "citationIds": [
       "cit-event-elephant-raheeq"
+    ]
+  },
+  {
+    "id": "ibrahim-ibn-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "إبراهيم بن محمد ﷺ"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "ابن النبي ﷺ من مارية القبطية، مات رضيعًا سنة عشر."
+    },
+    "biographyCitationIds": [
+      "cit-event-ibrahim-death-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-ibrahim-death-raheeq"
+    ]
+  },
+  {
+    "id": "muadh-ibn-jabal",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "معاذ بن جبل"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "أعلم الأمة بالحلال والحرام، بعثه النبي ﷺ إلى اليمن."
+    },
+    "biographyCitationIds": [
+      "cit-event-yemen-muadh-ali-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-yemen-muadh-ali-raheeq"
     ]
   }
 ]

@@ -640,5 +640,37 @@
     "citationIds": [
       "cit-event-birth-raheeq"
     ]
+  },
+  {
+    "id": "rel-prophet-muhammad-ibrahim-ibn-muhammad-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "prophet-muhammad",
+    "toPersonId": "ibrahim-ibn-muhammad",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-birth-raheeq"
+    ],
+    "parentRole": "father"
+  },
+  {
+    "id": "rel-maria-al-qibtiyya-ibrahim-ibn-muhammad-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "maria-al-qibtiyya",
+    "toPersonId": "ibrahim-ibn-muhammad",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-ibrahim-death-raheeq"
+    ],
+    "parentRole": "mother"
   }
 ]
