@@ -922,5 +922,115 @@
     "citationIds": [
       "cit-event-nakhla-raheeq"
     ]
+  },
+  {
+    "id": "khalid-ibn-al-walid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "خالد بن الوليد"
+    },
+    "color": "#e85d4a",
+    "aliases": [],
+    "biography": {
+      "ar": "سيف الله المسلول، قائد فرسان قريش يوم أحد ثم أسلم وفتح الشام والعراق."
+    },
+    "biographyCitationIds": [
+      "cit-event-uhud-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-uhud-raheeq"
+    ]
+  },
+  {
+    "id": "hind-bint-utba",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "هند بنت عتبة"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "زوج أبي سفيان، حرّضت على حمزة يوم أحد ثم أسلمت يوم الفتح."
+    },
+    "biographyCitationIds": [
+      "cit-event-uhud-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-uhud-raheeq"
+    ]
+  },
+  {
+    "id": "abu-sufyan",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أبو سفيان بن حرب"
+    },
+    "color": "#38618c",
+    "aliases": [],
+    "biography": {
+      "ar": "سيد قريش وقائدها في أحد والخندق، أسلم يوم فتح مكة."
+    },
+    "biographyCitationIds": [
+      "cit-event-uhud-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-uhud-raheeq"
+    ]
+  },
+  {
+    "id": "al-hasan-ibn-ali",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "الحسن بن علي"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "سبط النبي ﷺ الأكبر وابن فاطمة، خامس الخلفاء الراشدين."
+    },
+    "biographyCitationIds": [
+      "cit-event-hamra-al-asad-hasan-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-hamra-al-asad-hasan-raheeq"
+    ]
+  },
+  {
+    "id": "hafsa-bint-umar",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "حفصة بنت عمر"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "أم المؤمنين، زوج النبي ﷺ وحافظة المصحف."
+    },
+    "biographyCitationIds": [
+      "cit-event-hamra-al-asad-hasan-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-hamra-al-asad-hasan-raheeq"
+    ]
   }
 ]

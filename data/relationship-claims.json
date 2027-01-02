@@ -424,5 +424,83 @@
     "citationIds": [
       "cit-event-children-khadija-raheeq"
     ]
+  },
+  {
+    "id": "rel-ali-ibn-abi-talib-al-hasan-ibn-ali-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "ali-ibn-abi-talib",
+    "toPersonId": "al-hasan-ibn-ali",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham"
+    ],
+    "parentRole": "father"
+  },
+  {
+    "id": "rel-fatima-bint-muhammad-al-hasan-ibn-ali-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "fatima-bint-muhammad",
+    "toPersonId": "al-hasan-ibn-ali",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ],
+    "parentRole": "mother"
+  },
+  {
+    "id": "rel-umar-ibn-al-khattab-hafsa-bint-umar-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "umar-ibn-al-khattab",
+    "toPersonId": "hafsa-bint-umar",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-hamza-umar-islam-raheeq"
+    ],
+    "parentRole": "father"
+  },
+  {
+    "id": "rel-prophet-muhammad-hafsa-bint-umar-spouse",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "prophet-muhammad",
+    "toPersonId": "hafsa-bint-umar",
+    "kind": "spouse",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-birth-raheeq"
+    ]
+  },
+  {
+    "id": "rel-abu-sufyan-hind-bint-utba-spouse",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "abu-sufyan",
+    "toPersonId": "hind-bint-utba",
+    "kind": "spouse",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-uhud-raheeq"
+    ]
   }
 ]

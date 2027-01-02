@@ -1051,5 +1051,73 @@
       "cit-event-qaynuqa-ali-fatima-ibn-hisham",
       "cit-event-qaynuqa-ali-fatima-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-uhud-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-uhud",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-uhud-raheeq",
+      "cit-event-uhud-ibn-hisham",
+      "cit-event-uhud-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-uhud-place-uhud",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-uhud",
+    "locationId": "place-uhud",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-uhud-raheeq",
+      "cit-event-uhud-ibn-hisham",
+      "cit-event-uhud-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hamra-al-asad-hasan-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hamra-al-asad-hasan",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hamra-al-asad-hasan-raheeq",
+      "cit-event-hamra-al-asad-hasan-ibn-hisham",
+      "cit-event-hamra-al-asad-hasan-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-hamra-al-asad-hasan-place-uhud",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-hamra-al-asad-hasan",
+    "locationId": "place-uhud",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-hamra-al-asad-hasan-raheeq",
+      "cit-event-hamra-al-asad-hasan-ibn-hisham",
+      "cit-event-hamra-al-asad-hasan-ibn-kathir"
+    ]
   }
 ]
