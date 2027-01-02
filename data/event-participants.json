@@ -873,5 +873,133 @@
       "cit-event-hira-retreat-ibn-hisham",
       "cit-event-hira-retreat-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-first-revelation-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-revelation",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-first-revelation-raheeq",
+      "cit-event-first-revelation-ibn-hisham",
+      "cit-event-first-revelation-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-first-revelation-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-revelation",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-first-revelation-raheeq",
+      "cit-event-first-revelation-ibn-hisham",
+      "cit-event-first-revelation-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-first-revelation-waraqa-ibn-nawfal",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-revelation",
+    "personId": "waraqa-ibn-nawfal",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-first-revelation-raheeq",
+      "cit-event-first-revelation-ibn-hisham",
+      "cit-event-first-revelation-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-first-believers-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-believers",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-first-believers-raheeq",
+      "cit-event-first-believers-ibn-hisham",
+      "cit-event-first-believers-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-first-believers-khadija-bint-khuwaylid",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-believers",
+    "personId": "khadija-bint-khuwaylid",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-first-believers-raheeq",
+      "cit-event-first-believers-ibn-hisham",
+      "cit-event-first-believers-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-first-believers-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-believers",
+    "personId": "ali-ibn-abi-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-first-believers-raheeq",
+      "cit-event-first-believers-ibn-hisham",
+      "cit-event-first-believers-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-first-believers-zayd-ibn-haritha",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-believers",
+    "personId": "zayd-ibn-haritha",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-first-believers-raheeq",
+      "cit-event-first-believers-ibn-hisham",
+      "cit-event-first-believers-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-first-believers-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-believers",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-first-believers-raheeq",
+      "cit-event-first-believers-ibn-hisham",
+      "cit-event-first-believers-ibn-kathir"
+    ]
   }
 ]

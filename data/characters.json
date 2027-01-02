@@ -548,5 +548,49 @@
     "citationIds": [
       "cit-event-kaaba-rebuild-raheeq"
     ]
+  },
+  {
+    "id": "abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أبو بكر الصديق"
+    },
+    "color": "#147d9e",
+    "aliases": [],
+    "biography": {
+      "ar": "عبد الله بن أبي قحافة التيمي، أول الرجال الأحرار إسلامًا ورفيق الهجرة وأول الخلفاء."
+    },
+    "biographyCitationIds": [
+      "cit-event-first-believers-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-first-believers-raheeq"
+    ]
+  },
+  {
+    "id": "bilal-ibn-rabah",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "بلال بن رباح"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "مؤذن النبي ﷺ، من أوائل المسلمين وعُذب في مكة فصبر."
+    },
+    "biographyCitationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ]
   }
 ]

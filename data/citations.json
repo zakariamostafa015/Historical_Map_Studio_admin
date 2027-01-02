@@ -878,5 +878,101 @@
       "kind": "section",
       "value": "بدء الوحي وتحنثه"
     }
+  },
+  {
+    "id": "cit-event-first-revelation-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "بدء الوحي في غار حراء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "في غار حراء، جبريل ينزل بالوحي"
+    }
+  },
+  {
+    "id": "cit-event-first-revelation-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "بدء الوحي في غار حراء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "ابتداء تنزيل القرآن"
+    }
+  },
+  {
+    "id": "cit-event-first-revelation-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "بدء الوحي في غار حراء"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "بدء الوحي"
+    }
+  },
+  {
+    "id": "cit-event-first-believers-raheeq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-raheeq",
+    "claim": {
+      "ar": "أوائل المسلمين والدعوة السرية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "أوائل المسلمين، الدعوة السرية"
+    }
+  },
+  {
+    "id": "cit-event-first-believers-ibn-hisham",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-hisham",
+    "claim": {
+      "ar": "أوائل المسلمين والدعوة السرية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "إسلام خديجة وعلي وزيد وأبي بكر"
+    }
+  },
+  {
+    "id": "cit-event-first-believers-ibn-kathir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "sourceId": "source-ibn-kathir",
+    "claim": {
+      "ar": "أوائل المسلمين والدعوة السرية"
+    },
+    "locator": {
+      "kind": "section",
+      "value": "أوائل من أسلم"
+    }
   }
 ]

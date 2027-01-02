@@ -456,5 +456,56 @@
       "cit-event-hira-retreat-ibn-hisham",
       "cit-event-hira-retreat-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-first-revelation-place-hira",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-revelation",
+    "locationId": "place-hira",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-first-revelation-raheeq",
+      "cit-event-first-revelation-ibn-hisham",
+      "cit-event-first-revelation-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-first-revelation-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-revelation",
+    "locationId": "place-mecca",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-first-revelation-raheeq",
+      "cit-event-first-revelation-ibn-hisham",
+      "cit-event-first-revelation-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-first-believers-place-mecca",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-first-believers",
+    "locationId": "place-mecca",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-first-believers-raheeq",
+      "cit-event-first-believers-ibn-hisham",
+      "cit-event-first-believers-ibn-kathir"
+    ]
   }
 ]

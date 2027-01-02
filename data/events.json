@@ -768,5 +768,116 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-first-revelation",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "بدء الوحي في غار حراء"
+    },
+    "summary": {
+      "ar": "بينما النبي ﷺ يتحنث في غار حراء جاءه جبريل فقال اقرأ، فأجابه ما أنا بقارئ، فغطه ثلاثًا ثم أنزل أول سورة العلق. رجع إلى خديجة يرجف فؤاده فقالت كلا والله لا يخزيك الله أبدًا."
+    },
+    "category": "revelation",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "stated",
+      "date": {
+        "precision": "year",
+        "year": 610
+      },
+      "originalText": null
+    },
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-first-revelation-raheeq",
+      "cit-event-first-revelation-ibn-hisham",
+      "cit-event-first-revelation-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-first-revelation-raheeq",
+      "cit-event-first-revelation-ibn-hisham",
+      "cit-event-first-revelation-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "detail": {
+      "ar": "ذهبت به خديجة إلى ورقة بن نوفل فأخبره الخبر فقال هذا الناموس الذي نزل على موسى، وتمنى أن يكون حيًا حين يخرجه قومه. وكان ذلك في رمضان وهو ابن أربعين سنة."
+    },
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة العلق: 1-5",
+          "text": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ"
+        }
+      ],
+      "hadith": [
+        {
+          "reference": "صحيح البخاري، بدء الوحي",
+          "text": "فجاءه الملك فقال اقرأ، قال ما أنا بقارئ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-raheeq",
+          "locator": "جبريل ينزل بالوحي",
+          "text": "يروي الرحيق نزول جبريل بأول العلق ورجوع النبي ﷺ إلى خديجة وتثبيتها له وذهابهما إلى ورقة بن نوفل."
+        },
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "ابتداء تنزيل القرآن",
+          "text": "يورد ابن هشام حديث عائشة في بدء الوحي وقصة ورقة بن نوفل."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-first-believers",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "أوائل المسلمين والدعوة السرية"
+    },
+    "summary": {
+      "ar": "آمنت خديجة أول الناس، ثم علي بن أبي طالب وزيد بن حارثة وأبو بكر الصديق، ودعا أبو بكر من يثق به فأسلم على يديه عثمان والزبير وعبد الرحمن بن عوف وسعد وطلحة. استمرت الدعوة سرية نحو ثلاث سنوات."
+    },
+    "category": "religious",
+    "date": {
+      "kind": "point",
+      "calendar": "gregorian",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 610
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-first-believers-raheeq",
+      "cit-event-first-believers-ibn-hisham",
+      "cit-event-first-believers-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-first-believers-raheeq",
+      "cit-event-first-believers-ibn-hisham",
+      "cit-event-first-believers-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة المدثر: 1-7",
+          "text": "يَا أَيُّهَا الْمُدَّثِّرُ ۝ قُمْ فَأَنذِرْ ۝ وَرَبَّكَ فَكَبِّرْ"
+        }
+      ]
+    }
   }
 ]
