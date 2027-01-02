@@ -492,6 +492,7 @@ YEARS += [
   ("umm-salama", "أم سلمة هند بنت أبي أمية", "أم المؤمنين، زوج النبي ﷺ ومن فقيهات الصحابيات.", PK),
   ("al-husayn-ibn-ali", "الحسين بن علي", "سبط النبي ﷺ وابن فاطمة، شهيد كربلاء.", GR),
   ("zayd-ibn-thabit", "زيد بن ثابت", "كاتب الوحي وجامع القرآن في عهد أبي بكر وعثمان.", GR),
+  ("al-mundhir-ibn-amr", "المنذر بن عمرو", "قائد بعث بئر معونة، استشهد غدرًا.", GR),
  ], "places": [
   ("place-bir-mauna", "بئر معونة", "battlefield", [40.30, 24.90], "موضع بين مكة والمدينة قُتل عنده القراء غدرًا. تقريبي."),
  ], "relations": [
@@ -501,9 +502,9 @@ YEARS += [
  ], "events": [
   {"id": "event-raji-mauna", "title": "يوم الرجيع وبئر معونة", "year": 4, "calendar": "hijri", "category": "expedition",
    "summary": "غُدر ببعث النبي ﷺ من القراء عند الرجيع وبئر معونة فقتلوا إلا قليلًا، وحزن النبي ﷺ عليهم وقنت شهرًا يدعو على القاتلين. النبي ﷺ لم يخرج معهم.",
-   "participants": ["prophet-muhammad"],
+   "participants": ["prophet-muhammad", "al-mundhir-ibn-amr"],
    "places": [("place-yathrib", "origin"), ("place-bir-mauna", "destination")],
-   "travelers": ["zayd-ibn-thabit"],
+   "travelers": ["al-mundhir-ibn-amr"],
    "sources": [(R, "يوم الرجيع وبئر معونة"), (H, "يوم الرجيع وبئر معونة"), (K, "الرجيع وبئر معونة")]},
   {"id": "event-banu-nadir", "title": "غزوة بني النضير", "year": 4, "month": 3, "calendar": "hijri", "category": "battle",
    "summary": "همّ بنو النضير بقتل النبي ﷺ بإلقاء صخرة عليه، فحاصرهم حتى نزلوا على الجلاء فخرجوا إلى خيبر والشام، ونزلت فيهم سورة الحشر.",

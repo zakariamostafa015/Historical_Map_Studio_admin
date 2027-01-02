@@ -2121,5 +2121,181 @@
       "cit-event-hamra-al-asad-hasan-ibn-hisham",
       "cit-event-hamra-al-asad-hasan-ibn-kathir"
     ]
+  },
+  {
+    "id": "part-event-raji-mauna-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-raji-mauna",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-raji-mauna-raheeq",
+      "cit-event-raji-mauna-ibn-hisham",
+      "cit-event-raji-mauna-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-raji-mauna-al-mundhir-ibn-amr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-raji-mauna",
+    "personId": "al-mundhir-ibn-amr",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-raji-mauna-raheeq",
+      "cit-event-raji-mauna-ibn-hisham",
+      "cit-event-raji-mauna-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-banu-nadir-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-banu-nadir",
+    "personId": "prophet-muhammad",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-banu-nadir-raheeq",
+      "cit-event-banu-nadir-ibn-hisham",
+      "cit-event-banu-nadir-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-banu-nadir-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-banu-nadir",
+    "personId": "ali-ibn-abi-talib",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-banu-nadir-raheeq",
+      "cit-event-banu-nadir-ibn-hisham",
+      "cit-event-banu-nadir-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-banu-nadir-abu-bakr-al-siddiq",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-banu-nadir",
+    "personId": "abu-bakr-al-siddiq",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-banu-nadir-raheeq",
+      "cit-event-banu-nadir-ibn-hisham",
+      "cit-event-banu-nadir-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-banu-nadir-umar-ibn-al-khattab",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-banu-nadir",
+    "personId": "umar-ibn-al-khattab",
+    "role": "traveler",
+    "citationIds": [
+      "cit-event-banu-nadir-raheeq",
+      "cit-event-banu-nadir-ibn-hisham",
+      "cit-event-banu-nadir-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-husayn-umm-salama-prophet-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-husayn-umm-salama",
+    "personId": "prophet-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq",
+      "cit-event-husayn-umm-salama-ibn-hisham",
+      "cit-event-husayn-umm-salama-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-husayn-umm-salama-al-husayn-ibn-ali",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-husayn-umm-salama",
+    "personId": "al-husayn-ibn-ali",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq",
+      "cit-event-husayn-umm-salama-ibn-hisham",
+      "cit-event-husayn-umm-salama-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-husayn-umm-salama-umm-salama",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-husayn-umm-salama",
+    "personId": "umm-salama",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq",
+      "cit-event-husayn-umm-salama-ibn-hisham",
+      "cit-event-husayn-umm-salama-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-husayn-umm-salama-ali-ibn-abi-talib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-husayn-umm-salama",
+    "personId": "ali-ibn-abi-talib",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq",
+      "cit-event-husayn-umm-salama-ibn-hisham",
+      "cit-event-husayn-umm-salama-ibn-kathir"
+    ]
+  },
+  {
+    "id": "part-event-husayn-umm-salama-fatima-bint-muhammad",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-husayn-umm-salama",
+    "personId": "fatima-bint-muhammad",
+    "role": "participant",
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq",
+      "cit-event-husayn-umm-salama-ibn-hisham",
+      "cit-event-husayn-umm-salama-ibn-kathir"
+    ]
   }
 ]

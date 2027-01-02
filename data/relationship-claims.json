@@ -502,5 +502,52 @@
     "citationIds": [
       "cit-event-uhud-raheeq"
     ]
+  },
+  {
+    "id": "rel-ali-ibn-abi-talib-al-husayn-ibn-ali-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "ali-ibn-abi-talib",
+    "toPersonId": "al-husayn-ibn-ali",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-ali-custody-ibn-hisham"
+    ],
+    "parentRole": "father"
+  },
+  {
+    "id": "rel-fatima-bint-muhammad-al-husayn-ibn-ali-parentage",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "fatima-bint-muhammad",
+    "toPersonId": "al-husayn-ibn-ali",
+    "kind": "parentage",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-children-khadija-raheeq"
+    ],
+    "parentRole": "mother"
+  },
+  {
+    "id": "rel-prophet-muhammad-umm-salama-spouse",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "fromPersonId": "prophet-muhammad",
+    "toPersonId": "umm-salama",
+    "kind": "spouse",
+    "confidence": "documented",
+    "citationIds": [
+      "cit-event-birth-raheeq"
+    ]
   }
 ]

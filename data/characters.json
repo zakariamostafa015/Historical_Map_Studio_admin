@@ -1032,5 +1032,93 @@
     "citationIds": [
       "cit-event-hamra-al-asad-hasan-raheeq"
     ]
+  },
+  {
+    "id": "umm-salama",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "أم سلمة هند بنت أبي أمية"
+    },
+    "color": "#c2457a",
+    "aliases": [],
+    "biography": {
+      "ar": "أم المؤمنين، زوج النبي ﷺ ومن فقيهات الصحابيات."
+    },
+    "biographyCitationIds": [
+      "cit-event-husayn-umm-salama-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq"
+    ]
+  },
+  {
+    "id": "al-husayn-ibn-ali",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "الحسين بن علي"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "سبط النبي ﷺ وابن فاطمة، شهيد كربلاء."
+    },
+    "biographyCitationIds": [
+      "cit-event-husayn-umm-salama-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq"
+    ]
+  },
+  {
+    "id": "zayd-ibn-thabit",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "زيد بن ثابت"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "كاتب الوحي وجامع القرآن في عهد أبي بكر وعثمان."
+    },
+    "biographyCitationIds": [
+      "cit-event-elephant-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-elephant-raheeq"
+    ]
+  },
+  {
+    "id": "al-mundhir-ibn-amr",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "name": {
+      "ar": "المنذر بن عمرو"
+    },
+    "color": "#2e7d32",
+    "aliases": [],
+    "biography": {
+      "ar": "قائد بعث بئر معونة، استشهد غدرًا."
+    },
+    "biographyCitationIds": [
+      "cit-event-raji-mauna-raheeq"
+    ],
+    "citationIds": [
+      "cit-event-raji-mauna-raheeq"
+    ]
   }
 ]

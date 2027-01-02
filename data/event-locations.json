@@ -1119,5 +1119,73 @@
       "cit-event-hamra-al-asad-hasan-ibn-hisham",
       "cit-event-hamra-al-asad-hasan-ibn-kathir"
     ]
+  },
+  {
+    "id": "loc-event-raji-mauna-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-raji-mauna",
+    "locationId": "place-yathrib",
+    "role": "origin",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-raji-mauna-raheeq",
+      "cit-event-raji-mauna-ibn-hisham",
+      "cit-event-raji-mauna-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-raji-mauna-place-bir-mauna",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-raji-mauna",
+    "locationId": "place-bir-mauna",
+    "role": "destination",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-raji-mauna-raheeq",
+      "cit-event-raji-mauna-ibn-hisham",
+      "cit-event-raji-mauna-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-banu-nadir-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-banu-nadir",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-banu-nadir-raheeq",
+      "cit-event-banu-nadir-ibn-hisham",
+      "cit-event-banu-nadir-ibn-kathir"
+    ]
+  },
+  {
+    "id": "loc-event-husayn-umm-salama-place-yathrib",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "eventId": "event-husayn-umm-salama",
+    "locationId": "place-yathrib",
+    "role": "site",
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq",
+      "cit-event-husayn-umm-salama-ibn-hisham",
+      "cit-event-husayn-umm-salama-ibn-kathir"
+    ]
   }
 ]

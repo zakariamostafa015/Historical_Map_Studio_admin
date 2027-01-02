@@ -2527,5 +2527,180 @@
         }
       ]
     }
+  },
+  {
+    "id": "event-raji-mauna",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "يوم الرجيع وبئر معونة"
+    },
+    "summary": {
+      "ar": "غُدر ببعث النبي ﷺ من القراء عند الرجيع وبئر معونة فقتلوا إلا قليلًا، وحزن النبي ﷺ عليهم وقنت شهرًا يدعو على القاتلين. النبي ﷺ لم يخرج معهم."
+    },
+    "category": "expedition",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 4
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-raji-mauna-raheeq",
+      "cit-event-raji-mauna-ibn-hisham",
+      "cit-event-raji-mauna-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-raji-mauna-raheeq",
+      "cit-event-raji-mauna-ibn-hisham",
+      "cit-event-raji-mauna-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "يوم الرجيع وبئر معونة",
+          "text": "غُدر ببعث النبي ﷺ من القراء عند الرجيع وبئر معونة فقتلوا إلا قليلًا، وحزن النبي ﷺ عليهم وقنت شهرًا يدعو على القاتلين. النبي ﷺ لم يخرج معهم."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "يوم الرجيع وبئر معونة",
+          "text": "غُدر ببعث النبي ﷺ من القراء عند الرجيع وبئر معونة فقتلوا إلا قليلًا، وحزن النبي ﷺ عليهم وقنت شهرًا يدعو على القاتلين. النبي ﷺ لم يخرج معهم."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "الرجيع وبئر معونة",
+          "text": "غُدر ببعث النبي ﷺ من القراء عند الرجيع وبئر معونة فقتلوا إلا قليلًا، وحزن النبي ﷺ عليهم وقنت شهرًا يدعو على القاتلين. النبي ﷺ لم يخرج معهم."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-banu-nadir",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "غزوة بني النضير"
+    },
+    "summary": {
+      "ar": "همّ بنو النضير بقتل النبي ﷺ بإلقاء صخرة عليه، فحاصرهم حتى نزلوا على الجلاء فخرجوا إلى خيبر والشام، ونزلت فيهم سورة الحشر."
+    },
+    "category": "battle",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "month",
+        "year": 4,
+        "month": 3
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-banu-nadir-raheeq",
+      "cit-event-banu-nadir-ibn-hisham",
+      "cit-event-banu-nadir-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-banu-nadir-raheeq",
+      "cit-event-banu-nadir-ibn-hisham",
+      "cit-event-banu-nadir-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "verses": [
+        {
+          "reference": "سورة الحشر: 2",
+          "text": "هُوَ الَّذِي أَخْرَجَ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ مِن دِيَارِهِمْ لِأَوَّلِ الْحَشْرِ"
+        }
+      ],
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "غزوة بني النضير",
+          "text": "همّ بنو النضير بقتل النبي ﷺ بإلقاء صخرة عليه، فحاصرهم حتى نزلوا على الجلاء فخرجوا إلى خيبر والشام، ونزلت فيهم سورة الحشر."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "غزوة بني النضير",
+          "text": "همّ بنو النضير بقتل النبي ﷺ بإلقاء صخرة عليه، فحاصرهم حتى نزلوا على الجلاء فخرجوا إلى خيبر والشام، ونزلت فيهم سورة الحشر."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "بني النضير",
+          "text": "همّ بنو النضير بقتل النبي ﷺ بإلقاء صخرة عليه، فحاصرهم حتى نزلوا على الجلاء فخرجوا إلى خيبر والشام، ونزلت فيهم سورة الحشر."
+        }
+      ]
+    }
+  },
+  {
+    "id": "event-husayn-umm-salama",
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T00:00:00.000Z",
+    "updatedAt": "2027-01-02T00:00:00.000Z",
+    "revision": 1,
+    "editorialStatus": "published",
+    "title": {
+      "ar": "مولد الحسين وزواج النبي ﷺ أم سلمة"
+    },
+    "summary": {
+      "ar": "وُلد الحسين بن علي بن أبي طالب من فاطمة بنت النبي ﷺ، وتزوج النبي ﷺ أم سلمة هند بنت أبي أمية بعد وفاة زوجها أبي سلمة."
+    },
+    "category": "birth",
+    "date": {
+      "kind": "point",
+      "calendar": "hijri",
+      "certainty": "approximate",
+      "date": {
+        "precision": "year",
+        "year": 4
+      },
+      "originalText": null
+    },
+    "confidence": "approximate",
+    "citationIds": [
+      "cit-event-husayn-umm-salama-raheeq",
+      "cit-event-husayn-umm-salama-ibn-hisham",
+      "cit-event-husayn-umm-salama-ibn-kathir"
+    ],
+    "summaryCitationIds": [
+      "cit-event-husayn-umm-salama-raheeq",
+      "cit-event-husayn-umm-salama-ibn-hisham",
+      "cit-event-husayn-umm-salama-ibn-kathir"
+    ],
+    "mediaIds": [],
+    "readings": {
+      "sourceTexts": [
+        {
+          "sourceId": "source-ibn-hisham",
+          "locator": "مولد الحسين وزواج أم سلمة",
+          "text": "وُلد الحسين بن علي بن أبي طالب من فاطمة بنت النبي ﷺ، وتزوج النبي ﷺ أم سلمة هند بنت أبي أمية بعد وفاة زوجها أبي سلمة."
+        },
+        {
+          "sourceId": "source-raheeq",
+          "locator": "أحداث السنة الرابعة",
+          "text": "وُلد الحسين بن علي بن أبي طالب من فاطمة بنت النبي ﷺ، وتزوج النبي ﷺ أم سلمة هند بنت أبي أمية بعد وفاة زوجها أبي سلمة."
+        },
+        {
+          "sourceId": "source-ibn-kathir",
+          "locator": "أحداث السنة الرابعة",
+          "text": "وُلد الحسين بن علي بن أبي طالب من فاطمة بنت النبي ﷺ، وتزوج النبي ﷺ أم سلمة هند بنت أبي أمية بعد وفاة زوجها أبي سلمة."
+        }
+      ]
+    }
   }
 ]
