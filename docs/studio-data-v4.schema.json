@@ -1365,6 +1365,73 @@
                 },
                 "type": "array"
               },
+              "readings": {
+                "additionalProperties": false,
+                "properties": {
+                  "hadith": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "reference": {
+                          "$ref": "#/$defs/__schema5"
+                        },
+                        "text": {
+                          "$ref": "#/$defs/__schema5"
+                        }
+                      },
+                      "required": [
+                        "reference",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "sourceTexts": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "locator": {
+                          "$ref": "#/$defs/__schema5"
+                        },
+                        "sourceId": {
+                          "$ref": "#/$defs/__schema0"
+                        },
+                        "text": {
+                          "$ref": "#/$defs/__schema5"
+                        }
+                      },
+                      "required": [
+                        "sourceId",
+                        "locator",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "verses": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "reference": {
+                          "$ref": "#/$defs/__schema5"
+                        },
+                        "text": {
+                          "$ref": "#/$defs/__schema5"
+                        }
+                      },
+                      "required": [
+                        "reference",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
               "regionIds": {
                 "$ref": "#/$defs/__schema7"
               },
